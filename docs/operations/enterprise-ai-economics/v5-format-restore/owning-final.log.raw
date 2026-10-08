@@ -1,0 +1,133 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore
+
+ ✓ |node| test/integration/infrastructure/v5-legacy-reader-matrix.test.ts (12 tests) 130ms
+ ❯ |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts (3 tests | 3 failed) 14992ms
+   ❯ V5 신규 저장 가족 strict 복원 거부 회귀 (3)
+     × resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 3181ms
+     × contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 3062ms
+     × portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 3215ms
+ ✓ |db| test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts (6 tests) 9417ms
+   ✓ V5 고정 manifest·실제 저장 원자성과 renderer 경계 (6)
+     ✓ 두 동시 logical commit은 하나의 receipt·원본 artifact·감사를 저장한다 1463ms
+     ✓ PDF 준비 renderer는 실제 write tx 밖에서만 호출되고 commit 안에서는 fetch·renderer가 호출되지 않는다 881ms
+     ✓ artifact insert 후 감사 실패·renderer 중단은 부분 receipt·bytes·감사와 기존 고정 평가 변경을 남기지 않는다 861ms
+     ✓ prepare 뒤 현재 권리 회수는 commit을 차단하며 기존 평가·출력 원본은 불변이다 501ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts (31 tests) 8639ms
+   ✓ V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 (31)
+     ✓ tca CSV는 같은 고정 참조/engine/fingerprint의 원본을 사용한다 1519ms
+     ✓ economic CSV는 같은 고정 참조/engine/fingerprint의 원본을 사용한다 1429ms
+ ✓ |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts (11 tests) 38904ms
+   ✓ V5 실제 archive 복원·writer 차단·현재 권리 (11)
+     ✓ portfolio: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다 382ms
+     ✓ tca: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다 1925ms
+     ✓ economic: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다 1955ms
+     ✓ 복원 뒤 source internal_report 회수는 고정 manifest·원본 bytes를 보존하고 네 형식의 full 조회를 제한한다 4117ms
+     ✓ 현재 권리 회수 후 만든 archive도 원본을 복원하며 writer-off의 현재 민감 조회는 계속 거부한다 10308ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 60 passed (63)
+   Start at  12:00:53
+   Duration  43.95s (tests 91%, import 6%, transform 3%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore/docs/operations/enterprise-ai-economics/v5-format-restore/owning-final-results.json.raw
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > 현재 권리 회수 후 만든 archive도 원본을 복원하며 writer-off의 현재 민감 조회는 계속 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+AssertionError: 일반 strict reader가 거부한 enterprise_resource_pool_revisions payload를 실제 restoreBackup이 수용했다.: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts:105:13
+    103|             accepted,
+    104|             '일반 strict reader가 거부한 ' + table + ' payload를 실제 restoreBa…
+    105|           ).toBe(false)
+       |             ^
+    106|         } finally {
+    107|           await setPayload(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+AssertionError: 일반 strict reader가 거부한 enterprise_commercial_contract_revisions payload를 실제 restoreBackup이 수용했다.: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts:105:13
+    103|             accepted,
+    104|             '일반 strict reader가 거부한 ' + table + ' payload를 실제 restoreBa…
+    105|           ).toBe(false)
+       |             ^
+    106|         } finally {
+    107|           await setPayload(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+AssertionError: 일반 strict reader가 거부한 enterprise_portfolio_evaluations payload를 실제 restoreBackup이 수용했다.: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts:105:13
+    103|             accepted,
+    104|             '일반 strict reader가 거부한 ' + table + ' payload를 실제 restoreBa…
+    105|           ).toBe(false)
+       |             ^
+    106|         } finally {
+    107|           await setPayload(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore
+
+ ??|db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts (3 tests | 3 skipped) 5457ms
+ ??|db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts (10 tests | 10 skipped) 5489ms
+
+??렞??렞??렞 Failed Suites 2 ??렞??렞??렞??
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 ?ㅼ젣 archive 蹂듭썝쨌writer 李⑤떒쨌?꾩옱 沅뚮━
+ FAIL  |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 ?좉퇋 ???媛議?strict 蹂듭썝 嫄곕? ?뚭?
+TypeError: Cannot read properties of undefined (reading 'insert')
+ ??test/support/v5-investment-family-fixture.ts:44:28
+     42|   const pool = { ...input, payloadHash: computeInvestmentRevisionHash(??     43|   await f.writeUnitOfWork.writeSnapshot(async (tx) => {
+     44|     await tx.resourcePools.insert(identity)
+       |                            ^
+     45|     if (
+     46|       !(await tx.resourcePools.saveRevision(f.scope, {
+ ??src/infrastructure/db/enterprise-unit-of-work.ts:185:14
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/2]??
+
+ Test Files  2 failed (2)
+      Tests  13 skipped (13)
+   Start at  11:44:15
+   Duration  9.30s (tests 60%, transform 28%, import 12%)
+

@@ -1,0 +1,79 @@
+{
+  "source": "read only integration owner evidence; no full gate rerun",
+  "sourceDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\integration-full-999283e-detached-20261008",
+  "command": {
+    "startUtc": "2026-10-08T01:52:56.3267832Z",
+    "thresholdsChanged": false,
+    "runnerPid": 75880,
+    "exit": 1,
+    "maxWorkers": 2,
+    "testExclusionsChanged": false,
+    "head": "999283e",
+    "state": "completed",
+    "workerCapReason": "Shared Windows host 31.5GiB, observed free5.62GiB; existing DB worker cap2 preserved",
+    "endUtc": "2026-10-08T02:29:13.4878664Z",
+    "command": "pnpm exec vitest run --coverage --maxWorkers=2 --reporter=default --reporter=json --outputFile=.data/integration-full-999283e-detached-20261008/test-results.json --coverage.reporter=text --coverage.reporter=html --coverage.reporter=json-summary --coverage.reporter=json --coverage.reportsDirectory=.data/integration-full-999283e-detached-20261008/coverage"
+  },
+  "verification": {
+    "head": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+    "verifiedUtc": "2026-10-08T02:33:05.465978+00:00",
+    "files": 2495,
+    "differences": [],
+    "rawBytesUnchanged": true
+  },
+  "nativeResult": {
+    "success": true,
+    "numTotalTests": 6952,
+    "numPassedTests": 6950,
+    "numFailedTests": 0,
+    "numPendingTests": 2,
+    "numPassedTestSuites": 1688,
+    "numFailedTestSuites": 0
+  },
+  "application": {
+    "files": 418,
+    "lines": {
+      "covered": 9258,
+      "total": 9605,
+      "pct": 96.38729828214471,
+      "deficit90": 0
+    },
+    "functions": {
+      "covered": 2811,
+      "total": 2863,
+      "pct": 98.18372336709746,
+      "deficit90": 0
+    },
+    "statements": {
+      "covered": 9987,
+      "total": 10562,
+      "pct": 94.55595531149403,
+      "deficit90": 0
+    },
+    "branches": {
+      "covered": 8234,
+      "total": 9219,
+      "pct": 89.31554398524786,
+      "deficit90": 64
+    }
+  },
+  "proofHashes": [
+    {
+      "path": "command.json",
+      "sha256": "f5189651a6381073b9204591450b54ab26ee46a908986469031d7faa59930ece"
+    },
+    {
+      "path": "test-results.json",
+      "sha256": "b98463fbb851cbe32b6c5ac777bf89e421fd992ea49835a2dcdcf749b0476a75"
+    },
+    {
+      "path": "source-verification.json",
+      "sha256": "ce1c94c4a4c897c76f14f46c8448c96980825c6162b708b24f77b73c84a0804b"
+    },
+    {
+      "path": "layer-analysis.json",
+      "sha256": "c840e8586b1df389eed2f3d85721b24b3a6372f0c3dad4436cb4c94355fd3a77"
+    }
+  ],
+  "warning": "source 999283e only; this V5 leaf and later production changes are outside that gate"
+}

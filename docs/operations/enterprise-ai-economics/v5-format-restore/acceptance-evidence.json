@@ -1,0 +1,410 @@
+{
+  "base": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+  "branch": "codex/windows-enterprise-format-restore",
+  "scope": "V5 seven acceptance criteria; new owning tests/fixtures/reports only",
+  "data": {
+    "values": "synthetic demo; legacy immutable synthetic golden",
+    "storage": "actual own PGlite, production repositories/UoW/restore/current DB rights",
+    "authentication": "existing mock actor fixture; actual persisted memberships/rights",
+    "boundaryPdf": "mock",
+    "priorPdf": "actual Chromium original bytes",
+    "customer": "CUSTOMER-01~05 deferred; no real customer calls"
+  },
+  "verdicts": [
+    {
+      "id": "C01",
+      "status": "PASS",
+      "originalOracle": "ScenarioInput7이 parser·normalizer·hash·engine에 연결되고 ResultDocument3·EconomicEvaluationResult1이 각 schema·hash·export에서 구분된다",
+      "originalSource": "docs/plans/tca-clustermax/acceptance-implementation.csv",
+      "designReference": "docs/design/tca-clustermax/06-contracts-and-verification.md §6",
+      "verified": "ScenarioInput7의 실제 TC parser/normalizer/hash/engine, 신규 네 문서의 format/version/engine/hash/CSV, 구형 Result1/2와 wrong-reader 양방향 거부를 대사했다.",
+      "evidence": [
+        "v5-format-reader-matrix:31 PASS",
+        "v5-legacy-reader-matrix:12 PASS",
+        "tca-engine-artifact-registry:7 PASS",
+        "tca-archive-integrity:4 PASS"
+      ],
+      "unrun": []
+    },
+    {
+      "id": "EE-SYS-01",
+      "status": "PASS",
+      "originalOracle": "기존 입력 1·2 이관과 3~6, Result1·2의 canonical 결과·해시·승인 금액을 보존합니다.",
+      "originalSource": "docs/design/enterprise-ai-economics/acceptance.csv",
+      "designReference": "docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md",
+      "verified": "구형 입력1·2 이관과3~6의 독립 canonical/hash 골든, Result1/2 전체 문서 SHA·선택 금액·예산 승인 스냅숏이 기준선과 같다.",
+      "evidence": ["enterprise-legacy-baseline:10 PASS", "v5-legacy-reader-matrix:12 PASS"],
+      "unrun": []
+    },
+    {
+      "id": "EE-SYS-02",
+      "status": "PASS",
+      "originalOracle": "기존 TC7/3/economic1과 신규 decision/portfolio 형식을 구분하고 잘못된 엔진 선택을 거부합니다.",
+      "originalSource": "docs/design/enterprise-ai-economics/acceptance.csv",
+      "designReference": "docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md",
+      "verified": "TC7/3·Economic1·Decision1·Portfolio1의 자기 reader만 수용한다. 미래 version, 미등록 engine/artifact와 자동 최신 엔진 대체를 거부한다.",
+      "evidence": [
+        "v5-format-reader-matrix:31 PASS",
+        "v5-legacy-reader-matrix:12 PASS",
+        "tca-engine-artifact-registry:7 PASS"
+      ],
+      "unrun": []
+    },
+    {
+      "id": "EE-SYS-06",
+      "status": "PARTIAL_PASS",
+      "originalOracle": "평가 저장은 하나의 고정 입력 집합을 사용하며 transaction 안에서 외부 API·추출을 실행하지 않습니다.",
+      "originalSource": "docs/design/enterprise-ai-economics/acceptance.csv",
+      "designReference": "docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md",
+      "verified": "실제 portfolio 평가 insert 이후 tx.audit 실패의 전체 rollback과 같은 manifest 재시도, 출력 receipt/artifact/audit 원자성, 준비 뒤 권리 회수, 저장 안 fetch0·renderer0을 확인했다. renderer 경계 시험의 PDF bytes는 mock이고 기존 실제 Chromium 원본을 별도로 대사했다.",
+      "evidence": [
+        "v5-fixed-manifest-atomicity:6 PASS",
+        "tca-evaluation-repository:5 PASS",
+        "observation-economic-evaluation:4 PASS",
+        "unit-of-work-extensions:2 PASS",
+        "review-export-storage:6 PASS",
+        "reused-artifact-evidence.json"
+      ],
+      "unrun": [
+        "네 평가 저장 경로 전체의 외부 추출 포트 계측과 독립 PostgreSQL 동시 transaction은 미실행이다. 출력 경계 시험을 모든 평가 경로 전체 PASS로 올리지 않는다."
+      ]
+    },
+    {
+      "id": "EE-SYS-09",
+      "status": "FAIL",
+      "originalOracle": "신규 writer를 끈 상태에서도 이미 저장한 새 결과·보고를 읽고 복원 검증할 수 있습니다.",
+      "originalSource": "docs/design/enterprise-ai-economics/acceptance.csv",
+      "designReference": "docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md",
+      "verified": "정상 production restore와 export writer-off에서 네 형식의 receipt/bytes/hash·조직/mode 격리를 보존한다. 그러나 자원·계약·portfolio의 strict 잘못된 payload를 실제 restoreBackup이 수용해 전체 가족 복원 조건이 실패한다.",
+      "evidence": [
+        "v5-reader-writer-restore:11 PASS",
+        "v5-whole-family-restore-rejection:3 FAIL",
+        "restore-canary-resource.json",
+        "restore-canary-contract.json",
+        "restore-canary-portfolio.json"
+      ],
+      "unrun": [
+        "inventory의 비어 있는 저장 가족은 strict reader 전체 검증 증거가 아니다.",
+        "customer mode 전체 복원과 모든 feature writer flag 조합은 미실행이다."
+      ]
+    },
+    {
+      "id": "EE-VERIFY-03",
+      "status": "PARTIAL_PASS",
+      "originalOracle": "기존 구형 입력·공개 공유·고정 계산·예산·실적 회귀가 같은 결과를 유지합니다.",
+      "originalSource": "docs/design/enterprise-ai-economics/acceptance.csv",
+      "designReference": "docs/design/enterprise-ai-economics/07-verification-and-dependencies.md",
+      "verified": "기존 입력·공개 URL 공유 codec·고정 문서/해시·예산 승인 금액·실적 회귀105개와 구형 reader 행렬을 확인했다. 저장 포트를 fake로 둔 구형 산술·승인 시험을 실제 운영 저장이나 고객 인수로 해석하지 않는다.",
+      "evidence": [
+        "selected-regression-results.json.raw:105 PASS",
+        "enterprise-legacy-baseline:10 PASS",
+        "url-share-state-codec:42 PASS",
+        "billing-actuals:11 PASS",
+        "consumed-common-gate.json"
+      ],
+      "unrun": [
+        "구형 공개 공유 HTTP의 현재 권한/철회 전체 행렬은 별도 미실행이다. 새 현재 인증 공유8시험과 과거 브라우저 증거를 구형 공개 공유 전체 PASS로 대체하지 않는다."
+      ]
+    },
+    {
+      "id": "EE-VERIFY-05",
+      "status": "FAIL",
+      "originalOracle": "정정·권한 회수·동시 저장·중단·복원 뒤 불변성과 현재 접근 제한을 동시에 유지합니다.",
+      "originalSource": "docs/design/enterprise-ai-economics/acceptance.csv",
+      "designReference": "docs/design/enterprise-ai-economics/07-verification-and-dependencies.md",
+      "verified": "고정 평가·manifest·원본 bytes는 head 정정/감사 실패/renderer 중단/동시 logical commit/현재 membership 및 source 권리 회수 이후에도 보존한다. 권리 회수 후 만든 archive도 복원하고 현재 full 조회4종을 FORBIDDEN으로 막는다. strict 전체 가족 복원 거부3개 실패는 남아 있다.",
+      "evidence": [
+        "v5-fixed-manifest-atomicity:6 PASS",
+        "v5-reader-writer-restore:11 PASS",
+        "revoked-restore-evidence.json",
+        "review-shares-api:8 PASS",
+        "v5-whole-family-restore-rejection:3 FAIL"
+      ],
+      "unrun": [
+        "동시 logical commit은 PGlite scheduler 안의 두 요청이다. 별도 연결의 native PostgreSQL 경쟁은 미실행이다.",
+        "모든 조직 자료형·public/cache/attachment의 현재권리 canary는 이번 좁은 복원 시험으로 전체 PASS 판정하지 않는다."
+      ]
+    }
+  ],
+  "totals": {
+    "owning": {
+      "passed": 60,
+      "failed": 3,
+      "skipped": 0
+    },
+    "selectedRegression": {
+      "passed": 105,
+      "failed": 0
+    }
+  },
+  "owningBreakdown": [
+    {
+      "file": "integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts",
+      "status": "passed",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "file": "integration/db/enterprise/v5-format-reader-matrix.test.ts",
+      "status": "passed",
+      "passed": 31,
+      "failed": 0
+    },
+    {
+      "file": "integration/db/enterprise/v5-reader-writer-restore.test.ts",
+      "status": "passed",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "file": "integration/db/enterprise/v5-whole-family-restore-rejection.test.ts",
+      "status": "failed",
+      "passed": 0,
+      "failed": 3
+    },
+    {
+      "file": "integration/infrastructure/v5-legacy-reader-matrix.test.ts",
+      "status": "passed",
+      "passed": 12,
+      "failed": 0
+    }
+  ],
+  "regressionBreakdown": [
+    {
+      "file": "integration/db/tca-evaluation-repository.test.ts",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "file": "integration/application/platform/billing-actuals.test.ts",
+      "status": "passed",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "file": "integration/db/enterprise/backup-restore.test.ts",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "integration/db/enterprise/investment-portfolios.test.ts",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "file": "integration/db/enterprise/observation-economic-evaluation.test.ts",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "integration/db/enterprise/review-export-storage.test.ts",
+      "status": "passed",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "file": "integration/db/enterprise/unit-of-work-extensions.test.ts",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "file": "integration/http/enterprise/review-shares-api.test.ts",
+      "status": "passed",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "file": "integration/infrastructure/enterprise-legacy-baseline.test.ts",
+      "status": "passed",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "file": "integration/infrastructure/url-share-state-codec.test.ts",
+      "status": "passed",
+      "passed": 42,
+      "failed": 0
+    },
+    {
+      "file": "unit/infrastructure/persistence/tca-archive-integrity.test.ts",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts",
+      "status": "passed",
+      "passed": 7,
+      "failed": 0
+    }
+  ],
+  "restore": {
+    "catalogTables": 142,
+    "nonemptyTables": 58,
+    "explicitPopulatedRevisionFamilies": [
+      "business_service_revisions",
+      "enterprise_decision_case_revisions",
+      "enterprise_decision_alternative_revisions",
+      "enterprise_decision_evaluations",
+      "enterprise_portfolio_revisions",
+      "enterprise_portfolio_evaluations",
+      "enterprise_resource_pool_revisions",
+      "enterprise_commercial_contract_revisions",
+      "tca_boundary_revisions",
+      "tca_cost_line_revisions",
+      "tca_ledger_revisions",
+      "tca_evaluations",
+      "outcome_definition_revisions",
+      "measurement_imports",
+      "measurement_dataset_revisions",
+      "observation_revisions",
+      "enterprise_review_export_receipts",
+      "enterprise_review_export_artifacts"
+    ],
+    "emptyTables": [
+      "actual_period_mappings",
+      "billing_connections",
+      "billing_dataset_heads",
+      "billing_imports",
+      "billing_project_mappings",
+      "billing_records",
+      "budget_baselines",
+      "business_service_outcome_definitions",
+      "business_service_requirements",
+      "calculation_runs",
+      "catalog_approvals",
+      "catalog_change_set_candidates",
+      "catalog_change_set_revisions",
+      "catalog_change_sets",
+      "catalog_release_withdrawals",
+      "catalog_sources",
+      "comparison_runs",
+      "comparisons",
+      "enterprise_allocation_cash_refs",
+      "enterprise_baseline_mapping_revisions",
+      "enterprise_baseline_mapping_sources",
+      "enterprise_baseline_mappings",
+      "enterprise_budget_allocations",
+      "enterprise_budget_links",
+      "enterprise_capital_plan_revisions",
+      "enterprise_capital_plans",
+      "enterprise_commercial_cash_events",
+      "enterprise_contract_consumption_event_claims",
+      "enterprise_contract_consumption_revisions",
+      "enterprise_contract_consumptions",
+      "enterprise_decision_case_external_targets",
+      "enterprise_decision_component_external_targets",
+      "enterprise_decision_records",
+      "enterprise_decision_run_classification_refs",
+      "enterprise_operating_records",
+      "enterprise_operating_revisions",
+      "enterprise_portfolio_authorizations",
+      "enterprise_portfolio_decisions",
+      "enterprise_portfolio_dependencies",
+      "enterprise_portfolio_resource_refs",
+      "enterprise_portfolio_usage_refs",
+      "enterprise_redeployment_events",
+      "enterprise_resource_allocation_recipients",
+      "enterprise_resource_allocation_revisions",
+      "enterprise_resource_allocation_sources",
+      "enterprise_resource_allocations",
+      "enterprise_resource_cost_lines",
+      "enterprise_resource_usage_identities",
+      "enterprise_resource_usage_revisions",
+      "enterprise_resource_usage_source_refs",
+      "enterprise_resource_usage_sources",
+      "enterprise_review_share_events",
+      "enterprise_review_shares",
+      "idempotency_keys",
+      "ingestion_runs",
+      "invitations",
+      "model_aliases",
+      "model_performance_heads",
+      "model_performance_publications",
+      "model_performance_withdrawals",
+      "observation_revenue_imports",
+      "organization_fx_policies",
+      "platform_roles",
+      "project_workload_mappings",
+      "project_workload_registration_revisions",
+      "project_workloads",
+      "projects",
+      "public_links",
+      "reference_revision_evidence",
+      "scenario_revisions",
+      "scenarios",
+      "scheduled_checks",
+      "service_workload_allocations",
+      "service_workload_binding_revisions",
+      "service_workload_bindings",
+      "source_evidence",
+      "staged_records",
+      "tca_boundary_workloads",
+      "tca_cost_line_workloads",
+      "webhook_events",
+      "workload_requirement_revisions",
+      "workload_split_allocations",
+      "workload_split_policies",
+      "workload_split_policy_revisions"
+    ],
+    "constraintsHash": "ea07e81b75dcc74b548a1cbbb08cd2a5c06fdbcfbb1d4d5281706c15379135e2"
+  },
+  "priorArtifacts": {
+    "total": 72,
+    "failed": 0,
+    "actualPdf": {
+      "basis": "prior actual Chromium generated and persisted PDF, no new renderer run",
+      "data": "synthetic demo",
+      "bytes": 83640,
+      "sha256": "8ab263f6a4e7006852ec59d49170384663a761767b6b10a0e35be37b0b484971",
+      "receiptContentHash": "8ab263f6a4e7006852ec59d49170384663a761767b6b10a0e35be37b0b484971",
+      "pass": true
+    }
+  },
+  "commonGate": {
+    "sourceHead": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+    "testResult": {
+      "success": true,
+      "numTotalTests": 6952,
+      "numPassedTests": 6950,
+      "numFailedTests": 0,
+      "numPendingTests": 2,
+      "numPassedTestSuites": 1688,
+      "numFailedTestSuites": 0
+    },
+    "commandExit": 1,
+    "applicationBranchPct": 89.31554398524786,
+    "deficit90": 64,
+    "scope": "read only owner result; no full rerun; excludes this leaf and later source"
+  },
+  "officialProgressChanged": false,
+  "whole180Promoted": false,
+  "blockers": [
+    {
+      "owner": "integration",
+      "code": "RESTORE_STRICT_RESOURCE",
+      "table": "enterprise_resource_pool_revisions",
+      "normalReader": "DrizzleEnterpriseResourceRepository.getRevision",
+      "restore": "accepted strict invalid payload"
+    },
+    {
+      "owner": "integration",
+      "code": "RESTORE_STRICT_CONTRACT",
+      "table": "enterprise_commercial_contract_revisions",
+      "normalReader": "DrizzleEnterpriseCommercialContractRepository.getRevision",
+      "restore": "accepted strict invalid payload"
+    },
+    {
+      "owner": "integration",
+      "code": "RESTORE_STRICT_PORTFOLIO",
+      "table": "enterprise_portfolio_evaluations",
+      "normalReader": "DrizzleEnterprisePortfolioRepository.getEvaluation",
+      "restore": "accepted strict invalid payload"
+    }
+  ]
+}

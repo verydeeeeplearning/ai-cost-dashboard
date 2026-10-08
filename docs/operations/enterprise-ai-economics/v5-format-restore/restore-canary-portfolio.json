@@ -1,0 +1,18 @@
+{
+  "family": "portfolio",
+  "table": "enterprise_portfolio_evaluations",
+  "data": "synthetic demo",
+  "ordinaryReader": "reject",
+  "oracle": "restore must reject strict invalid payload",
+  "restoreAccepted": true,
+  "status": "FAIL",
+  "error": null,
+  "outerSnapshot": {
+    "schema": "public",
+    "name": "enterprise_portfolio_evaluations",
+    "count": 1,
+    "contentHash": "cef62b13593c9bfc4eac6299216b231cf034c6c13d0da53954a58130a6dde061"
+  },
+  "archiveHash": "2ab2284e86dac11843c247af0019fc13d6f45765308c5b2337fd2af6e1202bbd",
+  "boundary": "own in-memory PGlite; no product SQL or common backup code changes"
+}

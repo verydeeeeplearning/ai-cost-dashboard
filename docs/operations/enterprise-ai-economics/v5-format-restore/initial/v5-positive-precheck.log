@@ -1,0 +1,43 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore
+
+stderr | test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 ?ㅼ젣 archive 蹂듭썝쨌writer 李⑤떒쨌?꾩옱 沅뚮━
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ??|db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts (10 tests | 1 failed) 27835ms
+   ??V5 ?ㅼ젣 archive 蹂듭썝쨌writer 李⑤떒쨌?꾩옱 沅뚮━ (10)
+     횞 蹂듭썝???꾩옱 membership ?뚯닔??怨쇨굅 bytes瑜?蹂寃쏀븯吏 ?딄퀬 議고쉶瑜?李⑤떒?쒕떎 9ms
+
+??렞??렞??렞??Failed Tests 1 ??렞??렞??렞??
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 ?ㅼ젣 archive 蹂듭썝쨌writer 李⑤떒쨌?꾩옱 沅뚮━ > 蹂듭썝???꾩옱 membership ?뚯닔??怨쇨굅 bytes瑜?蹂寃쏀븯吏 ?딄퀬 議고쉶瑜?李⑤떒?쒕떎
+AssertionError: expected PlatformError: NOT_FOUND { ??5) } to match object { code: 'FORBIDDEN' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "FORBIDDEN",
++ PlatformError {
++   "code": "NOT_FOUND",
+  }
+
+ ??test/integration/db/enterprise/v5-reader-writer-restore.test.ts:168:72
+    166|     try {
+    167|       for (const one of saved)
+    168|         await expect(readOnly.read(f.context, f.scope, one.receipt.id)??       |                                                                        ^
+    169|           code: 'FORBIDDEN',
+    170|         })
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/1]??
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 15 passed (16)
+   Start at  11:51:12
+   Duration  31.17s (tests 85%, transform 10%, import 5%)
+

@@ -1,0 +1,258 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore
+
+ ❯ |db| test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts (5 tests | 3 failed) 8257ms
+   ❯ V5 고정 manifest·실제 저장 원자성과 renderer 경계 (5)
+     × 평가 insert 뒤 실제 tx.audit 실패는 새 평가·감사를 함께 rollback하고 원래 manifest를 보존한다 5ms
+     × artifact insert 후 감사 실패·renderer 중단은 부분 receipt·bytes·감사와 기존 고정 평가 변경을 남기지 않는다 2ms
+     × prepare 뒤 현재 권리 회수는 commit을 차단하며 기존 평가·출력 원본은 불변이다 276ms
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ❯ |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts (10 tests | 9 failed) 21428ms
+   ❯ V5 실제 archive 복원·writer 차단·현재 권리 (10)
+     × portfolio: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다 7ms
+     × decision: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다 3ms
+     × tca: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다 1ms
+     × economic: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다 1ms
+     × writer-off 신규 prepare와 기존 prepared의 commit은 차단되며 저장량은 변하지 않는다 1ms
+     × 복원 후 다른 조직·data mode reader는 원래 파일이나 고정 값을 반환하지 않는다 3ms
+     × 추가 자원·계약 가족은 복원 후 실제 strict repository에서도 같은 개정·해시로 읽힌다 3ms
+     × 복원된 현재 membership 회수는 과거 bytes를 변경하지 않고 조회를 차단한다 1ms
+     × 복원 뒤 source internal_report 회수는 고정 manifest·원본 bytes를 보존하고 네 형식의 full 조회를 제한한다 1ms
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+ ❯ |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts (3 tests | 3 failed) 16317ms
+
+   ❯ V5 신규 저장 가족 strict 복원 거부 회귀 (3)
+     × resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 3450ms
+     × contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 3751ms
+     × portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 3242ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts > V5 고정 manifest·실제 저장 원자성과 renderer 경계 > 평가 insert 뒤 실제 tx.audit 실패는 새 평가·감사를 함께 rollback하고 원래 manifest를 보존한다
+ FAIL  |db| test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts > V5 고정 manifest·실제 저장 원자성과 renderer 경계 > artifact insert 후 감사 실패·renderer 중단은 부분 receipt·bytes·감사와 기존 고정 평가 변경을 남기지 않는다
+ FAIL  |db| test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts > V5 고정 manifest·실제 저장 원자성과 renderer 경계 > prepare 뒤 현재 권리 회수는 commit을 차단하며 기존 평가·출력 원본은 불변이다
+error: column "payload" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > portfolio: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > decision: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > tca: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > economic: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다
+Error: Failed query: 
+      select u.id, u.email, u.deleted_at, m.roles
+      from users u
+      left join organizations o on o.id = $1
+      left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active'
+      where u.id = $2
+    
+params: 00000000-0000-4000-8000-000000000201,00000000-0000-4000-8000-000000000101
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleEnterpriseCurrentAccessReader.requireReadAccess src/infrastructure/db/repositories/enterprise-current-access-reader.ts:33:20
+     31|   ): Promise<EnterpriseCurrentActor> {
+     32|     if (request.actor.kind !== 'user') throw new PlatformError('UNAUTH…
+     33|     const result = await this.database.execute(sql`
+       |                    ^
+     34|       select u.id, u.email, u.deleted_at, m.roles
+     35|       from users u
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: relation "users" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 104, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '63', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: '
+      select u.id, u.email, u.deleted_at, m.roles
+      from users u
+      left join organizations o on o.id = $1
+      left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active'
+      where u.id = $2
+    ', params: [ '00000000-0000-4000-8000-000000000201', '00000000-0000-4000-8000-000000000101' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > writer-off 신규 prepare와 기존 prepared의 commit은 차단되며 저장량은 변하지 않는다
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > 복원된 현재 membership 회수는 과거 bytes를 변경하지 않고 조회를 차단한다
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > 복원 뒤 source internal_report 회수는 고정 manifest·원본 bytes를 보존하고 네 형식의 full 조회를 제한한다
+error: relation "enterprise_review_export_receipts" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > 복원 후 다른 조직·data mode reader는 원래 파일이나 고정 값을 반환하지 않는다
+Error: Failed query: select r.*,a.mime_type,a.artifact_base64,a.byte_length,a.content_hash artifact_hash from enterprise_review_export_receipts r left join enterprise_review_export_artifacts a on a.receipt_id=r.id and a.organization_id=r.organization_id and a.data_mode=r.data_mode where r.organization_id=$1 and r.data_mode=$2 and r.id=$3
+params: 00000000-0000-4000-8000-000000000202,demo,d78cb77f-324c-4f2d-94dc-546246c8cf44
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleEnterpriseReviewExportRepository.read src/infrastructure/db/repositories/enterprise-review-export-repository.ts:91:20
+     89|   }
+     90|   private async read(query: ReturnType<typeof sql>): Promise<StoredEnt…
+     91|     const result = await this.database.execute(query),
+       |                    ^
+     92|       row = result.rows[0] as Record<string, unknown> | undefined
+     93|     if (!row) return null
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: relation "enterprise_review_export_receipts" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 132, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '90', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: 'select r.*,a.mime_type,a.artifact_base64,a.byte_length,a.content_hash artifact_hash from enterprise_review_export_receipts r left join enterprise_review_export_artifacts a on a.receipt_id=r.id and a.organization_id=r.organization_id and a.data_mode=r.data_mode where r.organization_id=$1 and r.data_mode=$2 and r.id=$3', params: [ '00000000-0000-4000-8000-000000000202', 'demo', 'd78cb77f-324c-4f2d-94dc-546246c8cf44' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > 추가 자원·계약 가족은 복원 후 실제 strict repository에서도 같은 개정·해시로 읽힌다
+Error: Failed query: select * from enterprise_resource_pool_revisions where id=$1 and organization_id=$2 and data_mode=$3
+params: 584c3064-82e9-4df9-9583-df29c68b884b,00000000-0000-4000-8000-000000000201,demo
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleEnterpriseResourceRepository.getRevision src/infrastructure/db/repositories/enterprise-resource-repository.ts:71:18
+     69|   }
+     70|   async getRevision(scope: EnterpriseScope, id: string): Promise<Resou…
+     71|     const rows = await this.database.execute(
+       |                  ^
+     72|       sql`select * from enterprise_resource_pool_revisions where id=${…
+     73|     )
+ ❯ test/integration/db/enterprise/v5-reader-writer-restore.test.ts:146:7
+
+Caused by: error: relation "enterprise_resource_pool_revisions" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 133, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '15', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: 'select * from enterprise_resource_pool_revisions where id=$1 and organization_id=$2 and data_mode=$3', params: [ '584c3064-82e9-4df9-9583-df29c68b884b', '00000000-0000-4000-8000-000000000201', 'demo' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+AssertionError: 일반 strict reader가 거부한 enterprise_resource_pool_revisions payload를 실제 restoreBackup이 수용했다.: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts:105:13
+    103|             accepted,
+    104|             '일반 strict reader가 거부한 ' + table + ' payload를 실제 restoreBa…
+    105|           ).toBe(false)
+       |             ^
+    106|         } finally {
+    107|           await setPayload(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+AssertionError: 일반 strict reader가 거부한 enterprise_commercial_contract_revisions payload를 실제 restoreBackup이 수용했다.: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts:105:13
+    103|             accepted,
+    104|             '일반 strict reader가 거부한 ' + table + ' payload를 실제 restoreBa…
+    105|           ).toBe(false)
+       |             ^
+    106|         } finally {
+    107|           await setPayload(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+AssertionError: 일반 strict reader가 거부한 enterprise_portfolio_evaluations payload를 실제 restoreBackup이 수용했다.: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts:105:13
+    103|             accepted,
+    104|             '일반 strict reader가 거부한 ' + table + ' payload를 실제 restoreBa…
+    105|           ).toBe(false)
+       |             ^
+    106|         } finally {
+    107|           await setPayload(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  15 failed | 3 passed (18)
+   Start at  11:49:04
+   Duration  29.21s (tests 86%, transform 9%, import 6%)
+

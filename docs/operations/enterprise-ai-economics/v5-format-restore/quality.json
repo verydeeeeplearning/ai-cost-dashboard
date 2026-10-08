@@ -1,0 +1,132 @@
+{
+  "base": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+  "boundary": "V5 owning plus selected existing regression; no full test/coverage/lint/build/db check rerun",
+  "checks": [
+    {
+      "name": "owning",
+      "command": "pnpm exec vitest run test/integration/db/enterprise/v5-format-reader-matrix.test.ts test/integration/db/enterprise/v5-reader-writer-restore.test.ts test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts test/integration/infrastructure/v5-legacy-reader-matrix.test.ts --reporter=default --reporter=json --outputFile=C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore/docs/operations/enterprise-ai-economics/v5-format-restore/owning-results.json.raw",
+      "startUtc": "2026-10-08T02:54:48.276Z",
+      "endUtc": "2026-10-08T02:55:29.607Z",
+      "exit": 1,
+      "error": null,
+      "log": "owning.log.raw",
+      "logHash": "c3203d54d3a5794b0007e650e16f3a525290b09f959519bb5c681e4918e5a936"
+    },
+    {
+      "name": "selected-regression",
+      "command": "pnpm exec vitest run test/integration/infrastructure/enterprise-legacy-baseline.test.ts test/integration/infrastructure/url-share-state-codec.test.ts test/integration/application/platform/billing-actuals.test.ts test/integration/db/enterprise/backup-restore.test.ts test/integration/db/enterprise/review-export-storage.test.ts test/integration/db/tca-evaluation-repository.test.ts test/unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts test/unit/infrastructure/persistence/tca-archive-integrity.test.ts test/integration/db/enterprise/investment-portfolios.test.ts test/integration/db/enterprise/unit-of-work-extensions.test.ts test/integration/http/enterprise/review-shares-api.test.ts test/integration/db/enterprise/observation-economic-evaluation.test.ts --reporter=default --reporter=json --outputFile=C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore/docs/operations/enterprise-ai-economics/v5-format-restore/selected-regression-results.json.raw",
+      "startUtc": "2026-10-08T02:55:29.611Z",
+      "endUtc": "2026-10-08T02:56:40.074Z",
+      "exit": 0,
+      "error": null,
+      "log": "selected-regression.log.raw",
+      "logHash": "e8a24516760e3b74095f69e7c4b55b963ff676814525a9cebca22a5c5b4046fe"
+    },
+    {
+      "name": "typecheck",
+      "command": "pnpm typecheck",
+      "startUtc": "2026-10-08T02:56:40.078Z",
+      "endUtc": "2026-10-08T02:56:49.329Z",
+      "exit": 0,
+      "error": null,
+      "log": "typecheck.log.raw",
+      "logHash": "daa5c4ffde570fad2458a88f77c118fadd9994a7c28fcdeecd443e5685d9bbb6"
+    },
+    {
+      "name": "scoped-lint",
+      "command": "pnpm exec eslint test/support/v5-fixed-format-fixture.ts test/support/v5-investment-family-fixture.ts test/integration/db/enterprise/v5-format-reader-matrix.test.ts test/integration/db/enterprise/v5-reader-writer-restore.test.ts test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts test/integration/infrastructure/v5-legacy-reader-matrix.test.ts --max-warnings 0",
+      "startUtc": "2026-10-08T02:56:49.332Z",
+      "endUtc": "2026-10-08T02:56:56.091Z",
+      "exit": 1,
+      "error": null,
+      "log": "scoped-lint.log.raw",
+      "logHash": "db876ff2c793d57cc5019385ef08fa2fe994254677c3650651fd82a184867fef"
+    },
+    {
+      "name": "format",
+      "command": "pnpm exec prettier --check test/support/v5-fixed-format-fixture.ts test/support/v5-investment-family-fixture.ts test/integration/db/enterprise/v5-format-reader-matrix.test.ts test/integration/db/enterprise/v5-reader-writer-restore.test.ts test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts test/integration/infrastructure/v5-legacy-reader-matrix.test.ts",
+      "startUtc": "2026-10-08T02:56:56.094Z",
+      "endUtc": "2026-10-08T02:56:56.926Z",
+      "exit": 0,
+      "error": null,
+      "log": "format.log.raw",
+      "logHash": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "name": "architecture",
+      "command": "pnpm lint:arch",
+      "startUtc": "2026-10-08T02:56:56.930Z",
+      "endUtc": "2026-10-08T02:57:03.862Z",
+      "exit": 0,
+      "error": null,
+      "log": "architecture.log.raw",
+      "logHash": "8cab0cb96ab1b6e12d301ca213ccc0c7d8b1083e06b1bb8107ce6bc681edab93"
+    },
+    {
+      "name": "owning-final",
+      "command": "pnpm exec vitest run test/integration/db/enterprise/v5-format-reader-matrix.test.ts test/integration/db/enterprise/v5-reader-writer-restore.test.ts test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts test/integration/infrastructure/v5-legacy-reader-matrix.test.ts --reporter=default --reporter=json --outputFile=docs/operations/enterprise-ai-economics/v5-format-restore/owning-final-results.json.raw",
+      "exit": 1,
+      "startUtc": "2026-10-08T03:00:53.158Z",
+      "endUtc": "2026-10-08T03:01:37.979Z",
+      "log": "owning-final.log.raw",
+      "logHash": "6b038b47beade40fa24fa853dac59625fff8a83b2143e25da07b624fe628b3fa"
+    },
+    {
+      "name": "typecheck-final",
+      "command": "pnpm typecheck",
+      "exit": 0,
+      "startUtc": "2026-10-08T03:01:37.983Z",
+      "endUtc": "2026-10-08T03:01:45.559Z",
+      "log": "typecheck-final.log.raw",
+      "logHash": "daa5c4ffde570fad2458a88f77c118fadd9994a7c28fcdeecd443e5685d9bbb6"
+    },
+    {
+      "name": "scoped-lint-final",
+      "command": "pnpm exec eslint test/support/v5-fixed-format-fixture.ts test/support/v5-investment-family-fixture.ts test/integration/db/enterprise/v5-format-reader-matrix.test.ts test/integration/db/enterprise/v5-reader-writer-restore.test.ts test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts test/integration/infrastructure/v5-legacy-reader-matrix.test.ts --max-warnings 0",
+      "exit": 0,
+      "startUtc": "2026-10-08T03:01:45.563Z",
+      "endUtc": "2026-10-08T03:01:49.050Z",
+      "log": "scoped-lint-final.log.raw",
+      "logHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "format-final",
+      "command": "pnpm exec prettier --check test/support/v5-fixed-format-fixture.ts test/support/v5-investment-family-fixture.ts test/integration/db/enterprise/v5-format-reader-matrix.test.ts test/integration/db/enterprise/v5-reader-writer-restore.test.ts test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts test/integration/infrastructure/v5-legacy-reader-matrix.test.ts docs/operations/enterprise-ai-economics/v5-format-restore/verify.mjs",
+      "exit": 0,
+      "startUtc": "2026-10-08T03:01:49.053Z",
+      "endUtc": "2026-10-08T03:01:49.780Z",
+      "log": "format-final.log.raw",
+      "logHash": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    }
+  ],
+  "sources": [
+    {
+      "path": "test/support/v5-fixed-format-fixture.ts",
+      "sha256": "4995aa6de4ad0449fc2e46b040970183053463f632d76ed441eead3e42a6fd11"
+    },
+    {
+      "path": "test/support/v5-investment-family-fixture.ts",
+      "sha256": "206c07fa75d8df1c8e67ddd89c69b6db1c741807a12f2fc167fba246fe0b8e0d"
+    },
+    {
+      "path": "test/integration/db/enterprise/v5-format-reader-matrix.test.ts",
+      "sha256": "55c866c35ea8c62deacec92f33f3f55958a068c4ed41be138249cbe4d7940838"
+    },
+    {
+      "path": "test/integration/db/enterprise/v5-reader-writer-restore.test.ts",
+      "sha256": "4787a1ee51097677e26040da46121fb66abe30fbe6f00cc8f1dcb619a8a2ed71"
+    },
+    {
+      "path": "test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts",
+      "sha256": "e45ce212fa3bcc2d4a5dad905224d2712e6427aec2955cfad5a41ef2bc3d4473"
+    },
+    {
+      "path": "test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts",
+      "sha256": "33a355c60e9d0a6e33c34acb79526880592de1ab812b7dff819566f81a506134"
+    },
+    {
+      "path": "test/integration/infrastructure/v5-legacy-reader-matrix.test.ts",
+      "sha256": "3ce419947cda4a77dad9e694734be3a403673f9edeb24f2af5ed700333d345f5"
+    }
+  ]
+}
