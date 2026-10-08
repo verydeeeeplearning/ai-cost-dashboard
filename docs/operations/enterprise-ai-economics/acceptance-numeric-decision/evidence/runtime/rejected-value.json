@@ -1,0 +1,243 @@
+{
+  "claim": {
+    "recordKind": "value_claim",
+    "revision": {
+      "recordKind": "value_claim",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "currency": "KRW",
+      "recognitionBasis": "period_cost",
+      "scopeKey": "tca",
+      "kind": "cash_saving",
+      "amount": "60000000",
+      "effectKey": "cross-effect",
+      "duplicateResolution": "representative",
+      "state": "draft",
+      "evidenceRevisionIds": [
+        "00000000-0000-4000-8000-000000002107"
+      ],
+      "adjustments": [],
+      "syntheticDependency": true,
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "d36cde48-d84f-449f-8cd9-d7f887f0320a",
+      "entityId": "89ecdffd-d888-436b-8f84-e96ce4edc42a",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "372c289aeaa2916ec5397fc25b3923af84a95a3e898e298f81ec4595725eaa7a",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-11-01T00:00:00.000Z"
+    },
+    "generation": 1,
+    "sourceMode": "synthetic"
+  },
+  "rejected": {
+    "recordKind": "value_claim",
+    "revision": {
+      "recordKind": "value_claim",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "currency": "KRW",
+      "recognitionBasis": "period_cost",
+      "scopeKey": "tca",
+      "kind": "cash_saving",
+      "amount": "60000000",
+      "effectKey": "cross-effect",
+      "duplicateResolution": "representative",
+      "state": "rejected",
+      "evidenceRevisionIds": [
+        "00000000-0000-4000-8000-000000002107"
+      ],
+      "adjustments": [],
+      "syntheticDependency": true,
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "99556a7f-cf28-4fe8-aa0b-0aaebd45969b",
+      "entityId": "89ecdffd-d888-436b-8f84-e96ce4edc42a",
+      "revisionNo": 2,
+      "parentRevisionId": "d36cde48-d84f-449f-8cd9-d7f887f0320a",
+      "schemaVersion": 1,
+      "payloadHash": "5b4d5bcb8e01f97bc8cd51a94db2063b91ee9ad27cfe6fdd8e942cfacc43d8fb",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-11-01T00:00:00.000Z"
+    },
+    "generation": 2,
+    "sourceMode": "synthetic"
+  },
+  "fixed": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "recordKind": "economic_evaluation",
+    "id": "0e059edf-e38e-46af-b922-71ad2ce00050",
+    "entityId": "10adff47-0d4d-45f8-8e51-766bb4a4c528",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "payloadHash": "68cd595ca1e051840228158373f39dddd2af3a88ae5d9d12b160ce1757c1a439",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "createdAt": "2026-11-01T00:00:00.000Z",
+    "serviceId": "00000000-0000-4000-8000-000000001001",
+    "document": {
+      "format": "ai-cost-dashboard/economic-evaluation",
+      "version": 1,
+      "engineVersion": "enterprise-economic-1.0.0",
+      "policyVersion": "scope-value-1",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "currency": "KRW",
+      "syntheticDependency": true,
+      "inputHash": "030041eee61c668bc891fde6611a50364ab70c5a780a2e53a3e7ce350f858964",
+      "resultHash": "875b21980eb96679329eae13a0c366f17fb84a8fe2a95201ece3e38ea95d560c",
+      "manifest": {
+        "costLedgerRevisionId": "00000000-0000-4000-8000-000000000004",
+        "costLedgerHash": "221b1942b8f488fc3296761c687e3f5efe77b5ae3cdb53fdcb381e5b1e278f09",
+        "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+        "boundaryHash": "ea84bda362e6a6cc8719e2cfa3adac0a6ed027677b3295040c6a65ae32285e72",
+        "outcomeDatasetRevisionId": "8b7153ce-0d47-4731-ad9f-a8b3a992dcf1",
+        "outcomeDatasetHash": "f4791dd635906dc70229b88713db4c07fe61fc658c2e8502e586a38a006584e8",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "definitionHash": "3d81797c2afa11d3f3b68f0570b52b93ed31c436c7af2763bc279ab54e1ba14f",
+        "valueRevisions": [
+          {
+            "id": "d36cde48-d84f-449f-8cd9-d7f887f0320a",
+            "payloadHash": "372c289aeaa2916ec5397fc25b3923af84a95a3e898e298f81ec4595725eaa7a"
+          }
+        ],
+        "investmentAssumption": "10000000"
+      },
+      "cost": {
+        "status": "calculated",
+        "amount": "54500000",
+        "knownPartial": null,
+        "reasonCode": null,
+        "missingFields": []
+      },
+      "outcome": {
+        "status": "calculated",
+        "value": "1",
+        "reasonCode": null
+      },
+      "value": {
+        "status": "calculated",
+        "netBenefit": "5500000",
+        "reasonCode": null,
+        "basis": "assumed"
+      },
+      "roi": {
+        "status": "calculated",
+        "ratio": "0.55",
+        "basis": "investment_assumption",
+        "reasonCode": null
+      },
+      "restrictionCodes": [
+        "ROI_INVESTMENT_ASSUMPTION"
+      ]
+    }
+  },
+  "next": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "recordKind": "economic_evaluation",
+    "id": "eca19396-26d4-4790-9d3d-51a90840a757",
+    "entityId": "4d2efd03-52be-4556-85f1-400bc86c810f",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "payloadHash": "bf2666414b2afda543f158fc4e93df812e08746322dfc02e229049a6f011f12a",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "createdAt": "2026-11-01T00:00:00.000Z",
+    "serviceId": "00000000-0000-4000-8000-000000001001",
+    "document": {
+      "format": "ai-cost-dashboard/economic-evaluation",
+      "version": 1,
+      "engineVersion": "enterprise-economic-1.0.0",
+      "policyVersion": "scope-value-1",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "currency": "KRW",
+      "syntheticDependency": true,
+      "inputHash": "b2584170ce15f3e09ab020d54955ad586e4b54165db9a76eeaa500ed721e1d0d",
+      "resultHash": "1604cbbb8218347fda9159a65a504d759a158297cbf2e0a839f647113b911e43",
+      "manifest": {
+        "costLedgerRevisionId": "00000000-0000-4000-8000-000000000004",
+        "costLedgerHash": "221b1942b8f488fc3296761c687e3f5efe77b5ae3cdb53fdcb381e5b1e278f09",
+        "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+        "boundaryHash": "ea84bda362e6a6cc8719e2cfa3adac0a6ed027677b3295040c6a65ae32285e72",
+        "outcomeDatasetRevisionId": "8b7153ce-0d47-4731-ad9f-a8b3a992dcf1",
+        "outcomeDatasetHash": "f4791dd635906dc70229b88713db4c07fe61fc658c2e8502e586a38a006584e8",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "definitionHash": "3d81797c2afa11d3f3b68f0570b52b93ed31c436c7af2763bc279ab54e1ba14f",
+        "valueRevisions": [
+          {
+            "id": "99556a7f-cf28-4fe8-aa0b-0aaebd45969b",
+            "payloadHash": "5b4d5bcb8e01f97bc8cd51a94db2063b91ee9ad27cfe6fdd8e942cfacc43d8fb"
+          }
+        ],
+        "investmentAssumption": "10000000"
+      },
+      "cost": {
+        "status": "calculated",
+        "amount": "54500000",
+        "knownPartial": null,
+        "reasonCode": null,
+        "missingFields": []
+      },
+      "outcome": {
+        "status": "calculated",
+        "value": "1",
+        "reasonCode": null
+      },
+      "value": {
+        "status": "unknown",
+        "netBenefit": null,
+        "reasonCode": "VALUE_REJECTED",
+        "basis": null
+      },
+      "roi": {
+        "status": "unknown",
+        "ratio": null,
+        "basis": null,
+        "reasonCode": "VALUE_UNKNOWN"
+      },
+      "restrictionCodes": [
+        "VALUE_REJECTED",
+        "ROI_INVESTMENT_ASSUMPTION"
+      ]
+    }
+  },
+  "before": [
+    {
+      "id": "0e059edf-e38e-46af-b922-71ad2ce00050",
+      "payload_hash": "68cd595ca1e051840228158373f39dddd2af3a88ae5d9d12b160ce1757c1a439",
+      "payload": "{\"id\": \"0e059edf-e38e-46af-b922-71ad2ce00050\", \"dataMode\": \"demo\", \"document\": {\"roi\": {\"basis\": \"investment_assumption\", \"ratio\": \"0.55\", \"status\": \"calculated\", \"reasonCode\": null}, \"cost\": {\"amount\": \"54500000\", \"status\": \"calculated\", \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"value\": {\"basis\": \"assumed\", \"status\": \"calculated\", \"netBenefit\": \"5500000\", \"reasonCode\": null}, \"format\": \"ai-cost-dashboard/economic-evaluation\", \"period\": {\"end\": \"2026-11-01T00:00:00.000Z\", \"start\": \"2026-10-01T00:00:00.000Z\", \"timeZone\": \"UTC\"}, \"outcome\": {\"value\": \"1\", \"status\": \"calculated\", \"reasonCode\": null}, \"version\": 1, \"currency\": \"KRW\", \"dataMode\": \"demo\", \"manifest\": {\"boundaryHash\": \"ea84bda362e6a6cc8719e2cfa3adac0a6ed027677b3295040c6a65ae32285e72\", \"costLedgerHash\": \"221b1942b8f488fc3296761c687e3f5efe77b5ae3cdb53fdcb381e5b1e278f09\", \"definitionHash\": \"3d81797c2afa11d3f3b68f0570b52b93ed31c436c7af2763bc279ab54e1ba14f\", \"valueRevisions\": [{\"id\": \"d36cde48-d84f-449f-8cd9-d7f887f0320a\", \"payloadHash\": \"372c289aeaa2916ec5397fc25b3923af84a95a3e898e298f81ec4595725eaa7a\"}], \"boundaryRevisionId\": \"00000000-0000-4000-8000-000000000003\", \"outcomeDatasetHash\": \"f4791dd635906dc70229b88713db4c07fe61fc658c2e8502e586a38a006584e8\", \"costLedgerRevisionId\": \"00000000-0000-4000-8000-000000000004\", \"definitionRevisionId\": \"00000000-0000-4000-8000-000000001002\", \"investmentAssumption\": \"10000000\", \"outcomeDatasetRevisionId\": \"8b7153ce-0d47-4731-ad9f-a8b3a992dcf1\"}, \"inputHash\": \"030041eee61c668bc891fde6611a50364ab70c5a780a2e53a3e7ce350f858964\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"resultHash\": \"875b21980eb96679329eae13a0c366f17fb84a8fe2a95201ece3e38ea95d560c\", \"engineVersion\": \"enterprise-economic-1.0.0\", \"policyVersion\": \"scope-value-1\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"restrictionCodes\": [\"ROI_INVESTMENT_ASSUMPTION\"], \"syntheticDependency\": true}, \"entityId\": \"10adff47-0d4d-45f8-8e51-766bb4a4c528\", \"createdAt\": \"2026-11-01T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"recordKind\": \"economic_evaluation\", \"revisionNo\": 1, \"payloadHash\": \"68cd595ca1e051840228158373f39dddd2af3a88ae5d9d12b160ce1757c1a439\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"parentRevisionId\": null}"
+    }
+  ],
+  "after": [
+    {
+      "id": "0e059edf-e38e-46af-b922-71ad2ce00050",
+      "payload_hash": "68cd595ca1e051840228158373f39dddd2af3a88ae5d9d12b160ce1757c1a439",
+      "payload": "{\"id\": \"0e059edf-e38e-46af-b922-71ad2ce00050\", \"dataMode\": \"demo\", \"document\": {\"roi\": {\"basis\": \"investment_assumption\", \"ratio\": \"0.55\", \"status\": \"calculated\", \"reasonCode\": null}, \"cost\": {\"amount\": \"54500000\", \"status\": \"calculated\", \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"value\": {\"basis\": \"assumed\", \"status\": \"calculated\", \"netBenefit\": \"5500000\", \"reasonCode\": null}, \"format\": \"ai-cost-dashboard/economic-evaluation\", \"period\": {\"end\": \"2026-11-01T00:00:00.000Z\", \"start\": \"2026-10-01T00:00:00.000Z\", \"timeZone\": \"UTC\"}, \"outcome\": {\"value\": \"1\", \"status\": \"calculated\", \"reasonCode\": null}, \"version\": 1, \"currency\": \"KRW\", \"dataMode\": \"demo\", \"manifest\": {\"boundaryHash\": \"ea84bda362e6a6cc8719e2cfa3adac0a6ed027677b3295040c6a65ae32285e72\", \"costLedgerHash\": \"221b1942b8f488fc3296761c687e3f5efe77b5ae3cdb53fdcb381e5b1e278f09\", \"definitionHash\": \"3d81797c2afa11d3f3b68f0570b52b93ed31c436c7af2763bc279ab54e1ba14f\", \"valueRevisions\": [{\"id\": \"d36cde48-d84f-449f-8cd9-d7f887f0320a\", \"payloadHash\": \"372c289aeaa2916ec5397fc25b3923af84a95a3e898e298f81ec4595725eaa7a\"}], \"boundaryRevisionId\": \"00000000-0000-4000-8000-000000000003\", \"outcomeDatasetHash\": \"f4791dd635906dc70229b88713db4c07fe61fc658c2e8502e586a38a006584e8\", \"costLedgerRevisionId\": \"00000000-0000-4000-8000-000000000004\", \"definitionRevisionId\": \"00000000-0000-4000-8000-000000001002\", \"investmentAssumption\": \"10000000\", \"outcomeDatasetRevisionId\": \"8b7153ce-0d47-4731-ad9f-a8b3a992dcf1\"}, \"inputHash\": \"030041eee61c668bc891fde6611a50364ab70c5a780a2e53a3e7ce350f858964\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"resultHash\": \"875b21980eb96679329eae13a0c366f17fb84a8fe2a95201ece3e38ea95d560c\", \"engineVersion\": \"enterprise-economic-1.0.0\", \"policyVersion\": \"scope-value-1\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"restrictionCodes\": [\"ROI_INVESTMENT_ASSUMPTION\"], \"syntheticDependency\": true}, \"entityId\": \"10adff47-0d4d-45f8-8e51-766bb4a4c528\", \"createdAt\": \"2026-11-01T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"recordKind\": \"economic_evaluation\", \"revisionNo\": 1, \"payloadHash\": \"68cd595ca1e051840228158373f39dddd2af3a88ae5d9d12b160ce1757c1a439\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"parentRevisionId\": null}"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-acceptance-numeric-decision
+> tsc --noEmit
+
+test/integration/http/enterprise/acceptance-decision-lifecycle.test.ts(260,7): error TS2322: Type '{ choices: PortfolioChoice[]; name: string; purpose: string; period: { start: string; end: string; timeZone: string; }; currency: string; baselineRevisionId: null; selectedChoiceIds: string[]; resourcePoolRevisionIds: never[]; constraints: ({ ...; } | ... 1 more ... | { ...; })[]; }' is not assignable to type 'PortfolioFields'.
+  Types of property 'constraints' are incompatible.
+    Type '({ id: `${string}-${string}-${string}-${string}-${string}`; kind: "quality"; choiceId: string; minimumRatio: string; } | { id: `${string}-${string}-${string}-${string}-${string}`; kind: "cash"; period: { start: string; end: string; timeZone: string; }; limit: { ...; }; costScope: "direct_only"; roleId?: undefined; }...' is not assignable to type 'readonly PortfolioConstraint[]'.
+      Type '{ id: `${string}-${string}-${string}-${string}-${string}`; kind: "quality"; choiceId: string; minimumRatio: string; } | { id: `${string}-${string}-${string}-${string}-${string}`; kind: "cash"; period: { start: string; end: string; timeZone: string; }; limit: { ...; }; costScope: "direct_only"; roleId?: undefined; } ...' is not assignable to type 'PortfolioConstraint'.
+        Type '{ id: `${string}-${string}-${string}-${string}-${string}`; kind: "cash"; period: { start: string; end: string; timeZone: string; }; limit: { amount: string; currency: string; }; costScope: "direct_only"; roleId?: undefined; }' is not assignable to type 'PortfolioConstraint'.
+          Type '{ id: `${string}-${string}-${string}-${string}-${string}`; kind: "cash"; period: { start: string; end: string; timeZone: string; }; limit: { amount: string; currency: string; }; costScope: "direct_only"; roleId?: undefined; }' is not assignable to type '{ readonly id: string; readonly kind: "cash"; readonly period: EnterprisePeriod; readonly limit: Money | null; readonly costScope?: "direct_only" | "full_tca" | undefined; }'.
+            Types of property 'limit' are incompatible.
+              Type '{ amount: string; currency: string; }' is missing the following properties from type 'Money': plus, minus, times, dividedBy, and 5 more.
+test/integration/http/enterprise/acceptance-numeric-oracles.test.ts(123,45): error TS2322: Type '{ unit: string; value: string; period: EnterprisePeriod; populationId: string; }' is not assignable to type 'EnterpriseQuantity'.
+  Types of property 'unit' are incompatible.
+    Type 'string' is not assignable to type '"item" | "request" | "token" | "gpu_hour" | "person_minute" | "person_hour"'.
+test/unit/domain/enterprise/acceptance-independent-oracles.test.ts(143,54): error TS2322: Type '"cash"' is not assignable to type 'TcaRecognitionBasis'.
+?덭LIFECYCLE??Command failed with exit code 2.

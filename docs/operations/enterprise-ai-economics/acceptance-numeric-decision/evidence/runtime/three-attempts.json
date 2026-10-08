@@ -1,0 +1,598 @@
+{
+  "ledger": {
+    "boundary": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "7f6c45da-bf0b-413b-bc2f-b80351b565c6",
+      "entityId": "e1ebed60-a26b-413a-bd8e-51c29c9624cb",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "edc458b6503b4fd04d181c7f1885b436582a901edd4f6735bb4d8d23fc6ad669",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "target": {
+        "type": "service",
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "serviceRevisionId": "5c7ba6d1-1b7b-4520-95b4-e8b3a356e61d"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "reportingCurrency": "KRW",
+      "recognitionBasis": "period_cost",
+      "taxonomyVersion": "tca-taxonomy/1",
+      "taxPolicy": "reported",
+      "fxPolicyRevisionId": null,
+      "allocationPolicyRevisionId": null,
+      "categoryScope": [
+        {
+          "categoryId": "model_api",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "ai_seats",
+          "status": "not_applicable",
+          "reason": "독립 합성 API 좁은 비용 경계의 명시적 제외",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "compute",
+          "status": "not_applicable",
+          "reason": "독립 합성 API 좁은 비용 경계의 명시적 제외",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "facility_energy",
+          "status": "not_applicable",
+          "reason": "독립 합성 API 좁은 비용 경계의 명시적 제외",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "data_search",
+          "status": "not_applicable",
+          "reason": "독립 합성 API 좁은 비용 경계의 명시적 제외",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "platform",
+          "status": "not_applicable",
+          "reason": "독립 합성 API 좁은 비용 경계의 명시적 제외",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "personnel",
+          "status": "not_applicable",
+          "reason": "독립 합성 API 좁은 비용 경계의 명시적 제외",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "security_controls",
+          "status": "not_applicable",
+          "reason": "독립 합성 API 좁은 비용 경계의 명시적 제외",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "model_development",
+          "status": "not_applicable",
+          "reason": "독립 합성 API 좁은 비용 경계의 명시적 제외",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "change_management",
+          "status": "not_applicable",
+          "reason": "독립 합성 API 좁은 비용 경계의 명시적 제외",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "maintenance_support",
+          "status": "not_applicable",
+          "reason": "독립 합성 API 좁은 비용 경계의 명시적 제외",
+          "ownerRole": "검토 담당"
+        }
+      ],
+      "expectedInputs": [
+        {
+          "key": "attempt-0",
+          "categoryId": "model_api",
+          "required": true
+        },
+        {
+          "key": "attempt-1",
+          "categoryId": "model_api",
+          "required": true
+        },
+        {
+          "key": "attempt-2",
+          "categoryId": "model_api",
+          "required": true
+        }
+      ]
+    },
+    "ledger": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "b017a58e-a56c-45ab-ac57-b411f1d56aa0",
+      "entityId": "3502a091-41a0-4212-befb-a08f122a1db1",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "c37b6f8d80c5f6e5a15e8624281aa49537cb947e6a26a5d89051c5c14c672c49",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "boundaryRevisionId": "7f6c45da-bf0b-413b-bc2f-b80351b565c6",
+      "lines": [
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "a98e87a6-c6e9-42d9-bbd9-5b4b811a6136",
+          "entityId": "86a3f66a-4cc1-48f3-b99b-555c25f55e91",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "23ac8cf415b7739deed715b97d71f894010740ff11f6b679ee9c9b0110e66ac7",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "boundaryRevisionId": "7f6c45da-bf0b-413b-bc2f-b80351b565c6",
+          "economicEventId": "a53ac8a7-efbc-4f61-90a5-e2b83abbc8df",
+          "sourceLineKey": "attempt-0",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [],
+          "origin": "manual_assumption",
+          "provenance": {
+            "sourceKind": "synthetic_fixture",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "100",
+              "currency": "KRW"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": "2026-10-01T00:00:00Z",
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "검토 담당",
+          "taxRecoverable": null,
+          "evidence": [
+            {
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "scope": "organization",
+              "dataType": "synthetic_fixture",
+              "revisionId": "00000000-0000-4000-8000-000000002107",
+              "applicabilityRevisionId": "059e260e-3a66-48f8-9016-214c8fd092f3"
+            }
+          ],
+          "assumptions": [
+            "합성 시연 값"
+          ]
+        },
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "185bec54-a957-4259-b544-5ea1845db0a9",
+          "entityId": "35562d39-8691-47b6-a635-0ddc5c6bf61c",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "e1d2e11785f1ffe7a79e9926858c205ff11d76b4968300e191faea7e6e22dde5",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "boundaryRevisionId": "7f6c45da-bf0b-413b-bc2f-b80351b565c6",
+          "economicEventId": "beb93724-6a5f-4239-aeea-0c5b4e543a2d",
+          "sourceLineKey": "attempt-1",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [],
+          "origin": "manual_assumption",
+          "provenance": {
+            "sourceKind": "synthetic_fixture",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "100",
+              "currency": "KRW"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": "2026-10-01T00:00:00Z",
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "검토 담당",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "합성 시연 값"
+          ]
+        },
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "735dbb5d-7584-4a4e-b647-7bad9d1be34e",
+          "entityId": "0eb3d33c-390f-4064-b3c3-9c94ad776dc5",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "a22b845a3007ea1dd6653a5df3722b43af0ffc7715224f36420c425e8c86e954",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "boundaryRevisionId": "7f6c45da-bf0b-413b-bc2f-b80351b565c6",
+          "economicEventId": "52696228-68aa-435d-871a-df4f512054b7",
+          "sourceLineKey": "attempt-2",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [],
+          "origin": "manual_assumption",
+          "provenance": {
+            "sourceKind": "synthetic_fixture",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "100",
+              "currency": "KRW"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": "2026-10-01T00:00:00Z",
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "검토 담당",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "합성 시연 값"
+          ]
+        }
+      ]
+    }
+  },
+  "dataset": {
+    "revision": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "efe4fe27-12b2-4cb0-9ddf-133887649c38",
+      "entityId": "675bd7bc-6f7b-4d8b-8568-5a84d5df6cdd",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "1d1843334008b95ab3b5bda2863a4021acddc95ed832670f6ea1f12990f986d8",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+      "sourceImportId": "4a7c6103-46c1-47cd-8e51-1251fab76020",
+      "sourceHash": "5c11e68d015ebf78a4d17c2eda130cced833c7edb688a5ea5b02eccee63ddd31",
+      "mappingRevisionId": "144818df-12f1-4d5b-9046-f8c1a917675e",
+      "measurementKind": "outcome",
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "populationId": "cohort-1",
+      "unit": "item",
+      "cohort": {
+        "cohortId": "cohort-1",
+        "basis": "cohort_complete",
+        "closed": true,
+        "observedUntil": "2026-11-01T00:00:00.000Z",
+        "expectedPopulationCount": "1"
+      },
+      "datumBasis": "assumed",
+      "provenance": {
+        "sourceKind": "synthetic_fixture",
+        "syntheticDependency": true
+      },
+      "supersedesRevisionId": null,
+      "completeness": {
+        "kind": "complete"
+      },
+      "records": [
+        {
+          "sourceRecordKey": "numeric-attempt-0",
+          "serviceId": "00000000-0000-4000-8000-000000001001",
+          "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+          "populationId": "cohort-1",
+          "period": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "occurredAt": "2026-10-31T00:00:00.000Z",
+          "kind": "outcome",
+          "evaluationStage": "joint_quality_slo",
+          "outcomeId": "one-outcome",
+          "attemptNo": 1,
+          "status": "accepted",
+          "qualityPassed": true,
+          "sloPassed": true,
+          "jointBasis": "direct_joint",
+          "acceptedDraft": false
+        },
+        {
+          "sourceRecordKey": "numeric-attempt-1",
+          "serviceId": "00000000-0000-4000-8000-000000001001",
+          "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+          "populationId": "cohort-1",
+          "period": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "occurredAt": "2026-10-31T00:00:00.000Z",
+          "kind": "outcome",
+          "evaluationStage": "joint_quality_slo",
+          "outcomeId": "one-outcome",
+          "attemptNo": 2,
+          "status": "accepted",
+          "qualityPassed": true,
+          "sloPassed": true,
+          "jointBasis": "direct_joint",
+          "acceptedDraft": false
+        },
+        {
+          "sourceRecordKey": "numeric-attempt-2",
+          "serviceId": "00000000-0000-4000-8000-000000001001",
+          "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+          "populationId": "cohort-1",
+          "period": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "occurredAt": "2026-10-31T00:00:00.000Z",
+          "kind": "outcome",
+          "evaluationStage": "joint_quality_slo",
+          "outcomeId": "one-outcome",
+          "attemptNo": 3,
+          "status": "accepted",
+          "qualityPassed": true,
+          "sloPassed": true,
+          "jointBasis": "direct_joint",
+          "acceptedDraft": false
+        }
+      ]
+    },
+    "generation": 1,
+    "syntheticDependency": true
+  },
+  "run": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "recordKind": "economic_evaluation",
+    "id": "734463ce-13fa-4f38-ace3-d1ed0f39561d",
+    "entityId": "e4b3ccb5-932e-42a3-bde2-79bda2bc2bb6",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "payloadHash": "977a1cbd85f4e3ec3722ef43c42b37220745462062dce64fbe36f2e9c2969ea1",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "createdAt": "2026-11-01T00:00:00.000Z",
+    "serviceId": "00000000-0000-4000-8000-000000001001",
+    "document": {
+      "format": "ai-cost-dashboard/economic-evaluation",
+      "version": 1,
+      "engineVersion": "enterprise-economic-1.0.0",
+      "policyVersion": "scope-value-1",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "currency": "KRW",
+      "syntheticDependency": true,
+      "inputHash": "f6a290fceccdcdac1e5a85a1bbf13265e6afcfc07ebc8b7fe730226a7f4f640a",
+      "resultHash": "42a4670c4a75f66ce26d8e7c403d1be27b9220ed9b6ccb5cdc0962b04723eff6",
+      "manifest": {
+        "costLedgerRevisionId": "b017a58e-a56c-45ab-ac57-b411f1d56aa0",
+        "costLedgerHash": "c37b6f8d80c5f6e5a15e8624281aa49537cb947e6a26a5d89051c5c14c672c49",
+        "boundaryRevisionId": "7f6c45da-bf0b-413b-bc2f-b80351b565c6",
+        "boundaryHash": "edc458b6503b4fd04d181c7f1885b436582a901edd4f6735bb4d8d23fc6ad669",
+        "outcomeDatasetRevisionId": "efe4fe27-12b2-4cb0-9ddf-133887649c38",
+        "outcomeDatasetHash": "1d1843334008b95ab3b5bda2863a4021acddc95ed832670f6ea1f12990f986d8",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "definitionHash": "3d81797c2afa11d3f3b68f0570b52b93ed31c436c7af2763bc279ab54e1ba14f",
+        "valueRevisions": [],
+        "investmentAssumption": "1000"
+      },
+      "cost": {
+        "status": "calculated",
+        "amount": "300",
+        "knownPartial": null,
+        "reasonCode": null,
+        "missingFields": []
+      },
+      "outcome": {
+        "status": "calculated",
+        "value": "1",
+        "reasonCode": null
+      },
+      "value": {
+        "status": "unknown",
+        "netBenefit": null,
+        "reasonCode": "VALUE_MISSING",
+        "basis": null
+      },
+      "roi": {
+        "status": "unknown",
+        "ratio": null,
+        "basis": null,
+        "reasonCode": "VALUE_UNKNOWN"
+      },
+      "restrictionCodes": [
+        "VALUE_MISSING",
+        "ROI_INVESTMENT_ASSUMPTION"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "payload": {
+        "id": "efe4fe27-12b2-4cb0-9ddf-133887649c38",
+        "unit": "item",
+        "cohort": {
+          "basis": "cohort_complete",
+          "closed": true,
+          "cohortId": "cohort-1",
+          "observedUntil": "2026-11-01T00:00:00.000Z",
+          "expectedPopulationCount": "1"
+        },
+        "period": {
+          "end": "2026-11-01T00:00:00.000Z",
+          "start": "2026-10-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "records": [
+          {
+            "kind": "outcome",
+            "period": {
+              "end": "2026-11-01T00:00:00.000Z",
+              "start": "2026-10-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "status": "accepted",
+            "attemptNo": 1,
+            "outcomeId": "one-outcome",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "sloPassed": true,
+            "jointBasis": "direct_joint",
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "populationId": "cohort-1",
+            "acceptedDraft": false,
+            "qualityPassed": true,
+            "evaluationStage": "joint_quality_slo",
+            "sourceRecordKey": "numeric-attempt-0",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002"
+          },
+          {
+            "kind": "outcome",
+            "period": {
+              "end": "2026-11-01T00:00:00.000Z",
+              "start": "2026-10-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "status": "accepted",
+            "attemptNo": 2,
+            "outcomeId": "one-outcome",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "sloPassed": true,
+            "jointBasis": "direct_joint",
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "populationId": "cohort-1",
+            "acceptedDraft": false,
+            "qualityPassed": true,
+            "evaluationStage": "joint_quality_slo",
+            "sourceRecordKey": "numeric-attempt-1",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002"
+          },
+          {
+            "kind": "outcome",
+            "period": {
+              "end": "2026-11-01T00:00:00.000Z",
+              "start": "2026-10-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "status": "accepted",
+            "attemptNo": 3,
+            "outcomeId": "one-outcome",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "sloPassed": true,
+            "jointBasis": "direct_joint",
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "populationId": "cohort-1",
+            "acceptedDraft": false,
+            "qualityPassed": true,
+            "evaluationStage": "joint_quality_slo",
+            "sourceRecordKey": "numeric-attempt-2",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002"
+          }
+        ],
+        "dataMode": "demo",
+        "entityId": "675bd7bc-6f7b-4d8b-8568-5a84d5df6cdd",
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "datumBasis": "assumed",
+        "provenance": {
+          "sourceKind": "synthetic_fixture",
+          "syntheticDependency": true
+        },
+        "revisionNo": 1,
+        "sourceHash": "5c11e68d015ebf78a4d17c2eda130cced833c7edb688a5ea5b02eccee63ddd31",
+        "payloadHash": "1d1843334008b95ab3b5bda2863a4021acddc95ed832670f6ea1f12990f986d8",
+        "completeness": {
+          "kind": "complete"
+        },
+        "populationId": "cohort-1",
+        "schemaVersion": 1,
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "sourceImportId": "4a7c6103-46c1-47cd-8e51-1251fab76020",
+        "measurementKind": "outcome",
+        "parentRevisionId": null,
+        "mappingRevisionId": "144818df-12f1-4d5b-9046-f8c1a917675e",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "supersedesRevisionId": null
+      }
+    }
+  ]
+}

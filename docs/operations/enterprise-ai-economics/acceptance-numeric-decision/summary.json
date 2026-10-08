@@ -1,0 +1,38 @@
+{
+  "baseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "branch": "codex/windows-enterprise-acceptance-numeric-decision",
+  "criteria": 36,
+  "groups": {
+    "V3": 22,
+    "V4": 14
+  },
+  "status_counts": {
+    "UNRUN": 2,
+    "PARTIAL": 19,
+    "PASS": 15
+  },
+  "unique_owned_tests": 22,
+  "product_source_changes": 0,
+  "customer_data": "mock / fixed synthetic",
+  "real_adapters": [
+    "HTTP",
+    "UoW",
+    "typed repositories",
+    "PGlite",
+    "registered audit",
+    "idempotency"
+  ],
+  "external_calls": false,
+  "confirmed_product_failures": [],
+  "observed_limitations": [
+    "cash/human constraint reasonCode is null; original oracle does not require a non-null code.",
+    "Absent baseline returns generic HTTP422 without explicit comparison-undetermined/next-input body.",
+    "Legacy golden and raw p99/GB-GiB seams need further owning verification."
+  ],
+  "dependencies": [
+    "V11/V14 billing facade + browser",
+    "fixed-decision review target + explicit new-review-needed state",
+    "same paid-source allocation link deduplication",
+    "complete synthetic CSV import lineage"
+  ]
+}

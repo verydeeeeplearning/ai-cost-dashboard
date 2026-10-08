@@ -1,0 +1,60 @@
+{
+  "baseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "commands": {
+    "owning": {
+      "status": "PASS",
+      "unique_tests": 22,
+      "files": 6,
+      "command": "pnpm exec vitest run <six listed owned files> --reporter=json --outputFile=<owned path>",
+      "native_reports": [
+        "evidence/owning-final.json (five unchanged files)",
+        "evidence/owning-reason-corrected.json (lifecycle file)"
+      ]
+    },
+    "typecheck": {
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "pnpm typecheck",
+      "log": "evidence/type-reason-corrected.log"
+    },
+    "scoped_lint": {
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "pnpm exec eslint test/support/enterprise-acceptance/*.ts test/unit/domain/enterprise/acceptance-independent-oracles.test.ts test/integration/http/enterprise/acceptance-*.test.ts --max-warnings=0",
+      "log": "evidence/lint-reason-corrected.log"
+    },
+    "scoped_format": {
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "pnpm exec prettier --check <owned fixtures/tests>",
+      "log": "evidence/format-final.log"
+    },
+    "arch": {
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "pnpm lint:arch",
+      "modules": 1544,
+      "dependencies": 7777,
+      "log": "evidence/arch-final.log"
+    },
+    "graft_map": {
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "pnpm graft:map",
+      "files": 2269,
+      "log": "evidence/graft-map.log"
+    },
+    "full_coverage_build_browser_customer": {
+      "status": "UNRUN",
+      "reason": "Parent owns integration coverage/browser and real customer integrations are deferred."
+    }
+  },
+  "owning_files": [
+    "test/integration/http/enterprise/acceptance-decision-lifecycle.test.ts",
+    "test/integration/http/enterprise/acceptance-numeric-oracles.test.ts",
+    "test/integration/http/enterprise/acceptance-observation-followup.test.ts",
+    "test/integration/http/enterprise/acceptance-resource-contract.test.ts",
+    "test/integration/http/enterprise/acceptance-service-cases.test.ts",
+    "test/unit/domain/enterprise/acceptance-independent-oracles.test.ts"
+  ]
+}

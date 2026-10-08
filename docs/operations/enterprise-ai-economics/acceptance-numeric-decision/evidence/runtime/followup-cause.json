@@ -1,0 +1,123 @@
+{
+  "manual": {
+    "recordKind": "review_condition",
+    "revision": {
+      "recordKind": "review_condition",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "targetRevisionId": "86c03720-6376-40b7-909b-76984094f87f",
+      "condition": {
+        "kind": "manual"
+      },
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "61a4524a-0702-4be0-a8a2-e79fa3869a55",
+      "entityId": "7a0aace9-fac4-46d4-bf40-fc4a2782c9ea",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "d66e797142d2bf72ffaf027c1ee070bc4d90b7aa8171de086a9c436b15dc00bd",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-11-01T00:00:00.000Z"
+    },
+    "generation": 1,
+    "sourceMode": "synthetic"
+  },
+  "future": {
+    "recordKind": "review_condition",
+    "revision": {
+      "recordKind": "review_condition",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "targetRevisionId": "86c03720-6376-40b7-909b-76984094f87f",
+      "condition": {
+        "kind": "deadline",
+        "dueAt": "2026-11-02T00:00:00Z"
+      },
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "0f4561fc-95c8-4fda-891d-6c0ea8b3cbc6",
+      "entityId": "c48c8a8f-af35-4623-a6ca-dba10f36daa0",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "a0117b574f12c06d5ee516c70e52f96e6bc860fc4fcace1496fc6501acb33bd0",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-11-01T00:00:00.000Z"
+    },
+    "generation": 1,
+    "sourceMode": "synthetic"
+  },
+  "first": {
+    "recordKind": "review_signal",
+    "revision": {
+      "recordKind": "review_signal",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "conditionRevisionId": "61a4524a-0702-4be0-a8a2-e79fa3869a55",
+      "targetRevisionId": "86c03720-6376-40b7-909b-76984094f87f",
+      "causeKey": "numeric-decision-same-cause",
+      "state": "open",
+      "newEvaluationRunId": null,
+      "syntheticDependency": true,
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "045d4997-ee14-4837-9e06-eca195369dd1",
+      "entityId": "cc852385-ed4a-4afb-ac31-7c14b22f8edd",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "64e17c164b4e1d53045103d9f59c1956586cb17b7dc509f9b2609e03b89862ca",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-11-01T00:00:00.000Z"
+    },
+    "generation": 1,
+    "sourceMode": "synthetic"
+  },
+  "repeat": {
+    "recordKind": "review_signal",
+    "revision": {
+      "recordKind": "review_signal",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "conditionRevisionId": "61a4524a-0702-4be0-a8a2-e79fa3869a55",
+      "targetRevisionId": "86c03720-6376-40b7-909b-76984094f87f",
+      "causeKey": "numeric-decision-same-cause",
+      "state": "open",
+      "newEvaluationRunId": null,
+      "syntheticDependency": true,
+      "id": "045d4997-ee14-4837-9e06-eca195369dd1",
+      "entityId": "cc852385-ed4a-4afb-ac31-7c14b22f8edd",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "64e17c164b4e1d53045103d9f59c1956586cb17b7dc509f9b2609e03b89862ca",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    },
+    "generation": 1,
+    "sourceMode": "synthetic"
+  },
+  "before": [
+    {
+      "id": "0f4561fc-95c8-4fda-891d-6c0ea8b3cbc6",
+      "payload_hash": "a0117b574f12c06d5ee516c70e52f96e6bc860fc4fcace1496fc6501acb33bd0",
+      "payload": "{\"id\": \"0f4561fc-95c8-4fda-891d-6c0ea8b3cbc6\", \"dataMode\": \"demo\", \"entityId\": \"c48c8a8f-af35-4623-a6ca-dba10f36daa0\", \"condition\": {\"kind\": \"deadline\", \"dueAt\": \"2026-11-02T00:00:00Z\"}, \"createdAt\": \"2026-11-01T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"recordKind\": \"review_condition\", \"revisionNo\": 1, \"payloadHash\": \"a0117b574f12c06d5ee516c70e52f96e6bc860fc4fcace1496fc6501acb33bd0\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"parentRevisionId\": null, \"targetRevisionId\": \"86c03720-6376-40b7-909b-76984094f87f\"}"
+    },
+    {
+      "id": "61a4524a-0702-4be0-a8a2-e79fa3869a55",
+      "payload_hash": "d66e797142d2bf72ffaf027c1ee070bc4d90b7aa8171de086a9c436b15dc00bd",
+      "payload": "{\"id\": \"61a4524a-0702-4be0-a8a2-e79fa3869a55\", \"dataMode\": \"demo\", \"entityId\": \"7a0aace9-fac4-46d4-bf40-fc4a2782c9ea\", \"condition\": {\"kind\": \"manual\"}, \"createdAt\": \"2026-11-01T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"recordKind\": \"review_condition\", \"revisionNo\": 1, \"payloadHash\": \"d66e797142d2bf72ffaf027c1ee070bc4d90b7aa8171de086a9c436b15dc00bd\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"parentRevisionId\": null, \"targetRevisionId\": \"86c03720-6376-40b7-909b-76984094f87f\"}"
+    }
+  ],
+  "after": [
+    {
+      "id": "0f4561fc-95c8-4fda-891d-6c0ea8b3cbc6",
+      "payload_hash": "a0117b574f12c06d5ee516c70e52f96e6bc860fc4fcace1496fc6501acb33bd0",
+      "payload": "{\"id\": \"0f4561fc-95c8-4fda-891d-6c0ea8b3cbc6\", \"dataMode\": \"demo\", \"entityId\": \"c48c8a8f-af35-4623-a6ca-dba10f36daa0\", \"condition\": {\"kind\": \"deadline\", \"dueAt\": \"2026-11-02T00:00:00Z\"}, \"createdAt\": \"2026-11-01T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"recordKind\": \"review_condition\", \"revisionNo\": 1, \"payloadHash\": \"a0117b574f12c06d5ee516c70e52f96e6bc860fc4fcace1496fc6501acb33bd0\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"parentRevisionId\": null, \"targetRevisionId\": \"86c03720-6376-40b7-909b-76984094f87f\"}"
+    },
+    {
+      "id": "61a4524a-0702-4be0-a8a2-e79fa3869a55",
+      "payload_hash": "d66e797142d2bf72ffaf027c1ee070bc4d90b7aa8171de086a9c436b15dc00bd",
+      "payload": "{\"id\": \"61a4524a-0702-4be0-a8a2-e79fa3869a55\", \"dataMode\": \"demo\", \"entityId\": \"7a0aace9-fac4-46d4-bf40-fc4a2782c9ea\", \"condition\": {\"kind\": \"manual\"}, \"createdAt\": \"2026-11-01T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"recordKind\": \"review_condition\", \"revisionNo\": 1, \"payloadHash\": \"d66e797142d2bf72ffaf027c1ee070bc4d90b7aa8171de086a9c436b15dc00bd\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"parentRevisionId\": null, \"targetRevisionId\": \"86c03720-6376-40b7-909b-76984094f87f\"}"
+    }
+  ]
+}

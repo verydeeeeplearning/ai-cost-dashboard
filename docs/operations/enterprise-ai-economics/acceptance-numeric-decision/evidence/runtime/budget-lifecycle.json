@@ -1,0 +1,261 @@
+{
+  "selected": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "70a05978-3667-44f7-9769-f8db55ce897b",
+      "portfolioRevisionId": "807237c4-7e77-4217-a9ae-633b0120d297",
+      "evaluationRunId": "5b4b4e9a-62e7-4fde-8d66-7ec78c7a4a1c",
+      "fingerprint": "5ef3e09937c3f63e801894ceb78227afbe670b9256955f2273da46de72a27775",
+      "disposition": "selected",
+      "followUpConditions": [],
+      "selectedChoiceIds": [
+        "180f0142-579d-419a-9d28-e235ee479a04"
+      ],
+      "reason": "독립 선택 이유",
+      "recordedAt": "2026-10-07T00:00:00.000Z",
+      "recordedBy": "00000000-0000-4000-8000-000000000101",
+      "supersedesRecordId": null
+    }
+  },
+  "approved": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "ffc90723-523d-4dfa-b8fb-f91634126fd4",
+      "portfolioRevisionId": "807237c4-7e77-4217-a9ae-633b0120d297",
+      "evaluationRunId": "5b4b4e9a-62e7-4fde-8d66-7ec78c7a4a1c",
+      "fingerprint": "5ef3e09937c3f63e801894ceb78227afbe670b9256955f2273da46de72a27775",
+      "period": {
+        "start": "2026-10-01T00:00:00Z",
+        "end": "2027-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "budgetBasis": "period_cost",
+      "limit": {
+        "amount": "1000000000",
+        "currency": "USD"
+      },
+      "reason": "독립 한도 승인 이유",
+      "conditions": [],
+      "approvedAt": "2026-10-07T00:00:00.000Z",
+      "approvedBy": "00000000-0000-4000-8000-000000000101",
+      "supersedesAuthorizationId": null
+    }
+  },
+  "reserved": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "link": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "5d454348-6be4-4b43-95ce-d8c70091ef09",
+        "allocationId": "668836e0-293c-4194-a692-48449ee49a75",
+        "authorizationId": "ffc90723-523d-4dfa-b8fb-f91634126fd4",
+        "portfolioRevisionId": "807237c4-7e77-4217-a9ae-633b0120d297",
+        "amount": {
+          "amount": "400000000",
+          "currency": "USD"
+        },
+        "period": {
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2027-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "budgetBasis": "period_cost",
+        "status": "reserved",
+        "baseline": null,
+        "supersedesLinkId": null
+      },
+      "summary": {
+        "limit": {
+          "amount": "1000000000",
+          "currency": "USD"
+        },
+        "limitUsed": {
+          "amount": "400000000",
+          "currency": "USD"
+        },
+        "cashPaid": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "remaining": {
+          "amount": "600000000",
+          "currency": "USD"
+        }
+      },
+      "baselineReapproved": false
+    }
+  },
+  "split": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "superseded": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "5d454348-6be4-4b43-95ce-d8c70091ef09",
+        "allocationId": "668836e0-293c-4194-a692-48449ee49a75",
+        "authorizationId": "ffc90723-523d-4dfa-b8fb-f91634126fd4",
+        "portfolioRevisionId": "807237c4-7e77-4217-a9ae-633b0120d297",
+        "amount": {
+          "amount": "400000000",
+          "currency": "USD"
+        },
+        "period": {
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2027-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "budgetBasis": "period_cost",
+        "status": "superseded",
+        "baseline": null,
+        "supersedesLinkId": null
+      },
+      "next": [
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "779a7248-23d2-4307-9bbe-ea4388d73468",
+          "allocationId": "860aff13-3c09-4fb1-903f-2001fafccf73",
+          "authorizationId": "ffc90723-523d-4dfa-b8fb-f91634126fd4",
+          "portfolioRevisionId": "807237c4-7e77-4217-a9ae-633b0120d297",
+          "amount": {
+            "amount": "72836.064",
+            "currency": "USD"
+          },
+          "period": {
+            "start": "2026-10-01T00:00:00Z",
+            "end": "2027-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "budgetBasis": "period_cost",
+          "status": "reserved",
+          "baseline": null,
+          "supersedesLinkId": "5d454348-6be4-4b43-95ce-d8c70091ef09"
+        },
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "280d3617-c7f3-4970-8d21-256e618a1207",
+          "allocationId": "f6ef955a-84c6-41d8-a313-15cdafcdc9b6",
+          "authorizationId": "ffc90723-523d-4dfa-b8fb-f91634126fd4",
+          "portfolioRevisionId": "807237c4-7e77-4217-a9ae-633b0120d297",
+          "amount": {
+            "amount": "399927163.936",
+            "currency": "USD"
+          },
+          "period": {
+            "start": "2026-10-01T00:00:00Z",
+            "end": "2027-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "budgetBasis": "period_cost",
+          "status": "reserved",
+          "baseline": null,
+          "supersedesLinkId": "5d454348-6be4-4b43-95ce-d8c70091ef09"
+        }
+      ],
+      "summary": {
+        "limit": {
+          "amount": "1000000000",
+          "currency": "USD"
+        },
+        "limitUsed": {
+          "amount": "400000000",
+          "currency": "USD"
+        },
+        "cashPaid": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "remaining": {
+          "amount": "600000000",
+          "currency": "USD"
+        }
+      }
+    }
+  },
+  "linked": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "link": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "e962e52d-d6d1-4645-93bc-1dddfef8305a",
+        "allocationId": "860aff13-3c09-4fb1-903f-2001fafccf73",
+        "authorizationId": "ffc90723-523d-4dfa-b8fb-f91634126fd4",
+        "portfolioRevisionId": "807237c4-7e77-4217-a9ae-633b0120d297",
+        "amount": {
+          "amount": "72836.064",
+          "currency": "USD"
+        },
+        "period": {
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2027-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "budgetBasis": "period_cost",
+        "status": "linked",
+        "baseline": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "e1eef542-d9c5-4ecd-a675-1994fb7755d8",
+          "projectId": "f88adc5c-2f25-4619-8ed4-bdc98eecf1af",
+          "status": "approved",
+          "amount": {
+            "amount": "72836.064",
+            "currency": "USD"
+          },
+          "period": {
+            "start": "2026-10-01T00:00:00Z",
+            "end": "2027-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "budgetBasis": "period_cost"
+        },
+        "supersedesLinkId": "779a7248-23d2-4307-9bbe-ea4388d73468"
+      },
+      "summary": {
+        "limit": {
+          "amount": "1000000000",
+          "currency": "USD"
+        },
+        "limitUsed": {
+          "amount": "400000000",
+          "currency": "USD"
+        },
+        "cashPaid": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "remaining": {
+          "amount": "600000000",
+          "currency": "USD"
+        }
+      },
+      "baselineReapproved": false
+    }
+  },
+  "baselineBefore": [
+    {
+      "id": "e1eef542-d9c5-4ecd-a675-1994fb7755d8",
+      "status": "approved",
+      "snapshot": "{\"display\": {\"periods\": [{\"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"currency\": \"USD\", \"userInput\": false, \"cumulative\": \"1744731.744\", \"exchangeRate\": null, \"exchangeRateAsOf\": null}, \"periods\": [{\"label\": \"1년차\", \"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"label\": \"2년차\", \"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"label\": \"3년차\", \"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"cumulative\": \"1744731.744\", \"resultHash\": \"790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7\", \"engineVersion\": \"1.3.0\", \"calculationKey\": \"run-4eba08f4b9039d80\", \"catalogReleaseId\": \"2026-06-workbook\", \"calculationCurrency\": \"USD\"}"
+    }
+  ],
+  "baselineAfter": [
+    {
+      "id": "e1eef542-d9c5-4ecd-a675-1994fb7755d8",
+      "status": "approved",
+      "snapshot": "{\"display\": {\"periods\": [{\"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"currency\": \"USD\", \"userInput\": false, \"cumulative\": \"1744731.744\", \"exchangeRate\": null, \"exchangeRateAsOf\": null}, \"periods\": [{\"label\": \"1년차\", \"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"label\": \"2년차\", \"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"label\": \"3년차\", \"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"cumulative\": \"1744731.744\", \"resultHash\": \"790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7\", \"engineVersion\": \"1.3.0\", \"calculationKey\": \"run-4eba08f4b9039d80\", \"catalogReleaseId\": \"2026-06-workbook\", \"calculationCurrency\": \"USD\"}"
+    }
+  ]
+}

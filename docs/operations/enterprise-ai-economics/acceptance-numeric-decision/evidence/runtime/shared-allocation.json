@@ -1,0 +1,193 @@
+{
+  "body": {
+    "dataMode": "demo",
+    "currency": "KRW",
+    "period": {
+      "start": "2026-10-01T00:00:00Z",
+      "end": "2027-10-01T00:00:00Z",
+      "timeZone": "UTC"
+    },
+    "basis": "period_cost",
+    "sources": [
+      {
+        "resourceId": "e5d93ec8-da3c-428f-88c5-21b35f1fdce5",
+        "resourceRevisionId": "8a8da933-ff9a-4e9d-b0ee-a1bb9f8efcc8",
+        "costLineId": "4f17d661-54af-455d-8e4d-bfbcfb4744d9",
+        "kind": "shared",
+        "removed": false,
+        "removable": null
+      }
+    ],
+    "allocationChanges": [
+      {
+        "beforeRevisionId": "43a994f8-cf27-4de4-bdd8-8acfeed341d3",
+        "afterRevisionId": "d4588e49-7e47-4675-85d2-6adfd3f8c79c"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "format": "ai-cost-dashboard/resource-change-preview",
+      "version": 1,
+      "engineVersion": "enterprise-investment-preview-1.0.0",
+      "inputManifest": {
+        "dataMode": "demo",
+        "currency": "KRW",
+        "period": {
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2027-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "basis": "period_cost",
+        "allocationChanges": [
+          {
+            "beforeRevisionId": "43a994f8-cf27-4de4-bdd8-8acfeed341d3",
+            "afterRevisionId": "d4588e49-7e47-4675-85d2-6adfd3f8c79c"
+          }
+        ],
+        "sources": [
+          {
+            "resourceId": "e5d93ec8-da3c-428f-88c5-21b35f1fdce5",
+            "resourceRevisionId": "8a8da933-ff9a-4e9d-b0ee-a1bb9f8efcc8",
+            "costLineId": "4f17d661-54af-455d-8e4d-bfbcfb4744d9",
+            "kind": "shared",
+            "removed": false,
+            "removable": null
+          }
+        ],
+        "scope": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo"
+        },
+        "hashes": [
+          {
+            "revisionId": "8a8da933-ff9a-4e9d-b0ee-a1bb9f8efcc8",
+            "payloadHash": "0799573b12668043450a3a4d31031adf1de92e4f4a8b509192fcdef116bd8a4c"
+          },
+          {
+            "revisionId": "43a994f8-cf27-4de4-bdd8-8acfeed341d3",
+            "payloadHash": "1dddb903ddd797c76e8d14147ed27cc1c878cac342fc24b2c1e8e21a29d21f64"
+          },
+          {
+            "revisionId": "d4588e49-7e47-4675-85d2-6adfd3f8c79c",
+            "payloadHash": "cc7404721e0a03b2293e16f88eb8ba86e20dcae89077b760256464b6d26dc834"
+          }
+        ]
+      },
+      "inputHash": "bd5faf6fd3b1a14bd96fbd0edc6bf39958777974ef9fef2479d0e1e4a93de53c",
+      "result": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "syntheticDependency": true,
+        "before": {
+          "amount": "3000000",
+          "currency": "KRW"
+        },
+        "after": {
+          "status": "calculated",
+          "value": {
+            "amount": "3000000",
+            "currency": "KRW"
+          }
+        },
+        "avoided": {
+          "status": "calculated",
+          "value": {
+            "amount": "0",
+            "currency": "KRW"
+          }
+        },
+        "allocationImpacts": [
+          {
+            "poolRevisionId": "8a8da933-ff9a-4e9d-b0ee-a1bb9f8efcc8",
+            "sourceCostLineId": "4f17d661-54af-455d-8e4d-bfbcfb4744d9",
+            "recipients": [
+              {
+                "serviceRevisionId": "988b7aba-8715-41e1-b535-fa6e28bc8b96",
+                "before": {
+                  "amount": "1800000",
+                  "currency": "KRW"
+                },
+                "after": {
+                  "amount": "1500000",
+                  "currency": "KRW"
+                },
+                "delta": {
+                  "amount": "-300000",
+                  "currency": "KRW"
+                },
+                "direction": "decreased"
+              },
+              {
+                "serviceRevisionId": "b56ffdbf-d831-4886-9e77-200d9aa5d21d",
+                "before": {
+                  "amount": "900000",
+                  "currency": "KRW"
+                },
+                "after": {
+                  "amount": "1200000",
+                  "currency": "KRW"
+                },
+                "delta": {
+                  "amount": "300000",
+                  "currency": "KRW"
+                },
+                "direction": "increased"
+              }
+            ],
+            "netSourceChange": {
+              "amount": "0",
+              "currency": "KRW"
+            },
+            "unallocated": {
+              "before": {
+                "amount": "300000",
+                "currency": "KRW"
+              },
+              "after": {
+                "amount": "300000",
+                "currency": "KRW"
+              },
+              "delta": {
+                "amount": "0",
+                "currency": "KRW"
+              }
+            }
+          }
+        ],
+        "removalConfidence": "hypothesis",
+        "allocationAmountIsAvoidedCost": false
+      },
+      "resultHash": "9dfe0f8b1ed4b17de6dc1f48f44da31a7f098c1b5419b815b8b502475dddca27",
+      "fingerprint": "5ecd72e271c226aa9b2cc4f177fd2649ddfaa5935d143098c0288e83866af671",
+      "persisted": false,
+      "authorizationCreated": false
+    }
+  },
+  "saved": [
+    {
+      "id": "43a994f8-cf27-4de4-bdd8-8acfeed341d3",
+      "payload_hash": "1dddb903ddd797c76e8d14147ed27cc1c878cac342fc24b2c1e8e21a29d21f64",
+      "payload": "{\"id\": \"43a994f8-cf27-4de4-bdd8-8acfeed341d3\", \"policy\": {\"kind\": \"fixed_ratio\", \"minorUnit\": \"1\"}, \"dataMode\": \"demo\", \"entityId\": \"2d82e469-ad84-4292-89fa-0102fdd7dc76\", \"createdAt\": \"2026-10-07T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"recipients\": [{\"weight\": \"0.6\", \"serviceRevisionId\": \"988b7aba-8715-41e1-b535-fa6e28bc8b96\"}, {\"weight\": \"0.3\", \"serviceRevisionId\": \"b56ffdbf-d831-4886-9e77-200d9aa5d21d\"}], \"revisionNo\": 1, \"payloadHash\": \"1dddb903ddd797c76e8d14147ed27cc1c878cac342fc24b2c1e8e21a29d21f64\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"poolRevisionId\": \"8a8da933-ff9a-4e9d-b0ee-a1bb9f8efcc8\", \"parentRevisionId\": null, \"sourceCostLineId\": \"4f17d661-54af-455d-8e4d-bfbcfb4744d9\"}"
+    },
+    {
+      "id": "d4588e49-7e47-4675-85d2-6adfd3f8c79c",
+      "payload_hash": "cc7404721e0a03b2293e16f88eb8ba86e20dcae89077b760256464b6d26dc834",
+      "payload": "{\"id\": \"d4588e49-7e47-4675-85d2-6adfd3f8c79c\", \"policy\": {\"kind\": \"fixed_ratio\", \"minorUnit\": \"1\"}, \"dataMode\": \"demo\", \"entityId\": \"2d82e469-ad84-4292-89fa-0102fdd7dc76\", \"createdAt\": \"2026-10-07T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"recipients\": [{\"weight\": \"0.5\", \"serviceRevisionId\": \"988b7aba-8715-41e1-b535-fa6e28bc8b96\"}, {\"weight\": \"0.4\", \"serviceRevisionId\": \"b56ffdbf-d831-4886-9e77-200d9aa5d21d\"}], \"revisionNo\": 2, \"payloadHash\": \"cc7404721e0a03b2293e16f88eb8ba86e20dcae89077b760256464b6d26dc834\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"poolRevisionId\": \"8a8da933-ff9a-4e9d-b0ee-a1bb9f8efcc8\", \"parentRevisionId\": \"43a994f8-cf27-4de4-bdd8-8acfeed341d3\", \"sourceCostLineId\": \"4f17d661-54af-455d-8e4d-bfbcfb4744d9\"}"
+    }
+  ],
+  "after": [
+    {
+      "id": "43a994f8-cf27-4de4-bdd8-8acfeed341d3",
+      "payload_hash": "1dddb903ddd797c76e8d14147ed27cc1c878cac342fc24b2c1e8e21a29d21f64",
+      "payload": "{\"id\": \"43a994f8-cf27-4de4-bdd8-8acfeed341d3\", \"policy\": {\"kind\": \"fixed_ratio\", \"minorUnit\": \"1\"}, \"dataMode\": \"demo\", \"entityId\": \"2d82e469-ad84-4292-89fa-0102fdd7dc76\", \"createdAt\": \"2026-10-07T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"recipients\": [{\"weight\": \"0.6\", \"serviceRevisionId\": \"988b7aba-8715-41e1-b535-fa6e28bc8b96\"}, {\"weight\": \"0.3\", \"serviceRevisionId\": \"b56ffdbf-d831-4886-9e77-200d9aa5d21d\"}], \"revisionNo\": 1, \"payloadHash\": \"1dddb903ddd797c76e8d14147ed27cc1c878cac342fc24b2c1e8e21a29d21f64\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"poolRevisionId\": \"8a8da933-ff9a-4e9d-b0ee-a1bb9f8efcc8\", \"parentRevisionId\": null, \"sourceCostLineId\": \"4f17d661-54af-455d-8e4d-bfbcfb4744d9\"}"
+    },
+    {
+      "id": "d4588e49-7e47-4675-85d2-6adfd3f8c79c",
+      "payload_hash": "cc7404721e0a03b2293e16f88eb8ba86e20dcae89077b760256464b6d26dc834",
+      "payload": "{\"id\": \"d4588e49-7e47-4675-85d2-6adfd3f8c79c\", \"policy\": {\"kind\": \"fixed_ratio\", \"minorUnit\": \"1\"}, \"dataMode\": \"demo\", \"entityId\": \"2d82e469-ad84-4292-89fa-0102fdd7dc76\", \"createdAt\": \"2026-10-07T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"recipients\": [{\"weight\": \"0.5\", \"serviceRevisionId\": \"988b7aba-8715-41e1-b535-fa6e28bc8b96\"}, {\"weight\": \"0.4\", \"serviceRevisionId\": \"b56ffdbf-d831-4886-9e77-200d9aa5d21d\"}], \"revisionNo\": 2, \"payloadHash\": \"cc7404721e0a03b2293e16f88eb8ba86e20dcae89077b760256464b6d26dc834\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"poolRevisionId\": \"8a8da933-ff9a-4e9d-b0ee-a1bb9f8efcc8\", \"parentRevisionId\": \"43a994f8-cf27-4de4-bdd8-8acfeed341d3\", \"sourceCostLineId\": \"4f17d661-54af-455d-8e4d-bfbcfb4744d9\"}"
+    }
+  ]
+}
