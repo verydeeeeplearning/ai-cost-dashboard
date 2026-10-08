@@ -354,3 +354,8 @@ nullable 기준안과 후보0/1 작성 중 초안 저장·조회, BASELINE_MISSI
 ### 2026-10-08 지원료953·계획aaa 후속변경 전 보존
 
 지원료고정원천/모수/정책/출력의독립TC전체문서재현과계획selected/baseline proof를별도보관했다. 원문57/105개·독립bundlepin·finite dispatcher·정적verifier 연결. 원래RED10PASS3FAIL→7파일39PASS, type/lint0/format/artifact/arch1624·8308PASS. 기존archive/golden수정없음. engine-preservation-953-aaa/README.md참조. T08/billing/G04소비·권리native경합수리·최신whole/전체180은후속이며공식95/3/82유지.
+
+
+### 2026-10-08 공개 catalog와 고정 권리 binding 입력 경계
+
+독립d4증거69661030→78d58933의123개source/native Gitbytes검증. 원래provider manual참조는권리계보없는fixture로분리하고UUID조회전VALIDATION_REQUIRED 구조화거절. 양성fixture는실제고정가격/capture·합성권리·적용UUID대사, 원래RED보존. 새unit7+DBnegative1+provider8/canonical3/rights5=24PASS, type/lint0/archPASS. public-evidence-reference-boundary/README.md참조. nativeoldsnapshot40001→503은기존retryable계약/rollback/비노출충족으로보안결함이아니며공통UoW/SQL변경없음. 제한재시도·같은키재요청은후속.

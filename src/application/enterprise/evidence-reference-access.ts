@@ -2,6 +2,7 @@ import type { RequestContext } from '@/application/platform/request-context'
 import { PlatformError } from '@/application/platform/platform-errors'
 import {
   assertEnterpriseEvidenceRef,
+  assertEnterpriseUuid,
   type EnterpriseEvidenceRef,
   type EnterpriseScope,
 } from '@/domain/enterprise/context'
@@ -70,6 +71,16 @@ export async function requireEvidenceReferenceAccess(
       !/^[a-f0-9-]{36}$/i.test(ref.revisionId)
     )
       continue
+    // 공개 catalog의 고정 문자열 ID와 채택된 capture/applicability UUID는 별도 계약이다.
+    // 미채택 공개 ID를 UUID 열에 전달하지 않고 권리·적용 판단의 채택을 요구한다.
+    try {
+      assertEnterpriseUuid(ref.revisionId, 'evidenceRevisionId')
+      assertEnterpriseUuid(ref.applicabilityRevisionId, 'applicabilityRevisionId')
+    } catch {
+      throw new PlatformError('VALIDATION_REQUIRED', undefined, {
+        details: { reasonCode: 'FIXED_EVIDENCE_BINDING_REQUIRED' },
+      })
+    }
     const contexts: EnterpriseEvidenceContext[] = [
       { scope: 'organization', ...scope },
       ...(ref.scope === 'public' ? [{ scope: 'public' as const }] : []),

@@ -7,17 +7,18 @@ import {
   serializeAlternativeRevision,
 } from '@/infrastructure/persistence/decision-case-schema'
 import {
-  createProviderFullOracleFixture,
   providerSupportCase,
   FIXED_PROVIDER_ENTRIES,
   SYNTHETIC_CALCULATOR_DEFAULT,
 } from '../../../support/enterprise-evidence-provider-full-oracle'
+import { createD4ProviderPublicFixture } from '../../../support/evidence-d4-provider-public'
 
 /** GAP probes prove current model limits. RED assertions preserve the full expected behavior. */
 describe('P01~P06 현재05범위의 전체 oracle 독립 조사', () => {
-  let f: Awaited<ReturnType<typeof createProviderFullOracleFixture>>
+  let f: Awaited<ReturnType<typeof createD4ProviderPublicFixture>>
   beforeEach(async () => {
-    f = await createProviderFullOracleFixture()
+    // 원래 가격 파일과 catalog ID는 유지하며 양성 경로는 고정 capture·권리·적용 UUID를 요구한다.
+    f = await createD4ProviderPublicFixture()
   })
   afterEach(async () => {
     await f?.database.close()
@@ -60,9 +61,21 @@ describe('P01~P06 현재05범위의 전체 oracle 독립 조사', () => {
       ),
     ).toBe(true)
     expect(
-      saved.alternatives.every(
-        (alternative) => alternative.evidence[0]!.revisionId === 'gpu-prices-2026-10',
-      ),
+      saved.alternatives.every((alternative) => {
+        const binding = f.publicProof.bindings.find(
+          (candidate) => candidate.ref.revisionId === alternative.evidence[0]!.revisionId,
+        )
+        return (
+          binding?.catalogId === 'gpu-prices-2026-10' &&
+          binding.ref.applicabilityRevisionId ===
+            alternative.evidence[0]!.applicabilityRevisionId &&
+          alternative.assumptions.some(
+            (assumption) =>
+              assumption.field === 'publicPriceCatalogId' &&
+              assumption.statement === binding.catalogId,
+          )
+        )
+      }),
     ).toBe(true)
   })
   it('P02 GAP 실제 DB의 적용target 계약에는 공급상품이 없어 독립 평가/기술 적용을 연결할 수 없다', async () => {
