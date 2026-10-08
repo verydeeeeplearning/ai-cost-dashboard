@@ -1,6 +1,7 @@
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test'
+import { laborUnknown, decimalGoodput } from './repair-flows'
 import { mkdir, writeFile } from 'node:fs/promises'
-const output = 'output/enterprise-ui-v6v7/final/evidence',
+const output = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/final'}/evidence`,
   root = '/enterprise/synthetic-server/screens',
   headers = { Authorization: 'Bearer synthetic-session' },
   org = '00000000-0000-4000-8000-000000000201'
@@ -53,6 +54,7 @@ test.afterEach(async ({ request }) => {
 
 test('V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle', async ({ page }) => {
   await ready(page, 'economics')
+  await laborUnknown(page)
   await evidence(page, 'V6-cost-input-controls')
   await fact(
     page,
@@ -65,6 +67,7 @@ test('V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접�
       actualLabels: await page.locator('label').allTextContents(),
     },
   )
+  await decimalGoodput(page)
   await fact(
     page,
     'UX03',
@@ -155,6 +158,7 @@ test('V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·
     afterReload: await page.getByRole('button').allTextContents(),
   })
   await evidence(page, 'tab-reloaded')
+  await page.getByRole('button', { name: '실적·경제성', exact: true }).click()
   await fact(
     page,
     'C10',

@@ -1,5 +1,6 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { MeasurementKind } from '@/application/enterprise/dtos/ui-editing'
 import type {
   MeasurementImportViewDto,
   MeasurementDatasetViewDto,
@@ -10,7 +11,8 @@ import styles from './screens.module.css'
 import { ScreenDialog } from './screen-dialog'
 export interface ServerMeasurementActions {
   readonly invalidateImport: () => void
-  readonly preview: (text: string, cohortId: string) => Promise<void>
+  readonly preview: (text: string, cohortId: string, kind: MeasurementKind) => Promise<void>
+  readonly selectKind?: (kind: MeasurementKind) => void
   readonly validate: () => Promise<void>
   readonly confirm: () => Promise<void>
   readonly reject: () => Promise<void>
@@ -19,6 +21,8 @@ export interface ServerMeasurementActions {
 }
 export function ServerMeasurementPanel({
   initialText,
+  initialKind = 'outcome',
+  examples,
   initialCohortId,
   imported,
   dataset,
@@ -26,6 +30,8 @@ export function ServerMeasurementPanel({
   busy,
   actions,
 }: {
+  readonly initialKind?: MeasurementKind
+  readonly examples?: Readonly<Record<MeasurementKind, string>>
   readonly initialCohortId: string
   readonly initialText: string
   readonly imported: MeasurementImportViewDto | null
@@ -34,19 +40,73 @@ export function ServerMeasurementPanel({
   readonly busy: boolean
   readonly actions: ServerMeasurementActions
 }) {
-  const [text, setText] = useState(initialText),
+  const [kind, setKind] = useState<MeasurementKind>(initialKind),
+    [text, setText] = useState(initialText),
     [cohortId, setCohortId] = useState(initialCohortId),
     [filename, setFilename] = useState('합성 실적 기본 파일'),
     [confirm, setConfirm] = useState(false),
     [investment, setInvestment] = useState('10000000'),
     [fileError, setFileError] = useState(''),
     [fileLoading, setFileLoading] = useState(false)
+  useEffect(() => {
+    let active = true
+    queueMicrotask(() => {
+      if (active) setCohortId(initialCohortId)
+    })
+    return () => {
+      active = false
+    }
+  }, [initialCohortId])
   return (
     <ScreenPanel title="서버 실적 확인·정정">
       <ScreenNotice title="합성 실적 · 서버 고정 개정">
         미리보기·검증·확정은 각각 저장 단계입니다. 정정은 새 import와 같은 dataset의 현재
         개정·generation으로 저장합니다.
       </ScreenNotice>
+      <label className={styles.form}>
+        실적 종류
+        <select
+          value={kind}
+          disabled={busy}
+          onChange={(event) => {
+            const next = event.target.value as MeasurementKind
+            setKind(next)
+            setText(examples?.[next] ?? '')
+            setFilename('합성 ' + next + ' 예시')
+            setConfirm(false)
+            actions.selectKind?.(next)
+            actions.invalidateImport()
+          }}
+        >
+          <option value="outcome">결과 완료</option>
+          <option value="quality">품질 · 공동 판정</option>
+          <option value="labor">공수 · 원단위 시간</option>
+          <option value="billing" disabled>
+            청구 · typed import 계약 연결 필요
+          </option>
+        </select>
+      </label>
+      <ScreenAction
+        unavailable={busy || !examples}
+        onClick={() => {
+          setText(examples?.[kind] ?? '')
+          setFilename('합성 ' + kind + ' 예시')
+          actions.invalidateImport()
+        }}
+      >
+        같은 종류의 합성 실적 예시 불러오기
+      </ScreenAction>
+      <label className={styles.form}>
+        실적 JSON 입력
+        <textarea
+          value={text}
+          rows={8}
+          onChange={(event) => {
+            setText(event.target.value)
+            actions.invalidateImport()
+          }}
+        />
+      </label>
       <label className={styles.form}>
         실적 코호트 ID
         <input
@@ -96,7 +156,7 @@ export function ServerMeasurementPanel({
         <ScreenAction
           unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
           unavailable={busy || fileLoading || !!fileError || !cohortId.trim()}
-          onClick={() => void actions.preview(text, cohortId.trim()).catch(() => {})}
+          onClick={() => void actions.preview(text, cohortId.trim(), kind).catch(() => {})}
         >
           서버 실적 미리보기 저장
         </ScreenAction>
@@ -163,9 +223,9 @@ export function ServerMeasurementPanel({
       {dataset && (
         <section aria-label="서버 확정 실적">
           <p>
-            고정 dataset {dataset.revision.entityId} · 개정 {dataset.revision.id} · revision{' '}
-            {dataset.revision.revisionNo} · generation {dataset.generation} · 합성{' '}
-            {String(dataset.syntheticDependency)}
+            자료 종류 {dataset.revision.measurementKind} · 고정 dataset {dataset.revision.entityId}{' '}
+            · 개정 {dataset.revision.id} · revision {dataset.revision.revisionNo} · generation{' '}
+            {dataset.generation} · 합성 {String(dataset.syntheticDependency)}
           </p>
           <ScreenTable label="서버 확정 실적 행" headings={['원천 행', '종류', '결과 ID']}>
             {dataset.revision.records.map((row, i) => (
@@ -193,7 +253,7 @@ export function ServerMeasurementPanel({
           </label>
           <ScreenAction
             unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
-            unavailable={busy}
+            unavailable={busy || dataset.revision.measurementKind === 'labor'}
             onClick={() => void actions.economic(investment).catch(() => {})}
           >
             서버 경제성 고정 평가

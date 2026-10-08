@@ -32,7 +32,16 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
     [demand, setDemand] = useState('20000'),
     [limit, setLimit] = useState('18000'),
     [cost, setCost] = useState('20000000'),
-    [costComplete, setCostComplete] = useState(false)
+    [costComplete, setCostComplete] = useState(false),
+    [supportCost, setSupportCost] = useState(''),
+    [incrementalCost, setIncrementalCost] = useState(''),
+    [qualityRate, setQualityRate] = useState('0.9'),
+    [supportIncluded, setSupportIncluded] = useState(false),
+    [includedUnits, setIncludedUnits] = useState('1000'),
+    [baseFee, setBaseFee] = useState('0'),
+    [discount, setDiscount] = useState('0'),
+    [refund, setRefund] = useState('0'),
+    [overage, setOverage] = useState<'block' | 'charge'>('block')
   const command = useServerCommand(() => {
     setView(null)
     setPreview(null)
@@ -49,6 +58,15 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
         setLimit(v.revision.fields.unitLimit ?? '')
         setCost(v.revision.fields.cost.amount)
         setCostComplete(v.revision.fields.cost.complete)
+        setSupportCost(v.revision.fields.supportCost ?? '')
+        setIncrementalCost(v.revision.fields.incrementalCost ?? '')
+        setQualityRate(v.revision.fields.qualityRate ?? '')
+        setSupportIncluded(v.revision.fields.cost.supportIncluded)
+        setIncludedUnits(v.revision.fields.includedUnits)
+        setBaseFee(v.revision.fields.baseFee)
+        setDiscount(v.revision.fields.discount)
+        setRefund(v.revision.fields.refund)
+        setOverage(v.revision.fields.overagePolicy)
       }
     }
   }
@@ -100,6 +118,57 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
           }}
         />
       </label>
+      {(
+        [
+          ['지원 비용', supportCost, setSupportCost],
+          ['증분 원가', incrementalCost, setIncrementalCost],
+          ['품질 비율', qualityRate, setQualityRate],
+          ['포함 제공량', includedUnits, setIncludedUnits],
+          ['기본 요금 가정', baseFee, setBaseFee],
+          ['할인 가정', discount, setDiscount],
+          ['환불 가정', refund, setRefund],
+        ] as const
+      ).map(([label, value, set]) => (
+        <label className={styles.form} key={label}>
+          {label}
+          <input
+            value={value}
+            inputMode="decimal"
+            onChange={(event) => {
+              set(event.target.value)
+              setPreview(null)
+            }}
+          />
+        </label>
+      ))}
+      <p>
+        지원·증분 비용·품질을 비우면 미확인으로 저장합니다. 실제 관측 매출과 실제 고객 지불 의사는
+        생성하지 않습니다.
+      </p>
+      <label className={styles.form}>
+        초과 처리 방식
+        <select
+          value={overage}
+          onChange={(event) => {
+            setOverage(event.target.value as typeof overage)
+            setPreview(null)
+          }}
+        >
+          <option value="block">처리 한도 차단</option>
+          <option value="charge">초과 사용 과금 가정</option>
+        </select>
+      </label>
+      <label className={workspaceStyles.checkboxLabel}>
+        <input
+          type="checkbox"
+          checked={supportIncluded}
+          onChange={(event) => {
+            setSupportIncluded(event.target.checked)
+            setPreview(null)
+          }}
+        />{' '}
+        지원 비용은 입력 원가에 이미 포함
+      </label>
       <label className={workspaceStyles.checkboxLabel}>
         <input
           type="checkbox"
@@ -147,16 +216,16 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
                 demand,
                 price,
                 priceBasis: 'user_assumption',
-                qualityRate: '0.9',
-                includedUnits: '1000',
-                overagePolicy: 'block',
+                qualityRate: qualityRate.trim() || null,
+                includedUnits,
+                overagePolicy: overage,
                 unitLimit: limit,
-                baseFee: '0',
-                discount: '0',
-                refund: '0',
-                supportCost: null,
-                cost: { amount: cost, complete: costComplete, supportIncluded: false },
-                incrementalCost: null,
+                baseFee,
+                discount,
+                refund,
+                supportCost: supportCost.trim() || null,
+                cost: { amount: cost, complete: costComplete, supportIncluded },
+                incrementalCost: incrementalCost.trim() || null,
               },
             }
             const input = {
@@ -197,6 +266,11 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
       {preview && (
         <div data-testid="commercial-preview">
           <p>상품 고정 조건 {preview.planRevisionId} · 실제 매출 아님</p>
+          <p>
+            지원 비용 가정 {supportCost || '미확인'} · 원가 포함 {supportIncluded ? '예' : '아니오'}{' '}
+            · 증분 비용 {incrementalCost || '미확인'} · 품질 {qualityRate || '미확인'} · 실제 관측
+            매출 없음
+          </p>
           {preview.result.status === 'unknown' ? (
             <p>미산정 · {preview.result.reasonCode}</p>
           ) : (

@@ -122,6 +122,7 @@ export function ActualsScreen({
               첫 확인일
               <input
                 type="date"
+                disabled={unavailable}
                 value={firstCheck}
                 onChange={(event) => setFirstCheck(event.target.value)}
               />
@@ -130,6 +131,7 @@ export function ActualsScreen({
               자료 담당 역할
               <input
                 value={ownerRole}
+                disabled={unavailable}
                 maxLength={200}
                 onChange={(event) => setOwnerRole(event.target.value)}
               />

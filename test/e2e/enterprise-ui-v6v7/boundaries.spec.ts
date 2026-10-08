@@ -5,7 +5,7 @@ const headers = { Authorization: 'Bearer synthetic-session' }
 const org = '00000000-0000-4000-8000-000000000201'
 const base = `/api/organizations/${org}/enterprise`
 const root = '/enterprise/synthetic-server/screens'
-const output = 'output/enterprise-ui-v6v7/final/evidence'
+const output = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/final'}/evidence`
 const screens = [
   'overview',
   'comparison',
@@ -185,6 +185,7 @@ test('V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 �
     runId: initial.initialRunId,
   })
   await ready(page, 'service')
+  await expect(page.getByTestId('service-revision')).toBeVisible()
   const long =
     '분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거 정정 검토 '
       .repeat(2)

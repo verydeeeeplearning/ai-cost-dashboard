@@ -169,3 +169,45 @@ export class EnterpriseInvestmentApiClient {
     )
   }
 }
+
+/** strict 새 개정에 서버 metadata를 재전송하지 않는다. */
+export function investmentServerDraft(
+  view: InvestmentServerView,
+): EnterpriseWire<ResourceFields | ContractFields | PortfolioFields> {
+  const {
+    id,
+    entityId,
+    organizationId,
+    dataMode,
+    revisionNo,
+    parentRevisionId,
+    schemaVersion,
+    payloadHash,
+    createdAt,
+    createdBy,
+    ...fields
+  } = view.revision
+  void [
+    id,
+    entityId,
+    organizationId,
+    dataMode,
+    revisionNo,
+    parentRevisionId,
+    schemaVersion,
+    payloadHash,
+    createdAt,
+    createdBy,
+  ]
+  if ('termination' in fields) {
+    return {
+      ...fields,
+      paymentEvents: fields.paymentEvents.map((event) => {
+        const { organizationId, dataMode, originRevision, ...payment } = event
+        void [organizationId, dataMode, originRevision]
+        return payment
+      }),
+    }
+  }
+  return fields
+}

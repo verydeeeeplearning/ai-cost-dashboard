@@ -4,10 +4,10 @@ import { EnterprisePostFileClient } from '@/infrastructure/api-client/enterprise
 import { useState } from 'react'
 import {
   EnterpriseInvestmentApiClient,
+  investmentServerDraft,
   type InvestmentServerView,
   type PortfolioServerPreview,
   type PortfolioServerEvaluation,
-  type PortfolioServerSelection,
 } from '@/infrastructure/api-client/enterprise-investment-api-client'
 import type { ServerWorkspaceBootstrap } from './server-workspace-types'
 import {
@@ -23,9 +23,17 @@ import {
   ScreenNotice,
   ScreenPanel,
 } from '@/presentation/enterprise/screen-primitives'
+import { ServerInvestmentWorkflowsPanel } from './server-investment-workflows-panel'
+import { PortfolioResultDetail } from '@/presentation/enterprise/portfolio-result-detail'
 import { ScreenDialog } from '@/presentation/enterprise/screen-dialog'
 import styles from '@/presentation/enterprise/screens.module.css'
+import {
+  InvestmentFieldsEditor,
+  type InvestmentDraft,
+} from '@/presentation/enterprise/investment-fields-editor'
+import { EnterpriseInvestmentWorkflowsApiClient } from '@/infrastructure/api-client/enterprise-investment-workflows-api-client'
 const files = new EnterprisePostFileClient({ getToken: localSyntheticToken }),
+  workflows = new EnterpriseInvestmentWorkflowsApiClient(serverWorkspaceApi),
   api = new EnterpriseInvestmentApiClient(serverWorkspaceApi, (path, body, signal) =>
     files.download(path, body, signal),
   )
@@ -44,10 +52,14 @@ export function ServerInvestmentPanel({
           ? b.contractFields
           : b.portfolioFields,
     [name, setName] = useState(initial.name),
+    [draft, setDraft] = useState<InvestmentDraft>(initial),
     [view, setView] = useState<InvestmentServerView | null>(null),
     [preview, setPreview] = useState<PortfolioServerPreview | null>(null),
     [evaluation, setEvaluation] = useState<PortfolioServerEvaluation | null>(null),
-    [selection, setSelection] = useState<PortfolioServerSelection | null>(null),
+    [selection, setSelection] =
+      useState<Awaited<ReturnType<EnterpriseInvestmentWorkflowsApiClient['currentDecision']>>>(
+        null,
+      ),
     [confirm, setConfirm] = useState(false),
     [file, setFile] = useState<ExportedFile | null>(null)
   const command = useServerCommand(() => {
@@ -64,6 +76,7 @@ export function ServerInvestmentPanel({
       signal.throwIfAborted()
       setView(r)
       setName(r.revision.name)
+      setDraft(investmentServerDraft(r))
       if (kind === 'portfolio') {
         const run = serverRef('portfolioRun')
         if (run) {
@@ -72,6 +85,7 @@ export function ServerInvestmentPanel({
           const e = await api.readEvaluation(scope, id, run, fingerprint, signal)
           signal.throwIfAborted()
           setEvaluation(e)
+          setSelection(await workflows.currentDecision(scope, id, signal))
         }
       }
     }
@@ -79,7 +93,7 @@ export function ServerInvestmentPanel({
   useServerInitialLoad(load, command.run)
   const save = () =>
     command.run(async (signal) => {
-      const fields = { ...initial, name },
+      const fields = { ...draft, name },
         key = command.key(`${kind}-save`, { fields, revision: view?.revision.id })
       let r: InvestmentServerView
       if (view)
@@ -94,10 +108,10 @@ export function ServerInvestmentPanel({
           signal,
         )
       else if (kind === 'resource')
-        r = await api.create(scope, kind, { ...b.resourceFields, name }, key, signal)
+        r = await api.create(scope, kind, fields as typeof b.resourceFields, key, signal)
       else if (kind === 'contract')
-        r = await api.create(scope, kind, { ...b.contractFields, name }, key, signal)
-      else r = await api.create(scope, kind, { ...b.portfolioFields, name }, key, signal)
+        r = await api.create(scope, kind, fields as typeof b.contractFields, key, signal)
+      else r = await api.create(scope, kind, fields as typeof b.portfolioFields, key, signal)
       signal.throwIfAborted()
       setView(r)
       setFile(null)
@@ -134,6 +148,14 @@ export function ServerInvestmentPanel({
           }}
         />
       </label>
+      <InvestmentFieldsEditor
+        draft={draft}
+        busy={command.busy}
+        onChange={(next) => {
+          setDraft(next)
+          setPreview(null)
+        }}
+      />
       <ScreenAction
         unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={command.busy || !!command.error || !name.trim()}
@@ -166,6 +188,24 @@ export function ServerInvestmentPanel({
           {view.revision.costLines.length}행
         </p>
       )}
+      {view && (
+        <ServerInvestmentWorkflowsPanel
+          parentBusy={command.busy}
+          bootstrap={b}
+          view={view}
+          kind={kind}
+          evaluation={evaluation}
+          selection={selection}
+          onRevision={(next) => {
+            setView(next)
+            setDraft(investmentServerDraft(next))
+            setPreview(null)
+            setEvaluation(null)
+            setSelection(null)
+            setFile(null)
+          }}
+        />
+      )}
       {kind === 'portfolio' && (
         <>
           <ScreenAction
@@ -189,7 +229,13 @@ export function ServerInvestmentPanel({
           >
             서버 조합 고정 저장
           </ScreenAction>
-          {preview && <p>미리보기 지문 {preview.fingerprint} · 고정 전</p>}
+          {preview && (
+            <>
+              <p>미리보기 지문 {preview.fingerprint} · 고정 전</p>
+              <PortfolioResultDetail document={preview} preview />
+            </>
+          )}
+          {evaluation && <PortfolioResultDetail document={evaluation.document} />}
           {evaluation && (
             <p data-testid="portfolio-fingerprint">
               고정 평가 {evaluation.id} · 지문 {evaluation.document.fingerprint}

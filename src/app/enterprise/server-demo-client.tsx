@@ -1,6 +1,10 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { SyntheticServerBootstrap } from '@/application/enterprise/dtos/synthetic-server'
+import type { MeasurementKind } from '@/domain/enterprise/measurement-dataset'
+import type { EnterpriseMeasurement } from '@/domain/enterprise/measurement-record'
+import { SyntheticMeasurementPlan } from '@/presentation/enterprise/synthetic-measurement-plan'
+import { ServerCommandRecovery } from '@/presentation/enterprise/server-command-recovery'
 import type { ResultDocument3 } from '@/application/tca/documents'
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
 import type {
@@ -52,6 +56,7 @@ export function ServerDemoClient({
     [error, setError] = useState(''),
     [busy, setBusy] = useState(true),
     [screen, setScreen] = useState(initialScreen),
+    [measurementKind, setMeasurementKind] = useState<MeasurementKind>('outcome'),
     [view, setView] = useState<TcaEvaluationView | null>(null),
     [preview, setPreview] = useState<ResultDocument3 | null>(null),
     [file, setFile] = useState<ExportedFile | null>(null),
@@ -121,6 +126,13 @@ export function ServerDemoClient({
         setBootstrap(data)
         const query = new URL(window.location.href).searchParams,
           scope = data.scenario.tca
+        const savedView =
+          query.get('reviewView') ?? sessionStorage.getItem('enterprise-server-view')
+        if (savedView === 'TC 고정' || savedView === '실적·경제성') setScreen(savedView)
+        const savedKind =
+          query.get('measurementKind') ?? sessionStorage.getItem('enterprise-server-kind')
+        if (savedKind === 'outcome' || savedKind === 'labor' || savedKind === 'quality')
+          setMeasurementKind(savedKind)
         if (query.get('tcaRun') ?? sessionStorage.getItem('enterprise-server-ref:tcaRun'))
           setView(
             await tca.read(
@@ -190,17 +202,41 @@ export function ServerDemoClient({
           </ScreenAction>
         </div>
       )}
+      <ServerCommandRecovery
+        error={error}
+        busy={busy}
+        onRead={() => {
+          const query = new URL(window.location.href).searchParams
+          const id =
+            query.get('datasetRevision') ??
+            sessionStorage.getItem('enterprise-server-ref:datasetRevision')
+          if (scope && id)
+            void task(async (signal) =>
+              setDataset(await measurements.readDataset(scope, id, signal)),
+            ).catch(() => {})
+        }}
+        onRetry={() => {
+          if (lastWork.current) void task(lastWork.current).catch(() => {})
+        }}
+      />
       {busy && <p role="status">서버에서 현재 권한·고정 입력을 확인 중입니다.</p>}
       <ScreenTabs
         labels={['TC 고정', '실적·경제성']}
         current={screen}
         onChange={(next) => {
-          if (!busy) setScreen(next)
+          if (!busy) {
+            setScreen(next)
+            const url = new URL(window.location.href)
+            url.searchParams.set('reviewView', next)
+            window.history.replaceState(window.history.state, '', url)
+            sessionStorage.setItem('enterprise-server-view', next)
+          }
         }}
       />
       {bootstrap && scope && screen === 'TC 고정' && (
         <ServerTcaPanel
           initial={bootstrap.scenario}
+          outcomeContext={bootstrap.measurement.fields}
           view={view}
           file={file}
           busy={busy}
@@ -250,8 +286,13 @@ export function ServerDemoClient({
         />
       )}
       {bootstrap && scope && screen === '실적·경제성' && (
+        <SyntheticMeasurementPlan scope={scope} serviceId={bootstrap.serviceId} />
+      )}
+      {bootstrap && scope && screen === '실적·경제성' && (
         <ServerMeasurementPanel
-          initialText={bootstrap.measurement.sourceText}
+          initialKind={measurementKind}
+          examples={measurementExamples(bootstrap)}
+          initialText={measurementExamples(bootstrap)[measurementKind]}
           initialCohortId={
             dataset?.revision.cohort.cohortId ?? bootstrap.measurement.fields.cohort.cohortId
           }
@@ -264,14 +305,60 @@ export function ServerDemoClient({
               setImported(null)
               setEconomic(null)
             },
-            preview: (text, cohortId) =>
+            selectKind: (kind) => {
+              setMeasurementKind(kind)
+              setImported(null)
+              setDataset(null)
+              setEconomic(null)
+              const url = new URL(window.location.href)
+              url.searchParams.set('measurementKind', kind)
+              for (const name of ['importId', 'datasetRevision', 'economicRun']) {
+                const current =
+                  url.searchParams.get(name) ??
+                  sessionStorage.getItem(`enterprise-server-ref:${name}`)
+                if (current)
+                  sessionStorage.setItem(
+                    `enterprise-server-ref:${measurementKind}-${name}`,
+                    current,
+                  )
+                const next = sessionStorage.getItem(`enterprise-server-ref:${kind}-${name}`)
+                if (next) {
+                  url.searchParams.set(name, next)
+                  sessionStorage.setItem(`enterprise-server-ref:${name}`, next)
+                } else {
+                  url.searchParams.delete(name)
+                  sessionStorage.removeItem(`enterprise-server-ref:${name}`)
+                }
+              }
+              window.history.replaceState(window.history.state, '', url)
+              sessionStorage.setItem('enterprise-server-kind', kind)
+              void task(async (signal) => {
+                const importId = url.searchParams.get('importId'),
+                  datasetId = url.searchParams.get('datasetRevision'),
+                  economicId = url.searchParams.get('economicRun')
+                if (importId) setImported(await measurements.readImport(scope, importId, signal))
+                if (datasetId) setDataset(await measurements.readDataset(scope, datasetId, signal))
+                if (economicId)
+                  setEconomic(await measurements.readEconomic(scope, economicId, signal))
+              }).catch(() => {})
+            },
+            preview: (text, cohortId, kind) =>
               task(async (signal) => {
                 const input = {
                   ...bootstrap.measurement,
                   sourceText: text,
                   fields: {
                     ...bootstrap.measurement.fields,
-                    cohort: { ...bootstrap.measurement.fields.cohort, cohortId },
+                    measurementKind: kind,
+                    unit: kind === 'labor' ? 'person_minute' : bootstrap.measurement.fields.unit,
+                    cohort: {
+                      ...bootstrap.measurement.fields.cohort,
+                      cohortId,
+                      expectedPopulationCount:
+                        kind === 'outcome'
+                          ? bootstrap.measurement.fields.cohort.expectedPopulationCount
+                          : null,
+                    },
                   },
                 }
                 setImported(null)
@@ -283,7 +370,7 @@ export function ServerDemoClient({
                   signal,
                 )
                 setImported(fresh)
-                updateIds({ importId: fresh.import.id })
+                updateIds({ importId: fresh.import.id, [kind + '-importId']: fresh.import.id })
               }),
             validate: () =>
               task(async (signal) => {
@@ -318,7 +405,10 @@ export function ServerDemoClient({
                   commandKey('measurement-confirm', { id: imported.import.id, ...input }),
                   signal,
                 )
-                updateIds({ datasetRevision: saved.revision.id })
+                updateIds({
+                  datasetRevision: saved.revision.id,
+                  [saved.revision.measurementKind + '-datasetRevision']: saved.revision.id,
+                })
                 setDataset(await measurements.readDataset(scope, saved.revision.id, signal))
                 setImported(await measurements.readImport(scope, imported.import.id, signal))
                 setEconomic(null)
@@ -363,7 +453,10 @@ export function ServerDemoClient({
                   signal,
                 )
                 setEconomic(await measurements.readEconomic(scope, saved.id, signal))
-                updateIds({ economicRun: saved.id })
+                updateIds({
+                  economicRun: saved.id,
+                  [dataset.revision.measurementKind + '-economicRun']: saved.id,
+                })
               }),
           }}
         />
@@ -384,4 +477,59 @@ export function ServerDemoClient({
       {content}
     </EnterpriseShell>
   )
+}
+
+/** 동일 업무·정의·기간의 명시적 합성 예시이며 고객 관측으로 바꾸지 않는다. */
+function measurementExamples(
+  b: SyntheticServerBootstrap,
+): Readonly<Record<MeasurementKind, string>> {
+  const fields = b.measurement.fields
+  const common = {
+    serviceId: fields.serviceId,
+    definitionRevisionId: fields.definitionRevisionId,
+    populationId: fields.populationId,
+    period: fields.period,
+    occurredAt: fields.period.start,
+  }
+  const labor: EnterpriseMeasurement[] = [
+    {
+      ...common,
+      sourceRecordKey: 'synthetic-baseline-labor',
+      kind: 'labor',
+      phase: 'baseline',
+      roleId: 'operator',
+      economicEventId: 'synthetic-baseline-labor',
+      value: { status: 'known', quantity: '1200', unit: 'person_minute' },
+    },
+    {
+      ...common,
+      sourceRecordKey: 'synthetic-alternative-labor',
+      kind: 'labor',
+      phase: 'alternative',
+      roleId: 'operator',
+      economicEventId: 'synthetic-alternative-labor',
+      value: { status: 'known', quantity: '1000', unit: 'person_minute' },
+    },
+  ]
+  const quality: EnterpriseMeasurement[] = [
+    {
+      ...common,
+      sourceRecordKey: 'synthetic-quality',
+      kind: 'quality',
+      evaluationStage: 'joint_quality_slo',
+      populationCount: '100',
+      eligibleCount: '100',
+      missingCount: '0',
+      qualityPassedCount: '90',
+      sloPassedCount: '90',
+      jointPassedCount: '80',
+      jointBasis: 'assumed_joint',
+      sampleMethod: 'synthetic_sample',
+    },
+  ]
+  return {
+    outcome: b.measurement.sourceText,
+    labor: JSON.stringify(labor, null, 2),
+    quality: JSON.stringify(quality, null, 2),
+  }
 }

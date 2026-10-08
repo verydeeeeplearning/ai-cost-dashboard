@@ -17,7 +17,8 @@ import {
   ScreenNotice,
   ScreenPanel,
 } from '@/presentation/enterprise/screen-primitives'
-import styles from '@/presentation/enterprise/screens.module.css'
+import { ServerCommandRecovery } from '@/presentation/enterprise/server-command-recovery'
+import { TcaLedgerEditor } from '@/presentation/enterprise/tca-ledger-editor'
 import type { ServerWorkspaceBootstrap } from './server-workspace-types'
 import {
   serverWorkspaceApi,
@@ -39,23 +40,20 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
     [view, setView] = useState<TcaEvaluationView | null>(null),
     [preview, setPreview] = useState<ResultDocument3 | null>(null),
     [file, setFile] = useState<ExportedFile | null>(null)
-  const line = draft.lines[0]!,
-    amount = line.originalAmount.status === 'calculated' ? line.originalAmount.value.amount : '',
-    assumption = line.assumptions.join('\n')
   const command = useServerCommand(() => {
     setLedger(null)
     setView(null)
     setPreview(null)
     setFile(null)
   })
-  const load = async (signal: AbortSignal) => {
+  const load = async (signal: AbortSignal, restoreDraft = true) => {
     const id = serverRef('editableLedger'),
       runId = serverRef('tcaRun')
     if (id) {
       const l = await ledgers.read(scope, id, undefined, signal)
       signal.throwIfAborted()
       setLedger(l)
-      setDraft(tcaServerLedgerDraft(l))
+      if (restoreDraft) setDraft(tcaServerLedgerDraft(l))
     }
     if (runId) {
       const v = await tca.read(scope, runId, signal)
@@ -64,11 +62,6 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
     }
   }
   useServerInitialLoad(load, command.run)
-  const edit = (next: Partial<typeof line>) => {
-    setDraft({ ...draft, lines: [{ ...line, ...next }, ...draft.lines.slice(1)] })
-    setPreview(null)
-    setFile(null)
-  }
   const scenario: ScenarioInput7 = {
     ...b.scenario,
     tca: {
@@ -91,49 +84,24 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
           않습니다. 원장 정정은 이전 고정 TC 결과를 변경하지 않습니다.
         </ScreenNotice>
         {command.error && <p role="alert">{command.error}</p>}
-        <label className={styles.form}>
-          월간 API 비용 가정
-          <input
-            value={amount}
-            onChange={(e) =>
-              edit({
-                originalAmount: e.target.value.trim()
-                  ? {
-                      status: 'calculated',
-                      value: { amount: e.target.value, currency: draft.boundary.reportingCurrency },
-                    }
-                  : {
-                      status: 'unknown',
-                      reasonCode: 'AMOUNT_UNCONFIRMED',
-                      missingFields: ['amount'],
-                    },
-              })
-            }
-          />
-        </label>
-        <label className={styles.form}>
-          비용 가정 설명
-          <textarea
-            value={assumption}
-            onChange={(e) =>
-              edit({ assumptions: e.target.value.split('\n').filter((x) => x.trim()) })
-            }
-          />
-        </label>
-        <p>
-          분류 {line.categoryId} · 담당 {line.ownerRole} · {draft.boundary.recognitionBasis} ·{' '}
-          {draft.boundary.reportingCurrency} · 세금 {draft.boundary.taxPolicy}
-        </p>
-        <ScreenAction
-          unavailable={command.busy || !!command.error || !assumption.trim()}
-          unavailableReason="비용 가정 설명과 현재 처리 상태를 확인해 주세요."
-          onClick={() =>
+        <TcaLedgerEditor
+          draft={draft}
+          initial={b.ledgerDraft}
+          busy={command.busy}
+          onChange={(next) => {
+            setDraft(next)
+            setPreview(null)
+            setFile(null)
+          }}
+          onSave={(next) =>
             void command.run(async (signal) => {
+              if (!ledger && serverRef('editableLedger'))
+                throw new Error('HTTP 409 현재 원장 조회 후 내 초안으로 새 개정을 저장해 주세요.')
               const saved = await ledgers.save(
                 scope,
-                draft,
+                next,
                 ledger,
-                command.key('ledger-save', { draft, revision: ledger?.revision.id }),
+                command.key('ledger-save', { draft: next, revision: ledger?.revision.id }),
                 signal,
               )
               signal.throwIfAborted()
@@ -144,16 +112,44 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
               rememberServerRef('editableLedger', saved.ledgerId)
             })
           }
-        >
-          비용 가정 원장 개정 저장
-        </ScreenAction>
+        />
         <ScreenAction
           unavailable={command.busy}
           unavailableReason="서버 요청을 처리 중입니다."
-          onClick={() => void command.run(load)}
+          onClick={() => void command.run((signal) => load(signal, false))}
         >
           현재 권한으로 비용 원장 다시 조회
         </ScreenAction>
+        <ServerCommandRecovery
+          error={command.error}
+          busy={command.busy}
+          onRead={() => void command.run((signal) => load(signal, false))}
+          onRetry={() => void command.run((signal) => load(signal, false))}
+          onRebase={() =>
+            void command.run(async (signal) => {
+              const id = serverRef('editableLedger')
+              if (!id) throw new Error('현재 원장 식별자가 필요합니다.')
+              const head = await ledgers.read(scope, id, undefined, signal)
+              const saved = await ledgers.save(
+                scope,
+                draft,
+                head,
+                command.key('ledger-rebase', { draft, revision: head.revision.id }),
+                signal,
+              )
+              signal.throwIfAborted()
+              setLedger(saved)
+              setDraft(tcaServerLedgerDraft(saved))
+              setPreview(null)
+              setFile(null)
+            })
+          }
+          onCancel={() => {
+            setDraft(ledger ? tcaServerLedgerDraft(ledger) : b.ledgerDraft)
+            setPreview(null)
+            setFile(null)
+          }}
+        />
         {ledger && (
           <p data-testid="editable-ledger-revision">
             원장 개정 {ledger.revision.id} · 세대 {ledger.generation} · 경계 {ledger.boundary.id} ·
@@ -163,6 +159,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
       </ScreenPanel>
       <ServerTcaPanel
         initial={scenario}
+        outcomeContext={b.measurement.fields}
         view={view}
         preview={preview}
         file={file}

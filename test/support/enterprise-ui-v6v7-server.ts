@@ -1,3 +1,4 @@
+import { seedRepairApproval, seedRepairPortfolioChoices } from './enterprise-ui-v6v7-repair-seed'
 import { seedUiExportPortfolio } from './enterprise-ui-export-portfolio'
 import { DrizzleEnterpriseReviewUnitOfWork } from '@/infrastructure/db/enterprise-review-unit-of-work'
 import { DrizzleEnterpriseReviewExportUnitOfWork } from '@/infrastructure/db/enterprise-review-export-unit-of-work'
@@ -24,6 +25,7 @@ import { createServer } from 'node:http'
 import { randomUUID, createHash } from 'node:crypto'
 import { writeFile, mkdir } from 'node:fs/promises'
 import next from 'next'
+import { fileURLToPath } from 'node:url'
 import { createUiV6V7Fixture, crossContext, crossScope } from './enterprise-ui-v6v7-fixture'
 import { syntheticScenario } from './application'
 import { TcaEvaluations } from '@/application/tca/evaluations'
@@ -39,7 +41,7 @@ import { createEnterpriseInvestmentRoutes } from '@/infrastructure/http/routes/e
 import { createEnterpriseInvestmentComparisonRoutes } from '@/infrastructure/http/routes/enterprise-investment-comparisons-api'
 import { parseTcaScenarioInput } from '@/infrastructure/persistence/tca-scenario-schema'
 import type { RouteHandler } from '@/infrastructure/http/route'
-import type { SyntheticServerBootstrap } from '@/application/enterprise/dtos/synthetic-server'
+import type { ServerWorkspaceBootstrap } from '@/app/enterprise/server/server-workspace-types'
 import { USER_ID, ORG_ID } from './platform-db'
 async function main() {
   const port = Number(process.env.ENTERPRISE_UI_SERVER_PORT ?? '3192')
@@ -201,9 +203,12 @@ async function main() {
     returnPath: '/enterprise/synthetic-server/screens/reviews',
     returnPeriod: reviewSeed.period,
   }
+  const repairPortfolioFields = await seedRepairPortfolioChoices(reviewSeed, deps)
+  const repairSeed = await seedRepairApproval(fixture, deps)
   const finalSeed = await seedUiFinal(fixture, deps, cost)
-  const bootstrap: SyntheticServerBootstrap = {
+  const bootstrap: ServerWorkspaceBootstrap = {
     ...finalSeed,
+    portfolioFields: repairPortfolioFields,
     scenario,
     serviceId: fixture.service.entityId,
     costLedgerRevisionId: cost.ledger.id,
@@ -310,6 +315,29 @@ async function main() {
     ['GET', 'measurement-datasets/([^/]+)', 'datasetRead', ['revisionId']],
     ['POST', 'economic-evaluations', 'economicEvaluate', []],
     ['GET', 'economic-evaluations/([^/]+)', 'economicRead', ['runId']],
+    ['POST', 'resource-allocations', 'resourceAllocationCreate', []],
+    [
+      'POST',
+      'resource-allocations/([^/]+)/revisions',
+      'resourceAllocationRevise',
+      ['allocationId'],
+    ],
+    ['GET', 'resource-allocation-revisions/([^/]+)', 'resourceAllocationRead', ['revisionId']],
+    [
+      'POST',
+      'portfolios/([^/]+)/dependency-previews',
+      'portfolioDependenciesPreview',
+      ['portfolioId'],
+    ],
+    [
+      'POST',
+      'portfolios/([^/]+)/dependency-inclusions',
+      'portfolioDependenciesInclude',
+      ['portfolioId'],
+    ],
+    ['GET', 'portfolios/([^/]+)/current-decision', 'portfolioCurrentDecision', ['portfolioId']],
+    ['POST', 'portfolios/([^/]+)/authorizations', 'portfolioAuthorize', ['portfolioId']],
+    ['POST', 'portfolios/([^/]+)/budget-links', 'portfolioBudget', ['portfolioId']],
     ['POST', 'resource-pools', 'resourceCreate', []],
     ['GET', 'resource-pools/([^/]+)', 'resourceRead', ['resourceId']],
     ['POST', 'resource-pools/([^/]+)/revisions', 'resourceRevise', ['resourceId']],
@@ -320,7 +348,12 @@ async function main() {
     ['POST', 'contract-transition-previews', 'contractTransitionPreview', []],
     ['POST', 'investment-cash-flow-previews', 'investmentCashFlowPreview', []],
   ]
-  const application = next({ dev: true, hostname: '127.0.0.1', port })
+  const application = next({
+    dev: true,
+    hostname: '127.0.0.1',
+    port,
+    dir: fileURLToPath(new URL('../../', import.meta.url)),
+  })
   await application.prepare()
   const handle = application.getRequestHandler()
   let failure = false
@@ -334,6 +367,12 @@ async function main() {
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url!, `http://127.0.0.1:${port}`)
+      if (url.pathname === '/__ui-fixture/repair-portfolio') {
+        res.setHeader('Cache-Control', 'private, no-store')
+        res.setHeader('Content-Type', 'application/json')
+        res.end(JSON.stringify(repairSeed))
+        return
+      }
       if (url.pathname === '/__ui-fixture/review-target') {
         res.setHeader('Cache-Control', 'private, no-store')
         res.setHeader('Content-Type', 'application/json')

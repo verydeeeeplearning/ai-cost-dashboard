@@ -1,9 +1,12 @@
 'use client'
 import { useState } from 'react'
+import type { MeasurementPreviewFields } from '@/application/enterprise/use-cases/observations'
+import { editorNonNegative } from '@/application/enterprise/ui-number-input'
+import { TcaResultDetail, formatTcaCost } from './tca-result-detail'
 import type { ResultDocument3, ScenarioInput7 } from '@/application/tca/documents'
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
 import type { ExportedFile } from '@/application/ports/result-exporter'
-import { ScreenAction, ScreenPanel, ScreenNotice, ScreenTable } from './screen-primitives'
+import { ScreenAction, ScreenPanel, ScreenNotice } from './screen-primitives'
 import styles from './screens.module.css'
 import { ScreenDialog } from './screen-dialog'
 export interface ServerTcaActions {
@@ -15,6 +18,7 @@ export interface ServerTcaActions {
 }
 export function ServerTcaPanel({
   initial,
+  outcomeContext,
   view,
   file,
   busy,
@@ -22,6 +26,10 @@ export function ServerTcaPanel({
   preview,
 }: {
   readonly initial: ScenarioInput7
+  readonly outcomeContext?: Pick<
+    MeasurementPreviewFields,
+    'definitionRevisionId' | 'period' | 'populationId' | 'unit'
+  >
   readonly view: TcaEvaluationView | null
   readonly file: ExportedFile | null
   readonly busy: boolean
@@ -30,15 +38,44 @@ export function ServerTcaPanel({
 }) {
   const [label, setLabel] = useState(initial.workloadSetId),
     [confirm, setConfirm] = useState(false),
-    [runId, setRunId] = useState('')
-  const scenario = { ...initial, workloadSetId: label },
+    [runId, setRunId] = useState(''),
+    [outcomeAmount, setOutcomeAmount] = useState(
+      initial.tca.outcome.status === 'calculated' ? initial.tca.outcome.quantity.value : '',
+    ),
+    [cohortComplete, setCohortComplete] = useState(true)
+  let outcomeValid = !outcomeAmount.trim()
+  try {
+    if (outcomeAmount.trim()) outcomeValid = editorNonNegative(outcomeAmount)
+  } catch {
+    outcomeValid = false
+  }
+  const scenario: ScenarioInput7 = {
+      ...initial,
+      workloadSetId: label,
+      tca: {
+        ...initial.tca,
+        ...(outcomeContext && outcomeAmount.trim() && outcomeValid
+          ? {
+              outcomeDefinitionRevisionId: outcomeContext.definitionRevisionId,
+              outcome: {
+                status: 'calculated',
+                definitionRevisionId: outcomeContext.definitionRevisionId,
+                quantity: {
+                  value: outcomeAmount,
+                  unit: outcomeContext.unit,
+                  period: outcomeContext.period,
+                  populationId: outcomeContext.populationId,
+                },
+                cohortComplete,
+                measurementKind: 'joint_quality_slo',
+                confidence: 'assumed',
+              },
+            }
+          : { outcome: { status: 'unknown', reasonCode: 'OUTCOME_NOT_MEASURED' } }),
+      },
+    },
     current = preview?.scenario.workloadSetId === label
-  const cost = (value: ResultDocument3['result']['total']) =>
-    value.status === 'calculated'
-      ? `${value.value.amount} ${value.value.currency}`
-      : value.status === 'unknown'
-        ? `미산정 · ${value.reasonCode}${value.knownPartial ? ` · 확인 부분 ${value.knownPartial.amount} ${value.knownPartial.currency}` : ''}`
-        : `해당 없음 · ${value.reasonCode}`
+  const cost = formatTcaCost
   return (
     <ScreenPanel title="서버 고정 TC 검토">
       <ScreenNotice title="합성 입력 · 실제 로컬 HTTP·DB 저장">
@@ -54,10 +91,47 @@ export function ServerTcaPanel({
           }}
         />
       </label>
+      <label className={styles.form}>
+        예상 유효 결과
+        <input
+          inputMode="decimal"
+          value={outcomeAmount}
+          aria-invalid={!outcomeValid}
+          aria-describedby={!outcomeValid ? 'tca-outcome-error' : undefined}
+          disabled={!outcomeContext}
+          onChange={(event) => {
+            setOutcomeAmount(event.target.value)
+            actions.invalidatePreview()
+          }}
+        />
+      </label>
+      {!outcomeValid && (
+        <p role="alert" id="tca-outcome-error">
+          유효 결과는 0 이상의 10진수로 입력해 주세요. 작은 양수는 0으로 반올림하지 않습니다.
+        </p>
+      )}
+      <label>
+        <input
+          type="checkbox"
+          checked={cohortComplete}
+          onChange={(event) => {
+            setCohortComplete(event.target.checked)
+            actions.invalidatePreview()
+          }}
+        />{' '}
+        같은 합성 코호트의 결과 정의·기간 완료 확인
+      </label>
+      {outcomeContext && (
+        <p>
+          결과 정의 {outcomeContext.definitionRevisionId} · {outcomeContext.period.start} ~{' '}
+          {outcomeContext.period.end} · {outcomeContext.populationId} · {outcomeContext.unit} · 공동
+          품질·SLO 합성 가정
+        </p>
+      )}
       <div className={styles.actions}>
         <ScreenAction
           unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
-          unavailable={busy || !label.trim()}
+          unavailable={busy || !label.trim() || !outcomeValid}
           onClick={() => {
             actions.invalidatePreview()
             void actions.preview(scenario).catch(() => {})
@@ -78,6 +152,7 @@ export function ServerTcaPanel({
           저장 전 미리보기 · 지문 {preview.fingerprint} · {cost(preview.result.total)} · DB 고정 전
         </p>
       )}
+      {preview && <TcaResultDetail document={preview} preview />}
       <ScreenDialog
         open={confirm}
         title="서버 TC 고정 저장 확인"
@@ -128,18 +203,7 @@ export function ServerTcaPanel({
                 검토 {view.document.scenario.workloadSetId} · 총비용{' '}
                 {cost(view.document.result.total)}
               </p>
-              <ScreenTable
-                label="서버 고정 TC 비용 행"
-                headings={['고정 행', '비용', '총비용 포함']}
-              >
-                {view.document.result.rows.map((row) => (
-                  <tr key={row.lineRevisionId}>
-                    <th scope="row">{row.lineRevisionId}</th>
-                    <td>{cost(row.cost)}</td>
-                    <td>{row.includedInTotal ? '포함' : '제외'}</td>
-                  </tr>
-                ))}
-              </ScreenTable>
+              <TcaResultDetail document={view.document} />
               {view.sourceWarnings.map((w) => (
                 <ScreenNotice key={w.sourceRevisionId} warning title={`원천 상태 ${w.state}`}>
                   고정 근거 {w.sourceRevisionId}. 과거 결과의 현재 read 권한을 확인했습니다.

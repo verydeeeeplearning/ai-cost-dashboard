@@ -110,3 +110,25 @@ export class EnterpriseOperationsApiClient {
     return input
   }
 }
+
+/** 서버 metadata와 nested scope를 제외하고 현재 업무 필드만 새 개정으로 투영한다. */
+export function operatingModelDraft(
+  view: OperatingServerView,
+): EnterpriseWire<Extract<OperatingEditFields, { kind: 'operating_model' }>> {
+  const r = view.revision
+  if (r.kind !== 'operating_model') throw new Error('운영 공수 개정이 필요합니다.')
+  const { scope: modelScope, ...model } = r.model,
+    { scope: assistedScope, ...assisted } = r.assisted
+  void [modelScope, assistedScope]
+  return {
+    kind: 'operating_model',
+    name: r.name,
+    serviceId: r.serviceId,
+    serviceRevisionId: r.serviceRevisionId,
+    evidenceRefs: r.evidenceRefs,
+    model,
+    assisted,
+    pricing: r.pricing,
+    laborDatasetRevisionId: r.laborDatasetRevisionId,
+  }
+}

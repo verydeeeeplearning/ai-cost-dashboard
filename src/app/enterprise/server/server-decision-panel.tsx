@@ -24,6 +24,10 @@ import {
   ScreenPanel,
   ScreenTable,
 } from '@/presentation/enterprise/screen-primitives'
+import { DecisionBaselineNotice } from '@/presentation/enterprise/decision-baseline-notice'
+import { ServerCommandRecovery } from '@/presentation/enterprise/server-command-recovery'
+import { formatTcaCost } from '@/presentation/enterprise/tca-result-detail'
+import editor from '@/presentation/enterprise/enterprise-editor.module.css'
 import { ScreenDialog } from '@/presentation/enterprise/screen-dialog'
 import styles from '@/presentation/enterprise/screens.module.css'
 const api = new EnterpriseDecisionApiClient(serverWorkspaceApi)
@@ -40,12 +44,14 @@ export function ServerDecisionPanel({
     [evaluation, setEvaluation] = useState<DecisionEvaluationViewDto | null>(null),
     [record, setRecord] = useState<DecisionRecordDto | null>(null),
     [reason, setReason] = useState('합성 가정 검토 · 완전 비용·품질 근거 확인 필요'),
-    [confirm, setConfirm] = useState(false)
+    [confirm, setConfirm] = useState(false),
+    [detail, setDetail] = useState<string | null>(null)
   const command = useServerCommand(() => {
     setView(null)
     setPreview(null)
     setEvaluation(null)
     setRecord(null)
+    setDetail(null)
   })
   const load = async (signal: AbortSignal) => {
     const v = await api.read(scope, b.decision.decisionCase.id, { signal })
@@ -72,25 +78,93 @@ export function ServerDecisionPanel({
         않습니다.
       </ScreenNotice>
       {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandRecovery
+        error={command.error}
+        busy={command.busy}
+        onRead={() => void command.run(load)}
+        onRetry={command.retry}
+      />
       {view && (
         <>
           <p>
             안건 {view.revision.name} · 고정 개정 {view.revision.id}
           </p>
-          <ScreenTable label="고정 서버 후보" headings={['후보', '비용 범위', '품질']}>
+          <DecisionBaselineNotice revision={view.revision} />
+          <ScreenTable label="고정 서버 후보" headings={['후보', '비용 범위', '품질', '금액 근거']}>
             {view.alternatives.map((a) => (
               <tr key={a.id}>
                 <th scope="row">{a.name}</th>
                 <td>{a.costCoverage}</td>
                 <td>{a.qualityRatio ?? '미확인'}</td>
+                <td>
+                  <ScreenAction onClick={() => setDetail(a.id)}>금액 근거 · {a.name}</ScreenAction>
+                </td>
               </tr>
             ))}
           </ScreenTable>
         </>
       )}
+      <ScreenDialog
+        open={detail !== null && view !== null}
+        title="고정 대안 금액 원천 상세"
+        onCancel={() => setDetail(null)}
+      >
+        {view &&
+          view.alternatives
+            .filter((a) => a.id === detail)
+            .map((a) => (
+              <div key={a.id} className={editor.stack}>
+                <p>
+                  현재 read로 허용된 고정 안건 {view.revision.id} · 대안 {a.id} · hash{' '}
+                  {a.payloadHash} · 담당 {view.revision.ownerRole}
+                </p>
+                <p>
+                  기간 {a.period.start} ~ {a.period.end} · 비용 범위 {a.costCoverage} · 합성{' '}
+                  {scope.dataMode}
+                </p>
+                {a.components.map((component) => (
+                  <div key={component.id}>
+                    <p>
+                      고정 요소 {component.id} · 공수 {component.humanMinutes ?? '미확인'}분
+                    </p>
+                    {component.costLines.map((line) => (
+                      <section key={line.economicEventId}>
+                        <h3>{line.sourceLineKey}</h3>
+                        <p>
+                          {formatTcaCost(line.cost)} · {line.recognitionBasis} · {line.inclusion}
+                        </p>
+                        <p>
+                          기간 {line.period.start} ~ {line.period.end} · 원천 사건{' '}
+                          {line.economicEventId} · 부모 사건{' '}
+                          {line.includedInEconomicEventId ?? '없음'} · 제외 이유{' '}
+                          {line.exclusionReason ?? '해당 없음'}
+                        </p>
+                      </section>
+                    ))}
+                  </div>
+                ))}
+                {a.assumptions.map((assumption, index) => (
+                  <p key={index}>
+                    가정 {assumption.field}: {assumption.statement}
+                  </p>
+                ))}
+                {a.evidence.map((ref, index) => (
+                  <p key={index}>
+                    근거 {ref.dataType} · {ref.scope} · {ref.revisionId} · 적용{' '}
+                    {ref.applicabilityRevisionId}
+                  </p>
+                ))}
+                <p>
+                  포함 사건은 고정 엔진에서 한 번씩 합산합니다. 상세는 이 안건 개정의 원천이며 다른
+                  실행의 원천을 대신하지 않습니다.
+                </p>
+              </div>
+            ))}
+        <ScreenAction onClick={() => setDetail(null)}>금액 원천 상세 닫기</ScreenAction>
+      </ScreenDialog>
       <ScreenAction
         unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
-        unavailable={command.busy || !view}
+        unavailable={command.busy || !view || view.revision.baselineAlternativeRevisionId === null}
         onClick={() =>
           void command.run(async (signal) => {
             if (!view) return
@@ -110,7 +184,9 @@ export function ServerDecisionPanel({
       </ScreenAction>
       <ScreenAction
         unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
-        unavailable={command.busy || !preview}
+        unavailable={
+          command.busy || !preview || view?.revision.baselineAlternativeRevisionId === null
+        }
         onClick={() => setConfirm(true)}
       >
         서버 대안 평가 고정 저장
