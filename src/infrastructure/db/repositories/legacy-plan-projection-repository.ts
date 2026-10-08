@@ -112,7 +112,7 @@ export class DrizzleLegacyPlanProjectionRepository implements LegacyPlanProjecti
   }
   async requireCurrentProcessing(record: LegacyPlanProjectionRecord, actorUserId: string) {
     const status = await this.database.execute(
-      sql`select p.status as project_status,s.status as scenario_status,r.input from projects p join scenarios s on s.project_id=p.id and s.organization_id=p.organization_id join scenario_revisions r on r.scenario_id=s.id and r.organization_id=s.organization_id where p.organization_id=${record.organizationId} and p.id=${record.projectId} and s.id=${record.scenarioId} and r.id=${record.scenarioRevisionId}`,
+      sql`select p.status as project_status,s.status as scenario_status,r.input from projects p join scenarios s on s.project_id=p.id and s.organization_id=p.organization_id join scenario_revisions r on r.scenario_id=s.id and r.organization_id=s.organization_id where p.organization_id=${record.organizationId} and p.id=${record.projectId} and s.id=${record.scenarioId} and r.id=${record.scenarioRevisionId} ${this.writable ? sql`for update of p,s` : sql``}`,
     )
     const row = status.rows[0]
     if (!row || row.project_status !== 'active' || row.scenario_status !== 'active')

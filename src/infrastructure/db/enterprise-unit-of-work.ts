@@ -1,3 +1,4 @@
+import { DrizzleLegacyPlanReplayReader } from './repositories/legacy-plan-replay-reader'
 import { DrizzleLegacyPlanProjectionRepository } from './repositories/legacy-plan-projection-repository'
 import 'server-only'
 import { sql } from 'drizzle-orm'
@@ -43,6 +44,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db, false, evidence)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
   return {
+    legacyPlanReplay: new DrizzleLegacyPlanReplayReader(db),
     legacyPlanProjections: {
       getById: legacyPlanProjections.getById.bind(legacyPlanProjections),
       requiredAccessReferences:
@@ -152,6 +154,7 @@ export function createEnterpriseTransactionalPorts(
   const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
   return {
+    legacyPlanReplay: new DrizzleLegacyPlanReplayReader(db),
     legacyPlanProjections: new DrizzleLegacyPlanProjectionRepository(db, true),
     decisionTargets: new DrizzleDecisionTargetReader(db),
     tcaEvaluations: new DrizzleTcaEvaluationRepository(db, true),

@@ -302,3 +302,11 @@ parser/mapping고정개정사슬과raw보존만료실행이현재누락임을확
 - Current rights race repair 8b692ba: actual PostgreSQL16.14 seven scoped cases plus 41 related tests PASS; own isolated container stopped after verification, data preserved. This is not complete EE-DATA-10 adjudication.
 - Whole999283e: 6950PASS / 0FAIL / 2SKIP, process exit1 due application89.3155% (64 branches short). Complete current-source gate UNRUN. Original 180 criteria remain61PASS/119PARTIAL; no test-count completion conversion.
 - Source-next plan bridge: actual original run -> explicit workload classifications -> element rows -> same-transaction ledger -> TC manifest/strict restoration; producerHTTP/support/billing production consumption remains in progress. Latest draft producer API contract is legacy-plan-ledger-api-contract.md.
+
+
+## 2026-10-08 fixed plan source and producer API
+
+- ef034b7 -> 3c55713 actual source bridge and0039/0040 integrated; conflicting backup/ignore entries preserve V5 reader repair and current-rights ordering. Native source5files43PASS, related9files77PASS,144-table drift/type/lint/artifact/arch PASS. Evidence: legacy-plan-projection/README.md.
+- Producer preview/create/read factory plus thin Next paths registered. Original fixed source/classification/element rows are saved with ledger+audit+idempotency in the same transaction; current permissions and fresh processing are required on successful replay. Source preview and TC freeze fingerprints are distinct. Current3files27PASS/type/scopedlintwarning0/format/artifacts/archPASS. Evidence: legacy-plan-ledger-api/README.md.
+- UI/TCP/realClerk/livePG producer contention and complete source journeys remain UNRUN. No whole180 criterion is closed from counts. Customer/production remains deferred.
+- Numeric followup7ead62b -> b98d7dc reports worker20PASS/15PARTIAL/1UNRUN across36. Global61PASS/119PARTIAL unchanged pending original-oracle scope adjudication. R2 fixed evaluation target common reader is under separate validation; domain tail/units/readiness leaves remain parent-assigned. Canonical current-source rights for six decision/investment paths are pending repair.

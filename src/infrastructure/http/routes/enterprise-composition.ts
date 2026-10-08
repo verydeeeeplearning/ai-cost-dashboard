@@ -1,3 +1,4 @@
+import { createLegacyPlanLedgerRoutes } from './enterprise-legacy-plan-ledgers-api'
 import { randomBytes } from 'node:crypto'
 import type { EnterpriseReviewUnitOfWork } from '@/application/enterprise/ports/enterprise-review-reader'
 import { DrizzleEnterpriseReviewUnitOfWork } from '@/infrastructure/db/enterprise-review-unit-of-work'
@@ -340,5 +341,15 @@ export function enterpriseReviewExportRoute(
   return (request, context) => {
     reviewExportRoutes ??= createEnterpriseReviewExportRoutes(enterpriseReviewExportDependencies())
     return reviewExportRoutes[id](request, context)
+  }
+}
+
+let legacyPlanRoutes: ReturnType<typeof createLegacyPlanLedgerRoutes> | null = null
+export function enterpriseLegacyPlanLedgerRoute(
+  id: keyof ReturnType<typeof createLegacyPlanLedgerRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    legacyPlanRoutes ??= createLegacyPlanLedgerRoutes(enterpriseDependencies())
+    return legacyPlanRoutes[id](request, context)
   }
 }

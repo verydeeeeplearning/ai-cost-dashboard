@@ -15,3 +15,12 @@ preview는 fixed source/classification/boundary/element/period/hash와차이·�
 보관된계획이나철회source로새처리는거부합니다. 과거proof/원장/TC는같은정확한engine artifact로strict복원하며응답권한은별도로다시검사합니다. 원장manifest projectionBindings에는원본run/scenario revision/input/result/full-document/manifest hash와registration ID/hash·행key·경제사건ID가고정됩니다. TC·보고의private원본계획·조직catalog·조직측정은현재읽기권한교집합을적용합니다.
 
 현재typed코드는 source-next의application/tca/{legacy-plan-replay,build-legacy-plan-projection,project-legacy-plan-cost-lines,fixed-projections}.ts와domain/tca/legacy-plan-projection.ts입니다. 저장은정식0039/0040과legacy-plan-projection-repository이며기존95fe TC engine archive를따로보존했습니다. SupportCharge1 typed policy와billing facade/current mapping·review signal 소비 연결은별도후속작업이며계획projection완료증거에포함하지않습니다. 고객실제연동과금융실현효과로표시하지않습니다.
+
+
+## Implemented server checkpoint
+
+The three proposed routes are now registered by createLegacyPlanLedgerRoutes in enterprise-legacy-plan-ledgers-api.ts and enterpriseLegacyPlanLedgerRoute in composition. Exact body schema is legacyPlanLedgerBody. The preview returns projection/boundary/lines/total/previewFingerprint/syntheticDependency; save returns organizationId/dataMode/ledgerId/generation/projection/boundary/revision/total/previewFingerprint/scenario. GET returns the fixed projection record. Existing Bearer and same-origin rules remain required; writes use the existing tca flag and demo mode.
+
+A fixed boundary from the existing ledger API is required. All original workload registrations must exist in the chosen mode. All original periods need explicit mappings; periodIds selects rows inside the fixed boundary. Preview IDs are temporary. Use saved.scenario for existing TC preview, then that document's fingerprint for TC freeze. Source previewFingerprint and TC fingerprint are distinct commands.
+
+Actual factory HTTP/PGlite/UoW checks: 3files27PASS with type/lint/format/artifact/arch PASS. Next/TCP/browser/real Clerk and complete source journey are UNRUN. Evidence: legacy-plan-ledger-api/README.md.

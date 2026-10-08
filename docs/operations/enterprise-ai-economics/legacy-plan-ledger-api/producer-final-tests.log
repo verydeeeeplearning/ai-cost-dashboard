@@ -1,0 +1,46 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts (10 tests) 45439ms
+   ✓ 실제 구형 실행의 mode 등록 proof reader (3)
+     ✓ 구형 실행에 mode를 자동 붙이지 않고 모든 업무 등록을 요구한다 5567ms
+     ✓ 명시적 전체 demo 등록 뒤만 재현하고 customer·다른 조직으로 전용하지 않는다 2143ms
+     ✓ 고정 reader 재방문은 원본·등록·감사·멱등을 새로 저장하지 않는다 1471ms
+   ✓ 고정 계산에서 새로운 원장 출처 proof 생성 (1)
+     ✓ 원래 금액·가정·기간·업무 등록을 대사하고 현금일을 미확인으로 유지한다 2200ms
+   ✓ 정식0039 migration과 계산 원장 출처의 같은 DB transaction (4)
+     ✓ 실제 source 재현·자식 참조를 저장하고 조회가 새 기록을 만들지 않는다 2883ms
+     ✓ row 금액과 record hash를 함께 위조해도 원래 계산 source에서 복원해 거부한다 1989ms
+     ✓ 저장 실패는 proof·rows·classification을 함께 rollback한다 2006ms
+     ✓ 계획 보관 뒤 과거 고정 proof는 유지하고 신규 처리만 거부한다 2473ms
+   ✓ 원래 비용 요소 → 원장 → TC3 저장의 strict bridge (2)
+     ✓ fixed plan elements retain original currency and fixed FX=false 12964ms
+     ✓ fixed plan elements retain original currency and fixed FX=true 11738ms
+ ✓ |db| test/integration/http/enterprise-tca-ledgers.test.ts (12 tests) 64795ms
+   ✓ TC 원장 편집의 실제 HTTP·개정·권한·원자 저장 (12)
+     ✓ 새 원장·경계·행·감사와 멱등 재전송을 원자 저장하고 조회는 쓰지 않는다 9553ms
+     ✓ 정정은 새 고정 원장을 만들고 오래된 CAS와 이전 TC 결과를 보존한다 6488ms
+     ✓ 미존재 고정 경계와 잘못된 포함 관계는 identity·개정·감사 흔적을 남기지 않는다 4316ms
+     ✓ 서버 metadata·관측 라벨 주입과 고객 모드 쓰기를 거부한다 4619ms
+     ✓ 현재 process 회수는 성공 replay를 거부하고 read 회수는 조회 본문을 숨긴다 5288ms
+     ✓ 감사 실패면 업무 쓰기·멱등 완료를 rollback하고 같은 키 재시도가 성공한다 4883ms
+     ✓ 명시한0원과 미확인 금액을 구분하고 합성 가정 라벨을 유지한다 4770ms
+     ✓ 포함 설명 행은 부모 사건에 연결해 비용을 한 번만 더하고 순환은 거부한다 4725ms
+     ✓ 조회 query 중복·미등록 필드와 다른 원장의 개정 참조를 거부하고 쓰지 않는다 4822ms
+     ✓ 고정 공개 단가를 실제 catalog·binding에서 해석하고 원장에4953.6USD 가정으로 저장한다 5675ms
+     ✓ 공개 가격 원천의 현재 process 권리를 성공 replay에서도 검사하고 과거 read를 보존한다 5029ms
+     ✓ 호출자가 단가·관측 라벨·다른 출처를 넣어 공개 계획 원천을 바꿀 수 없다 4626ms
+ ✓ |db| test/integration/http/enterprise-legacy-plan-ledgers.test.ts (5 tests) 24165ms
+   ✓ server fixed legacy source producer HTTP (5)
+     ✓ preview is read-only and stable; create/replay/read then explicit TC freeze preserve original run 11982ms
+     ✓ stale/forged fields and mode/organization/archival are rejected without partial ledger writes 2806ms
+     ✓ registered audit failure rolls back proof children, lines, ledger and success key 3227ms
+     ✓ fresh role/membership checks block new writes and reads; old storage is unchanged 2749ms
+     ✓ archival preserves fixed source lookup and writer-off preview while blocking new writes 3399ms
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  13:23:17
+   Duration  75.15s (tests 94%, transform 3%, import 2%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/plan-source-replay/producer-final-tests.json

@@ -1,0 +1,99 @@
+[
+  {
+    "name": "producer-final-tests",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "vitest",
+      "run",
+      "test/integration/http/enterprise-legacy-plan-ledgers.test.ts",
+      "test/integration/http/enterprise-tca-ledgers.test.ts",
+      "test/integration/db/enterprise/legacy-plan-source-reader.test.ts",
+      "--reporter=default",
+      "--reporter=json",
+      "--outputFile=.data\\plan-source-replay\\producer-final-tests.json"
+    ],
+    "startUtc": "2026-10-08T04:23:16.576532+00:00",
+    "endUtc": "2026-10-08T04:24:32.723629+00:00",
+    "exit": 0
+  },
+  {
+    "name": "producer-final-type",
+    "command": [
+      "pnpm.cmd",
+      "typecheck"
+    ],
+    "startUtc": "2026-10-08T04:24:32.723629+00:00",
+    "endUtc": "2026-10-08T04:24:41.785737+00:00",
+    "exit": 0
+  },
+  {
+    "name": "producer-final-lint",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "eslint",
+      "src/application/tca/ports/legacy-plan-replay-reader.ts",
+      "src/application/tca/legacy-plan-ledger-commands.ts",
+      "src/infrastructure/db/repositories/legacy-plan-replay-reader.ts",
+      "src/infrastructure/db/repositories/legacy-plan-projection-repository.ts",
+      "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "src/infrastructure/http/routes/enterprise-legacy-plan-ledgers-api.ts",
+      "src/infrastructure/http/routes/enterprise-composition.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/legacy-plan-ledgers/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/legacy-plan-ledgers/preview/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/legacy-plan-projections/[projectionId]/route.ts",
+      "test/integration/http/enterprise-legacy-plan-ledgers.test.ts",
+      "--max-warnings",
+      "0"
+    ],
+    "startUtc": "2026-10-08T04:24:41.785737+00:00",
+    "endUtc": "2026-10-08T04:24:46.773306+00:00",
+    "exit": 0
+  },
+  {
+    "name": "producer-final-format",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "prettier",
+      "--check",
+      "src/application/tca/ports/legacy-plan-replay-reader.ts",
+      "src/application/tca/legacy-plan-ledger-commands.ts",
+      "src/infrastructure/db/repositories/legacy-plan-replay-reader.ts",
+      "src/infrastructure/db/repositories/legacy-plan-projection-repository.ts",
+      "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "src/infrastructure/http/routes/enterprise-legacy-plan-ledgers-api.ts",
+      "src/infrastructure/http/routes/enterprise-composition.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/legacy-plan-ledgers/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/legacy-plan-ledgers/preview/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/legacy-plan-projections/[projectionId]/route.ts",
+      "test/integration/http/enterprise-legacy-plan-ledgers.test.ts"
+    ],
+    "startUtc": "2026-10-08T04:24:46.773306+00:00",
+    "endUtc": "2026-10-08T04:24:47.635974+00:00",
+    "exit": 0
+  },
+  {
+    "name": "producer-final-artifacts",
+    "command": [
+      "pnpm.cmd",
+      "tca:artifact:check"
+    ],
+    "startUtc": "2026-10-08T04:24:47.637978+00:00",
+    "endUtc": "2026-10-08T04:24:49.781725+00:00",
+    "exit": 0
+  },
+  {
+    "name": "producer-final-arch",
+    "command": [
+      "pnpm.cmd",
+      "lint:arch"
+    ],
+    "startUtc": "2026-10-08T04:24:49.783734+00:00",
+    "endUtc": "2026-10-08T04:24:59.671960+00:00",
+    "exit": 0
+  }
+]
