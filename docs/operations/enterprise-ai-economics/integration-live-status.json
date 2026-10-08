@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T01:08:32.758413+00:00",
-  "head": "8908b3a84c303122e4edd43ddadd56b543aeb100",
+  "updatedUtc": "2026-10-08T01:50:23.016777+00:00",
+  "head": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
   "lastCompletedCommand": {
     "command": "NEXT_DIST_DIR=.next/local-share-build pnpm build",
     "runnerPid": 68628,
@@ -21,7 +21,7 @@
     "infrastructureBranches": 12,
     "domainPass": true
   },
-  "activeWork": "Commit verified share browser/source; start detached full gate with maxWorkers2 for current31.5GiB host; prepare strict automatic bridge outside pinned source",
+  "activeWork": "Detached full coverage running; no source/config mutation. Strict legacy engine-to-ledger proof/contracts prepared outside pinned repository source.",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": true,
@@ -125,21 +125,76 @@
     "browserProof": "local-review-share-browser/README.md",
     "browserRawArtifacts": 50,
     "currentBuild": "PASS01:05:15~01:06:37UTC",
-    "currentFullFormat": "PASS"
+    "currentFullFormat": "PASS",
+    "browserIntegration": "4100210013e64103328e4c6eef8b3bf8d2f8f419"
   },
   "wholeLatest": {
-    "head": "c2f7b91b2efcf9773325a468066dbe68b5875071",
-    "session": 98935,
-    "commandFile": ".data/integration-full-c2f7b91-resumed-20261008/command.json",
-    "state": "INTERRUPTED_NO_EXIT_RESULT",
-    "sourceFrozen": false,
+    "head": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+    "run": ".data/integration-full-4100210-detached-20261008",
+    "nativeRunnerPid": 56880,
+    "startUtc": "2026-10-08T01:14:38.5789273Z",
+    "state": "running",
     "thresholdsChanged": false,
-    "interruptedRunPreserved": ".data/integration-full-c2f7b91",
-    "interruptionConfirmation": ".data\\integration-full-c2f7b91-resumed-20261008\\interruption-confirmation.json"
+    "testExclusionsChanged": false,
+    "maxWorkers": 2,
+    "sourceFrozen": true,
+    "pinnedSourceAndConfigFiles": 2495,
+    "priorRunsPreserved": [
+      ".data/integration-full-c2f7b91",
+      ".data/integration-full-c2f7b91-resumed-20261008"
+    ]
   },
   "postCompletionMainAuthorization": {
     "sourceThread": "01a11856-9de6-75b7-a70c-571e8d28803b",
     "userQuote": "다 작업 끝내면 main에 반영하자",
     "condition": "Complete55/180/latestgates before main; production DB backup/restore pending remains; parent handles remaining specific DB approval"
-  }
+  },
+  "independentPureProjectionReady": {
+    "base": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+    "task": "E03-3 partial pure source-row extraction",
+    "handoff": "C:/Users/aquap/Documents/Codex/2026-10-07/task/legacy-source-projection-leaf-ready.md",
+    "assignedByParentOnly": true,
+    "sourceCommonOwner": "integration",
+    "sourceFreezeRespected": true
+  },
+  "integrationSourcePreparation": {
+    "owner": "integration",
+    "baseHead": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+    "worktree": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next",
+    "branch": "codex/windows-enterprise-source-projection",
+    "scope": "common server fixed legacy plan replay and typed source projection; independent pure helper remains parent-assigned",
+    "status": "worktree_created;offline_dependencies_next",
+    "coverageCheckoutUntouched": true,
+    "noNewWorkerSession": true,
+    "prototypePreflight": "10 negative cases + selected/baseline/raw-normalized source hash pass; no DB/rights/acceptance completion"
+  },
+  "fullRegression4100210": {
+    "state": "completed_red",
+    "head": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+    "startUtc": "2026-10-08T01:14:38.5789273Z",
+    "endUtc": "2026-10-08T01:46:36.0218532Z",
+    "exit": 1,
+    "testFiles": {
+      "passed": 680,
+      "failed": 1,
+      "skipped": 1
+    },
+    "tests": {
+      "passed": 6949,
+      "failed": 1,
+      "skipped": 2
+    },
+    "failure": "review-output.module.css:46 12px violates >=13px",
+    "coverageSummaryProduced": false,
+    "sourceManifestRawFiles": 2495,
+    "rawSourceChanged": 0,
+    "next": "preserve native RED, narrow CSS fix then rerun full coverage",
+    "cssRepair": {
+      "value": "13px",
+      "existingTestsPassed": 2,
+      "exit": 0,
+      "fullRerunPending": true
+    }
+  },
+  "sourceFreezeActive": false
 }

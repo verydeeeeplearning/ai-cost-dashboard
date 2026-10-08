@@ -274,3 +274,7 @@ coverage 두 워커 c5e61c3 및 e84f5f5→119ac99의 owning 파일만 모두 반
 ## 2026-10-08T01:03:18.883404+00:00 출력 UI 통합·현재 인증 공유 Chromium GREEN
 
 UI5197f1e를8908b3a로통합하고96committedraw artifact SHA/bytes를확인했다. 현재 공유4Chromium/기존출력5Chromium/adapter15/현재141-table mapping29시험 PASS, 정상종료 DB재개방 writerfalse/renderer0 및 원본CSV/hash/count불변을확인했다. 정확5oracle를현재근거와대사하여180은55localPASS/125PARTIAL로기록한다. [국소범위·nativeRED/GREEN·복원](local-review-share-browser/README.md)를따른다.30332와98935는최종JSON/coverage/exit없이중단되어raw로그와2472pinned-source불변검사를보존했다. 최신전체coverage통과로표시하지않으며hidden native결과writer로새gate를이어실행한다. 자동bridge/public·cache전체/독립PG/남은여정·55전체는진행중이다. 완료조건부main반영승인과기존운영DBbackup/restore보류를별도로유지한다.
+
+### 2026-10-08 01:46 UTC — 고정 전체 실행 RED 보존과 최소 글자 크기 교정
+
+4100210 native 전체 실행은680파일pass/1fail/1skip,6949시험pass/1fail/2skip,exit1이다. source/config2495개 raw hash는 변경0. 유일한 최소13px 위반을12→13px로 교정하며 기존 시험과 전체 coverage를 새 폴더에서 재실행한다. 최종 coverage-summary가 생성되지 않아 coverage 통과로 기록하지 않는다. 원문 증거는 full-regression/4100210-native-red. 자동 원장 공통 후속 구현은4100210 기반 enterprise-integration-source-next/별도branch에서 진행하며 이 RED와 원본 checkout을 혼합하지 않는다. 부모의 추가 워커 재배정을 반영하고 S09/P01 서버·브라우저 최신증거를 보존한다.55/180 전체 완료 및 main반영 조건은 아직 미충족이다.
