@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { ServerLegacyPlanAdoptionPanel } from './server-legacy-plan-adoption-panel'
 import type { ResultDocument3, ScenarioInput7 } from '@/application/tca/documents'
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
 import type { ExportedFile } from '@/application/ports/result-exporter'
@@ -78,6 +79,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
   }
   return (
     <>
+      <ServerLegacyPlanAdoptionPanel scope={scope} />
       <ScreenPanel title="서버 비용 가정 원장 편집">
         <ScreenNotice title="수동 가정 · 합성 원장">
           입력 금액은 합성 가정으로 저장합니다. 다른 포함 분류의 누락 비용을 0으로 확정하지

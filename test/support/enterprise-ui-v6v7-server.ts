@@ -1,3 +1,5 @@
+import { seedUiLegacy } from './enterprise-ui-v6v7-legacy-seed'
+import { createLegacyPlanLedgerRoutes } from '@/infrastructure/http/routes/enterprise-legacy-plan-ledgers-api'
 import { seedRepairApproval, seedRepairPortfolioChoices } from './enterprise-ui-v6v7-repair-seed'
 import { seedUiExportPortfolio } from './enterprise-ui-export-portfolio'
 import { DrizzleEnterpriseReviewUnitOfWork } from '@/infrastructure/db/enterprise-review-unit-of-work'
@@ -141,6 +143,7 @@ async function main() {
   const shareRoutes = createEnterpriseReviewShareRoutes(exportDeps)
   const reviewRoutes = createEnterpriseReviewRoutes(reviewDeps)
   const routes = {
+    ...createLegacyPlanLedgerRoutes(deps),
     reviewReportRead: reviewRoutes.readReport,
     reviewExportCreate: exportRoutes.create,
     reviewReceiptRead: exportRoutes.receiptRead,
@@ -206,6 +209,7 @@ async function main() {
   const repairPortfolioFields = await seedRepairPortfolioChoices(reviewSeed, deps)
   const repairSeed = await seedRepairApproval(fixture, deps)
   const finalSeed = await seedUiFinal(fixture, deps, cost)
+  const legacySeed = await seedUiLegacy(fixture, deps, finalSeed)
   const bootstrap: ServerWorkspaceBootstrap = {
     ...finalSeed,
     portfolioFields: repairPortfolioFields,
@@ -297,6 +301,9 @@ async function main() {
       ['portfolioId', 'evaluationRunId'],
     ],
     ['POST', 'portfolios/([^/]+)/decisions', 'portfolioDecide', ['portfolioId']],
+    ['POST', 'legacy-plan-ledgers/preview', 'legacyPlanPreview', []],
+    ['POST', 'legacy-plan-ledgers', 'legacyPlanCreate', []],
+    ['GET', 'legacy-plan-projections/([^/]+)', 'legacyPlanRead', ['projectionId']],
     ['POST', 'tca-ledgers', 'tcaLedgerCreate', []],
     ['POST', 'tca-ledgers/([^/]+)/revisions', 'tcaLedgerRevise', ['ledgerId']],
     ['GET', 'tca-ledgers/([^/]+)', 'tcaLedgerRead', ['ledgerId']],
@@ -367,6 +374,12 @@ async function main() {
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url!, `http://127.0.0.1:${port}`)
+      if (url.pathname === '/__ui-fixture/legacy-seed') {
+        res.setHeader('Cache-Control', 'private, no-store')
+        res.setHeader('Content-Type', 'application/json')
+        res.end(JSON.stringify(legacySeed))
+        return
+      }
       if (url.pathname === '/__ui-fixture/repair-portfolio') {
         res.setHeader('Cache-Control', 'private, no-store')
         res.setHeader('Content-Type', 'application/json')
@@ -383,6 +396,21 @@ async function main() {
         res.setHeader('Cache-Control', 'private, no-store')
         res.setHeader('Content-Type', 'application/json')
         res.end(JSON.stringify({ ...bootstrap, initialRunId: initialTca.id }))
+        return
+      }
+      if (
+        url.pathname === '/__ui-fixture/legacy-stats' &&
+        req.headers.authorization === 'Bearer synthetic-session'
+      ) {
+        const result = await fixture.database.client.query(
+          `select (select count(*)::int from tca_legacy_plan_projections) proofs,(select count(*)::int from tca_ledger_revisions) ledgers,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from audit_events) audit`,
+        )
+        const original = await fixture.database.client.query(
+          'select input::text,input_hash from scenario_revisions where id=$1',
+          [finalSeed.scenarioRevisionId],
+        )
+        res.setHeader('Content-Type', 'application/json')
+        res.end(JSON.stringify({ counts: result.rows[0], original: original.rows }))
         return
       }
       if (url.pathname.startsWith('/__ui-fixture/')) {
