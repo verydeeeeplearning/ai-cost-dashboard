@@ -310,3 +310,8 @@ parser/mapping고정개정사슬과raw보존만료실행이현재누락임을확
 - Producer preview/create/read factory plus thin Next paths registered. Original fixed source/classification/element rows are saved with ledger+audit+idempotency in the same transaction; current permissions and fresh processing are required on successful replay. Source preview and TC freeze fingerprints are distinct. Current3files27PASS/type/scopedlintwarning0/format/artifacts/archPASS. Evidence: legacy-plan-ledger-api/README.md.
 - UI/TCP/realClerk/livePG producer contention and complete source journeys remain UNRUN. No whole180 criterion is closed from counts. Customer/production remains deferred.
 - Numeric followup7ead62b -> b98d7dc reports worker20PASS/15PARTIAL/1UNRUN across36. Global61PASS/119PARTIAL unchanged pending original-oracle scope adjudication. R2 fixed evaluation target common reader is under separate validation; domain tail/units/readiness leaves remain parent-assigned. Canonical current-source rights for six decision/investment paths are pending repair.
+
+
+## 2026-10-08 결정·투자 현재 source 권리 연결
+
+9050bcf 원래 oracle6FAIL/1PASS→7PASS. 같은 tx 고정 binding/대상·자료 유형·현재 read/process/internal_report 및 성공 replay/preview fresh 검사 연결. 추가5시험, 관련7파일98시험, 마지막 보강3파일12시험 PASS. native 증거 decision-source-rights-repair/README.md. livePG 여섯 경로·Next/UI 및 전체180 판정은 별도 미실행. 계획 source producer는3b74f812로 UI 소비 가능. T08 parser/domain 좁은 소유 제안은 integration-next-worker-contract.md.

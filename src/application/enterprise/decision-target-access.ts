@@ -1,3 +1,5 @@
+import type { RequestContext } from '@/application/platform/request-context'
+import { evidenceTargets, requireEvidenceReferenceAccess } from './evidence-reference-access'
 import type { EnterpriseDataKind, EnterpriseDataReference } from './access'
 import type { EnterpriseReadPorts } from './ports/enterprise-unit-of-work'
 import { PlatformError } from '@/application/platform/platform-errors'
@@ -21,6 +23,7 @@ export async function resolveDecisionTargetReferences(
   ports: EnterpriseReadPorts,
   scope: EnterpriseScope,
   targets: readonly DecisionTarget[],
+  guard?: { readonly context: RequestContext; readonly purpose: 'read' | 'process' },
 ): Promise<readonly EnterpriseDataReference[]> {
   const references: EnterpriseDataReference[] = []
   const done = new Set<string>()
@@ -38,8 +41,26 @@ export async function resolveDecisionTargetReferences(
             dataKind: decisionEvidenceDataKind(ref.dataType),
           },
     )
-  const alternatives = async (values: readonly AlternativeRevision[], depth: number) => {
+  const alternatives = async (
+    values: readonly AlternativeRevision[],
+    depth: number,
+    ownerTargets: readonly DecisionTarget[],
+  ) => {
     for (const value of values) {
+      if (guard)
+        await requireEvidenceReferenceAccess(
+          ports,
+          guard.context,
+          scope,
+          value.evidence,
+          evidenceTargets([
+            ...ownerTargets,
+            ...value.components.flatMap((component) =>
+              component.target ? [component.target] : [],
+            ),
+          ]),
+          guard.purpose,
+        )
       value.evidence.forEach(evidence)
       for (const component of value.components) {
         if (component.target) await visit(component.target, depth)
@@ -72,6 +93,15 @@ export async function resolveDecisionTargetReferences(
     if (!source || source.type !== target.type) throw new PlatformError('NOT_FOUND')
     if (source.type === 'contract') {
       add('commercial_contract')
+      if (guard)
+        await requireEvidenceReferenceAccess(
+          ports,
+          guard.context,
+          scope,
+          source.revision.evidence,
+          evidenceTargets([target]),
+          guard.purpose,
+        )
       source.revision.evidence.forEach(evidence)
     } else if (source.type === 'resource') {
       add('billing')
@@ -84,7 +114,11 @@ export async function resolveDecisionTargetReferences(
         const owner = await ports.cases.getRevision(scope, choice.caseRevisionId)
         if (!owner) throw new PlatformError('INTEGRITY_VIOLATION')
         for (const ref of owner.targets) await visit(ref, depth + 1)
-        await alternatives(await ports.cases.listAlternativeRevisions(scope, owner.id), depth + 1)
+        await alternatives(
+          await ports.cases.listAlternativeRevisions(scope, owner.id),
+          depth + 1,
+          owner.targets,
+        )
       }
       for (const id of source.revision.resourcePoolRevisionIds) {
         const pool = await ports.resources.getRevision(scope, id)

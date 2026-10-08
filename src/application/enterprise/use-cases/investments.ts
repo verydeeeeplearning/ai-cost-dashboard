@@ -1,3 +1,5 @@
+import { evidenceTargets, requireEvidenceReferenceAccess } from '../evidence-reference-access'
+import { resolveDecisionTargetReferences } from '../decision-target-access'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -430,6 +432,10 @@ export class EnterpriseInvestments {
     context: RequestContext,
     portfolio: PortfolioRevision,
     action: PlatformAction,
+    purpose: 'read' | 'process' = action === 'enterprise.read' ||
+    action === 'commercial_contract.read'
+      ? 'read'
+      : 'process',
   ) {
     const alternatives = [],
       resources = [],
@@ -447,6 +453,49 @@ export class EnterpriseInvestments {
         evaluation.document.fingerprint !== choice.evaluationFingerprint
       )
         throw new PlatformError('FINGERPRINT_CHANGED')
+      const owner = present(await tx.cases.getRevision(portfolio, choice.caseRevisionId))
+      // 비교 문서는 선택하지 않은 대안도 포함하므로 고정 안건의 전체 근거를 검사한다.
+      const candidates = await tx.cases.listAlternativeRevisions(portfolio, choice.caseRevisionId)
+      references.push(
+        ...(await resolveDecisionTargetReferences(tx, portfolio, owner.targets, {
+          context,
+          purpose,
+        })),
+      )
+      for (const candidate of candidates) {
+        await requireEvidenceReferenceAccess(
+          tx,
+          context,
+          portfolio,
+          candidate.evidence,
+          evidenceTargets([
+            ...owner.targets,
+            ...candidate.components.flatMap((component) =>
+              component.target ? [component.target] : [],
+            ),
+          ]),
+          purpose,
+        )
+        references.push(
+          ...evidenceReferences(portfolio, candidate.evidence),
+          ...this.costReferences(
+            portfolio,
+            candidate.components.flatMap((component) => component.costLines),
+          ),
+        )
+        for (const component of candidate.components)
+          if (component.execution) {
+            if (component.execution.kind !== 'calculation_run')
+              throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+            const packet = await tx.fixedReferences.readCalculationRun(
+              portfolio,
+              component.execution,
+            )
+            if (packet.classification.status !== 'classified')
+              throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+            references.push(...packet.dataReferences)
+          }
+      }
       alternatives.push(alternative)
       decisionDocuments.push({ evaluationRunId: evaluation.id, document: evaluation.document })
       references.push(
@@ -468,6 +517,15 @@ export class EnterpriseInvestments {
       for (const id of choice.resourceUsageRevisionIds) {
         const usage = present(await tx.resources.getUsageRevision(portfolio, id))
         const source = present(await tx.resources.getUsageSource(portfolio, usage.sourceUsageId))
+        const pool = present(await tx.resources.getRevision(portfolio, usage.poolRevisionId))
+        await requireEvidenceReferenceAccess(
+          tx,
+          context,
+          portfolio,
+          source.evidence,
+          [{ type: 'resource_pool', entityId: pool.entityId, revisionId: pool.id }],
+          purpose,
+        )
         usages.push(usage)
         references.push(...evidenceReferences(portfolio, source.evidence))
       }
@@ -504,15 +562,23 @@ export class EnterpriseInvestments {
         this.request(context, input.scope, 'enterprise.read'),
       )
       const { revision } = await this.target(tx, input)
-      const loaded = await this.loadPortfolioInputs(tx, context, revision, 'enterprise.read')
+      const loaded = await this.loadPortfolioInputs(
+        tx,
+        context,
+        revision,
+        'enterprise.read',
+        'process',
+      )
       refs = loaded.references
       return evaluatePortfolioReview(loaded, this.dependencies.hasher)
     })
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess(
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      const { revision } = await this.target(tx, input)
+      await this.loadPortfolioInputs(tx, context, revision, 'enterprise.read', 'process')
+      await tx.currentAccess.requireReadAccess(
         this.request(context, input.scope, 'enterprise.read', refs),
-      ),
-    )
+      )
+    })
     return result
   }
   async freeze(

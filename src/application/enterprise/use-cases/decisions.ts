@@ -20,6 +20,7 @@ import {
   type DecisionRecord,
 } from '@/domain/enterprise/decision-case'
 import type { EnterpriseDataReference } from '../access'
+import { evidenceTargets, requireEvidenceReferenceAccess } from '../evidence-reference-access'
 import {
   decisionEvidenceDataKind as sourceKind,
   resolveDecisionTargetReferences,
@@ -94,19 +95,39 @@ export class EnterpriseDecisions {
   }
   private async sources(
     tx: EnterpriseReadPorts,
+    context: RequestContext,
     scope: EnterpriseScope,
     alternatives: readonly AlternativeRevision[],
     targets: readonly DecisionTarget[] = [],
+    purpose: 'read' | 'process' = 'process',
   ): Promise<readonly EnterpriseDataReference[]> {
     const refs: EnterpriseDataReference[] = [
-      ...(await resolveDecisionTargetReferences(tx, scope, [
-        ...targets,
-        ...alternatives.flatMap((value) =>
-          value.components.flatMap((component) => (component.target ? [component.target] : [])),
-        ),
-      ])),
+      ...(await resolveDecisionTargetReferences(
+        tx,
+        scope,
+        [
+          ...targets,
+          ...alternatives.flatMap((value) =>
+            value.components.flatMap((component) => (component.target ? [component.target] : [])),
+          ),
+        ],
+        { context, purpose },
+      )),
     ]
     for (const alternative of alternatives) {
+      await requireEvidenceReferenceAccess(
+        tx,
+        context,
+        scope,
+        alternative.evidence,
+        evidenceTargets([
+          ...targets,
+          ...alternative.components.flatMap((component) =>
+            component.target ? [component.target] : [],
+          ),
+        ]),
+        purpose,
+      )
       for (const evidence of alternative.evidence)
         refs.push(
           evidence.scope === 'public'
@@ -173,6 +194,7 @@ export class EnterpriseDecisions {
     assertEnterpriseScope(input.scope)
     assertEnterpriseUuid(input.caseId)
     let references: readonly EnterpriseDataReference[] = []
+    let fixedInputs: Awaited<ReturnType<EnterpriseDecisions['load']>> | undefined
     const result = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
       await tx.currentAccess.requireReadAccess({
         actor: context.actor,
@@ -180,7 +202,15 @@ export class EnterpriseDecisions {
         action: 'enterprise.read',
       })
       const loaded = await this.load(tx, input.scope, input.caseId, input.revisionId)
-      references = await this.sources(tx, input.scope, loaded.alternatives, loaded.revision.targets)
+      fixedInputs = loaded
+      references = await this.sources(
+        tx,
+        context,
+        input.scope,
+        loaded.alternatives,
+        loaded.revision.targets,
+        'read',
+      )
       await tx.currentAccess.requireReadAccess({
         actor: context.actor,
         organizationId: input.scope.organizationId,
@@ -189,14 +219,23 @@ export class EnterpriseDecisions {
       })
       return this.view(tx, loaded, input.scope)
     })
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess({
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      if (fixedInputs)
+        await this.sources(
+          tx,
+          context,
+          input.scope,
+          fixedInputs.alternatives,
+          fixedInputs.revision.targets,
+          'read',
+        )
+      await tx.currentAccess.requireReadAccess({
         actor: context.actor,
         organizationId: input.scope.organizationId,
         action: 'enterprise.read',
         references,
-      }),
-    )
+      })
+    })
     return result
   }
   async list(
@@ -208,6 +247,7 @@ export class EnterpriseDecisions {
     },
   ): Promise<readonly DecisionCaseViewDto[]> {
     const references: EnterpriseDataReference[] = []
+    const fixedInputs: Awaited<ReturnType<EnterpriseDecisions['load']>>[] = []
     const views = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
       await tx.currentAccess.requireReadAccess({
         actor: context.actor,
@@ -222,8 +262,16 @@ export class EnterpriseDecisions {
       for (const item of requests)
         if (item.currentRevisionId !== null) {
           const loaded = await this.load(tx, input.scope, item.id, item.currentRevisionId)
+          fixedInputs.push(loaded)
           references.push(
-            ...(await this.sources(tx, input.scope, loaded.alternatives, loaded.revision.targets)),
+            ...(await this.sources(
+              tx,
+              context,
+              input.scope,
+              loaded.alternatives,
+              loaded.revision.targets,
+              'read',
+            )),
           )
           values.push(await this.view(tx, loaded, input.scope))
         }
@@ -235,14 +283,23 @@ export class EnterpriseDecisions {
       })
       return values
     })
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess({
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      for (const loaded of fixedInputs)
+        await this.sources(
+          tx,
+          context,
+          input.scope,
+          loaded.alternatives,
+          loaded.revision.targets,
+          'read',
+        )
+      await tx.currentAccess.requireReadAccess({
         actor: context.actor,
         organizationId: input.scope.organizationId,
         action: 'enterprise.read',
         references,
-      }),
-    )
+      })
+    })
     return views
   }
   /** 성공 응답 재전송도 현재 권한과 원본 개정의 실제 자료 권한을 다시 확인합니다. */
@@ -296,7 +353,13 @@ export class EnterpriseDecisions {
           : input.revisionId
       const loaded = await this.load(tx, input.scope, caseId, revisionId)
       references.push(
-        ...(await this.sources(tx, input.scope, loaded.alternatives, loaded.revision.targets)),
+        ...(await this.sources(
+          tx,
+          context,
+          input.scope,
+          loaded.alternatives,
+          loaded.revision.targets,
+        )),
       )
       if (input.previousRecordId) {
         const previous = await tx.evaluations.getDecisionRecord(input.scope, input.previousRecordId)
@@ -305,6 +368,7 @@ export class EnterpriseDecisions {
         references.push(
           ...(await this.sources(
             tx,
+            context,
             input.scope,
             previousCase.alternatives,
             previousCase.revision.targets,
@@ -368,6 +432,7 @@ export class EnterpriseDecisions {
         action: 'enterprise.write',
         references: await this.sources(
           tx,
+          context,
           input.scope,
           prepared.alternatives,
           prepared.revision.targets,
@@ -439,6 +504,7 @@ export class EnterpriseDecisions {
         action: 'enterprise.write',
       })
       const previous = await this.load(tx, input.scope, input.caseId, input.expectedRevisionId)
+      await this.sources(tx, context, input.scope, previous.alternatives, previous.revision.targets)
       const replayRevisionId = await this.uuid({
         caseId: input.caseId,
         action: 'case.revise',
@@ -470,12 +536,14 @@ export class EnterpriseDecisions {
           references: [
             ...(await this.sources(
               tx,
+              context,
               input.scope,
               previous.alternatives,
               previous.revision.targets,
             )),
             ...(await this.sources(
               tx,
+              context,
               input.scope,
               original.alternatives,
               original.revision.targets,
@@ -507,8 +575,20 @@ export class EnterpriseDecisions {
         previous,
       )
       const references = [
-        ...(await this.sources(tx, input.scope, previous.alternatives, previous.revision.targets)),
-        ...(await this.sources(tx, input.scope, prepared.alternatives, prepared.revision.targets)),
+        ...(await this.sources(
+          tx,
+          context,
+          input.scope,
+          previous.alternatives,
+          previous.revision.targets,
+        )),
+        ...(await this.sources(
+          tx,
+          context,
+          input.scope,
+          prepared.alternatives,
+          prepared.revision.targets,
+        )),
       ]
       await tx.currentAccess.requireWriteAccess({
         actor,
@@ -783,6 +863,7 @@ export class EnterpriseDecisions {
       throw new PlatformError('STALE_REVISION')
     const references = await this.sources(
       tx,
+      context,
       input.scope,
       loaded.alternatives,
       loaded.revision.targets,
@@ -796,6 +877,7 @@ export class EnterpriseDecisions {
     return {
       actor,
       references,
+      loaded,
       document: await evaluateDecision(
         { caseRevision: loaded.revision, alternatives: loaded.alternatives },
         this.dependencies.hasher,
@@ -816,20 +898,28 @@ export class EnterpriseDecisions {
           document: result.document,
         },
         references: result.references,
+        loaded: result.loaded,
       }
     }
     const result = transaction
       ? await work(transaction)
       : await this.dependencies.unitOfWork.readSnapshot(work)
     if (!transaction)
-      await this.dependencies.unitOfWork.readSnapshot((tx) =>
-        tx.currentAccess.requireReadAccess({
+      await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+        const references = await this.sources(
+          tx,
+          context,
+          input.scope,
+          result.loaded.alternatives,
+          result.loaded.revision.targets,
+        )
+        await tx.currentAccess.requireReadAccess({
           actor: context.actor,
           organizationId: input.scope.organizationId,
           action: 'enterprise.read',
-          references: result.references,
-        }),
-      )
+          references,
+        })
+      })
     return result.value
   }
   async freeze(
@@ -865,6 +955,7 @@ export class EnterpriseDecisions {
           action: 'enterprise.write',
           references: await this.sources(
             tx,
+            context,
             input.scope,
             loaded.alternatives,
             loaded.revision.targets,
@@ -924,6 +1015,7 @@ export class EnterpriseDecisions {
     },
   ): Promise<StoredDecisionEvaluation> {
     let references: readonly EnterpriseDataReference[] = []
+    let fixedInputs: Awaited<ReturnType<EnterpriseDecisions['load']>> | undefined
     const result = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
       await tx.currentAccess.requireReadAccess({
         actor: context.actor,
@@ -933,7 +1025,15 @@ export class EnterpriseDecisions {
       const value = await tx.evaluations.getById(input.scope, input.evaluationRunId)
       if (!value) throw new PlatformError('NOT_FOUND')
       const loaded = await this.load(tx, input.scope, input.caseId, value.caseRevisionId)
-      references = await this.sources(tx, input.scope, loaded.alternatives, loaded.revision.targets)
+      fixedInputs = loaded
+      references = await this.sources(
+        tx,
+        context,
+        input.scope,
+        loaded.alternatives,
+        loaded.revision.targets,
+        'read',
+      )
       await tx.currentAccess.requireReadAccess({
         actor: context.actor,
         organizationId: input.scope.organizationId,
@@ -942,14 +1042,23 @@ export class EnterpriseDecisions {
       })
       return value
     })
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess({
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      if (fixedInputs)
+        await this.sources(
+          tx,
+          context,
+          input.scope,
+          fixedInputs.alternatives,
+          fixedInputs.revision.targets,
+          'read',
+        )
+      await tx.currentAccess.requireReadAccess({
         actor: context.actor,
         organizationId: input.scope.organizationId,
         action: 'enterprise.read',
         references,
-      }),
-    )
+      })
+    })
     return result
   }
   async record(
@@ -965,6 +1074,7 @@ export class EnterpriseDecisions {
         action: 'decision.record',
       })
       const loaded = await this.load(tx, input.scope, input.caseId, input.expectedCaseRevisionId)
+      await this.sources(tx, context, input.scope, loaded.alternatives, loaded.revision.targets)
       const id = await this.uuid({
         action: 'decision.record',
         actor: actor.userId,
@@ -975,7 +1085,13 @@ export class EnterpriseDecisions {
       const existing = await tx.evaluations.getDecisionRecord(input.scope, id)
       if (existing !== null) {
         const references = [
-          ...(await this.sources(tx, input.scope, loaded.alternatives, loaded.revision.targets)),
+          ...(await this.sources(
+            tx,
+            context,
+            input.scope,
+            loaded.alternatives,
+            loaded.revision.targets,
+          )),
         ]
         if (existing.supersedesRecordId !== null) {
           const previous = await tx.evaluations.getDecisionRecord(
@@ -992,6 +1108,7 @@ export class EnterpriseDecisions {
           references.push(
             ...(await this.sources(
               tx,
+              context,
               input.scope,
               previousCase.alternatives,
               previousCase.revision.targets,
@@ -1025,13 +1142,20 @@ export class EnterpriseDecisions {
       if (!sameId(current?.id ?? null, input.expectedCurrentDecisionRecordId))
         throw new PlatformError('STALE_REVISION')
       const references = [
-        ...(await this.sources(tx, input.scope, loaded.alternatives, loaded.revision.targets)),
+        ...(await this.sources(
+          tx,
+          context,
+          input.scope,
+          loaded.alternatives,
+          loaded.revision.targets,
+        )),
       ]
       if (current !== null) {
         const currentCase = await this.load(tx, input.scope, input.caseId, current.caseRevisionId)
         references.push(
           ...(await this.sources(
             tx,
+            context,
             input.scope,
             currentCase.alternatives,
             currentCase.revision.targets,
