@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T06:50:42.574519+00:00",
-  "head": "d4b44b63",
+  "updatedUtc": "2026-10-08T07:01:25.363290+00:00",
+  "head": "120da38b",
   "lastCompletedCommand": {
     "command": "NEXT_DIST_DIR=.next/local-share-build pnpm build",
     "runnerPid": 68628,
@@ -112,10 +112,13 @@
     "wholeLatestGate": "UNRUN"
   },
   "acceptance": {
-    "localExactOraclePass": 61,
-    "partialPass": 119,
+    "localExactOraclePass": 95,
+    "partialPass": 82,
     "customer": "CUSTOMER-01~05 deferred; mock gaps remain actionable",
-    "r0Evidence": "r0-local-oracle-review/README.md"
+    "r0Evidence": "r0-local-oracle-review/README.md",
+    "nativeCounterexampleFail": 3,
+    "latestReconciliation": "acceptance-reconciliation-20261008/README.md",
+    "wholeLatestGate": "UNRUN"
   },
   "localShares": {
     "implementation": "414d9cd",
@@ -391,7 +394,7 @@
     "followupIntegration": "b98d7dc",
     "followupNative": "worker36criteria20PASS15PARTIAL1UNRUN;57 artifact entries checked separately"
   },
-  "integrationHead": "d4b44b63c33f37fb3ab61cac283b50d81ad7423a",
+  "integrationHead": "120da38bb97e2d15337284daab29ce0cabdd9544",
   "nextWorkerContract": "docs/operations/enterprise-ai-economics/integration-next-worker-contract.md",
   "decisionSourceRightsRepair": {
     "state": "local_scope_pass",

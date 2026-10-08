@@ -337,3 +337,9 @@ nullable 기준안과 후보0/1 작성 중 초안 저장·조회, BASELINE_MISSI
 - 기준 d4b44b63 위에서 정식0041/5table, strict policy·calculation·base/dependency proof, 같은tx UoW/audit/idempotency, backup reader 및 TC supportBindings를 연결했다. 6HTTP factory와thinNext 등록 완료. 합성 demo 실제diskPGlite에서500만원+50만원=550만원 TC 저장/재조회/멱등, 정책정정/과거고정/원장CAS/권리회수/감사500 rollback을 검증했다.
 - projection/policy3파일51PASS, 최신HTTP/DB/TC5파일45PASS, 과거엔진·골든·plan producer9파일57PASS. type/scopedlint0warning/format/arch1616·8270/db149/artifact PASS. 원본RED/GREEN 및 SHA는 support-charge-consumer/README.md·artifact-manifest.json. 과거979/92/95fe 보존 bundle와goldens 수정없음.
 - T09 저장·계산·TC 국소 PASS만 기록한다. UI 소비·Next TCP/composition·livePG·전체180은unrun. T08 소비/billing projection+confirm signal/parser·mapping·raw retention은 후속. 공식61/119 자동승격 없음. 원본과공통소유권을보존하며 병렬UI는 parent가배정한다.
+
+
+### 2026-10-08 원래180 oracle 후속 대사
+
+- 지원료120da38b, 통합된numeric20PASS/UI13PASS와R1/R3 국소증거를180개원래ID에대사했다. 최신 공식표 집계는{'PARTIAL_PASS': 82, 'PASS': 95, 'FAIL': 3}이며 과거61/119를대체한다. UI13FAIL중실제native반례는UX02/UX08/EE-UX-04로분리했고 나머지불완전oracle는PARTIAL로유지하며worker결과를보존했다.
+- R3 기존G04손실반례기대는새adapter의p99보존/독립unit비교계약으로교정했다. native1PASS/40SKIP를전체41PASS로주장하지않는다. G04제품consumer미연결, R1전체UI여정, billingprojection+confirmsignal, T08소비/parser·mapping·rawretention/최신wholegate는남아있다. 고객보류는합성흐름구현의면제가아니다. acceptance-reconciliation-20261008/README.md 참조.

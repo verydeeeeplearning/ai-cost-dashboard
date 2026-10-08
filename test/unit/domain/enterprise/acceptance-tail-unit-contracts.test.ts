@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { benchmarkRowsSchema } from '@/infrastructure/ingestion/inferencex/inferencex-schema'
 import { inferenceXRowOf } from '@/infrastructure/ingestion/inferencex/benchmark-rows'
+import { evaluateTailLatency } from '@/domain/goodput/tail-latency'
 import {
   costLineRevisionSchema,
   toTcaRevisionPayload,
@@ -38,11 +39,39 @@ describe('V3 잔여 p99·차원 계약의 경계 증거', () => {
       ttft: Object.hasOwn(parsed.metrics, 'ttft_p99_ms'),
       itl: Object.hasOwn(parsed.metrics, 'itl_p99_ms'),
     }
-    expect(keptTail).toEqual({ ttft: false, itl: false })
+    expect(keptTail).toEqual({ ttft: true, itl: true })
     const meanOnly = benchmarkRowsSchema.parse([
       { ...raw, metrics: { tput_per_gpu: 100, mean_intvty: 60 } },
     ])[0]!
-    expect(inferenceXRowOf(meanOnly)).toEqual(normalized)
+    const normalizedMean = inferenceXRowOf(meanOnly)
+    expect(normalizedMean.meanInteractivity?.toString()).toBe('60')
+    expect(normalizedMean.tputPerGpu.toString()).toBe('100')
+    expect(normalizedMean.tailLatency).toMatchObject({ ttftP99: null, itlP99: null })
+    expect(normalized.tailLatency).toMatchObject({
+      rowId: 'synthetic-tail-row',
+      ttftP99: { value: '900', unit: 'ms', statistic: 'p99', sourceField: '/metrics/ttft_p99_ms' },
+      itlP99: { value: '80', unit: 'ms', statistic: 'p99', sourceField: '/metrics/itl_p99_ms' },
+    })
+    const limits = {
+      ttft: { value: '800', unit: 'ms' as const },
+      itl: { value: '70', unit: 'ms' as const },
+    }
+    const evaluated = evaluateTailLatency(normalized.tailLatency!, limits)
+    const meanEvaluation = evaluateTailLatency(normalizedMean.tailLatency!, limits)
+    expect(evaluated).toMatchObject({
+      status: 'violated',
+      checks: { ttft: { status: 'violated' }, itl: { status: 'violated' } },
+    })
+    expect(meanEvaluation).toMatchObject({
+      status: 'undetermined',
+      checks: { ttft: { measured: null }, itl: { measured: null } },
+    })
+    expect(
+      evaluateTailLatency(normalized.tailLatency!, {
+        ttft: { value: '1', unit: 's' },
+        itl: { value: '80000', unit: 'us' },
+      }),
+    ).toMatchObject({ status: 'satisfied' })
     await recordFollowup('tail-latency-contract', {
       criterion: 'G04',
       fullCriterionStatus: 'UNRUN',
@@ -53,8 +82,9 @@ describe('V3 잔여 p99·차원 계약의 경계 증거', () => {
       rawHash: digest(raw),
       limits: { ttftP99Ms: 800, itlP99Ms: 70 },
       independentExpected: { ttft: 'not_met', itl: 'not_met', meanOnly: 'undetermined' },
-      actual: { parsed, normalized, keptTail },
-      limitation: 'typed path keeps mean only; no raw p99 evaluator contract',
+      actual: { parsed, normalized, keptTail, evaluated, meanEvaluation },
+      limitation:
+        'raw adapter and same-row evaluator connected; persisted factory/HTTP/UI and current rights remain integration scope',
       proposedOwnerFiles: [
         'src/domain/platform/benchmarks/benchmark-group.ts',
         'src/infrastructure/ingestion/inferencex/inferencex-schema.ts',

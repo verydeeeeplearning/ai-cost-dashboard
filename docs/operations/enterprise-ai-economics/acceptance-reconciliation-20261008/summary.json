@@ -1,0 +1,68 @@
+{
+  "sourceHead": "120da38bb97e2d15337284daab29ce0cabdd9544",
+  "auditedUtc": "2026-10-08T07:01:25.363290+00:00",
+  "criterionCount": 180,
+  "counts": {
+    "PARTIAL_PASS": 82,
+    "PASS": 95,
+    "FAIL": 3
+  },
+  "previous": {
+    "PASS": 61,
+    "PARTIAL_PASS": 119
+  },
+  "reviewedNumericPassIds": [
+    "C05",
+    "EE-CALC-05",
+    "EE-CALC-07",
+    "EE-CALC-08",
+    "EE-CALC-09",
+    "EE-FLOW-01",
+    "EE-FLOW-05",
+    "EE-FLOW-06",
+    "EE-FLOW-07",
+    "EE-FLOW-08",
+    "EE-FLOW-09",
+    "EE-MODEL-05",
+    "EE-MODEL-10",
+    "EE-SYS-08",
+    "EE-VERIFY-04",
+    "G09",
+    "G10",
+    "G16",
+    "T01",
+    "T06"
+  ],
+  "reviewedUiPassIds": [
+    "EE-UX-02",
+    "EE-UX-05",
+    "EE-UX-07",
+    "EE-UX-10",
+    "EE-UX-13",
+    "U01",
+    "U04",
+    "UX01",
+    "UX03",
+    "UX05",
+    "UX06",
+    "UX11",
+    "UX12"
+  ],
+  "additionalSupportOraclePass": ["T09"],
+  "nativeCounterexampleFailIds": ["EE-UX-04", "UX02", "UX08"],
+  "workerUiReportedCounts": {
+    "UNRUN": 6,
+    "PASS": 13,
+    "FAIL": 13
+  },
+  "fullLatestGate": "UNRUN",
+  "sourceEvidence": [
+    "acceptance-numeric-decision/followup/criterion-evidence.csv",
+    "ui-worker-v6v7-repair/criterion-results.csv",
+    "support-charge-consumer/README.md",
+    "decision-readiness-consumer/README.md",
+    "tail-latency-consumer-oracle/README.md"
+  ],
+  "wholePrevious": "999283e tests6950PASS/coverageapplication89.3155% (64 branches short90%)",
+  "customer": "CUSTOMER-01~05 deferred; synthetic local flows remain actionable"
+}
