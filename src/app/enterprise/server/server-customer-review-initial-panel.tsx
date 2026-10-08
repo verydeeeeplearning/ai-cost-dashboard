@@ -1,0 +1,138 @@
+'use client'
+import { useState } from 'react'
+import type { EnterpriseCustomerReview } from '@/domain/enterprise/customer-review'
+import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
+import type { EnterpriseEvidenceFixtureId } from '@/application/enterprise/evidence-demo-fixtures'
+import { EnterpriseCustomerReviewApiClient } from '@/infrastructure/api-client/enterprise-customer-review-api-client'
+import {
+  ScreenAction,
+  ScreenNotice,
+  ScreenPanel,
+} from '@/presentation/enterprise/screen-primitives'
+import { ScreenDialog } from '@/presentation/enterprise/screen-dialog'
+import {
+  serverWorkspaceApi,
+  useServerCommand,
+  useServerInitialLoad,
+  rememberServerRef,
+  serverRef,
+  localSyntheticToken,
+} from './server-workspace-session'
+import type { ServerWorkspaceBootstrap } from './server-workspace-types'
+const client = new EnterpriseCustomerReviewApiClient(serverWorkspaceApi)
+export function ServerCustomerReviewInitialPanel({
+  fixtureId,
+}: {
+  fixtureId: EnterpriseEvidenceFixtureId
+}) {
+  const [scope, setScope] = useState<EnterpriseScopeDto | null>(null),
+    [view, setView] = useState<EnterpriseCustomerReview | null>(null),
+    [confirm, setConfirm] = useState(false)
+  const command = useServerCommand(() => {
+    setView(null)
+    setConfirm(false)
+  })
+  const load = async (signal: AbortSignal) => {
+    if (!(await localSyntheticToken())) throw new Error('전용 합성 서버가 필요합니다.')
+    const response = await fetch('/__ui-fixture/bootstrap', { signal, cache: 'no-store' })
+    if (!response.ok) throw new Error('서버 조직 범위 조회가 필요합니다.')
+    const b = (await response.json()) as ServerWorkspaceBootstrap,
+      next = { organizationId: b.scenario.tca.organizationId, dataMode: 'customer' as const }
+    signal.throwIfAborted()
+    setScope(next)
+    const id = serverRef('customerReview')
+    if (id) {
+      const fixed = await client.read(next, id, signal)
+      signal.throwIfAborted()
+      setView(fixed)
+    }
+  }
+  useServerInitialLoad(load, command.run)
+  const create = () =>
+    command.run(async (signal) => {
+      if (!scope) throw new Error('서버 조직 범위가 필요합니다.')
+      const previous = serverRef('customerReviewCommand'),
+        previousFixture = serverRef('customerReviewCommandFixture'),
+        previousOrg = serverRef('customerReviewCommandOrganization')
+      const key =
+        previous && previousFixture === fixtureId && previousOrg === scope.organizationId
+          ? previous
+          : crypto.randomUUID()
+      // 저장 뒤 응답을 놓쳐도 방문/재시도에서 같은 논리 명령 키를 유지한다. 내부값·관측·권한은 저장하지 않는다.
+      rememberServerRef('customerReviewCommand', key)
+      rememberServerRef('customerReviewCommandFixture', fixtureId)
+      rememberServerRef('customerReviewCommandOrganization', scope.organizationId)
+      const saved = await client.create(scope, { fixtureId }, key, signal),
+        fixed = await client.read(scope, saved.id, signal)
+      signal.throwIfAborted()
+      rememberServerRef('customerReview', fixed.id)
+      setView(fixed)
+      setConfirm(false)
+    })
+  return (
+    <ScreenPanel title="서버 초기 고객 입력서 저장">
+      <ScreenNotice title="초기 입력서 · 고객 연결 보류">
+        합성 구조의 필요한 자료와 역할만 새 서버 공간에 저장합니다. 내부 금액·관측·승인·mock 초안을
+        복사하지 않습니다. 고객 연결과 평가·부분자료 교체·재계산은 보류 상태입니다. 서버 writer가
+        비활성이면 저장을 거부합니다.
+      </ScreenNotice>
+      {command.error && <p role="alert">{command.error}</p>}
+      <p>
+        선택 구조 {fixtureId} · {scope?.dataMode ?? '범위 조회 중'}
+      </p>
+      <ScreenAction unavailable={command.busy || !scope} onClick={() => setConfirm(true)}>
+        새 서버 초기 입력서 저장 확인
+      </ScreenAction>
+      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+        현재 권한으로 서버 입력서 다시 조회
+      </ScreenAction>
+      {command.error && (
+        <ScreenAction unavailable={command.busy || !scope} onClick={() => void create()}>
+          같은 명령으로 초기 입력서 재시도
+        </ScreenAction>
+      )}
+      {view && (
+        <div data-testid="server-customer-review-initial">
+          <p>
+            서버 입력서 {view.id} · 개정 {view.revisionId} · hash {view.payloadHash}
+          </p>
+          <p>
+            {view.dataMode} · {view.status} · {view.resultState} · 고객 연결{' '}
+            {view.customerConnection}
+          </p>
+          <p>
+            내부값 {Object.keys(view.internalValues).length}개 · 관측 {view.observations.length}개 ·
+            공개 pointer {view.publicReferences.length}개 · 합성 의존{' '}
+            {String(view.syntheticDependency)}
+          </p>
+          <p>
+            감사 전용 원본 {view.derivedFrom.fixtureRevisionId} · {view.derivedFrom.relationship} ·
+            금액·성과 미산정
+          </p>
+          <ul>
+            {view.requirements.map((need) => (
+              <li key={need.key}>
+                {need.question} · {need.ownerRole} · {need.status} · {need.missingReason} · 필요
+                필드 {need.requiredFields.join(' / ')}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <ScreenDialog
+        open={confirm}
+        title="서버 초기 입력서 저장 확인"
+        onCancel={() => setConfirm(false)}
+      >
+        <p>
+          {fixtureId}의 구조와 미입수 목록만 서버에 저장합니다. 합성 내부 값·실적·승인을 고객 자료로
+          운반하지 않습니다. 같은 명령을 재시도하면 원래 입력서를 조회합니다.
+        </p>
+        <ScreenAction onClick={() => setConfirm(false)}>서버 초기 입력서 저장 취소</ScreenAction>
+        <ScreenAction unavailable={command.busy} onClick={() => void create()}>
+          서버 초기 입력서 생성
+        </ScreenAction>
+      </ScreenDialog>
+    </ScreenPanel>
+  )
+}

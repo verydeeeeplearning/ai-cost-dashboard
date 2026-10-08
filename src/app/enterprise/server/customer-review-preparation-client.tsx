@@ -1,4 +1,5 @@
 'use client'
+import { ServerCustomerReviewInitialPanel } from './server-customer-review-initial-panel'
 import { useState } from 'react'
 import { CreateEnterpriseCustomerReview } from '@/application/enterprise/use-cases/create-customer-review'
 import {
@@ -45,8 +46,8 @@ export function CustomerReviewPreparationClient() {
       <h1>합성 사례에서 빈 검토 입력서 준비</h1>
       <ScreenNotice title="입력서 준비 · 고객 연결 보류">
         기존 application prepare 계약으로 새 식별자와 미입수 목록을 준비합니다. 아래 기록은 이
-        브라우저의 합성 준비서이며 서버 고객 공간·실적·승인·지급이 아닙니다. 저장 API가 연결되기
-        전까지 고객 검토 생성은 보류합니다.
+        브라우저의 합성 준비서이며 서버 고객 공간·실적·승인·지급이 아닙니다. 서버 초기 입력서는 별도
+        확인 버튼으로 저장하며 고객 연결·평가는 보류합니다.
       </ScreenNotice>
       <ScreenLink href="/enterprise/synthetic-server/screens/overview">
         서버 업무 요약으로 돌아가기
@@ -71,7 +72,7 @@ export function CustomerReviewPreparationClient() {
         <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
           브라우저 준비서 다시 조회
         </ScreenAction>
-        <p>서버 고객 검토 생성 · ENGINE_VERSION_UNAVAILABLE · CUSTOMER-01~05 보류</p>
+        <p>브라우저 초안은 서버 초기 입력서와 별도 기록 · CUSTOMER-01~05 보류</p>
         {prepared && (
           <div data-testid="customer-review-prepared" className={styles.stack}>
             <p>
@@ -174,6 +175,7 @@ export function CustomerReviewPreparationClient() {
           </ScreenAction>
         </ScreenDialog>
       </ScreenPanel>
+      <ServerCustomerReviewInitialPanel fixtureId={fixture} />
     </main>
   )
 }
