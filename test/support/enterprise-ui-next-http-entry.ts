@@ -1,3 +1,4 @@
+import { createRequire, Module } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import nextConfig from '../../next.config'
@@ -57,4 +58,10 @@ installUiNextHttpConfig(root, {
     return config
   },
 })
+const fixtureRequire = createRequire(import.meta.url),
+  serverOnlyKey = fixtureRequire.resolve('server-only'),
+  fixtureServerOnly = new Module(serverOnlyKey)
+fixtureServerOnly.exports = {}
+fixtureServerOnly.loaded = true
+fixtureRequire.cache[serverOnlyKey] = fixtureServerOnly
 void import('./enterprise-ui-v6v7-server')

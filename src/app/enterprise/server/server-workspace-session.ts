@@ -5,7 +5,7 @@ import {
 } from '@/infrastructure/api-client/platform-api-client'
 export const localSyntheticToken = async () =>
   typeof window !== 'undefined' &&
-  window.location.hostname === '127.0.0.1' &&
+  ['127.0.0.1', 'localhost'].includes(window.location.hostname) &&
   window.location.port === (process.env.NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT ?? '3188')
     ? 'synthetic-session'
     : null

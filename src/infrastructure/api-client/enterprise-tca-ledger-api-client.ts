@@ -4,7 +4,9 @@ import { PlatformApiClient } from './platform-api-client'
 import { enterpriseId } from './enterprise-path'
 import { enterpriseServerPath, type EnterpriseWire } from './enterprise-wire'
 export type TcaServerLedger = EnterpriseWire<TcaLedgerView>
-export type TcaServerLedgerDraft = EnterpriseWire<Pick<TcaLedgerEdit, 'boundary' | 'lines'>>
+export type TcaServerLedgerDraft = EnterpriseWire<
+  Pick<TcaLedgerEdit, 'boundary' | 'lines' | 'publicRates'>
+>
 export class EnterpriseTcaLedgerApiClient {
   constructor(private readonly api: PlatformApiClient) {}
   save(

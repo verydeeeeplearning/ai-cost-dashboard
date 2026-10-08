@@ -1,4 +1,5 @@
 'use client'
+import { ServerPublicApiCandidatesPanel } from './server-public-api-candidates-panel'
 import { useMemo, useState } from 'react'
 import { useWorkspaceShellContext } from './server-workspace-shell-context'
 import { ScreenDialog } from '@/presentation/enterprise/screen-dialog'
@@ -123,6 +124,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
   }
   return (
     <>
+      <ServerPublicApiCandidatesPanel bootstrap={b} />
       <ServerLegacyPlanAdoptionPanel scope={scope} />
       <ScreenDialog
         open={requestedBasis !== null}

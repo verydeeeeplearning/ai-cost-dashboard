@@ -1,3 +1,5 @@
+import { seedJ01PublicCandidates, J01_RELEASE_ID } from './enterprise-ui-j01-public-candidates'
+import { fixedEvidenceRevision } from './enterprise-evidence'
 import { installUiNextHttpRuntime, readUiNextHttpRuntime } from './enterprise-ui-next-http-runtime'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
@@ -227,8 +229,29 @@ async function main() {
   const finalSeed = await seedUiFinal(fixture, deps, cost)
   const legacySeed = await seedUiLegacy(fixture, deps, finalSeed)
   const budgetLinkJourney = await seedUiBudgetLinkJourney(fixture, deps)
+  const j01 =
+    process.env.ENTERPRISE_UI_J01 === 'true'
+      ? await seedJ01PublicCandidates({
+          database: fixture.database,
+          uow: unitOfWork,
+          applicability: fixture.applicability,
+        })
+      : null
+  const j01Rights = new Map(j01?.bindings.map((b) => [b.source.id, b.rights]) ?? [])
   const bootstrap: ServerWorkspaceBootstrap = {
     ...finalSeed,
+    ...(j01
+      ? {
+          publicApi: {
+            releaseId: J01_RELEASE_ID,
+            bindings: j01.bindings.map((b) => ({
+              priceRevisionId: b.price.id,
+              priceHash: b.price.contentHash,
+              ref: b.ref,
+            })),
+          },
+        }
+      : {}),
     portfolioFields: repairPortfolioFields,
     scenario,
     serviceId: fixture.service.entityId,
@@ -536,6 +559,33 @@ async function main() {
         let text = ''
         for await (const chunk of req) text += String(chunk)
         const input = JSON.parse(text || '{}')
+        if (url.pathname === '/__ui-fixture/j01-control' && j01) {
+          for (const b of j01.bindings) {
+            const rights = j01Rights.get(b.source.id)!
+            const next = fixedEvidenceRevision({
+              ...rights,
+              id: randomUUID(),
+              parentRevisionId: rights.id,
+              revisionNo: rights.revisionNo + 1,
+              permissions: { ...rights.permissions, ...input.permissions },
+            })
+            const saved = await unitOfWork.writeSnapshot((tx) =>
+              tx.evidence.saveRightsRevision(
+                { scope: 'public' },
+                {
+                  revision: next,
+                  expectedRevisionId: rights.id,
+                  expectedGeneration: rights.revisionNo,
+                },
+              ),
+            )
+            if (!saved) throw new Error('J01 합성 권리 CAS 충돌')
+            j01Rights.set(b.source.id, next)
+          }
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ syntheticRights: true, sources: j01Rights.size }))
+          return
+        }
         if (url.pathname === '/__ui-fixture/control') {
           if (nextHttp && Object.hasOwn(input, 'nextActor'))
             readUiNextHttpRuntime().actor = input.nextActor === 'none' ? null : crossContext.actor
