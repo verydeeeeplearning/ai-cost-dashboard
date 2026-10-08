@@ -6,6 +6,8 @@
 
 소스 2,891개는 실패 직후와 정리 중단 후 모두 동일했다. 테스트가 다시 기록할 수 있는 기존 보고서 세 개는 시작 전 원본 bytes를 보존했고 실패 후 해시 동일 및 복원을 확인했다. 최종 대사는 [verification.json](verification.json)에 있다. 앞선 Next 16.3.8 보안 패치의 실제 build/route15/type/lint/format/arch/static 통과는 [별도 보고서](../security-patch-1638/README.md)에 유지하며, 최신 전체 gate 통과로 확대하지 않는다.
 
+첫 기록 커밋에서 native 파일 여섯 개의 CRLF가 Git에서 LF로 정규화된 것을 postcommit byte check가 발견했다. 이 폴더에만 `.gitattributes -text`를 적용하고 작업 폴더에 남은 원본 bytes를 다시 저장했다. `.gitattributes`는 위 소스 manifest 이후의 의도된 증거 정책 변경이며 제품 소스 변경은 없다. 최종 Git blob 10개를 원본 manifest와 다시 대사한다.
+
 ## 이 세션에서 완료한 공간 확보
 
 - 종료된 소유 Next build 출력 네 곳만 제거했다. 각 절대 경로의 workspace 내부 포함과 해당 출력의 활성 node process 부재를 확인했다. `.next-platform/integration-{security-patch,customer-material-proof,customer-review-proof,route-context-proof}` 총 3,873,771,028bytes가 대상이었다. 원본 tsconfig는 이미 복원됐고 이 custom 출력 경로를 참조하지 않는다.
