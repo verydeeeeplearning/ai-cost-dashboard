@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T12:51:56.304894+00:00",
-  "head": "e19160b9 (current public binding HTTP repair verified; proof checkpoint follows)",
+  "updatedUtc": "2026-10-08T13:11:42.900899+00:00",
+  "head": "93e765ef (atomic billing hook source verified; proof checkpoint follows)",
   "lastCompletedCommand": {
     "command": "pnpm lint:arch",
     "state": "completed",
@@ -392,7 +392,7 @@
     "followupIntegration": "b98d7dc",
     "followupNative": "worker36criteria20PASS15PARTIAL1UNRUN;57 artifact entries checked separately"
   },
-  "integrationHead": "e19160b9 (current public binding HTTP repair verified; proof checkpoint follows)",
+  "integrationHead": "93e765ef (atomic billing hook source verified; proof checkpoint follows)",
   "nextWorkerContract": "docs/operations/enterprise-ai-economics/integration-next-worker-contract.md",
   "decisionSourceRightsRepair": {
     "state": "local_scope_pass",
@@ -508,5 +508,23 @@
     "securityRepairRequiredFromTheseFailures": false,
     "boundedRetryAndSameKeyRetry": "Same-key caller retry PASS15 on fixture Next TCP/native PG; automatic bounded UoW retry remains separate implementation gap",
     "wholeCriteria": "EE-MODEL-11 and EE-SYS-05 PARTIAL"
+  },
+  "billingConfirmationHook": {
+    "proof": "billing-confirmation-atomic-hook/README.md",
+    "owningTestsPassed": 3,
+    "relatedTestsPassed": 9,
+    "sameTransactionObservationHelper": true,
+    "productionMappingAdmissionAndComposition": "PENDING",
+    "impactReader": "synthetic fixture in current tests; production unimplemented"
+  },
+  "uiMappingReadFollowup": {
+    "source": [
+      "c118dd4935131534f826b89444708390a153ddb8",
+      "e7e3f0fdd40e7b821374429ee16f7bf22a0a5d3c"
+    ],
+    "integration": ["4cf3bff3", "93e765ef"],
+    "reportFilesGitBytesVerified": 47,
+    "sourceFilesGitBytesVerified": 5,
+    "workerCriteria": "32:14PASS12FAIL6UNRUN; unchanged pending latest root/state browser run"
   }
 }

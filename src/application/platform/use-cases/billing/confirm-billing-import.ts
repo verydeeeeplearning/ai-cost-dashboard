@@ -106,17 +106,27 @@ export class ConfirmBillingImport {
         at: context.now,
       })
       await tx.billing.deleteHeads(key, plan.removeRangeStarts)
-      await tx.billing.insertHeads(
-        plan.create.map((range): BillingDatasetHead => ({
-          ...key,
-          rangeStart: range.start,
-          rangeEnd: range.end,
-          grain: record.grain,
-          currentImportId: record.id,
-          completeness,
-          generation: range.generation,
-        })),
-      )
+      const heads = plan.create.map((range): BillingDatasetHead => ({
+        ...key,
+        rangeStart: range.start,
+        rangeEnd: range.end,
+        grain: record.grain,
+        currentImportId: record.id,
+        completeness,
+        generation: range.generation,
+      }))
+      await tx.billing.insertHeads(heads)
+      const confirmed = await tx.billing.findImport(record.organizationId, record.id)
+      if (confirmed === null) throw new PlatformError('INTEGRITY_VIOLATION')
+      if (tx.billingConfirmationSignals)
+        await tx.billingConfirmationSignals.confirmed(context, {
+          confirmedImport: confirmed,
+          records: (await tx.billing.listAllRecords(record.organizationId, record.id)).filter(
+            ({ included }) => included,
+          ),
+          heads,
+          replacedImportIds: plan.replacedImportIds,
+        })
       await recordAuditEvent(
         context,
         {
@@ -132,8 +142,6 @@ export class ConfirmBillingImport {
         },
         tx.audit,
       )
-      const confirmed = await tx.billing.findImport(record.organizationId, record.id)
-      if (confirmed === null) throw new PlatformError('INTEGRITY_VIOLATION')
       return billingImportDetail(tx, confirmed, { duplicate: false })
     })
   }

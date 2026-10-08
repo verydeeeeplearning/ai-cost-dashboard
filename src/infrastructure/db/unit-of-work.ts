@@ -2,6 +2,7 @@ import type {
   BillingTransactionalPorts,
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
+import type { BillingConfirmationSignals } from '@/application/platform/ports/billing-confirmation-signals'
 import { DrizzleAuditLog } from './repositories/audit-log'
 import { DrizzleModelPerformancePublicationStore } from './repositories/model-performance-publication-store'
 import { DbModelSourceHealthReader } from './repositories/model-source-health-reader'
@@ -37,12 +38,20 @@ import { PublishedModelPerformanceRepository } from '@/infrastructure/reference-
 
 /** 한 업무의 조직 변경, 감사 기록, 멱등 완료를 같은 DB 트랜잭션에 묶는다. */
 export class DrizzleUnitOfWork implements UnitOfWork<BillingTransactionalPorts> {
-  constructor(private readonly database: PlatformDatabase) {}
+  constructor(
+    private readonly database: PlatformDatabase,
+    private readonly confirmationSignals?: (
+      transaction: PlatformDatabase,
+    ) => BillingConfirmationSignals,
+  ) {}
 
   run<T>(work: (tx: BillingTransactionalPorts) => Promise<T>): Promise<T> {
     return this.database.transaction(async (transaction) => {
       const db = transaction as unknown as PlatformDatabase
       return work({
+        ...(this.confirmationSignals
+          ? { billingConfirmationSignals: this.confirmationSignals(db) }
+          : {}),
         webhookEvents: new DrizzleWebhookEventStore(db),
         users: new DrizzleUserRepository(db, true),
         referenceData: new DbReferenceDataRepository(db),

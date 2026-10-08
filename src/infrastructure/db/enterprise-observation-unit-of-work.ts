@@ -392,6 +392,26 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
   }
 }
 
+/** 이미 시작한 부모 transaction에서 쓴다. 이 함수는 새 transaction을 만들지 않는다. */
+export function createObservationTransactionalPorts(
+  db: PlatformDatabase,
+): ObservationTransactionalPorts {
+  const common = createEnterpriseTransactionalPorts(db)
+  const observations = new DrizzleEnterpriseObservationRepository(db, true)
+  const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
+  return {
+    ...common,
+    observations,
+    observationRights: new DrizzleObservationSourceRightsReader(evidence),
+    observationReferences: new DrizzleObservationReferenceReader(
+      db,
+      common,
+      observations,
+      evidence,
+    ),
+  }
+}
+
 export class DrizzleEnterpriseObservationUnitOfWork implements EnterpriseObservationUnitOfWork {
   constructor(private readonly database: PlatformDatabase) {}
   readSnapshot<T>(work: (tx: ObservationReadPorts) => Promise<T>): Promise<T> {
@@ -423,20 +443,7 @@ export class DrizzleEnterpriseObservationUnitOfWork implements EnterpriseObserva
     return this.database.transaction(async (transaction) => {
       const db = transaction as unknown as PlatformDatabase
       await db.execute(sql`set transaction isolation level repeatable read read write`)
-      const common = createEnterpriseTransactionalPorts(db)
-      const observations = new DrizzleEnterpriseObservationRepository(db, true)
-      const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
-      return work({
-        ...common,
-        observations,
-        observationRights: new DrizzleObservationSourceRightsReader(evidence),
-        observationReferences: new DrizzleObservationReferenceReader(
-          db,
-          common,
-          observations,
-          evidence,
-        ),
-      })
+      return work(createObservationTransactionalPorts(db))
     })
   }
   run<T>(work: (tx: ObservationTransactionalPorts) => Promise<T>) {

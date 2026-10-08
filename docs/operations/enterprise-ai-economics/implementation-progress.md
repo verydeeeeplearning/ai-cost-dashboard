@@ -374,3 +374,8 @@ UI406b6d95/8bc6e9e4 native466/source15 Gitbytes검증. commonroot typed문맥/ac
 ### 2026-10-08 중단 전 동일 키 native 증거 수신과 공개 binding HTTP 계약
 
 e0ff115e→e19160b9의 source/native 96개 Gitbytes 대사 PASS. fixture Next TCP→native PG 15PASS의 503→403/201→같은 결과와 rollback·중복 저장 방지 증거를 보존했다. 현재 source의 공개 HTTP 경계는 기존 409 guard와 미등록 binding404 계약 차이 RED2PASS3FAIL→NOT_FOUND 최소 수리로 최종13PASS, 기존 provider/current권리13PASS. type/8TSlint0/format/arch1627·8336PASS. public-evidence-http-contract/README.md 참조. 원래 worker5FAIL 기대값과 보고서 변경 없음. 자동 UoW 제한 재시도와 whole gate/모델 전체는 후속이며 공식96/0/84 유지한다.
+
+
+### 2026-10-08 청구 교체·후속 신호 같은 transaction hook
+
+ConfirmBillingImport의 저장된 배치·포함 행·서버 대체계획을 같은 transaction sink에 전달하고 부모 DB의 observation ports helper를 추가했다. 실제 registered 신호/청구 감사 commit, 신호 실패 rollback, 감사 실패 rollback의 owning3와 기존9시험 PASS. type/6TSlint0/finaltestlint/format/arch1628·8340/기존engineartifact PASS. 원래 hook 부재 RED와 included fixture 기대 교정·타입 중간 오류 보존. billing-confirmation-atomic-hook/README.md·api-contract.md 참조. production mapping/admission/영향 조건 reader와 구성 등록은 후속으로 전체 V14 완료가 아니다. UI c118/e7e3→4cf3/93e7 source5와 report47 Gitbytes 검증. 공식96/0/84·latest whole 미완료 유지.
