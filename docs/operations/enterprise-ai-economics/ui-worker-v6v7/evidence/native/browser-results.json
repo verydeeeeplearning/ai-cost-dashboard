@@ -1,0 +1,1065 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "test/support/enterprise-ui-v6v7-playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/final/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "boundaries.spec.ts",
+      "file": "boundaries.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V6 U01: 11 실제 화면을 다섯 viewport로 읽고 본문 넘침을 계측한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36795,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:21:23.935Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0a85330a59013ae9a19-5e705e12f52c79fe4710",
+          "file": "boundaries.spec.ts",
+          "line": 117,
+          "column": 5
+        },
+        {
+          "title": "V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 39494,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('service-revision')\nExpected substring: \u001b[32m\"분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거 정정 검토 분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거\"\u001b[39m\nReceived string:    \u001b[31m\"업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 a7c5fc33-b049-40fd-9143-3fba7fd78950 · 세대 2 · 상태 proposed · 채택 정의 없음\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('service-revision') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('service-revision')\u001b[22m\n\u001b[2m    2 × locator resolved to <p data-testid=\"service-revision\">…</p>\u001b[22m\n\u001b[2m      - unexpected value \"업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 48dd44b8-f025-44ae-8101-8687c6d0cecd · 세대 1 · 상태 proposed · 채택 정의 없음\"\u001b[22m\n\u001b[2m    60 × locator resolved to <p data-testid=\"service-revision\">…</p>\u001b[22m\n\u001b[2m       - unexpected value \"업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 a7c5fc33-b049-40fd-9143-3fba7fd78950 · 세대 2 · 상태 proposed · 채택 정의 없음\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('service-revision')\nExpected substring: \u001b[32m\"분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거 정정 검토 분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거\"\u001b[39m\nReceived string:    \u001b[31m\"업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 a7c5fc33-b049-40fd-9143-3fba7fd78950 · 세대 2 · 상태 proposed · 채택 정의 없음\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('service-revision') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('service-revision')\u001b[22m\n\u001b[2m    2 × locator resolved to <p data-testid=\"service-revision\">…</p>\u001b[22m\n\u001b[2m      - unexpected value \"업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 48dd44b8-f025-44ae-8101-8687c6d0cecd · 세대 1 · 상태 proposed · 채택 정의 없음\"\u001b[22m\n\u001b[2m    60 × locator resolved to <p data-testid=\"service-revision\">…</p>\u001b[22m\n\u001b[2m       - unexpected value \"업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 a7c5fc33-b049-40fd-9143-3fba7fd78950 · 세대 2 · 상태 proposed · 채택 정의 없음\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:183:54",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                      "column": 54,
+                      "line": 183
+                    },
+                    "snippet": "  181 |   await page.getByLabel('업무 이름', { exact: true }).fill(long)\n  182 |   await page.getByRole('button', { name: '업무 개정 저장', exact: true }).click()\n> 183 |   await expect(page.getByTestId('service-revision')).toContainText(long)\n      |                                                      ^\n  184 |   await page.evaluate(() => {\n  185 |     document.documentElement.style.zoom = '2'\n  186 |     document.documentElement.style.filter = 'grayscale(1)'"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                        "column": 54,
+                        "line": 183
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('service-revision')\nExpected substring: \u001b[32m\"분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거 정정 검토 분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거\"\u001b[39m\nReceived string:    \u001b[31m\"업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 a7c5fc33-b049-40fd-9143-3fba7fd78950 · 세대 2 · 상태 proposed · 채택 정의 없음\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('service-revision') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('service-revision')\u001b[22m\n\u001b[2m    2 × locator resolved to <p data-testid=\"service-revision\">…</p>\u001b[22m\n\u001b[2m      - unexpected value \"업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 48dd44b8-f025-44ae-8101-8687c6d0cecd · 세대 1 · 상태 proposed · 채택 정의 없음\"\u001b[22m\n\u001b[2m    60 × locator resolved to <p data-testid=\"service-revision\">…</p>\u001b[22m\n\u001b[2m       - unexpected value \"업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 a7c5fc33-b049-40fd-9143-3fba7fd78950 · 세대 2 · 상태 proposed · 채택 정의 없음\"\u001b[22m\n\n\n  181 |   await page.getByLabel('업무 이름', { exact: true }).fill(long)\n  182 |   await page.getByRole('button', { name: '업무 개정 저장', exact: true }).click()\n> 183 |   await expect(page.getByTestId('service-revision')).toContainText(long)\n      |                                                      ^\n  184 |   await page.evaluate(() => {\n  185 |     document.documentElement.style.zoom = '2'\n  186 |     document.documentElement.style.filter = 'grayscale(1)'\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:183:54"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:22:01.390Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                    "column": 54,
+                    "line": 183
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a0a85330a59013ae9a19-a4fb43beb82029b5b907",
+          "file": "boundaries.spec.ts",
+          "line": 146,
+          "column": 5
+        },
+        {
+          "title": "V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1978,
+                  "error": {
+                    "message": "Error: UX02: mobile-escape-return\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: UX02: mobile-escape-return\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:106:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:210:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                      "column": 39,
+                      "line": 106
+                    },
+                    "snippet": "  104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  105 |   )\n> 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n      |                                       ^\n  107 | }\n  108 | test.afterEach(async ({ request }) => {\n  109 |   await control(request, {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                        "column": 39,
+                        "line": 106
+                      },
+                      "message": "Error: UX02: mobile-escape-return\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  105 |   )\n> 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n      |                                       ^\n  107 | }\n  108 | test.afterEach(async ({ request }) => {\n  109 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:106:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:210:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                        "column": 39,
+                        "line": 106
+                      },
+                      "message": "Error: UX02: mobile-current-reselect\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  105 |   )\n> 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n      |                                       ^\n  107 | }\n  108 | test.afterEach(async ({ request }) => {\n  109 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:106:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:216:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:22:42.031Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                    "column": 39,
+                    "line": 106
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a0a85330a59013ae9a19-1385fc5a0c78fd8920c7",
+          "file": "boundaries.spec.ts",
+          "line": 197,
+          "column": 5
+        },
+        {
+          "title": "V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5579,
+                  "error": {
+                    "message": "Error: UX04: invalid-last-valid\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: UX04: invalid-last-valid\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:106:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:270:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                      "column": 39,
+                      "line": 106
+                    },
+                    "snippet": "  104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  105 |   )\n> 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n      |                                       ^\n  107 | }\n  108 | test.afterEach(async ({ request }) => {\n  109 |   await control(request, {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                        "column": 39,
+                        "line": 106
+                      },
+                      "message": "Error: UX04: invalid-last-valid\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  105 |   )\n> 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n      |                                       ^\n  107 | }\n  108 | test.afterEach(async ({ request }) => {\n  109 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:106:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:270:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                        "column": 39,
+                        "line": 106
+                      },
+                      "message": "Error: UX05: draft-reset-undo\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  105 |   )\n> 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n      |                                       ^\n  107 | }\n  108 | test.afterEach(async ({ request }) => {\n  109 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:106:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:283:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                        "column": 39,
+                        "line": 106
+                      },
+                      "message": "Error: UX06: empty-partial-full-actions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  105 |   )\n> 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n      |                                       ^\n  107 | }\n  108 | test.afterEach(async ({ request }) => {\n  109 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:106:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:291:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:22:45.286Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                    "column": 39,
+                    "line": 106
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a0a85330a59013ae9a19-c28199f67ada5a72c7ed",
+          "file": "boundaries.spec.ts",
+          "line": 220,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "journeys.spec.ts",
+      "file": "journeys.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J02 정확 공수 260/3→−80시간과 J13 수요·J14 계획 저장의 actual HTTP 참조",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4094,
+                  "error": {
+                    "message": "Error: EE-UX-13: demand-rejection-fallback-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: EE-UX-13: demand-rejection-fallback-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:135:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                      "column": 39,
+                      "line": 70
+                    },
+                    "snippet": "  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: EE-UX-13: demand-rejection-fallback-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:135:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: EE-UX-14: redeployment-role-stage-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:142:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:22:52.121Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J02-정확-공수-260-3→−-cd903-요·J14-계획-저장의-actual-HTTP-참조\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J02-정확-공수-260-3→−-cd903-요·J14-계획-저장의-actual-HTTP-참조\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J02-정확-공수-260-3→−-cd903-요·J14-계획-저장의-actual-HTTP-참조\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                    "column": 39,
+                    "line": 70
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aa09586c1d16412a1f00-1b3f05bec7c401e9ad49",
+          "file": "journeys.spec.ts",
+          "line": 81,
+          "column": 5
+        },
+        {
+          "title": "J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재현",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7054,
+                  "error": {
+                    "message": "Error: EE-UX-06: amount-source-drawer\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: EE-UX-06: amount-source-drawer\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:159:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                      "column": 39,
+                      "line": 70
+                    },
+                    "snippet": "  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: EE-UX-06: amount-source-drawer\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:159:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: EE-UX-01: organization-period-context\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:166:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: EE-UX-04: cash-period-switch\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:177:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: J03: shared-allocation-stop-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:182:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: EE-UX-08: contract-transition-date\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:204:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: EE-UX-07: portfolio-choice-dependency-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:220:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: J06: independent-approval-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:239:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:22:57.820Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J01-J03-J04-J05-J06-원래-여정에-필요한-실제-조작-포트의-재현\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J01-J03-J04-J05-J06-원래-여정에-필요한-실제-조작-포트의-재현\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J01-J03-J04-J05-J06-원래-여정에-필요한-실제-조작-포트의-재현\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                    "column": 39,
+                    "line": 70
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aa09586c1d16412a1f00-0cce66fa40336d6a7af5",
+          "file": "journeys.spec.ts",
+          "line": 152,
+          "column": 5
+        },
+        {
+          "title": "J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 과거 결과를 보존한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6678,
+                  "error": {
+                    "message": "Error: J07: billing-labor-quality-import-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: J07: billing-labor-quality-import-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:323:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                      "column": 39,
+                      "line": 70
+                    },
+                    "snippet": "  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: J07: billing-labor-quality-import-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:323:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:23:06.494Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J07-일부-결과-실적-정정은-새-개정·경제-평가를-만들고-과거-결과를-보존한다\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J07-일부-결과-실적-정정은-새-개정·경제-평가를-만들고-과거-결과를-보존한다\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J07-일부-결과-실적-정정은-새-개정·경제-평가를-만들고-과거-결과를-보존한다\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                    "column": 39,
+                    "line": 70
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aa09586c1d16412a1f00-af3b5006771a5f44b71c",
+          "file": "journeys.spec.ts",
+          "line": 249,
+          "column": 5
+        },
+        {
+          "title": "J09 상품 수요·요금·한도·미확인 비용과 예상 매출의 actual 고정 개정",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3072,
+                  "error": {
+                    "message": "Error: J09: product-support-incremental-quality-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: J09: product-support-incremental-quality-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:358:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                      "column": 39,
+                      "line": 70
+                    },
+                    "snippet": "  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 70
+                      },
+                      "message": "Error: J09: product-support-incremental-quality-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:358:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:23:14.800Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J09-상품-수요·요금·한도·미확인-비용과-예상-매출의-actual-고정-개정\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J09-상품-수요·요금·한도·미확인-비용과-예상-매출의-actual-고정-개정\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\journeys-J09-상품-수요·요금·한도·미확인-비용과-예상-매출의-actual-고정-개정\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                    "column": 39,
+                    "line": 70
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aa09586c1d16412a1f00-94f44397afd70f7ea074",
+          "file": "journeys.spec.ts",
+          "line": 335,
+          "column": 5
+        },
+        {
+          "title": "J10 현재 권리·타 조직·실패·철회와 회색조 제한 상태를 실제 read로 확인한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3722,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:23:19.477Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aa09586c1d16412a1f00-35b92427dee403603f74",
+          "file": "journeys.spec.ts",
+          "line": 372,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "states.spec.ts",
+      "file": "states.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1785,
+                  "error": {
+                    "message": "Error: UX01: labor-only-training-unknown\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: UX01: labor-only-training-unknown\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:32:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:57:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                      "column": 39,
+                      "line": 32
+                    },
+                    "snippet": "  30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  31 |   )\n> 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  33 | }\n  34 | async function ready(page: Page, screen: string) {\n  35 |   await page.goto(`${root}/${screen}`)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                        "column": 39,
+                        "line": 32
+                      },
+                      "message": "Error: UX01: labor-only-training-unknown\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  31 |   )\n> 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  33 | }\n  34 | async function ready(page: Page, screen: string) {\n  35 |   await page.goto(`${root}/${screen}`)\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:32:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:57:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                        "column": 39,
+                        "line": 32
+                      },
+                      "message": "Error: UX03: small-positive-outcome-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  31 |   )\n> 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  33 | }\n  34 | async function ready(page: Page, screen: string) {\n  35 |   await page.goto(`${root}/${screen}`)\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:32:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:68:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                        "column": 39,
+                        "line": 32
+                      },
+                      "message": "Error: UX07: evidence-focus-drawer\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  31 |   )\n> 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  33 | }\n  34 | async function ready(page: Page, screen: string) {\n  35 |   await page.goto(`${root}/${screen}`)\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:32:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:80:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                        "column": 39,
+                        "line": 32
+                      },
+                      "message": "Error: UX08: monthly-goodput-numerator\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  31 |   )\n> 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  33 | }\n  34 | async function ready(page: Page, screen: string) {\n  35 |   await page.goto(`${root}/${screen}`)\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:32:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:91:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:23:23.568Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                    "column": 39,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "be092eae759d55e55094-31fd15adc09beae022ab",
+          "file": "states.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 자동 주입하지 않는다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11483,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:23:26.418Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be092eae759d55e55094-7dbb9a3c12ea56a4b99c",
+          "file": "states.spec.ts",
+          "line": 100,
+          "column": 5
+        },
+        {
+          "title": "V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3413,
+                  "error": {
+                    "message": "Error: UX12: view-tab-reload-restoration\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: UX12: view-tab-reload-restoration\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:32:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:153:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                      "column": 39,
+                      "line": 32
+                    },
+                    "snippet": "  30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  31 |   )\n> 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  33 | }\n  34 | async function ready(page: Page, screen: string) {\n  35 |   await page.goto(`${root}/${screen}`)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                        "column": 39,
+                        "line": 32
+                      },
+                      "message": "Error: UX12: view-tab-reload-restoration\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  31 |   )\n> 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  33 | }\n  34 | async function ready(page: Page, screen: string) {\n  35 |   await page.goto(`${root}/${screen}`)\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:32:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:153:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                        "column": 39,
+                        "line": 32
+                      },
+                      "message": "Error: C10: missing-input-measurement-plan\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  31 |   )\n> 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  33 | }\n  34 | async function ready(page: Page, screen: string) {\n  35 |   await page.goto(`${root}/${screen}`)\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:32:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:158:3"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                        "column": 39,
+                        "line": 32
+                      },
+                      "message": "Error: UX14: conflict-specific-recovery\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  31 |   )\n> 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  33 | }\n  34 | async function ready(page: Page, screen: string) {\n  35 |   await page.goto(`${root}/${screen}`)\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:32:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:201:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:23:38.336Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                    "column": 39,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "be092eae759d55e55094-ea6236ddee6eebb49691",
+          "file": "states.spec.ts",
+          "line": 140,
+          "column": 5
+        },
+        {
+          "title": "C10 지원 시연 계획 재방문과 EE-UX09 상품 favorable/adverse/unknown 같은 엔진",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 35054,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('자료 담당 역할')\nExpected: \u001b[32m\"검증 담당\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByLabel('자료 담당 역할') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('자료 담당 역할')\u001b[22m\n\u001b[2m    62 × locator resolved to <input value=\"\" maxlength=\"200\"/>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('자료 담당 역할')\nExpected: \u001b[32m\"검증 담당\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByLabel('자료 담당 역할') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('자료 담당 역할')\u001b[22m\n\u001b[2m    62 × locator resolved to <input value=\"\" maxlength=\"200\"/>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:228:45",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                      "column": 45,
+                      "line": 228
+                    },
+                    "snippet": "  226 |   await expect(page.getByText('저장된 시연 계획:', { exact: false })).toContainText('2026-11-01')\n  227 |   await page.reload()\n> 228 |   await expect(page.getByLabel('자료 담당 역할')).toHaveValue('검증 담당')\n      |                                             ^\n  229 |   await evidence(page, 'C10-demo-plan', {\n  230 |     storage: 'synthetic browser persistence, server/customer planning unrun',\n  231 |   })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                        "column": 45,
+                        "line": 228
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('자료 담당 역할')\nExpected: \u001b[32m\"검증 담당\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByLabel('자료 담당 역할') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('자료 담당 역할')\u001b[22m\n\u001b[2m    62 × locator resolved to <input value=\"\" maxlength=\"200\"/>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n\n  226 |   await expect(page.getByText('저장된 시연 계획:', { exact: false })).toContainText('2026-11-01')\n  227 |   await page.reload()\n> 228 |   await expect(page.getByLabel('자료 담당 역할')).toHaveValue('검증 담당')\n      |                                             ^\n  229 |   await evidence(page, 'C10-demo-plan', {\n  230 |     storage: 'synthetic browser persistence, server/customer planning unrun',\n  231 |   })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts:228:45"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:23:42.817Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\states-C10-지원-시연-계획-재방문과-E-b29fd-rable-adverse-unknown-같은-엔진\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\states-C10-지원-시연-계획-재방문과-E-b29fd-rable-adverse-unknown-같은-엔진\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\final\\browser\\states-C10-지원-시연-계획-재방문과-E-b29fd-rable-adverse-unknown-같은-엔진\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\states.spec.ts",
+                    "column": 45,
+                    "line": 228
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "be092eae759d55e55094-0214e08a170631f89ccd",
+          "file": "states.spec.ts",
+          "line": 218,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T02:21:23.284Z",
+    "duration": 175489.01,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 10,
+    "flaky": 0
+  }
+}

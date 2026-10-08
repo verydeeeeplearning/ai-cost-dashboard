@@ -1,0 +1,206 @@
+
+Running 3 tests using 1 worker
+
+(node:76664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\enterprise-ui-v6v7\states.spec.ts:54:5 › V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle (1.9s)
+(node:70072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 test\e2e\enterprise-ui-v6v7\states.spec.ts:100:5 › EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 자동 주입하지 않는다 (41.1s)
+(node:75332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 test\e2e\enterprise-ui-v6v7\states.spec.ts:138:5 › V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle (5.0s)
+
+
+  1) test\e2e\enterprise-ui-v6v7\states.spec.ts:54:5 › V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle 
+
+    Error: UX01: labor-only-training-unknown
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:57:3
+
+    Error: UX03: small-positive-outcome-controls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:68:3
+
+    Error: UX07: evidence-focus-drawer
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:80:3
+
+    Error: UX08: monthly-goodput-numerator
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:91:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\browser\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\browser\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) test\e2e\enterprise-ui-v6v7\states.spec.ts:100:5 › EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 자동 주입하지 않는다 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { level: 1 })
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { level: 1 }) with timeout 30000ms
+      - waiting for getByRole('heading', { level: 1 })
+
+
+      112 |     const response = await page.goto(route)
+      113 |     expect(response?.status()).toBe(200)
+    > 114 |     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+          |                                                           ^
+      115 |     await evidence(page, `legacy-${route.slice(1)}`, { status: response?.status() })
+      116 |   }
+      117 |   for (const route of [
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:114:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\states-EE-UX02-기존-일곱-URL과--ef7ae-보류-화면은-demo-금액을-자동-주입하지-않는다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\browser\states-EE-UX02-기존-일곱-URL과--ef7ae-보류-화면은-demo-금액을-자동-주입하지-않는다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\states-EE-UX02-기존-일곱-URL과--ef7ae-보류-화면은-demo-금액을-자동-주입하지-않는다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\browser\states-EE-UX02-기존-일곱-URL과--ef7ae-보류-화면은-demo-금액을-자동-주입하지-않는다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) test\e2e\enterprise-ui-v6v7\states.spec.ts:138:5 › V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle 
+
+    Error: UX12: view-tab-reload-restoration
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:151:3
+
+    Error: C10: missing-input-measurement-plan
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:156:3
+
+    Error: UX14: conflict-specific-recovery
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:199:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\browser\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\browser\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    test\e2e\enterprise-ui-v6v7\states.spec.ts:54:5 › V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle 
+    test\e2e\enterprise-ui-v6v7\states.spec.ts:100:5 › EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 자동 주입하지 않는다 
+    test\e2e\enterprise-ui-v6v7\states.spec.ts:138:5 › V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle 

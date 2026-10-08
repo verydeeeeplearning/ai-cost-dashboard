@@ -1,0 +1,100 @@
+[
+  {
+    "name": "EE-UX09-adverse",
+    "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/commercial-plans/e869fe69-e0fb-4461-a206-7ffb2882f97d/preview?dataMode=demo",
+    "status": 200,
+    "headers": {
+      "cache-control": "private, no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "d7bc3945-96c6-4f0b-ae78-a1fa11bb3469",
+      "Date": "Thu, 08 Oct 2026 02:31:05 GMT",
+      "Connection": "close",
+      "Content-Length": "528"
+    },
+    "response": {
+      "planRevisionId": "e869fe69-e0fb-4461-a206-7ffb2882f97d",
+      "result": {
+        "status": "calculated",
+        "unit": "effective_completion",
+        "deliveredUnits": "18000",
+        "effectiveCompletionUnits": "18000",
+        "costPerEffectiveCompletion": "1111.111111111111",
+        "unitCost": "1111.111111111111",
+        "expectedRevenue": "18700000",
+        "scopeMargin": "-1300000",
+        "incrementalCost": null,
+        "observedRevenue": null,
+        "supportStatus": "unknown",
+        "currency": "KRW",
+        "conclusion": "assumed_scope_margin"
+      },
+      "syntheticDependency": true,
+      "revenue": {
+        "status": "unknown",
+        "reasonCode": "REVENUE_MISSING"
+      }
+    }
+  },
+  {
+    "name": "EE-UX09-favorable",
+    "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/commercial-plans/93047cac-faab-467f-bfa3-f2ee96a3226a/preview?dataMode=demo",
+    "status": 200,
+    "headers": {
+      "cache-control": "private, no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "4bcc0207-60fc-4f06-8c50-da096a12325e",
+      "Date": "Thu, 08 Oct 2026 02:31:05 GMT",
+      "Connection": "close",
+      "Content-Length": "526"
+    },
+    "response": {
+      "planRevisionId": "93047cac-faab-467f-bfa3-f2ee96a3226a",
+      "result": {
+        "status": "calculated",
+        "unit": "effective_completion",
+        "deliveredUnits": "18000",
+        "effectiveCompletionUnits": "18000",
+        "costPerEffectiveCompletion": "111.111111111111",
+        "unitCost": "111.111111111111",
+        "expectedRevenue": "18700000",
+        "scopeMargin": "16700000",
+        "incrementalCost": null,
+        "observedRevenue": null,
+        "supportStatus": "unknown",
+        "currency": "KRW",
+        "conclusion": "assumed_scope_margin"
+      },
+      "syntheticDependency": true,
+      "revenue": {
+        "status": "unknown",
+        "reasonCode": "REVENUE_MISSING"
+      }
+    }
+  },
+  {
+    "name": "EE-UX09-unknown",
+    "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/commercial-plans/c467929c-4150-4a86-b3e5-09e43c6629ac/preview?dataMode=demo",
+    "status": 200,
+    "headers": {
+      "cache-control": "private, no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "59b95f11-0765-48d0-a00f-eb8568e9e7fa",
+      "Date": "Thu, 08 Oct 2026 02:31:05 GMT",
+      "Connection": "close",
+      "Content-Length": "230"
+    },
+    "response": {
+      "planRevisionId": "c467929c-4150-4a86-b3e5-09e43c6629ac",
+      "result": {
+        "status": "unknown",
+        "reasonCode": "COST_INCOMPLETE",
+        "observedRevenue": null
+      },
+      "syntheticDependency": true,
+      "revenue": {
+        "status": "unknown",
+        "reasonCode": "REVENUE_MISSING"
+      }
+    }
+  }
+]

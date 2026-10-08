@@ -1,0 +1,649 @@
+
+Running 13 tests using 1 worker
+
+(node:66992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:117:5 › V6 U01: 11 실제 화면을 다섯 viewport로 읽고 본문 넘침을 계측한다 (36.8s)
+  x   2 test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:146:5 › V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다 (39.5s)
+(node:74936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:197:5 › V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle (2.0s)
+(node:72716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   4 test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:220:5 › V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle (5.6s)
+(node:81120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 test\e2e\enterprise-ui-v6v7\journeys.spec.ts:81:5 › J02 정확 공수 260/3→−80시간과 J13 수요·J14 계획 저장의 actual HTTP 참조 (4.1s)
+(node:74716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 test\e2e\enterprise-ui-v6v7\journeys.spec.ts:152:5 › J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재현 (7.1s)
+(node:69744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   7 test\e2e\enterprise-ui-v6v7\journeys.spec.ts:249:5 › J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 과거 결과를 보존한다 (6.7s)
+(node:73352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   8 test\e2e\enterprise-ui-v6v7\journeys.spec.ts:335:5 › J09 상품 수요·요금·한도·미확인 비용과 예상 매출의 actual 고정 개정 (3.1s)
+(node:42560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 test\e2e\enterprise-ui-v6v7\journeys.spec.ts:372:5 › J10 현재 권리·타 조직·실패·철회와 회색조 제한 상태를 실제 read로 확인한다 (3.7s)
+  x  10 test\e2e\enterprise-ui-v6v7\states.spec.ts:54:5 › V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle (1.8s)
+(node:67952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 test\e2e\enterprise-ui-v6v7\states.spec.ts:100:5 › EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 자동 주입하지 않는다 (11.5s)
+  x  12 test\e2e\enterprise-ui-v6v7\states.spec.ts:140:5 › V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle (3.4s)
+(node:61280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 test\e2e\enterprise-ui-v6v7\states.spec.ts:218:5 › C10 지원 시연 계획 재방문과 EE-UX09 상품 favorable/adverse/unknown 같은 엔진 (35.1s)
+
+
+  1) test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:146:5 › V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('service-revision')
+    Expected substring: "분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거 정정 검토 분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거"
+    Received string:    "업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 a7c5fc33-b049-40fd-9143-3fba7fd78950 · 세대 2 · 상태 proposed · 채택 정의 없음"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('service-revision') with timeout 30000ms
+      - waiting for getByTestId('service-revision')
+        2 × locator resolved to <p data-testid="service-revision">…</p>
+          - unexpected value "업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 48dd44b8-f025-44ae-8101-8687c6d0cecd · 세대 1 · 상태 proposed · 채택 정의 없음"
+        60 × locator resolved to <p data-testid="service-revision">…</p>
+           - unexpected value "업무 a6b400c8-4479-4bff-a9c5-cedf108d02d9 · 개정 a7c5fc33-b049-40fd-9143-3fba7fd78950 · 세대 2 · 상태 proposed · 채택 정의 없음"
+
+
+      181 |   await page.getByLabel('업무 이름', { exact: true }).fill(long)
+      182 |   await page.getByRole('button', { name: '업무 개정 저장', exact: true }).click()
+    > 183 |   await expect(page.getByTestId('service-revision')).toContainText(long)
+          |                                                      ^
+      184 |   await page.evaluate(() => {
+      185 |     document.documentElement.style.zoom = '2'
+      186 |     document.documentElement.style.filter = 'grayscale(1)'
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:183:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\final\browser\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\final\browser\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:197:5 › V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle 
+
+    Error: UX02: mobile-escape-return
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      105 |   )
+    > 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+          |                                       ^
+      107 | }
+      108 | test.afterEach(async ({ request }) => {
+      109 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:106:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:210:3
+
+    Error: UX02: mobile-current-reselect
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      105 |   )
+    > 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+          |                                       ^
+      107 | }
+      108 | test.afterEach(async ({ request }) => {
+      109 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:106:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:216:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\final\browser\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\final\browser\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:220:5 › V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle 
+
+    Error: UX04: invalid-last-valid
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      105 |   )
+    > 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+          |                                       ^
+      107 | }
+      108 | test.afterEach(async ({ request }) => {
+      109 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:106:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:270:3
+
+    Error: UX05: draft-reset-undo
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      105 |   )
+    > 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+          |                                       ^
+      107 | }
+      108 | test.afterEach(async ({ request }) => {
+      109 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:106:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:283:3
+
+    Error: UX06: empty-partial-full-actions
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      105 |   )
+    > 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+          |                                       ^
+      107 | }
+      108 | test.afterEach(async ({ request }) => {
+      109 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:106:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:291:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\final\browser\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\final\browser\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) test\e2e\enterprise-ui-v6v7\journeys.spec.ts:81:5 › J02 정확 공수 260/3→−80시간과 J13 수요·J14 계획 저장의 actual HTTP 참조 
+
+    Error: EE-UX-13: demand-rejection-fallback-controls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:135:3
+
+    Error: EE-UX-14: redeployment-role-stage-controls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:142:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\journeys-J02-정확-공수-260-3→−-cd903-요·J14-계획-저장의-actual-HTTP-참조\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\final\browser\journeys-J02-정확-공수-260-3→−-cd903-요·J14-계획-저장의-actual-HTTP-참조\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\journeys-J02-정확-공수-260-3→−-cd903-요·J14-계획-저장의-actual-HTTP-참조\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\final\browser\journeys-J02-정확-공수-260-3→−-cd903-요·J14-계획-저장의-actual-HTTP-참조\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) test\e2e\enterprise-ui-v6v7\journeys.spec.ts:152:5 › J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재현 
+
+    Error: EE-UX-06: amount-source-drawer
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:159:3
+
+    Error: EE-UX-01: organization-period-context
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:166:3
+
+    Error: EE-UX-04: cash-period-switch
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:177:3
+
+    Error: J03: shared-allocation-stop-controls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:182:3
+
+    Error: EE-UX-08: contract-transition-date
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:204:3
+
+    Error: EE-UX-07: portfolio-choice-dependency-controls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:220:3
+
+    Error: J06: independent-approval-controls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:239:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\journeys-J01-J03-J04-J05-J06-원래-여정에-필요한-실제-조작-포트의-재현\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\final\browser\journeys-J01-J03-J04-J05-J06-원래-여정에-필요한-실제-조작-포트의-재현\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\journeys-J01-J03-J04-J05-J06-원래-여정에-필요한-실제-조작-포트의-재현\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\final\browser\journeys-J01-J03-J04-J05-J06-원래-여정에-필요한-실제-조작-포트의-재현\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) test\e2e\enterprise-ui-v6v7\journeys.spec.ts:249:5 › J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 과거 결과를 보존한다 
+
+    Error: J07: billing-labor-quality-import-controls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:323:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\journeys-J07-일부-결과-실적-정정은-새-개정·경제-평가를-만들고-과거-결과를-보존한다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\final\browser\journeys-J07-일부-결과-실적-정정은-새-개정·경제-평가를-만들고-과거-결과를-보존한다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\journeys-J07-일부-결과-실적-정정은-새-개정·경제-평가를-만들고-과거-결과를-보존한다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\final\browser\journeys-J07-일부-결과-실적-정정은-새-개정·경제-평가를-만들고-과거-결과를-보존한다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) test\e2e\enterprise-ui-v6v7\journeys.spec.ts:335:5 › J09 상품 수요·요금·한도·미확인 비용과 예상 매출의 actual 고정 개정 
+
+    Error: J09: product-support-incremental-quality-controls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      69 |   )
+    > 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      71 | }
+      72 | test.afterEach(async ({ request }) => {
+      73 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:70:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\journeys.spec.ts:358:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\journeys-J09-상품-수요·요금·한도·미확인-비용과-예상-매출의-actual-고정-개정\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\final\browser\journeys-J09-상품-수요·요금·한도·미확인-비용과-예상-매출의-actual-고정-개정\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\journeys-J09-상품-수요·요금·한도·미확인-비용과-예상-매출의-actual-고정-개정\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\final\browser\journeys-J09-상품-수요·요금·한도·미확인-비용과-예상-매출의-actual-고정-개정\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) test\e2e\enterprise-ui-v6v7\states.spec.ts:54:5 › V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle 
+
+    Error: UX01: labor-only-training-unknown
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:57:3
+
+    Error: UX03: small-positive-outcome-controls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:68:3
+
+    Error: UX07: evidence-focus-drawer
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:80:3
+
+    Error: UX08: monthly-goodput-numerator
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:91:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\final\browser\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\final\browser\states-V6-미입수-비용·작은-양수·Goodput·근거-상세의-원래-접근-조작-oracle\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) test\e2e\enterprise-ui-v6v7\states.spec.ts:140:5 › V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle 
+
+    Error: UX12: view-tab-reload-restoration
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:153:3
+
+    Error: C10: missing-input-measurement-plan
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:158:3
+
+    Error: UX14: conflict-specific-recovery
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      31 |   )
+    > 32 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+         |                                       ^
+      33 | }
+      34 | async function ready(page: Page, screen: string) {
+      35 |   await page.goto(`${root}/${screen}`)
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:32:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:201:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\final\browser\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\final\browser\states-V6-UX12-새-탭-재방문-복원·-07b9f--측정-계획·UX14-충돌-복구-원래-oracle\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) test\e2e\enterprise-ui-v6v7\states.spec.ts:218:5 › C10 지원 시연 계획 재방문과 EE-UX09 상품 favorable/adverse/unknown 같은 엔진 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByLabel('자료 담당 역할')
+    Expected: "검증 담당"
+    Received: ""
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('자료 담당 역할') with timeout 30000ms
+      - waiting for getByLabel('자료 담당 역할')
+        62 × locator resolved to <input value="" maxlength="200"/>
+           - unexpected value ""
+
+
+      226 |   await expect(page.getByText('저장된 시연 계획:', { exact: false })).toContainText('2026-11-01')
+      227 |   await page.reload()
+    > 228 |   await expect(page.getByLabel('자료 담당 역할')).toHaveValue('검증 담당')
+          |                                             ^
+      229 |   await evidence(page, 'C10-demo-plan', {
+      230 |     storage: 'synthetic browser persistence, server/customer planning unrun',
+      231 |   })
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\states.spec.ts:228:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\states-C10-지원-시연-계획-재방문과-E-b29fd-rable-adverse-unknown-같은-엔진\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\final\browser\states-C10-지원-시연-계획-재방문과-E-b29fd-rable-adverse-unknown-같은-엔진\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\final\browser\states-C10-지원-시연-계획-재방문과-E-b29fd-rable-adverse-unknown-같은-엔진\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\final\browser\states-C10-지원-시연-계획-재방문과-E-b29fd-rable-adverse-unknown-같은-엔진\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10 failed
+    test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:146:5 › V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다 
+    test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:197:5 › V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle 
+    test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:220:5 › V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle 
+    test\e2e\enterprise-ui-v6v7\journeys.spec.ts:81:5 › J02 정확 공수 260/3→−80시간과 J13 수요·J14 계획 저장의 actual HTTP 참조 
+    test\e2e\enterprise-ui-v6v7\journeys.spec.ts:152:5 › J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재현 
+    test\e2e\enterprise-ui-v6v7\journeys.spec.ts:249:5 › J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 과거 결과를 보존한다 
+    test\e2e\enterprise-ui-v6v7\journeys.spec.ts:335:5 › J09 상품 수요·요금·한도·미확인 비용과 예상 매출의 actual 고정 개정 
+    test\e2e\enterprise-ui-v6v7\states.spec.ts:54:5 › V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle 
+    test\e2e\enterprise-ui-v6v7\states.spec.ts:140:5 › V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle 
+    test\e2e\enterprise-ui-v6v7\states.spec.ts:218:5 › C10 지원 시연 계획 재방문과 EE-UX09 상품 favorable/adverse/unknown 같은 엔진 
+  3 passed (2.9m)

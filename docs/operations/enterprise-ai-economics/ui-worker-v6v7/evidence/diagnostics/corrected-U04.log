@@ -1,0 +1,45 @@
+
+Running 1 test using 1 worker
+
+(node:79424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:146:5 › V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다 (37.7s)
+
+
+  1) test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:146:5 › V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('service-revision')
+    Expected substring: "분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거 정정 검토 분기별 고객 문의 처리와 공동 자원 배부 원가·현금·필수 품질·미확인 공수 근거 정정 검토"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByTestId('service-revision') with timeout 30000ms
+      - waiting for getByTestId('service-revision')
+
+
+      180 |   await page.getByLabel('업무 이름', { exact: true }).fill(long)
+      181 |   await page.getByRole('button', { name: '업무 개정 저장', exact: true }).click()
+    > 182 |   await expect(page.getByTestId('service-revision')).toContainText(long)
+          |                                                      ^
+      183 |   await page.evaluate(() => {
+      184 |     document.documentElement.style.zoom = '2'
+      185 |     document.documentElement.style.filter = 'grayscale(1)'
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:182:54
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\output\enterprise-ui-v6v7\browser\.playwright-artifacts-0\traces\a0a85330a59013ae9a19-a4fb43beb82029b5b907-recording2.trace'
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\output\enterprise-ui-v6v7\browser\.playwright-artifacts-0\traces\a0a85330a59013ae9a19-a4fb43beb82029b5b907-recording1.network' -> 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\output\enterprise-ui-v6v7\browser\.playwright-artifacts-0\traces\a0a85330a59013ae9a19-a4fb43beb82029b5b907-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\output\enterprise-ui-v6v7\browser\.playwright-artifacts-0\traces\a0a85330a59013ae9a19-a4fb43beb82029b5b907.network'
+
+    Error: ENOENT: no such file or directory, open 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\output\enterprise-ui-v6v7\browser\.playwright-artifacts-0\6616338815a51dcc797e812b9b8ee65b.zip'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:146:5 › V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다 

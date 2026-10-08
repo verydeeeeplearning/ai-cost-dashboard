@@ -1,0 +1,148 @@
+
+Running 4 tests using 1 worker
+
+(node:56296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:117:5 › V6 U01: 11 실제 화면을 다섯 viewport로 읽고 본문 넘침을 계측한다 (57.1s)
+  x  2 test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:146:5 › V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다 (41.9s)
+(node:74288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:196:5 › V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle (2.8s)
+(node:50476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:219:5 › V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle (32.2s)
+
+
+  1) test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:146:5 › V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  getByRole('button', { name: '서버 TC 고정 저장', exact: true })
+    Expected: enabled
+    Received: disabled
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('button', { name: '서버 TC 고정 저장', exact: true }) with timeout 30000ms
+      - waiting for getByRole('button', { name: '서버 TC 고정 저장', exact: true })
+        63 × locator resolved to <button disabled type="button" title="입력·이전 단계와 현재 처리 상태를 확인해 주세요." class="screens-module__Rtglhq__button">서버 TC 고정 저장</button>
+           - unexpected value "disabled"
+
+
+      180 |   await page.getByLabel('TC 검토 이름').fill(long)
+      181 |   await page.getByRole('button', { name: '서버 TC 미리보기', exact: true }).click()
+    > 182 |   await expect(page.getByRole('button', { name: '서버 TC 고정 저장', exact: true })).toBeEnabled()
+          |                                                                                ^
+      183 |   await page.evaluate(() => {
+      184 |     document.documentElement.style.zoom = '2'
+      185 |     document.documentElement.style.filter = 'grayscale(1)'
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:182:80
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\browser\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\browser\boundaries-V6-U04-200-CSS-확대·긴-한국어·회색조에서-핵심-본문을-계측한다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:196:5 › V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle 
+
+    Error: UX02: mobile-escape-return
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      105 |   )
+    > 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+          |                                       ^
+      107 | }
+      108 | test.afterEach(async ({ request }) => {
+      109 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:106:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:209:3
+
+    Error: UX02: mobile-current-reselect
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),
+      105 |   )
+    > 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)
+          |                                       ^
+      107 | }
+      108 | test.afterEach(async ({ request }) => {
+      109 |   await control(request, {
+        at fact (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:106:39)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:215:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\browser\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\browser\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:219:5 › V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  getByRole('button', { name: '서버 TC 고정 저장', exact: true })
+    Expected: enabled
+    Received: disabled
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('button', { name: '서버 TC 고정 저장', exact: true }) with timeout 30000ms
+      - waiting for getByRole('button', { name: '서버 TC 고정 저장', exact: true })
+        62 × locator resolved to <button disabled type="button" title="입력·이전 단계와 현재 처리 상태를 확인해 주세요." class="screens-module__Rtglhq__button">서버 TC 고정 저장</button>
+           - unexpected value "disabled"
+
+
+      227 |   await page.getByRole('button', { name: '서버 TC 미리보기', exact: true }).click()
+      228 |   const freeze = page.getByRole('button', { name: '서버 TC 고정 저장', exact: true })
+    > 229 |   await expect(freeze).toBeEnabled()
+          |                        ^
+      230 |   await freeze.focus()
+      231 |   await page.keyboard.press('Enter')
+      232 |   await expect(page.getByRole('dialog')).toBeVisible()
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:229:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\browser\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\browser\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\browser\boundaries-V6-TC-키보드-취소·한--b0505--입력-오류·빈-부분-전체-행동-원래-oracle\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:146:5 › V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다 
+    test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:196:5 › V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle 
+    test\e2e\enterprise-ui-v6v7\boundaries.spec.ts:219:5 › V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle 
+  1 passed (2.4m)

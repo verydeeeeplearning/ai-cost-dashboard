@@ -1,0 +1,97 @@
+{
+  "baseline": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+  "worktree": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7",
+  "branch": "codex/windows-enterprise-ui-v6v7",
+  "port": 3192,
+  "criteria": {
+    "PASS": 4,
+    "FAIL": 20,
+    "UNRUN": 8
+  },
+  "journeys": {
+    "PASS": 2,
+    "FAIL": 7,
+    "UNRUN": 1
+  },
+  "browserLatestPerTest": {
+    "PASS": 5,
+    "FAIL": 8
+  },
+  "quality": {
+    "arch": {
+      "command": ["pnpm.cmd", "lint:arch"],
+      "exitCode": 0
+    },
+    "final-typecheck": {
+      "command": ["pnpm.cmd", "typecheck"],
+      "exitCode": 0
+    },
+    "format": {
+      "command": ["pnpm.cmd", "format:check"],
+      "exitCode": 1
+    },
+    "lint": {
+      "command": ["pnpm.cmd", "lint"],
+      "exitCode": 0
+    },
+    "owning-format": {
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--check",
+        "test/e2e/enterprise-ui-v6v7/boundaries.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/journeys.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/states.spec.ts",
+        "test/support/enterprise-ui-v6v7-fixture.ts",
+        "test/support/enterprise-ui-v6v7-playwright.config.ts",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "docs/operations/enterprise-ai-economics/ui-worker-v6v7/original-oracles.json"
+      ],
+      "exitCode": 0
+    },
+    "owning-lint": {
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "eslint",
+        "--max-warnings",
+        "0",
+        "test/e2e/enterprise-ui-v6v7/boundaries.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/journeys.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/states.spec.ts",
+        "test/support/enterprise-ui-v6v7-fixture.ts",
+        "test/support/enterprise-ui-v6v7-playwright.config.ts",
+        "test/support/enterprise-ui-v6v7-server.ts"
+      ],
+      "exitCode": 0
+    },
+    "typecheck": {
+      "command": ["pnpm.cmd", "typecheck"],
+      "exitCode": 0
+    },
+    "report-format": {
+      "command": "pnpm exec prettier --check owning six TS and top-level report Markdown/JSON",
+      "exitCode": 0,
+      "rawEvidenceExcluded": true
+    }
+  },
+  "data": "synthetic; actual Chromium/production HTTP/UoW/migrations/current DB read/PGlite",
+  "scope": "new owning e2e/fixture/report only",
+  "customerOnHold": true,
+  "automaticBridgeUX09": "UNRUN; no implementation",
+  "serverShutdown": {
+    "method": "own authenticated fixture shutdown POST",
+    "status": 200,
+    "dataPreserved": true
+  },
+  "nativeZoom": "UNRUN; actual CSS zoom2 partial PASS, headless Control+Equal did not zoom",
+  "notClaimed": [
+    "whole55tasks/180acceptance",
+    "all11screens equivalent10journeys",
+    "realcustomer/authentication",
+    "externalcollectorfailure",
+    "publiclink/externaldispatch",
+    "productionDB/deployment/push/merge"
+  ]
+}

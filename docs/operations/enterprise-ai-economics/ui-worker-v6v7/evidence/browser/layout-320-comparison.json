@@ -1,0 +1,172 @@
+{
+  "baseline": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+  "mode": "synthetic",
+  "url": "http://127.0.0.1:3192/enterprise/synthetic-server/screens/comparison",
+  "viewport": {
+    "width": 320,
+    "height": 900
+  },
+  "body": "본문으로 이동\n대안 비교\n전사 현황\n업무·안건\n대안·비용\n자원·계약\n투자·승인\n실적·근거\n대안 비교\n합성 시연 데이터\n\n합성 자료 · 로컬 서버 고정 개정\n\n검토안 고정\n화면별 서버 저장 버튼을 이용합니다.\n전용 로컬 서버 저장\n\n합성 자료를 실제 typed HTTP handler·격리 DB에 저장합니다. 고객 연동·실인증·운영 인수는 별도입니다.\n\n업무·검토 요약\n대안 비교\n업무 정의·요구 조건\n비용·경제성\n운영 공수·수요·재투입\n공유 자원\n계약 조건\n투자 조합\n고정 검토·선택\n실적 정정\n상품 조건\n서버 대안 비교\n합성 후보 · 고정 서버 근거\n\n비용 경계와 품질은 미확인입니다. 현재 선택·보류 기록을 별도로 저장하고 승인으로 해석하지 않습니다.\n\n안건 합성 운영 도입 검토 · 고정 개정 0a428d91-f632-8276-8c2a-5599b9271395\n\n후보\t비용 범위\t품질\n기존 운영\nunknown\n미확인\n보조 API\nunknown\n미확인\n서버 대안 평가 미리보기서버 대안 평가 고정 저장\n검토 기록 사유\n고정 평가에 보류 기록 저장현재 권한으로 검토 다시 조회",
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "label": "전사 메뉴",
+      "expanded": "false",
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "A",
+      "text": "투자·승인",
+      "label": null,
+      "expanded": null,
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "메뉴 접기",
+      "label": "메뉴 접기",
+      "expanded": "true",
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "현금 기준",
+      "label": "금액 기준",
+      "expanded": null,
+      "disabled": false,
+      "value": "cash"
+    },
+    {
+      "tag": "SELECT",
+      "text": "KRW",
+      "label": "표시 통화",
+      "expanded": null,
+      "disabled": false,
+      "value": "KRW"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "검토안 고정",
+      "label": null,
+      "expanded": null,
+      "disabled": true,
+      "value": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "서버 대안 평가 미리보기",
+      "label": null,
+      "expanded": null,
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "서버 대안 평가 고정 저장",
+      "label": null,
+      "expanded": null,
+      "disabled": true,
+      "value": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "label": null,
+      "expanded": null,
+      "disabled": false,
+      "value": "합성 가정 검토 · 완전 비용·품질 근거 확인 필요"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "고정 평가에 보류 기록 저장",
+      "label": null,
+      "expanded": null,
+      "disabled": true,
+      "value": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "현재 권한으로 검토 다시 조회",
+      "label": null,
+      "expanded": null,
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "평가 고정 취소",
+      "label": null,
+      "expanded": null,
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "대안 평가 고정 저장 확인",
+      "label": null,
+      "expanded": null,
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "label": "Open Next.js Dev Tools",
+      "expanded": "false",
+      "disabled": false,
+      "value": null
+    }
+  ],
+  "counts": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "audit": 18,
+    "completed_keys": 2
+  },
+  "journal": [
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+      "query": "?dataMode=demo&limit=20",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "993fbac137e9f083084300d93dde685c90f08be51e8662125ba342532d08a03e",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "19856673-8c97-4910-bd0a-6ca3fe83f021"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f7c15044-5c09-8aa6-8c95-f2577fc864f2",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "53316adb11c9acdbd4c3037cda7e4b5a2f97bb74f25fecb98c93cc63aed32d7d",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "ad3c9d2f-a824-4123-963e-0b4b09d7cecc"
+      }
+    }
+  ],
+  "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\.data\\ui-v6v7\\d41846c2-b266-4b7f-888b-2e2d27284a25",
+  "details": {
+    "width": 320,
+    "body": 305,
+    "document": 305
+  }
+}

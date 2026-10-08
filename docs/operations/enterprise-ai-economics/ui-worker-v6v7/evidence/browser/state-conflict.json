@@ -1,0 +1,186 @@
+{
+  "url": "http://127.0.0.1:3192/enterprise/synthetic-server/screens/operations?model=99f075fb-8942-40d7-86d9-87424a368c02&modelBaseline=820057ce-fa57-4649-9e56-02660e2094a6",
+  "mode": "synthetic browser / customer connection on hold",
+  "body": "본문으로 이동\nAI 비용 의사결정 대시보드\n전사 현황\n업무·안건\n대안·비용\n자원·계약\n투자·승인\n실적·근거\n메뉴 접기\n운영 공수·수요·재투입\n합성 시연 데이터\n\n합성 자료 · 로컬 서버 고정 개정\n\n금액 기준\n현금 기준\n표시 통화\nKRW\n편집 중\n검토안 고정\n화면별 서버 저장 버튼을 이용합니다.\n전용 로컬 서버 저장\n\n합성 자료를 실제 typed HTTP handler·격리 DB에 저장합니다. 고객 연동·실인증·운영 인수는 별도입니다.\n\n업무·검토 요약\n대안 비교\n업무 정의·요구 조건\n비용·경제성\n운영 공수·수요·재투입\n공유 자원\n계약 조건\n투자 조합\n고정 검토·선택\n실적 정정\n상품 조건\n서버 운영 공수·수요·재투입\n합성 공수 가정 · 실제 서버 개정\n\n절약 가능 공수, 수요 정책, 계획 사건을 각각 저장합니다. 실제 실행 근거가 없는 단계는 실적으로 승격하지 않습니다.\n\nSTALE_REVISION · HTTP 409 · 요청 9f6369a4-e636-492f-ba7a-4ebbc17acb6e · 입력 보존\n\n수용 비율\n운영 공수 개정 저장\n\nAPI 단가 고정 자료 2026-06-workbook · 2026-06 · Infra TCO!D37:E37 · unverified. 인건비·추가 비용은 합성 가정 USD 기준입니다.\n\n고정 운영 개정 민감도 미리보기\n수요 한도\n수요 정책 개정 저장\n재투입 계획 분\n재투입 계획 저장재투입 계획 사건 저장현재 권한으로 운영 다시 조회",
+  "buttons": [
+    "메뉴 접기",
+    "검토안 고정",
+    "운영 공수 개정 저장",
+    "고정 운영 개정 민감도 미리보기",
+    "수요 정책 개정 저장",
+    "재투입 계획 저장",
+    "재투입 계획 사건 저장",
+    "현재 권한으로 운영 다시 조회",
+    ""
+  ],
+  "labels": [
+    "금액 기준현금 기준",
+    "표시 통화KRW",
+    "수용 비율",
+    "수요 한도",
+    "재투입 계획 분"
+  ],
+  "details": {
+    "staleRevision": "820057ce-fa57-4649-9e56-02660e2094a6",
+    "newRevision": {
+      "identity": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "99f075fb-8942-40d7-86d9-87424a368c02",
+        "currentRevisionId": "7a306350-7edc-46ec-9f79-46c6bc47afda",
+        "generation": 2,
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "updatedAt": "2026-11-01T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null,
+        "kind": "operating_model",
+        "serviceId": "a6b400c8-4479-4bff-a9c5-cedf108d02d9"
+      },
+      "revision": {
+        "name": "합성 문의 운영",
+        "evidenceRefs": [],
+        "serviceId": "a6b400c8-4479-4bff-a9c5-cedf108d02d9",
+        "serviceRevisionId": "48dd44b8-f025-44ae-8101-8687c6d0cecd",
+        "model": {
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "populationId": "monthly-inquiries",
+          "steps": [
+            {
+              "id": "review",
+              "executionMode": "assist",
+              "predecessorStepIds": [],
+              "inputUnit": "item",
+              "outputUnit": "item",
+              "humanMinutesPerItem": "3",
+              "processingMinutesPerItem": "0",
+              "waitingMinutesPerItem": "0",
+              "roleId": "operator",
+              "branch": null,
+              "retryPolicyId": "retry"
+            }
+          ],
+          "retryPolicies": [
+            {
+              "id": "retry",
+              "maxAdditionalAttempts": 1,
+              "retryFraction": "0.1"
+            }
+          ],
+          "branchGroups": [],
+          "capacities": [
+            {
+              "id": "operator-capacity",
+              "capacitySourceId": "monthly-operator",
+              "roleId": "operator",
+              "availableMinutes": "160000"
+            }
+          ],
+          "assignments": [
+            {
+              "stepId": "review",
+              "capacityId": "operator-capacity",
+              "minutes": "60000"
+            }
+          ],
+          "scope": {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo"
+          }
+        },
+        "assisted": {
+          "demand": {
+            "value": "20000",
+            "unit": "item",
+            "period": {
+              "start": "2026-09-01T00:00:00Z",
+              "end": "2026-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "populationId": "monthly-inquiries"
+          },
+          "baselineMinutesPerItem": "8",
+          "reviewMinutesPerItem": "3",
+          "acceptedAdjustmentMinutesPerItem": "3",
+          "fallbackMinutesPerItem": "8",
+          "acceptedFraction": "0.65",
+          "retryPolicy": {
+            "id": "retry",
+            "maxAdditionalAttempts": 1,
+            "retryFraction": "0.1"
+          },
+          "inputTokensPerCall": "3000",
+          "outputTokensPerCall": "500",
+          "operationsMinutes": "4800",
+          "appliedEffectRefs": [],
+          "scope": {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo"
+          }
+        },
+        "laborDatasetRevisionId": null,
+        "pricing": {
+          "inputPricePerMillion": {
+            "amount": "1",
+            "currency": "USD"
+          },
+          "outputPricePerMillion": {
+            "amount": "5",
+            "currency": "USD"
+          },
+          "humanPricePerMinute": {
+            "amount": "0.4",
+            "currency": "USD"
+          },
+          "additionalCost": {
+            "amount": "10",
+            "currency": "USD"
+          }
+        },
+        "kind": "operating_model",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "7a306350-7edc-46ec-9f79-46c6bc47afda",
+        "entityId": "99f075fb-8942-40d7-86d9-87424a368c02",
+        "revisionNo": 2,
+        "parentRevisionId": "820057ce-fa57-4649-9e56-02660e2094a6",
+        "schemaVersion": 1,
+        "payloadHash": "a32a037d4d2c804034973216bb5af1e22b8aa4db44c37328bdb80f5ab1e25eeb",
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "claimBasis": "assumption"
+      },
+      "summary": {
+        "time": {
+          "inquiries": "20000",
+          "calls": "22000",
+          "inputTokens": "66000000",
+          "outputTokens": "11000000",
+          "acceptedItems": "13000",
+          "fallbackItems": "7000",
+          "baselineMinutes": "160000",
+          "reviewMinutes": "60000",
+          "acceptedAdjustmentMinutes": "39000",
+          "fallbackMinutes": "56000",
+          "operationsMinutes": "4800",
+          "alternativeMinutes": "159800",
+          "netMinutes": "200"
+        },
+        "humanTimeThreshold": {
+          "status": "within_range",
+          "fraction": "0.648",
+          "interpretation": "human_time_threshold"
+        },
+        "claimBasis": "assumption",
+        "financialBreakEven": {
+          "status": "not_evaluated",
+          "reason": "COST_MUST_BE_RECALCULATED_PER_SCENARIO"
+        },
+        "availableRedeploymentMinutes": "200"
+      }
+    }
+  }
+}

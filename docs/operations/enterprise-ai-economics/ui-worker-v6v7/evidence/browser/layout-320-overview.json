@@ -1,0 +1,110 @@
+{
+  "baseline": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+  "mode": "synthetic",
+  "url": "http://127.0.0.1:3192/enterprise/synthetic-server/screens/overview",
+  "viewport": {
+    "width": 320,
+    "height": 900
+  },
+  "body": "본문으로 이동\n업무·검토 요약\n전사 현황\n업무·안건\n대안·비용\n자원·계약\n투자·승인\n실적·근거\n업무·검토 요약\n합성 시연 데이터\n\n합성 자료 · 로컬 서버 고정 개정\n\n검토안 고정\n화면별 서버 저장 버튼을 이용합니다.\n전용 로컬 서버 저장\n\n합성 자료를 실제 typed HTTP handler·격리 DB에 저장합니다. 고객 연동·실인증·운영 인수는 별도입니다.\n\n업무·검토 요약\n대안 비교\n업무 정의·요구 조건\n비용·경제성\n운영 공수·수요·재투입\n공유 자원\n계약 조건\n투자 조합\n고정 검토·선택\n실적 정정\n상품 조건\n서버 업무 요약\n현재 서버 업무 목록 조회\n업무\t상태\t고정 개정\t세대\n월간 합성 문의 업무\nproposed\n48dd44b8-f025-44ae-8101-8687c6d0cecd\n1\n관측 교차검증 합성 업무\nproposed\n17eea60a-68c0-4530-aff5-345e245d8d53\n1\nPF-Q4 S 공통 평가 기반\nproposed\n45e315e9-b9c8-4bb0-863c-6a44a9a641fb\n1\nPF-Q4 C 개발 업무 지원\nproposed\n7f39d913-ecbf-457c-b61d-2333a7292dc7\n1\nPF-Q4 A 상담 초안 실증\nproposed\n504aecb9-880c-4685-9f0c-59133b7b9d67\n1",
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "label": "전사 메뉴",
+      "expanded": "false",
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "A",
+      "text": "투자·승인",
+      "label": null,
+      "expanded": null,
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "메뉴 접기",
+      "label": "메뉴 접기",
+      "expanded": "true",
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "현금 기준",
+      "label": "금액 기준",
+      "expanded": null,
+      "disabled": false,
+      "value": "cash"
+    },
+    {
+      "tag": "SELECT",
+      "text": "KRW",
+      "label": "표시 통화",
+      "expanded": null,
+      "disabled": false,
+      "value": "KRW"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "검토안 고정",
+      "label": null,
+      "expanded": null,
+      "disabled": true,
+      "value": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "현재 서버 업무 목록 조회",
+      "label": null,
+      "expanded": null,
+      "disabled": false,
+      "value": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "label": "Open Next.js Dev Tools",
+      "expanded": "false",
+      "disabled": false,
+      "value": null
+    }
+  ],
+  "counts": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "audit": 18,
+    "completed_keys": 2
+  },
+  "journal": [
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+      "query": "?dataMode=demo&limit=20",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "993fbac137e9f083084300d93dde685c90f08be51e8662125ba342532d08a03e",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "19856673-8c97-4910-bd0a-6ca3fe83f021"
+      }
+    }
+  ],
+  "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\.data\\ui-v6v7\\d41846c2-b266-4b7f-888b-2e2d27284a25",
+  "details": {
+    "width": 320,
+    "body": 305,
+    "document": 305
+  }
+}
