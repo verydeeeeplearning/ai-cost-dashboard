@@ -1,7 +1,11 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import type { TcaLedgerDetailDto } from '@/application/enterprise/dtos/ui-editing'
 import type { MeasurementPreviewFields } from '@/application/enterprise/use-cases/observations'
-import { editorNonNegative } from '@/application/enterprise/ui-number-input'
+import {
+  editorNonNegative,
+  MAX_DECIMAL_TEXT_LENGTH,
+} from '@/application/enterprise/ui-number-input'
 import { TcaResultDetail, formatTcaCost } from './tca-result-detail'
 import type { ResultDocument3, ScenarioInput7 } from '@/application/tca/documents'
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
@@ -24,7 +28,11 @@ export function ServerTcaPanel({
   busy,
   actions,
   preview,
+  ledger,
+  fixedLedger,
 }: {
+  readonly ledger?: TcaLedgerDetailDto | null
+  readonly fixedLedger?: TcaLedgerDetailDto | null
   readonly initial: ScenarioInput7
   readonly outcomeContext?: Pick<
     MeasurementPreviewFields,
@@ -43,12 +51,11 @@ export function ServerTcaPanel({
       initial.tca.outcome.status === 'calculated' ? initial.tca.outcome.quantity.value : '',
     ),
     [cohortComplete, setCohortComplete] = useState(true)
-  let outcomeValid = !outcomeAmount.trim()
-  try {
-    if (outcomeAmount.trim()) outcomeValid = editorNonNegative(outcomeAmount)
-  } catch {
-    outcomeValid = false
-  }
+  const [outcomeRestored, setOutcomeRestored] = useState(false)
+  const lastValidOutcome = useRef(outcomeAmount)
+  const validOutcome = (text: string) =>
+    !text.trim() || (text.length <= MAX_DECIMAL_TEXT_LENGTH && editorNonNegative(text))
+  const outcomeValid = validOutcome(outcomeAmount)
   const scenario: ScenarioInput7 = {
       ...initial,
       workloadSetId: label,
@@ -85,6 +92,7 @@ export function ServerTcaPanel({
         TC 검토 이름
         <input
           value={label}
+          disabled={busy}
           onChange={(e) => {
             setLabel(e.target.value)
             actions.invalidatePreview()
@@ -96,24 +104,35 @@ export function ServerTcaPanel({
         <input
           inputMode="decimal"
           value={outcomeAmount}
-          aria-invalid={!outcomeValid}
-          aria-describedby={!outcomeValid ? 'tca-outcome-error' : undefined}
-          disabled={!outcomeContext}
+          aria-invalid={!outcomeValid || outcomeRestored}
+          aria-describedby={!outcomeValid || outcomeRestored ? 'tca-outcome-error' : undefined}
+          disabled={busy || !outcomeContext}
           onChange={(event) => {
+            if (validOutcome(event.target.value)) lastValidOutcome.current = event.target.value
             setOutcomeAmount(event.target.value)
+            setOutcomeRestored(false)
             actions.invalidatePreview()
+          }}
+          onBlur={(event) => {
+            if (!outcomeValid) {
+              setOutcomeAmount(lastValidOutcome.current)
+              setOutcomeRestored(true)
+              event.currentTarget.focus()
+            }
           }}
         />
       </label>
-      {!outcomeValid && (
+      {(!outcomeValid || outcomeRestored) && (
         <p role="alert" id="tca-outcome-error">
-          유효 결과는 0 이상의 10진수로 입력해 주세요. 작은 양수는 0으로 반올림하지 않습니다.
+          유효 결과는 0 이상의 {MAX_DECIMAL_TEXT_LENGTH}자 이내 10진수로 입력해 주세요. 작은 양수는
+          0으로 반올림하지 않습니다. {outcomeRestored && '마지막 유효 입력을 복원했습니다.'}
         </p>
       )}
       <label>
         <input
           type="checkbox"
           checked={cohortComplete}
+          disabled={busy}
           onChange={(event) => {
             setCohortComplete(event.target.checked)
             actions.invalidatePreview()
@@ -152,7 +171,7 @@ export function ServerTcaPanel({
           저장 전 미리보기 · 지문 {preview.fingerprint} · {cost(preview.result.total)} · DB 고정 전
         </p>
       )}
-      {preview && <TcaResultDetail document={preview} preview />}
+      {preview && <TcaResultDetail document={preview} preview ledger={ledger} />}
       <ScreenDialog
         open={confirm}
         title="서버 TC 고정 저장 확인"
@@ -203,7 +222,7 @@ export function ServerTcaPanel({
                 검토 {view.document.scenario.workloadSetId} · 총비용{' '}
                 {cost(view.document.result.total)}
               </p>
-              <TcaResultDetail document={view.document} />
+              <TcaResultDetail document={view.document} ledger={fixedLedger} />
               {view.sourceWarnings.map((w) => (
                 <ScreenNotice key={w.sourceRevisionId} warning title={`원천 상태 ${w.state}`}>
                   고정 근거 {w.sourceRevisionId}. 과거 결과의 현재 read 권한을 확인했습니다.

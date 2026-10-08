@@ -73,11 +73,36 @@ test('UX09 actual TCP producer: empty·explicit mapping·preview cancel·single 
     old = await (
       await request.get(`${base}/tca-evaluations/${run}?dataMode=demo`, { headers })
     ).json()
+  const ledgerId = new URL(page.url()).searchParams.get('legacyLedger')!,
+    ledgerRead = await request.get(
+      `${base}/tca-ledgers/${ledgerId}?dataMode=demo&revisionId=${old.document.scenario.tca.ledgerRevisionId}`,
+      { headers },
+    )
+  expect(ledgerRead.status()).toBe(200)
+  const ledger = await ledgerRead.json(),
+    sourceLines = ledger.revision.lines.filter(
+      (line: { sourceProjection?: unknown }) => line.sourceProjection,
+    ),
+    fixedPanel = panel.getByTestId('legacy-adoption-fixed'),
+    detailButton = fixedPanel.getByRole('button', { name: '총비용 근거 상세', exact: true }),
+    drawer = page.getByRole('dialog', { name: '고정 비용 근거 상세' })
+  expect(sourceLines.length).toBeGreaterThan(0)
+  await detailButton.click()
+  await expect(drawer).toContainText(`원장 ID ${ledgerId}`)
+  await expect(drawer).toContainText(`고정 원천 증명 ${projection}`)
+  for (const line of sourceLines)
+    await expect(drawer).toContainText(`원천 행 ${line.sourceProjection.rowKey}`)
+  await page.keyboard.press('Escape')
+  await expect(detailButton).toBeFocused()
   await page.setViewportSize({ width: 390, height: 844 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.reload()
   await expect(panel.getByTestId('legacy-adoption-proof')).toContainText(projection)
   await expect(panel.getByTestId('legacy-adoption-fixed')).toContainText(old.fingerprint)
+  await detailButton.click()
+  await expect(drawer).toContainText(`원장 ID ${ledgerId}`)
+  await expect(drawer).toContainText(`고정 원천 증명 ${projection}`)
+  await page.keyboard.press('Escape')
   await page.goto('/enterprise/synthetic-server/screens/service')
   await page.goBack()
   await expect(panel.getByTestId('legacy-adoption-fixed')).toContainText(old.fingerprint)
@@ -101,6 +126,11 @@ test('UX09 actual TCP producer: empty·explicit mapping·preview cancel·single 
         proof,
         run,
         fingerprint: old.fingerprint,
+        ledgerId,
+        sourceLineage: sourceLines.map((line: { id: string; sourceProjection: unknown }) => ({
+          id: line.id,
+          sourceProjection: line.sourceProjection,
+        })),
         body: await panel.innerText(),
       },
       null,

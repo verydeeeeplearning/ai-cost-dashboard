@@ -1,6 +1,6 @@
 import type { Money } from '@/domain/value-objects/money'
 import type { Decimal } from '@/domain/value-objects/decimal'
-import type { TcaLedgerEdit } from '@/application/tca/ledger-commands'
+import type { TcaLedgerEdit, TcaLedgerView } from '@/application/tca/ledger-commands'
 import type { EnterpriseInvestments } from '@/application/enterprise/use-cases/investments'
 import type { EnterpriseInvestmentComparisons } from '@/application/enterprise/use-cases/investment-comparisons'
 import type { MeasurementPreviewFields } from '@/application/enterprise/use-cases/observations'
@@ -23,3 +23,5 @@ export type InvestmentComparison = UiWire<
   Awaited<ReturnType<EnterpriseInvestmentComparisons['resourceChange']>>
 >
 export type MeasurementKind = MeasurementPreviewFields['measurementKind']
+
+export type TcaLedgerDetailDto = UiWire<TcaLedgerView>

@@ -10,6 +10,10 @@ import {
   type LegacyPlanLedgerProof,
   type SavedLegacyPlanLedger,
 } from '@/infrastructure/api-client/enterprise-legacy-plan-ledger-api-client'
+import {
+  EnterpriseTcaLedgerApiClient,
+  type TcaServerLedger,
+} from '@/infrastructure/api-client/enterprise-tca-ledger-api-client'
 import { EnterpriseTcaApiClient } from '@/infrastructure/api-client/enterprise-tca-api-client'
 import {
   ScreenAction,
@@ -27,7 +31,8 @@ import {
 } from './server-workspace-session'
 import styles from '@/presentation/enterprise/enterprise-editor.module.css'
 const plans = new EnterpriseLegacyPlanLedgerApiClient(serverWorkspaceApi),
-  tca = new EnterpriseTcaApiClient(serverWorkspaceApi)
+  tca = new EnterpriseTcaApiClient(serverWorkspaceApi),
+  ledgerReads = new EnterpriseTcaLedgerApiClient(serverWorkspaceApi)
 export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: EnterpriseScopeDto }) {
   const [run, setRun] = useState(''),
     [boundary, setBoundary] = useState(''),
@@ -39,6 +44,8 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
     [proof, setProof] = useState<LegacyPlanLedgerProof | null>(null),
     [tcPreview, setTcPreview] = useState<ResultDocument3 | null>(null),
     [view, setView] = useState<TcaEvaluationView | null>(null),
+    [fixedLedger, setFixedLedger] = useState<TcaServerLedger | null>(null),
+    [detailReadFailed, setDetailReadFailed] = useState(false),
     [confirm, setConfirm] = useState<'adopt' | 'freeze' | null>(null)
   const command = useServerCommand(() => {
     setPreview(null)
@@ -46,11 +53,35 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
     setProof(null)
     setTcPreview(null)
     setView(null)
+    setFixedLedger(null)
     setConfirm(null)
   })
+  const readFixedDetails = async (
+    v: TcaEvaluationView,
+    ledgerId: string | null,
+    signal: AbortSignal,
+  ) => {
+    setFixedLedger(null)
+    setDetailReadFailed(false)
+    if (!v.document || !ledgerId) return
+    try {
+      const detail = await ledgerReads.read(
+        scope,
+        ledgerId,
+        v.document.scenario.tca.ledgerRevisionId,
+        signal,
+      )
+      signal.throwIfAborted()
+      setFixedLedger(detail)
+    } catch {
+      signal.throwIfAborted()
+      setDetailReadFailed(true)
+    }
+  }
   const load = async (signal: AbortSignal) => {
     setProof(null)
     setView(null)
+    setFixedLedger(null)
     const projection = serverRef('legacyProjection'),
       fixed = serverRef('legacyTcaRun')
     if (projection) {
@@ -62,6 +93,7 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
       const v = await tca.read(scope, fixed, signal)
       signal.throwIfAborted()
       setView(v)
+      await readFixedDetails(v, serverRef('legacyLedger'), signal)
     }
   }
   useServerInitialLoad(load, command.run)
@@ -215,8 +247,13 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
       </ScreenAction>
       {tcPreview && (
         <div aria-label="채택 원장 TC 미리보기">
-          <TcaResultDetail document={tcPreview} preview />
+          <TcaResultDetail document={tcPreview} preview ledger={saved} />
         </div>
+      )}
+      {detailReadFailed && (
+        <ScreenNotice warning title="채택 고정 원장 상세 재조회 필요">
+          고정 TC 결과는 유지하며 상세는 현재 권한으로 다시 조회해야 합니다.
+        </ScreenNotice>
       )}
       {view && (
         <div data-testid="legacy-adoption-fixed">
@@ -224,7 +261,7 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
             채택 TC run {view.runId} · 지문 {view.fingerprint} · 현재 접근 {view.access}
           </p>
           {view.document ? (
-            <TcaResultDetail document={view.document} />
+            <TcaResultDetail document={view.document} ledger={fixedLedger} />
           ) : (
             <p>현재 읽기 권한이 없어 금액과 근거를 표시하지 않습니다.</p>
           )}
@@ -261,6 +298,7 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
                   setProof(s.projection)
                   setPreview(null)
                   rememberServerRef('legacyProjection', s.projection.id)
+                  rememberServerRef('legacyLedger', s.ledgerId)
                 } else if (confirm === 'freeze' && saved && tcPreview) {
                   const body = {
                       scenario: saved.scenario,
@@ -269,9 +307,10 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
                     s = await tca.freeze(scope, body, command.key('legacy-freeze', body), signal),
                     v = await tca.read(scope, s.id, signal)
                   signal.throwIfAborted()
+                  await readFixedDetails(v, saved.ledgerId, signal)
+                  rememberServerRef('legacyTcaRun', s.id)
                   setView(v)
                   setTcPreview(null)
-                  rememberServerRef('legacyTcaRun', s.id)
                 }
                 setConfirm(null)
               })

@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import type { TcaLedgerDetailDto } from '@/application/enterprise/dtos/ui-editing'
 import type { ResultDocument3 } from '@/application/tca/documents'
 import { ScreenAction, ScreenNotice, ScreenTable, formatScreenAmount } from './screen-primitives'
 import { ScreenDialog } from './screen-dialog'
@@ -16,13 +17,22 @@ export function formatTcaCost(value: ResultDocument3['result']['total']): string
 export function TcaResultDetail({
   document: doc,
   preview = false,
+  ledger,
 }: {
   readonly document: ResultDocument3
   readonly preview?: boolean
+  readonly ledger?: TcaLedgerDetailDto | null
 }) {
   const [detail, setDetail] = useState<string | null>(null)
   const result = doc.result,
-    outcome = result.outcome
+    outcome = result.outcome,
+    fixedLedger =
+      ledger?.revision.id === doc.scenario.tca.ledgerRevisionId &&
+      ledger.revision.payloadHash === doc.scenario.tca.ledgerHash &&
+      ledger.boundary.id === doc.scenario.tca.boundaryRevisionId &&
+      ledger.boundary.payloadHash === doc.scenario.tca.boundaryHash
+        ? ledger
+        : null
   const rows =
     detail === 'total' ? result.rows : result.rows.filter((row) => row.lineRevisionId === detail)
   const bindings = doc.inputManifest.evidenceBindings.filter(
@@ -110,6 +120,71 @@ export function TcaResultDetail({
               금액 {formatTcaCost(row.cost)} · {row.includedInTotal ? '총비용 포함' : '총비용 제외'}{' '}
               · 원천 사건 {row.economicEventId}
             </p>
+            {(() => {
+              const line = fixedLedger?.revision.lines.find(
+                (item) =>
+                  item.id === row.lineRevisionId &&
+                  item.payloadHash ===
+                    doc.inputManifest.costLineRevisions.find(
+                      (binding) => binding.id === row.lineRevisionId,
+                    )?.hash,
+              )
+              return line ? (
+                <div data-testid={`fixed-line-details-${line.sourceLineKey}`}>
+                  <p>
+                    원장 ID {fixedLedger!.ledgerId} · 원장 개정 {fixedLedger!.revision.id} · 행 이름{' '}
+                    {line.sourceLineKey} · 분류 {line.categoryId} · 책임 역할 {line.ownerRole}
+                  </p>
+                  <p>
+                    출처 {line.origin} · 근거 수준 {line.evidenceLevel} · 원래 금액{' '}
+                    {formatTcaCost(line.originalAmount)}
+                  </p>
+                  <p>
+                    수량 {line.quantity ? `${line.quantity.value} ${line.quantity.unit}` : '미지정'}{' '}
+                    · 단가 {line.rate ? `${line.rate.amount} ${line.rate.currency}` : '미지정'} ·
+                    단가 기준 수량 {line.rateUnitQuantity ?? '미지정'}
+                  </p>
+                  <p>
+                    서비스 기간 {line.servicePeriod.start} ~ {line.servicePeriod.end} ·{' '}
+                    {line.servicePeriod.timeZone} · 현금 일자 {line.cashDate ?? '미확인'} · 인식
+                    정책 {line.recognitionPolicy} · 반복 {line.recurrence}
+                  </p>
+                  <p>
+                    포함 관계 {line.inclusion} · 포함 부모 {line.includedInLineId ?? '없음'} · 배부
+                    범위 {line.scope.kind} ·{' '}
+                    {line.scope.kind === 'direct_workload'
+                      ? line.scope.projectWorkloadId
+                      : line.scope.kind === 'shared_pool'
+                        ? `${line.scope.resourceId} / ${line.scope.resourceRevisionId}`
+                        : '미배부 원천 유지'}
+                  </p>
+                  <p>
+                    세금 정책 {fixedLedger!.boundary.taxPolicy} · 회수 가능 세금{' '}
+                    {line.taxRecoverable === null
+                      ? '미확인'
+                      : line.taxRecoverable
+                        ? '예'
+                        : '아니오'}{' '}
+                    · 고정 환율{' '}
+                    {line.fx
+                      ? `${line.fx.revisionId} / ${line.fx.rate} ${line.fx.fromCurrency}→${line.fx.toCurrency}`
+                      : '환율 적용 없음'}
+                  </p>
+                  <p>고정 가정 {line.assumptions.join(' · ') || '명시 가정 없음'}</p>
+                  {line.sourceProjection && (
+                    <p>
+                      고정 원천 증명 {line.sourceProjection.projectionId} · 원천 행{' '}
+                      {line.sourceProjection.rowKey}
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <p>
+                  이 결과와 같은 고정 원장 개정의 현재 읽기가 필요합니다. 현재 편집값으로 과거 근거
+                  상세를 대체하지 않습니다.
+                </p>
+              )
+            })()}
             <p>
               고정 행 hash{' '}
               {

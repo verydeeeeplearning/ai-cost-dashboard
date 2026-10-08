@@ -39,14 +39,39 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
     [ledger, setLedger] = useState<TcaServerLedger | null>(null),
     [draft, setDraft] = useState<TcaServerLedgerDraft>(b.ledgerDraft),
     [view, setView] = useState<TcaEvaluationView | null>(null),
+    [fixedLedger, setFixedLedger] = useState<TcaServerLedger | null>(null),
+    [detailReadFailed, setDetailReadFailed] = useState(false),
     [preview, setPreview] = useState<ResultDocument3 | null>(null),
     [file, setFile] = useState<ExportedFile | null>(null)
   const command = useServerCommand(() => {
     setLedger(null)
+    setFixedLedger(null)
     setView(null)
     setPreview(null)
     setFile(null)
   })
+  const readFixedDetails = async (
+    value: TcaEvaluationView,
+    ledgerId: string | null,
+    signal: AbortSignal,
+  ) => {
+    setFixedLedger(null)
+    setDetailReadFailed(false)
+    if (!value.document || !ledgerId) return
+    try {
+      const detail = await ledgers.read(
+        scope,
+        ledgerId,
+        value.document.scenario.tca.ledgerRevisionId,
+        signal,
+      )
+      signal.throwIfAborted()
+      setFixedLedger(detail)
+    } catch {
+      signal.throwIfAborted()
+      setDetailReadFailed(true)
+    }
+  }
   const load = async (signal: AbortSignal, restoreDraft = true) => {
     const id = serverRef('editableLedger'),
       runId = serverRef('tcaRun')
@@ -60,6 +85,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
       const v = await tca.read(scope, runId, signal)
       signal.throwIfAborted()
       setView(v)
+      await readFixedDetails(v, id, signal)
     }
   }
   useServerInitialLoad(load, command.run)
@@ -159,8 +185,15 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
           </p>
         )}
       </ScreenPanel>
+      {detailReadFailed && (
+        <ScreenNotice warning title="고정 원장 상세 재조회 필요">
+          고정 결과는 유지하며 상세는 현재 권한으로 다시 조회해야 합니다.
+        </ScreenNotice>
+      )}
       <ServerTcaPanel
         initial={scenario}
+        ledger={ledger}
+        fixedLedger={fixedLedger}
         outcomeContext={b.measurement.fields}
         view={view}
         preview={preview}
@@ -188,10 +221,11 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
               )
               const v = await tca.read(scope, saved.id, signal)
               signal.throwIfAborted()
+              await readFixedDetails(v, ledger?.ledgerId ?? serverRef('editableLedger'), signal)
+              rememberServerRef('tcaRun', saved.id)
               setView(v)
               setPreview(null)
               setFile(null)
-              rememberServerRef('tcaRun', saved.id)
             }),
           read: (id) =>
             command.run(async (signal) => {
@@ -200,6 +234,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
               const v = await tca.read(scope, id, signal)
               signal.throwIfAborted()
               setView(v)
+              await readFixedDetails(v, ledger?.ledgerId ?? serverRef('editableLedger'), signal)
               rememberServerRef('tcaRun', v.runId)
             }),
           exportCsv: (projection) =>

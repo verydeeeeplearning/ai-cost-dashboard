@@ -1,5 +1,10 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import {
+  editorNonNegative,
+  editorUnitInterval,
+  MAX_DECIMAL_TEXT_LENGTH,
+} from '@/application/enterprise/ui-number-input'
 import type {
   ObservationFields,
   ObservationViewDto,
@@ -42,6 +47,60 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
     [discount, setDiscount] = useState('0'),
     [refund, setRefund] = useState('0'),
     [overage, setOverage] = useState<'block' | 'charge'>('block')
+  const [fieldError, setFieldError] = useState('')
+  const inputs = useRef<Record<string, HTMLInputElement | null>>({})
+  const validValues = useRef<Record<string, string>>({
+    '완료당 가격 가정': '1000',
+    '예상 수요': '20000',
+    '상품 처리 한도': '18000',
+    '상품 원가 가정': '20000000',
+    '지원 비용': '',
+    '증분 원가': '',
+    '품질 비율': '0.9',
+    '포함 제공량': '1000',
+    '기본 요금 가정': '0',
+    '할인 가정': '0',
+    '환불 가정': '0',
+  })
+  const valid = (label: string, text: string) => {
+    const optional = [
+      '완료당 가격 가정',
+      '예상 수요',
+      '상품 처리 한도',
+      '지원 비용',
+      '증분 원가',
+      '품질 비율',
+    ].includes(label)
+    return text.trim() === ''
+      ? optional
+      : text.length <= MAX_DECIMAL_TEXT_LENGTH &&
+          (label === '품질 비율' ? editorUnitInterval(text) : editorNonNegative(text))
+  }
+  const fields = [
+    ['완료당 가격 가정', price, setPrice],
+    ['예상 수요', demand, setDemand],
+    ['상품 처리 한도', limit, setLimit],
+    ['상품 원가 가정', cost, setCost],
+    ['지원 비용', supportCost, setSupportCost],
+    ['증분 원가', incrementalCost, setIncrementalCost],
+    ['품질 비율', qualityRate, setQualityRate],
+    ['포함 제공량', includedUnits, setIncludedUnits],
+    ['기본 요금 가정', baseFee, setBaseFee],
+    ['할인 가정', discount, setDiscount],
+    ['환불 가정', refund, setRefund],
+  ] as const
+  const validate = () => {
+    for (const [label, value, set] of fields) {
+      if (!valid(label, value)) {
+        set(validValues.current[label] ?? '')
+        setFieldError(label)
+        inputs.current[label]?.focus()
+        return false
+      }
+    }
+    setFieldError('')
+    return true
+  }
   const command = useServerCommand(() => {
     setView(null)
     setPreview(null)
@@ -67,6 +126,20 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
         setDiscount(v.revision.fields.discount)
         setRefund(v.revision.fields.refund)
         setOverage(v.revision.fields.overagePolicy)
+        validValues.current = {
+          '완료당 가격 가정': v.revision.fields.price ?? '',
+          '예상 수요': v.revision.fields.demand ?? '',
+          '상품 처리 한도': v.revision.fields.unitLimit ?? '',
+          '상품 원가 가정': v.revision.fields.cost.amount,
+          '지원 비용': v.revision.fields.supportCost ?? '',
+          '증분 원가': v.revision.fields.incrementalCost ?? '',
+          '품질 비율': v.revision.fields.qualityRate ?? '',
+          '포함 제공량': v.revision.fields.includedUnits,
+          '기본 요금 가정': v.revision.fields.baseFee,
+          '할인 가정': v.revision.fields.discount,
+          '환불 가정': v.revision.fields.refund,
+        }
+        setFieldError('')
       }
     }
   }
@@ -78,64 +151,31 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
         아닙니다.
       </ScreenNotice>
       {command.error && <p role="alert">{command.error}</p>}
-      <label className={styles.form}>
-        완료당 가격 가정
-        <input
-          value={price}
-          onChange={(e) => {
-            setPrice(e.target.value)
-            setPreview(null)
-          }}
-        />
-      </label>
-      <label className={styles.form}>
-        예상 수요
-        <input
-          value={demand}
-          onChange={(e) => {
-            setDemand(e.target.value)
-            setPreview(null)
-          }}
-        />
-      </label>
-      <label className={styles.form}>
-        상품 처리 한도
-        <input
-          value={limit}
-          onChange={(e) => {
-            setLimit(e.target.value)
-            setPreview(null)
-          }}
-        />
-      </label>
-      <label className={styles.form}>
-        상품 원가 가정
-        <input
-          value={cost}
-          onChange={(e) => {
-            setCost(e.target.value)
-            setPreview(null)
-          }}
-        />
-      </label>
-      {(
-        [
-          ['지원 비용', supportCost, setSupportCost],
-          ['증분 원가', incrementalCost, setIncrementalCost],
-          ['품질 비율', qualityRate, setQualityRate],
-          ['포함 제공량', includedUnits, setIncludedUnits],
-          ['기본 요금 가정', baseFee, setBaseFee],
-          ['할인 가정', discount, setDiscount],
-          ['환불 가정', refund, setRefund],
-        ] as const
-      ).map(([label, value, set]) => (
+      {fieldError && (
+        <p role="alert" id="commercial-field-error">
+          {fieldError} 값을 확인해 주세요.{' '}
+          {fieldError === '품질 비율'
+            ? '0~1 범위가 필요합니다.'
+            : '필수 값과 0 이상 소수 입력을 확인해 주세요.'}{' '}
+          마지막 유효 입력을 복원했습니다.
+        </p>
+      )}
+      {fields.map(([label, value, set]) => (
         <label className={styles.form} key={label}>
           {label}
           <input
             value={value}
             inputMode="decimal"
+            disabled={command.busy}
+            ref={(element) => {
+              inputs.current[label] = element
+            }}
+            aria-invalid={fieldError === label}
+            aria-describedby={fieldError === label ? 'commercial-field-error' : undefined}
             onChange={(event) => {
+              if (valid(label, event.target.value)) validValues.current[label] = event.target.value
               set(event.target.value)
+              setFieldError('')
               setPreview(null)
             }}
           />
@@ -148,6 +188,7 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
       <label className={styles.form}>
         초과 처리 방식
         <select
+          disabled={command.busy}
           value={overage}
           onChange={(event) => {
             setOverage(event.target.value as typeof overage)
@@ -160,6 +201,7 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
       </label>
       <label className={workspaceStyles.checkboxLabel}>
         <input
+          disabled={command.busy}
           type="checkbox"
           checked={supportIncluded}
           onChange={(event) => {
@@ -171,6 +213,7 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
       </label>
       <label className={workspaceStyles.checkboxLabel}>
         <input
+          disabled={command.busy}
           type="checkbox"
           checked={costComplete}
           onChange={(e) => {
@@ -183,7 +226,8 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
       <ScreenAction
         unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={command.busy || !!command.error}
-        onClick={() =>
+        onClick={() => {
+          if (!validate()) return
           void command.run(async (signal) => {
             let segmentId = serverRef('segmentRevision')
             if (!segmentId) {
@@ -213,13 +257,13 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
                 period: b.measurement.fields.period,
                 unit: 'effective_completion',
                 currency: 'KRW',
-                demand,
-                price,
+                demand: demand.trim() || null,
+                price: price.trim() || null,
                 priceBasis: 'user_assumption',
                 qualityRate: qualityRate.trim() || null,
                 includedUnits,
                 overagePolicy: overage,
-                unitLimit: limit,
+                unitLimit: limit.trim() || null,
                 baseFee,
                 discount,
                 refund,
@@ -240,7 +284,7 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
             setPreview(null)
             rememberServerRef('commercialPlan', v.revision.entityId)
           })
-        }
+        }}
       >
         상품 조건 개정 저장
       </ScreenAction>
@@ -263,30 +307,34 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
           상품 고정 개정 {view.revision.id} · 세대 {view.generation} · 합성 의존
         </p>
       )}
-      {preview && (
-        <div data-testid="commercial-preview">
-          <p>상품 고정 조건 {preview.planRevisionId} · 실제 매출 아님</p>
-          <p>
-            지원 비용 가정 {supportCost || '미확인'} · 원가 포함 {supportIncluded ? '예' : '아니오'}{' '}
-            · 증분 비용 {incrementalCost || '미확인'} · 품질 {qualityRate || '미확인'} · 실제 관측
-            매출 없음
-          </p>
-          {preview.result.status === 'unknown' ? (
-            <p>미산정 · {preview.result.reasonCode}</p>
-          ) : (
-            <>
-              <p>
-                제공 {preview.result.deliveredUnits} {preview.result.unit} · 예상 매출{' '}
-                {preview.result.expectedRevenue} {preview.result.currency}
-              </p>
-              <p>
-                범위 차익 {preview.result.scopeMargin} · 단위 원가{' '}
-                {preview.result.unitCost ?? '분모 없음'} · 지원 비용 {preview.result.supportStatus}
-              </p>
-            </>
-          )}
-        </div>
-      )}
+      {preview &&
+        view?.revision.recordKind === 'commercial_plan' &&
+        preview.planRevisionId === view.revision.id && (
+          <div data-testid="commercial-preview">
+            <p>상품 고정 조건 {preview.planRevisionId} · 저장 개정으로 계산 · 실제 매출 아님</p>
+            <p>
+              지원 비용 가정 {view.revision.fields.supportCost ?? '미확인'} · 원가 포함{' '}
+              {view.revision.fields.cost.supportIncluded ? '예' : '아니오'} · 증분 비용{' '}
+              {view.revision.fields.incrementalCost ?? '미확인'} · 품질{' '}
+              {view.revision.fields.qualityRate ?? '미확인'} · 실제 관측 매출 없음
+            </p>
+            {preview.result.status === 'unknown' ? (
+              <p>미산정 · {preview.result.reasonCode}</p>
+            ) : (
+              <>
+                <p>
+                  제공 {preview.result.deliveredUnits} {preview.result.unit} · 예상 매출{' '}
+                  {preview.result.expectedRevenue} {preview.result.currency}
+                </p>
+                <p>
+                  범위 차익 {preview.result.scopeMargin} · 단위 원가{' '}
+                  {preview.result.unitCost ?? '분모 없음'} · 지원 비용{' '}
+                  {preview.result.supportStatus}
+                </p>
+              </>
+            )}
+          </div>
+        )}
 
       <ScreenAction
         unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
