@@ -27,6 +27,11 @@ const eslintConfig = defineConfig([
     'test-results/**',
     'test-results-platform/**',
     'sources/**',
+    // 원본 SHA로 검증하는 생성 validator·컴파일·실행 증거 사본을 보존한다.
+    'docs/operations/enterprise-ai-economics/customer-review-production/next-build-followup/native/validator.ts',
+    'docs/operations/enterprise-ai-economics/evidence-contract-correction/evidence/native-next/compile-proof/compiled-route.js',
+    'docs/operations/enterprise-ai-economics/evidence-contract-correction/evidence/provider/run-provider.cjs',
+    'docs/operations/enterprise-ai-economics/evidence-d4-reverify/evidence/next/proof/next-compiled-route.js',
   ]),
 ])
 

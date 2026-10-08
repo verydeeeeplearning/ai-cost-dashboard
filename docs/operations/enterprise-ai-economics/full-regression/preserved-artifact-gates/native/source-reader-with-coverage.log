@@ -1,0 +1,42 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+      Coverage enabled with v8
+
+ ??|db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts (10 tests) 35846ms
+   ???ㅼ젣 援ы삎 ?ㅽ뻾??mode ?깅줉 proof reader (3)
+     ??援ы삎 ?ㅽ뻾??mode瑜??먮룞 遺숈씠吏 ?딄퀬 紐⑤뱺 ?낅Т ?깅줉???붽뎄?쒕떎 4217ms
+     ??紐낆떆???꾩껜 demo ?깅줉 ?ㅻ쭔 ?ы쁽?섍퀬 customer쨌?ㅻⅨ 議곗쭅?쇰줈 ?꾩슜?섏? ?딅뒗??1507ms
+     ??怨좎젙 reader ?щ갑臾몄? ?먮낯쨌?깅줉쨌媛먯궗쨌硫깅벑???덈줈 ??ν븯吏 ?딅뒗??1195ms
+   ??怨좎젙 怨꾩궛?먯꽌 ?덈줈???먯옣 異쒖쿂 proof ?앹꽦 (1)
+     ???먮옒 湲덉븸쨌媛?빧룰린媛꽷룹뾽臾??깅줉????ы븯怨??꾧툑?쇱쓣 誘명솗?몄쑝濡??좎??쒕떎 1471ms
+   ???뺤떇0039 migration怨?怨꾩궛 ?먯옣 異쒖쿂??媛숈? DB transaction (4)
+     ???ㅼ젣 source ?ы쁽쨌?먯떇 李몄“瑜???ν븯怨?議고쉶媛 ??湲곕줉??留뚮뱾吏 ?딅뒗??2095ms
+     ??row 湲덉븸怨?record hash瑜??④퍡 ?꾩“?대룄 ?먮옒 怨꾩궛 source?먯꽌 蹂듭썝??嫄곕??쒕떎 1734ms
+     ??????ㅽ뙣??proof쨌rows쨌classification???④퍡 rollback?쒕떎 1783ms
+     ??怨꾪쉷 蹂닿? ??怨쇨굅 怨좎젙 proof???좎??섍퀬 ?좉퇋 泥섎━留?嫄곕??쒕떎 2194ms
+   ???먮옒 鍮꾩슜 ?붿냼 ???먯옣 ??TC3 ??μ쓽 strict bridge (2)
+     ??fixed plan elements retain original currency and fixed FX=false 9849ms
+     ??fixed plan elements retain original currency and fixed FX=true 9798ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  06:54:39
+   Duration  44.87s (tests 90%, transform 7%, import 3%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-full-e2b0bbe-20261008/probe-legacy-coverage.json
+ERROR: Coverage for lines (19.9%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for functions (27.67%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for statements (19.16%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for branches (12.38%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for lines (12.8%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for functions (18.03%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for statements (12.22%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for branches (9.41%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for lines (11.93%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for functions (10.67%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for statements (11.06%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for branches (7.23%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for lines (0%) does not meet "src/presentation/**" threshold (70%)
+ERROR: Coverage for functions (0%) does not meet "src/presentation/**" threshold (70%)
+ERROR: Coverage for statements (0%) does not meet "src/presentation/**" threshold (70%)
+ERROR: Coverage for branches (0%) does not meet "src/presentation/**" threshold (70%)

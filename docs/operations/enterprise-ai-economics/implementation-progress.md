@@ -441,3 +441,8 @@ Fixed server synthetic CSV admission + native E02 capture/rights + strict mappin
 ### 2026-10-08 J08 자료 개정·새 native 평가 저장 연결
 
 worker ccb1c90b/fbe9543d leaf를 보존하고 0046/161table, 고정 source/capture/rights/applicability resolver, 등록 감사·CAS·명령 receipt·같은 tx TC Result3/Economic1을 연결했다. owning18 + related169(Next3 중복) PASS, 실제 disk 재개방/권리 회수 후 과거 Economic1 불변과 새 명령 차단, 암호화 strict 복원/자기일치 pin 손상 거부를 확인했다. 전체 type/변경 lint0/format/arch1713·8928/dbcheck161/webpack+generated route validator/artifact PASS. 자료는 명시적 합성/customer-mode이며 실제 고객 연결이 아니다. 근거 누락·복수 applicability 발견은 차단하고 과거 pin을 재사용한다. README/API/native bytes는 customer-review-production/materials/에 있다. J08 compiled TCP/browser, 계약·매출 source-kind 전체 검증, native PG 독립 세션, billing ROI/counterfactual/downstream manifests 및 latest whole/원본180 후속은 남아 있다. 기존96/0/84는 자동 승격하지 않는다.
+
+
+### 2026-10-08 원본 증거 스타일 검사와 whole 실행 진단
+
+J08 e2b0bbe7 native61/source24 committed bytes 검증은 불일치0이다. 전체 lint323오류는 생성·컴파일·증거 runner 사본4개이며 제품 오류0이다. 보존 경로만 좁게 정리한 pnpm lint/format:check/check:static exit0, 기존 warnings282은 구분한다. full maxWorkers1은 collection20분 무진행으로 소유 process만 중단(exit-1), 소스2891 동일 및 독립 source-reader10PASS/coverage10PASS를 보존하고 maxWorkers2 재실행을 준비한다. 제품 회귀로 확정하지 않는다. Docker API500 때문에 J08 nativePG는 UNRUN이며 다른서비스를 재시작하지 않았다. full-regression/preserved-artifact-gates/README.md 참조. UI 후속과 최종HEAD whole, billing facade/lineage, 원래180 판정이 남고 현재96/0/84를 유지한다.

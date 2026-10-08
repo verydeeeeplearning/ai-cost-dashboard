@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T21:14:21.711772+00:00",
-  "head": "88094b0c + verified J08 material production changes; checkpoint follows",
+  "updatedUtc": "2026-10-08T22:01:31.586Z",
+  "head": "e2b0bbe76b0c42b283ffd7c682f5fb2514f8a9a7",
   "lastCompletedCommand": {
     "command": "pnpm lint:arch",
     "state": "completed",
@@ -21,7 +21,7 @@
     "domainPass": true,
     "sourceHead": "999283eca01c348a1128c31aa399008a3f7a1b0b"
   },
-  "activeWork": "J08 actual SQL/UoW/fixed evidence/native engines/Next entries verified; prepare checkpoint for UI, then latest whole/billing remaining scope.",
+  "activeWork": "Freeze next config-only checkpoint, rerun whole maxWorkers2; UI J08 compiled Next browser assigned by parent; original180 adjudication pending.",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": true,
@@ -732,6 +732,47 @@
       "commercial/revenue resolver end-to-end",
       "latest whole coverage/180 adjudication",
       "full billing ROI/counterfactual/downstream manifests"
-    ]
+    ],
+    "commit": "e2b0bbe76b0c42b283ffd7c682f5fb2514f8a9a7",
+    "committedBlobsVerified": {
+      "native": 61,
+      "source": 24,
+      "failures": 0
+    },
+    "nativePg": {
+      "state": "UNRUN_ENVIRONMENT_BLOCKER",
+      "reason": "Docker engine API/_ping HTTP500; no own container ID; no other service restart"
+    }
+  },
+  "wholeLatestCandidate": {
+    "head": "e2b0bbe76b0c42b283ffd7c682f5fb2514f8a9a7",
+    "state": "ABORTED_NO_PROGRESS",
+    "runnerPid": 76816,
+    "sourceFiles": 2891,
+    "maxWorkers": 1,
+    "commandFile": ".data/integration-full-e2b0bbe-20261008/command.json",
+    "priorEvidencePreserved": 3,
+    "thresholdsChanged": false,
+    "testExclusionsChanged": false,
+    "proof": "full-regression/preserved-artifact-gates/README.md",
+    "runtimeSourceChanged": 0
+  },
+  "latestDiagnostic": {
+    "lint": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 282
+    },
+    "format": {
+      "exit": 0
+    },
+    "static": {
+      "exit": 0
+    },
+    "artifactCopiesIgnored": {
+      "lintExact": 4,
+      "formatNativePatterns": 3,
+      "formatExact": 60
+    }
   }
 }

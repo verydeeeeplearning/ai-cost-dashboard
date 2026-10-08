@@ -1,0 +1,159 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+      Coverage enabled with v8
+
+ ✓ |db| test/integration/db/enterprise/observation-commercial-coverage.test.ts (30 tests) 187978ms
+   ✓ E06 상품·매출 누락 branch의 production 저장 계약 (30)
+     ✓ 없는 definition 고정 참조는 거부하고 상태를 보존한다 5381ms
+     ✓ 없는 segment 고정 참조는 거부하고 상태를 보존한다 4929ms
+     ✓ 다른 서비스의 definition를 상품에 연결하지 않는다 7839ms
+     ✓ 다른 서비스의 segment를 상품에 연결하지 않는다 7799ms
+     ✓ 청구 단위 대응 없음 변경은 고정 결과 정의와 같아야 한다 5720ms
+     ✓ 기간 시작 변경은 고정 결과 정의와 같아야 한다 5609ms
+     ✓ 기간 종료 변경은 고정 결과 정의와 같아야 한다 5846ms
+     ✓ 시간대 변경은 고정 결과 정의와 같아야 한다 5832ms
+     ✓ 명시 단위 대응이 있는 credit 상품은 저장하고 매출 없는 GET을 반복해도 쓰지 않는다 5603ms
+     ✓ 없는 상품·매출 개정은 GET에서 NOT_FOUND이며 기록을 추가하지 않는다 6171ms
+     ✓ 매출의 service 범위가 상품과 다르면 실매출을 비교하지 않는다 7574ms
+     ✓ 매출의 definition 범위가 상품과 다르면 실매출을 비교하지 않는다 7345ms
+     ✓ 매출의 segment 범위가 상품과 다르면 실매출을 비교하지 않는다 7232ms
+     ✓ 부분 매출 차이는 고정 데이터 보존 후 비교를 미확인으로 만든다 6414ms
+     ✓ 통화 차이는 고정 데이터 보존 후 비교를 미확인으로 만든다 6398ms
+     ✓ 청구 단위 차이는 고정 데이터 보존 후 비교를 미확인으로 만든다 7244ms
+     ✓ 인식 방식 차이는 고정 데이터 보존 후 비교를 미확인으로 만든다 6593ms
+     ✓ 거래 서비스 기간 시작 차이는 고정 데이터 보존 후 비교를 미확인으로 만든다 6987ms
+     ✓ 거래 서비스 기간 종료 차이는 고정 데이터 보존 후 비교를 미확인으로 만든다 7612ms
+     ✓ 거래 서비스 시간대 차이는 고정 데이터 보존 후 비교를 미확인으로 만든다 7836ms
+     ✓ dataset 기간 시작 차이는 고정 데이터 보존 후 비교를 미확인으로 만든다 5701ms
+     ✓ dataset 기간 종료 차이는 고정 데이터 보존 후 비교를 미확인으로 만든다 5189ms
+     ✓ dataset 시간대 차이는 고정 데이터 보존 후 비교를 미확인으로 만든다 5654ms
+     ✓ 현금 수입 시각 2026-09-30T23:59:59.999Z 은 시작 포함·종료 제외 경계를 따른다 4735ms
+     ✓ 현금 수입 시각 2026-10-01T00:00:00.000Z 은 시작 포함·종료 제외 경계를 따른다 4886ms
+     ✓ 현금 수입 시각 2026-11-01T00:00:00.000Z 은 시작 포함·종료 제외 경계를 따른다 5093ms
+     ✓ 동일 원문 preview 재시도는 import·원문·감사를 추가하지 않는다 5138ms
+     ✓ 정정은 새 import를 확정하고 과거 매출과 raw bytes를 보존하며 stale 재시도를 rollback한다 4867ms
+     ✓ 정정 datasetId 누락과 import 반려 후 중복 검증·반려는 저장을 바꾸지 않는다 4898ms
+     ✓ 고객 invoice 입력 계약의 observed 분류는 할인·환불 후 인식액만 GET에 노출한다: 합성 자료 9850ms
+ ✓ |db| test/integration/db/enterprise/observation-references-coverage.test.ts (24 tests) 144599ms
+   ✓ E06 관측·가치·reviewData 거부와 GET 저장 불변 (24)
+     ✓ 측정 preview는 없는 service를 생성하지 않는다 5672ms
+     ✓ 측정 preview는 없는 definition를 생성하지 않는다 4675ms
+     ✓ 모집단 불일치 측정은 raw bytes·import·감사를 남기지 않는다 4750ms
+     ✓ 단위 불일치 측정은 raw bytes·import·감사를 남기지 않는다 4668ms
+     ✓ 기간 시작 불일치 측정은 raw bytes·import·감사를 남기지 않는다 4717ms
+     ✓ 기간 종료 불일치 측정은 raw bytes·import·감사를 남기지 않는다 4778ms
+     ✓ 시간대 불일치 측정은 raw bytes·import·감사를 남기지 않는다 4778ms
+     ✓ 없는 import 검증·확정과 dataset GET은 NOT_FOUND이며 쓰기 0이다 4744ms
+     ✓ 확정되지 않은 preview 재수입은 audit를 추가하지 않고 stale 검증·잘못된 hash·정정 ID 누락은 rollback한다 4754ms
+     ✓ 첫 가치 생성의 검토 상태와 없는 head 수정은 거부한다 4782ms
+     ✓ 같은 draft 상태의 금액 정정은 새 개정으로 남기고 다른 서비스로 head를 옮기지 않는다 4784ms
+     ✓ 재무 승인과 동시에 금액 변경은 거부하고 검토한 금액 그대로만 승인한다: 합성 고객 계약 자료 10999ms
+     ✓ ID 없는 조회와 다른 entity를 붙인 과거 조회는 GET 저장 없이 숨긴다 6250ms
+     ✓ 후속 신호의 condition_missing는 상태를 남기지 않는다 6395ms
+     ✓ 후속 신호의 target_mismatch는 상태를 남기지 않는다 6295ms
+     ✓ 후속 신호의 new_state는 상태를 남기지 않는다 6101ms
+     ✓ 신호 해결용 same_target 평가 참조는 거부하고 열린 신호를 보존한다 7006ms
+     ✓ 신호 해결용 missing_evaluation 평가 참조는 거부하고 열린 신호를 보존한다 6334ms
+     ✓ metric을 서비스 개정으로 조회하면 자료를 꾸미지 않고 undetermined이며 같은 GET을 반복해도 쓰지 않는다 6209ms
+     ✓ metric의 partial dataset은 완료 성과로 승격하지 않고 쓰기 0이다 6209ms
+     ✓ metric의 labor dataset은 완료 성과로 승격하지 않고 쓰기 0이다 8268ms
+     ✓ metric의 quality dataset은 완료 성과로 승격하지 않고 쓰기 0이다 6485ms
+     ✓ target reader는 다른 서비스·없는 대상·context 누락을 거부하고 Economic1 권한 목록을 실제로 수집한다 9296ms
+     ✓ 미완성 정의의 metric GET은 summary를 날조하지 않고 undetermined로 보존한다 5646ms
+ ✓ |db| test/integration/http/enterprise/enterprise-reviews-api.test.ts (24 tests) 83154ms
+   ✓ 실제 DB·HTTP 전사 목록·고정 보고·허용 CSV (24)
+     ✓ 같은 고정 Portfolio1/Decision1 ID·hash만 읽고 GET으로 사건·감사·업무행을 쓰지 않는다 7073ms
+     ✓ 같은 시각의 별도 고정 실행을 stable key 순서로 읽고 filter·mode·scope·서명변조 cursor를 거부한다 3214ms
+     ✓ CSV는 명시 full/restricted·고정 fingerprint·안전 셀·비공개 headers를 사용한다 2061ms
+     ✓ 현재 DB viewer 회수가 과거 admin actor의 원금·총액·차액·비율·순위를 모두 가린다 2956ms
+     ✓ source internal_report 회수는 고정 read 목록을 유지하고 full CSV/print를 차단한다 3822ms
+     ✓ 응답 전 새 snapshot의 역할 회수가 숫자 canary를 내보내지 않는다 1962ms
+     ✓ read 권리 회수는 목록에서도 상태를 restricted로 만들며 업무행을 저장하지 않는다 2218ms
+     ✓ current source state access_restricted가 과거 금액을 보고에서 차단한다 2175ms
+     ✓ fingerprint409·누락422·다른mode/조직/format ID404·unknown/duplicate query400을 거부한다 2176ms
+     ✓ 반환 위치는 같은 조직·기간·선택이며 external/다른조직/경로변조를 거부한다 3182ms
+     ✓ 고정 이후 새 portfolio head를 만들어도 과거 보고 금액·fingerprint를 교체하지 않는다 2332ms
+     ✓ 검색 문자를 SQL로 해석하지 않고 기간·target 종류 필터만 현재 범위에 적용한다 2090ms
+     ✓ HTML print는 escaped 고정 자료이며 PDF adapter가 없거나 HTML bytes면 PDF 완료를 허용하지 않는다 2827ms
+     ✓ customer mode 합성 fixture도 같은 실제 DB·허용 출력이며 실고객 실현 효과로 승격하지 않는다 1845ms
+     ✓ TC3·Economic1도 실제 고정 typed 실행·hash를 그대로 읽고 GET으로 업무행을 바꾸지 않는다 12753ms
+     ✓ TC3·Economic1의 원천 read/internal_report 권리 회수는 비용·ROI·차액을 함께 가린다 12683ms
+     ✓ 제한 이름 검색·PDF 렌더 중 역할 회수도 문서나 원금 canary를 복원하지 못한다 2834ms
+     ✓ 현재 선택 기록 selected를 GET에서 파생하고 사건을 추가하지 않는다 2142ms
+     ✓ 현재 선택 기록 deferred를 GET에서 파생하고 사건을 추가하지 않는다 2180ms
+     ✓ 현재 선택 기록 validation_requested를 GET에서 파생하고 사건을 추가하지 않는다 2469ms
+     ✓ 자원·계약의 현재 head를 draft로 읽으며 역할 제한 계약 이름과 검색은 노출하지 않는다 1937ms
+     ✓ 신규 process만 회수해도 허용 read/internal_report의 과거 고정 금액은 보존한다 2384ms
+     ✓ 기존 public synthetic 선언 계약은 실제 공개 capture로 승격하지 않고 합성으로 읽는다 1535ms
+     ✓ renderer 중 source 권리가 만료되면 시작 시각의 허락으로 PDF bytes를 반환하지 않는다 2300ms
+ ✓ |db| test/integration/application/platform/model-performance-review.test.ts (32 tests) 29950ms
+   ✓ 성능 후보의 명시적 검토·원자 발행·철회 (32)
+     ✓ 검토한 공식 제공 종료일만 해당 경로에 연결하고 다른 지역·미검토·다른 근거의 경로를 유지한다 3867ms
+     ✓ 후보 조회도 현재 관리 권한을 확인하고 모델과 성능 종류를 보존한다 714ms
+     ✓ 수집 상태 HTTP는 현재 관리 권한을 검사하고 범위 변경 질의와 권한 회수를 거부한다 775ms
+     ✓ 완전 성공·관측·발행 시점을 구분하고 등록 모델만 성능 연결률의 분모로 사용한다 985ms
+     ✓ 없는 지정 스냅숏은 404이며, 저장 범위와 성능 원문이 상충하면 내용을 반환하지 않는다 788ms
+     ✓ 같은 검증 내용을 검토해 발행하고 첫 발행을 null로 철회해도 과거 자료와 가격 포인터를 보존한다 801ms
+     ✓ 발행한 스냅숏 ID를 실제 HTTP와 서버 reader로 읽고 철회 상태는 캐시하지 않는다 952ms
+     ✓ 검토 뒤 후보가 추가되면 기존 검증 해시로 발행하지 않는다 858ms
+     ✓ 검토 표시와 같은 검증 해시가 모두 있어야 발행한다 865ms
+     ✓ 발행한 모델의 지표 수를 원문 전체 행 수로 표시하지 않는다 961ms
+     ✓ partial 실행을 완전 성능 자료로 발행하지 않는다 873ms
+     ✓ failed 실행을 완전 성능 자료로 발행하지 않는다 713ms
+     ✓ running 실행을 완전 성능 자료로 발행하지 않는다 742ms
+     ✓ 완료 상태라도 다음 페이지가 남거나 종료 시각이 없으면 발행하지 않는다 703ms
+     ✓ 실행과 원문·후보의 출처·파서·범위를 다시 확인한다 727ms
+     ✓ 다른 실행의 후보가 목록에 섞여도 발행하지 않는다 813ms
+     ✓ 발행한 대응에 없는 별칭과 후보 내용 해시 변조를 거부한다 784ms
+     ✓ 검토 후 발행 권한이 회수되면 낡은 행위자 권한으로 발행하지 않는다 748ms
+     ✓ 동시 발행은 한 번만 포인터를 변경하고 같은 내용 재확인은 중복 발행하지 않는다 987ms
+     ✓ 감사 저장 실패는 성능 개정·발행·포인터·후보 상태를 모두 롤백한다 771ms
+     ✓ 자기 자신과 없는 대체 자료로 철회하면 기존 현재 포인터를 보존한다 796ms
+     ✓ 모든 경고를 같은 후보·코드·필드로 확인해야 발행한다 887ms
+     ✓ 미대응·지표 없음은 명시적인 제외 사유와 함께 보존한다 919ms
+     ✓ 미대응·지표 없음은 명시적인 제외 사유와 함께 보존한다 813ms
+     ✓ 정상 후보나 손상한 점수를 임의 제외해 통과시키지 않는다 790ms
+     ✓ HTTP로 검증·발행·철회·과거 발행 조회를 같은 자료에 연결한다 817ms
+     ✓ 성능 HTTP의 멱등 재전송도 현재 발행 권한을 다시 확인한다 781ms
+     ✓ 성능 HTTP는 익명 쓰기와 알 수 없는 입력 필드를 거부한다 690ms
+     ✓ 철회한 과거 자료를 현재 발행의 대체 자료로 지정할 수 없다 947ms
+     ✓ 현재 성능을 철회할 때 유효한 같은 출처의 과거 성능으로 전환한다 885ms
+     ✓ 조직 발행 조회는 현재 구성원 권한을 사용하며 익명·타 조직·공개 요청에 내부 내용을 반환하지 않는다 820ms
+     ✓ 조직 AA 대응을 계약 가격 없이 승인하고 새 실행에만 고정해 성능을 발행한다 1374ms
+ ❯ |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts (0 test)
+ ✓ |db| test/integration/db/enterprise/decision-target-repository.test.ts (29 tests) 32234ms
+   ✓ service 외 고정 안건 대상의 실제 DB 저장 (29)
+     ✓ resource의 고정 개정을 안건과 대안 구성에 저장한다 3763ms
+     ✓ contract의 고정 개정을 안건과 대안 구성에 저장한다 934ms
+     ✓ portfolio의 고정 개정을 안건과 대안 구성에 저장한다 918ms
+     ✓ service와 세 외부 유형을 함께 저장하고 기존 service JSON을 보존한다 986ms
+     ✓ resource 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다 849ms
+     ✓ contract 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다 838ms
+     ✓ portfolio 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다 839ms
+     ✓ resource / currency 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 826ms
+     ✓ resource / period 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 810ms
+     ✓ resource / timezone 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 899ms
+     ✓ contract / currency 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 996ms
+     ✓ contract / period 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 932ms
+     ✓ contract / timezone 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 1019ms
+     ✓ portfolio / currency 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 1131ms
+     ✓ portfolio / period 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 826ms
+     ✓ portfolio / timezone 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 1062ms
+     ✓ 대안 구성은 안건의 정확한 target entity와 고정 revision을 사용한다 884ms
+     ✓ 대상 head가 새 통화 개정으로 이동해도 과거 안건은 고정 개정을 읽는다 892ms
+     ✓ strict typed 링크 parser는 유형 중복·미지원 필드·빠진 개정을 거부한다 803ms
+     ✓ raw SQL이 외부 대상 타입·entity/FK·JSON·중복 유형을 위조하지 못한다 855ms
+     ✓ enterprise_decision_case_external_targets의 update·delete·truncate를 SQL에서 거부한다 888ms
+     ✓ enterprise_decision_component_external_targets의 update·delete·truncate를 SQL에서 거부한다 927ms
+     ✓ 사용자 trigger를 우회해도 실제 유형별 복합 FK가 다른 entity·조직·mode를 차단한다 841ms
+     ✓ leaf schema의 column·PK·FK·CHECK·index 이름을 실제 SQL 저장 제안과 대사한다 826ms
+     ✓ raw SQL 대안 JSON의 외부 구성은 typed component 행과 링크를 생략할 수 없다 825ms
+     ✓ SQL insert도 다른 통화의 외부 대상과 빠진 typed 링크를 commit할 수 없다 863ms
+     ✓ payload와 hash를 함께 위조해도 typed 고정 링크가 다르면 read를 거부한다 924ms
+     ✓ portfolio choice→고정 안건→같은 portfolio 대상의 재귀 순환을 제한한다 926ms
+     ✓ 전용 파일 DB를 닫고 다시 열어도 고정 안건·대안·외부 대상을 재현한다 4152ms
+ ❯ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts (0 test)
+ ❯ |db| test/integration/db/enterprise/current-rights-export-race.test.ts (0 test)
+ ❯ |db| test/integration/application/platform/auto-publish-change-set.test.ts (0 test)
+ ❯ |db| test/integration/http/enterprise/acceptance-decision-lifecycle.test.ts (0 test)
+ ❯ |db| test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts (0 test)
