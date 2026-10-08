@@ -1,0 +1,81 @@
+{
+  "baseline": "60f354b36c990b7c90ce9eaa5022221876a2efbc",
+  "branch": "codex/windows-enterprise-j01-public-candidates",
+  "worktree": "C:\\Users\\aquap\\AppData\\Local\\Temp\\j01-price",
+  "owningTests": 8,
+  "regressionTests": 22,
+  "checks": [
+    {
+      "name": "verified-own-vitest",
+      "status": "PASS",
+      "exitCode": 0,
+      "receipt": "docs/operations/enterprise-ai-economics/repairs/j01-public-candidates/evidence/verified-own-vitest.execution.json",
+      "totalTests": 8,
+      "passedTests": 8,
+      "failedTests": 0,
+      "success": true
+    },
+    {
+      "name": "regression-vitest",
+      "status": "PASS",
+      "exitCode": 0,
+      "receipt": "docs/operations/enterprise-ai-economics/repairs/j01-public-candidates/evidence/regression-vitest.execution.json",
+      "totalTests": 22,
+      "passedTests": 22,
+      "failedTests": 0,
+      "success": true
+    },
+    {
+      "name": "verified-typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "receipt": "docs/operations/enterprise-ai-economics/repairs/j01-public-candidates/evidence/verified-typecheck.execution.json"
+    },
+    {
+      "name": "verified-eslint",
+      "status": "PASS",
+      "exitCode": 0,
+      "receipt": "docs/operations/enterprise-ai-economics/repairs/j01-public-candidates/evidence/verified-eslint.execution.json"
+    },
+    {
+      "name": "verified-prettier",
+      "status": "PASS",
+      "exitCode": 0,
+      "receipt": "docs/operations/enterprise-ai-economics/repairs/j01-public-candidates/evidence/verified-prettier.execution.json"
+    },
+    {
+      "name": "lint-arch",
+      "status": "PASS",
+      "exitCode": 0,
+      "receipt": "docs/operations/enterprise-ai-economics/repairs/j01-public-candidates/evidence/lint-arch.execution.json"
+    },
+    {
+      "name": "graft-map",
+      "status": "PASS",
+      "exitCode": 0,
+      "receipt": "docs/operations/enterprise-ai-economics/repairs/j01-public-candidates/evidence/graft-map.execution.json"
+    }
+  ],
+  "notRun": [
+    "full J01 UI/browser journey",
+    "full suite/coverage/build",
+    "operating DB publication",
+    "real source rights verification",
+    "customer integration",
+    "deployment"
+  ],
+  "actual": [
+    "existing fixed public source bytes",
+    "production HTTP factories + Drizzle same-tx UoW in isolated PGlite",
+    "strict fixed ledger/TCA reads"
+  ],
+  "synthetic": [
+    "actor/organizations",
+    "publication approval",
+    "E02 rights allowance/revocation",
+    "local capture clock",
+    "20000-request token plan"
+  ],
+  "productSourceChanges": [],
+  "requiredCommonWiring": []
+}

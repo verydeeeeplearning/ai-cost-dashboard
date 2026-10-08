@@ -1,0 +1,17 @@
+{
+  "command": [
+    "pnpm.cmd",
+    "exec",
+    "vitest",
+    "run",
+    "test/integration/http/published-catalog.test.ts",
+    "test/unit/application/use-cases/list-model-price-observations.test.ts",
+    "test/unit/application/tca/public-price-source.test.ts",
+    "--reporter=json",
+    "--outputFile=docs\\operations\\enterprise-ai-economics\\repairs\\j01-public-candidates\\evidence\\regression-vitest.json"
+  ],
+  "cwd": "C:\\Users\\aquap\\AppData\\Local\\Temp\\j01-price",
+  "startedAt": "2026-10-08T17:35:22.054353+00:00",
+  "finishedAt": "2026-10-08T17:35:38.352247+00:00",
+  "exitCode": 0
+}

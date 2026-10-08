@@ -1,0 +1,70 @@
+{
+  "baseline": "60f354b36c990b7c90ce9eaa5022221876a2efbc",
+  "productChange": false,
+  "newEndpoint": false,
+  "criteria": [
+    {
+      "id": "J01-C01",
+      "status": "PASS",
+      "dataClassification": "actual frozen public bytes; synthetic publication",
+      "observed": "P17 observes four fixed input/output revisions for two models",
+      "evidence": "HTTP: P17은 두 후보의 입력·출력 가격 개정과 원문 해시를 실제 저장소에서 불변 조회한다"
+    },
+    {
+      "id": "J01-C02",
+      "status": "PASS",
+      "dataClassification": "actual frozen rates",
+      "observed": "currency USD, unit1, original region/effective date unknown, aggregator ownership preserved",
+      "evidence": "unit: 실제 원문의 두 후보·경유 판매 경로·USD/1토큰 단위와 개정을 보존한다"
+    },
+    {
+      "id": "J01-C03",
+      "status": "PASS",
+      "dataClassification": "synthetic 20000 request plan; actual frozen rates",
+      "observed": "21/270 USD partial, unknown total, missing human-review/retry-usage, no realized savings",
+      "evidence": "HTTP: 동일 고정 후보를 두 별도 원장에 저장하며 재시도·공수 미입수와 가격 적용일 미확인을 보존한다"
+    },
+    {
+      "id": "J01-C04",
+      "status": "PASS",
+      "dataClassification": "synthetic region queries",
+      "observed": "null region is not Seoul exact; direct/aggregator mismatch rejected",
+      "evidence": "unit: 지역 미확인을 서울 exact 가격으로 적용하지 않으며 적용일 미확인도 유지한다"
+    },
+    {
+      "id": "J01-C05",
+      "status": "PASS",
+      "dataClassification": "actual frozen explicit zero / variable sentinel",
+      "observed": "explicit zero retained; -1 excluded; missing dimension remains absent",
+      "evidence": "unit: 원문에 명시한 무료0은 보존하고 가변 -1 가격은 후보에서 제외한다"
+    },
+    {
+      "id": "J01-C06",
+      "status": "PASS",
+      "dataClassification": "actual isolated DB/HTTP; synthetic actor/rights",
+      "observed": "idempotent save, replay process revocation403, historical read preserved, same tx source ports",
+      "evidence": "HTTP: 성공 replay도 현재 process 권리를 재검사하고 과거 고정 원문과 원장 read를 보존한다"
+    },
+    {
+      "id": "J01-C07",
+      "status": "PASS",
+      "dataClassification": "synthetic organization/mode/adversarial requests",
+      "observed": "bad scope/mode422; nonmember404; foreign mode read404; caller rates/labels400; no additional ledger",
+      "evidence": "HTTP: 가격·전체 TCA·관측 라벨 주입과 다른 조직·모드는 실패하고 원장을 추가하지 않는다"
+    },
+    {
+      "id": "J01-full-original-journey",
+      "status": "UNRUN",
+      "dataClassification": "browser integration owned by UI",
+      "observed": "candidate selection and retry/labor correction and revisit/cancel/back/mobile full flow remains unverified",
+      "evidence": "docs/design/enterprise-ai-economics/07-verification-and-dependencies.md:23"
+    },
+    {
+      "id": "J01-real-rights-and-operating-publication",
+      "status": "UNRUN",
+      "dataClassification": "actual rights unresolved; synthetic allow fixture only",
+      "observed": "no customer call, operating DB publication, credential or deployment",
+      "evidence": "current delivery scope; no external access"
+    }
+  ]
+}

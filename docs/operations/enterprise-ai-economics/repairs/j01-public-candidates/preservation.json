@@ -1,0 +1,436 @@
+{
+  "baseline": "60f354b36c990b7c90ce9eaa5022221876a2efbc",
+  "existingTrackedDiff": [],
+  "protectedFiles": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 12297,
+      "sha256": "a1f9e73bc7806cdfe2428927e51eaa59684cc31f37140d27a956f38607cbb391"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "bytes": 245284,
+      "sha256": "56e27318e76b21ebd6892295c3c1dddfc6529136b6f985fde40f16d02ea85632"
+    },
+    {
+      "path": "docs/design/enterprise-ai-economics/07-verification-and-dependencies.md",
+      "bytes": 24593,
+      "sha256": "b83daaeaf2a87193c04a23b12883d72a19fec1b3abb6bb0bec9a37c2bcd89e84"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/05-current-delivery-scope.md",
+      "bytes": 6296,
+      "sha256": "591a6b88c845764007d57d45198dcbdf1012466d36cdcfc33917f3023026657b"
+    },
+    {
+      "path": "test/support/ingestion/openrouter-models.json",
+      "bytes": 39266,
+      "sha256": "720ce05018eb40a6a966fee0784b18e2db3816dcf81ccdfb89f7d7f2be7859f5"
+    },
+    {
+      "path": "test/integration/infrastructure/ingestion/connector-contracts.test.ts",
+      "bytes": 11299,
+      "sha256": "e4455b02c0e3fc8aa7861bd8e26022161203177042789cfc921b45fff7e0388f"
+    },
+    {
+      "path": "src/infrastructure/http/routes/published-catalog.ts",
+      "bytes": 7986,
+      "sha256": "324e2cdb51fa31a52734d325e97e94e2551ede1e57550b16442e2ada82001b6f"
+    },
+    {
+      "path": "src/application/platform/catalog/read-release-data.ts",
+      "bytes": 5024,
+      "sha256": "1230da3ad80a8181d553a269a30b863d5e0902a707f7f0cd2cd0b9cd327f660f"
+    },
+    {
+      "path": "src/application/platform/ports/catalog-publications.ts",
+      "bytes": 2083,
+      "sha256": "acbddbf3226953069e5fc6b0522f937587ffde4e84d654eb83b7afb866654449"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/db-catalog-publication-repository.ts",
+      "bytes": 19478,
+      "sha256": "2498d2ef0903b511093d83c68df744d5de42912192310b28884d80dddb583788"
+    },
+    {
+      "path": "src/domain/platform/catalog/price-revision.ts",
+      "bytes": 11152,
+      "sha256": "682be73455d1de5fde8c1c3995a9a2de57936ee828863815565004551bace991"
+    },
+    {
+      "path": "src/domain/platform/catalog/resolve-price.ts",
+      "bytes": 10564,
+      "sha256": "7c5de6ce7221848dcccb96afcb8d5ecfd2fbbc3cf68ed0da2993afb60879fb93"
+    },
+    {
+      "path": "src/application/tca/ledger-commands.ts",
+      "bytes": 16645,
+      "sha256": "b52f9616aee03fabe6f0771faaa08dfe6a066222e1622a3af6b5510a2ec27e5e"
+    },
+    {
+      "path": "src/application/tca/public-price-source.ts",
+      "bytes": 4798,
+      "sha256": "bcd350ce695e2e1aa216361027a7aa5b8459f55e151a82f9774cf26b08fd544d"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-tca-ledgers-api.ts",
+      "bytes": 7741,
+      "sha256": "e6ec57ade737fabe3d906176e2e114d3c96e4c2cd8c384ed2ca91ec107b9b39b"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-tca-api.ts",
+      "bytes": 5260,
+      "sha256": "18d67cc3074ac1163faba94ba64a18cb6d7b279b30a095f13f259b01ce1b6d60"
+    },
+    {
+      "path": "src/infrastructure/config/server-container.ts",
+      "bytes": 10625,
+      "sha256": "17ad9e9f7993b65d96c4913add76cb9fc6acffd84e32a467eaad6b4161f5f590"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "bytes": 12205,
+      "sha256": "fd746a9d8e31f53a55f08534778cd5a17c58c63479fc0f84842c34b894be6f51"
+    },
+    {
+      "path": "src/app/api/catalog/releases/[releaseId]/prices/route.ts",
+      "bytes": 139,
+      "sha256": "d06e1067e74858461799823e2cadc8cccfc9dedbe8d7a2f345c682332af0178c"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/.gitattributes",
+      "bytes": 25,
+      "sha256": "8a3f114d1110a05c5ece3e4a39b77cea3fd51a6a7ccd50270edd7e7b4200c533"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/consumer-contract.md",
+      "bytes": 4720,
+      "sha256": "32005221720a0cdebd1fb036a170809537f48db71b03ca444bdfc6d7ac701174"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/criterion-evidence.json",
+      "bytes": 1398,
+      "sha256": "3d2d5ab4ec382d3d968a4ac596c7e55092909c1140a63bc3d72ed7f6cab25e5d"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/manifest.json",
+      "bytes": 5581,
+      "sha256": "6750d1e00294fd8cac59e5093b1b24c9b3d85077e73c202b198a5e543d41afc2"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/public-fixed-field-audit.json",
+      "bytes": 2673,
+      "sha256": "9e90bc8c80d2b4a22d3a89b3a35756400cf85418a9fd3b7a4d4a0373bf45cb5f"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/quality-checks.json",
+      "bytes": 623,
+      "sha256": "6c07d2661de8226b45b5ae4830e2e11556f618b065e8f371f4d059c309aba093"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/README.md",
+      "bytes": 3218,
+      "sha256": "84e824873a235a930f301ad5af8f05c6f3e44ee1955b9f04adddead6329f8468"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/verify.py",
+      "bytes": 1073,
+      "sha256": "7ef5d12145c4bc06e84596e1932beb5c4b7bd7294ac778fc12a799f9485bfebf"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/arch.log",
+      "bytes": 242,
+      "sha256": "85e03bffddb651dc663f04057766f7fcfd75279f93c1f2da25150ef9cf5be0d3"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/format.log",
+      "bytes": 68,
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/graft-map.log",
+      "bytes": 3274,
+      "sha256": "86951a4a78ff26595c884df5aa583e7f4752561fb0fa56fc96f2583cde09b119"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/green.json",
+      "bytes": 22996,
+      "sha256": "f54054f648405fb0da1b4773026976a0c6655ebb18154e16fdec1390947190f0"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/green.log",
+      "bytes": 179,
+      "sha256": "003f025ab7632460eb3145e05bb158eac370a944852c4303fb6504fbd3f57f44"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/red-source-fields.json",
+      "bytes": 28549,
+      "sha256": "a0448388d4338c47a638a3ad1123172c4f6610f48a3e5cee347deeb9e17bc004"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/red-source-fields.log",
+      "bytes": 191,
+      "sha256": "1a889bbcb5b818fe8ed361ae611a25e6f6dec0aa1398022822120094366d83a4"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/red.json",
+      "bytes": 116518,
+      "sha256": "872816a5cf319a60dbd8875fc06b6709896cece0c660e2d0ac3fe15de8020d37"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/red.log",
+      "bytes": 177,
+      "sha256": "6073aecc2b110dfd6b2c359e3562305b0cce529c9a7fe52869455a945b8df94d"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/regression.json",
+      "bytes": 14968,
+      "sha256": "a43226535f3ae4858dfb81393957ae83ace08289b722ffdce4d6d6c6bbb1f5d0"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/regression.log",
+      "bytes": 184,
+      "sha256": "61c3d15adaf3da09874cfdaea53a8d72c11206ec8b4b46ad408e85f5e2ac1a95"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-latency/evidence/typecheck.log",
+      "bytes": 128,
+      "sha256": "56de8365bd9df7dcb17f5223f2b63209b2acadfbe623be4f5f2fcecd9ab54c83"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/.gitattributes",
+      "bytes": 25,
+      "sha256": "8a3f114d1110a05c5ece3e4a39b77cea3fd51a6a7ccd50270edd7e7b4200c533"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/consumer-contract.md",
+      "bytes": 4551,
+      "sha256": "7fda1d75c695c77a5887553d38d323174bb42022ac5b70b0fee330240462921d"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/criterion-evidence.json",
+      "bytes": 1713,
+      "sha256": "bc3ed53cb9c29974542f0519c1bbb8f704f2d0471f5de76b24ef1959c8e80a70"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/manifest.json",
+      "bytes": 9396,
+      "sha256": "36fa7d6ca4e6a283b48c66b1dca0c621722f70a6b7855eba61b113348005e5bf"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/quality-checks.json",
+      "bytes": 623,
+      "sha256": "bf0b922c6c104d2ade3a8b2864ffdb3a353ee48b2342f9fd6e0665b0dc145f3e"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/README.md",
+      "bytes": 3303,
+      "sha256": "bb242c713fd1ce060b4e9132a7419229f040c98f0172e24619d00107d0cda064"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/verify.py",
+      "bytes": 1037,
+      "sha256": "37e01882540f2b0c0b766f45e5785dedfdbc2e8a03f4a3d2f173129b5b4641b3"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/arch.log",
+      "bytes": 242,
+      "sha256": "9e04626f361a35702c428e2ed448c316106fa5168ca60aef04a29f5d7e72f1c7"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/format.log",
+      "bytes": 68,
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/graft-map.log",
+      "bytes": 3274,
+      "sha256": "725920dad050aebdeef692d50feefefc5a05a5041cd123edf98495395b9b7998"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/green.json",
+      "bytes": 12807,
+      "sha256": "1a4e9b3f5f9ee7bc9c76880891dea793d09f8165e6ff6c81db0212dc898f56bc"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/green.log",
+      "bytes": 185,
+      "sha256": "a06d15883384f2e95215ec0e6eb379a2e966fdf2b00f6890802cf66b8c0cd99f"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/red.json",
+      "bytes": 71893,
+      "sha256": "fc009ef9232502a673c142026bc6f11543d08de466897de06e6946f8bd57a7c2"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/red.log",
+      "bytes": 183,
+      "sha256": "6f82cbd56f73ee0d5b3998b9f1bd7427e561fea074c55d811b25064625b16a95"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/regression.json",
+      "bytes": 29657,
+      "sha256": "b4ec1c7f886125f9faac91eb4e76da1acef89c5746bd9519544fc54c2d950747"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/regression.log",
+      "bytes": 190,
+      "sha256": "031f13d04c03c54bfd03ae2ba576786d93ced94f346e02812d92630eb5549ae2"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r1-decision-readiness/evidence/typecheck.log",
+      "bytes": 128,
+      "sha256": "56de8365bd9df7dcb17f5223f2b63209b2acadfbe623be4f5f2fcecd9ab54c83"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/.gitattributes",
+      "bytes": 25,
+      "sha256": "8a3f114d1110a05c5ece3e4a39b77cea3fd51a6a7ccd50270edd7e7b4200c533"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/consumer-contract.md",
+      "bytes": 5084,
+      "sha256": "2b288a1bbc8084d32bdc72611e84db49e0bcccb11d66846ab43031a54ea07bcc"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/criterion-evidence.json",
+      "bytes": 1677,
+      "sha256": "20f9921230048562906e76347fefb3e42a38693749ae3b3cf60cd76e93f591f4"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/historical-probe-handoff.md",
+      "bytes": 1583,
+      "sha256": "db496d81cee62e9c17aa3923f28581b1026af6ff9592be5d5ccd2ffe721ca427"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/manifest.json",
+      "bytes": 37472,
+      "sha256": "0c0560056998280e0ae28795c2d7a2fcefe220cfbcfe91bace5183a3e18c43c6"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/ownership-check.json",
+      "bytes": 1146,
+      "sha256": "93abfc0a55a1c231de6be3de622ec53e3b52f9ddb85c8d9d3baea3288bdf17eb"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/public-fixed-field-audit.json",
+      "bytes": 833,
+      "sha256": "e77344147e708fa592ed86a0b89e2a58cb76819dbdb413b1c046c94b514f6f93"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/quality-checks.json",
+      "bytes": 927,
+      "sha256": "ed2975e57d668673b74c54be7deb5d2e5b58ea6f9d0c3a66c3d5182b275c1b7f"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/README.md",
+      "bytes": 3809,
+      "sha256": "212a4f93525066f6774773447b8f88293e6e7863d3302890edfc7170e29f3f56"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/verify.py",
+      "bytes": 1260,
+      "sha256": "bfe82285384597ab7f7d99a512205a800866e47cad0775fcad579e8717a1660c"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/arch.log",
+      "bytes": 242,
+      "sha256": "7d94158d1c0b3a33b2b1f12615911fbdae664e205be3d5da0a2f9384d3ede77a"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/format.log",
+      "bytes": 68,
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/graft-map-initial.log",
+      "bytes": 172278,
+      "sha256": "ba3adc0262924591186c39a4361aeea2eed36e22c11aed0a68aeee97d33fa136"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/graft-map.log",
+      "bytes": 3307,
+      "sha256": "68741b19f86af3599469af92de6e74d3a7a5ae2648fc2a213b18724ac54f7fb9"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/green.json",
+      "bytes": 16931,
+      "sha256": "05017144182d12879e820d6490a66c66c3ef529c98986fdc5832e93c897a235c"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/green.log",
+      "bytes": 179,
+      "sha256": "550d3a3535401c299bd00291a1824f3a7a9a38c29be7bf7bd8c5b5691f4e4436"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/historical-probe.json",
+      "bytes": 3578,
+      "sha256": "96cf115120578a6ccd8f0627206b6c7222a02dc7c09465b398efb1795a5caa16"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/historical-probe.log",
+      "bytes": 190,
+      "sha256": "92b5e8b8ae22b4c0a0d525b315ae3b676134f4cfdfe3f8c3ba5e854d469ba1fe"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/red-evidence-shape.json",
+      "bytes": 18818,
+      "sha256": "b6a7bf6950e75d4a6a6a048497c5714aa9661716b653ff12e3d32aba683ce4b5"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/red-evidence-shape.log",
+      "bytes": 192,
+      "sha256": "1616125132aa2d778385d78c027720d38b29f9674fa42cd500cf92b9058ab813"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/red-missing-row-lineage.json",
+      "bytes": 20871,
+      "sha256": "cf206e3ae162f584d7b39c698fd6adc6ce6b54deaf0acc19c94948f747826cfd"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/red-missing-row-lineage.log",
+      "bytes": 197,
+      "sha256": "fe3a2634c045b98718bf75ec932f1a12e696d46328b38472ed1efbd50993b4a9"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/red.json",
+      "bytes": 75939,
+      "sha256": "4a5a4216719f33d079d7a7f1771b1b67420c5eb2d344485ea9d7389c390f5813"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/red.log",
+      "bytes": 177,
+      "sha256": "0981a52bdc55ff8cc65a21979c324eac93f5df266b44ceb03f87045b7af8ef43"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/regression.json",
+      "bytes": 50960,
+      "sha256": "78fe37a2b56563f7ef3b1f7e0ad11c696efe895d188309379d59c54dfb867e27"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/regression.log",
+      "bytes": 184,
+      "sha256": "f8cd2f456b229238b226fddf43b7a95bc89b37114b0a9a1bb8e111ba53178f1b"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/r3-tail-adapter/evidence/typecheck.log",
+      "bytes": 128,
+      "sha256": "de3bae7a54616e1f047c65ffe49bb405553b199881fc83154a8ed585f6fd104f"
+    }
+  ]
+}
