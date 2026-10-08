@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "recordedUtc": "2026-10-08T03:22:14.970759+00:00",
+  "base": "341b3e1",
+  "workerRedSource": "6ce5a8d612d54b3ffd58130df6550f7328a1b3ac",
+  "workerRawArtifactGitBlobVerification": {
+    "artifacts": 55,
+    "mismatches": 0
+  },
+  "native": {
+    "exit": 0,
+    "owningTestCount": 1,
+    "scopeCases": 7,
+    "durationSeconds": 39.86,
+    "postgres": "16.14",
+    "data": "local synthetic",
+    "http": "actual Route Handler Request; TCP HTTP UNRUN"
+  },
+  "related": {
+    "files": 5,
+    "tests": 41,
+    "exit": 0,
+    "durationSeconds": 62.76
+  },
+  "quality": {
+    "typecheck": 0,
+    "scopedEslintWarnings": 0,
+    "format": 0,
+    "architecture": 0,
+    "modules": 1551,
+    "dependencies": 7815
+  },
+  "unrun": [
+    "TCP HTTP on PostgreSQL",
+    "entire source/state/expiry matrix",
+    "full180 acceptance",
+    "real customer"
+  ],
+  "records": [
+    {
+      "path": "docs/operations/enterprise-ai-economics/current-rights-write-guard/architecture.log",
+      "bytes": 241,
+      "sha256": "4b884de84079837f18629ef3d3e8b076db3a1828b7dd27194be45e7b3883ef0a"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/current-rights-write-guard/evidence-pg-findings.json",
+      "bytes": 3754,
+      "sha256": "091d898bcec5e31b9ce8f532dfce319522021e7c81164422afef48983185d806"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/current-rights-write-guard/final-typecheck.log",
+      "bytes": 127,
+      "sha256": "fdff423b93f3b202faf6f1f5c881df6f476d4768d15a00b1b8100be9bdbbcfac"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/current-rights-write-guard/format.log",
+      "bytes": 68,
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/current-rights-write-guard/guard-final-eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/current-rights-write-guard/guard-membership-final-tests.json",
+      "bytes": 1235,
+      "sha256": "3e38d7e7f127a4523a234af39cf9cdfc2477c489c00ae3e00cf848e6c3f22b42"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/current-rights-write-guard/guard-membership-final-tests.log",
+      "bytes": 667,
+      "sha256": "fc611f6f3ac24a3f86ae84120ac3234b30f41672494cba5b77b78e8d9c7035b7"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/current-rights-write-guard/related-tests.json",
+      "bytes": 20158,
+      "sha256": "abe095a7ace4067dabf5da301095c1a36fc319103355971b15317d27bd03632d"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/current-rights-write-guard/related-tests.log",
+      "bytes": 9124,
+      "sha256": "be3c3860cf0f474d43e03b0f7d1af443855e0859e7b6e07b9e05c43facc4f7d5"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-review-export-unit-of-work.ts",
+      "bytes": 3770,
+      "sha256": "c9efe70965e83b991e57ebd2197cd429190d072dd5e27530c526a3ca7116b29a"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "bytes": 40009,
+      "sha256": "619dc88d55b66bc4438e85e6f3ad55245225c6875a464fa1350265a28dc0be7e"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-review-reader.ts",
+      "bytes": 28158,
+      "sha256": "bddbf86b4613f22f7f3f84aa4032c9f0982f12a7d3099787d041e3902e8c60c2"
+    },
+    {
+      "path": "test/integration/db/enterprise/current-rights-export-race.test.ts",
+      "bytes": 16170,
+      "sha256": "bc1230f349de67d5395cef02a368ec8d3a46b4af6da7bfe04c310f01f56110d7"
+    },
+    {
+      "path": "test/support/enterprise-rights-guard-pg.ts",
+      "bytes": 11204,
+      "sha256": "7f06a20d1ee23f785a5721c133f557637c28bc600e607b4be073b0183165801c"
+    }
+  ]
+}

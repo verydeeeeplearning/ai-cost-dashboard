@@ -1,5 +1,6 @@
 import 'server-only'
 import { sql } from 'drizzle-orm'
+import { classifyDatabaseError } from './errors'
 import type {
   EnterpriseReviewExportReadPorts,
   EnterpriseReviewExportWritePorts,
@@ -44,25 +45,37 @@ export class DrizzleEnterpriseReviewExportUnitOfWork implements EnterpriseReview
       })
     })
   }
-  writeSnapshot<T>(work: (ports: EnterpriseReviewExportWritePorts) => Promise<T>): Promise<T> {
-    return this.database.transaction(async (transaction) => {
-      const db = transaction as unknown as PlatformDatabase
-      await db.execute(sql`set transaction isolation level repeatable read read write`)
-      const common = createEnterpriseTransactionalPorts(db),
-        reader = new DrizzleEnterpriseReviewReader(
-          db,
-          common,
-          new DrizzleEnterpriseObservationRepository(db),
-        )
-      return work({
-        currentAccess: common.currentAccess,
-        enterpriseReviews: reader,
-        reviewExports: new DrizzleEnterpriseReviewExportRepository(db, true, reader),
-        reviewShares: new DrizzleEnterpriseReviewShareRepository(db, true),
-        audit: common.audit,
-        idempotency: common.idempotency,
-      })
-    })
+  async writeSnapshot<T>(
+    work: (ports: EnterpriseReviewExportWritePorts) => Promise<T>,
+  ): Promise<T> {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await this.database.transaction(async (transaction) => {
+          const db = transaction as unknown as PlatformDatabase
+          await db.execute(sql`set transaction isolation level repeatable read read write`)
+          const common = createEnterpriseTransactionalPorts(db),
+            reader = new DrizzleEnterpriseReviewReader(
+              db,
+              common,
+              new DrizzleEnterpriseObservationRepository(db),
+            )
+          return work({
+            currentAccess: common.currentAccess,
+            enterpriseReviews: reader,
+            reviewExports: new DrizzleEnterpriseReviewExportRepository(db, true, reader),
+            reviewShares: new DrizzleEnterpriseReviewShareRepository(db, true),
+            audit: common.audit,
+            idempotency: common.idempotency,
+          })
+        })
+      } catch (error) {
+        // Rendering is completed before this UoW. Retrying reopens the entire DB snapshot,
+        // including authorization, business writes, audit and idempotency completion.
+        const conflict = classifyDatabaseError(error)
+        if (attempt >= 2 || conflict.kind !== 'retryable_conflict' || conflict.code !== '40001')
+          throw error
+      }
+    }
   }
   run<T>(work: (ports: EnterpriseReviewExportWritePorts) => Promise<T>): Promise<T> {
     return this.writeSnapshot(work)

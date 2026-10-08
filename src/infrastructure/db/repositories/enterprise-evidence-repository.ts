@@ -374,7 +374,9 @@ export class DrizzleEnterpriseEvidenceRepository implements EnterpriseEvidenceRe
     context: EnterpriseEvidenceContext,
     sourceRevisionId: string,
   ): Promise<EnterpriseSourceControl | null> {
-    return this.control(context, sourceRevisionId)
+    // A source head is the same lock target used by rights/state updates.
+    // A head changed after a repeatable-read snapshot raises 40001 instead of accepting stale rights.
+    return this.control(context, sourceRevisionId, this.inWriteTransaction)
   }
   async saveRightsRevision(
     context: EnterpriseEvidenceContext,

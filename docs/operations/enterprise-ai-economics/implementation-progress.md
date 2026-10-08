@@ -286,3 +286,10 @@ UI5197f1e를8908b3a로통합하고96committedraw artifact SHA/bytes를확인했�
 ## R0 원래 oracle 재판정 및 지원료·청구 leaf 수신
 
 [좁은 재판정](r0-local-oracle-review/README.md)으로6기준을로컬PASS로갱신해180은61PASS/119PARTIAL이다. EE-VERIFY-02의증거참조대사는유지한다. 지원료c412244→cd523c2의46시험,청구8bfac331→48e02e5의51시험,결합HEAD전체타입은PASS다. production정책/매핑/projection/UoW/API/UI연결은남아전체기능완료로올리지않는다. 전체native6950PASS/coverageexit1은원래999283e고정소스증거다.
+
+
+### 2026-10-08 현재 권리·출력 저장 경합 수리
+
+V1/V2 worker6ce5a8d를341b3e1에반영하고 원본RED55artifactGitblob bytes/SHA를대사했습니다. writer source-control head잠금과 출력UoW40001 전체snapshot재시도로 B권리회수commit이먼저인순서·Aguard가먼저인순서·실제HTTP멱등reserve내부·membership제거를실제독립PostgreSQL16.14에서검증했습니다. owning1시험7순서39.86초PASS, 관련5파일41시험62.76초PASS, type/lint/format/archPASS입니다. native결과와scope는[current-rights-write-guard/README.md](current-rights-write-guard/README.md)에고정합니다. 전체EE-DATA-10과180기준의완료로승격하지않습니다. 기존report/file/raw기록을바꾸지않았고새권한을추가하지않았습니다. 원래HTTP는이미재시도오류를전파하여공통route제품수정은없습니다.
+
+parser/mapping고정개정사슬과raw보존만료실행이현재누락임을확인하여[data-lifecycle-integration-contract.md](data-lifecycle-integration-contract.md)에구현예정계약을기록했습니다. 권리만료시험은raw보존만료의증거가아닙니다. backup.ts의독립resource/contract/portfolio strict등록수리는부모가observations worker에임시이전했으며통합담당은전달전같은부분을수정하지않습니다. CUSTOMER-01~05/운영DB변경은계속보류입니다.

@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T02:45:41.936462+00:00",
-  "head": "48e02e51bf7a7dc474b21bc32e8aa2ba68284b9f",
+  "updatedUtc": "2026-10-08T03:22:14.985762+00:00",
+  "head": "341b3e1",
   "lastCompletedCommand": {
     "command": "NEXT_DIST_DIR=.next/local-share-build pnpm build",
     "runnerPid": 68628,
@@ -302,22 +302,14 @@
   "parallelContracts": "parallel-verification-contracts.md",
   "sourceProjection": {
     "worktree": "enterprise-integration-source-next",
-    "baseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
-    "status": "IN_PROGRESS",
-    "scope": "T10/EE-CALC-02 integration-owned",
-    "localTests": {
-      "files": 3,
-      "passed": 24,
-      "exit": 0,
-      "native": ".data/plan-source-replay/all-initial.json"
-    },
-    "archive95fe": {
-      "sourceFiles": 49,
-      "bundleSha256": "4632db120c0b303dff23adeeb09bf3901e43a29238a5dd21bb90289d59e56148",
-      "state": "Generated exact archive; independent tests and registry pending"
-    },
-    "persistence": "UNIMPLEMENTED",
-    "acceptance": "NOT_PROMOTED"
+    "base": "4100210",
+    "state": "uncommitted strict DB bridge checkpoint",
+    "owningTests": "5files41PASS19.99s",
+    "sourceElementsToTC3": "actual same PGlite transaction original fixed run->registration proof->element rows->ledger->projectionBindings->savedTC3 strict restore",
+    "nativeOldEngine": "95fe archive49sources preserved; source bridge new artifact105sources",
+    "apiUi": "PENDING",
+    "supportBillingConsumers": "PENDING",
+    "dbCheck": "running144table drift check"
   },
   "pendingLeafDeliveries": {
     "supportCharge": "c412244fa43b32a96dc90c7ac6dc946fe1ec7641",
@@ -336,5 +328,30 @@
     },
     "typecheck": "PASS",
     "productionApiUi": "PENDING"
-  }
+  },
+  "rightsRace": {
+    "workerSource": "6ce5a8d612d54b3ffd58130df6550f7328a1b3ac",
+    "integration": "341b3e1",
+    "repair": "ready for local common commit",
+    "nativePg": "actual PostgreSQL16.14 independent PID138/139 /localhost5551/acdb_rights_guard",
+    "revocationFirst": "PASS 1 native test28.34s; old snapshot40001/fresh FORBIDDEN/no partial output",
+    "guardFirst": "PASS:55P03 waits guard; store first/revoke later/next read403",
+    "originalRed": "preserved unchanged in evidence-acceptance-v1-v2",
+    "fullCriterion": "EE-DATA-10 remains pending additional membership/HTTP/output matrix",
+    "httpReservedRace": "PASS403/attempts2/no new output,audit,success key",
+    "membershipRace": "PASS NOT_FOUND/attempts2/no new output",
+    "nativeFinal": "1owningTest7scopeCases39.86sPASS;5files41related62.76sPASS",
+    "quality": "type/scopedlintwarning0/format/archPASS",
+    "proof": "current-rights-write-guard/README.md"
+  },
+  "commonFileOwnership": {
+    "backup.ts": {
+      "owner": "observations worker01a115c9-970b via parent",
+      "baseline": "341b3e1",
+      "scope": "strict backup resource/commercial/portfolio reader registration and owning tests/report",
+      "integrationFreeze": "No further root backup edits until delivery; source-next has independent import+legacy projection reader registration to preserve on later merge",
+      "exclude": "schema/SQL/journal/UoW/composition/official progress"
+    }
+  },
+  "dataLifecycleContract": "data-lifecycle-integration-contract.md — planned, parser/mapping immutable revision binding and raw retention execution not implemented"
 }

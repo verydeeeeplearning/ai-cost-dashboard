@@ -1,0 +1,113 @@
+{
+  "data": "synthetic demo customer stand-ins; no real customer records",
+  "database": "actual native PostgreSQL; localhost:5551/acdb_rights_guard",
+  "connectionA": {
+    "pid": 138,
+    "version": "PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "database": "acdb_rights_guard",
+    "server_version": "16.14 (Debian 16.14-1.pgdg13+1)"
+  },
+  "connectionB": {
+    "pid": 139,
+    "database": "acdb_rights_guard"
+  },
+  "transport": "production Route Handler called with Request; no TCP HTTP server",
+  "criterionOverallPass": false,
+  "baseline": {
+    "status": 201,
+    "counts": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "receiptId": "37daedbf-f37e-4454-b515-a9714d2d3164",
+    "contentHash": "e8e7458808baca2ec5aab2bc811bac4207ed2bc461aad58bce98c8c8b4446b6d",
+    "replay": "same key same receipt; changed projection same key 409"
+  },
+  "prepareThenRevoke": {
+    "result": "PASS for this narrow case",
+    "commitError": "FORBIDDEN",
+    "replayStatus": 403,
+    "downloadStatus": 403,
+    "counts": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "fixedRunAndStorageUnchanged": true
+  },
+  "actualRendererThenRevoke": {
+    "result": "PASS for this narrow case",
+    "renderer": "actual local ChromiumEnterpriseReviewPdfRenderer",
+    "pdfBytes": 90235,
+    "routeStatus": 403,
+    "counts": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "noPartialStorage": true
+  },
+  "liveWriteSnapshotRace": {
+    "result": "PASS scoped repair: B revocation commits first; A old snapshot conflicts; fresh retry is FORBIDDEN",
+    "attempts": 2,
+    "timing": "A establishes repeatable-read snapshot; B rights head update commits; A locks that head and receives40001; the complete write callback retries in a fresh transaction",
+    "expected": "FORBIDDEN with no new receipt/artifact/export audit/completed key",
+    "actual": "FORBIDDEN; receipt/artifact/export audit/completed key remain at baseline",
+    "counts": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "historicalFixedRunAndStorageUnchanged": true,
+    "routeIdempotency": "UNRUN for this direct use-case barrier; existing route retry tests remain separate"
+  },
+  "guardedStoreThenRevoke": {
+    "result": "PASS scoped linearization: A guarded first; B lock timeout55P03; A commits output before B revokes",
+    "lockTimeoutMs": 200,
+    "blockedRevocation": true,
+    "receiptId": "bad72523-f01f-4282-9376-24f6ad36c169",
+    "counts": {
+      "receipts": 2,
+      "artifacts": 2,
+      "audits": 2,
+      "completed": 1
+    },
+    "laterFreshRead": "FORBIDDEN",
+    "historicalFixedRunUnchanged": true
+  },
+  "routeReservationRace": {
+    "responseStatus": 403,
+    "attempts": 2,
+    "counts": {
+      "receipts": 2,
+      "artifacts": 2,
+      "audits": 2,
+      "completed": 1
+    },
+    "expected": "403 after a complete40001 retry; no new output/audit/success key",
+    "transport": "actual production Route Handler with Request; no TCP HTTP server"
+  },
+  "membershipRemovalRace": {
+    "result": "PASS scoped repair: B membership removal commits first; A old locking snapshot conflicts; fresh retry hides target with NOT_FOUND",
+    "attempts": 2,
+    "counts": {
+      "receipts": 2,
+      "artifacts": 2,
+      "audits": 2,
+      "completed": 1
+    },
+    "data": "synthetic identity in this dedicated local DB"
+  },
+  "unrun": [
+    "real customer data/effect",
+    "external sharing",
+    "expiry and source correction matrix",
+    "TCP HTTP on PostgreSQL",
+    "full criterion acceptance matrices"
+  ]
+}

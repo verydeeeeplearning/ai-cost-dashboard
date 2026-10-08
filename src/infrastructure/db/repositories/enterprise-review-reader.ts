@@ -604,7 +604,10 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
     uses: readonly EnterpriseSourceUse[],
     at: string,
   ) {
-    for (const source of [...new Map(packet.sources.map((s) => [canonicalJson(s), s])).values()]) {
+    const sources = [
+      ...new Map(packet.sources.map((s) => [canonicalJson(s), s])).values(),
+    ].toSorted((a, b) => canonicalJson(a).localeCompare(canonicalJson(b)))
+    for (const source of sources) {
       const control = await this.common.evidence.getSourceControl(
         source.context,
         source.sourceRevisionId,
