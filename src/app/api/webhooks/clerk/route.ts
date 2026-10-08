@@ -7,7 +7,7 @@ import { createClerkWebhookRoute } from '@/infrastructure/auth/clerk-webhook'
 import { getServerContainer } from '@/infrastructure/config/server-container'
 import { getDatabase } from '@/infrastructure/db/client'
 import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
-import type { RouteHandler } from '@/infrastructure/http/route'
+import type { NextRouteHandler, RouteHandler } from '@/infrastructure/http/route'
 
 let handler: RouteHandler | null = null
 
@@ -31,4 +31,4 @@ function webhookRoute(): RouteHandler {
   return handler
 }
 
-export const POST: RouteHandler = (request, context) => webhookRoute()(request, context)
+export const POST: NextRouteHandler = (request, context) => webhookRoute()(request, context)

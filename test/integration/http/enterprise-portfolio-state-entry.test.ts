@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
 import type { ServerContainer } from '@/infrastructure/config/server-container'
 import type { Actor } from '@/domain/platform/access/authorize'
-import type { RouteHandler } from '@/infrastructure/http/route'
+import type { NextRouteHandler } from '@/infrastructure/http/route'
 import { createServerContainer } from '@/infrastructure/config/server-container'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { createPortfolioStateFixture } from '../../support/portfolio-state-read'
@@ -30,7 +30,7 @@ vi.mock('@/infrastructure/config/server-container', async (original) => ({
 
 describe('현재 투자 승인·예약의 실제 Next entry와 중앙 구성 등록', () => {
   let f: Awaited<ReturnType<typeof createPortfolioStateFixture>>
-  let authorization: RouteHandler, budget: RouteHandler
+  let authorization: NextRouteHandler, budget: NextRouteHandler
   beforeAll(async () => {
     f = await createPortfolioStateFixture()
     injected.db = f.database.db as unknown as PlatformDatabase
@@ -80,7 +80,7 @@ describe('현재 투자 승인·예약의 실제 Next entry와 중앙 구성 등
     await f?.database.close()
   })
   function read(
-    handler: RouteHandler,
+    handler: NextRouteHandler,
     segment: string,
     query = 'dataMode=demo',
     organizationId = f.scope.organizationId,

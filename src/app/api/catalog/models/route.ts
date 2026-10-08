@@ -1,12 +1,12 @@
 import { getServerContainer } from '@/infrastructure/config/server-container'
 import { createCatalogModelsRoute } from '@/infrastructure/http/routes/catalog'
-import type { RouteHandler } from '@/infrastructure/http/route'
+import type { NextRouteHandler, RouteHandler } from '@/infrastructure/http/route'
 
 export const dynamic = 'force-dynamic'
 
 let handler: RouteHandler | null = null
 
-export function GET(request: Request, context: Parameters<RouteHandler>[1]): Promise<Response> {
+export function GET(request: Request, context: Parameters<NextRouteHandler>[1]): Promise<Response> {
   handler ??= createCatalogModelsRoute(getServerContainer())
   return handler(request, context)
 }

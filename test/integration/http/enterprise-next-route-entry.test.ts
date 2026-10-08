@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
 import type { ServerContainer } from '@/infrastructure/config/server-container'
 import type { Actor } from '@/domain/platform/access/authorize'
-import type { RouteHandler } from '@/infrastructure/http/route'
+import type { NextRouteHandler } from '@/infrastructure/http/route'
 import { createServerContainer } from '@/infrastructure/config/server-container'
 import { ReviewEnterpriseSourceRights } from '@/application/enterprise/use-cases/review-source-rights'
 import { PlatformError } from '@/application/platform/platform-errors'
@@ -36,12 +36,12 @@ vi.mock('@/infrastructure/config/server-container', async (original) => ({
 describe('실제 Next route entry와 production composition의 격리 DB 연결', () => {
   let f: Awaited<ReturnType<typeof createEnterpriseLineageFixedRecords>>
   let original: Awaited<ReturnType<typeof f.saveRecords>>
-  let preview: RouteHandler,
-    freeze: RouteHandler,
-    read: RouteHandler,
-    exportCsv: RouteHandler,
-    fixedLedger: RouteHandler,
-    publicObservations: RouteHandler
+  let preview: NextRouteHandler,
+    freeze: NextRouteHandler,
+    read: NextRouteHandler,
+    exportCsv: NextRouteHandler,
+    fixedLedger: NextRouteHandler,
+    publicObservations: NextRouteHandler
   const root = `/api/organizations/${ORG_ID}/enterprise`
   const findings: Record<string, unknown>[] = []
   beforeAll(async () => {
@@ -122,7 +122,7 @@ describe('실제 Next route entry와 production composition의 격리 DB 연결'
     await f?.database.close()
   })
   function call(
-    handler: RouteHandler,
+    handler: NextRouteHandler,
     path: string,
     params: Record<string, string>,
     body?: unknown,

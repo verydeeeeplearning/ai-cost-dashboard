@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
 import type { ServerContainer } from '@/infrastructure/config/server-container'
 import type { Actor } from '@/domain/platform/access/authorize'
-import type { RouteHandler } from '@/infrastructure/http/route'
+import type { NextRouteHandler } from '@/infrastructure/http/route'
 import { createServerContainer } from '@/infrastructure/config/server-container'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { DrizzleAuditLog } from '@/infrastructure/db/repositories/audit-log'
@@ -36,9 +36,9 @@ const AT = '2026-10-08T00:00:00.000Z',
   EXPIRED = '2026-10-07T01:00:00.000Z'
 describe('보존 정책과 만료의 실제 Next 진입점·같은 DB 감사·멱등', () => {
   let f: Awaited<ReturnType<typeof createEnterpriseEvidenceFlow>>,
-    get: RouteHandler,
-    revise: RouteHandler,
-    expire: RouteHandler,
+    get: NextRouteHandler,
+    revise: NextRouteHandler,
+    expire: NextRouteHandler,
     policyId: string
   const previous = process.env.ENTERPRISE_EVIDENCE_RETENTION_WRITES_ENABLED
   beforeAll(async () => {
@@ -95,7 +95,7 @@ describe('보존 정책과 만료의 실제 Next 진입점·같은 DB 감사·�
     await f?.database.close()
   })
   function request(
-    handler: RouteHandler,
+    handler: NextRouteHandler,
     method: 'GET' | 'POST',
     segment: string,
     body?: unknown,

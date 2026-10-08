@@ -40,7 +40,7 @@ import { BundledEnterprisePublicEvidenceReader } from '@/infrastructure/enterpri
 import { FixedEnterprisePublicObservationReader } from '@/infrastructure/enterprise/fixed-public-observation-reader'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
-import type { RouteHandler } from '../route'
+import type { NextRouteHandler } from '../route'
 import { createEnterpriseServiceRoutes } from './enterprise-services-api'
 import { createEnterpriseDecisionRoutes } from './enterprise-decisions-api'
 import { createEnterpriseEvidenceRoutes } from './enterprise-evidence-api'
@@ -125,7 +125,7 @@ function evidenceRetentionDependencies() {
 let retentionRoutes: ReturnType<typeof createEvidenceRetentionRoutes> | null = null
 export function enterpriseEvidenceRetentionRoute(
   id: keyof ReturnType<typeof createEvidenceRetentionRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     retentionRoutes ??= createEvidenceRetentionRoutes(evidenceRetentionDependencies())
     return retentionRoutes[id](request, context)
@@ -157,7 +157,7 @@ let tcaLedgerRoutes: ReturnType<typeof createEnterpriseTcaLedgerRoutes> | null =
 let supportChargeRoutes: ReturnType<typeof createEnterpriseSupportChargeRoutes> | null = null
 export function enterpriseSupportChargeRoute(
   id: keyof ReturnType<typeof createEnterpriseSupportChargeRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     supportChargeRoutes ??= createEnterpriseSupportChargeRoutes(enterpriseDependencies())
     return supportChargeRoutes[id](request, context)
@@ -165,7 +165,7 @@ export function enterpriseSupportChargeRoute(
 }
 export function enterpriseTcaLedgerRoute(
   id: keyof ReturnType<typeof createEnterpriseTcaLedgerRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     tcaLedgerRoutes ??= createEnterpriseTcaLedgerRoutes(enterpriseDependencies())
     return tcaLedgerRoutes[id](request, context)
@@ -173,7 +173,7 @@ export function enterpriseTcaLedgerRoute(
 }
 export function enterpriseTcaRoute(
   id: keyof ReturnType<typeof createEnterpriseTcaRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     tcaRoutes ??= createEnterpriseTcaRoutes(enterpriseDependencies())
     return tcaRoutes[id](request, context)
@@ -181,7 +181,7 @@ export function enterpriseTcaRoute(
 }
 export function enterpriseObservationRoute(
   id: keyof ReturnType<typeof createEnterpriseObservationRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     observationRoutes ??= createEnterpriseObservationRoutes(enterpriseObservationDependencies())
     return observationRoutes[id](request, context)
@@ -191,7 +191,7 @@ let investmentRoutes: ReturnType<typeof createEnterpriseInvestmentRoutes> | null
 let investmentStateRoutes: ReturnType<typeof createEnterpriseInvestmentStateRoutes> | null = null
 export function enterpriseInvestmentStateRoute(
   id: keyof ReturnType<typeof createEnterpriseInvestmentStateRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     investmentStateRoutes ??= createEnterpriseInvestmentStateRoutes(enterpriseDependencies())
     return investmentStateRoutes[id](request, context)
@@ -199,7 +199,7 @@ export function enterpriseInvestmentStateRoute(
 }
 export function enterpriseInvestmentRoute(
   id: keyof ReturnType<typeof createEnterpriseInvestmentRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     investmentRoutes ??= createEnterpriseInvestmentRoutes(enterpriseDependencies())
     return investmentRoutes[id](request, context)
@@ -208,7 +208,7 @@ export function enterpriseInvestmentRoute(
 let investmentPlanRoutes: ReturnType<typeof createEnterpriseInvestmentPlanRoutes> | null = null
 export function enterpriseInvestmentPlanRoute(
   id: keyof ReturnType<typeof createEnterpriseInvestmentPlanRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     investmentPlanRoutes ??= createEnterpriseInvestmentPlanRoutes(enterpriseDependencies())
     return investmentPlanRoutes[id](request, context)
@@ -219,7 +219,7 @@ let investmentComparisonRoutes: ReturnType<
 > | null = null
 export function enterpriseInvestmentComparisonRoute(
   id: keyof ReturnType<typeof createEnterpriseInvestmentComparisonRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     investmentComparisonRoutes ??=
       createEnterpriseInvestmentComparisonRoutes(enterpriseDependencies())
@@ -230,7 +230,7 @@ export function enterpriseInvestmentComparisonRoute(
 let evidenceRoutes: ReturnType<typeof createEnterpriseEvidenceRoutes> | null = null
 export function enterpriseEvidenceRoute(
   id: keyof ReturnType<typeof createEnterpriseEvidenceRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     evidenceRoutes ??= createEnterpriseEvidenceRoutes(enterpriseEvidenceDependencies())
     return evidenceRoutes[id](request, context)
@@ -240,7 +240,7 @@ export function enterpriseEvidenceRoute(
 let serviceRoutes: ReturnType<typeof createEnterpriseServiceRoutes> | null = null
 export function enterpriseServiceRoute(
   id: keyof ReturnType<typeof createEnterpriseServiceRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     serviceRoutes ??= createEnterpriseServiceRoutes(enterpriseDependencies())
     return serviceRoutes[id](request, context)
@@ -250,7 +250,7 @@ export function enterpriseServiceRoute(
 let decisionRoutes: ReturnType<typeof createEnterpriseDecisionRoutes> | null = null
 export function enterpriseDecisionRoute(
   id: keyof ReturnType<typeof createEnterpriseDecisionRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     decisionRoutes ??= createEnterpriseDecisionRoutes(enterpriseDependencies())
     return decisionRoutes[id](request, context)
@@ -278,7 +278,7 @@ export function enterpriseOperatingDependencies() {
 let operatingRoutes: ReturnType<typeof createEnterpriseOperationsRoutes> | null = null
 export function enterpriseOperatingRoute(
   id: keyof ReturnType<typeof createEnterpriseOperationsRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     operatingRoutes ??= createEnterpriseOperationsRoutes(enterpriseOperatingDependencies())
     return operatingRoutes[id](request, context)
@@ -288,7 +288,7 @@ export function enterpriseOperatingRoute(
 let serviceOutcomeRoutes: ReturnType<typeof createEnterpriseServiceOutcomeRoutes> | null = null
 export function enterpriseServiceOutcomeRoute(
   id: keyof ReturnType<typeof createEnterpriseServiceOutcomeRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     serviceOutcomeRoutes ??= createEnterpriseServiceOutcomeRoutes(enterpriseDependencies())
     return serviceOutcomeRoutes[id](request, context)
@@ -316,7 +316,7 @@ export function enterpriseWorkloadMappingDependencies() {
 let workloadMappingRoutes: ReturnType<typeof createWorkloadMappingRoutes> | null = null
 export function enterpriseWorkloadMappingRoute(
   id: keyof ReturnType<typeof createWorkloadMappingRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     workloadMappingRoutes ??= createWorkloadMappingRoutes(enterpriseWorkloadMappingDependencies())
     return workloadMappingRoutes[id](request, context)
@@ -347,7 +347,7 @@ let reviewRoutes: ReturnType<typeof createEnterpriseReviewRoutes> | null = null
 let reviewPdfRoutes: ReturnType<typeof createEnterpriseReviewPdfRoutes> | null = null
 export function enterpriseReviewRoute(
   id: keyof ReturnType<typeof createEnterpriseReviewRoutes> | 'pdf',
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     if (id === 'pdf') {
       reviewPdfRoutes ??= createEnterpriseReviewPdfRoutes(enterpriseReviewDependencies())
@@ -381,7 +381,7 @@ let reviewExportRoutes: ReturnType<typeof createEnterpriseReviewExportRoutes> | 
 let reviewShareRoutes: ReturnType<typeof createEnterpriseReviewShareRoutes> | null = null
 export function enterpriseReviewShareRoute(
   id: keyof ReturnType<typeof createEnterpriseReviewShareRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     reviewShareRoutes ??= createEnterpriseReviewShareRoutes(enterpriseReviewExportDependencies())
     return reviewShareRoutes[id](request, context)
@@ -389,7 +389,7 @@ export function enterpriseReviewShareRoute(
 }
 export function enterpriseReviewExportRoute(
   id: keyof ReturnType<typeof createEnterpriseReviewExportRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     reviewExportRoutes ??= createEnterpriseReviewExportRoutes(enterpriseReviewExportDependencies())
     return reviewExportRoutes[id](request, context)
@@ -399,7 +399,7 @@ export function enterpriseReviewExportRoute(
 let legacyPlanRoutes: ReturnType<typeof createLegacyPlanLedgerRoutes> | null = null
 export function enterpriseLegacyPlanLedgerRoute(
   id: keyof ReturnType<typeof createLegacyPlanLedgerRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     legacyPlanRoutes ??= createLegacyPlanLedgerRoutes(enterpriseDependencies())
     return legacyPlanRoutes[id](request, context)

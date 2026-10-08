@@ -408,3 +408,8 @@ Worker 5e697df2/dc4c663d → integration5f6d0a13/4f5aed4c의 원본859 Git blob�
 ### 2026-10-08 T08 명시 단위 청구 production 저장 연결
 
 원장 v1과 불변11a/7bf를 보존한 v2, 서버 계산·고정 변환 capture/hash/업무 applicability·현재 처리 권리, 같은 transaction HTTP/감사/멱등/TC·strict backup을 연결했다. 정식0043은 check/trigger만 추가하며152table/no drift다. 국소83+기존75+archive/tail28시험 PASS, 타입/소유 lint/format/arch PASS. 합성 GB/GiB·FX이고 실제 고객 관측·운영은 아니다. UI/브라우저/nativePG/최신whole은 별도이므로180의96PASS/0FAIL/84PARTIAL 유지. J08 leaf1aea5d71→70a40665 수신, 고객 자료 부분교체·실제 DB/HTTP 및 billing mode admission/mapping/impact는 후속 공통 연결이다.
+
+
+### 2026-10-08 Next 공개 export 필수 params 수정
+
+Worker 실제 생성 타입 TS2344 9개를 공통 NextRouteHandler 경계로 수정했다. 내부 선택적 RouteHandler는 유지하며 단언/검사제외/생성코드 수정을 하지 않았다. actual webpack build/typecheck/scoped ESLint warning0/arch 및 Next entry 회귀 PASS. 정확 범위는 [인계](next-route-context-contract/README.md)와 native 원본을 따른다. 빌드 폴더에 미완료 J08 adapter가 함께 있었으며 이 증거를 J08 인수로 확대하지 않는다. 전체180 96/0/84와 latest whole UNRUN을 유지한다.

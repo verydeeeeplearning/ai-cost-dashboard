@@ -12,7 +12,7 @@ import { getDatabase } from '@/infrastructure/db/client'
 import { DrizzleIdempotencyStore } from '@/infrastructure/db/repositories/idempotency-store'
 import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
-import type { RouteHandler } from '@/infrastructure/http/route'
+import type { NextRouteHandler, RouteHandler } from '@/infrastructure/http/route'
 import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
 import { RegisteredSourceConnectors } from '@/infrastructure/ingestion/registered-source-connectors'
 import { DbPublishedBenchmarkReader } from '@/infrastructure/db/repositories/published-benchmark-reader'
@@ -88,7 +88,7 @@ import { createModelSourceHealthRoute } from './model-source-health-api'
 let publishedCatalogRoutes: ReturnType<typeof createPublishedCatalogRoutes> | null = null
 export function publishedCatalogRoute(
   id: 'P1' | 'P2' | 'P14' | 'P15' | 'P16' | 'P17' | 'P18',
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     publishedCatalogRoutes ??= createPublishedCatalogRoutes(
       getServerContainer(),
@@ -100,7 +100,7 @@ export function publishedCatalogRoute(
 
 let routes: ReturnType<typeof createOrganizationApiRoutes> | null = null
 let roleRoutes: ReturnType<typeof createPlatformRoleApiRoutes> | null = null
-export function platformRoleRoute(id: PlatformRoleRouteId): RouteHandler {
+export function platformRoleRoute(id: PlatformRoleRouteId): NextRouteHandler {
   return (request, context) => {
     roleRoutes ??= createPlatformRoleApiRoutes(identityDependencies())
     return roleRoutes[id](request, context)
@@ -110,13 +110,13 @@ let projectRoutes: ReturnType<typeof createProjectApiRoutes> | null = null
 let budgetRoutes: ReturnType<typeof createBudgetApiRoutes> | null = null
 let publicLinkRoutes: ReturnType<typeof createPublicLinkApiRoutes> | null = null
 let imports: RouteHandler | null = null
-export function importRoute(): RouteHandler {
+export function importRoute(): NextRouteHandler {
   return (request, context) => {
     imports ??= createImportApiRoute(projectDependencies())
     return imports(request, context)
   }
 }
-export function publicLinkRoute(id: PublicLinkRouteId): RouteHandler {
+export function publicLinkRoute(id: PublicLinkRouteId): NextRouteHandler {
   return (request, context) => {
     publicLinkRoutes ??= createPublicLinkApiRoutes({
       ...projectDependencies(),
@@ -128,7 +128,7 @@ export function publicLinkRoute(id: PublicLinkRouteId): RouteHandler {
 
 let billingRoutes: ReturnType<typeof createBillingApiRoutes> | null = null
 /** 조직 실적 경로(M1~M12, 2C 7)다. 쓰기 경로는 프로젝트 경로와 같은 멱등 저장소를 사용한다. */
-export function billingRoute(id: BillingApiRouteId): RouteHandler {
+export function billingRoute(id: BillingApiRouteId): NextRouteHandler {
   return (request, context) => {
     billingRoutes ??= createBillingApiRoutes(billingDependencies())
     return billingRoutes[id](request, context)
@@ -169,21 +169,21 @@ function billingDependencies(): BillingApiDependencies {
 
 let exchangeRateRoutes: ReturnType<typeof createExchangeRateApiRoutes> | null = null
 /** 환율 조회와 조직 환율 정책 경로(L1~L4, 2C 6-3)다. 쓰기 경로는 프로젝트 경로와 같은 멱등 저장소를 사용한다. */
-export function exchangeRateRoute(id: ExchangeRateApiRouteId): RouteHandler {
+export function exchangeRateRoute(id: ExchangeRateApiRouteId): NextRouteHandler {
   return (request, context) => {
     exchangeRateRoutes ??= createExchangeRateApiRoutes(exchangeRateDependencies())
     return exchangeRateRoutes[id](request, context)
   }
 }
 
-export function budgetRoute(id: BudgetApiRouteId): RouteHandler {
+export function budgetRoute(id: BudgetApiRouteId): NextRouteHandler {
   return (request, context) => {
     budgetRoutes ??= createBudgetApiRoutes(projectDependencies())
     return budgetRoutes[id](request, context)
   }
 }
 
-export function projectRoute(id: ProjectApiRouteId): RouteHandler {
+export function projectRoute(id: ProjectApiRouteId): NextRouteHandler {
   return (request, context) => {
     projectRoutes ??= buildProjectRoutes()
     return projectRoutes[id](request, context)
@@ -249,7 +249,7 @@ function projectDependencies(): ProjectApiDependencies {
 }
 
 /** Next.js 경로 파일은 요청 때 서버 구성을 조립하고, 이후 같은 함수 인스턴스에서 재사용한다. */
-export function platformRoute(id: OrganizationApiRouteId): RouteHandler {
+export function platformRoute(id: OrganizationApiRouteId): NextRouteHandler {
   return (request, context) => {
     routes ??= buildRoutes()
     return routes[id](request, context)
@@ -292,7 +292,7 @@ function identityDependencies() {
 
 let catalogRoutes: ReturnType<typeof createCatalogManagementRoutes> | null = null
 let sourceHealth: RouteHandler | null = null
-export function modelSourceHealthRoute(): RouteHandler {
+export function modelSourceHealthRoute(): NextRouteHandler {
   return (request, context) => {
     sourceHealth ??= createModelSourceHealthRoute(catalogDependencies())
     return sourceHealth(request, context)
@@ -301,7 +301,7 @@ export function modelSourceHealthRoute(): RouteHandler {
 let modelPerformanceReadRoutes: ReturnType<typeof createModelPerformanceReadRoutes> | null = null
 export function modelPerformanceReadRoute(
   id: keyof ReturnType<typeof createModelPerformanceReadRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     if (modelPerformanceReadRoutes === null) {
       const deps = catalogDependencies()
@@ -321,7 +321,7 @@ let modelPerformanceManagementRoutes: ReturnType<
 > | null = null
 export function modelPerformanceManagementRoute(
   id: keyof ReturnType<typeof createModelPerformanceManagementRoutes>,
-): RouteHandler {
+): NextRouteHandler {
   return (request, context) => {
     modelPerformanceManagementRoutes ??= createModelPerformanceManagementRoutes({
       ...catalogDependencies(),
@@ -331,7 +331,7 @@ export function modelPerformanceManagementRoute(
   }
 }
 /** 가격 관리·근거·수동 입력 경로(P4~P13, P17~P19, I1, I3, I4)의 구성이다. */
-export function catalogManagementRoute(id: CatalogManagementRouteId): RouteHandler {
+export function catalogManagementRoute(id: CatalogManagementRouteId): NextRouteHandler {
   return (request, context) => {
     catalogRoutes ??= createCatalogManagementRoutes(catalogDependencies())
     return catalogRoutes[id](request, context)
@@ -340,7 +340,7 @@ export function catalogManagementRoute(id: CatalogManagementRouteId): RouteHandl
 
 let benchmarkRoutes: ReturnType<typeof createBenchmarkRoutes> | null = null
 /** 발행 성능 곡선의 조회·선택·스냅숏 경로(K1~K4)와 GPU 가격 목록 경로(K5)의 구성이다. DB가 없으면 경로가 503을 반환한다. */
-export function benchmarkRoute(id: BenchmarkRouteId): RouteHandler {
+export function benchmarkRoute(id: BenchmarkRouteId): NextRouteHandler {
   return (request, context) => {
     if (benchmarkRoutes === null) {
       const container = getServerContainer()
@@ -426,7 +426,7 @@ let ingestionRoutes: ReturnType<typeof createIngestionRoutes> | null = null
  * 수집 실행·재개·일일 예약 수집 경로(I2, I5, I6)의 구성이다. 예약 수집은 CRON_SECRET이 있고, Production 배포이며,
  * INGESTION_CRON_ENABLED가 true일 때만 실행한다. 따라서 미리보기와 복원 확인 배포는 같은 키로도 수집하지 않는다.
  */
-export function ingestionRoute(id: IngestionRouteId): RouteHandler {
+export function ingestionRoute(id: IngestionRouteId): NextRouteHandler {
   return (request, context) => {
     ingestionRoutes ??= createIngestionRoutes({
       ...catalogDependencies(),

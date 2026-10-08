@@ -42,6 +42,12 @@ export type RouteHandler = (
   context: { readonly params?: Promise<RouteParams> },
 ) => Promise<Response>
 
+/** Next API export는 필수 params 문맥을 받아 내부 핸들러에 그대로 전달한다. */
+export type NextRouteHandler = (
+  request: Request,
+  context: { readonly params: Promise<RouteParams> },
+) => Promise<Response>
+
 /** 처리 함수가 서버 로그에 추가하는 값이다. 로그 정책이 허용한 UUID와 판단 사유만 기록한다. */
 export interface LogAnnotations {
   readonly actorId?: string
