@@ -1,0 +1,19 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-customer-materials
+> tsc --noEmit
+
+src/application/enterprise/use-cases/revise-customer-review-materials.ts(309,15): error TS7006: Parameter 'reference' implicitly has an 'any' type.
+src/application/enterprise/use-cases/revise-customer-review-materials.ts(321,16): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/application/enterprise/use-cases/revise-customer-review-materials.ts(321,19): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/application/enterprise/use-cases/revise-customer-review-materials.ts(463,32): error TS2345: Argument of type 'readonly CustomerReviewMaterialReference[]' is not assignable to parameter of type 'CustomerReviewMaterialReference[]'.
+  The type 'readonly CustomerReviewMaterialReference[]' is 'readonly' and cannot be assigned to the mutable type 'CustomerReviewMaterialReference[]'.
+test/unit/application/enterprise/customer-review-materials.test.ts(5,18): error TS2554: Expected 1 arguments, but got 0.
+test/unit/application/enterprise/customer-review-materials.test.ts(5,54): error TS2554: Expected 2 arguments, but got 0.
+test/unit/application/enterprise/customer-review-materials.test.ts(8,18): error TS2554: Expected 1 arguments, but got 0.
+test/unit/application/enterprise/customer-review-materials.test.ts(8,56): error TS2554: Expected 2 arguments, but got 0.
+test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts(81,39): error TS2345: Argument of type '{ preparation: { internalValues: { acceptedOutcomes: string; }; id: string; revisionId: string; dataMode: "customer"; status: "connection_deferred"; customerConnection: "CUSTOMER-01~03"; ... 4 more ...; syntheticDependency: false; }; ... 4 more ...; commandKey: string; }' is not assignable to parameter of type 'CustomerReviewPreparationRecord'.
+  The types of 'preparation.internalValues' are incompatible between these types.
+    Type '{ acceptedOutcomes: string; }' is not assignable to type 'Readonly<Record<string, never>>'.
+      Property 'acceptedOutcomes' is incompatible with index signature.
+        Type 'string' is not assignable to type 'never'.
+?덭LIFECYCLE??Command failed with exit code 2.

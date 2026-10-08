@@ -1,0 +1,13 @@
+{
+  "extends": "../../../../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false
+  },
+  "exclude": [
+    "../../../../node_modules",
+    "../../../../.next",
+    "../../../../coverage",
+    "../../../../**/.design-autopilot/**",
+    "../../../../test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts"
+  ]
+}

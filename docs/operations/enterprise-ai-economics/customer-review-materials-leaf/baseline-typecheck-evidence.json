@@ -1,0 +1,56 @@
+{
+  "base": "b47dd22e86563113f5f71f88867a38c5469dc838",
+  "files": [
+    {
+      "file": "test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts",
+      "originalBlob": "ad07b13d80021069707bc384847ad1b34d197411",
+      "currentBlob": "ad07b13d80021069707bc384847ad1b34d197411",
+      "unchanged": true,
+      "sha256": "f44d81e626a805fcf16ae3cd6cc9c89af702622786ba7126d7fe6dd6cddf28b4"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/create-customer-review.ts",
+      "originalBlob": "9f4d7ef1b5d165819fcb6f346d40f0021e551e60",
+      "currentBlob": "9f4d7ef1b5d165819fcb6f346d40f0021e551e60",
+      "unchanged": true,
+      "sha256": "02d3e1ce81da8daa76ae9d3e132c9bf518be227b10ea67e60e37a2d3ab290ef8"
+    },
+    {
+      "file": "src/domain/enterprise/customer-review.ts",
+      "originalBlob": "aff35af55eafaae58876535aa0e3182f5a871ac9",
+      "currentBlob": "aff35af55eafaae58876535aa0e3182f5a871ac9",
+      "unchanged": true,
+      "sha256": "5a1880126c62e7525e23862f34e30fc0fde72ed124342404a97ac574c7ae723f"
+    },
+    {
+      "file": "src/domain/enterprise/context.ts",
+      "originalBlob": "d7bb1f5e3bd93108646635be0f2bb81a21b252be",
+      "currentBlob": "d7bb1f5e3bd93108646635be0f2bb81a21b252be",
+      "unchanged": true,
+      "sha256": "3ea35917872adc250f2ab420469c1fe3dbee7289bdf0aaed0ba76d3a48bbb9af"
+    }
+  ],
+  "typecheck": {
+    "status": "FAIL",
+    "code": "TS2345",
+    "file": "test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts",
+    "line": 81,
+    "reason": "악성 internalValues 입력을 typed API에 직접 전달한 기존 fixture"
+  },
+  "runtime": {
+    "status": "FAIL",
+    "failedTests": 3,
+    "file": "test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts",
+    "line": 29,
+    "reason": "기존 fixture의 ID 공급자가 first-1/first-2 형태의 문자열을 반환한다"
+  },
+  "suggestedOwnerFix": "UI/통합 소유자가 UUID 공급자와 악성 입력의 의도적인 unknown 경계 cast를 정리한다. 이 leaf는 원본 파일을 수정하지 않았다.",
+  "diagnostic": {
+    "status": "PASS",
+    "config": "tsconfig-leaf.json",
+    "excludedFiles": [
+      "test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts"
+    ],
+    "fullProjectTypecheckPass": false
+  }
+}

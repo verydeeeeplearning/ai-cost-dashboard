@@ -1,0 +1,92 @@
+[
+  {
+    "name": "dbcheck",
+    "command": "pnpm db:check",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationMs": 3995,
+    "log": "dbcheck-final.log",
+    "bytes": 8842,
+    "sha256": "d975eb10ff4d0130498e78707a2da4e9d01c7ba24cc1963b557f7d43c8107dfe"
+  },
+  {
+    "name": "regression",
+    "command": "pnpm exec vitest run test/unit/application/enterprise/customer-review-clone.test.ts test/unit/domain/enterprise/customer-review.test.ts test/unit/application/enterprise/evidence-fixtures.test.ts test/unit/application/enterprise/evidence-review.test.ts test/unit/application/enterprise/evidence-gap-current-access.test.ts test/unit/application/enterprise/evidence-rights-guards.test.ts test/unit/domain/enterprise/context.test.ts test/integration/http/customer-review-production.test.ts --reporter=json --outputFile=docs/operations/enterprise-ai-economics/customer-review-materials-leaf/regression.json",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationMs": 15790,
+    "log": "regression-final.log",
+    "bytes": 187,
+    "sha256": "6c0350210102623ad2d8bce7fe52297b68cf99fda8d7a66997c991582e110849"
+  },
+  {
+    "name": "baseline-regression",
+    "command": "pnpm exec vitest run test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts --reporter=json --outputFile=docs/operations/enterprise-ai-economics/customer-review-materials-leaf/baseline-regression.json",
+    "exitCode": 1,
+    "status": "FAIL",
+    "durationMs": 1141,
+    "log": "baseline-regression-final.log",
+    "bytes": 196,
+    "sha256": "549dc5a625d80ac869cf49d5c2c4ceeb7bcd620500e56881357e5b5e0c196bc2"
+  },
+  {
+    "name": "owning",
+    "command": "pnpm exec vitest run test/unit/application/enterprise/customer-review-materials.test.ts test/unit/domain/enterprise/customer-review-materials.test.ts --reporter=json --outputFile=docs/operations/enterprise-ai-economics/customer-review-materials-leaf/owning-final.json",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationMs": 1222,
+    "log": "owning-final.log",
+    "bytes": 189,
+    "sha256": "491199e40fbb49c42c038ce53c05b929fc2587395207d3db756d860d5b6c61f6"
+  },
+  {
+    "name": "typecheck",
+    "command": "pnpm typecheck",
+    "exitCode": 2,
+    "status": "FAIL",
+    "durationMs": 7702,
+    "log": "typecheck-final.log",
+    "bytes": 965,
+    "sha256": "1803fd82b4263787bfd0cc6badab75e8f6f458a4356a8d75d072feecad678040"
+  },
+  {
+    "name": "typecheck-leaf",
+    "command": "pnpm exec tsc --noEmit --project docs/operations/enterprise-ai-economics/customer-review-materials-leaf/tsconfig-leaf.json",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationMs": 36025,
+    "log": "typecheck-leaf-final.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "arch",
+    "command": "pnpm lint:arch",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationMs": 6274,
+    "log": "arch-final.log",
+    "bytes": 246,
+    "sha256": "939f583e669d9b11861028429eeda8e69e993ddf8788e899f8ec258fc6228a93"
+  },
+  {
+    "name": "lint",
+    "command": "pnpm exec eslint src/domain/enterprise/customer-review-materials.ts src/application/enterprise/ports/customer-review-material-repository.ts src/application/enterprise/ports/customer-review-material-resolver.ts src/application/enterprise/ports/customer-review-evaluation-dispatcher.ts src/application/enterprise/ports/customer-review-material-unit-of-work.ts src/application/enterprise/use-cases/revise-customer-review-materials.ts test/support/customer-review-materials.ts test/unit/application/enterprise/customer-review-materials.test.ts test/unit/domain/enterprise/customer-review-materials.test.ts",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationMs": 3695,
+    "log": "lint-final.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "format",
+    "command": "pnpm exec prettier --check src/domain/enterprise/customer-review-materials.ts src/application/enterprise/ports/customer-review-material-repository.ts src/application/enterprise/ports/customer-review-material-resolver.ts src/application/enterprise/ports/customer-review-evaluation-dispatcher.ts src/application/enterprise/ports/customer-review-material-unit-of-work.ts src/application/enterprise/use-cases/revise-customer-review-materials.ts test/support/customer-review-materials.ts test/unit/application/enterprise/customer-review-materials.test.ts test/unit/domain/enterprise/customer-review-materials.test.ts docs/operations/enterprise-ai-economics/customer-review-materials-leaf/README.md docs/operations/enterprise-ai-economics/customer-review-materials-leaf/verify.mjs docs/operations/enterprise-ai-economics/customer-review-materials-leaf/finalize.mjs docs/operations/enterprise-ai-economics/customer-review-materials-leaf/tsconfig-leaf.json",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationMs": 875,
+    "log": "format-final.log",
+    "bytes": 66,
+    "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+  }
+]

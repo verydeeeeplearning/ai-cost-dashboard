@@ -1,0 +1,282 @@
+{
+  "base": "b47dd22e86563113f5f71f88867a38c5469dc838",
+  "branch": "codex/windows-enterprise-customer-materials",
+  "sourceFiles": [
+    "src/domain/enterprise/customer-review-materials.ts",
+    "src/application/enterprise/ports/customer-review-material-repository.ts",
+    "src/application/enterprise/ports/customer-review-material-resolver.ts",
+    "src/application/enterprise/ports/customer-review-evaluation-dispatcher.ts",
+    "src/application/enterprise/ports/customer-review-material-unit-of-work.ts",
+    "src/application/enterprise/use-cases/revise-customer-review-materials.ts",
+    "test/support/customer-review-materials.ts",
+    "test/unit/application/enterprise/customer-review-materials.test.ts",
+    "test/unit/domain/enterprise/customer-review-materials.test.ts"
+  ],
+  "files": [
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/.gitattributes",
+      "bytes": 107,
+      "sha256": "eada264978e08e059d78edbdffbefd8c8b7c7ebcb04be74354ae38d840095ff3"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/README.md",
+      "bytes": 20043,
+      "sha256": "0c5251653177d4db771ebdbeba738c15183a51353954d632bc9b2b723669a795"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/acceptance.json",
+      "bytes": 71456,
+      "sha256": "b5b3b45adfc53c3bed38accbd4178ad69ec401992531e6b134bf0c7cde1a0ea5"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/arch-final.log",
+      "bytes": 246,
+      "sha256": "939f583e669d9b11861028429eeda8e69e993ddf8788e899f8ec258fc6228a93"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/arch.exit",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/arch.log",
+      "bytes": 248,
+      "sha256": "9ccdaebd2f43a9bdac2ab8b4fbc5c77aac73949971067835a937cc367fe19d31"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/baseline-regression-final.log",
+      "bytes": 196,
+      "sha256": "549dc5a625d80ac869cf49d5c2c4ceeb7bcd620500e56881357e5b5e0c196bc2"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/baseline-regression.json",
+      "bytes": 7886,
+      "sha256": "84d102013bfafa81a2a3d7bb0f75bebd88da56afaecacc22764462d50fb88f16"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/baseline-typecheck-evidence.json",
+      "bytes": 2338,
+      "sha256": "d9022dbd31b5b2025bb98738de117cd649cf92141e60164618fc184b75fc314f"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/checks-initial.json",
+      "bytes": 4565,
+      "sha256": "d32bf0ef9b798d6d0828840def2dad64e4fdfb2e5678cbabb60ec61355268e8d"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/checks.json",
+      "bytes": 5060,
+      "sha256": "f88c21736898af8d6b62cc6fc723660a7a7399b594fdaefab5b81bc3a41ac5bb"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/dbcheck-final.log",
+      "bytes": 8842,
+      "sha256": "d975eb10ff4d0130498e78707a2da4e9d01c7ba24cc1963b557f7d43c8107dfe"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/finalize.mjs",
+      "bytes": 7087,
+      "sha256": "5f4597c1dd52a7f7ebef5db0709f0afc939faa44476c459d6bd177b00248d0d8"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/format-final.log",
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/green-expanded.json",
+      "bytes": 43719,
+      "sha256": "b0cd0a306ab08c0bc12a34b504a5e32805b48980e87cfe54191bb9e0d904260c"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/green-expanded.log",
+      "bytes": 192,
+      "sha256": "2af3b0aa8c37a2deab822cec88c6ce26dc731c942e105a323a662f10bcdada5f"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/green-initial.json",
+      "bytes": 166006,
+      "sha256": "c39589febf852773946747a73f5d21ffe72571d7d97fb3e590675339410ad783"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/green-initial.log",
+      "bytes": 191,
+      "sha256": "10ee9f4946ca5a40fa6ee719809129c11dc2f141130a9ffc276c0c918b52815d"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/green-second.json",
+      "bytes": 27224,
+      "sha256": "cba6841547fc8559f6c43192a2b9bd9e11d889939887f079db14b1189cb8e2a0"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/green-second.log",
+      "bytes": 190,
+      "sha256": "e128123d0a82ec901653a082af4e9f02788935e2a52fd49269b4d82e5b6ed961"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/lint-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/lint.exit",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/owning-final.json",
+      "bytes": 51210,
+      "sha256": "de2d8e9b861019f47ae2586c871442a483070d69adb3bdf8dbc4ca52c2789615"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/owning-final.log",
+      "bytes": 189,
+      "sha256": "491199e40fbb49c42c038ce53c05b929fc2587395207d3db756d860d5b6c61f6"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/owning.exit",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/owning.json",
+      "bytes": 47022,
+      "sha256": "c2bf10d828c4376fd30e98c9833935b2e21681d30808e2e631b7da4b60be5bc3"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/owning.log",
+      "bytes": 184,
+      "sha256": "096df625b7261080aa49d644c8ef416aee8da227266f3d821d8871db1e0e9083"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/red.json",
+      "bytes": 5173,
+      "sha256": "ed73b9dedc8c9ad42a90b7243751619de1435d1031ed1211bf74dccc824bd72b"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/red.log",
+      "bytes": 181,
+      "sha256": "737dd0377e52724725cc9fc175ff70f82a638466e417b249a4c471d690b51374"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/regression-final.log",
+      "bytes": 187,
+      "sha256": "6c0350210102623ad2d8bce7fe52297b68cf99fda8d7a66997c991582e110849"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/regression-initial.json",
+      "bytes": 71923,
+      "sha256": "71b7ed43ccc836f06919da69d199f7fd58786883ca6a174f532d6034c5363243"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/regression-initial.log",
+      "bytes": 187,
+      "sha256": "6c0350210102623ad2d8bce7fe52297b68cf99fda8d7a66997c991582e110849"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/regression.json",
+      "bytes": 70234,
+      "sha256": "6b4e1927086044373b0c6b929e7cebbe80bb8456045e41313ef8629e2559b50a"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/tsconfig-leaf.json",
+      "bytes": 344,
+      "sha256": "7382e3abe541482f0fef6991ac514bed3d18d4b72859a29b8e69965cc9195727"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/typecheck-final.log",
+      "bytes": 965,
+      "sha256": "1803fd82b4263787bfd0cc6badab75e8f6f458a4356a8d75d072feecad678040"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/typecheck-initial.log",
+      "bytes": 2273,
+      "sha256": "7390fdb711e7bd5cb52356d5fdec5941d0b06c0d38f4df3504a58d6a96b2d219"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/typecheck-leaf-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/typecheck-leaf.exit",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/typecheck-leaf.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/typecheck-second.log",
+      "bytes": 1252,
+      "sha256": "fb7aa8c2e8160e10f7784902298cfe9d27156e2c18f5496c0812f7d2d0d25e2d"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/typecheck.exit",
+      "bytes": 1,
+      "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/typecheck.log",
+      "bytes": 968,
+      "sha256": "1ec53e1115e306496e87295655060cb86b14bab01989fa0160e48612b5832451"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/customer-review-materials-leaf/verify.mjs",
+      "bytes": 4247,
+      "sha256": "a65c2bb3f226e30862969874abf1b373243874a855fe66c77822fec70585ef05"
+    },
+    {
+      "file": "src/application/enterprise/ports/customer-review-evaluation-dispatcher.ts",
+      "bytes": 1032,
+      "sha256": "d39989d1f52d2bea9ec026eda117d0e53d2fdf181a24b24512c3eaaccd0b50f3"
+    },
+    {
+      "file": "src/application/enterprise/ports/customer-review-material-repository.ts",
+      "bytes": 1570,
+      "sha256": "9c0cab3ea040140698841080860e32cf38fbb5afca3b3a1c333e9f6d39b71ea0"
+    },
+    {
+      "file": "src/application/enterprise/ports/customer-review-material-resolver.ts",
+      "bytes": 1222,
+      "sha256": "d5d446f92a5c869015364ad74fa9ca731097ab3dacb784c8feb8024c5a0096a6"
+    },
+    {
+      "file": "src/application/enterprise/ports/customer-review-material-unit-of-work.ts",
+      "bytes": 1767,
+      "sha256": "bbbefe91ea50142d7982b2f8b07e678bc25e47538a3052a4bfdd5c069e69bf70"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-customer-review-materials.ts",
+      "bytes": 33553,
+      "sha256": "2a0261f207f68eae12861a43c5aa8ba3b8a9897b6942eb6e4d6651a86c4a3a3d"
+    },
+    {
+      "file": "src/domain/enterprise/customer-review-materials.ts",
+      "bytes": 25103,
+      "sha256": "dd0dcf2da37df06760df531935dd4e9aa3a1dab78da164d8a354c0f006ee4a72"
+    },
+    {
+      "file": "test/support/customer-review-materials.ts",
+      "bytes": 14417,
+      "sha256": "783a1e026b8993b74d713797151911febc9d346c257e64fc67f0fb5aed4217b0"
+    },
+    {
+      "file": "test/unit/application/enterprise/customer-review-materials.test.ts",
+      "bytes": 34338,
+      "sha256": "000b2fa5adef17a03351312c47f4cc7720453845516229182e17842bbb7b2bfb"
+    },
+    {
+      "file": "test/unit/domain/enterprise/customer-review-materials.test.ts",
+      "bytes": 9622,
+      "sha256": "d2a761c34b87773a78c1bd2e2d5b74c20399ccfdc155ca1dfb8c8d230b0be649"
+    }
+  ]
+}
