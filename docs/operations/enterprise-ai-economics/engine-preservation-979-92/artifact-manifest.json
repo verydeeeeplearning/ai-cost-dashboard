@@ -1,0 +1,90 @@
+{
+  "baseline": "25fa7a1",
+  "artifacts": [
+    {
+      "path": "archive-corrected-green.json",
+      "bytes": 11616,
+      "sha256": "57dff7be24ff3d411e3764b35ddeb4280c62ccab97a77c719f247c910b5ebfd7"
+    },
+    {
+      "path": "archive-corrected-green.log",
+      "bytes": 152,
+      "sha256": "40a9248792c9ac457e780d9fc0e68238cc595a77e32010d87d800262ef841169"
+    },
+    {
+      "path": "archive-final-units.json",
+      "bytes": 18275,
+      "sha256": "0603b296e29212afecea1b7ac678c57cf4de7d7e2d199251683d346314014af8"
+    },
+    {
+      "path": "archive-final-units.log",
+      "bytes": 148,
+      "sha256": "613cb0590caba977c5e768c17a1b1050dc5eec442cd7629c8aeaa34826e3a642"
+    },
+    {
+      "path": "archive-final-artifacts.log",
+      "bytes": 1075,
+      "sha256": "22c9ea08cf28205a8c72a0321978a6a570ac2e5e6791786f43f11f1c9030fc65"
+    },
+    {
+      "path": "combined-final-type.log",
+      "bytes": 127,
+      "sha256": "fdff423b93f3b202faf6f1f5c881df6f476d4768d15a00b1b8100be9bdbbcfac"
+    },
+    {
+      "path": "combined-final-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "combined-final-format.log",
+      "bytes": 68,
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "combined-final-architecture.log",
+      "bytes": 241,
+      "sha256": "19b4b2048220e73721e14102ab74fc4a9b2ff8111c2e0e11d31e0cda38133207"
+    },
+    {
+      "path": "archive-green.json",
+      "bytes": 18482,
+      "sha256": "a4999bc9a223938381c2a2a02aa1556f64708298cfbd74ac4262d204022486ce"
+    },
+    {
+      "path": "archive-green.log",
+      "bytes": 142,
+      "sha256": "88f9e1fb3d31d693d9ae64d3269d8ef8d17a451b07b20c72a771fbaa4727624d"
+    },
+    {
+      "path": "archive-first.json",
+      "bytes": 3030,
+      "sha256": "695b395fca73b093b0a8b82fa0be9198de918d277623ce283951b82bc9d261c6"
+    },
+    {
+      "path": "archive-first.log",
+      "bytes": 142,
+      "sha256": "b1b74c7fd8ec602a7f0cb24a1d5071be948e8706ea68cd04766d1979b33a3a4a"
+    }
+  ],
+  "sourceSha256": {
+    "scripts/archive-tca-979377-engine.mjs": "f75cc475be48385e015742158096cd77744c9cd6f37caa1d4a2921272ac49aa6",
+    "scripts/archive-tca-979377-engine.d.mts": "9e3bc4f0242d1b9eb7a72fa9fa888eea8eccba25135bd33a864b98cf5f35c932",
+    "scripts/archive-legacy-projection-92e21d.mjs": "02e85afdf231958cb66e7eae602222dce1596c0f476706632e5fce036b86e64d",
+    "scripts/archive-legacy-projection-92e21d.d.mts": "d34cc51a27ad06469120be7eb8440d913ec72ded4f5dfcfd3ed6a51d990af534",
+    "src/infrastructure/tca/archives/tca-979377.json": "f42b17c29af3b775899f268d0e25177878ef3853a241abf5a8ee16bf2a117383",
+    "src/infrastructure/tca/archives/tca-979377.mjs": "60e81a203c5db8358f17d21ad3fdaf00b2c6b45f3fc2fe866d94444a929fd497",
+    "src/infrastructure/tca/archives/tca-979377.d.mts": "b2547d8c7196e98f590880cf9a07fa74608c6a31ff1fc8d24941780e97a8ca6b",
+    "src/infrastructure/tca/archives/legacy-projection-92e21d.json": "51185982967634afd926abd7523f3474ae86b53082c47ba5cefc07e58b9a1ef2",
+    "src/infrastructure/tca/archives/legacy-projection-92e21d.mjs": "91de9043d6ba4cf144df34bc21391a748469a0c46a64c4b1c841e26a433e0795",
+    "src/infrastructure/tca/archives/legacy-projection-92e21d.d.mts": "71415307cc4571c5d302bfe00e4df189989df0f2852dfaff1f63dfdb73cb8a0c",
+    "src/infrastructure/tca/legacy-projection-artifact-registry.ts": "78bc953d5687d45de5c1177716f0e1e0ef421be8836e0ca7fd39be9cd376bdae",
+    "src/infrastructure/tca/engine-artifact-registry.ts": "d7e3dcc4088a7c82a80bdc4cc8b673ce1411a2466000bb3822ababcb2de36e50",
+    "src/infrastructure/db/repositories/legacy-plan-projection-repository.ts": "920f5656ab5453970008bff8b4993c19487be2978f04d5019d8abeb3693131b7",
+    "test/unit/infrastructure/persistence/tca-979-engine-replay.test.ts": "2b6126bf66c006fdc7327f8966c14b97a22685a590ffd5c345d0a1fd48b44307",
+    "test/unit/infrastructure/persistence/tca-979-engine-integrity.test.ts": "d807b19c15e5ad6b5f60e22160857290c66375d182103f052ff01a8e42d841e2",
+    "test/unit/infrastructure/persistence/legacy-projection-archive-integrity.test.ts": "06cd2471ead09d4b556110d4cce07d85008c74e8d729d350a7b2392ae3c4c4c2",
+    "test/support/fixtures/tca-979-record.json": "48ce6913d6498f93a3f17b20b0654d4bc5bbee4c26a5c264c4a917ce5398d611",
+    "package.json": "e223bc6923a8bab4b7419f78cd757c8be4d619aefd8bc81bdf5e67f809b68e89"
+  }
+}

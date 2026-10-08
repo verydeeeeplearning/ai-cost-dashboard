@@ -5,10 +5,12 @@ import 'server-only'
 import { sql } from 'drizzle-orm'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
-import { replayFixedLegacyPlan } from '@/application/tca/legacy-plan-replay'
-import { buildLegacyPlanProjection } from '@/application/tca/build-legacy-plan-projection'
+import {
+  replayLegacyPlanForArtifact,
+  buildLegacyProjectionForArtifact,
+  KNOWN_LEGACY_PROJECTION_ARTIFACT_HASHES,
+} from '@/infrastructure/tca/legacy-projection-artifact-registry'
 import type { LegacyPlanProjectionRepository } from '@/application/tca/ports/legacy-plan-projection-repository'
-import { LEGACY_PLAN_PROJECTION_ARTIFACT_HASH } from '@/application/tca/legacy-plan-projection-artifact'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { LegacyPlanProjectionRecord } from '@/domain/tca/legacy-plan-projection'
 import { parseLegacyPlanProjection } from '@/infrastructure/persistence/legacy-plan-projection-schema'
@@ -30,7 +32,9 @@ export class DrizzleLegacyPlanProjectionRepository implements LegacyPlanProjecti
     actorUserId = record.createdBy,
   ) {
     const value = parseLegacyPlanProjection(JSON.parse(JSON.stringify(record)))
-    if (value.projectionArtifactHash !== LEGACY_PLAN_PROJECTION_ARTIFACT_HASH)
+    if (
+      !KNOWN_LEGACY_PROJECTION_ARTIFACT_HASHES.some((hash) => hash === value.projectionArtifactHash)
+    )
       throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
     const sources = {
       services: new DrizzleBusinessServiceRepository(this.database),
@@ -46,9 +50,19 @@ export class DrizzleLegacyPlanProjectionRepository implements LegacyPlanProjecti
       (original.projectStatus !== 'active' || original.scenarioStatus !== 'active')
     )
       throw new PlatformError('VALIDATION_FAILED', '보관된 계획으로 새 원장 행을 만들 수 없습니다.')
-    const deps = legacyPlanReplayDependencies(this.database, value, actorUserId, purpose)
-    const replay = await replayFixedLegacyPlan(value, original, value.selection, deps)
-    const regenerated = await buildLegacyPlanProjection(
+    const deps = {
+      ...legacyPlanReplayDependencies(this.database, value, actorUserId, purpose),
+      projectionArtifactHash: value.projectionArtifactHash,
+    }
+    const replay = await replayLegacyPlanForArtifact(
+      value.projectionArtifactHash,
+      value,
+      original,
+      value.selection,
+      deps,
+    )
+    const regenerated = await buildLegacyProjectionForArtifact(
+      value.projectionArtifactHash,
       original,
       replay,
       {

@@ -315,3 +315,8 @@ parser/mapping고정개정사슬과raw보존만료실행이현재누락임을확
 ## 2026-10-08 결정·투자 현재 source 권리 연결
 
 9050bcf 원래 oracle6FAIL/1PASS→7PASS. 같은 tx 고정 binding/대상·자료 유형·현재 read/process/internal_report 및 성공 replay/preview fresh 검사 연결. 추가5시험, 관련7파일98시험, 마지막 보강3파일12시험 PASS. native 증거 decision-source-rights-repair/README.md. livePG 여섯 경로·Next/UI 및 전체180 판정은 별도 미실행. 계획 source producer는3b74f812로 UI 소비 가능. T08 parser/domain 좁은 소유 제안은 integration-next-worker-contract.md.
+
+
+## 2026-10-08 버전 소비 전 고정 엔진 보존
+
+TCA979(51source)와 계획projection92(105source)를 별도 archive/finite dispatcher로 보존. 고정 source DB/HTTP23 + archive/golden29 PASS, type/lint/format/artifact/architecture PASS. 기존95fe/a57 보존. 엔진 보존 자체를 T08/G04 소비 완료로 환산하지 않음. 증거 engine-preservation-979-92/README.md.

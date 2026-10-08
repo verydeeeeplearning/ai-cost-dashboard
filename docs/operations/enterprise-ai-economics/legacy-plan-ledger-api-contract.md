@@ -1,10 +1,10 @@
 # 고정 구형 실행 → 계획 원장 서버 연결 계약
 
-2026-10-08 통합 소유. **현재 상태: source-next에서 strict DB/TC 경로 구현·국소 검증, 아래 producer HTTP/Next/UI 등록은 구현 중이며 아직 호출 가능한 계약으로 배포되지 않았습니다.** UI는 공통 DTO를 임의 복제하지 않습니다. 준비 checkpoint가 제공될 때 타입 경로와 endpoint를 함께 고정합니다.
+2026-10-08 통합 소유. **현재 상태: 3b74f812에 producer factory/composition/Next wrapper 등록 완료. 실제 factory HTTP·PGlite 27개 시험 및 품질 검사 PASS. Next/TCP·브라우저·실인증 연결은 미실행입니다.** UI는 아래 고정 서버 DTO를 소비하며 공통 DTO를 임의 복제하지 않습니다.
 
 기존 모델/API/좌석/GPU 실행의 저장한 원본 runId와 모든 업무의 명시적 project-workload registration이 필요합니다. 구형 run은 mode가 없으므로 registration proof 없이 demo/customer로 추정하지 않습니다. scenario·result·manifest·engine version·고정 catalog/성능·FX release·전체 문서 hash를 실제 원래 산식으로 재현합니다. 원래 합계는 검증용이며 요소별 비용행에 중복 추가하지 않습니다. 기존 좌석 compute 분류를 소급 software로 바꾸지 않습니다. 직접 API 업무와 공유 recurring element를 구분하고, 공유분은 정책이 확정되기 전 unallocated입니다.
 
-## 예정 HTTP
+## 구현된 HTTP
 
 기본 /api/organizations/:organizationId/enterprise. POST legacy-plan-ledgers/preview와 POST legacy-plan-ledgers는 strict body {dataMode,sourceRunId,selection:selected|baseline,boundaryRevisionId,periods,periodIds}를 받으며 저장에는 previewFingerprint와 Idempotency-Key를 추가합니다. GET legacy-plan-projections/:projectionId?dataMode는 고정 proof를 읽고 저장하지 않습니다. boundary는 이미 고정된 project target 개정이며 source project와 등록 workload ID·통화·기간을 대사합니다.
 
@@ -14,7 +14,7 @@ preview는 fixed source/classification/boundary/element/period/hash와차이·�
 
 보관된계획이나철회source로새처리는거부합니다. 과거proof/원장/TC는같은정확한engine artifact로strict복원하며응답권한은별도로다시검사합니다. 원장manifest projectionBindings에는원본run/scenario revision/input/result/full-document/manifest hash와registration ID/hash·행key·경제사건ID가고정됩니다. TC·보고의private원본계획·조직catalog·조직측정은현재읽기권한교집합을적용합니다.
 
-현재typed코드는 source-next의application/tca/{legacy-plan-replay,build-legacy-plan-projection,project-legacy-plan-cost-lines,fixed-projections}.ts와domain/tca/legacy-plan-projection.ts입니다. 저장은정식0039/0040과legacy-plan-projection-repository이며기존95fe TC engine archive를따로보존했습니다. SupportCharge1 typed policy와billing facade/current mapping·review signal 소비 연결은별도후속작업이며계획projection완료증거에포함하지않습니다. 고객실제연동과금융실현효과로표시하지않습니다.
+현재typed코드는 통합 checkout의application/tca/{legacy-plan-replay,build-legacy-plan-projection,project-legacy-plan-cost-lines,fixed-projections}.ts와domain/tca/legacy-plan-projection.ts입니다. 저장은정식0039/0040과legacy-plan-projection-repository이며기존95fe TC engine archive를따로보존했습니다. SupportCharge1 typed policy와billing facade/current mapping·review signal 소비 연결은별도후속작업이며계획projection완료증거에포함하지않습니다. 고객실제연동과금융실현효과로표시하지않습니다.
 
 
 ## Implemented server checkpoint
