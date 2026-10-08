@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-10-08T22:01:31.586Z",
+  "updatedUtc": "2026-10-08T22:14:57.645Z",
   "head": "e2b0bbe76b0c42b283ffd7c682f5fb2514f8a9a7",
   "lastCompletedCommand": {
     "command": "pnpm lint:arch",
@@ -21,7 +21,7 @@
     "domainPass": true,
     "sourceHead": "999283eca01c348a1128c31aa399008a3f7a1b0b"
   },
-  "activeWork": "Freeze next config-only checkpoint, rerun whole maxWorkers2; UI J08 compiled Next browser assigned by parent; original180 adjudication pending.",
+  "activeWork": "Next16.3.8 security patch verified (production audit0/build/routes15); prepare exact freeze and latest whole maxWorkers2. Parent UI continues J08.",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": true,
@@ -774,5 +774,37 @@
       "formatNativePatterns": 3,
       "formatExact": 60
     }
+  },
+  "securityPatch": {
+    "next": "16.3.8",
+    "eslintConfigNext": "16.3.8",
+    "sourceMapJs": "1.2.2",
+    "sharp": "0.35.5",
+    "auditBefore": {
+      "low": 1,
+      "moderate": 4,
+      "high": 3,
+      "critical": 0
+    },
+    "auditAfter": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "physicalFiles": 3,
+    "tests": 15,
+    "failed": 0,
+    "build": 0,
+    "typecheck": 0,
+    "lint": 0,
+    "lintWarnings": 282,
+    "format": 0,
+    "arch": 0,
+    "static": 0,
+    "tsconfigOriginalBytesRestored": true,
+    "wholeLatest": "PENDING frozen next checkpoint/maxWorkers2",
+    "customer": "deferred",
+    "proof": "full-regression/security-patch-1638/README.md"
   }
 }

@@ -446,3 +446,8 @@ worker ccb1c90b/fbe9543d leaf를 보존하고 0046/161table, 고정 source/captu
 ### 2026-10-08 원본 증거 스타일 검사와 whole 실행 진단
 
 J08 e2b0bbe7 native61/source24 committed bytes 검증은 불일치0이다. 전체 lint323오류는 생성·컴파일·증거 runner 사본4개이며 제품 오류0이다. 보존 경로만 좁게 정리한 pnpm lint/format:check/check:static exit0, 기존 warnings282은 구분한다. full maxWorkers1은 collection20분 무진행으로 소유 process만 중단(exit-1), 소스2891 동일 및 독립 source-reader10PASS/coverage10PASS를 보존하고 maxWorkers2 재실행을 준비한다. 제품 회귀로 확정하지 않는다. Docker API500 때문에 J08 nativePG는 UNRUN이며 다른서비스를 재시작하지 않았다. full-regression/preserved-artifact-gates/README.md 참조. UI 후속과 최종HEAD whole, billing facade/lineage, 원래180 판정이 남고 현재96/0/84를 유지한다.
+
+
+### 2026-10-08 production 의존성 audit 패치
+
+Next/eslint16.3.8·source-map-js1.2.2·sharp0.35.5 고정으로 audit8(high3/moderate4/low1)→0이다. webpack+생성validator+TypeScript build/type/lint/format/arch/static 및 실제 route·DB3파일15시험PASS, 원본tsconfig bytes 복원, 과거TC/billing parser artifact 보존을 확인했다. full-regression/security-patch-1638/README.md 참조. 앞선 collection정체의 원인은 확정하지 않았고 최신 whole는 worker2로 재실행한다. 원래180은96/0/84이고 UI 후속/실고객/nativePG/billing facade 등은 계속 별도 판정한다.
