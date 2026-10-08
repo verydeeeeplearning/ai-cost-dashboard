@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { CreateEnterpriseCustomerReview } from '@/application/enterprise/use-cases/create-customer-review'
 import { enterpriseEvidenceDemoFixture } from '@/application/enterprise/evidence-demo-fixtures'
@@ -23,12 +24,9 @@ const setup = () => {
   return { repository, data }
 }
 const record = (id: string): CustomerReviewPreparationRecord => {
-  let next = 0
   return {
-    id,
-    preparation: new CreateEnterpriseCustomerReview({ next: () => `${id}-${++next}` }).prepare(
-      'OPS-MONTH',
-    ),
+    id: randomUUID(),
+    preparation: new CreateEnterpriseCustomerReview({ next: randomUUID }).prepare('OPS-MONTH'),
     mockInputs: [],
     syntheticDependency: false,
     execution: 'browser_preparation_only',
@@ -74,10 +72,13 @@ describe('고객 검토 준비서의 브라우저 합성 저장 경계', () => {
   it('합성 관측·내부값·라벨 변조·미검증 공개 참조·범위 밖 mock 필드를 저장하거나 복원하지 않는다', async () => {
     const { repository, data } = setup()
     const first = record('first')
-    const invalid = {
-      ...first,
-      preparation: { ...first.preparation, internalValues: { acceptedOutcomes: '12000' } },
-    }
+    // 외부 JSON 부정입력은 runtime 경계를 통과시킨다. 정식 prepare DTO를 완화하지 않는다.
+    const invalid: CustomerReviewPreparationRecord = JSON.parse(
+      JSON.stringify({
+        ...first,
+        preparation: { ...first.preparation, internalValues: { acceptedOutcomes: '12000' } },
+      }),
+    )
     await expect(repository.append(0, invalid)).rejects.toThrow()
     data.set(
       CUSTOMER_PREPARATION_STORAGE_KEY,
