@@ -1,0 +1,939 @@
+{
+  "original": {
+    "commit": "84a5601dc1f2a7364562aa12fd1e9c9adc7d5e9a",
+    "path": "docs/operations/enterprise-ai-economics/repairs/j01-public-candidates/contract-response.json",
+    "sha256": "85af5feee335c7478e487b4c93d90dd773f2ab5be5d768c1b57f26fa4a33010f",
+    "bytes": 39056
+  },
+  "receiving": {
+    "commit": "2f79529243005171a883ac27aaf1bcbb42c272ff",
+    "path": "docs/operations/enterprise-ai-economics/customer-review-production/native/j01-receiving-contract-response.json",
+    "sha256": "58e0db1b973dae874fe803796f5112cb9dd570e1c6319c6de1da6533bc2f4d8a",
+    "bytes": 39083
+  },
+  "originalWorkerBlobsAllEqualAtReceivingHead": true,
+  "originalWorkerFilesVerified": 50,
+  "leafDifferences": [
+    {
+      "path": "/calculations/0/document/fingerprint",
+      "before": "a6fa32fafc4e7b1368c937c35d5e2d55e0a048d63db96a6c397f5d0f766ea9b3",
+      "after": "7e856ae6aa1c2dc92d5b62f0f13c56886ba4dd03b63b709f5ee88f65a0c15bcb"
+    },
+    {
+      "path": "/calculations/0/document/inputHash",
+      "before": "400ba8647cc039e234516cbc3569d9d9c6a6a0aebefd93eac4c2919fe4ed000a",
+      "after": "de15b697a19d524352ce540293179014a758f117d3f417b8d25c1b0bd72b4223"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/boundaryHash",
+      "before": "9cba5103a65952a4d55bbee6c667f553e38ef69367c623c780146b6312c48be3",
+      "after": "5b5a3daefdac83cc03a19ad9e1a66e5553c1d247ccf04046211db39e3f9b4d13"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/boundaryRevisionId",
+      "before": "64291ce1-7db0-4fd7-9455-6eb92d0a598a",
+      "after": "a925c8f2-c66c-4f59-b3ed-f9a45f2307aa"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/costLineRevisions/0/hash",
+      "before": "c4ad24b9d572f8a87e1445c47feeec1bb5f4007e89c700347ba9f8acd685c9fd",
+      "after": "47365139386b51d04c6c5d2d1c2998432176ebc71203cf39206b144f42ac7c39"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/costLineRevisions/0/id",
+      "before": "2d2e18ac-230c-46aa-a60e-20d0c65a15dd",
+      "after": "c13f752b-7598-404d-afc8-a2a4434d03ac"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/costLineRevisions/1/hash",
+      "before": "42722b80adb0f514b40567e38c9e744badc7d982b46ff4e4ff49fb33643c5c79",
+      "after": "de193de8bbd56cd3c32e8f530756fb6e61e77011d3111e45368be994ae390d2c"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/costLineRevisions/1/id",
+      "before": "e18b6ad0-6c6a-4c8e-90ed-7c542117790b",
+      "after": "555fe2fb-49d2-4ac8-8b48-a90c0463691e"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/applicability/hash",
+      "before": "df9e037718c2f74b296052844cd516cf423e2b07ef73fdf7372e7301fdcfdefb",
+      "after": "e4c4f91756be31dd0084d723f76613f5b5be0000a6d98dd49e436148b7f37e84"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/applicability/id",
+      "before": "9dd471d7-ecf2-43e8-b14e-c08dd7182720",
+      "after": "d6362feb-fb02-42e4-b347-c2fe3a5bf539"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/capture/hash",
+      "before": "b5e777f816becbded01cd29b81e5967752c630876e28094943c16f43eed843af",
+      "after": "3279b1abf21e366be25c45f8c045628effa9cc622db41f068af1c750b7146710"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/capture/id",
+      "before": "d0a4e7f5-c40a-4bc7-8483-3733dda07178",
+      "after": "002a68a5-1434-4f3b-9a0c-2ba3de4ea442"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/captureRights/hash",
+      "before": "68f5800ed4b215b27dc4cd19c904e63a4e3ad7efb52f4e9bd7477a823bedf130",
+      "after": "2100d6a4fcac091a874796a56ca34bd2d91b6e36b29f46ae521b7441066b5e9f"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/captureRights/id",
+      "before": "96718133-a715-4eda-afe4-5abd21b52aa2",
+      "after": "38292c2c-929c-42d0-bdf3-4ea41802421a"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/evidence/hash",
+      "before": "a0055a1768fe5a74efe6cef45b6f6671d71bebca0bb5ab0b8efb44059ca2d478",
+      "after": "5a7a4c21403802720fb4e6bdb19088f73110fe4b2959ceeb1f81c09935405cbf"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/evidence/id",
+      "before": "db887a3d-240d-4212-9940-267936ce091f",
+      "after": "aa18f459-25a1-4edb-b4d2-fa4b71f0a7cf"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/evidence/referenceRevisionId",
+      "before": "3082ba90-7ac1-4e13-8a26-f78b1e21158f",
+      "after": "686cd96e-5b1f-4fcb-b4ce-51ffc2779f07"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/lineRevisionId",
+      "before": "2d2e18ac-230c-46aa-a60e-20d0c65a15dd",
+      "after": "c13f752b-7598-404d-afc8-a2a4434d03ac"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/processingRights/hash",
+      "before": "68f5800ed4b215b27dc4cd19c904e63a4e3ad7efb52f4e9bd7477a823bedf130",
+      "after": "2100d6a4fcac091a874796a56ca34bd2d91b6e36b29f46ae521b7441066b5e9f"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/processingRights/id",
+      "before": "96718133-a715-4eda-afe4-5abd21b52aa2",
+      "after": "38292c2c-929c-42d0-bdf3-4ea41802421a"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/ref/applicabilityRevisionId",
+      "before": "9dd471d7-ecf2-43e8-b14e-c08dd7182720",
+      "after": "d6362feb-fb02-42e4-b347-c2fe3a5bf539"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/ref/revisionId",
+      "before": "db887a3d-240d-4212-9940-267936ce091f",
+      "after": "aa18f459-25a1-4edb-b4d2-fa4b71f0a7cf"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/source/hash",
+      "before": "016f86266f56c7204572dea8ed63035d4f4abf96579aaa85c9f4c498ffbf4d87",
+      "after": "53bbdc540adc912c8d496afe7698906d08f6d43d269d890d361bc8434d882012"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/0/source/id",
+      "before": "86e89388-bd78-4a1b-9dce-bbd271d4ecf1",
+      "after": "1b0ec717-60e8-42ea-8e41-47bbfbae025a"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/applicability/hash",
+      "before": "ddc48a3f67bb8ccdbb4612175e59c3989d28d3d510d090d9e03cfd88c5b66668",
+      "after": "8b62735a908c725aa4216aea2df2c8bf05caa839d34be7506197440ecbf9aea8"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/applicability/id",
+      "before": "a3168b7d-4710-44f7-a92d-1fdad6808a91",
+      "after": "160eb0a9-d779-4958-969a-e5ffa6da5f54"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/capture/hash",
+      "before": "0817d4f6f310c5806116457c70b252b66c4fca102349c351783a062ca6fb58f9",
+      "after": "99105ae214e9af8c7af23c4b2a5f29870df4ce5376412ae1dfe0bbb0a4078ec1"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/capture/id",
+      "before": "2c34121f-08b2-4f40-905c-69af70dcdd1e",
+      "after": "55846ad9-11de-40a3-8953-0109717ebff3"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/captureRights/hash",
+      "before": "f1f69ff90a5244dcb959fa00537f7370aed6200cc1277096e70af4f1b6638067",
+      "after": "7d8d529ebf28cd43550d18bb60475d9436e816fa27c586ebf6ef35dcd90909a6"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/captureRights/id",
+      "before": "439b2a25-aa25-4b3c-87b5-7cc94e59eac1",
+      "after": "3ca06a02-0752-4a53-80f1-6c3afcba83b3"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/evidence/hash",
+      "before": "a9ad43b0a0bed243e602ccf8888085030a9173a3ee56d3f2702cb86dfde167c8",
+      "after": "0bdfb5079c80b21e0817ee8b8806b32646b96a76ea5b8a46bbeb672e73a55ced"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/evidence/id",
+      "before": "899ae952-9d3a-418a-beb0-5b9e612eb3f4",
+      "after": "37fcf627-69ff-42d3-9019-3feba0f9a687"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/evidence/referenceRevisionId",
+      "before": "16e6a417-99c9-4761-a44b-a7a5bb2fc5d0",
+      "after": "d9958c2f-e8a9-440b-a1de-0c8832e1617d"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/lineRevisionId",
+      "before": "e18b6ad0-6c6a-4c8e-90ed-7c542117790b",
+      "after": "555fe2fb-49d2-4ac8-8b48-a90c0463691e"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/processingRights/hash",
+      "before": "f1f69ff90a5244dcb959fa00537f7370aed6200cc1277096e70af4f1b6638067",
+      "after": "7d8d529ebf28cd43550d18bb60475d9436e816fa27c586ebf6ef35dcd90909a6"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/processingRights/id",
+      "before": "439b2a25-aa25-4b3c-87b5-7cc94e59eac1",
+      "after": "3ca06a02-0752-4a53-80f1-6c3afcba83b3"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/ref/applicabilityRevisionId",
+      "before": "a3168b7d-4710-44f7-a92d-1fdad6808a91",
+      "after": "160eb0a9-d779-4958-969a-e5ffa6da5f54"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/ref/revisionId",
+      "before": "899ae952-9d3a-418a-beb0-5b9e612eb3f4",
+      "after": "37fcf627-69ff-42d3-9019-3feba0f9a687"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/source/hash",
+      "before": "581324ed0ed01c146f1947bfb6fcae61a065908d675248959df726368d0a789d",
+      "after": "5120d858e3df13be043470dcbb1272339c1c7f91c080da545a34f548410b0e15"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/evidenceBindings/1/source/id",
+      "before": "a27cf8db-a599-49d6-8098-c179f21f285f",
+      "after": "d6f16a73-408c-4805-bdc8-719ddbcd8e4b"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/ledgerHash",
+      "before": "b40159dcb64ea81ed496f9a4a1ebff63cfd23563136a91d00dfce4a19ba53914",
+      "after": "1cdc0a73a7d8ff3777404ded4958e9abad76a755e80bd9a3ee8d1cf2a65be227"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/ledgerRevisionId",
+      "before": "a2f1eaa6-9bb0-46e4-b4d8-dc54067c3bd9",
+      "after": "1cc0d98b-580b-4737-b85d-b1d2a04c79af"
+    },
+    {
+      "path": "/calculations/0/document/inputManifest/scenarioHash",
+      "before": "d5ae3a4e6ba90520979cc1b6efcf7f37d08a61de52b372c6fd940cbc21d3df91",
+      "after": "e7b6f4e2c52906eaf55e03471c5e9aad1ccd34241e816002f4cbf580b0c0123a"
+    },
+    {
+      "path": "/calculations/0/document/result/completeness/missingFields/1",
+      "before": "price.3082ba90-7ac1-4e13-8a26-f78b1e21158f.applicability",
+      "after": "price.686cd96e-5b1f-4fcb-b4ce-51ffc2779f07.applicability"
+    },
+    {
+      "path": "/calculations/0/document/result/completeness/missingFields/2",
+      "before": "public_price:3082ba90-7ac1-4e13-8a26-f78b1e21158f",
+      "after": "public_price:686cd96e-5b1f-4fcb-b4ce-51ffc2779f07"
+    },
+    {
+      "path": "/calculations/0/document/result/completeness/missingFields/3",
+      "before": "price.16e6a417-99c9-4761-a44b-a7a5bb2fc5d0.applicability",
+      "after": "price.d9958c2f-e8a9-440b-a1de-0c8832e1617d.applicability"
+    },
+    {
+      "path": "/calculations/0/document/result/completeness/missingFields/4",
+      "before": "public_price:16e6a417-99c9-4761-a44b-a7a5bb2fc5d0",
+      "after": "public_price:d9958c2f-e8a9-440b-a1de-0c8832e1617d"
+    },
+    {
+      "path": "/calculations/0/document/result/rows/0/cost/missingFields/0",
+      "before": "price.3082ba90-7ac1-4e13-8a26-f78b1e21158f.applicability",
+      "after": "price.686cd96e-5b1f-4fcb-b4ce-51ffc2779f07.applicability"
+    },
+    {
+      "path": "/calculations/0/document/result/rows/0/economicEventId",
+      "before": "bd84a716-0e49-4032-9513-056271128e6b",
+      "after": "9369687b-daab-40eb-bc09-382a35308e49"
+    },
+    {
+      "path": "/calculations/0/document/result/rows/0/lineRevisionId",
+      "before": "2d2e18ac-230c-46aa-a60e-20d0c65a15dd",
+      "after": "c13f752b-7598-404d-afc8-a2a4434d03ac"
+    },
+    {
+      "path": "/calculations/0/document/result/rows/0/sourceLineKey",
+      "before": "public_price:3082ba90-7ac1-4e13-8a26-f78b1e21158f",
+      "after": "public_price:686cd96e-5b1f-4fcb-b4ce-51ffc2779f07"
+    },
+    {
+      "path": "/calculations/0/document/result/rows/1/cost/missingFields/0",
+      "before": "price.16e6a417-99c9-4761-a44b-a7a5bb2fc5d0.applicability",
+      "after": "price.d9958c2f-e8a9-440b-a1de-0c8832e1617d.applicability"
+    },
+    {
+      "path": "/calculations/0/document/result/rows/1/economicEventId",
+      "before": "2c96d29d-07f4-480a-b021-f58536ed7d35",
+      "after": "9846456e-6196-4a05-ab30-b274cb5d8610"
+    },
+    {
+      "path": "/calculations/0/document/result/rows/1/lineRevisionId",
+      "before": "e18b6ad0-6c6a-4c8e-90ed-7c542117790b",
+      "after": "555fe2fb-49d2-4ac8-8b48-a90c0463691e"
+    },
+    {
+      "path": "/calculations/0/document/result/rows/1/sourceLineKey",
+      "before": "public_price:16e6a417-99c9-4761-a44b-a7a5bb2fc5d0",
+      "after": "public_price:d9958c2f-e8a9-440b-a1de-0c8832e1617d"
+    },
+    {
+      "path": "/calculations/0/document/result/total/missingFields/0",
+      "before": "price.3082ba90-7ac1-4e13-8a26-f78b1e21158f.applicability",
+      "after": "price.686cd96e-5b1f-4fcb-b4ce-51ffc2779f07.applicability"
+    },
+    {
+      "path": "/calculations/0/document/result/total/missingFields/1",
+      "before": "price.16e6a417-99c9-4761-a44b-a7a5bb2fc5d0.applicability",
+      "after": "price.d9958c2f-e8a9-440b-a1de-0c8832e1617d.applicability"
+    },
+    {
+      "path": "/calculations/0/document/result/unallocated/missingFields/0",
+      "before": "price.3082ba90-7ac1-4e13-8a26-f78b1e21158f.applicability",
+      "after": "price.686cd96e-5b1f-4fcb-b4ce-51ffc2779f07.applicability"
+    },
+    {
+      "path": "/calculations/0/document/result/unallocated/missingFields/1",
+      "before": "price.16e6a417-99c9-4761-a44b-a7a5bb2fc5d0.applicability",
+      "after": "price.d9958c2f-e8a9-440b-a1de-0c8832e1617d.applicability"
+    },
+    {
+      "path": "/calculations/0/document/resultHash",
+      "before": "f22e3585c9493dd5792f942c9d0cc4b5dea37fff72e2bfeccd37022b4c8a789c",
+      "after": "e961f7c977bc7fea7e8a0227d74d600c1b6ac7e9b5cc9b45e68eee81fdcf8dbf"
+    },
+    {
+      "path": "/calculations/0/document/scenario/tca/boundaryHash",
+      "before": "9cba5103a65952a4d55bbee6c667f553e38ef69367c623c780146b6312c48be3",
+      "after": "5b5a3daefdac83cc03a19ad9e1a66e5553c1d247ccf04046211db39e3f9b4d13"
+    },
+    {
+      "path": "/calculations/0/document/scenario/tca/boundaryRevisionId",
+      "before": "64291ce1-7db0-4fd7-9455-6eb92d0a598a",
+      "after": "a925c8f2-c66c-4f59-b3ed-f9a45f2307aa"
+    },
+    {
+      "path": "/calculations/0/document/scenario/tca/ledgerHash",
+      "before": "b40159dcb64ea81ed496f9a4a1ebff63cfd23563136a91d00dfce4a19ba53914",
+      "after": "1cdc0a73a7d8ff3777404ded4958e9abad76a755e80bd9a3ee8d1cf2a65be227"
+    },
+    {
+      "path": "/calculations/0/document/scenario/tca/ledgerRevisionId",
+      "before": "a2f1eaa6-9bb0-46e4-b4d8-dc54067c3bd9",
+      "after": "1cc0d98b-580b-4737-b85d-b1d2a04c79af"
+    },
+    {
+      "path": "/calculations/0/id",
+      "before": "5ffb9761-196f-47ba-9a05-913e02cf8685",
+      "after": "a48b0246-5343-42bd-abcd-f2b2ce96a9e2"
+    },
+    {
+      "path": "/calculations/1/document/fingerprint",
+      "before": "86bf818e51d860fa5524fa22059c1f61800286308e254a622b1f143f724ca9d7",
+      "after": "6c0d36a14467da2d8e966ff5fb87d4353431508e12792ecf3c5a113dbdaa9227"
+    },
+    {
+      "path": "/calculations/1/document/inputHash",
+      "before": "81fe9f151f82091cbc41dcf1cd5181802d20d989c56fb55253f44bfb43fed1c9",
+      "after": "ce2311f325a7b432a05da61b488c140b97e28a2ba54fdbc50aac15eb97f31604"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/boundaryHash",
+      "before": "c34bc092cde843b83d785fd6f67b040438c8ba6ffc756e1c274dccfa2b15756c",
+      "after": "0269b10b76f6cbeaea36e14c386f6d47ef0ebde7e671235ff3bffea46d43f12b"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/boundaryRevisionId",
+      "before": "e8724ddc-3282-4204-955d-9cc2e259b52b",
+      "after": "b81c080b-b443-4dad-b9c8-bc4bf335dc1f"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/costLineRevisions/0/hash",
+      "before": "cba1976d50fbb3fed2fda05f3f0e20f393b73d09b1ed4684b800163b885c9e9a",
+      "after": "fd757edf0e83a0b14e507fa08591609f255fda9b9fb73d68a074d17a20a7189c"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/costLineRevisions/0/id",
+      "before": "563afd00-022d-46b7-ba46-fa8ee91446f8",
+      "after": "a3005ee4-a5ce-4134-80e6-b2b65a6b3447"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/costLineRevisions/1/hash",
+      "before": "1d05afa21f015c4a5748fd6db10d99bac55931967e48ca85eb5558da71b8fa7d",
+      "after": "49f737dbba3a67cb0d2c4aebc8db045e9c3d3df70bfc3566723146512909b333"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/costLineRevisions/1/id",
+      "before": "70993a70-8058-4c44-b8a2-14befaf58dbc",
+      "after": "04f26d31-7d78-4bfb-bb75-3ca969947f23"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/applicability/hash",
+      "before": "8fd1e507a4e3dd65615882d25ef4549f94ab68ce1f15dcbdb2f551d54c2bb744",
+      "after": "250b6a845f11692c65a37df54084bd10bbb48949369fd702f63ca3743cae9d0a"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/applicability/id",
+      "before": "321c9926-52a6-43fd-8d22-39f3d2a39897",
+      "after": "c2780649-003b-499d-8b89-90161cab8dd6"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/capture/hash",
+      "before": "badc79d697b6b172df0ca76bf1d4c5a043391ad8ea72bdb71084fbd19a1ca560",
+      "after": "29f63cd4feac71eec29f597b6d25c65c8733441ca2ae28defef926aba506edfc"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/capture/id",
+      "before": "ce833cda-737e-4315-8b1f-f21540415011",
+      "after": "97acdda9-8023-41d0-a2cd-fd53c5879521"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/captureRights/hash",
+      "before": "5141bbea658b8fc9dcf836f865480a15474843a8ba0d07dd9f304e52b912b1dc",
+      "after": "4fe23012b7d3b3b5c6727cb15666ef9af662f61a82578091b50e94df9a4735c0"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/captureRights/id",
+      "before": "75c9c97f-3de3-4176-988e-49c5bb4cd597",
+      "after": "be492e1e-ac47-49e8-82f7-72607a05980a"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/evidence/hash",
+      "before": "8c795dd9c628703b6e106330495afcc950796d0caf4b5e3bba219ae19dcefdee",
+      "after": "a056ef190255a20f8faa863afce05137cf03a6c41f5521e0a442995b7892e8ce"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/evidence/id",
+      "before": "625d2d97-5d83-4736-9e70-ab86ef8ef422",
+      "after": "8b94ae7e-b326-41cc-9ce5-7613755a72bb"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/evidence/referenceRevisionId",
+      "before": "1886e180-7c32-4408-901f-79fb673dfef8",
+      "after": "6218a980-07b4-4bcd-8d25-ea2cd785782a"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/lineRevisionId",
+      "before": "563afd00-022d-46b7-ba46-fa8ee91446f8",
+      "after": "a3005ee4-a5ce-4134-80e6-b2b65a6b3447"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/processingRights/hash",
+      "before": "5141bbea658b8fc9dcf836f865480a15474843a8ba0d07dd9f304e52b912b1dc",
+      "after": "4fe23012b7d3b3b5c6727cb15666ef9af662f61a82578091b50e94df9a4735c0"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/processingRights/id",
+      "before": "75c9c97f-3de3-4176-988e-49c5bb4cd597",
+      "after": "be492e1e-ac47-49e8-82f7-72607a05980a"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/ref/applicabilityRevisionId",
+      "before": "321c9926-52a6-43fd-8d22-39f3d2a39897",
+      "after": "c2780649-003b-499d-8b89-90161cab8dd6"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/ref/revisionId",
+      "before": "625d2d97-5d83-4736-9e70-ab86ef8ef422",
+      "after": "8b94ae7e-b326-41cc-9ce5-7613755a72bb"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/source/hash",
+      "before": "471fb40def47f0a9e78b06dd175bf977a2b750874b88216367c34a56c0083712",
+      "after": "068e0bed1a62bb7a686a785bfb9fbd495f62abf82e45d4dcd0eb875baaa08c19"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/0/source/id",
+      "before": "89bb4786-6075-48c3-91be-a0aff2c26836",
+      "after": "0d3dc7df-8b88-4892-b536-d880e100e1bd"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/applicability/hash",
+      "before": "e0c6c47390a812cde10cedeac9bf1c06db51d4d0723be26cbb80572b8e2bb009",
+      "after": "8cb133050c73230618d1ae81df24a496f8fcd448ff732247f9603818b6ae8697"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/applicability/id",
+      "before": "9f7c7be1-e558-4443-9413-a79a833c1454",
+      "after": "54fc071b-6694-48a3-a691-b439ff4c0d48"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/capture/hash",
+      "before": "74038c5054984c60e3f614879ff92a33ab9373521ae0f24013c4d8de09719d17",
+      "after": "94f66f172521d6fb626d93f7b7bf8fb96a26165bc52fa5f8d57fec4551de75f0"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/capture/id",
+      "before": "ff9fbdb8-0a2a-403f-b9c1-bad54e210c3c",
+      "after": "ac6e11f5-5b1e-41d3-856d-b196baa491fc"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/captureRights/hash",
+      "before": "ac5c2ab2903ad3612929af9190dacada67f0c0e1242e1553e8a0c6bc405eae3f",
+      "after": "62a8dff04224ff3e3d6738a507ee483e90e9d90146d4e48bbda8987058598e8b"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/captureRights/id",
+      "before": "d607eba8-ebd5-44bc-a564-e6da3f1b45f6",
+      "after": "9ea514c7-e77a-4c7c-ab1e-adbde1abb3f0"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/evidence/hash",
+      "before": "6732bb3412405d16d5020507781dd90eb9a2c943e82918492bd658bb78482257",
+      "after": "be06eda39ca44e1048f42d22b476ab94710540de7b3f1de75a1ea8ef6a12f1d6"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/evidence/id",
+      "before": "8c6d4e82-7243-4b19-a458-20aedba130df",
+      "after": "fdf24bf3-bbf4-4fc0-ac47-3291b1abff40"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/evidence/referenceRevisionId",
+      "before": "9c3fe053-a343-496c-9ded-93b06e0a2d25",
+      "after": "07e44ac9-3386-44ea-a169-5f0939035dd7"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/lineRevisionId",
+      "before": "70993a70-8058-4c44-b8a2-14befaf58dbc",
+      "after": "04f26d31-7d78-4bfb-bb75-3ca969947f23"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/processingRights/hash",
+      "before": "ac5c2ab2903ad3612929af9190dacada67f0c0e1242e1553e8a0c6bc405eae3f",
+      "after": "62a8dff04224ff3e3d6738a507ee483e90e9d90146d4e48bbda8987058598e8b"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/processingRights/id",
+      "before": "d607eba8-ebd5-44bc-a564-e6da3f1b45f6",
+      "after": "9ea514c7-e77a-4c7c-ab1e-adbde1abb3f0"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/ref/applicabilityRevisionId",
+      "before": "9f7c7be1-e558-4443-9413-a79a833c1454",
+      "after": "54fc071b-6694-48a3-a691-b439ff4c0d48"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/ref/revisionId",
+      "before": "8c6d4e82-7243-4b19-a458-20aedba130df",
+      "after": "fdf24bf3-bbf4-4fc0-ac47-3291b1abff40"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/source/hash",
+      "before": "10a52bfaaabb33fded3e7dba80ca605544a865a9aac72b430742ed41e973cb90",
+      "after": "8bd23d5ab1e3229c610eb338f212fe878b8b80b4794d4df848eac5ea9afa7b44"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/evidenceBindings/1/source/id",
+      "before": "01ba04bd-9925-4f3e-8026-f039b968d8b1",
+      "after": "bed1c0d4-fa95-429f-9b4f-6dae1f1f7ea3"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/ledgerHash",
+      "before": "30373bb2e04001eed230f7aa50cc523206d3894cbed506538c999216df462329",
+      "after": "8e9aee0ed285427f9d12aff96635fa9d3b1f3a39b047529aa4926c88cbdb87b6"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/ledgerRevisionId",
+      "before": "ba4be577-df80-46e9-933b-94fa777cd47b",
+      "after": "b4e2b616-d415-423e-9bd9-0f7462e09bf2"
+    },
+    {
+      "path": "/calculations/1/document/inputManifest/scenarioHash",
+      "before": "4ab6359267cf4ae0c2ef5b166db6ef127d7222452cc502297453d9cfb95cb401",
+      "after": "380049a692732b54fa50670ce59ac73fb30ead79d7ace6b965b1ec109c309c02"
+    },
+    {
+      "path": "/calculations/1/document/result/completeness/missingFields/1",
+      "before": "price.1886e180-7c32-4408-901f-79fb673dfef8.applicability",
+      "after": "price.6218a980-07b4-4bcd-8d25-ea2cd785782a.applicability"
+    },
+    {
+      "path": "/calculations/1/document/result/completeness/missingFields/2",
+      "before": "public_price:1886e180-7c32-4408-901f-79fb673dfef8",
+      "after": "public_price:6218a980-07b4-4bcd-8d25-ea2cd785782a"
+    },
+    {
+      "path": "/calculations/1/document/result/completeness/missingFields/3",
+      "before": "price.9c3fe053-a343-496c-9ded-93b06e0a2d25.applicability",
+      "after": "price.07e44ac9-3386-44ea-a169-5f0939035dd7.applicability"
+    },
+    {
+      "path": "/calculations/1/document/result/completeness/missingFields/4",
+      "before": "public_price:9c3fe053-a343-496c-9ded-93b06e0a2d25",
+      "after": "public_price:07e44ac9-3386-44ea-a169-5f0939035dd7"
+    },
+    {
+      "path": "/calculations/1/document/result/rows/0/cost/missingFields/0",
+      "before": "price.1886e180-7c32-4408-901f-79fb673dfef8.applicability",
+      "after": "price.6218a980-07b4-4bcd-8d25-ea2cd785782a.applicability"
+    },
+    {
+      "path": "/calculations/1/document/result/rows/0/economicEventId",
+      "before": "9f84b0f4-678b-479b-a440-f457737f31e3",
+      "after": "53a3f6b1-84d1-4396-81c2-c326fd0419e3"
+    },
+    {
+      "path": "/calculations/1/document/result/rows/0/lineRevisionId",
+      "before": "563afd00-022d-46b7-ba46-fa8ee91446f8",
+      "after": "a3005ee4-a5ce-4134-80e6-b2b65a6b3447"
+    },
+    {
+      "path": "/calculations/1/document/result/rows/0/sourceLineKey",
+      "before": "public_price:1886e180-7c32-4408-901f-79fb673dfef8",
+      "after": "public_price:6218a980-07b4-4bcd-8d25-ea2cd785782a"
+    },
+    {
+      "path": "/calculations/1/document/result/rows/1/cost/missingFields/0",
+      "before": "price.9c3fe053-a343-496c-9ded-93b06e0a2d25.applicability",
+      "after": "price.07e44ac9-3386-44ea-a169-5f0939035dd7.applicability"
+    },
+    {
+      "path": "/calculations/1/document/result/rows/1/economicEventId",
+      "before": "08fb75ee-b214-4573-b71c-e145015c82e3",
+      "after": "aaa097a7-ea22-48ac-96a9-a741d8194eb0"
+    },
+    {
+      "path": "/calculations/1/document/result/rows/1/lineRevisionId",
+      "before": "70993a70-8058-4c44-b8a2-14befaf58dbc",
+      "after": "04f26d31-7d78-4bfb-bb75-3ca969947f23"
+    },
+    {
+      "path": "/calculations/1/document/result/rows/1/sourceLineKey",
+      "before": "public_price:9c3fe053-a343-496c-9ded-93b06e0a2d25",
+      "after": "public_price:07e44ac9-3386-44ea-a169-5f0939035dd7"
+    },
+    {
+      "path": "/calculations/1/document/result/total/missingFields/0",
+      "before": "price.1886e180-7c32-4408-901f-79fb673dfef8.applicability",
+      "after": "price.6218a980-07b4-4bcd-8d25-ea2cd785782a.applicability"
+    },
+    {
+      "path": "/calculations/1/document/result/total/missingFields/1",
+      "before": "price.9c3fe053-a343-496c-9ded-93b06e0a2d25.applicability",
+      "after": "price.07e44ac9-3386-44ea-a169-5f0939035dd7.applicability"
+    },
+    {
+      "path": "/calculations/1/document/result/unallocated/missingFields/0",
+      "before": "price.1886e180-7c32-4408-901f-79fb673dfef8.applicability",
+      "after": "price.6218a980-07b4-4bcd-8d25-ea2cd785782a.applicability"
+    },
+    {
+      "path": "/calculations/1/document/result/unallocated/missingFields/1",
+      "before": "price.9c3fe053-a343-496c-9ded-93b06e0a2d25.applicability",
+      "after": "price.07e44ac9-3386-44ea-a169-5f0939035dd7.applicability"
+    },
+    {
+      "path": "/calculations/1/document/resultHash",
+      "before": "e99ef3dd4acc9545020b2fc97586a6ecbca27ba5812dac34388d77ac59e59596",
+      "after": "eb24e92a03ed94b14e1703b92c9418cb2b26d54f712668b0f886a1d3dab611ef"
+    },
+    {
+      "path": "/calculations/1/document/scenario/tca/boundaryHash",
+      "before": "c34bc092cde843b83d785fd6f67b040438c8ba6ffc756e1c274dccfa2b15756c",
+      "after": "0269b10b76f6cbeaea36e14c386f6d47ef0ebde7e671235ff3bffea46d43f12b"
+    },
+    {
+      "path": "/calculations/1/document/scenario/tca/boundaryRevisionId",
+      "before": "e8724ddc-3282-4204-955d-9cc2e259b52b",
+      "after": "b81c080b-b443-4dad-b9c8-bc4bf335dc1f"
+    },
+    {
+      "path": "/calculations/1/document/scenario/tca/ledgerHash",
+      "before": "30373bb2e04001eed230f7aa50cc523206d3894cbed506538c999216df462329",
+      "after": "8e9aee0ed285427f9d12aff96635fa9d3b1f3a39b047529aa4926c88cbdb87b6"
+    },
+    {
+      "path": "/calculations/1/document/scenario/tca/ledgerRevisionId",
+      "before": "ba4be577-df80-46e9-933b-94fa777cd47b",
+      "after": "b4e2b616-d415-423e-9bd9-0f7462e09bf2"
+    },
+    {
+      "path": "/calculations/1/id",
+      "before": "93822bf8-b032-4fa2-a698-0efa8ea6043a",
+      "after": "57dd3d74-2b41-4424-99bd-efb1ac636b89"
+    },
+    {
+      "path": "/dataDir",
+      "before": "C:\\Users\\aquap\\AppData\\Local\\Temp\\j01-price\\.data\\evidence-cross\\45c6b145-29d6-40a7-b4b4-e0297189b228",
+      "after": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\evidence-cross\\64ea888d-39c3-4971-bb5d-5ccb1cd73a26"
+    },
+    {
+      "path": "/publicPriceResponse/contentHash",
+      "before": "2ab8883c93d4ffb79b1d1b2f454e3b567559fcb56c32e97424b621f434c272f4",
+      "after": "712df6f29385b264c1298569e3d0303fa41ba37fb0066d45d04d58cef162b45b"
+    },
+    {
+      "path": "/publicPriceResponse/observations/0/evidence/0/id",
+      "before": "4a41b550-3f86-4b82-a5b6-37cc3765b461",
+      "after": "32ba1d06-734f-453c-b7eb-1e57d08a7a7c"
+    },
+    {
+      "path": "/publicPriceResponse/observations/0/price/contentHash",
+      "before": "fc979f3b6327821afae30d293a01e4beefe60fcc505d7c4118708de54396a254",
+      "after": "5f20581620ba8480957b1be16c162648d5f8af2fb53dcca496ae785ee98b046c"
+    },
+    {
+      "path": "/publicPriceResponse/observations/0/price/evidenceIds/0",
+      "before": "4a41b550-3f86-4b82-a5b6-37cc3765b461",
+      "after": "32ba1d06-734f-453c-b7eb-1e57d08a7a7c"
+    },
+    {
+      "path": "/publicPriceResponse/observations/0/price/id",
+      "before": "16e6a417-99c9-4761-a44b-a7a5bb2fc5d0",
+      "after": "07e44ac9-3386-44ea-a169-5f0939035dd7"
+    },
+    {
+      "path": "/publicPriceResponse/observations/0/price/logicalKey",
+      "before": "openrouter:perceptron/perceptron-mk1.5:output_token:aggregator",
+      "after": "openrouter:fireworks/ember-1:output_token:aggregator"
+    },
+    {
+      "path": "/publicPriceResponse/observations/0/price/modelId",
+      "before": "perceptron/perceptron-mk1.5",
+      "after": "fireworks/ember-1"
+    },
+    {
+      "path": "/publicPriceResponse/observations/0/price/optionId",
+      "before": "openrouter:perceptron/perceptron-mk1.5",
+      "after": "openrouter:fireworks/ember-1"
+    },
+    {
+      "path": "/publicPriceResponse/observations/0/price/rate",
+      "before": "0.0000015",
+      "after": "0.000015"
+    },
+    {
+      "path": "/publicPriceResponse/observations/1/evidence/0/id",
+      "before": "4a41b550-3f86-4b82-a5b6-37cc3765b461",
+      "after": "32ba1d06-734f-453c-b7eb-1e57d08a7a7c"
+    },
+    {
+      "path": "/publicPriceResponse/observations/1/price/contentHash",
+      "before": "c9166770968e4107b68b683b3a1ecdba4be08b0cc42ebc3f546cc54e390e5dbe",
+      "after": "5207d9b6e537feded5aab807820867641b589577f8d024c86b144701e1ebc0c2"
+    },
+    {
+      "path": "/publicPriceResponse/observations/1/price/evidenceIds/0",
+      "before": "4a41b550-3f86-4b82-a5b6-37cc3765b461",
+      "after": "32ba1d06-734f-453c-b7eb-1e57d08a7a7c"
+    },
+    {
+      "path": "/publicPriceResponse/observations/1/price/id",
+      "before": "1886e180-7c32-4408-901f-79fb673dfef8",
+      "after": "6218a980-07b4-4bcd-8d25-ea2cd785782a"
+    },
+    {
+      "path": "/publicPriceResponse/observations/2/evidence/0/id",
+      "before": "4a41b550-3f86-4b82-a5b6-37cc3765b461",
+      "after": "32ba1d06-734f-453c-b7eb-1e57d08a7a7c"
+    },
+    {
+      "path": "/publicPriceResponse/observations/2/price/contentHash",
+      "before": "91cea7014a1b565018565494e1024d9ee849745626fbc6aed5cfa8998473f09d",
+      "after": "5bdc2ebd7d730ef5e42a98474214306361dd825421aaeea366f6676cdef50fd0"
+    },
+    {
+      "path": "/publicPriceResponse/observations/2/price/evidenceIds/0",
+      "before": "4a41b550-3f86-4b82-a5b6-37cc3765b461",
+      "after": "32ba1d06-734f-453c-b7eb-1e57d08a7a7c"
+    },
+    {
+      "path": "/publicPriceResponse/observations/2/price/id",
+      "before": "3082ba90-7ac1-4e13-8a26-f78b1e21158f",
+      "after": "686cd96e-5b1f-4fcb-b4ce-51ffc2779f07"
+    },
+    {
+      "path": "/publicPriceResponse/observations/3/evidence/0/id",
+      "before": "4a41b550-3f86-4b82-a5b6-37cc3765b461",
+      "after": "32ba1d06-734f-453c-b7eb-1e57d08a7a7c"
+    },
+    {
+      "path": "/publicPriceResponse/observations/3/price/contentHash",
+      "before": "4e0f925e2bfeb8ecb1d5825bb197f6d468955539d3373e99146b0cad8211e745",
+      "after": "5c0b57f57995f40f4bc929ff2c9e00566aac49a17747ddedafb5ea97299874ee"
+    },
+    {
+      "path": "/publicPriceResponse/observations/3/price/evidenceIds/0",
+      "before": "4a41b550-3f86-4b82-a5b6-37cc3765b461",
+      "after": "32ba1d06-734f-453c-b7eb-1e57d08a7a7c"
+    },
+    {
+      "path": "/publicPriceResponse/observations/3/price/id",
+      "before": "9c3fe053-a343-496c-9ded-93b06e0a2d25",
+      "after": "d9958c2f-e8a9-440b-a1de-0c8832e1617d"
+    },
+    {
+      "path": "/publicPriceResponse/observations/3/price/logicalKey",
+      "before": "openrouter:fireworks/ember-1:output_token:aggregator",
+      "after": "openrouter:perceptron/perceptron-mk1.5:output_token:aggregator"
+    },
+    {
+      "path": "/publicPriceResponse/observations/3/price/modelId",
+      "before": "fireworks/ember-1",
+      "after": "perceptron/perceptron-mk1.5"
+    },
+    {
+      "path": "/publicPriceResponse/observations/3/price/optionId",
+      "before": "openrouter:fireworks/ember-1",
+      "after": "openrouter:perceptron/perceptron-mk1.5"
+    },
+    {
+      "path": "/publicPriceResponse/observations/3/price/rate",
+      "before": "0.000015",
+      "after": "0.0000015"
+    },
+    {
+      "path": "/savedLedger/boundary/entityId",
+      "before": "bf9e2584-0762-4d84-8964-dfe74b195ae8",
+      "after": "50925535-765c-401e-aa33-e0dbf8617447"
+    },
+    {
+      "path": "/savedLedger/boundary/expectedInputs/0/key",
+      "before": "public_price:3082ba90-7ac1-4e13-8a26-f78b1e21158f",
+      "after": "public_price:686cd96e-5b1f-4fcb-b4ce-51ffc2779f07"
+    },
+    {
+      "path": "/savedLedger/boundary/expectedInputs/1/key",
+      "before": "public_price:16e6a417-99c9-4761-a44b-a7a5bb2fc5d0",
+      "after": "public_price:d9958c2f-e8a9-440b-a1de-0c8832e1617d"
+    },
+    {
+      "path": "/savedLedger/boundary/id",
+      "before": "64291ce1-7db0-4fd7-9455-6eb92d0a598a",
+      "after": "a925c8f2-c66c-4f59-b3ed-f9a45f2307aa"
+    },
+    {
+      "path": "/savedLedger/boundary/payloadHash",
+      "before": "9cba5103a65952a4d55bbee6c667f553e38ef69367c623c780146b6312c48be3",
+      "after": "5b5a3daefdac83cc03a19ad9e1a66e5553c1d247ccf04046211db39e3f9b4d13"
+    },
+    {
+      "path": "/savedLedger/ledgerId",
+      "before": "477f5fa5-fd77-4c23-943b-1dfc737c652e",
+      "after": "c5be050b-c222-4668-bd42-3481b3e31f13"
+    },
+    {
+      "path": "/savedLedger/revision/boundaryRevisionId",
+      "before": "64291ce1-7db0-4fd7-9455-6eb92d0a598a",
+      "after": "a925c8f2-c66c-4f59-b3ed-f9a45f2307aa"
+    },
+    {
+      "path": "/savedLedger/revision/entityId",
+      "before": "477f5fa5-fd77-4c23-943b-1dfc737c652e",
+      "after": "c5be050b-c222-4668-bd42-3481b3e31f13"
+    },
+    {
+      "path": "/savedLedger/revision/id",
+      "before": "a2f1eaa6-9bb0-46e4-b4d8-dc54067c3bd9",
+      "after": "1cc0d98b-580b-4737-b85d-b1d2a04c79af"
+    },
+    {
+      "path": "/savedLedger/revision/lines/0/boundaryRevisionId",
+      "before": "64291ce1-7db0-4fd7-9455-6eb92d0a598a",
+      "after": "a925c8f2-c66c-4f59-b3ed-f9a45f2307aa"
+    },
+    {
+      "path": "/savedLedger/revision/lines/0/economicEventId",
+      "before": "bd84a716-0e49-4032-9513-056271128e6b",
+      "after": "9369687b-daab-40eb-bc09-382a35308e49"
+    },
+    {
+      "path": "/savedLedger/revision/lines/0/entityId",
+      "before": "cfa990cb-f667-4cd0-8f1d-acd79200eb9c",
+      "after": "92c24f7e-46e2-4279-82be-d4d8f91ea5e7"
+    },
+    {
+      "path": "/savedLedger/revision/lines/0/evidence/0/applicabilityRevisionId",
+      "before": "9dd471d7-ecf2-43e8-b14e-c08dd7182720",
+      "after": "d6362feb-fb02-42e4-b347-c2fe3a5bf539"
+    },
+    {
+      "path": "/savedLedger/revision/lines/0/evidence/0/revisionId",
+      "before": "db887a3d-240d-4212-9940-267936ce091f",
+      "after": "aa18f459-25a1-4edb-b4d2-fa4b71f0a7cf"
+    },
+    {
+      "path": "/savedLedger/revision/lines/0/id",
+      "before": "2d2e18ac-230c-46aa-a60e-20d0c65a15dd",
+      "after": "c13f752b-7598-404d-afc8-a2a4434d03ac"
+    },
+    {
+      "path": "/savedLedger/revision/lines/0/originalAmount/missingFields/0",
+      "before": "price.3082ba90-7ac1-4e13-8a26-f78b1e21158f.applicability",
+      "after": "price.686cd96e-5b1f-4fcb-b4ce-51ffc2779f07.applicability"
+    },
+    {
+      "path": "/savedLedger/revision/lines/0/payloadHash",
+      "before": "c4ad24b9d572f8a87e1445c47feeec1bb5f4007e89c700347ba9f8acd685c9fd",
+      "after": "47365139386b51d04c6c5d2d1c2998432176ebc71203cf39206b144f42ac7c39"
+    },
+    {
+      "path": "/savedLedger/revision/lines/0/sourceLineKey",
+      "before": "public_price:3082ba90-7ac1-4e13-8a26-f78b1e21158f",
+      "after": "public_price:686cd96e-5b1f-4fcb-b4ce-51ffc2779f07"
+    },
+    {
+      "path": "/savedLedger/revision/lines/1/boundaryRevisionId",
+      "before": "64291ce1-7db0-4fd7-9455-6eb92d0a598a",
+      "after": "a925c8f2-c66c-4f59-b3ed-f9a45f2307aa"
+    },
+    {
+      "path": "/savedLedger/revision/lines/1/economicEventId",
+      "before": "2c96d29d-07f4-480a-b021-f58536ed7d35",
+      "after": "9846456e-6196-4a05-ab30-b274cb5d8610"
+    },
+    {
+      "path": "/savedLedger/revision/lines/1/entityId",
+      "before": "db90ac01-ed5d-4940-834a-2ac3c9cb4c5b",
+      "after": "c725b1bd-2237-4d1b-91de-3ffa56e97a9b"
+    },
+    {
+      "path": "/savedLedger/revision/lines/1/evidence/0/applicabilityRevisionId",
+      "before": "a3168b7d-4710-44f7-a92d-1fdad6808a91",
+      "after": "160eb0a9-d779-4958-969a-e5ffa6da5f54"
+    },
+    {
+      "path": "/savedLedger/revision/lines/1/evidence/0/revisionId",
+      "before": "899ae952-9d3a-418a-beb0-5b9e612eb3f4",
+      "after": "37fcf627-69ff-42d3-9019-3feba0f9a687"
+    },
+    {
+      "path": "/savedLedger/revision/lines/1/id",
+      "before": "e18b6ad0-6c6a-4c8e-90ed-7c542117790b",
+      "after": "555fe2fb-49d2-4ac8-8b48-a90c0463691e"
+    },
+    {
+      "path": "/savedLedger/revision/lines/1/originalAmount/missingFields/0",
+      "before": "price.16e6a417-99c9-4761-a44b-a7a5bb2fc5d0.applicability",
+      "after": "price.d9958c2f-e8a9-440b-a1de-0c8832e1617d.applicability"
+    },
+    {
+      "path": "/savedLedger/revision/lines/1/payloadHash",
+      "before": "42722b80adb0f514b40567e38c9e744badc7d982b46ff4e4ff49fb33643c5c79",
+      "after": "de193de8bbd56cd3c32e8f530756fb6e61e77011d3111e45368be994ae390d2c"
+    },
+    {
+      "path": "/savedLedger/revision/lines/1/sourceLineKey",
+      "before": "public_price:16e6a417-99c9-4761-a44b-a7a5bb2fc5d0",
+      "after": "public_price:d9958c2f-e8a9-440b-a1de-0c8832e1617d"
+    },
+    {
+      "path": "/savedLedger/revision/payloadHash",
+      "before": "b40159dcb64ea81ed496f9a4a1ebff63cfd23563136a91d00dfce4a19ba53914",
+      "after": "1cdc0a73a7d8ff3777404ded4958e9abad76a755e80bd9a3ee8d1cf2a65be227"
+    }
+  ],
+  "comparisonNote": "Array comparisons retain exact executed ordering; reordered items appear as leaf changes, not a claim of changed economic values."
+}

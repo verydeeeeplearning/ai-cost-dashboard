@@ -27,6 +27,7 @@ import { DrizzleEnterpriseInvestmentPlanRepository } from './repositories/enterp
 import { DrizzleTcaEvaluationRepository } from './repositories/tca-evaluation-repository'
 import { DrizzleDecisionTargetReader } from './repositories/decision-target-reader'
 import { DrizzleSupportChargeRepository } from './repositories/support-charge-repository'
+import { classifyDatabaseError } from './errors'
 
 /** 호출자가 연 transaction에 포트를 결합한다. 이 함수는 새 transaction을 열지 않는다. */
 export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadPorts {
@@ -195,22 +196,43 @@ export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
   constructor(private readonly database: PlatformDatabase) {}
 
   readSnapshot<T>(work: (tx: EnterpriseReadPorts) => Promise<T>): Promise<T> {
-    return this.database.transaction(async (transaction) => {
-      const db = transaction as unknown as PlatformDatabase
-      await db.execute(sql`set transaction isolation level repeatable read read only`)
-      return work(createEnterpriseReadPorts(db))
-    })
+    return this.retryTransaction(() =>
+      this.database.transaction(async (transaction) => {
+        const db = transaction as unknown as PlatformDatabase
+        await db.execute(sql`set transaction isolation level repeatable read read only`)
+        return work(createEnterpriseReadPorts(db))
+      }),
+    )
   }
 
   writeSnapshot<T>(work: (tx: EnterpriseTransactionalPorts) => Promise<T>): Promise<T> {
-    return this.database.transaction(async (transaction) => {
-      const db = transaction as unknown as PlatformDatabase
-      await db.execute(sql`set transaction isolation level repeatable read read write`)
-      return work(createEnterpriseTransactionalPorts(db))
-    })
+    return this.retryTransaction(() =>
+      this.database.transaction(async (transaction) => {
+        const db = transaction as unknown as PlatformDatabase
+        await db.execute(sql`set transaction isolation level repeatable read read write`)
+        return work(createEnterpriseTransactionalPorts(db))
+      }),
+    )
   }
 
   run<T>(work: (tx: EnterpriseTransactionalPorts) => Promise<T>): Promise<T> {
     return this.writeSnapshot(work)
+  }
+
+  /** rollback이 끝난 뒤 전체 callback을 새 snapshot에서 최대 3회 실행한다. */
+  private async retryTransaction<T>(work: () => Promise<T>): Promise<T> {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await work()
+      } catch (error) {
+        const failure = classifyDatabaseError(error)
+        if (
+          attempt >= 2 ||
+          failure.kind !== 'retryable_conflict' ||
+          !['40001', '40P01'].includes(failure.code)
+        )
+          throw error
+      }
+    }
   }
 }

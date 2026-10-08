@@ -1,0 +1,48 @@
+{
+  "nativeRed": {
+    "files": 1,
+    "tests": 8,
+    "passed": 3,
+    "failed": 5,
+    "success": false
+  },
+  "nativeGreen": {
+    "files": 1,
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "success": true
+  },
+  "nativeCommand": "$env:ENTERPRISE_COMMON_RETRY_TEST_PORT='5593'; pnpm exec vitest run test/integration/db/enterprise/common-transaction-retry.test.ts --reporter=default --reporter=json --outputFile=.data/common-transaction-retry/green-results.json",
+  "related": {
+    "files": 7,
+    "tests": 35,
+    "passed": 35,
+    "failed": 0,
+    "success": true
+  },
+  "relatedCommand": "pnpm exec vitest run test/integration/db/enterprise/unit-of-work.test.ts test/integration/db/enterprise/unit-of-work-extensions.test.ts test/unit/application/platform/idempotency.test.ts test/integration/http/enterprise-next-route-entry.test.ts test/integration/http/enterprise-evidence-retention-entry.test.ts test/integration/http/enterprise-portfolio-state-entry.test.ts test/integration/http/customer-review-production.test.ts --reporter=default --reporter=json --outputFile=.data/common-transaction-retry/regression-02-results.json",
+  "lint": {
+    "command": "pnpm exec eslint src/infrastructure/db/enterprise-unit-of-work.ts test/integration/db/enterprise/common-transaction-retry.test.ts --max-warnings 0",
+    "exit": 0
+  },
+  "format": {
+    "command": "pnpm exec prettier --check src/infrastructure/db/enterprise-unit-of-work.ts test/integration/db/enterprise/common-transaction-retry.test.ts",
+    "exit": 0
+  },
+  "architecture": {
+    "command": "pnpm lint:arch",
+    "exit": 0,
+    "modules": 1666,
+    "dependencies": 8601
+  },
+  "typecheck": {
+    "command": "pnpm typecheck",
+    "exit": 2,
+    "state": "BLOCKED by UI-owned preparation negative fixture TS2345; no errors in the two root-owned files"
+  },
+  "earlyCommands": "typecheck.log and regression.log have no completion/exit artifact because the execution sessions disappeared and their processes were no longer running. They are INTERRUPTED, not PASS. Final -02 commands completed with explicit exits.",
+  "scope": "actual PostgreSQL16.15 dedicated localhost5593/acdb_common_retry; synthetic demo input; actual migrations0000~0044/153tables; independent backend PIDs98/99 for real membership race; injected native SQLSTATE cases are separately labeled",
+  "container": "own exact ID41eb8a35d3344e5cc2decc0d349c89c49b25772c807ebcf123a15858397debbd gracefully stopped; data/container preserved; no other process or DB modified",
+  "otherUows": "J08 and review-export have their own existing retry adapters; operations/workload/observations/legacy platform UoWs were not changed or declared covered"
+}

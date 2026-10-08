@@ -1,0 +1,59 @@
+{
+  "transport": "actual native PostgreSQL / production DrizzleEnterpriseUnitOfWork",
+  "mode": "demo synthetic; no live customer",
+  "findings": [
+    {
+      "scenario": "injected 40001",
+      "attempts": 2,
+      "counts": {
+        "services": 1,
+        "revisions": 1,
+        "audits": 1,
+        "name": "합성 변경 142bf44d-7c24-4c77-8d49-f7c349503e07"
+      },
+      "realConflict": false
+    },
+    {
+      "scenario": "injected 40P01",
+      "attempts": 2,
+      "counts": {
+        "services": 1,
+        "revisions": 1,
+        "audits": 1,
+        "name": "합성 변경 7affa910-3268-46bf-844c-ae4de3ac8380"
+      },
+      "realConflict": false
+    },
+    {
+      "scenario": "retry exhaustion",
+      "attempts": 3,
+      "counts": {
+        "services": 0,
+        "revisions": 0,
+        "audits": 0,
+        "name": "재시도 시험 전 1c1bf8a8-f5d6-4cde-abaa-58b8cf97f18f"
+      }
+    },
+    {
+      "scenario": "independent membership revoke",
+      "pids": [
+        98,
+        99
+      ],
+      "attempts": 2,
+      "actualDriverErrors": [
+        {
+          "kind": "retryable_conflict",
+          "code": "40001"
+        }
+      ],
+      "counts": {
+        "services": 0,
+        "revisions": 0,
+        "audits": 0,
+        "name": "재시도 시험 전 a2425712-437b-4da2-a640-336271023da1"
+      },
+      "realConflict": true
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ??|db| test/integration/db/enterprise/common-transaction-retry.test.ts (8 tests | 5 failed) 2549ms
+   ??怨듯넻 production UoW??PostgreSQL ?꾩껜 callback ?ъ떆??(8)
+     횞 40001 ???꾩껜 ?묒뾽? ??transaction?먯꽌 1?뚮쭔 ??λ맂??48ms
+     횞 40P01 ???꾩껜 ?묒뾽? ??transaction?먯꽌 1?뚮쭔 ??λ맂??13ms
+     횞 40001??怨꾩냽?섎㈃ 3????醫낅즺?섍퀬 ?낅Т쨌媛먯궗쨌head??紐⑤몢 rollback?쒕떎 15ms
+     ??integrity ?ㅽ뙣???ъ떆?꾪븯吏 ?딅뒗??17ms
+     ??business ?ㅽ뙣???ъ떆?꾪븯吏 ?딅뒗??13ms
+     ??application_code ?ㅽ뙣???ъ떆?꾪븯吏 ?딅뒗??15ms
+     횞 read-only snapshot??吏??SQLSTATE???쒗븯????snapshot?쇰줈 ?ъ떆?꾪븳??6ms
+     횞 ?낅┰ PID??硫ㅻ쾭???뚯닔 ???ㅼ젣40001???ъ떆?꾪븯硫??꾩옱404媛 ?섍퀬 誘몄빱諛??낅Т瑜??④린吏 ?딅뒗??21ms
+
+??렞??렞??렞??Failed Tests 5 ??렞??렞??렞??
+ FAIL  |db| test/integration/db/enterprise/common-transaction-retry.test.ts > 怨듯넻 production UoW??PostgreSQL ?꾩껜 callback ?ъ떆??> 40001 ???꾩껜 ?묒뾽? ??transaction?먯꽌 1?뚮쭔 ??λ맂?? FAIL  |db| test/integration/db/enterprise/common-transaction-retry.test.ts > 怨듯넻 production UoW??PostgreSQL ?꾩껜 callback ?ъ떆??> 40P01 ???꾩껜 ?묒뾽? ??transaction?먯꽌 1?뚮쭔 ??λ맂??error: synthetic retry fault
+ ??node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/client.js:694:17
+ ??test/integration/db/enterprise/common-transaction-retry.test.ts:189:29
+    187|         attempts++
+    188|         const revision = await stored(tx)
+    189|         if (attempts === 1) await fail(code)
+       |                             ^
+    190|         return revision
+    191|       })
+ ??NodePgSession.transaction node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/node-postgres/session.ts:259:19
+ ??test/integration/db/enterprise/common-transaction-retry.test.ts:186:21
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/5]??
+ FAIL  |db| test/integration/db/enterprise/common-transaction-retry.test.ts > 怨듯넻 production UoW??PostgreSQL ?꾩껜 callback ?ъ떆??> 40001??怨꾩냽?섎㈃ 3????醫낅즺?섍퀬 ?낅Т쨌媛먯궗쨌head??紐⑤몢 rollback?쒕떎
+AssertionError: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ??test/integration/db/enterprise/common-transaction-retry.test.ts:219:22
+    217|     }
+    218|     expect(classifyDatabaseError(thrown)).toEqual({ kind: 'retryable_c??    219|     expect(attempts).toBe(3)
+       |                      ^
+    220|     expect(await counts()).toEqual({ services: 0, revisions: 0, audits??    221|     findings.push({ scenario: 'retry exhaustion', attempts, counts: aw??
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[2/5]??
+ FAIL  |db| test/integration/db/enterprise/common-transaction-retry.test.ts > 怨듯넻 production UoW??PostgreSQL ?꾩껜 callback ?ъ떆??> read-only snapshot??吏??SQLSTATE???쒗븯????snapshot?쇰줈 ?ъ떆?꾪븳??error: synthetic retry fault
+ ??node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/client.js:694:17
+ ??test/integration/db/enterprise/common-transaction-retry.test.ts:246:29
+    244|       async (tx) => {
+    245|         attempts++
+    246|         if (attempts === 1) await fail('40001')
+       |                             ^
+    247|         return tx.services.list(scope, { limit: 10 })
+    248|       },
+ ??NodePgSession.transaction node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/node-postgres/session.ts:259:19
+ ??test/integration/db/enterprise/common-transaction-retry.test.ts:243:19
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[3/5]??
+ FAIL  |db| test/integration/db/enterprise/common-transaction-retry.test.ts > 怨듯넻 production UoW??PostgreSQL ?꾩껜 callback ?ъ떆??> ?낅┰ PID??硫ㅻ쾭???뚯닔 ???ㅼ젣40001???ъ떆?꾪븯硫??꾩옱404媛 ?섍퀬 誘몄빱諛??낅Т瑜??④린吏 ?딅뒗??AssertionError: expected Error: Failed query: 
+      select roles ??{ ??2) } to match object { code: 'NOT_FOUND' }
+(21 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "NOT_FOUND",
++ DrizzleQueryError {
++   "message": "Failed query: 
++       select roles from memberships where organization_id = $1
++         and user_id = $2 and status = 'active' for update
++     
++ params: 00000000-0000-4000-8000-000000000201,00000000-0000-4000-8000-000000000101",
++   "cause": error {
++     "message": "could not serialize access due to concurrent update",
++     "length": 114,
++     "name": "error",
++     "severity": "ERROR",
++     "code": "40001",
++     "detail": undefined,
++     "hint": undefined,
++     "position": undefined,
++     "internalPosition": undefined,
++     "internalQuery": undefined,
++     "where": undefined,
++     "schema": undefined,
++     "table": undefined,
++     "column": undefined,
++     "dataType": undefined,
++     "constraint": undefined,
++     "file": "nodeLockRows.c",
++     "line": "226",
++     "routine": "ExecLockRows",
++   },
++   "query": "
++       select roles from memberships where organization_id = $1
++         and user_id = $2 and status = 'active' for update
++     ",
++   "params": [
++     "00000000-0000-4000-8000-000000000201",
++     "00000000-0000-4000-8000-000000000101",
++   ],
+  }
+
+ ??test/integration/db/enterprise/common-transaction-retry.test.ts:289:8
+    287|           }
+    288|         }),
+    289|       ).rejects.toMatchObject({ code: 'NOT_FOUND' })
+       |        ^
+    290|       expect(attempts).toBe(2)
+    291|       expect(errors).toContainEqual({ kind: 'retryable_conflict', code??
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[4/5]??
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  03:16:40
+   Duration  6.22s (tests 44%, transform 39%, import 16%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/common-transaction-retry/red-results.json

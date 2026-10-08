@@ -1,0 +1,20 @@
+??Next.js 16.3.6 (webpack)
+??Running next.config.ts took 51ms
+
+  Creating an optimized production build ...
+??Compiled successfully in 51s
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next-platform/integration-customer-review-proof/types/**/*.ts'
+  	- include was updated to add '.next-platform/integration-customer-review-proof/dev/types/**/*.ts'
+
+test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts(81,39): error TS2345: Argument of type '{ preparation: { internalValues: { acceptedOutcomes: string; }; id: string; revisionId: string; dataMode: "customer"; status: "connection_deferred"; customerConnection: "CUSTOMER-01~03"; ... 4 more ...; syntheticDependency: false; }; ... 4 more ...; commandKey: string; }' is not assignable to parameter of type 'CustomerReviewPreparationRecord'.
+  The types of 'preparation.internalValues' are incompatible between these types.
+    Type '{ acceptedOutcomes: string; }' is not assignable to type 'Readonly<Record<string, never>>'.
+      Property 'acceptedOutcomes' is incompatible with index signature.
+        Type 'string' is not assignable to type 'never'.
+Failed to type check.
+
