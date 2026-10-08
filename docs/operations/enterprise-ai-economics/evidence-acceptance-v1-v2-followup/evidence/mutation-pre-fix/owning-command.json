@@ -1,0 +1,18 @@
+{
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance",
+  "command": [
+    "pnpm",
+    "test",
+    "--project",
+    "db",
+    "test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts",
+    "--maxWorkers",
+    "1",
+    "--reporter",
+    "verbose",
+    "--reporter",
+    "json",
+    "--outputFile.json",
+    ".data/evidence-mutation-full-oracle/logs/owning-result.json"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "fixed-evidence-isolation",
+  "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+  "mock": "synthetic organization, identity, raw text and quantity",
+  "observed": {
+    "positive": 200,
+    "foreign": 404,
+    "missing": 404,
+    "wrongMode": 404,
+    "role": 403,
+    "anonymous": 401
+  }
+}

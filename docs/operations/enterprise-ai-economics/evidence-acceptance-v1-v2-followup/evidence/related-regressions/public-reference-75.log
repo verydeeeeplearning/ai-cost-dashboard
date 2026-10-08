@@ -1,0 +1,84 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 결정 질문 값(budget)이 있는 기존 공유 문자열을 오류 없이 읽고, 질문 값은 결과와 새 문자열에 남기지 않는다 17ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 결정 질문 값(deployment_mix)이 있는 기존 공유 문자열을 오류 없이 읽고, 질문 값은 결과와 새 문자열에 남기지 않는다 3ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 결정 질문 값(savings)이 있는 기존 공유 문자열을 오류 없이 읽고, 질문 값은 결과와 새 문자열에 남기지 않는다 2ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 시나리오 입력, 조합 선택, 보기 상태를 URL에 넣을 수 있는 문자열로 왕복 복원한다 3ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 한글과 측정 처리량 출처를 포함한 상태를 복원한다 3ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 보기 상태가 없는 공유 상태도 복원한다 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 예산을 포함한 상태를 왕복 복원한다 2ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 업무별 수요 가정을 포함한 상태를 왕복 복원한다 2ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 응답 속도 목표와 처리량 곡선을 포함한 상태를 왕복 복원한다 3ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 처리량 곡선의 측정점에 정의되지 않은 항목이 있으면 SHARE_STATE_INVALID로 거부한다 3ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 정의되지 않은 수요 가정 항목은 SHARE_STATE_INVALID로 거부한다 2ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 시나리오 버전 1로 만든 공유 링크는 전사 도입 계획 업무 묶음의 버전 3으로 변환해 복원한다 2ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 시나리오 버전 2로 만든 공유 링크는 전사 도입 계획 업무 묶음의 버전 3으로 변환해 복원한다 2ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 업무별 사용자 수를 입력한 시나리오를 복원한다 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 업무 묶음이 없는 버전 3 시나리오는 SHARE_STATE_INVALID로 거부한다 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 정의되지 않은 예산 입력 방식은 SHARE_STATE_INVALID로 거부한다 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 버전이 다르면 SHARE_STATE_VERSION_MISMATCH로 거부한다: 공유 상태 버전 2ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 버전이 다르면 SHARE_STATE_VERSION_MISMATCH로 거부한다: 시나리오 버전 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: 빈 문자열 0ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: base64url이 아닌 문자 0ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: JSON이 아닌 내용 0ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: UTF-8이 아닌 바이트 0ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: 객체가 아닌 JSON 0ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: 버전이 없는 객체 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: 필수 필드 누락 0ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: 정의되지 않은 보기 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: 정의되지 않은 속성 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: 프로토타입 속성 이름의 키 0ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: 너무 긴 문자열 0ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 형식 오류에는 필드 경로를 포함한다 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec > 다시 해석할 수 없는 상태는 공유 문자열로 만들지 않고 SHARE_STATE_INVALID로 거부한다 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 형식 4 > 하드웨어 대안을 포함한 형식 4 시나리오를 왕복 복원한다 4ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 형식 4 > 공유 문자열이 길이 한도를 넘으면, 해석할 수 없는 주소를 만들지 않고 SHARE_STATE_TOO_LONG으로 거부한다 4ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 표시 통화 > 표시 통화와 사용자 입력 환율을 포함한 상태를 왕복 복원한다 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 표시 통화 > 표시 통화 형식 오류는 SHARE_STATE_INVALID로 거부한다: 통화 코드 형식이 아닌 표시 통화 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 표시 통화 > 표시 통화 형식 오류는 SHARE_STATE_INVALID로 거부한다: 문자열이 아닌 환율 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 실험 설정 > 최적화 실험 설정을 포함한 상태를 왕복 복원한다 4ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 실험 설정 > 실험 설정의 형식 오류는 SHARE_STATE_INVALID로 거부한다: 정의되지 않은 실험 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 실험 설정 > 실험 설정의 형식 오류는 SHARE_STATE_INVALID로 거부한다: 실험에 정의되지 않은 항목 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 실험 설정 > 실험 설정의 형식 오류는 SHARE_STATE_INVALID로 거부한다: 정의되지 않은 단가 조건 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 실험 설정 > 실험 설정의 형식 오류는 SHARE_STATE_INVALID로 거부한다: ID 형식이 아닌 업무 1ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts > UrlShareStateCodec 실험 설정 > 실험 설정의 형식 오류는 SHARE_STATE_INVALID로 거부한다: 켜짐 여부가 없는 실험 2ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 견적 방식이 없으면 성능 참조도 채택하지 않는다: null 7ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 견적 방식이 없으면 성능 참조도 채택하지 않는다: outside 2ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 부분 초안의 동일 모델 근거는 교체하고 기준이나 완전 입력을 만들지 않는다 5ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 성능 채택 명령은 모델·가격·선택을 유지하고 검증한 참조만 입력에 기록한다 13ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 현재 포인터가 달라져도 같은 지정 근거의 문서와 공개 주소 복원은 같다 105ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 저장 근거의 잘못된 점수와 중복은 읽기 경계에서 거부한다: negative 55ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 저장 근거의 잘못된 점수와 중복은 읽기 경계에서 거부한다: interval 24ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 저장 근거의 잘못된 점수와 중복은 읽기 경계에서 거부한다: duplicate 28ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 이전에 발급한 링크도 현재 저장 참조가 내부 자료이면 조회와 파일을 거부한다: 계약 110ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 저장 근거의 잘못된 점수와 중복은 읽기 경계에서 거부한다: current 18ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 성능 근거만 채택하면 금액은 같고 지정 스냅숏과 지표를 결과 2에 보존한다 42ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 다른 내용과 미보존 근거는 조용히 대체하지 않고 거부한다: hash 2ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 다른 내용과 미보존 근거는 조용히 대체하지 않고 거부한다: model 1ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 다른 내용과 미보존 근거는 조용히 대체하지 않고 거부한다: revision 1ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 다른 내용과 미보존 근거는 조용히 대체하지 않고 거부한다: metric 1ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 다른 내용과 미보존 근거는 조용히 대체하지 않고 거부한다: withdrawal 1ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 다른 내용과 미보존 근거는 조용히 대체하지 않고 거부한다: legacy 1ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 조직 근거는 같은 조직 문맥에서만 계산하고 공개 주소 생성과 복원에서는 거부한다 8ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts > 고정 모델 성능 근거 > 같은 의존 객체라도 조직을 바꾸면 계산과 저장에 새 문맥을 사용한다 2ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 이전에 발급한 링크도 현재 저장 참조가 내부 자료이면 조회와 파일을 거부한다: 조직 환율 35ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 이전에 발급한 링크도 현재 저장 참조가 내부 자료이면 조회와 파일을 거부한다: 미확인 성능 26ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 발급 응답에만 원문과 주소가 있고, 저장소에는 해시만 있다 25ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 조직 계약 가격을 포함한 개정본은 공개 링크를 발급하지 않는다(D9) 17ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 조직 수동 환율 기준을 선택한 개정본은 공개 링크를 발급하지 않는다 17ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 안내 확인이 없으면, 발급하지 않는다 28ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 활성 링크 한도 20개를 넘으면, 발급하지 않는다 30ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 더 최근의 실패 실행이 있어도, 최신 완료 실행을 공개한다 27ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > admin의 폐기 감사는 관리자 여부 true를 기록하고, 재폐기는 감사 기록을 추가하지 않는다 26ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > editor의 폐기 감사는 관리자 여부 false를 기록하고, 재폐기는 감사 기록을 추가하지 않는다 34ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 공개 조회의 키 목록은 공개 계약과 같고, 조직·작성자·개정 ID가 없다 35ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 형식 오류와 없는 토큰은 같은 공개 오류다 33ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 실패 실행이나 실행 기록이 없으면, 입력은 읽을 수 있지만 파일을 내보내지 않는다 35ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts > 공개 링크 유스케이스 U48~U53 > 조직 전용 기준정보는 공개 링크로 발급하지 않는다 35ms
+
+ Test Files  3 passed (3)
+      Tests  75 passed (75)
+   Start at  12:31:09
+   Duration  2.44s (transform 59%, import 22%, tests 19%, worker 1%)
+

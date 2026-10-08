@@ -1,0 +1,1932 @@
+{
+  "schemaVersion": 1,
+  "task": "P01-P06 full oracle independent acceptance follow-up",
+  "baseline": {
+    "head": "6ce5a8d612d54b3ffd58130df6550f7328a1b3ac",
+    "branch": "codex/windows-enterprise-evidence-acceptance",
+    "worktree": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance"
+  },
+  "scopeReconciliation": {
+    "currentScope": "docs/plans/enterprise-ai-economics/05-current-delivery-scope.md",
+    "result": "현재 공개/합성 검증 대상; 실제 고객 API/파일 수입/운영 승인 연결만 CUSTOMER-01~05 보류. 합성 제품 경로 반례는 면제하지 않음.",
+    "originalAcceptanceTextMatchesMap": [
+      {
+        "criterionId": "P01",
+        "match": true
+      },
+      {
+        "criterionId": "P02",
+        "match": true
+      },
+      {
+        "criterionId": "P03",
+        "match": true
+      },
+      {
+        "criterionId": "P04",
+        "match": true
+      },
+      {
+        "criterionId": "P05",
+        "match": true
+      },
+      {
+        "criterionId": "P06",
+        "match": true
+      }
+    ]
+  },
+  "summary": {
+    "PASS": 0,
+    "PARTIAL": 4,
+    "FAIL": 2,
+    "UNRUN": 0,
+    "owningTests": {
+      "passed": 6,
+      "failed": 2,
+      "total": 8,
+      "exitCode": 1,
+      "durationSeconds": 13.26,
+      "startTimeLocal": "12:18:26",
+      "version": "vitest/5.0.2"
+    }
+  },
+  "evidenceClassification": {
+    "runtime": "actual product domain/application/UoW/Drizzle repositories and isolated PGlite",
+    "network": "none",
+    "publicData": "unchanged fixed gpu-prices/2026-10.json; actual entries used",
+    "syntheticData": "customer-shaped scope; 46720 GPU-hour workload; support quotes; calculator fixture",
+    "mocks": "synthetic fixture inputs; no mocked repository/domain function",
+    "customerValidation": "NOT performed; CUSTOMER deferral is separate",
+    "httpBrowser": "UNRUN",
+    "pricesNotReplaced": true
+  },
+  "criteria": [
+    {
+      "id": "P01",
+      "status": "PARTIAL",
+      "expected": "공급자·지역·SKU가 다른 3개 상품 → 서로 다른 대안 ID 3개와 독립적으로 연결한 가격 개정 ID",
+      "actual": {
+        "alternativeCount": 3,
+        "distinctAlternativeIds": 3,
+        "roundTripEqual": true,
+        "providerOfferingTables": [],
+        "priceRevisionIds": "absent",
+        "providerOfferingRevisionId": "absent",
+        "sharedCatalogRevisionId": "gpu-prices-2026-10"
+      },
+      "path": [
+        "EnterpriseDecisions.create/read",
+        "actual enterprise alternative and case revisions",
+        "information_schema.tables"
+      ],
+      "remaining": "ProviderOfferingRevision and independently bound price revisions have no product model or persistence path; identity hints only generic assumptions.",
+      "testKind": "actual DB gap probe; test PASS does not mean criterion PASS"
+    },
+    {
+      "id": "P02",
+      "status": "PARTIAL",
+      "expected": {
+        "assessmentApplicability": "unknown",
+        "technicalMeasurementApplicability": "exact",
+        "changeIsolation": true,
+        "separatePersistedStates": true
+      },
+      "actual": {
+        "targetTypes": [
+          "catalog_reference",
+          "business_service",
+          "commercial_contract",
+          "resource_pool"
+        ],
+        "providerOfferingTarget": false,
+        "strictSchemaExtraStatesRejected": true,
+        "issue": "unrecognized_keys: assessmentApplicability, technicalMeasurementApplicability"
+      },
+      "path": [
+        "actual pg_constraint ck_evidence_applicability_target",
+        "alternativeRevisionSchema.safeParse"
+      ],
+      "remaining": "No provider-offering applicability target or independent assessment/measurement typed states; independent state transition oracle UNRUN.",
+      "testKind": "actual DB and product schema gap probe"
+    },
+    {
+      "id": "P03",
+      "status": "PARTIAL",
+      "expected": {
+        "providerAssessmentStatus": "unknown",
+        "grade": null,
+        "assessmentScore": null,
+        "automaticWorstRank": false
+      },
+      "actual": {
+        "gradeField": "absent",
+        "assessmentScoreField": "absent",
+        "rankField": "absent",
+        "providerAssessmentField": "absent",
+        "assessmentStatusField": "absent",
+        "qualityRatio": null
+      },
+      "path": ["EnterpriseDecisions.create/preview", "evaluateDecision/evaluateDecisionCase"],
+      "remaining": "No explicit provider assessment unknown state or provider assessment/ranking path; missing grade/rank alone does not fulfill full criterion.",
+      "testKind": "actual application and DB gap probe"
+    },
+    {
+      "id": "P04",
+      "status": "FAIL",
+      "expected": {
+        "secondAlternativeFullTca": false,
+        "totalRankingBeforeCommonSupportScope": false
+      },
+      "actual": {
+        "firstCost": "99440000 KRW",
+        "secondCost": "124972000 KRW",
+        "costCoverage": "full_tca",
+        "supportPlans": ["business-hours-support included", "24x7-support included"],
+        "includedServicesDiffer": true,
+        "comparability": "assumed",
+        "differences": [],
+        "secondAlternativeFullTca": true,
+        "secondAlternativeDirectCostComparison": true
+      },
+      "positiveControl": {
+        "sameSupportFullTca": [true, true],
+        "status": "PASS"
+      },
+      "redAssertion": {
+        "file": "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+        "line": 120,
+        "expected": false,
+        "actual": true,
+        "exitCode": 1,
+        "secondaryDirectCostAssertionReached": false
+      },
+      "source": [
+        {
+          "file": "src/domain/enterprise/decision-evaluation.ts",
+          "line": 89,
+          "issue": "comparison checks period/currency/definitions/costCoverage, but no supportPlan/includedServiceIds"
+        },
+        {
+          "file": "src/domain/enterprise/decision-evaluation.ts",
+          "line": 285,
+          "issue": "fullTca derives generic completeness/comparability"
+        }
+      ],
+      "path": [
+        "actual evaluateDecision application function",
+        "actual evaluateDecisionCase domain"
+      ],
+      "remaining": "No dedicated provider offering/support typed model, actual ranking generator or HTTP/UI checked. Proven failure is complete-cost comparison eligibility gate, not an observed generated rank.",
+      "testKind": "actual application/domain RED; synthetic full_tca typed AlternativeRevision support assumptions"
+    },
+    {
+      "id": "P05",
+      "status": "FAIL",
+      "expected": {
+        "allowedStatus": "hypothesis",
+        "rejectQuotePromotion": true,
+        "rejectExecutedPromotion": true
+      },
+      "actual": {
+        "savedStatus": "quote",
+        "readStatus": "quote",
+        "dataMode": "customer",
+        "evidenceScope": "public",
+        "evidenceDataType": "synthetic_fixture",
+        "executedAt": null,
+        "paymentEvents": [],
+        "calculatorCost": "99440 USD (source scenario only)"
+      },
+      "positiveControl": {
+        "hypothesisSave": "PASS",
+        "executedRejected": "PASS",
+        "contractRevisionCountDelta": 1,
+        "cashEventCount": 0
+      },
+      "redAssertion": {
+        "file": "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+        "line": 167,
+        "expected": "hypothesis",
+        "actual": "quote",
+        "exitCode": 1
+      },
+      "source": [
+        {
+          "file": "src/domain/enterprise/commercial-contract.ts",
+          "line": 38,
+          "issue": "quote accepted without quote-specific evidence requirement"
+        },
+        {
+          "file": "src/domain/enterprise/commercial-contract.ts",
+          "line": 47,
+          "issue": "organization contract evidence requirement only executed"
+        },
+        {
+          "file": "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+          "line": 63,
+          "issue": "public-only quote avoids organization evidence branch"
+        },
+        {
+          "file": "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+          "line": 130,
+          "issue": "returns empty binding list for public-only quote"
+        }
+      ],
+      "path": [
+        "EnterpriseInvestments.reviseContract/read",
+        "actual UoW and capability checks",
+        "assertCommercialContractRevision",
+        "DrizzleEnterpriseCommercialContractRepository",
+        "actual isolated PGlite revisions/read"
+      ],
+      "remaining": "Synthetic calculator fixture only; no actual calculator import/customer API. Contract amount/payment persistence not asserted; demonstrated state promotion gate failure.",
+      "testKind": "actual application/domain/repository/DB RED; local customer-shaped synthetic input"
+    },
+    {
+      "id": "P06",
+      "status": "PARTIAL",
+      "expected": {
+        "assessmentUpdatePreservesOldPriceAmountHashes": true,
+        "newAssessmentPinsNewEvidence": true,
+        "oldApprovalPreserved": true
+      },
+      "actual": {
+        "previewFreezeSelectReadEvaluation": "PASS",
+        "fixedDocumentRoundTripEqual": true,
+        "manifestOperationalAssessmentRevisionIds": "absent",
+        "manifestPriceRevisionIds": "absent",
+        "approvalStatus": "absent"
+      },
+      "path": [
+        "EnterpriseDecisions.create/preview/freeze/record/readEvaluation",
+        "actual DB case/alternative/evaluation/decision-record"
+      ],
+      "remaining": "OperationalAssessmentRevision update/new evaluation pinning model absent; selection is not approval. Editorial-update price/amount/hash preservation and old approval oracle UNRUN.",
+      "testKind": "actual application/DB gap probe"
+    }
+  ],
+  "verification": {
+    "owningTest": {
+      "command": "pnpm exec vitest run --project db test/integration/db/enterprise/evidence-provider-full-oracle.test.ts --reporter verbose",
+      "wrapper": "2>&1 | Tee-Object -FilePath .data/evidence-acceptance-v1-v2-followup/provider/owning-test-red.log; exit $LASTEXITCODE",
+      "status": "FAIL",
+      "exitCode": 1,
+      "log": ".data/evidence-acceptance-v1-v2-followup/provider/owning-test-red.log"
+    },
+    "scopedLint": {
+      "command": "pnpm exec eslint test/support/enterprise-evidence-provider-full-oracle.ts test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": ".data/evidence-acceptance-v1-v2-followup/provider/scoped-eslint-receipt.json"
+    },
+    "scopedFormat": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "pnpm exec prettier --check --ignore-path .gitignore test/support/enterprise-evidence-provider-full-oracle.ts test/integration/db/enterprise/evidence-provider-full-oracle.test.ts docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2-followup/provider-findings.md docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2-followup/provider-findings.json",
+      "log": ".data/evidence-acceptance-v1-v2-followup/provider/scoped-prettier.log",
+      "includeAuthoredMarkdown": "Explicit .gitignore avoids repository .prettierignore *.md rule for the new owned report only."
+    },
+    "typecheck": {
+      "owner": "root",
+      "status": "PENDING_PARENT"
+    },
+    "architecture": {
+      "owner": "root",
+      "status": "PENDING_PARENT"
+    }
+  },
+  "limitations": [
+    "No generated provider ranking route: P04 RED concerns eligibility gate.",
+    "No provider offering/independent price revision model.",
+    "No independent operational-assessment applicability/update model.",
+    "No provider approval path verified.",
+    "Public154 benchmark remains unchanged and validated by existing V2 artifacts; not substituted or newly revalidated here.",
+    "Generic manually supplied customer-shaped alternatives return syntheticDependency=false despite explicit synthetic workload text; report still classifies them synthetic inputs."
+  ],
+  "sourceFiles": [
+    "src/domain/enterprise/alternative.ts",
+    "src/domain/enterprise/decision-evaluation.ts",
+    "src/domain/enterprise/commercial-contract.ts",
+    "src/application/enterprise/use-cases/evaluate-decision.ts",
+    "src/application/enterprise/use-cases/decisions.ts",
+    "src/application/enterprise/use-cases/investments.ts",
+    "src/infrastructure/persistence/decision-case-schema.ts",
+    "src/infrastructure/db/schema/enterprise-evidence.ts",
+    "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+    "src/infrastructure/reference-data/gpu-prices/2026-10.json",
+    "test/support/enterprise-investments.ts",
+    "test/unit/domain/enterprise/decision-fixtures.ts"
+  ],
+  "versions": {
+    "node": "v22.20.0",
+    "pnpm": "10.29.2",
+    "vitest": "5.0.2",
+    "pglite": "0.5.8"
+  },
+  "edits": {
+    "allowedFilesOnly": true,
+    "productModified": false,
+    "committed": false
+  },
+  "proposedContractPatch": {
+    "implemented": false,
+    "P01_P02_P03": "Immutable typed provider offering with separate price/assessment/technical measurement bindings, explicit unknown assessment and no invented score/rank.",
+    "P04": "Typed support and included-service comparison scope; unknown/different common scope blocks fullTca eligibility; partial direct-cost comparisons separately defined.",
+    "P05": "Quote-specific reviewed supplier evidence binding; calculator/user assumption/synthetic-only evidence remains hypothesis or rejects promotion. Preserve executed controls.",
+    "P06": "Append-only assessment revisions, immutable offering/price/assessment IDs/hashes pinned into old and new evaluation/approval manifests; no update of historical amount/hash."
+  },
+  "supportInputSemantics": {
+    "period": {
+      "start": "2026-09-01T00:00:00Z",
+      "end": "2026-10-01T00:00:00Z",
+      "timeZone": "UTC"
+    },
+    "currency": "KRW",
+    "outcomeQuantity": "10000 item",
+    "humanMinutes": "7200",
+    "measurementKind": "joint_quality_slo",
+    "confidence": "assumed",
+    "costBoundaryPresent": true,
+    "sourceKind": "synthetic_fixture",
+    "syntheticDependency": true,
+    "support": "provider technical support contractual package, not labor cost of inquiry work",
+    "includedServices": "GPU, storage, declared provider support package",
+    "allOtherwiseSame": true
+  },
+  "quoteStateSemantics": {
+    "domainSource": "src/domain/enterprise/commercial-contract.ts",
+    "designSource": "docs/design/tca-clustermax/03-provider-comparison.md §5 and docs/design/enterprise-ai-economics/02-domain-and-state.md §6",
+    "meaning": "hypothesis/quote/executed separate assumption/supplier quote/executed states; public calculator default is reference/assumption, not market quote",
+    "demonstrated": "quote state persisted with synthetic-only public reference, no supplier quote evidence",
+    "notDemonstrated": "actual quotation obtained, contract execution, payment, numeric contract cash-flow amount"
+  },
+  "originalCriterionRows": [
+    {
+      "criterion_id": "P01",
+      "criterion_source": "docs/plans/tca-clustermax/acceptance-implementation.csv",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §1",
+      "acceptance": "같은 GPU라도 공급업체·지역·SKU가 다르면 별도 후보다",
+      "primary_work_package": "E03",
+      "supporting_work_packages": "E01;E02",
+      "original_task": "TC4-1",
+      "original_supporting_tasks": "",
+      "proposed_test_file": "test/unit/domain/providers/proposed-provider-offering.test.ts",
+      "original_proposed_test_file": "test/unit/domain/providers/provider-offering.test.ts",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "required_evidence": "제안 시험 경로이며 미구현·미실행입니다. 구현 후 P01의 정상·반례 RED/GREEN 로그와 관련 회귀 결과를 기록합니다. 엔진과 독립된 식·fixture의 기대값, 실제 값·단위·상태 및 보존·중복·경계 검증을 첨부합니다.",
+      "primary_execution_task": "E03-2",
+      "supporting_execution_tasks": "E02-5",
+      "fixture_family": "proposed/offering-identity",
+      "concrete_oracle": "같은 GPU 이름이라도 공급자·지역·SKU가 다른 상품은 서로 다른 대안과 가격 개정을 갖는다.",
+      "evidence_to_record": "P01의 고정 fixture·자료 mode·기대/실제·RED/GREEN·관련 회귀 기록; 제품 엔진과 독립된 기대값·실제 값/단위/상태·고정 입력/정책과 정상/반례 결과; 합성/공개 참고/고객 관측과 미실행을 구분하며 고객 효과로 승격하지 않음",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "source_implementation_status": "not_started",
+      "status": "planned"
+    },
+    {
+      "criterion_id": "P02",
+      "criterion_source": "docs/plans/tca-clustermax/acceptance-implementation.csv",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §2",
+      "acceptance": "공개 평가와 기술 측정의 적용 상태를 독립 저장한다",
+      "primary_work_package": "E03",
+      "supporting_work_packages": "E01;E02",
+      "original_task": "TC4-3",
+      "original_supporting_tasks": "",
+      "proposed_test_file": "test/unit/domain/providers/proposed-evidence-applicability.test.ts",
+      "original_proposed_test_file": "test/unit/domain/providers/evidence-applicability.test.ts",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "required_evidence": "제안 시험 경로이며 미구현·미실행입니다. 구현 후 P02의 정상·반례 RED/GREEN 로그와 관련 회귀 결과를 기록합니다. 엔진과 독립된 식·fixture의 기대값, 실제 값·단위·상태 및 보존·중복·경계 검증을 첨부합니다.",
+      "primary_execution_task": "E03-7",
+      "supporting_execution_tasks": "E02-3",
+      "fixture_family": "proposed/assessment-versus-benchmark",
+      "concrete_oracle": "평가 적용과 기술 측정 적용이 별도 상태로 저장되고 한 상태 변경이 다른 상태를 승격하지 않는다.",
+      "evidence_to_record": "P02의 고정 fixture·자료 mode·기대/실제·RED/GREEN·관련 회귀 기록; 제품 엔진과 독립된 기대값·실제 값/단위/상태·고정 입력/정책과 정상/반례 결과; 합성/공개 참고/고객 관측과 미실행을 구분하며 고객 효과로 승격하지 않음",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "source_implementation_status": "not_started",
+      "status": "planned"
+    },
+    {
+      "criterion_id": "P03",
+      "criterion_source": "docs/plans/tca-clustermax/acceptance-implementation.csv",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §6",
+      "acceptance": "평가가 없는 공급업체가 0점이나 최하 등급이 되지 않는다",
+      "primary_work_package": "E03",
+      "supporting_work_packages": "E01;E02",
+      "original_task": "TC4-3",
+      "original_supporting_tasks": "",
+      "proposed_test_file": "test/unit/domain/providers/proposed-evidence-applicability.test.ts",
+      "original_proposed_test_file": "test/unit/domain/providers/evidence-applicability.test.ts",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "required_evidence": "제안 시험 경로이며 미구현·미실행입니다. 구현 후 P03의 정상·반례 RED/GREEN 로그와 관련 회귀 결과를 기록합니다. 엔진과 독립된 식·fixture의 기대값, 실제 값·단위·상태 및 보존·중복·경계 검증을 첨부합니다.",
+      "primary_execution_task": "E03-7",
+      "supporting_execution_tasks": "E02-6",
+      "fixture_family": "proposed/missing-provider-assessment",
+      "concrete_oracle": "평가 없는 공급자는 미확인이며 0점·최하 등급·자동 최하 순위가 생성되지 않는다.",
+      "evidence_to_record": "P03의 고정 fixture·자료 mode·기대/실제·RED/GREEN·관련 회귀 기록; 제품 엔진과 독립된 기대값·실제 값/단위/상태·고정 입력/정책과 정상/반례 결과; 합성/공개 참고/고객 관측과 미실행을 구분하며 고객 효과로 승격하지 않음",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "source_implementation_status": "not_started",
+      "status": "planned"
+    },
+    {
+      "criterion_id": "P04",
+      "criterion_source": "docs/plans/tca-clustermax/acceptance-implementation.csv",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §5",
+      "acceptance": "지원 포함 범위가 다른 견적은 공통 범위 확인 전 동일 총액 순위가 없다",
+      "primary_work_package": "E03",
+      "supporting_work_packages": "E01;E02",
+      "original_task": "TC4-4",
+      "original_supporting_tasks": "",
+      "proposed_test_file": "test/unit/domain/providers/proposed-compare-offerings.test.ts",
+      "original_proposed_test_file": "test/unit/domain/providers/compare-offerings.test.ts",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "required_evidence": "제안 시험 경로이며 미구현·미실행입니다. 구현 후 P04의 정상·반례 RED/GREEN 로그와 관련 회귀 결과를 기록합니다. 엔진과 독립된 식·fixture의 기대값, 실제 값·단위·상태 및 보존·중복·경계 검증을 첨부합니다.",
+      "primary_execution_task": "E03-7",
+      "supporting_execution_tasks": "E03-4",
+      "fixture_family": "proposed/offering-scope-comparison",
+      "concrete_oracle": "지원 포함 범위가 다른 두 견적은 공통 범위 확인 전 완전한 동일 총액 순위가 없다.",
+      "evidence_to_record": "P04의 고정 fixture·자료 mode·기대/실제·RED/GREEN·관련 회귀 기록; 제품 엔진과 독립된 기대값·실제 값/단위/상태·고정 입력/정책과 정상/반례 결과; 합성/공개 참고/고객 관측과 미실행을 구분하며 고객 효과로 승격하지 않음",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "source_implementation_status": "not_started",
+      "status": "planned"
+    },
+    {
+      "criterion_id": "P05",
+      "criterion_source": "docs/plans/tca-clustermax/acceptance-implementation.csv",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §5",
+      "acceptance": "공개 계산기 기본 금액은 실제 공급업체 견적으로 등록되지 않는다",
+      "primary_work_package": "E03",
+      "supporting_work_packages": "E01;E02",
+      "original_task": "TC4-2",
+      "original_supporting_tasks": "",
+      "proposed_test_file": "test/unit/application/providers/proposed-offering-ledger.test.ts",
+      "original_proposed_test_file": "test/unit/application/providers/offering-ledger.test.ts",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "required_evidence": "제안 시험 경로이며 미구현·미실행입니다. 구현 후 P05의 정상·반례 RED/GREEN 로그와 관련 회귀 결과를 기록합니다. 고정 입력 manifest, 유스케이스 응답·상태 전이, DB 저장 결과와 과거 참조·해시 보존을 첨부합니다.",
+      "primary_execution_task": "E03-2",
+      "supporting_execution_tasks": "E02-1;E03-3",
+      "fixture_family": "proposed/calculator-example-price",
+      "concrete_oracle": "공개 계산기 기본값은 참고·가정이며 실제 공급자 견적 또는 체결 계약 상태로 등록되지 않는다.",
+      "evidence_to_record": "P05의 고정 fixture·자료 mode·기대/실제·RED/GREEN·관련 회귀 기록; 제품 엔진과 독립된 기대값·실제 값/단위/상태·고정 입력/정책과 정상/반례 결과; 합성/공개 참고/고객 관측과 미실행을 구분하며 고객 효과로 승격하지 않음",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "source_implementation_status": "not_started",
+      "status": "planned"
+    },
+    {
+      "criterion_id": "P06",
+      "criterion_source": "docs/plans/tca-clustermax/acceptance-implementation.csv",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §7",
+      "acceptance": "공급업체 평가 갱신이 기존 계산·승인 금액을 바꾸지 않는다",
+      "primary_work_package": "E03",
+      "supporting_work_packages": "E01;E02",
+      "original_task": "TC4-6",
+      "original_supporting_tasks": "",
+      "proposed_test_file": "test/integration/http/proposed-provider-comparison-api.test.ts",
+      "original_proposed_test_file": "test/integration/http/provider-comparison-api.test.ts",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "required_evidence": "제안 시험 경로이며 미구현·미실행입니다. 구현 후 P06의 정상·반례 RED/GREEN 로그와 관련 회귀 결과를 기록합니다. 역할·조직·권한 회수·재전송 행렬의 HTTP 상태와 허용 필드, 비노출 canary 및 저장 전후 결과를 첨부합니다.",
+      "primary_execution_task": "E03-7",
+      "supporting_execution_tasks": "E02-2;E01-5",
+      "fixture_family": "proposed/assessment-update-pinning",
+      "concrete_oracle": "공급자 평가 갱신 후 기존 실행·승인의 가격·금액·해시가 동일하고 새 평가는 새 근거를 고정한다.",
+      "evidence_to_record": "P06의 고정 fixture·자료 mode·기대/실제·RED/GREEN·관련 회귀 기록; 역할·조직·권한 회수·재전송의 HTTP 응답·허용 projection·비노출 canary와 저장 전후 결과; 합성/공개 참고/고객 관측과 미실행을 구분하며 고객 효과로 승격하지 않음",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "source_implementation_status": "not_started",
+      "status": "planned"
+    }
+  ],
+  "originalSourceRows": [
+    {
+      "criterion_id": "P01",
+      "acceptance": "같은 GPU라도 공급업체·지역·SKU가 다르면 별도 후보다",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §1",
+      "phase": "TC4",
+      "owner_task": "TC4-1",
+      "supporting_tasks": "",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "proposed_test_file": "test/unit/domain/providers/provider-offering.test.ts",
+      "test_case": "P01 같은 GPU라도 공급업체·지역·SKU가 다르면 별도 후보다",
+      "verification_level": "unit and fixture and browser",
+      "required_evidence": "RED/회귀로그;GREEN결과;해당 API/DB/화면 증거",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "implementation_status": "not_started"
+    },
+    {
+      "criterion_id": "P02",
+      "acceptance": "공개 평가와 기술 측정의 적용 상태를 독립 저장한다",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §2",
+      "phase": "TC4",
+      "owner_task": "TC4-3",
+      "supporting_tasks": "",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "proposed_test_file": "test/unit/domain/providers/evidence-applicability.test.ts",
+      "test_case": "P02 공개 평가와 기술 측정의 적용 상태를 독립 저장한다",
+      "verification_level": "unit and fixture and browser",
+      "required_evidence": "RED/회귀로그;GREEN결과;해당 API/DB/화면 증거",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "implementation_status": "not_started"
+    },
+    {
+      "criterion_id": "P03",
+      "acceptance": "평가가 없는 공급업체가 0점이나 최하 등급이 되지 않는다",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §6",
+      "phase": "TC4",
+      "owner_task": "TC4-3",
+      "supporting_tasks": "",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "proposed_test_file": "test/unit/domain/providers/evidence-applicability.test.ts",
+      "test_case": "P03 평가가 없는 공급업체가 0점이나 최하 등급이 되지 않는다",
+      "verification_level": "unit and fixture and browser",
+      "required_evidence": "RED/회귀로그;GREEN결과;해당 API/DB/화면 증거",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "implementation_status": "not_started"
+    },
+    {
+      "criterion_id": "P04",
+      "acceptance": "지원 포함 범위가 다른 견적은 공통 범위 확인 전 동일 총액 순위가 없다",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §5",
+      "phase": "TC4",
+      "owner_task": "TC4-4",
+      "supporting_tasks": "",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "proposed_test_file": "test/unit/domain/providers/compare-offerings.test.ts",
+      "test_case": "P04 지원 포함 범위가 다른 견적은 공통 범위 확인 전 동일 총액 순위가 없다",
+      "verification_level": "unit and fixture and browser",
+      "required_evidence": "RED/회귀로그;GREEN결과;해당 API/DB/화면 증거",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "implementation_status": "not_started"
+    },
+    {
+      "criterion_id": "P05",
+      "acceptance": "공개 계산기 기본 금액은 실제 공급업체 견적으로 등록되지 않는다",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §5",
+      "phase": "TC4",
+      "owner_task": "TC4-2",
+      "supporting_tasks": "",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "proposed_test_file": "test/unit/application/providers/offering-ledger.test.ts",
+      "test_case": "P05 공개 계산기 기본 금액은 실제 공급업체 견적으로 등록되지 않는다",
+      "verification_level": "unit and fixture and browser",
+      "required_evidence": "RED/회귀로그;GREEN결과;해당 API/DB/화면 증거",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "implementation_status": "not_started"
+    },
+    {
+      "criterion_id": "P06",
+      "acceptance": "공급업체 평가 갱신이 기존 계산·승인 금액을 바꾸지 않는다",
+      "design_source": "docs/design/tca-clustermax/03-provider-comparison.md §7",
+      "phase": "TC4",
+      "owner_task": "TC4-6",
+      "supporting_tasks": "",
+      "existing_regression": "신규 시험; 기존 계약·유스케이스 재사용",
+      "proposed_test_file": "test/integration/http/provider-comparison-api.test.ts",
+      "test_case": "P06 공급업체 평가 갱신이 기존 계산·승인 금액을 바꾸지 않는다",
+      "verification_level": "unit and fixture and browser",
+      "required_evidence": "RED/회귀로그;GREEN결과;해당 API/DB/화면 증거",
+      "dataset_mode": "synthetic_or_legacy_golden",
+      "implementation_status": "not_started"
+    }
+  ],
+  "actualSnapshots": {
+    "P01_ACTUAL": {
+      "alternatives": [
+        {
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "사용자가 입력한 비용·공수 가정입니다."
+            },
+            {
+              "field": "providerId",
+              "statement": "AWS"
+            },
+            {
+              "field": "region",
+              "statement": "us-east-1"
+            },
+            {
+              "field": "sku",
+              "statement": "p5.48xlarge (us-east-1)"
+            },
+            {
+              "field": "publicPriceEntryId",
+              "statement": "aws-h100-on-demand"
+            },
+            {
+              "field": "gpuHours",
+              "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+            }
+          ],
+          "caseRevisionId": "d317aff5-8d34-8224-8f78-58080f1aee78",
+          "changeType": "managed",
+          "components": [
+            {
+              "appliedEffectRefs": [],
+              "costLines": [
+                {
+                  "cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "321433.6",
+                      "currency": "USD"
+                    }
+                  },
+                  "economicEventId": "832032b0-8039-813a-81d2-c97bbd62fe25",
+                  "exclusionReason": null,
+                  "id": "18150c2a-ca77-86e7-829b-42f4200f9e4f",
+                  "includedInEconomicEventId": null,
+                  "inclusion": "included",
+                  "period": {
+                    "end": "2027-10-01T00:00:00Z",
+                    "start": "2026-10-01T00:00:00Z",
+                    "timeZone": "UTC"
+                  },
+                  "provenance": {
+                    "sourceKind": "user_assumption",
+                    "syntheticDependency": false
+                  },
+                  "recognitionBasis": "period_cost",
+                  "sourceLineKey": "aws-h100-on-demand"
+                }
+              ],
+              "execution": null,
+              "humanMinutes": null,
+              "id": "44cb337d-6655-8f03-8194-1cac37d45d3f",
+              "period": {
+                "end": "2027-10-01T00:00:00Z",
+                "start": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "target": {
+                "dataMode": "customer",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "serviceId": "a021e9be-aec2-420a-8c0b-8d17cb560e9f",
+                "serviceRevisionId": "4c4a27a5-e0f8-4b23-ab9f-83c17428c99b",
+                "type": "service"
+              }
+            }
+          ],
+          "costCoverage": "direct_only",
+          "createdAt": "2026-10-07T00:00:00Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "currency": "USD",
+          "dataMode": "customer",
+          "entityId": "dbea5eef-a321-87a6-800a-2c95408d0d3d",
+          "evidence": [
+            {
+              "applicabilityRevisionId": "manual-fixed-catalog-reference",
+              "dataType": "official_price",
+              "revisionId": "gpu-prices-2026-10",
+              "scope": "public"
+            }
+          ],
+          "id": "bfc442cf-026e-8616-889f-db132362dcbf",
+          "missingCostFields": ["supportScope", "operatingCost"],
+          "name": "AWS p5.48xlarge (us-east-1)",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "outcome": {
+            "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "outcomeDefinitionRevisionId": null,
+          "parentRevisionId": null,
+          "payloadHash": "68eba464af67deb47ea256b6136f39732d80c3b172a21620aaf139f38c8c9a2c",
+          "period": {
+            "end": "2027-10-01T00:00:00Z",
+            "start": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "qualityRatio": null,
+          "requirementRevisionId": null,
+          "revisionNo": 1,
+          "schemaVersion": 1,
+          "syntheticDependency": false
+        },
+        {
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "사용자가 입력한 비용·공수 가정입니다."
+            },
+            {
+              "field": "providerId",
+              "statement": "AWS"
+            },
+            {
+              "field": "region",
+              "statement": "ap-northeast-1"
+            },
+            {
+              "field": "sku",
+              "statement": "p5.48xlarge (ap-northeast-1)"
+            },
+            {
+              "field": "publicPriceEntryId",
+              "statement": "aws-h100-on-demand-asia"
+            },
+            {
+              "field": "gpuHours",
+              "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+            }
+          ],
+          "caseRevisionId": "d317aff5-8d34-8224-8f78-58080f1aee78",
+          "changeType": "managed",
+          "components": [
+            {
+              "appliedEffectRefs": [],
+              "costLines": [
+                {
+                  "cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "401792",
+                      "currency": "USD"
+                    }
+                  },
+                  "economicEventId": "0c702b3d-f666-8ae1-86d3-0b655fd469eb",
+                  "exclusionReason": null,
+                  "id": "57da9b78-f6bc-881f-8e4c-5f1bfe50fb8b",
+                  "includedInEconomicEventId": null,
+                  "inclusion": "included",
+                  "period": {
+                    "end": "2027-10-01T00:00:00Z",
+                    "start": "2026-10-01T00:00:00Z",
+                    "timeZone": "UTC"
+                  },
+                  "provenance": {
+                    "sourceKind": "user_assumption",
+                    "syntheticDependency": false
+                  },
+                  "recognitionBasis": "period_cost",
+                  "sourceLineKey": "aws-h100-on-demand-asia"
+                }
+              ],
+              "execution": null,
+              "humanMinutes": null,
+              "id": "66b94b4b-458b-8776-8826-7eafa3b6d944",
+              "period": {
+                "end": "2027-10-01T00:00:00Z",
+                "start": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "target": {
+                "dataMode": "customer",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "serviceId": "a021e9be-aec2-420a-8c0b-8d17cb560e9f",
+                "serviceRevisionId": "4c4a27a5-e0f8-4b23-ab9f-83c17428c99b",
+                "type": "service"
+              }
+            }
+          ],
+          "costCoverage": "direct_only",
+          "createdAt": "2026-10-07T00:00:00Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "currency": "USD",
+          "dataMode": "customer",
+          "entityId": "a1f9f2cf-4350-8e9e-848a-af1a8da195fe",
+          "evidence": [
+            {
+              "applicabilityRevisionId": "manual-fixed-catalog-reference",
+              "dataType": "official_price",
+              "revisionId": "gpu-prices-2026-10",
+              "scope": "public"
+            }
+          ],
+          "id": "d65d6abe-0f1e-8908-8e01-aa1240a8850b",
+          "missingCostFields": ["supportScope", "operatingCost"],
+          "name": "AWS p5.48xlarge (ap-northeast-1)",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "outcome": {
+            "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "outcomeDefinitionRevisionId": null,
+          "parentRevisionId": null,
+          "payloadHash": "05499e937399764dad0a52a0f1dce30123a8a41e3e2fb7865815a4ad5a258f75",
+          "period": {
+            "end": "2027-10-01T00:00:00Z",
+            "start": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "qualityRatio": null,
+          "requirementRevisionId": null,
+          "revisionNo": 1,
+          "schemaVersion": 1,
+          "syntheticDependency": false
+        },
+        {
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "사용자가 입력한 비용·공수 가정입니다."
+            },
+            {
+              "field": "providerId",
+              "statement": "Microsoft Azure"
+            },
+            {
+              "field": "region",
+              "statement": "koreacentral"
+            },
+            {
+              "field": "sku",
+              "statement": "Standard_ND96isr_H100_v5 (koreacentral)"
+            },
+            {
+              "field": "publicPriceEntryId",
+              "statement": "microsoft-azure-h100-on-demand-asia"
+            },
+            {
+              "field": "gpuHours",
+              "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+            }
+          ],
+          "caseRevisionId": "d317aff5-8d34-8224-8f78-58080f1aee78",
+          "changeType": "managed",
+          "components": [
+            {
+              "appliedEffectRefs": [],
+              "costLines": [
+                {
+                  "cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "775154.88",
+                      "currency": "USD"
+                    }
+                  },
+                  "economicEventId": "d0f7df9c-ac1d-8f5e-808a-bcb1f80cab3c",
+                  "exclusionReason": null,
+                  "id": "eb39e527-f35e-81d3-8a85-deac2416a465",
+                  "includedInEconomicEventId": null,
+                  "inclusion": "included",
+                  "period": {
+                    "end": "2027-10-01T00:00:00Z",
+                    "start": "2026-10-01T00:00:00Z",
+                    "timeZone": "UTC"
+                  },
+                  "provenance": {
+                    "sourceKind": "user_assumption",
+                    "syntheticDependency": false
+                  },
+                  "recognitionBasis": "period_cost",
+                  "sourceLineKey": "microsoft-azure-h100-on-demand-asia"
+                }
+              ],
+              "execution": null,
+              "humanMinutes": null,
+              "id": "69e0ff0a-ba12-8bc7-8972-c409c45477dc",
+              "period": {
+                "end": "2027-10-01T00:00:00Z",
+                "start": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "target": {
+                "dataMode": "customer",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "serviceId": "a021e9be-aec2-420a-8c0b-8d17cb560e9f",
+                "serviceRevisionId": "4c4a27a5-e0f8-4b23-ab9f-83c17428c99b",
+                "type": "service"
+              }
+            }
+          ],
+          "costCoverage": "direct_only",
+          "createdAt": "2026-10-07T00:00:00Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "currency": "USD",
+          "dataMode": "customer",
+          "entityId": "92856b3a-ee38-80b6-8c79-4e263315154a",
+          "evidence": [
+            {
+              "applicabilityRevisionId": "manual-fixed-catalog-reference",
+              "dataType": "official_price",
+              "revisionId": "gpu-prices-2026-10",
+              "scope": "public"
+            }
+          ],
+          "id": "6d5f8c00-e358-8da9-86f3-76e3ae1d9ac6",
+          "missingCostFields": ["supportScope", "operatingCost"],
+          "name": "Microsoft Azure Standard_ND96isr_H100_v5 (koreacentral)",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "outcome": {
+            "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "outcomeDefinitionRevisionId": null,
+          "parentRevisionId": null,
+          "payloadHash": "a58a259ec394ee91c95de5ec748e930be5ed0d7f3092b21d9688f8d2a7d54941",
+          "period": {
+            "end": "2027-10-01T00:00:00Z",
+            "start": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "qualityRatio": null,
+          "requirementRevisionId": null,
+          "revisionNo": 1,
+          "schemaVersion": 1,
+          "syntheticDependency": false
+        }
+      ],
+      "fixedPublicEntries": [
+        {
+          "hourlyPerGpu": "6.88",
+          "id": "aws-h100-on-demand",
+          "provider": "AWS",
+          "region": "us-east-1",
+          "sku": "p5.48xlarge (us-east-1)",
+          "sourceRef": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json"
+        },
+        {
+          "hourlyPerGpu": "8.6",
+          "id": "aws-h100-on-demand-asia",
+          "provider": "AWS",
+          "region": "ap-northeast-1",
+          "sku": "p5.48xlarge (ap-northeast-1)",
+          "sourceRef": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Tokyo)/Linux/index.json"
+        },
+        {
+          "hourlyPerGpu": "16.5915",
+          "id": "microsoft-azure-h100-on-demand-asia",
+          "provider": "Microsoft Azure",
+          "region": "koreacentral",
+          "sku": "Standard_ND96isr_H100_v5 (koreacentral)",
+          "sourceRef": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20armRegionName%20eq%20%27koreacentral%27%20and%20armSkuName%20eq%20%27Standard_ND96isr_H100_v5%27"
+        }
+      ],
+      "offeringTables": []
+    },
+    "P02_ACTUAL": {
+      "definition": "CHECK ((((target_type = 'catalog_reference'::text) AND (scope_key = 'public'::text) AND (target_entity_id IS NULL) AND (catalog_target_revision_id IS NOT NULL) AND (catalog_target_scope_key IS NOT NULL) AND (catalog_target_revision_id = target_revision_id) AND (catalog_target_scope_key = 'public'::text) AND (service_entity_id IS NULL) AND (service_revision_id IS NULL)) OR ((target_type = 'business_service'::text) AND (organization_id IS NOT NULL) AND (target_entity_id IS NOT NULL) AND (service_entity_id IS NOT NULL) AND (service_revision_id IS NOT NULL) AND (service_entity_id = target_entity_id) AND (service_revision_id = target_revision_id) AND (catalog_target_revision_id IS NULL) AND (catalog_target_scope_key IS NULL)) OR ((target_type = ANY (ARRAY['commercial_contract'::text, 'resource_pool'::text])) AND (organization_id IS NOT NULL) AND (target_entity_id IS NOT NULL) AND (service_entity_id IS NULL) AND (service_revision_id IS NULL) AND (catalog_target_revision_id IS NULL) AND (catalog_target_scope_key IS NULL))))"
+    },
+    "P02_STRICT_SCHEMA_ACTUAL": {
+      "code": "unrecognized_keys",
+      "keys": ["assessmentApplicability", "technicalMeasurementApplicability"],
+      "message": "Unrecognized keys: \"assessmentApplicability\", \"technicalMeasurementApplicability\"",
+      "path": []
+    },
+    "P03_ACTUAL": [
+      {
+        "alternativeRevisionId": "c48265df-2ff7-8ca5-81d9-86dcfa8af282",
+        "claimEligibility": {
+          "directCostComparison": false,
+          "fullTca": false,
+          "realizedRoi": false
+        },
+        "comparability": {
+          "differences": ["COMPARISON_SCOPE_UNCONFIRMED"],
+          "status": "unknown"
+        },
+        "completeness": {
+          "missingFields": ["humanMinutes", "operatingCost", "outcome", "supportScope"],
+          "status": "partial"
+        },
+        "constraintResults": [],
+        "costs": {
+          "avoidable": {
+            "missingFields": ["avoidable"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "cash": {
+            "missingFields": ["cash"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "commitment": {
+            "missingFields": ["commitment"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "incremental": {
+            "missingFields": ["incremental"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "period_cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "321433.6",
+              "currency": "USD"
+            }
+          }
+        },
+        "humanMinutes": null,
+        "knownPartialHumanMinutes": "0",
+        "totalCost": {
+          "knownPartial": {
+            "amount": "321433.6",
+            "currency": "USD"
+          },
+          "missingFields": ["supportScope", "operatingCost"],
+          "reasonCode": "COST_FIELDS_MISSING",
+          "status": "unknown"
+        },
+        "totalCostScope": "direct_only",
+        "unitCost": {
+          "missingFields": ["outcome", "costBoundary"],
+          "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+          "status": "unknown"
+        }
+      },
+      {
+        "alternativeRevisionId": "8b2d133d-c56e-846b-822b-9e02ccd72797",
+        "claimEligibility": {
+          "directCostComparison": false,
+          "fullTca": false,
+          "realizedRoi": false
+        },
+        "comparability": {
+          "differences": ["COMPARISON_SCOPE_UNCONFIRMED"],
+          "status": "unknown"
+        },
+        "completeness": {
+          "missingFields": ["humanMinutes", "operatingCost", "outcome", "supportScope"],
+          "status": "partial"
+        },
+        "constraintResults": [],
+        "costs": {
+          "avoidable": {
+            "missingFields": ["avoidable"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "cash": {
+            "missingFields": ["cash"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "commitment": {
+            "missingFields": ["commitment"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "incremental": {
+            "missingFields": ["incremental"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "period_cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "401792",
+              "currency": "USD"
+            }
+          }
+        },
+        "humanMinutes": null,
+        "knownPartialHumanMinutes": "0",
+        "totalCost": {
+          "knownPartial": {
+            "amount": "401792",
+            "currency": "USD"
+          },
+          "missingFields": ["supportScope", "operatingCost"],
+          "reasonCode": "COST_FIELDS_MISSING",
+          "status": "unknown"
+        },
+        "totalCostScope": "direct_only",
+        "unitCost": {
+          "missingFields": ["outcome", "costBoundary"],
+          "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+          "status": "unknown"
+        }
+      },
+      {
+        "alternativeRevisionId": "0f0c61c9-37f2-8632-8103-205e1d86b06b",
+        "claimEligibility": {
+          "directCostComparison": false,
+          "fullTca": false,
+          "realizedRoi": false
+        },
+        "comparability": {
+          "differences": ["COMPARISON_SCOPE_UNCONFIRMED"],
+          "status": "unknown"
+        },
+        "completeness": {
+          "missingFields": ["humanMinutes", "operatingCost", "outcome", "supportScope"],
+          "status": "partial"
+        },
+        "constraintResults": [],
+        "costs": {
+          "avoidable": {
+            "missingFields": ["avoidable"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "cash": {
+            "missingFields": ["cash"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "commitment": {
+            "missingFields": ["commitment"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "incremental": {
+            "missingFields": ["incremental"],
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "status": "unknown"
+          },
+          "period_cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "775154.88",
+              "currency": "USD"
+            }
+          }
+        },
+        "humanMinutes": null,
+        "knownPartialHumanMinutes": "0",
+        "totalCost": {
+          "knownPartial": {
+            "amount": "775154.88",
+            "currency": "USD"
+          },
+          "missingFields": ["supportScope", "operatingCost"],
+          "reasonCode": "COST_FIELDS_MISSING",
+          "status": "unknown"
+        },
+        "totalCostScope": "direct_only",
+        "unitCost": {
+          "missingFields": ["outcome", "costBoundary"],
+          "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+          "status": "unknown"
+        }
+      }
+    ],
+    "P04_RED_ACTUAL": {
+      "document": {
+        "engineVersion": "enterprise-decision-1.0.0",
+        "fingerprint": "aa5d64cc380535da8c83c6b7730364f6da3c3ba9626e82cc9741ea7aeb33b66d",
+        "format": "ai-cost-dashboard/decision-evaluation",
+        "inputManifestHash": "8adcbef3dca53c316210b263989fdafda2d479c2346e26778d5855d2b8a3692f",
+        "result": {
+          "alternativeResults": [
+            {
+              "alternativeRevisionId": "11111111-1111-4111-8111-000000000006",
+              "claimEligibility": {
+                "directCostComparison": true,
+                "fullTca": true,
+                "realizedRoi": false
+              },
+              "comparability": {
+                "differences": [],
+                "status": "assumed"
+              },
+              "completeness": {
+                "missingFields": [],
+                "status": "complete"
+              },
+              "constraintResults": [],
+              "costs": {
+                "avoidable": {
+                  "missingFields": ["avoidable"],
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "status": "unknown"
+                },
+                "cash": {
+                  "missingFields": ["cash"],
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "status": "unknown"
+                },
+                "commitment": {
+                  "missingFields": ["commitment"],
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "status": "unknown"
+                },
+                "incremental": {
+                  "missingFields": ["incremental"],
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "status": "unknown"
+                },
+                "period_cost": {
+                  "status": "calculated",
+                  "value": {
+                    "amount": "99440000",
+                    "currency": "KRW"
+                  }
+                }
+              },
+              "humanMinutes": "7200",
+              "knownPartialHumanMinutes": "7200",
+              "totalCost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "99440000",
+                  "currency": "KRW"
+                }
+              },
+              "totalCostScope": "full_tca",
+              "unitCost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "9944",
+                  "currency": "KRW"
+                }
+              }
+            },
+            {
+              "alternativeRevisionId": "11111111-1111-4111-8111-000000000008",
+              "claimEligibility": {
+                "directCostComparison": true,
+                "fullTca": true,
+                "realizedRoi": false
+              },
+              "comparability": {
+                "differences": [],
+                "status": "assumed"
+              },
+              "completeness": {
+                "missingFields": [],
+                "status": "complete"
+              },
+              "constraintResults": [],
+              "costs": {
+                "avoidable": {
+                  "missingFields": ["avoidable"],
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "status": "unknown"
+                },
+                "cash": {
+                  "missingFields": ["cash"],
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "status": "unknown"
+                },
+                "commitment": {
+                  "missingFields": ["commitment"],
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "status": "unknown"
+                },
+                "incremental": {
+                  "missingFields": ["incremental"],
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "status": "unknown"
+                },
+                "period_cost": {
+                  "status": "calculated",
+                  "value": {
+                    "amount": "124972000",
+                    "currency": "KRW"
+                  }
+                }
+              },
+              "humanMinutes": "7200",
+              "knownPartialHumanMinutes": "7200",
+              "totalCost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "124972000",
+                  "currency": "KRW"
+                }
+              },
+              "totalCostScope": "full_tca",
+              "unitCost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "12497.2",
+                  "currency": "KRW"
+                }
+              }
+            }
+          ],
+          "completeness": "complete",
+          "dataMode": "demo",
+          "inputManifest": {
+            "alternativeRevisions": [
+              {
+                "components": [
+                  {
+                    "economicEventIds": ["11111111-1111-4111-8111-000000000056"],
+                    "execution": null,
+                    "id": "11111111-1111-4111-8111-000000000036",
+                    "target": {
+                      "dataMode": "demo",
+                      "organizationId": "11111111-1111-4111-8111-000000000100",
+                      "serviceId": "11111111-1111-4111-8111-000000000001",
+                      "serviceRevisionId": "11111111-1111-4111-8111-000000000002",
+                      "type": "service"
+                    }
+                  }
+                ],
+                "id": "11111111-1111-4111-8111-000000000006",
+                "payloadHash": "d72f563f165dce507e3e0a7e3d13ac48a7c79cae27a74d22c8e7015b6947dee3"
+              },
+              {
+                "components": [
+                  {
+                    "economicEventIds": ["11111111-1111-4111-8111-000000000058"],
+                    "execution": null,
+                    "id": "11111111-1111-4111-8111-000000000038",
+                    "target": {
+                      "dataMode": "demo",
+                      "organizationId": "11111111-1111-4111-8111-000000000100",
+                      "serviceId": "11111111-1111-4111-8111-000000000001",
+                      "serviceRevisionId": "11111111-1111-4111-8111-000000000002",
+                      "type": "service"
+                    }
+                  }
+                ],
+                "id": "11111111-1111-4111-8111-000000000008",
+                "payloadHash": "c067f9466c89dcd812b7bf30c06eb57d731c6612261d989ddfac883f92eb1b81"
+              }
+            ],
+            "baselineAlternativeRevisionId": "11111111-1111-4111-8111-000000000006",
+            "casePayloadHash": "a13fe809f8524cf573857ca49369104e09f2f435feec33f5ed914ecd46e181df",
+            "caseRevisionId": "11111111-1111-4111-8111-000000000004",
+            "costBoundaryRevisionId": "11111111-1111-4111-8111-000000000022",
+            "engineVersion": "enterprise-decision-1.0.0",
+            "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
+            "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
+            "reviewPolicyRevisionId": null
+          },
+          "organizationId": "11111111-1111-4111-8111-000000000100",
+          "syntheticDependency": true
+        },
+        "resultHash": "1fb086fbe1b977ee1093c95fba3d9b1bf8d6034252128de0f0d026cd6b200b85",
+        "version": 1
+      },
+      "input": {
+        "alternatives": [
+          {
+            "assumptions": [
+              {
+                "field": "source",
+                "statement": "합성 공급자 견적 시나리오; 실고객 자료 아님"
+              },
+              {
+                "field": "supportPlan",
+                "statement": "business-hours-support included"
+              },
+              {
+                "field": "includedServiceIds",
+                "statement": "GPU,storage,business-hours-support included"
+              }
+            ],
+            "caseRevisionId": "11111111-1111-4111-8111-000000000004",
+            "changeType": "managed",
+            "components": [
+              {
+                "appliedEffectRefs": [],
+                "costLines": [
+                  {
+                    "cost": {
+                      "status": "calculated",
+                      "value": {
+                        "amount": "99440000",
+                        "currency": "KRW"
+                      }
+                    },
+                    "economicEventId": "11111111-1111-4111-8111-000000000056",
+                    "exclusionReason": null,
+                    "id": "11111111-1111-4111-8111-000000000046",
+                    "includedInEconomicEventId": null,
+                    "inclusion": "included",
+                    "period": {
+                      "end": "2026-10-01T00:00:00Z",
+                      "start": "2026-09-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "provenance": {
+                      "sourceKind": "synthetic_fixture",
+                      "syntheticDependency": true
+                    },
+                    "recognitionBasis": "period_cost",
+                    "sourceLineKey": "service-cost-6"
+                  }
+                ],
+                "execution": null,
+                "humanMinutes": "7200",
+                "id": "11111111-1111-4111-8111-000000000036",
+                "period": {
+                  "end": "2026-10-01T00:00:00Z",
+                  "start": "2026-09-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "target": {
+                  "dataMode": "demo",
+                  "organizationId": "11111111-1111-4111-8111-000000000100",
+                  "serviceId": "11111111-1111-4111-8111-000000000001",
+                  "serviceRevisionId": "11111111-1111-4111-8111-000000000002",
+                  "type": "service"
+                }
+              }
+            ],
+            "costCoverage": "full_tca",
+            "createdAt": "2026-10-07T00:00:00Z",
+            "createdBy": "11111111-1111-4111-8111-000000000101",
+            "currency": "KRW",
+            "dataMode": "demo",
+            "entityId": "11111111-1111-4111-8111-000000000005",
+            "evidence": [
+              {
+                "applicabilityRevisionId": "demo-case-v1",
+                "dataType": "synthetic_fixture",
+                "revisionId": "demo-cost-v1",
+                "scope": "public"
+              }
+            ],
+            "id": "11111111-1111-4111-8111-000000000006",
+            "missingCostFields": [],
+            "name": "대안 6",
+            "organizationId": "11111111-1111-4111-8111-000000000100",
+            "outcome": {
+              "cohortComplete": true,
+              "confidence": "assumed",
+              "definitionRevisionId": "11111111-1111-4111-8111-000000000020",
+              "measurementKind": "joint_quality_slo",
+              "quantity": {
+                "period": {
+                  "end": "2026-10-01T00:00:00Z",
+                  "start": "2026-09-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "populationId": "completed-inquiries",
+                "unit": "item",
+                "value": "10000"
+              },
+              "status": "calculated"
+            },
+            "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
+            "parentRevisionId": null,
+            "payloadHash": "d72f563f165dce507e3e0a7e3d13ac48a7c79cae27a74d22c8e7015b6947dee3",
+            "period": {
+              "end": "2026-10-01T00:00:00Z",
+              "start": "2026-09-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "qualityRatio": "1",
+            "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
+            "revisionNo": 1,
+            "schemaVersion": 1,
+            "syntheticDependency": true
+          },
+          {
+            "assumptions": [
+              {
+                "field": "source",
+                "statement": "합성 공급자 견적 시나리오; 실고객 자료 아님"
+              },
+              {
+                "field": "supportPlan",
+                "statement": "24x7-support included"
+              },
+              {
+                "field": "includedServiceIds",
+                "statement": "GPU,storage,24x7-support included"
+              }
+            ],
+            "caseRevisionId": "11111111-1111-4111-8111-000000000004",
+            "changeType": "managed",
+            "components": [
+              {
+                "appliedEffectRefs": [],
+                "costLines": [
+                  {
+                    "cost": {
+                      "status": "calculated",
+                      "value": {
+                        "amount": "124972000",
+                        "currency": "KRW"
+                      }
+                    },
+                    "economicEventId": "11111111-1111-4111-8111-000000000058",
+                    "exclusionReason": null,
+                    "id": "11111111-1111-4111-8111-000000000048",
+                    "includedInEconomicEventId": null,
+                    "inclusion": "included",
+                    "period": {
+                      "end": "2026-10-01T00:00:00Z",
+                      "start": "2026-09-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "provenance": {
+                      "sourceKind": "synthetic_fixture",
+                      "syntheticDependency": true
+                    },
+                    "recognitionBasis": "period_cost",
+                    "sourceLineKey": "service-cost-8"
+                  }
+                ],
+                "execution": null,
+                "humanMinutes": "7200",
+                "id": "11111111-1111-4111-8111-000000000038",
+                "period": {
+                  "end": "2026-10-01T00:00:00Z",
+                  "start": "2026-09-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "target": {
+                  "dataMode": "demo",
+                  "organizationId": "11111111-1111-4111-8111-000000000100",
+                  "serviceId": "11111111-1111-4111-8111-000000000001",
+                  "serviceRevisionId": "11111111-1111-4111-8111-000000000002",
+                  "type": "service"
+                }
+              }
+            ],
+            "costCoverage": "full_tca",
+            "createdAt": "2026-10-07T00:00:00Z",
+            "createdBy": "11111111-1111-4111-8111-000000000101",
+            "currency": "KRW",
+            "dataMode": "demo",
+            "entityId": "11111111-1111-4111-8111-000000000007",
+            "evidence": [
+              {
+                "applicabilityRevisionId": "demo-case-v1",
+                "dataType": "synthetic_fixture",
+                "revisionId": "demo-cost-v1",
+                "scope": "public"
+              }
+            ],
+            "id": "11111111-1111-4111-8111-000000000008",
+            "missingCostFields": [],
+            "name": "대안 8",
+            "organizationId": "11111111-1111-4111-8111-000000000100",
+            "outcome": {
+              "cohortComplete": true,
+              "confidence": "assumed",
+              "definitionRevisionId": "11111111-1111-4111-8111-000000000020",
+              "measurementKind": "joint_quality_slo",
+              "quantity": {
+                "period": {
+                  "end": "2026-10-01T00:00:00Z",
+                  "start": "2026-09-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "populationId": "completed-inquiries",
+                "unit": "item",
+                "value": "10000"
+              },
+              "status": "calculated"
+            },
+            "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
+            "parentRevisionId": null,
+            "payloadHash": "c067f9466c89dcd812b7bf30c06eb57d731c6612261d989ddfac883f92eb1b81",
+            "period": {
+              "end": "2026-10-01T00:00:00Z",
+              "start": "2026-09-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "qualityRatio": "1",
+            "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
+            "revisionNo": 1,
+            "schemaVersion": 1,
+            "syntheticDependency": true
+          }
+        ],
+        "caseRevision": {
+          "alternativeRevisionIds": [
+            "11111111-1111-4111-8111-000000000006",
+            "11111111-1111-4111-8111-000000000008"
+          ],
+          "baselineAlternativeRevisionId": "11111111-1111-4111-8111-000000000006",
+          "constraints": [],
+          "costBasis": "period_cost",
+          "costBoundaryRevisionId": "11111111-1111-4111-8111-000000000022",
+          "createdAt": "2026-10-07T00:00:00Z",
+          "createdBy": "11111111-1111-4111-8111-000000000101",
+          "currency": "KRW",
+          "dataMode": "demo",
+          "deadline": null,
+          "decisionType": "provider",
+          "entityId": "11111111-1111-4111-8111-000000000003",
+          "id": "11111111-1111-4111-8111-000000000004",
+          "name": "문의 처리 방식",
+          "organizationId": "11111111-1111-4111-8111-000000000100",
+          "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
+          "ownerRole": "상담 운영 책임자",
+          "parentRevisionId": null,
+          "payloadHash": "a13fe809f8524cf573857ca49369104e09f2f435feec33f5ed914ecd46e181df",
+          "period": {
+            "end": "2026-10-01T00:00:00Z",
+            "start": "2026-09-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "purpose": "대안 비교",
+          "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
+          "reviewPolicyRevisionId": null,
+          "revisionNo": 1,
+          "schemaVersion": 1,
+          "state": "reviewing",
+          "targets": [
+            {
+              "dataMode": "demo",
+              "organizationId": "11111111-1111-4111-8111-000000000100",
+              "serviceId": "11111111-1111-4111-8111-000000000001",
+              "serviceRevisionId": "11111111-1111-4111-8111-000000000002",
+              "type": "service"
+            }
+          ]
+        }
+      }
+    },
+    "P05_RED_ACTUAL": {
+      "read": {
+        "identity": {
+          "archivedAt": null,
+          "createdAt": "2026-10-07T00:00:00Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "currentRevisionId": "c4ce8b7b-01b0-41a8-b159-dc26c82e2ebc",
+          "dataMode": "customer",
+          "generation": 1,
+          "id": "8b4e9ad0-9db6-4b83-a39d-a04b13c6036f",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "updatedAt": "2026-10-07T00:00:00Z"
+        },
+        "revision": {
+          "counterparty": "합성 calculator 예시 제공자",
+          "createdAt": "2026-10-07T00:00:00Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "currency": "USD",
+          "dataMode": "customer",
+          "effectivePeriod": {
+            "end": "2027-10-01T00:00:00Z",
+            "start": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "entityId": "8b4e9ad0-9db6-4b83-a39d-a04b13c6036f",
+          "evidence": [
+            {
+              "applicabilityRevisionId": "synthetic-manual-reference-only",
+              "dataType": "synthetic_fixture",
+              "revisionId": "synthetic-calculator-default-v1",
+              "scope": "public"
+            }
+          ],
+          "executedAt": null,
+          "id": "c4ce8b7b-01b0-41a8-b159-dc26c82e2ebc",
+          "name": "합성 calculator 기본값",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "parentRevisionId": null,
+          "payloadHash": "283a1cccb81a6619d38a7102e53f1f0cd609f6e81e0b34a7bae1abfca9d87578",
+          "paymentEvents": [],
+          "publicPriceReleaseId": null,
+          "recognitionPolicyRevisionId": null,
+          "renewalNoticeAt": null,
+          "renewalNoticeTimeZone": null,
+          "revisionNo": 1,
+          "schemaVersion": 1,
+          "status": "quote",
+          "termination": "unknown"
+        }
+      },
+      "saved": {
+        "identity": {
+          "archivedAt": null,
+          "createdAt": "2026-10-07T00:00:00Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "currentRevisionId": "c4ce8b7b-01b0-41a8-b159-dc26c82e2ebc",
+          "dataMode": "customer",
+          "generation": 1,
+          "id": "8b4e9ad0-9db6-4b83-a39d-a04b13c6036f",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "updatedAt": "2026-10-07T00:00:00Z"
+        },
+        "revision": {
+          "counterparty": "합성 calculator 예시 제공자",
+          "createdAt": "2026-10-07T00:00:00Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "currency": "USD",
+          "dataMode": "customer",
+          "effectivePeriod": {
+            "end": "2027-10-01T00:00:00Z",
+            "start": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "entityId": "8b4e9ad0-9db6-4b83-a39d-a04b13c6036f",
+          "evidence": [
+            {
+              "applicabilityRevisionId": "synthetic-manual-reference-only",
+              "dataType": "synthetic_fixture",
+              "revisionId": "synthetic-calculator-default-v1",
+              "scope": "public"
+            }
+          ],
+          "executedAt": null,
+          "id": "c4ce8b7b-01b0-41a8-b159-dc26c82e2ebc",
+          "name": "합성 calculator 기본값",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "parentRevisionId": null,
+          "payloadHash": "283a1cccb81a6619d38a7102e53f1f0cd609f6e81e0b34a7bae1abfca9d87578",
+          "paymentEvents": [],
+          "publicPriceReleaseId": null,
+          "recognitionPolicyRevisionId": null,
+          "renewalNoticeAt": null,
+          "renewalNoticeTimeZone": null,
+          "revisionNo": 1,
+          "schemaVersion": 1,
+          "status": "quote",
+          "termination": "unknown"
+        }
+      },
+      "scope": {
+        "dataMode": "customer",
+        "organizationId": "00000000-0000-4000-8000-000000000201"
+      },
+      "source": {
+        "cost": "99440",
+        "disclaimer": "합성 calculator 예시이며 실견적·체결 계약·공개 원문 수입이 아닙니다.",
+        "fixtureId": "synthetic-calculator-default-v1",
+        "sourceKind": "synthetic_fixture",
+        "sourceLocation": "document:synthetic-calculator-default-v1",
+        "syntheticDependency": true
+      }
+    },
+    "P06_ACTUAL": {
+      "alternativeKeys": [
+        "organizationId",
+        "dataMode",
+        "id",
+        "entityId",
+        "revisionNo",
+        "parentRevisionId",
+        "schemaVersion",
+        "payloadHash",
+        "createdAt",
+        "createdBy",
+        "caseRevisionId",
+        "name",
+        "changeType",
+        "period",
+        "currency",
+        "outcomeDefinitionRevisionId",
+        "requirementRevisionId",
+        "costCoverage",
+        "missingCostFields",
+        "qualityRatio",
+        "outcome",
+        "components",
+        "assumptions",
+        "evidence",
+        "syntheticDependency"
+      ],
+      "evaluationId": "ae29d552-39e2-816d-8181-7928b749796d",
+      "fingerprint": "7e8664b1cb50ab5e1b2984503232da8b00d34e6ce6ee1e9cdd984ae4946181da",
+      "manifest": {
+        "alternativeRevisions": [
+          {
+            "components": [
+              {
+                "economicEventIds": ["4f39d706-485b-84c2-8125-87c35c6732a5"],
+                "execution": null,
+                "id": "ac21c38a-cabd-83e0-80fe-1ababfc64c6f",
+                "target": {
+                  "dataMode": "customer",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "serviceId": "4f70d862-4b86-4c1b-91f6-88c95b02060d",
+                  "serviceRevisionId": "a4dffe57-975d-4d5f-8a91-04b767e760a1",
+                  "type": "service"
+                }
+              }
+            ],
+            "id": "282cbaa0-f1c8-834a-8f31-1b5847925f1a",
+            "payloadHash": "a1835a2024643dcfb49727b1dde8b4b6244e65eaab2bdad54f569b734e26a0f1"
+          },
+          {
+            "components": [
+              {
+                "economicEventIds": ["f9312ab1-eabc-8155-89c2-415d993dcd50"],
+                "execution": null,
+                "id": "7af374c1-24dd-862e-8e6f-965ec97a2949",
+                "target": {
+                  "dataMode": "customer",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "serviceId": "4f70d862-4b86-4c1b-91f6-88c95b02060d",
+                  "serviceRevisionId": "a4dffe57-975d-4d5f-8a91-04b767e760a1",
+                  "type": "service"
+                }
+              }
+            ],
+            "id": "88efec4b-445b-8dd1-821e-c934a5498edb",
+            "payloadHash": "bfa6a42e302ed14f60dcafd4e2b72000a975afbfdb89e72d8195cbbd5c07dbdb"
+          },
+          {
+            "components": [
+              {
+                "economicEventIds": ["7b0c9683-191f-8d7e-825f-885cf59d79e7"],
+                "execution": null,
+                "id": "d222427e-09a3-8a9a-809a-b1e7af3cbee3",
+                "target": {
+                  "dataMode": "customer",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "serviceId": "4f70d862-4b86-4c1b-91f6-88c95b02060d",
+                  "serviceRevisionId": "a4dffe57-975d-4d5f-8a91-04b767e760a1",
+                  "type": "service"
+                }
+              }
+            ],
+            "id": "4a2ac07f-5f12-8543-8a88-13ad98a212cb",
+            "payloadHash": "b53dbf2479296d3556b2a376a27da2d1458c5d1f73e6bcbcef24feb6603eac1e"
+          }
+        ],
+        "baselineAlternativeRevisionId": "282cbaa0-f1c8-834a-8f31-1b5847925f1a",
+        "casePayloadHash": "71595c04baad0e4bc573f9c813520d70fdb1d88bc1c7993a43740d9b9e020d06",
+        "caseRevisionId": "167e58b6-70be-8b92-8420-487d90826954",
+        "costBoundaryRevisionId": null,
+        "engineVersion": "enterprise-decision-1.0.0",
+        "outcomeDefinitionRevisionId": null,
+        "requirementRevisionId": null,
+        "reviewPolicyRevisionId": null
+      },
+      "resultHash": "6cbc44a44e3ca0c7af3de0c5918a8daff95943f5af4d9579e9fecc6b9949246d",
+      "selection": {
+        "caseRevisionId": "167e58b6-70be-8b92-8420-487d90826954",
+        "conditions": [],
+        "dataMode": "customer",
+        "evaluationRunId": "ae29d552-39e2-816d-8181-7928b749796d",
+        "id": "a1053378-9fe8-8923-854a-91e1161db9d1",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "reason": "합성 시연 선택; 실제 승인 아님",
+        "recordedAt": "2026-10-07T00:00:00Z",
+        "recordedBy": "00000000-0000-4000-8000-000000000101",
+        "selectedAlternativeRevisionId": "282cbaa0-f1c8-834a-8f31-1b5847925f1a",
+        "selectionType": "select",
+        "supersedesRecordId": null
+      }
+    }
+  },
+  "evidenceHashes": [
+    {
+      "path": "docs/plans/enterprise-ai-economics/acceptance-task-map.csv",
+      "sha256": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/05-current-delivery-scope.md",
+      "sha256": "591a6b88c845764007d57d45198dcbdf1012466d36cdcfc33917f3023026657b"
+    },
+    {
+      "path": "docs/design/tca-clustermax/03-provider-comparison.md",
+      "sha256": "9ac003b7f2438c9af326da728f0674e519abc7aa294b63efc1c65e45ad83d36b"
+    },
+    {
+      "path": "docs/design/enterprise-ai-economics/02-domain-and-state.md",
+      "sha256": "5bc7694b73566bcbe3a212944eb7dfc75fc5c7f7ef54ff72d71b7c75d4ccc02c"
+    },
+    {
+      "path": "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "sha256": "45efe74173c252ca76fcad1c954e13f34df755d20f662269d3b66bdccbd4c870"
+    },
+    {
+      "path": "test/support/enterprise-evidence-provider-full-oracle.ts",
+      "sha256": "665aeefe4b74e5a09180ace96f78bccb92f17123a8e11f156178835a3c097992"
+    },
+    {
+      "path": ".data/evidence-acceptance-v1-v2-followup/provider/owning-test-red.log",
+      "sha256": "c4fca38fad03656edb58c354f0b47bf61949d222356b5508daa68b5865b08d78"
+    },
+    {
+      "path": "src/domain/enterprise/alternative.ts",
+      "sha256": "c9f221e8f4c1595deea858e37bad069aff0513501db6756cdfe9732a49296501"
+    },
+    {
+      "path": "src/domain/enterprise/decision-evaluation.ts",
+      "sha256": "611d5f0eaa563df57311c1a279fa6d701cce9d607ba049c81611525d4b53c007"
+    },
+    {
+      "path": "src/domain/enterprise/commercial-contract.ts",
+      "sha256": "674a9e75d06afd2eb10f39cdce205ad49b7f370c47db322d811256f9434c5f3f"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/evaluate-decision.ts",
+      "sha256": "033126025bedfd2121a26c387f15edd1af519b9c9564058bb72c291b0177da2f"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decisions.ts",
+      "sha256": "f48b36061cc4a9ad3838988f8a674e9b3909bc0917a7724cc20e2bc9315b2370"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/investments.ts",
+      "sha256": "ea5a345b6a8a2e27e6ebbad2acb044de6b1f9a3274270926382f2d5eaf1b9b0d"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-case-schema.ts",
+      "sha256": "3bfa7e7d02e909ffc2044810c213d25da4348ee06b580b1ca4a53171552f26a2"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-evidence.ts",
+      "sha256": "9f4815744d199ab217dbfdc586fb2aeb83c44a659ae6fe12b2715d4144c02697"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+      "sha256": "6e24dcaad26aa7a856bf65895be49f17bc8c43a5747a894e1ce5ed3daff5bcfa"
+    },
+    {
+      "path": "src/infrastructure/reference-data/gpu-prices/2026-10.json",
+      "sha256": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2"
+    },
+    {
+      "path": "test/support/enterprise-investments.ts",
+      "sha256": "7e28c9cfd212b1302dd1bd27d42a3556a403410dc75f0f8d2544f5bf9c45e91a"
+    },
+    {
+      "path": "test/unit/domain/enterprise/decision-fixtures.ts",
+      "sha256": "6390cc5db0e33376b95ab8975f1ee5cc61d7edc3396e6d2ca3f8bc1d7caed891"
+    },
+    {
+      "path": ".data/evidence-acceptance-v1-v2-followup/provider/scoped-eslint-receipt.json",
+      "sha256": "78104b3c2cdc95f377d8a9dacaf908193bb3fbb58409061cdc4472f32967a7b4"
+    }
+  ],
+  "generatedAtUtc": "2026-10-08T03:26:15Z"
+}

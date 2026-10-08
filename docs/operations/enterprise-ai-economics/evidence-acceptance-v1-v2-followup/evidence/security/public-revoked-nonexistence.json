@@ -1,0 +1,32 @@
+{
+  "id": "public-revoked-nonexistence",
+  "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+  "mock": "synthetic organization, identity, raw text and quantity",
+  "observed": [
+    {
+      "suffix": "",
+      "uniform": {
+        "code": "PUBLIC_LINK_NOT_FOUND",
+        "message": "링크를 열 수 없다. 링크가 폐기되었거나 주소가 잘못되었다.",
+        "retryable": false
+      }
+    },
+    {
+      "suffix": "/export?format=json",
+      "uniform": {
+        "code": "PUBLIC_LINK_NOT_FOUND",
+        "message": "링크를 열 수 없다. 링크가 폐기되었거나 주소가 잘못되었다.",
+        "retryable": false
+      }
+    },
+    {
+      "suffix": "/export?format=csv",
+      "uniform": {
+        "code": "PUBLIC_LINK_NOT_FOUND",
+        "message": "링크를 열 수 없다. 링크가 폐기되었거나 주소가 잘못되었다.",
+        "retryable": false
+      }
+    }
+  ]
+}

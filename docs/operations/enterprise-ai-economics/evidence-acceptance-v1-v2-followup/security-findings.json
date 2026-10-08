@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "actualExecutionHead": "b40be4c1063eae21d8d5757efe581bec4d72489e",
+  "embeddedProductBase": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "appliedOwnerFix": "8b692ba9f76935ea76950640252714dd51396938",
+  "owning": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "exitCode": 0,
+    "durationSeconds": 91.15
+  },
+  "browser": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "durationSeconds": 6.5,
+    "baselineBeforeOwnerFix": "6ce5a8d",
+    "runtime": "actual Next TCP localhost3181 and Chromium, fixed public workbook release2026-06; synthetic local identity and own isolated disk DB"
+  },
+  "criteria": {
+    "C07": "PASS current05 implemented public serializer/share/s/raw-attachment/output families",
+    "C04": "PARTIAL",
+    "EE-DATA-09": "PARTIAL",
+    "EE-SYS-03": "PARTIAL",
+    "EE-SYS-04": "FAIL from separate revoked-source replay canary"
+  },
+  "proofs": [
+    {
+      "file": "evidence/security/actual-composite-target-constraints.json",
+      "id": "actual-composite-target-constraints",
+      "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+      "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+      "mock": "synthetic organization, identity, raw text and quantity",
+      "observed": {
+        "positive": "canonical existing exact applicability persisted for 2 services",
+        "rejected": [
+          {
+            "kind": "foreign_service",
+            "expectedSqlState": "23503"
+          },
+          {
+            "kind": "wrong_type",
+            "expectedSqlState": "23514"
+          }
+        ],
+        "businessUnchanged": {
+          "scenarios": 1,
+          "revisions": 1,
+          "runs": 1,
+          "registrations": 0,
+          "bindings": 0,
+          "bindingRevisions": 0,
+          "allocations": 0,
+          "audit": 5
+        },
+        "native": "PGlite PostgreSQL constraints; no native concurrent race claim"
+      }
+    },
+    {
+      "file": "evidence/security/catalog-raw-attachment-isolation.json",
+      "id": "catalog-raw-attachment-isolation",
+      "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+      "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+      "mock": "synthetic organization, identity, raw text and quantity",
+      "observed": {
+        "positiveBytes": 113,
+        "positiveHash": "ba6790e9768002e082c77301043bbb2d96ea0a4cc308b8df457a984c80c466cf",
+        "foreignAndMissing": [
+          {
+            "code": "NOT_FOUND",
+            "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+            "retryable": false
+          },
+          {
+            "code": "NOT_FOUND",
+            "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+            "retryable": false
+          }
+        ],
+        "editor": 403,
+        "anonymousFile": 401,
+        "anonymousSummary": [
+          {
+            "code": "NOT_FOUND",
+            "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+            "retryable": false
+          },
+          {
+            "code": "NOT_FOUND",
+            "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+            "retryable": false
+          }
+        ],
+        "downloadedAudit": "catalog_evidence.downloaded; one authorized access only",
+        "businessUnchanged": {
+          "scenarios": 1,
+          "revisions": 1,
+          "runs": 1,
+          "registrations": 0,
+          "bindings": 0,
+          "bindingRevisions": 0,
+          "allocations": 0,
+          "audit": 5
+        },
+        "actorBoundary": "synthetic currentActor refreshed per role; production Clerk unproved",
+        "e02Boundary": "legacy source_evidence P18 actual; E02 native captures have no raw HTTP mount"
+      }
+    },
+    {
+      "file": "evidence/security/fixed-evidence-isolation.json",
+      "id": "fixed-evidence-isolation",
+      "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+      "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+      "mock": "synthetic organization, identity, raw text and quantity",
+      "observed": {
+        "positive": 200,
+        "foreign": 404,
+        "missing": 404,
+        "wrongMode": 404,
+        "role": 403,
+        "anonymous": 401
+      }
+    },
+    {
+      "file": "evidence/security/mapping-project-and-evidence-isolation.json",
+      "id": "mapping-project-and-evidence-isolation",
+      "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+      "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+      "mock": "synthetic organization, identity, raw text and quantity",
+      "observed": {
+        "registeredIdentityDistinctFromTemplate": true,
+        "secondProjectImplicitBinding": false,
+        "crossProject": 404,
+        "evidenceStatuses": [422, 422, 422],
+        "businessUnchanged": {
+          "scenarios": 2,
+          "revisions": 2,
+          "runs": 2,
+          "registrations": 1,
+          "bindings": 0,
+          "bindingRevisions": 0,
+          "allocations": 0,
+          "audit": 7
+        },
+        "fixedReadRevision": "00f3da5d-a096-44c8-b798-4d3aa89b8467"
+      }
+    },
+    {
+      "file": "evidence/security/public-revoked-nonexistence.json",
+      "id": "public-revoked-nonexistence",
+      "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+      "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+      "mock": "synthetic organization, identity, raw text and quantity",
+      "observed": [
+        {
+          "suffix": "",
+          "uniform": {
+            "code": "PUBLIC_LINK_NOT_FOUND",
+            "message": "링크를 열 수 없다. 링크가 폐기되었거나 주소가 잘못되었다.",
+            "retryable": false
+          }
+        },
+        {
+          "suffix": "/export?format=json",
+          "uniform": {
+            "code": "PUBLIC_LINK_NOT_FOUND",
+            "message": "링크를 열 수 없다. 링크가 폐기되었거나 주소가 잘못되었다.",
+            "retryable": false
+          }
+        },
+        {
+          "suffix": "/export?format=csv",
+          "uniform": {
+            "code": "PUBLIC_LINK_NOT_FOUND",
+            "message": "링크를 열 수 없다. 링크가 폐기되었거나 주소가 잘못되었다.",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "file": "evidence/security/public-s-and-downloads.json",
+      "id": "public-s-and-downloads",
+      "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+      "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+      "mock": "synthetic organization, identity, raw text and quantity",
+      "observed": {
+        "publicRelease": {
+          "releaseId": "2026-06-workbook",
+          "title": "워크북 가격 기준 2026년 6월",
+          "priceAsOf": "2026-06",
+          "verification": "unverified"
+        },
+        "privateRawPositiveHash": "36634e3871b4e1e02c435538dc99da79ea228f412ada88ba9649f27c54a1ea58",
+        "sDecodedHash": "59dc9a80671db2060a402b5c8ee8e639f7c64ded98670b38ef5051f47b343fd0",
+        "downloads": [
+          {
+            "format": "json",
+            "bytes": 32600,
+            "hash": "d69c52db6c7786c9a9470a6de41cb0916105a63f86cb266ad1e2845596127161"
+          },
+          {
+            "format": "csv",
+            "bytes": 1834,
+            "hash": "f96873465b3d61c0feccea3f884e6e0df69011b06d2ede953c5d04437c3ee8a6"
+          }
+        ],
+        "replayTokenStored": false
+      }
+    },
+    {
+      "file": "evidence/security/raw-adapter-isolation.json",
+      "id": "raw-adapter-isolation",
+      "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+      "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+      "mock": "synthetic organization, identity, raw text and quantity",
+      "observed": {
+        "immutableCaptureHash": "633a2d8a427cfc31d7eaf0d6484e7ea80d093ea51c3a8b3ce23985c95e98276f",
+        "rawHash": "36634e3871b4e1e02c435538dc99da79ea228f412ada88ba9649f27c54a1ea58",
+        "foreignAndPublicBytes": null,
+        "currentRead": "denied",
+        "boundary": "repository actual; raw HTTP attachment route unavailable"
+      }
+    },
+    {
+      "file": "evidence/security/s-contract.json",
+      "id": "s-contract",
+      "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+      "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+      "mock": "synthetic organization, identity, raw text and quantity",
+      "observed": {
+        "encoded": false,
+        "decoded": false,
+        "errorCode": "SHARE_STATE_CONTRACT_BLOCKED",
+        "referenceMode": "typed synthetic negative input; no real contract"
+      }
+    },
+    {
+      "file": "evidence/security/s-organization_fx.json",
+      "id": "s-organization_fx",
+      "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+      "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+      "mock": "synthetic organization, identity, raw text and quantity",
+      "observed": {
+        "encoded": false,
+        "decoded": false,
+        "errorCode": "SHARE_STATE_PRIVATE_REFERENCE_BLOCKED",
+        "referenceMode": "typed synthetic negative input; no real contract"
+      }
+    },
+    {
+      "file": "evidence/security/scenario-import-foreign-project.json",
+      "id": "scenario-import-foreign-project",
+      "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+      "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+      "mock": "synthetic organization, identity, raw text and quantity",
+      "observed": {
+        "positive": 200,
+        "positiveCreated": 1,
+        "rejected": [
+          {
+            "code": "NOT_FOUND",
+            "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+            "retryable": false
+          },
+          {
+            "code": "NOT_FOUND",
+            "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+            "retryable": false
+          }
+        ],
+        "businessUnchanged": {
+          "scenarios": 2,
+          "revisions": 2,
+          "runs": 2,
+          "registrations": 0,
+          "bindings": 0,
+          "bindingRevisions": 0,
+          "allocations": 0,
+          "audit": 6
+        }
+      }
+    }
+  ],
+  "remaining": [
+    "all target types and calculation/cache isolation matrix",
+    "production Clerk session transitions",
+    "native concurrency for other mutations"
+  ],
+  "fixtureErrorsResolved": [
+    "initial generated-column SQL insert and wrong applicability table reference",
+    "browser route-announcer ambiguity and .releaseId fixture property",
+    "actual raw attachment helper project function typing"
+  ],
+  "productFailuresInThisFile": 0
+}

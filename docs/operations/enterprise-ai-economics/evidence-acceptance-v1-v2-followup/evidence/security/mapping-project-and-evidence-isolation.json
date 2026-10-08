@@ -1,0 +1,27 @@
+{
+  "id": "mapping-project-and-evidence-isolation",
+  "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+  "mock": "synthetic organization, identity, raw text and quantity",
+  "observed": {
+    "registeredIdentityDistinctFromTemplate": true,
+    "secondProjectImplicitBinding": false,
+    "crossProject": 404,
+    "evidenceStatuses": [
+      422,
+      422,
+      422
+    ],
+    "businessUnchanged": {
+      "scenarios": 2,
+      "revisions": 2,
+      "runs": 2,
+      "registrations": 1,
+      "bindings": 0,
+      "bindingRevisions": 0,
+      "allocations": 0,
+      "audit": 7
+    },
+    "fixedReadRevision": "00f3da5d-a096-44c8-b798-4d3aa89b8467"
+  }
+}

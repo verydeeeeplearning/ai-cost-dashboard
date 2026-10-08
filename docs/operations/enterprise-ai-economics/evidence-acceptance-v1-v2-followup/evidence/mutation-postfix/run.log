@@ -1,0 +1,226 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ❯ |db| test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts (49 tests | 6 failed | 42 skipped) 56722ms
+   ❯ C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조 (49)
+     ↓ evidence.source.create 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ evidence.source.create 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ evidence.source.create 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ evidence.state 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ evidence.state 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ evidence.state 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ evidence.rights 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ evidence.rights 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ evidence.rights 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ evidence.applicability 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ evidence.applicability 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ evidence.applicability 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ evidence.record 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ evidence.record 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ evidence.record 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ decision.create 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ decision.create 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ decision.create 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ decision.revise 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ decision.revise 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ decision.revise 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ decision.preview 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ decision.preview 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ decision.preview 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ decision.freeze 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ decision.freeze 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ decision.freeze 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ decision.record 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ decision.record 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ decision.record 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ review.export 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ review.export 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ review.export 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ portfolio.decision 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ portfolio.decision 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ portfolio.decision 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ portfolio.authorization 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ portfolio.authorization 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ portfolio.authorization 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     ↓ portfolio.budget 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다
+     ↓ portfolio.budget 성공 재전송은 현재 role 회수를 다시 확인합니다
+     ↓ portfolio.budget 성공 재전송은 현재 membership 회수를 다시 확인합니다
+     × decision.create 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다 16766ms
+     × decision.revise 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다 6163ms
+     × decision.preview 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다 6307ms
+     × decision.freeze 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다 6311ms
+     × decision.record 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다 5415ms
+     ✓ review.export 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다 9927ms
+     × portfolio.decision 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다 5816ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed | 42 skipped (49)
+   Start at  12:56:04
+   Duration  62.83s (tests 91%, transform 7%, import 3%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-acceptance-v1-v2-followup/mutation-postfix/results.json
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts > C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조 > decision.create 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다
+AssertionError: decision.create source-rights-revoked: expected { replayDenied: false, …(3) } to deeply equal { replayDenied: true, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "canaryAbsent": true,
+-   "freshDenied": true,
+-   "replayDenied": true,
+-   "unchanged": true,
++   "canaryAbsent": false,
++   "freshDenied": false,
++   "replayDenied": false,
++   "unchanged": false,
+  }
+
+ ❯ record test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:96:43
+     94|     ...(response === undefined ? {} : { response }),
+     95|   })
+     96|   expect(actual, spec.name + ' ' + check).toEqual(expected)
+       |                                           ^
+     97| }
+     98| describe('C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조', () => {
+ ❯ test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:253:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts > C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조 > decision.revise 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다
+AssertionError: decision.revise source-rights-revoked: expected { replayDenied: false, …(3) } to deeply equal { replayDenied: true, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "canaryAbsent": true,
+-   "freshDenied": true,
+-   "replayDenied": true,
++   "canaryAbsent": false,
++   "freshDenied": false,
++   "replayDenied": false,
+    "unchanged": true,
+  }
+
+ ❯ record test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:96:43
+     94|     ...(response === undefined ? {} : { response }),
+     95|   })
+     96|   expect(actual, spec.name + ' ' + check).toEqual(expected)
+       |                                           ^
+     97| }
+     98| describe('C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조', () => {
+ ❯ test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:253:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts > C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조 > decision.preview 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다
+AssertionError: decision.preview source-rights-revoked: expected { replayDenied: false, …(3) } to deeply equal { replayDenied: true, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "canaryAbsent": true,
+-   "freshDenied": true,
+-   "replayDenied": true,
++   "canaryAbsent": false,
++   "freshDenied": false,
++   "replayDenied": false,
+    "unchanged": true,
+  }
+
+ ❯ record test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:96:43
+     94|     ...(response === undefined ? {} : { response }),
+     95|   })
+     96|   expect(actual, spec.name + ' ' + check).toEqual(expected)
+       |                                           ^
+     97| }
+     98| describe('C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조', () => {
+ ❯ test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:253:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts > C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조 > decision.freeze 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다
+AssertionError: decision.freeze source-rights-revoked: expected { replayDenied: false, …(3) } to deeply equal { replayDenied: true, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "canaryAbsent": true,
+-   "freshDenied": true,
+-   "replayDenied": true,
+-   "unchanged": true,
++   "canaryAbsent": false,
++   "freshDenied": false,
++   "replayDenied": false,
++   "unchanged": false,
+  }
+
+ ❯ record test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:96:43
+     94|     ...(response === undefined ? {} : { response }),
+     95|   })
+     96|   expect(actual, spec.name + ' ' + check).toEqual(expected)
+       |                                           ^
+     97| }
+     98| describe('C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조', () => {
+ ❯ test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:253:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts > C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조 > decision.record 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다
+AssertionError: decision.record source-rights-revoked: expected { replayDenied: false, …(3) } to deeply equal { replayDenied: true, …(3) }
+
+- Expected
++ Received
+
+  {
+    "canaryAbsent": true,
+-   "freshDenied": true,
+-   "replayDenied": true,
++   "freshDenied": false,
++   "replayDenied": false,
+    "unchanged": true,
+  }
+
+ ❯ record test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:96:43
+     94|     ...(response === undefined ? {} : { response }),
+     95|   })
+     96|   expect(actual, spec.name + ' ' + check).toEqual(expected)
+       |                                           ^
+     97| }
+     98| describe('C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조', () => {
+ ❯ test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:253:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts > C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조 > portfolio.decision 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다
+AssertionError: portfolio.decision source-rights-revoked: expected { replayDenied: false, …(3) } to deeply equal { replayDenied: true, …(3) }
+
+- Expected
++ Received
+
+  {
+    "canaryAbsent": true,
+-   "freshDenied": true,
+-   "replayDenied": true,
++   "freshDenied": false,
++   "replayDenied": false,
+    "unchanged": true,
+  }
+
+ ❯ record test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:96:43
+     94|     ...(response === undefined ? {} : { response }),
+     95|   })
+     96|   expect(actual, spec.name + ' ' + check).toEqual(expected)
+       |                                           ^
+     97| }
+     98| describe('C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조', () => {
+ ❯ test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts:253:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+

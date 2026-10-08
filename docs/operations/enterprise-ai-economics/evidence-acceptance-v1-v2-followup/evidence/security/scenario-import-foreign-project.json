@@ -1,0 +1,32 @@
+{
+  "id": "scenario-import-foreign-project",
+  "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+  "mock": "synthetic organization, identity, raw text and quantity",
+  "observed": {
+    "positive": 200,
+    "positiveCreated": 1,
+    "rejected": [
+      {
+        "code": "NOT_FOUND",
+        "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+        "retryable": false
+      },
+      {
+        "code": "NOT_FOUND",
+        "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+        "retryable": false
+      }
+    ],
+    "businessUnchanged": {
+      "scenarios": 2,
+      "revisions": 2,
+      "runs": 2,
+      "registrations": 0,
+      "bindings": 0,
+      "bindingRevisions": 0,
+      "allocations": 0,
+      "audit": 6
+    }
+  }
+}

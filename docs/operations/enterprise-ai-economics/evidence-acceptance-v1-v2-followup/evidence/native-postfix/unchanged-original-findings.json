@@ -1,0 +1,58 @@
+{
+  "data": "synthetic demo customer stand-ins; no real customer records",
+  "database": "actual native PostgreSQL; localhost:5549/acdb_integration",
+  "connectionA": {
+    "pid": 35,
+    "version": "PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "database": "acdb_integration",
+    "server_version": "16.14 (Debian 16.14-1.pgdg13+1)"
+  },
+  "connectionB": {
+    "pid": 36,
+    "database": "acdb_integration"
+  },
+  "transport": "production Route Handler called with Request; no TCP HTTP server",
+  "criterionOverallPass": false,
+  "baseline": {
+    "status": 201,
+    "counts": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "receiptId": "2dfa151f-d1e3-4455-b0ea-55f8f16897c0",
+    "contentHash": "57c3e88de9ea6080496e905e10739365a869aee85d6eeb778fa74beb7ae6586b",
+    "replay": "same key same receipt; changed projection same key 409"
+  },
+  "prepareThenRevoke": {
+    "result": "PASS for this narrow case",
+    "commitError": "FORBIDDEN",
+    "replayStatus": 403,
+    "downloadStatus": 403,
+    "counts": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "fixedRunAndStorageUnchanged": true
+  },
+  "actualRendererThenRevoke": {
+    "result": "PASS for this narrow case",
+    "renderer": "actual local ChromiumEnterpriseReviewPdfRenderer",
+    "pdfBytes": 90425,
+    "routeStatus": 403,
+    "counts": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "noPartialStorage": true
+  },
+  "harnessError": {
+    "name": "Error",
+    "message": "Failed query: select * from enterprise_evidence_source_controls where scope_key=$1 and source_revision_id=$2 for update\nparams: org:00000000-0000-4000-8000-000000000201:demo,ff2116fe-1033-4b03-a972-e28dca073721"
+  }
+}

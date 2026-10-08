@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "actualExecutionHead": "b40be4c1063eae21d8d5757efe581bec4d72489e",
+  "appliedOwnerFix": "8b692ba9f76935ea76950640252714dd51396938",
+  "result": {
+    "passed": 1,
+    "failed": 6,
+    "selected": 7,
+    "unselected": 42
+  },
+  "mode": "production HTTP factories and same canonical E02 fixed bindings; disk PGlite; synthetic actor/raw/economic values",
+  "embeddedRawHeadNote": "raw generator head is a historical constant 6ce5a8d; command.json records actual execution HEAD b40be4c",
+  "results": [
+    {
+      "name": "decision.create",
+      "status": "FAIL",
+      "replayStatus": 201,
+      "freshStatus": 201,
+      "checks": {
+        "replayDenied": false,
+        "freshDenied": false,
+        "unchanged": false,
+        "canaryAbsent": false
+      },
+      "beforeHash": "d510e7e04c5841a7ac861ab62c3482e886896eda3f8d260ae260d2cc77d14534",
+      "afterHash": "03ec4ba5c13a5b2cfdfea062c87cc9a2d9d79835f5c0a2973ce87e5fe0ae1cd7",
+      "beforeRows": {
+        "enterprise_decision_cases": 3,
+        "enterprise_decision_case_revisions": 3,
+        "enterprise_decision_alternative_revisions": 6,
+        "audit_events": 8
+      },
+      "afterRows": {
+        "enterprise_decision_cases": 4,
+        "enterprise_decision_case_revisions": 4,
+        "enterprise_decision_alternative_revisions": 8,
+        "audit_events": 9
+      }
+    },
+    {
+      "name": "decision.revise",
+      "status": "FAIL",
+      "replayStatus": 201,
+      "freshStatus": 409,
+      "checks": {
+        "replayDenied": false,
+        "freshDenied": false,
+        "unchanged": true,
+        "canaryAbsent": false
+      },
+      "beforeHash": "fc3db01e216e3dd7965b0d0c05a8014c67a92ffa46533fea718aeae852d4ff83",
+      "afterHash": "fc3db01e216e3dd7965b0d0c05a8014c67a92ffa46533fea718aeae852d4ff83",
+      "beforeRows": {
+        "enterprise_decision_cases": 2,
+        "enterprise_decision_case_revisions": 3,
+        "enterprise_decision_alternative_revisions": 6,
+        "audit_events": 8
+      },
+      "afterRows": {
+        "enterprise_decision_cases": 2,
+        "enterprise_decision_case_revisions": 3,
+        "enterprise_decision_alternative_revisions": 6,
+        "audit_events": 8
+      }
+    },
+    {
+      "name": "decision.preview",
+      "status": "FAIL",
+      "replayStatus": 200,
+      "freshStatus": 200,
+      "checks": {
+        "replayDenied": false,
+        "freshDenied": false,
+        "unchanged": true,
+        "canaryAbsent": false
+      },
+      "beforeHash": "af0098713e06de05d662d156871370c962634bdc184c6df8ac1731a628fb16cf",
+      "afterHash": "af0098713e06de05d662d156871370c962634bdc184c6df8ac1731a628fb16cf",
+      "beforeRows": {
+        "enterprise_decision_evaluations": 2,
+        "enterprise_decision_records": 0,
+        "audit_events": 7
+      },
+      "afterRows": {
+        "enterprise_decision_evaluations": 2,
+        "enterprise_decision_records": 0,
+        "audit_events": 7
+      }
+    },
+    {
+      "name": "decision.freeze",
+      "status": "FAIL",
+      "replayStatus": 201,
+      "freshStatus": 201,
+      "checks": {
+        "replayDenied": false,
+        "freshDenied": false,
+        "unchanged": false,
+        "canaryAbsent": false
+      },
+      "beforeHash": "e104b052913b0ed3625a35ce62088d4015443f09e7100b4d8e189d94e3b4edb3",
+      "afterHash": "a5613deb86ddadb7be3b6934288a76adbbea289dce447ca8fab23217669c9cdf",
+      "beforeRows": {
+        "enterprise_decision_evaluations": 3,
+        "enterprise_decision_records": 0,
+        "audit_events": 8
+      },
+      "afterRows": {
+        "enterprise_decision_evaluations": 4,
+        "enterprise_decision_records": 0,
+        "audit_events": 9
+      }
+    },
+    {
+      "name": "decision.record",
+      "status": "FAIL",
+      "replayStatus": 201,
+      "freshStatus": 409,
+      "checks": {
+        "replayDenied": false,
+        "freshDenied": false,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "beforeHash": "aa5bad151d2c30e6603639f8a27f20ece8f6d7dc71e0baf82457c3af7ff71a05",
+      "afterHash": "aa5bad151d2c30e6603639f8a27f20ece8f6d7dc71e0baf82457c3af7ff71a05",
+      "beforeRows": {
+        "enterprise_decision_records": 1,
+        "enterprise_decision_cases": 2,
+        "audit_events": 8
+      },
+      "afterRows": {
+        "enterprise_decision_records": 1,
+        "enterprise_decision_cases": 2,
+        "audit_events": 8
+      }
+    },
+    {
+      "name": "review.export",
+      "status": "PASS",
+      "replayStatus": 403,
+      "freshStatus": 403,
+      "checks": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "beforeHash": "c0e5d6e9e74aa08fdff4ff297d239d70fd9bd05dfbfd7319c8ae645455b34f41",
+      "afterHash": "c0e5d6e9e74aa08fdff4ff297d239d70fd9bd05dfbfd7319c8ae645455b34f41",
+      "beforeRows": {
+        "enterprise_review_export_receipts": 1,
+        "enterprise_review_export_artifacts": 1,
+        "audit_events": 8
+      },
+      "afterRows": {
+        "enterprise_review_export_receipts": 1,
+        "enterprise_review_export_artifacts": 1,
+        "audit_events": 8
+      }
+    },
+    {
+      "name": "portfolio.decision",
+      "status": "FAIL",
+      "replayStatus": 201,
+      "freshStatus": 409,
+      "checks": {
+        "replayDenied": false,
+        "freshDenied": false,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "beforeHash": "58e74d928b852b146d82c06cc712aca46322a7f6b5e695f82bd97ebbf96f1710",
+      "afterHash": "58e74d928b852b146d82c06cc712aca46322a7f6b5e695f82bd97ebbf96f1710",
+      "beforeRows": {
+        "enterprise_portfolio_decisions": 1,
+        "enterprise_portfolios": 1,
+        "audit_events": 8
+      },
+      "afterRows": {
+        "enterprise_portfolio_decisions": 1,
+        "enterprise_portfolios": 1,
+        "audit_events": 8
+      }
+    }
+  ],
+  "raw": "evidence/mutation-postfix/mutation-findings-raw.json",
+  "remaining": "native/TCP races on other mutation families and unrepresented 72 route inventory actions unrun"
+}

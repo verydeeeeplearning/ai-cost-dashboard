@@ -1,0 +1,22 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ✓ |db| test/integration/http/enterprise/evidence-security-full-oracle.test.ts (10 tests) 84618ms
+   ✓ 원문 oracle: 공개 s·첨부 다운로드·수입/매핑의 실제 격리 (10)
+     ✓ C07 공개 고정 계획의 s 왕복·익명 JSON/CSV 첨부에는 같은 DB 내부 원문/근거와 조직 식별자가 없다 9859ms
+     ✓ C07 내부 contract 참조는 s 생성·수동 주입 s 읽기에서 모두 거부된다 8539ms
+     ✓ C07 내부 organization_fx 참조는 s 생성·수동 주입 s 읽기에서 모두 거부된다 8800ms
+     ✓ C07 폐기·잘못된·없는 공개 토큰의 조회와 JSON/CSV 첨부 오류는 존재 여부를 드러내지 않는다 9104ms
+     ✓ EE-DATA-09 보호 고정 근거는 다른 org/mode·익명·회수 역할과 존재하지 않는 ID를 대사한다 8000ms
+     ✓ EE-DATA-09 원문 adapter의 org/mode 격리와 권리 회수는 보관 바이트·과거 개정 해시를 재작성하지 않는다 9249ms
+     ✓ C04/EE-DATA-09 실제 다른 조직 프로젝트로 수입한 것과 없는 프로젝트는 같은 404이며 입력·run·감사가 없다 6730ms
+     ✓ C04/EE-DATA-09 동일 이름·템플릿의 다른 프로젝트 매핑 UUID와 다른 org·mode 근거를 확정하지 않는다 9070ms
+     ✓ C04/EE-SYS-03 실제 조직 복합 FK는 다른 org 업무 target과 미지원 target type을 거부한다 7974ms
+     ✓ C07/EE-DATA-09 실제 catalog 원문 첨부는 관리자의 bytes 양성대조와 타조직·없는ID·editor·익명 비노출을 유지한다 7287ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  12:56:03
+   Duration  91.15s (tests 93%, transform 5%, import 2%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-acceptance-v1-v2-followup/security-final/results.json

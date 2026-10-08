@@ -1,0 +1,30 @@
+{
+  "id": "actual-composite-target-constraints",
+  "productBaseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "actual": "typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public",
+  "mock": "synthetic organization, identity, raw text and quantity",
+  "observed": {
+    "positive": "canonical existing exact applicability persisted for 2 services",
+    "rejected": [
+      {
+        "kind": "foreign_service",
+        "expectedSqlState": "23503"
+      },
+      {
+        "kind": "wrong_type",
+        "expectedSqlState": "23514"
+      }
+    ],
+    "businessUnchanged": {
+      "scenarios": 1,
+      "revisions": 1,
+      "runs": 1,
+      "registrations": 0,
+      "bindings": 0,
+      "bindingRevisions": 0,
+      "allocations": 0,
+      "audit": 5
+    },
+    "native": "PGlite PostgreSQL constraints; no native concurrent race claim"
+  }
+}
