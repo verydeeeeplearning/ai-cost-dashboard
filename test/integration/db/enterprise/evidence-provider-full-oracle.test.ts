@@ -147,26 +147,36 @@ describe('P01~P06 현재05범위의 전체 oracle 독립 조사', () => {
     ).toHaveLength(0)
   })
   it('P05 RED calculator 기본값만으로 customer형 공급자 견적 상태를 등록하지 않는다', async () => {
-    const saved = await f.investments.reviseContract(f.context, {
-      scope: f.scope,
-      fields: { ...f.contractFields, status: 'quote' },
-    })
-    const read = await f.investments.read(
-      f.context,
-      {
+    const snapshot = async () =>
+      (
+        await f.database.client.query(
+          `select
+          (select count(*)::int from enterprise_commercial_contracts) identities,
+          (select count(*)::int from enterprise_commercial_contract_revisions) revisions,
+          (select count(*)::int from enterprise_commercial_source_refs) refs,
+          (select count(*)::int from enterprise_commercial_cash_events) cash,
+          (select count(*)::int from audit_events) audits`,
+        )
+      ).rows[0]
+    const before = await snapshot()
+    await expect(
+      f.investments.reviseContract(f.context, {
         scope: f.scope,
-        entityId: saved.identity.id,
-        revisionId: saved.revision.id,
-      },
-      'contract',
-    )
+        fields: { ...f.contractFields, status: 'quote' },
+      }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    const after = await snapshot()
     console.info(
       'P05_RED_ACTUAL',
-      canonicalJson({ source: SYNTHETIC_CALCULATOR_DEFAULT, scope: f.scope, saved, read }),
+      canonicalJson({
+        source: SYNTHETIC_CALCULATOR_DEFAULT,
+        scope: f.scope,
+        result: 'VALIDATION_FAILED',
+        before,
+        after,
+      }),
     )
-    expect(saved.revision.status, 'calculator 참고/가정은 quote 상태로 승격하면 안 됨').toBe(
-      'hypothesis',
-    )
+    expect(after).toEqual(before)
   })
   it('P06 GAP 실제 고정 실행/선택 manifest에는 공급업체 평가 개정 연결·가격개정·승인 기능이 없다', async () => {
     const view = await f.create()

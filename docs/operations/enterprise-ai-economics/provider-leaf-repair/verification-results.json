@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "base": "f46b7eba7337c0dfe0aa45f7e7f40159a3577152",
+  "productScope": [
+    "src/domain/enterprise/decision-evaluation.ts comparison()",
+    "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts evidence(value,writing)"
+  ],
+  "blockedScopeUntouched": [
+    "common UoW/auth",
+    "source-rights6paths",
+    "DTO/schema/SQL",
+    "bridge/billing consumption",
+    "presentation",
+    "official ledgers"
+  ],
+  "P04": {
+    "counterexample": "CLOSED",
+    "differentSupport": {
+      "comparability": {
+        "differences": ["PROVIDER_SUPPORT_SCOPE_DIFFERENT", "PROVIDER_INCLUDED_SERVICES_DIFFERENT"],
+        "status": "different"
+      },
+      "eligibility": {
+        "directCostComparison": false,
+        "fullTca": false,
+        "realizedRoi": false
+      }
+    },
+    "sameSupportPositive": "PASS assumed/fullTca remains",
+    "missingAmbiguous": "unknown; no fullTca/directCostComparison; costs preserved",
+    "inputContract": "existing supportPlan/includedServiceIds assumption statements, no schema or ProviderOffering rewrite"
+  },
+  "P05": {
+    "counterexample": "CLOSED",
+    "policy": "reject quote writes without same-org/mode commercial_contract reference; existing canonical fixed-binding/current-rights validation required",
+    "observed": {
+      "after": {
+        "audits": 3,
+        "cash": 0,
+        "identities": 0,
+        "refs": 0,
+        "revisions": 0
+      },
+      "before": {
+        "audits": 3,
+        "cash": 0,
+        "identities": 0,
+        "refs": 0,
+        "revisions": 0
+      },
+      "result": "VALIDATION_FAILED",
+      "scope": {
+        "dataMode": "customer",
+        "organizationId": "00000000-0000-4000-8000-000000000201"
+      },
+      "source": {
+        "cost": "99440",
+        "disclaimer": "합성 calculator 예시이며 실견적·체결 계약·공개 원문 수입이 아닙니다.",
+        "fixtureId": "synthetic-calculator-default-v1",
+        "sourceKind": "synthetic_fixture",
+        "sourceLocation": "document:synthetic-calculator-default-v1",
+        "syntheticDependency": true
+      }
+    },
+    "legacyCompatibility": "writing=false unchanged; actual repository and application both return the immutable legacy public-only quote before/after blocked adoption; stored payload/hash unchanged",
+    "normalQuote": "actual canonical E02 source/capture/captureRights/evidence/applicability stored successfully",
+    "processRightsRevocation": "new use VALIDATION_BLOCKED; historical read equals original revision",
+    "sourceWithdrawal": "existing owning investment-contracts test PASS"
+  },
+  "testPolicyAdjustment": {
+    "originalP04": "assertions unchanged",
+    "originalP05": "explicit VALIDATION_FAILED plus no identity/revision/ref/cash/audit row; authorized rejection instead of silent downgrade",
+    "beforeProof": "../evidence-acceptance-v1-v2-followup/evidence/provider/owning-test-red.log",
+    "initialBlankFixture": "upstream assertAlternativeRevision already rejects blank strings; expectation corrected to InvalidInputError, product unchanged"
+  },
+  "tests": {
+    "owning": {
+      "files": 6,
+      "passed": 36,
+      "failed": 0,
+      "total": 36,
+      "durationSeconds": 22.05,
+      "command": [
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+        "test/integration/db/enterprise/provider-quote-adoption.test.ts",
+        "test/integration/db/enterprise/investment-contracts.test.ts",
+        "test/unit/domain/enterprise/provider-support-scope.test.ts",
+        "test/unit/domain/enterprise/decision-evaluation.test.ts",
+        "test/unit/domain/enterprise/commercial-contract.test.ts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile.json=.data/provider-leaf-repair/owning-final/results.json"
+      ]
+    },
+    "related": {
+      "files": 6,
+      "passed": 17,
+      "failed": 0,
+      "total": 17,
+      "durationSeconds": 25.7,
+      "command": [
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/application/enterprise/evaluate-decision.test.ts",
+        "test/unit/application/enterprise/portfolio-evaluation.test.ts",
+        "test/integration/http/enterprise/investments-api.test.ts",
+        "test/integration/http/enterprise/investment-portfolios-api.test.ts",
+        "test/integration/db/enterprise/investment-portfolios.test.ts",
+        "test/integration/db/enterprise/investment-budget-links.test.ts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile.json=.data/provider-leaf-repair/regression/results.json"
+      ]
+    },
+    "legacyReaderStrengthened": {
+      "files": 1,
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "duplicateOfOwningCases": true,
+      "args": [
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/provider-quote-adoption.test.ts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile.json=.data/provider-leaf-repair/legacy-reader-complete/results.json"
+      ],
+      "base": "f46b7eba7337c0dfe0aa45f7e7f40159a3577152",
+      "sourceHashes": [
+        {
+          "path": "src/domain/enterprise/decision-evaluation.ts",
+          "sha256": "b7294b0eeccd49055a7da4542bbc33fbf19bb6d1984fe0f058757340c530a2c6"
+        },
+        {
+          "path": "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+          "sha256": "fa2241dd45e5c78b187f8d5a3570742eda01d842fff34c27ccc28160223ffd32"
+        },
+        {
+          "path": "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+          "sha256": "96fbdde5f6ff189b161073b1f11490b29fd4cbd2385ff97b72cd8b883ad50885"
+        },
+        {
+          "path": "test/integration/db/enterprise/provider-quote-adoption.test.ts",
+          "sha256": "b03512b97489ab755138619e00300977688bbe22e512b94e4719257ae9b252cf"
+        },
+        {
+          "path": "test/unit/domain/enterprise/provider-support-scope.test.ts",
+          "sha256": "202b113f96783b1b66296127bb774aa322b758eae79a80704fd803b3da04f48f"
+        }
+      ]
+    }
+  },
+  "quality": [
+    {
+      "tag": "typecheck-complete",
+      "args": ["typecheck"],
+      "base": "f46b7eba7337c0dfe0aa45f7e7f40159a3577152",
+      "sourceHashes": [
+        {
+          "path": "src/domain/enterprise/decision-evaluation.ts",
+          "sha256": "b7294b0eeccd49055a7da4542bbc33fbf19bb6d1984fe0f058757340c530a2c6"
+        },
+        {
+          "path": "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+          "sha256": "fa2241dd45e5c78b187f8d5a3570742eda01d842fff34c27ccc28160223ffd32"
+        },
+        {
+          "path": "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+          "sha256": "96fbdde5f6ff189b161073b1f11490b29fd4cbd2385ff97b72cd8b883ad50885"
+        },
+        {
+          "path": "test/integration/db/enterprise/provider-quote-adoption.test.ts",
+          "sha256": "b03512b97489ab755138619e00300977688bbe22e512b94e4719257ae9b252cf"
+        },
+        {
+          "path": "test/unit/domain/enterprise/provider-support-scope.test.ts",
+          "sha256": "202b113f96783b1b66296127bb774aa322b758eae79a80704fd803b3da04f48f"
+        }
+      ],
+      "status": 0,
+      "originalLogSha256": "a16cee3140cafc2686152a72dc0485505f5831c0e240ed7a937c07d30deaaafe"
+    },
+    {
+      "tag": "lint-complete",
+      "args": [
+        "exec",
+        "eslint",
+        "src/domain/enterprise/decision-evaluation.ts",
+        "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+        "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+        "test/integration/db/enterprise/provider-quote-adoption.test.ts",
+        "test/unit/domain/enterprise/provider-support-scope.test.ts"
+      ],
+      "base": "f46b7eba7337c0dfe0aa45f7e7f40159a3577152",
+      "sourceHashes": [
+        {
+          "path": "src/domain/enterprise/decision-evaluation.ts",
+          "sha256": "b7294b0eeccd49055a7da4542bbc33fbf19bb6d1984fe0f058757340c530a2c6"
+        },
+        {
+          "path": "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+          "sha256": "fa2241dd45e5c78b187f8d5a3570742eda01d842fff34c27ccc28160223ffd32"
+        },
+        {
+          "path": "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+          "sha256": "96fbdde5f6ff189b161073b1f11490b29fd4cbd2385ff97b72cd8b883ad50885"
+        },
+        {
+          "path": "test/integration/db/enterprise/provider-quote-adoption.test.ts",
+          "sha256": "b03512b97489ab755138619e00300977688bbe22e512b94e4719257ae9b252cf"
+        },
+        {
+          "path": "test/unit/domain/enterprise/provider-support-scope.test.ts",
+          "sha256": "202b113f96783b1b66296127bb774aa322b758eae79a80704fd803b3da04f48f"
+        }
+      ],
+      "status": 0,
+      "originalLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "format-complete",
+      "args": [
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/enterprise/decision-evaluation.ts",
+        "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+        "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+        "test/integration/db/enterprise/provider-quote-adoption.test.ts",
+        "test/unit/domain/enterprise/provider-support-scope.test.ts"
+      ],
+      "base": "f46b7eba7337c0dfe0aa45f7e7f40159a3577152",
+      "sourceHashes": [
+        {
+          "path": "src/domain/enterprise/decision-evaluation.ts",
+          "sha256": "b7294b0eeccd49055a7da4542bbc33fbf19bb6d1984fe0f058757340c530a2c6"
+        },
+        {
+          "path": "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+          "sha256": "fa2241dd45e5c78b187f8d5a3570742eda01d842fff34c27ccc28160223ffd32"
+        },
+        {
+          "path": "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+          "sha256": "96fbdde5f6ff189b161073b1f11490b29fd4cbd2385ff97b72cd8b883ad50885"
+        },
+        {
+          "path": "test/integration/db/enterprise/provider-quote-adoption.test.ts",
+          "sha256": "b03512b97489ab755138619e00300977688bbe22e512b94e4719257ae9b252cf"
+        },
+        {
+          "path": "test/unit/domain/enterprise/provider-support-scope.test.ts",
+          "sha256": "202b113f96783b1b66296127bb774aa322b758eae79a80704fd803b3da04f48f"
+        }
+      ],
+      "status": 0,
+      "originalLogSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "tag": "arch",
+      "args": ["lint:arch"],
+      "base": "f46b7eba7337c0dfe0aa45f7e7f40159a3577152",
+      "reservedProductFiles": [
+        "src/domain/enterprise/decision-evaluation.ts",
+        "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts"
+      ],
+      "data": "fixed public bundle and synthetic customer-shaped/local identity only",
+      "status": 0,
+      "originalLogSha256": "918fc1eae793f2ae9c828c5f7bd035dc39252cd34788eb68eb468978296b4d42"
+    },
+    {
+      "tag": "db-check",
+      "args": ["db:check"],
+      "base": "f46b7eba7337c0dfe0aa45f7e7f40159a3577152",
+      "reservedProductFiles": [
+        "src/domain/enterprise/decision-evaluation.ts",
+        "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts"
+      ],
+      "data": "fixed public bundle and synthetic customer-shaped/local identity only",
+      "status": 0,
+      "originalLogSha256": "07bbf4aea0c1d49fd6edc2ba01d5a7ec6d09e45c99dd74ad0a33bb27b69d11b2"
+    }
+  ],
+  "scopeCheck": {
+    "checkedWorktrees": 27,
+    "concurrentOtherEdits": [],
+    "productFiles": [
+      "src/domain/enterprise/decision-evaluation.ts",
+      "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts"
+    ],
+    "original42Changed": []
+  },
+  "actualMock": {
+    "runtime": "actual product domain/application/UoW/Drizzle and isolated PGlite with actual migrations",
+    "publicData": "unchanged fixed gpu-prices/2026-10.json",
+    "synthetic": "raw rights/quotes/canary/workload/organization/actor; customer-shaped local scope",
+    "noCustomerConnections": true,
+    "noExternalNetwork": true
+  },
+  "remaining": [
+    "integration apply/reverify common source-rights6path repair separately",
+    "P01/P02/P03/P06 provider offering/independent prices/assessment/applicability/manifest models unchanged",
+    "provider ranking UI not implemented or claimed",
+    "other native/TCP/mutation race matrices unrun"
+  ],
+  "integrationPatchRequest": "common .prettierignore add docs/operations/enterprise-ai-economics/provider-leaf-repair/evidence/ to preserve raw hashes"
+}

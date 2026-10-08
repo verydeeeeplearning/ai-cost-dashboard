@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ✓ |node| test/unit/application/enterprise/evaluate-decision.test.ts (3 tests) 25ms
+ ✓ |node| test/unit/application/enterprise/portfolio-evaluation.test.ts (4 tests) 66ms
+ ✓ |db| test/integration/db/enterprise/investment-budget-links.test.ts (3 tests) 13812ms
+   ✓ 투자 승인·구형 예산 매핑·배정 DB (3)
+     ✓ 예약 분할의 합계를 보존하며 과거 사건은 수정하지 않는다 7903ms
+     ✓ 명시 매핑 없는 구형 승인은 거부하고 정확한 원본 해시·금액만 연결한다 4159ms
+     ✓ 저장소 우회 SQL도 현재 배정 합계의 승인 한도 초과를 commit하지 못한다 1747ms
+ ✓ |db| test/integration/http/enterprise/investment-portfolios-api.test.ts (3 tests) 14364ms
+   ✓ 고정 투자 조합 HTTP와 독립 선택 (3)
+     ✓ 같은 안건의 미선택 후보를 중복 입력해도 고정 평가를 한 번만 해석하고 선택은 승인하지 않는다 9847ms
+     ✓ 범위가 달라진 cursor는 거부하며 GET은 평가·선택 행을 추가하지 않는다 1922ms
+     ✓ 의존 포함 미리보기와 취소는 원본 선택·예약을 보존하고 포함은 기대 개정으로 저장한다 2593ms
+ ✓ |db| test/integration/http/enterprise/investments-api.test.ts (2 tests) 5298ms
+   ✓ 투자 leaf HTTP factory의 자원 저장 경계 (2)
+     ✓ 엄격 본문·서버 생성 ID·저장된 개정 조회·낡은 generation을 검증한다 4501ms
+     ✓ 반복 클릭은 한 자원만 만들며 역할 회수 뒤 replay는 금액과 본문을 반환하지 않는다 796ms
+ ✓ |db| test/integration/db/enterprise/investment-portfolios.test.ts (2 tests) 6510ms
+   ✓ 조합 고정 평가·선택·승인 DB (2)
+     ✓ 고정 원본을 검증해 평가를 저장하고 선택·승인은 독립 append 사건으로 보존한다 5570ms
+     ✓ 해시를 고친 위조 평가도 실제 원본 재계산과 다르면 저장하지 않는다 937ms
+
+ Test Files  6 passed (6)
+      Tests  17 passed (17)
+   Start at  13:28:33
+   Duration  25.70s (tests 81%, import 10%, transform 9%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/provider-leaf-repair/regression/results.json

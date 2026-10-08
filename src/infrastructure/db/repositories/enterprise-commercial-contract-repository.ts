@@ -46,6 +46,22 @@ export class DrizzleEnterpriseCommercialContractRepository implements Commercial
     return readInvestmentIdentity(this.database, 'enterprise_commercial_contracts', scope, id)
   }
   private async evidence(value: CommercialContractRevision, writing: boolean) {
+    // 과거 고정 자료는 읽기 그대로 유지하고 새 견적 채택에만 조직 근거를 요구합니다.
+    if (
+      writing &&
+      value.status === 'quote' &&
+      !value.evidence.some(
+        (ref) =>
+          ref.scope === 'organization' &&
+          ref.dataType === 'commercial_contract' &&
+          ref.organizationId.toLowerCase() === value.organizationId.toLowerCase() &&
+          ref.dataMode === value.dataMode,
+      )
+    )
+      throw new PlatformError(
+        'VALIDATION_FAILED',
+        '견적은 같은 조직의 고정 계약 근거가 필요합니다.',
+      )
     if (value.recognitionPolicyRevisionId !== null)
       throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
     if (value.publicPriceReleaseId !== null) {

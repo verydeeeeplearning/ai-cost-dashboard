@@ -1,0 +1,15 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ✓ |db| test/integration/db/enterprise/provider-quote-adoption.test.ts (3 tests) 8508ms
+   ✓ 견적 쓰기 제한과 과거 고정 읽기 호환 (3)
+     ✓ 같은 조직의 canonical quote는 저장되며 현재 process 권리 회수는 새 이용만 막는다 5818ms
+     ✓ 조직 label만 있고 canonical 적용 binding이 없으면 quote를 저장하지 않는다 1419ms
+     ✓ 구버전 public-only quote의 고정 값과 payload hash는 읽고 새 채택은 거절한다 1269ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  13:45:00
+   Duration  14.28s (tests 60%, transform 29%, import 11%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/provider-leaf-repair/legacy-reader-complete/results.json

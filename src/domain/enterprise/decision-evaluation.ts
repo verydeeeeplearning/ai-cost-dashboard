@@ -112,6 +112,34 @@ function comparison(
     baseline.costCoverage !== alternative.costCoverage
   )
     differences.push('COST_SCOPE_DIFFERENT')
+  let providerScopeUnconfirmed = false
+  if (caseRevision.decisionType === 'provider') {
+    const supportScope = (value: AlternativeRevision) => {
+      const read = (field: string) => {
+        const entries = value.assumptions.filter((assumption) => assumption.field === field)
+        if (entries.length !== 1) return null
+        const statement = entries[0]!.statement.trim()
+        return statement.length === 0 ||
+          /^(?:unknown|unconfirmed|unspecified|미확인|미정|\?)$/i.test(statement)
+          ? null
+          : statement
+      }
+      const supportPlan = read('supportPlan')
+      const includedServiceIds = read('includedServiceIds')
+      return supportPlan === null || includedServiceIds === null
+        ? null
+        : { supportPlan, includedServiceIds }
+    }
+    const scope = supportScope(alternative),
+      baselineScope = supportScope(baseline)
+    providerScopeUnconfirmed = scope === null || baselineScope === null
+    if (scope && baselineScope) {
+      if (scope.supportPlan !== baselineScope.supportPlan)
+        differences.push('PROVIDER_SUPPORT_SCOPE_DIFFERENT')
+      if (scope.includedServiceIds !== baselineScope.includedServiceIds)
+        differences.push('PROVIDER_INCLUDED_SERVICES_DIFFERENT')
+    }
+  }
   const outcome = alternative.outcome
   if (
     outcome.status === 'calculated' &&
@@ -122,6 +150,8 @@ function comparison(
   )
     differences.push('DENOMINATOR_DIFFERENT')
   if (differences.length > 0) return { status: 'different', differences }
+  if (providerScopeUnconfirmed)
+    return { status: 'unknown', differences: ['PROVIDER_SUPPORT_SCOPE_UNCONFIRMED'] }
   if (
     caseRevision.requirementRevisionId === null ||
     caseRevision.outcomeDefinitionRevisionId === null ||
