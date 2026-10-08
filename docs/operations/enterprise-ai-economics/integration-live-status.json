@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T01:50:23.016777+00:00",
-  "head": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "updatedUtc": "2026-10-08T02:31:17.570358+00:00",
+  "head": "999283eca01c348a1128c31aa399008a3f7a1b0b",
   "lastCompletedCommand": {
     "command": "NEXT_DIST_DIR=.next/local-share-build pnpm build",
     "runnerPid": 68628,
@@ -17,11 +17,12 @@
     "failed": 0
   },
   "coverageDeficit": {
-    "applicationBranches": 180,
-    "infrastructureBranches": 12,
-    "domainPass": true
+    "applicationBranches": 64,
+    "infrastructureBranches": 0,
+    "domainPass": true,
+    "sourceHead": "999283eca01c348a1128c31aa399008a3f7a1b0b"
   },
-  "activeWork": "Detached full coverage running; no source/config mutation. Strict legacy engine-to-ledger proof/contracts prepared outside pinned repository source.",
+  "activeWork": "Integrate delivered support-charge/billing scope leaves; finish automatic source bridge in source-next; native full tests green but application coverage64 branches short. Final gate requires new complete source.",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": true,
@@ -65,8 +66,8 @@
     "buildPass": true,
     "proof": "durable-review-exports/README.md",
     "uiNewEndpointBrowser": "Worker5197f1 realChromium5+mobile1 PASS; committed artifacts96 verified; root current source integration done",
-    "localShareRevocation": "0038 local HTTP8 PASS; browser UNRUN",
-    "newWholeCoverage": "UNRUN"
+    "localShareRevocation": "Actual HTTP8 and browser4 PASS; production sameDB reopen PASS",
+    "newWholeCoverage": "RUNNING999283e"
   },
   "evidenceGap": {
     "worker": "c5e61c3fcafc6a8560f87cda1a5caad229d61fc8",
@@ -129,20 +130,107 @@
     "browserIntegration": "4100210013e64103328e4c6eef8b3bf8d2f8f419"
   },
   "wholeLatest": {
-    "head": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
-    "run": ".data/integration-full-4100210-detached-20261008",
-    "nativeRunnerPid": 56880,
-    "startUtc": "2026-10-08T01:14:38.5789273Z",
-    "state": "running",
+    "head": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+    "state": "COMPLETED_EXIT1_COVERAGE",
+    "runnerPid": 75880,
+    "startUtc": "2026-10-08T01:52:56.3267832Z",
+    "commandFile": ".data/integration-full-999283e-detached-20261008/command.json",
+    "sourceFrozen": false,
+    "sourceFiles": 2495,
     "thresholdsChanged": false,
     "testExclusionsChanged": false,
-    "maxWorkers": 2,
-    "sourceFrozen": true,
-    "pinnedSourceAndConfigFiles": 2495,
-    "priorRunsPreserved": [
-      ".data/integration-full-c2f7b91",
-      ".data/integration-full-c2f7b91-resumed-20261008"
-    ]
+    "endUtc": "2026-10-08T02:29:13.4878664Z",
+    "exit": 1,
+    "testsPassed": 6950,
+    "testsFailed": 0,
+    "testsSkipped": 2,
+    "coverage": {
+      "domain": {
+        "files": 161,
+        "lines": {
+          "covered": 5628,
+          "total": 5939,
+          "pct": 94.76342818656339,
+          "deficit90": 0
+        },
+        "functions": {
+          "covered": 1299,
+          "total": 1318,
+          "pct": 98.55842185128984,
+          "deficit90": 0
+        },
+        "statements": {
+          "covered": 6096,
+          "total": 6457,
+          "pct": 94.4091683444324,
+          "deficit90": 0
+        },
+        "branches": {
+          "covered": 5494,
+          "total": 6032,
+          "pct": 91.08090185676393,
+          "deficit90": 0
+        }
+      },
+      "application": {
+        "files": 418,
+        "lines": {
+          "covered": 9258,
+          "total": 9605,
+          "pct": 96.38729828214471,
+          "deficit90": 0
+        },
+        "functions": {
+          "covered": 2811,
+          "total": 2863,
+          "pct": 98.18372336709746,
+          "deficit90": 0
+        },
+        "statements": {
+          "covered": 9987,
+          "total": 10562,
+          "pct": 94.55595531149403,
+          "deficit90": 0
+        },
+        "branches": {
+          "covered": 8234,
+          "total": 9219,
+          "pct": 89.31554398524786,
+          "deficit90": 64
+        }
+      },
+      "infrastructure": {
+        "files": 328,
+        "lines": {
+          "covered": 11172,
+          "total": 12679,
+          "pct": 88.11420459026738,
+          "deficit90": 240
+        },
+        "functions": {
+          "covered": 2902,
+          "total": 3488,
+          "pct": 83.19954128440367,
+          "deficit90": 238
+        },
+        "statements": {
+          "covered": 12014,
+          "total": 14060,
+          "pct": 85.44807965860598,
+          "deficit90": 640
+        },
+        "branches": {
+          "covered": 8470,
+          "total": 10577,
+          "pct": 80.0794176042356,
+          "deficit90": 1050
+        }
+      }
+    },
+    "filesPassed": 681,
+    "filesSkipped": 1,
+    "sourceFilesUnchanged": 2495,
+    "proof": "full-regression/999283e-native-coverage/README.md"
   },
   "postCompletionMainAuthorization": {
     "sourceThread": "01a11856-9de6-75b7-a70c-571e8d28803b",
@@ -196,5 +284,42 @@
       "fullRerunPending": true
     }
   },
-  "sourceFreezeActive": false
+  "sourceFreezeActive": false,
+  "previousWholeActual": {
+    "head": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+    "exit": 1,
+    "filesPassed": 680,
+    "filesFailed": 1,
+    "filesSkipped": 1,
+    "testsPassed": 6949,
+    "testsFailed": 1,
+    "testsSkipped": 2,
+    "failure": "review-output.module.css font-size12px; repaired13px in999283e",
+    "coverage": "NO_FINAL_SUMMARY",
+    "proof": "full-regression/4100210-native-red/README.md"
+  },
+  "parallelContracts": "parallel-verification-contracts.md",
+  "sourceProjection": {
+    "worktree": "enterprise-integration-source-next",
+    "baseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+    "status": "IN_PROGRESS",
+    "scope": "T10/EE-CALC-02 integration-owned",
+    "localTests": {
+      "files": 3,
+      "passed": 24,
+      "exit": 0,
+      "native": ".data/plan-source-replay/all-initial.json"
+    },
+    "archive95fe": {
+      "sourceFiles": 49,
+      "bundleSha256": "4632db120c0b303dff23adeeb09bf3901e43a29238a5dd21bb90289d59e56148",
+      "state": "Generated exact archive; independent tests and registry pending"
+    },
+    "persistence": "UNIMPLEMENTED",
+    "acceptance": "NOT_PROMOTED"
+  },
+  "pendingLeafDeliveries": {
+    "supportCharge": "c412244fa43b32a96dc90c7ac6dc946fe1ec7641",
+    "billingScope": "8bfac33105790d86eb80a0c14391ae15c344615a"
+  }
 }

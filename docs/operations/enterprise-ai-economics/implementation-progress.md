@@ -278,3 +278,7 @@ UI5197f1e를8908b3a로통합하고96committedraw artifact SHA/bytes를확인했�
 ### 2026-10-08 01:46 UTC — 고정 전체 실행 RED 보존과 최소 글자 크기 교정
 
 4100210 native 전체 실행은680파일pass/1fail/1skip,6949시험pass/1fail/2skip,exit1이다. source/config2495개 raw hash는 변경0. 유일한 최소13px 위반을12→13px로 교정하며 기존 시험과 전체 coverage를 새 폴더에서 재실행한다. 최종 coverage-summary가 생성되지 않아 coverage 통과로 기록하지 않는다. 원문 증거는 full-regression/4100210-native-red. 자동 원장 공통 후속 구현은4100210 기반 enterprise-integration-source-next/별도branch에서 진행하며 이 RED와 원본 checkout을 혼합하지 않는다. 부모의 추가 워커 재배정을 반영하고 S09/P01 서버·브라우저 최신증거를 보존한다.55/180 전체 완료 및 main반영 조건은 아직 미충족이다.
+
+## 2026-10-08 999283e native 전체 회귀 완료
+
+고정2495개 raw source/config는 모두 불변이었다. native681파일/6950시험 PASS,0FAIL,2시험 SKIP이며 process exit1은 application branch8234/9219=89.31554%의90% 기준 미달64분기 때문이다. infra branches80.0794%,domain91.0809%는각 기준을 통과했다. [원문 증거](full-regression/999283e-native-coverage/README.md)에 nativeJSON/gzip/V8 및 종료시각을 연결했다. 시험 PASS를55작업/180기준 완료로 환산하지 않는다. 기준·시험 제외는 변경하지 않았다. 다음은 지원료c412244와청구8bfac331 leaf 통합 및 별도 source-next의 자동 원장 proof 구현이다. 고객 연결은 보류,main 반영 조건은 전체 기능/인수/최신 품질 완료다.
