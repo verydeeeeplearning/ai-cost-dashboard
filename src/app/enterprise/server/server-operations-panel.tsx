@@ -1,4 +1,5 @@
 'use client'
+import { useWorkspaceShellContext } from './server-workspace-shell-context'
 import { useState } from 'react'
 import {
   EnterpriseOperationsApiClient,
@@ -129,6 +130,7 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
       if (!serverRef('modelBaseline')) rememberServerRef('modelBaseline', v.revision.id)
       setSensitivity(null)
     })
+  useWorkspaceShellContext(b)
   return (
     <ScreenPanel title="서버 운영 공수·수요·재투입">
       <ScreenNotice title="합성 공수 가정 · 실제 서버 개정">

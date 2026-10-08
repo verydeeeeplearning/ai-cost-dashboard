@@ -25,3 +25,23 @@ export type InvestmentComparison = UiWire<
 export type MeasurementKind = MeasurementPreviewFields['measurementKind']
 
 export type TcaLedgerDetailDto = UiWire<TcaLedgerView>
+
+/** 화면 공통 문맥은 실제 고정 DTO의 필요한 필드만 표시한다. */
+export interface EnterpriseShellWorkspaceContext {
+  readonly ledger?: Pick<TcaLedgerView, 'ledgerId'>
+  readonly evaluation?: Pick<import('@/application/tca/evaluations').TcaEvaluationView, 'runId'>
+  readonly scope: import('./context').EnterpriseScopeDto
+  readonly service: Pick<
+    import('./services').BusinessServiceViewDto['revision'],
+    'id' | 'entityId' | 'name'
+  >
+  readonly period: import('./context').EnterprisePeriodDto
+  readonly boundary: Pick<
+    TcaServerLedgerDraft['boundary'],
+    'reportingCurrency' | 'recognitionBasis'
+  >
+  readonly baseline: Pick<
+    import('./decisions').DecisionCaseViewDto['revision'],
+    'baselineAlternativeRevisionId'
+  >
+}

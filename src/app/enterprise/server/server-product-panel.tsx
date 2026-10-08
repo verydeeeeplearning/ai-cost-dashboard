@@ -1,4 +1,5 @@
 'use client'
+import { useWorkspaceShellContext } from './server-workspace-shell-context'
 import { ServerProductRevenuePanel } from './server-product-revenue-panel'
 import { useRef, useState } from 'react'
 import {
@@ -145,6 +146,7 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
     }
   }
   useServerInitialLoad(load, command.run)
+  useWorkspaceShellContext(b)
   return (
     <>
       <ScreenPanel title="서버 상품 조건">

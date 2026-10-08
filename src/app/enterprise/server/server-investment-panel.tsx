@@ -1,4 +1,6 @@
 'use client'
+import { ServerProjectBudgetPanel } from './server-project-budget-panel'
+import { useWorkspaceShellContext } from './server-workspace-shell-context'
 import type { ExportedFile } from '@/application/ports/result-exporter'
 import { EnterprisePostFileClient } from '@/infrastructure/api-client/enterprise-post-file-client'
 import { useState } from 'react'
@@ -91,6 +93,7 @@ export function ServerInvestmentPanel({
     }
   }
   useServerInitialLoad(load, command.run)
+  useWorkspaceShellContext(b)
   const save = () =>
     command.run(async (signal) => {
       const fields = { ...draft, name },
@@ -208,6 +211,7 @@ export function ServerInvestmentPanel({
       )}
       {kind === 'portfolio' && (
         <>
+          <ServerProjectBudgetPanel projectId={b.projectId} />
           <ScreenAction
             unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
             unavailable={command.busy || !view}

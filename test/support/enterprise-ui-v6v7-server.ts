@@ -1,3 +1,6 @@
+import { createBudgetApiRoutes } from '@/infrastructure/http/routes/budget-api'
+import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
+import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { seedUiLegacy } from './enterprise-ui-v6v7-legacy-seed'
 import { createLegacyPlanLedgerRoutes } from '@/infrastructure/http/routes/enterprise-legacy-plan-ledgers-api'
 import { seedRepairApproval, seedRepairPortfolioChoices } from './enterprise-ui-v6v7-repair-seed'
@@ -169,6 +172,14 @@ async function main() {
       idempotency: { ...deps.idempotency, unitOfWork: fixture.unitOfWork },
     }),
   }
+  const projectUow = new DrizzleUnitOfWork(fixture.database.db)
+  const budgetRoutes = createBudgetApiRoutes({
+    ...deps,
+    unitOfWork: projectUow,
+    idempotency: { ...deps.idempotency, unitOfWork: projectUow },
+    parser: new ScenarioInputParserAdapter(),
+    timer: { nowMs: () => 0 },
+  })
   const scenario = parseTcaScenarioInput({
     ...syntheticScenario(),
     schemaVersion: 7,
@@ -373,7 +384,7 @@ async function main() {
   const stats = async () =>
     (
       await fixture.database.client.query(
-        `select (select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from observation_revenue_imports) revenue_imports,(select count(*)::int from observation_revisions where record_kind='revenue_dataset') revenue_datasets,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
+        `select (select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from observation_revenue_imports) revenue_imports,(select count(*)::int from observation_revisions where record_kind='revenue_dataset') revenue_datasets,(select count(*)::int from budget_baselines) baselines,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
       )
     ).rows[0]
   const server = createServer(async (req, res) => {
@@ -479,6 +490,38 @@ async function main() {
         }
         res.statusCode = 404
         res.end()
+        return
+      }
+      const budgetMatch = url.pathname.match(/^\/api\/projects\/([^/]+)\/budget-baselines$/)
+      if (budgetMatch && (req.method === 'GET' || req.method === 'POST')) {
+        if (req.headers.authorization !== 'Bearer synthetic-session') {
+          res.statusCode = 401
+          res.end()
+          return
+        }
+        let body = ''
+        for await (const chunk of req) body += String(chunk)
+        const headers = new Headers()
+        for (const [key, value] of Object.entries(req.headers))
+          if (typeof value === 'string') headers.set(key, value)
+        const response = await budgetRoutes[req.method === 'GET' ? 'F1' : 'F2'](
+          new Request(url, { method: req.method, headers, ...(body ? { body } : {}) }),
+          { params: Promise.resolve({ projectId: budgetMatch[1]! }) },
+        )
+        const bytes = Buffer.from(await response.arrayBuffer())
+        journal.push({
+          method: req.method,
+          path: url.pathname,
+          query: url.search,
+          status: response.status,
+          key: req.headers['idempotency-key'] ?? null,
+          bodyHash: await deps.hasher.sha256Hex(body),
+          responseHash: createHash('sha256').update(bytes).digest('hex'),
+          headers: Object.fromEntries(response.headers),
+        })
+        res.statusCode = response.status
+        response.headers.forEach((value, key) => res.setHeader(key, value))
+        res.end(bytes)
         return
       }
       const match = url.pathname.match(/^\/api\/organizations\/([^/]+)\/enterprise\/(.+)$/)

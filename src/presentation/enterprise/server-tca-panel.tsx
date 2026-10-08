@@ -30,7 +30,9 @@ export function ServerTcaPanel({
   preview,
   ledger,
   fixedLedger,
+  exportBlockedReason,
 }: {
+  readonly exportBlockedReason?: string
   readonly ledger?: TcaLedgerDetailDto | null
   readonly fixedLedger?: TcaLedgerDetailDto | null
   readonly initial: ScenarioInput7
@@ -167,11 +169,14 @@ export function ServerTcaPanel({
         </ScreenAction>
       </div>
       {preview && (
-        <p>
-          저장 전 미리보기 · 지문 {preview.fingerprint} · {cost(preview.result.total)} · DB 고정 전
-        </p>
+        <section aria-label="서버 TC 미리보기 결과">
+          <p>
+            저장 전 미리보기 · 지문 {preview.fingerprint} · {cost(preview.result.total)} · DB 고정
+            전
+          </p>
+          <TcaResultDetail document={preview} preview ledger={ledger} />
+        </section>
       )}
-      {preview && <TcaResultDetail document={preview} preview ledger={ledger} />}
       <ScreenDialog
         open={confirm}
         title="서버 TC 고정 저장 확인"
@@ -233,14 +238,14 @@ export function ServerTcaPanel({
           <div className={styles.actions}>
             <ScreenAction
               unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
-              unavailable={busy || view.access !== 'available'}
+              unavailable={busy || !!exportBlockedReason || view.access !== 'available'}
               onClick={() => void actions.exportCsv('full').catch(() => {})}
             >
               서버 전체 CSV 받기
             </ScreenAction>
             <ScreenAction
               unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
-              unavailable={busy}
+              unavailable={busy || !!exportBlockedReason}
               onClick={() => void actions.exportCsv('restricted').catch(() => {})}
             >
               서버 제한 메타 CSV 받기
@@ -255,6 +260,7 @@ export function ServerTcaPanel({
           </div>
         </section>
       )}
+      {exportBlockedReason && <p role="status">{exportBlockedReason}</p>}
       {file && (
         <section aria-label="서버 CSV 확인">
           <p>{file.fileName} · 서버가 현재 read·보고 이용 권리를 다시 확인한 파일</p>

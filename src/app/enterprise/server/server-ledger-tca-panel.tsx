@@ -1,5 +1,7 @@
 'use client'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useWorkspaceShellContext } from './server-workspace-shell-context'
+import { ScreenDialog } from '@/presentation/enterprise/screen-dialog'
 import { ServerLegacyPlanAdoptionPanel } from './server-legacy-plan-adoption-panel'
 import type { ResultDocument3, ScenarioInput7 } from '@/application/tca/documents'
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
@@ -42,7 +44,10 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
     [fixedLedger, setFixedLedger] = useState<TcaServerLedger | null>(null),
     [detailReadFailed, setDetailReadFailed] = useState(false),
     [preview, setPreview] = useState<ResultDocument3 | null>(null),
-    [file, setFile] = useState<ExportedFile | null>(null)
+    [file, setFile] = useState<ExportedFile | null>(null),
+    [requestedBasis, setRequestedBasis] = useState<
+      TcaServerLedgerDraft['boundary']['recognitionBasis'] | null
+    >(null)
   const command = useServerCommand(() => {
     setLedger(null)
     setFixedLedger(null)
@@ -89,6 +94,19 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
     }
   }
   useServerInitialLoad(load, command.run)
+  const basisController = useMemo(
+    () => ({ busy: command.busy, onRequest: setRequestedBasis }),
+    [command.busy],
+  )
+  useWorkspaceShellContext(
+    b,
+    basisController,
+    ledger?.boundary ?? b.ledgerDraft.boundary,
+    ledger?.boundary.period ?? b.ledgerDraft.boundary.period,
+    undefined,
+    ledger ?? undefined,
+    view ?? undefined,
+  )
   const scenario: ScenarioInput7 = {
     ...b.scenario,
     tca: {
@@ -106,6 +124,45 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
   return (
     <>
       <ServerLegacyPlanAdoptionPanel scope={scope} />
+      <ScreenDialog
+        open={requestedBasis !== null}
+        title="금액 기준 경계 개정 확인"
+        onCancel={() => setRequestedBasis(null)}
+      >
+        <p>
+          새 경계를 저장하고 TC를 다시 계산합니다. 이전 고정 결과는 원래 기준으로 보존합니다. 현금
+          시점이나 인식 정책이 없으면 미확인으로 남습니다.
+        </p>
+        <ScreenAction onClick={() => setRequestedBasis(null)}>금액 기준 전환 취소</ScreenAction>
+        <ScreenAction
+          unavailable={command.busy}
+          onClick={() => {
+            const basis = requestedBasis
+            setRequestedBasis(null)
+            if (!basis) return
+            void command.run(async (signal) => {
+              if (!ledger && serverRef('editableLedger'))
+                throw new Error('HTTP 409 현재 원장 조회 후 기준을 전환해 주세요.')
+              const next = { ...draft, boundary: { ...draft.boundary, recognitionBasis: basis } }
+              const saved = await ledgers.save(
+                scope,
+                next,
+                ledger,
+                command.key('ledger-basis', { draft: next, revision: ledger?.revision.id }),
+                signal,
+              )
+              signal.throwIfAborted()
+              setLedger(saved)
+              setDraft(tcaServerLedgerDraft(saved))
+              setPreview(null)
+              setFile(null)
+              rememberServerRef('editableLedger', saved.ledgerId)
+            })
+          }}
+        >
+          금액 기준 새 경계 저장
+        </ScreenAction>
+      </ScreenDialog>
       <ScreenPanel title="서버 비용 가정 원장 편집">
         <ScreenNotice title="수동 가정 · 합성 원장">
           입력 금액은 합성 가정으로 저장합니다. 다른 포함 분류의 누락 비용을 0으로 확정하지
@@ -199,6 +256,13 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
         preview={preview}
         file={file}
         busy={command.busy}
+        exportBlockedReason={
+          view?.document &&
+          ledger &&
+          view.document.result.recognitionBasis !== ledger.boundary.recognitionBasis
+            ? '변경한 기준의 TC를 다시 미리보기·고정한 뒤 CSV를 받습니다. 과거 고정 결과는 원래 기준으로 보존합니다.'
+            : undefined
+        }
         actions={{
           invalidatePreview: () => {
             setPreview(null)

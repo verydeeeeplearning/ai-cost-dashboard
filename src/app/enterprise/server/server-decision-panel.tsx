@@ -1,4 +1,5 @@
 'use client'
+import { useWorkspaceShellContext } from './server-workspace-shell-context'
 import { useState } from 'react'
 import type {
   DecisionCaseViewDto,
@@ -71,6 +72,7 @@ export function ServerDecisionPanel({
     }
   }
   useServerInitialLoad(load, command.run)
+  useWorkspaceShellContext(b, undefined, undefined, view?.revision.period, view?.revision)
   return (
     <ScreenPanel title={review ? '서버 고정 검토·선택' : '서버 대안 비교'}>
       <ScreenNotice title="합성 후보 · 고정 서버 근거">

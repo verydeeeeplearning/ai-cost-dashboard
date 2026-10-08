@@ -1,12 +1,67 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
+import type { EnterpriseShellWorkspaceContext } from '@/application/enterprise/dtos/ui-editing'
 import Link from 'next/link'
 import type {
   EnterpriseScreenContextDto,
   EnterpriseNavigationArea,
 } from '@/application/enterprise/dtos/screen-context'
 import styles from './enterprise-shell.module.css'
+
+export type EnterpriseShellBasisController = {
+  readonly busy: boolean
+  readonly onRequest: (
+    basis: EnterpriseShellWorkspaceContext['boundary']['recognitionBasis'],
+  ) => void
+}
+type PublishedContext = {
+  readonly token: string
+  readonly context: EnterpriseShellWorkspaceContext
+  readonly basis?: EnterpriseShellBasisController
+}
+const ShellContext = createContext<{
+  publish: (value: PublishedContext) => void
+  clear: (token: string) => void
+} | null>(null)
+/** subtree의 typed 저장 화면이 자신의 현재 경계와 표시 문맥을 shell에 제공한다. */
+export function useEnterpriseShellWorkspaceContext(
+  context: EnterpriseShellWorkspaceContext,
+  basis?: EnterpriseShellBasisController,
+) {
+  const publisher = useContext(ShellContext),
+    token = useId()
+  useEffect(() => {
+    publisher?.publish({ token, context, basis })
+    return () => publisher?.clear(token)
+  }, [publisher, token, context, basis])
+}
+export function enterpriseContextHref(href: string, context?: EnterpriseShellWorkspaceContext) {
+  if (!context || !href.startsWith('/enterprise/synthetic-server/')) return href
+  const [path, search = ''] = href.split('?'),
+    query = new URLSearchParams(search)
+  query.set('organizationId', context.scope.organizationId)
+  query.set('dataMode', context.scope.dataMode)
+  query.set('serviceRevisionId', context.service.id)
+  query.set('periodStart', context.period.start)
+  query.set('periodEnd', context.period.end)
+  query.set('timeZone', context.period.timeZone)
+  query.set('recognitionBasis', context.boundary.recognitionBasis)
+  if (context.ledger) query.set('editableLedger', context.ledger.ledgerId)
+  if (context.evaluation) query.set('tcaRun', context.evaluation.runId)
+  if (context.baseline.baselineAlternativeRevisionId)
+    query.set('baselineAlternativeRevisionId', context.baseline.baselineAlternativeRevisionId)
+  return `${path}?${query}`
+}
 
 type IconName =
   | 'home'
@@ -119,7 +174,9 @@ export function EnterpriseShell({
   statusLabel = '편집 중',
   action,
   navHrefs,
+  context,
 }: {
+  readonly context?: EnterpriseShellWorkspaceContext
   readonly dto: EnterpriseScreenContextDto
   readonly children: ReactNode
   readonly activeArea?: EnterpriseNavigationArea
@@ -137,6 +194,20 @@ export function EnterpriseShell({
   }
   readonly navHrefs?: Partial<Readonly<Record<EnterpriseNavigationArea, string>>>
 }) {
+  const [published, setPublished] = useState<PublishedContext | null>(null)
+  const publisher = useMemo(
+    () => ({
+      publish: setPublished,
+      clear: (token: string) => setPublished((value) => (value?.token === token ? null : value)),
+    }),
+    [],
+  )
+  const current = published?.context ?? context
+  const menuOpener = useRef<HTMLButtonElement>(null)
+  const closeMenu = () => {
+    setMobileOpen(false)
+    menuOpener.current?.focus()
+  }
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const paths = {
@@ -158,139 +229,206 @@ export function EnterpriseShell({
           { label: '검토 이력', href: '/enterprise/demo/portfolios/q4-review/review' },
         ])
   return (
-    <div className={`${styles.shell} ${collapsed ? styles.collapsed : ''}`}>
-      <a className={styles.skip} href="#main-content">
-        본문으로 이동
-      </a>
-      <nav className={styles.rail} aria-label="전사 의사결정 메뉴">
-        <button
-          className={styles.mobileMenu}
-          type="button"
-          aria-expanded={mobileOpen}
-          aria-controls="enterprise-navigation"
-          aria-label="전사 메뉴"
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
+    <ShellContext.Provider value={publisher}>
+      <div
+        className={`${styles.shell} ${collapsed ? styles.collapsed : ''}`}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && mobileOpen) {
+            event.preventDefault()
+            closeMenu()
+          }
+        }}
+      >
+        <a className={styles.skip} href="#main-content">
+          본문으로 이동
+        </a>
+        <nav className={styles.rail} aria-label="전사 의사결정 메뉴">
+          <button
+            ref={menuOpener}
+            className={styles.mobileMenu}
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-controls="enterprise-navigation"
+            aria-label="전사 메뉴"
+            onClick={() => setMobileOpen(!mobileOpen)}
           >
-            <path d="M3 5h18M3 12h18M3 19h18" />
-          </svg>
-        </button>
-        <span className={styles.mobileTitle}>{dto.title}</span>
-        <div className={styles.brand}>AI 비용 의사결정 대시보드</div>
-        <div
-          id="enterprise-navigation"
-          className={`${styles.navigation} ${mobileOpen ? styles.mobileOpen : ''}`}
-        >
-          {navigation.map(([icon, label]) => {
-            const href = navHrefs?.[icon] ?? (dto.dataMode === 'demo' ? paths[icon] : undefined)
-            return href ? (
-              <Link
-                key={icon}
-                className={icon === activeArea ? styles.active : undefined}
-                href={href}
-                aria-current={icon === activeArea ? 'page' : undefined}
-              >
-                <EnterpriseIcon name={icon} />
-                <span>{label}</span>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M3 5h18M3 12h18M3 19h18" />
+            </svg>
+          </button>
+          <span className={styles.mobileTitle}>{dto.title}</span>
+          <div className={styles.brand}>AI 비용 의사결정 대시보드</div>
+          <div
+            id="enterprise-navigation"
+            className={`${styles.navigation} ${mobileOpen ? styles.mobileOpen : ''}`}
+          >
+            {navigation.map(([icon, label]) => {
+              const href = navHrefs?.[icon] ?? (dto.dataMode === 'demo' ? paths[icon] : undefined)
+              return href ? (
+                <Link
+                  key={icon}
+                  className={icon === activeArea ? styles.active : undefined}
+                  href={enterpriseContextHref(href, current)}
+                  onClick={() => {
+                    if (mobileOpen) closeMenu()
+                  }}
+                  aria-current={icon === activeArea ? 'page' : undefined}
+                >
+                  <EnterpriseIcon name={icon} />
+                  <span>{label}</span>
+                </Link>
+              ) : (
+                <button
+                  key={icon}
+                  type="button"
+                  disabled
+                  title="이 고객 공간에 연결된 화면이 없습니다."
+                >
+                  <EnterpriseIcon name={icon} />
+                  <span>{label}</span>
+                </button>
+              )
+            })}
+          </div>
+          <button
+            className={styles.collapse}
+            type="button"
+            onClick={() => setCollapsed(!collapsed)}
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? '메뉴 펼치기' : '메뉴 접기'}
+          >
+            <EnterpriseIcon name="chevron" />
+            <span>{collapsed ? '메뉴 펼치기' : '메뉴 접기'}</span>
+          </button>
+        </nav>
+        <div className={styles.surface}>
+          <header className={styles.header}>
+            <div className={styles.titleBlock}>
+              <div className={styles.titleLine}>
+                <h1>{dto.title}</h1>
+                <span
+                  className={styles.demo}
+                  data-confirm={dto.dataMode === 'demo' ? 'synthetic' : 'customer'}
+                >
+                  {dto.dataMode === 'demo' ? '합성 시연 데이터' : '고객 검토 자료'}
+                </span>
+              </div>
+              <p>{dto.periodLabel}</p>
+              {current && (
+                <dl className={styles.workspaceContext} aria-label="현재 검토 문맥">
+                  <div>
+                    <dt>조직</dt>
+                    <dd>{current.scope.organizationId}</dd>
+                  </div>
+                  <div>
+                    <dt>업무</dt>
+                    <dd>
+                      {current.service.name} · {current.service.entityId}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>기간</dt>
+                    <dd>
+                      {current.period.start} ~ {current.period.end} · {current.period.timeZone}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>기준 대안</dt>
+                    <dd>
+                      {current.baseline.baselineAlternativeRevisionId ?? '미선택 · 비교 보류'}
+                    </dd>
+                  </div>
+                </dl>
+              )}
+            </div>
+            <div className={styles.context}>
+              <label>
+                금액 기준
+                <select
+                  aria-label="금액 기준"
+                  value={current?.boundary.recognitionBasis ?? 'unknown'}
+                  disabled={!published?.basis || published.basis.busy}
+                  aria-describedby="enterprise-basis-state"
+                  onChange={(event) => {
+                    event.currentTarget.focus()
+                    published?.basis?.onRequest(
+                      event.target
+                        .value as EnterpriseShellWorkspaceContext['boundary']['recognitionBasis'],
+                    )
+                  }}
+                >
+                  {!current && <option value="unknown">기준 미확인</option>}
+                  <option value="nominal_cash">현금 기준</option>
+                  <option value="period_cost">기간 비용 기준</option>
+                </select>
+                <small id="enterprise-basis-state">
+                  {published?.basis
+                    ? '새 경계 저장·재계산 후 적용'
+                    : '비용 화면에서 경계 개정 후 전환'}
+                </small>
+              </label>
+              <label>
+                표시 통화
+                <select
+                  aria-label="표시 통화"
+                  value={current?.boundary.reportingCurrency ?? 'unknown'}
+                  disabled
+                >
+                  <option value={current?.boundary.reportingCurrency ?? 'unknown'}>
+                    {current?.boundary.reportingCurrency ?? '통화 미확인'}
+                  </option>
+                </select>
+              </label>
+            </div>
+            <span className={styles.editing}>
+              <EnterpriseIcon name="info" />
+              {statusLabel}
+            </span>
+            {action?.href ? (
+              <Link href={action.href} className={styles.freeze}>
+                {action.label}
               </Link>
             ) : (
               <button
-                key={icon}
+                className={styles.freeze}
                 type="button"
-                disabled
-                title="이 고객 공간에 연결된 화면이 없습니다."
+                disabled={action === undefined || action.disabled}
+                onClick={action?.onClick}
+                aria-describedby="enterprise-connection-state"
               >
-                <EnterpriseIcon name={icon} />
-                <span>{label}</span>
+                {action?.label ?? '검토안 고정'}
               </button>
-            )
-          })}
-        </div>
-        <button
-          className={styles.collapse}
-          type="button"
-          onClick={() => setCollapsed(!collapsed)}
-          aria-expanded={!collapsed}
-          aria-label={collapsed ? '메뉴 펼치기' : '메뉴 접기'}
-        >
-          <EnterpriseIcon name="chevron" />
-          <span>{collapsed ? '메뉴 펼치기' : '메뉴 접기'}</span>
-        </button>
-      </nav>
-      <div className={styles.surface}>
-        <header className={styles.header}>
-          <div className={styles.titleBlock}>
-            <div className={styles.titleLine}>
-              <h1>{dto.title}</h1>
-              <span
-                className={styles.demo}
-                data-confirm={dto.dataMode === 'demo' ? 'synthetic' : 'customer'}
-              >
-                {dto.dataMode === 'demo' ? '합성 시연 데이터' : '고객 검토 자료'}
-              </span>
-            </div>
-            <p>{dto.periodLabel}</p>
-          </div>
-          <div className={styles.context}>
-            <label>
-              금액 기준
-              <select aria-label="금액 기준" defaultValue="cash">
-                <option value="cash">
-                  {dto.dataMode === 'demo' ? '현금 기준' : '기준 미확인'}
-                </option>
-              </select>
-            </label>
-            <label>
-              표시 통화
-              <select aria-label="표시 통화" defaultValue="KRW">
-                <option value="KRW">{dto.dataMode === 'demo' ? 'KRW' : '통화 미확인'}</option>
-              </select>
-            </label>
-          </div>
-          <span className={styles.editing}>
-            <EnterpriseIcon name="info" />
-            {statusLabel}
-          </span>
-          {action?.href ? (
-            <Link href={action.href} className={styles.freeze}>
-              {action.label}
-            </Link>
-          ) : (
-            <button
-              className={styles.freeze}
-              type="button"
-              disabled={action === undefined || action.disabled}
-              onClick={action?.onClick}
-              aria-describedby="enterprise-connection-state"
-            >
-              {action?.label ?? '검토안 고정'}
-            </button>
+            )}
+            <small className={styles.connection} id="enterprise-connection-state">
+              {dto.actions.freeze.reason}
+            </small>
+          </header>
+          {activeTabs.length > 0 && (
+            <nav className={styles.tabs} aria-label={`${dto.title} 메뉴`}>
+              {activeTabs.map((tab) => (
+                <Link
+                  key={tab.label}
+                  href={tab.href}
+                  aria-current={tab.current ? 'page' : undefined}
+                >
+                  {tab.label}
+                </Link>
+              ))}
+            </nav>
           )}
-          <small className={styles.connection} id="enterprise-connection-state">
-            {dto.actions.freeze.reason}
-          </small>
-        </header>
-        {activeTabs.length > 0 && (
-          <nav className={styles.tabs} aria-label={`${dto.title} 메뉴`}>
-            {activeTabs.map((tab) => (
-              <Link key={tab.label} href={tab.href} aria-current={tab.current ? 'page' : undefined}>
-                {tab.label}
-              </Link>
-            ))}
-          </nav>
-        )}
-        <main id="main-content" tabIndex={-1} className={styles.main}>
-          {children}
-        </main>
+          <main id="main-content" tabIndex={-1} className={styles.main}>
+            {children}
+          </main>
+        </div>
       </div>
-    </div>
+    </ShellContext.Provider>
   )
 }
