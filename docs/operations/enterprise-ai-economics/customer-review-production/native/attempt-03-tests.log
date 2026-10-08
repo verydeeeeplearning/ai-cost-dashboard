@@ -1,0 +1,155 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> ?ㅼ젣 ?뷀샇??backup 蹂듭썝? ????μ냼??strict reader瑜??몄텧??臾몄꽌瑜???ы븳??Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ??|db| test/integration/http/customer-review-production.test.ts (9 tests | 9 failed) 12559ms
+   ??J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????(9)
+     횞 ??fixture????ID쨌?꾨뱶蹂?誘몄닔吏??곹깭留???ν븯怨??꾩옱 媛먯궗? ?ъ“?뚭? ?쇱튂?쒕떎 73ms
+     횞 媛숈? command??媛숈? 臾몄꽌瑜?諛섑솚?섍퀬 ?ㅻⅨ ?붿껌? 409?대ŉ 媛먯궗媛 ?섏? ?딅뒗??18ms
+     횞 mode쨌?ㅼ뿼 ?꾨뱶쨌以묐났 query쨌???꾨씫쨌? 議곗쭅쨌?듬챸? ????몄텧 ?놁씠 嫄곕??쒕떎 8ms
+     횞 ?꾩옱 DB 硫ㅻ쾭???뚯닔 ??怨쇨굅 actor쨌?숈씪 command??議고쉶쨌?ъ??μ쓣 ?고쉶?섏? 紐삵븳??5ms
+     횞 媛먯궗 ?ㅽ뙣??500?대ŉ ?앹꽦 receipt? 媛먯궗媛 ?④퍡 rollback?섍퀬 媛숈? ???ъ떆?꾧? ?깃났?쒕떎 35ms
+     횞 commit ??沅뚰븳 ?뚯닔瑜???snapshot??留됯퀬 receipt???좎??섏뿬 ?덉쟾??媛숈? ???ъ“?뚭? 媛?ν븯??19ms
+     횞 ?깅줉???ㅼ젣 怨듦컻 pointer???⑹꽦 unconfirmed쨌泥좏쉶쨌read ?뚯닔쨌留뚮즺???꾩옱 SQL head濡??먯젙?쒕떎 68ms
+     횞 SQL? 鍮??낅젰???꾩“쨌?섏젙쨌??젣쨌truncate瑜?嫄곕??섍퀬 ?먮Ц?쒕? 蹂댁〈?쒕떎 1ms
+     횞 ?ㅼ젣 ?뷀샇??backup 蹂듭썝? ????μ냼??strict reader瑜??몄텧??臾몄꽌瑜???ы븳??3888ms
+
+??렞??렞??렞??Failed Tests 9 ??렞??렞??렞??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> ??fixture????ID쨌?꾨뱶蹂?誘몄닔吏??곹깭留???ν븯怨??꾩옱 媛먯궗? ?ъ“?뚭? ?쇱튂?쒕떎
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ??test/integration/http/customer-review-production.test.ts:188:31
+    186|       const key = randomUUID(),
+    187|         response = await post({ ...body, fixtureId }, key)
+    188|       expect(response.status).toBe(201)
+       |                               ^
+    189|       expect(response.headers.get('cache-control')).toBe('private, no-??    190|       const value = (await response.json()) as EnterpriseCustomerReview
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/9]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> 媛숈? command??媛숈? 臾몄꽌瑜?諛섑솚?섍퀬 ?ㅻⅨ ?붿껌? 409?대ŉ 媛먯궗媛 ?섏? ?딅뒗??AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ??test/integration/http/customer-review-production.test.ts:237:29
+    235|     const before = await counts(),
+    236|       response = await post(body, command)
+    237|     expect(response.status).toBe(201)
+       |                             ^
+    238|     expect(await response.json()).toEqual(record)
+    239|     expect((await post({ ...body, fixtureId: 'OPS-MONTH' }, command)).??
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[2/9]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> mode쨌?ㅼ뿼 ?꾨뱶쨌以묐났 query쨌???꾨씫쨌? 議곗쭅쨌?듬챸? ????몄텧 ?놁씠 嫄곕??쒕떎
+AssertionError: expected 400 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 400
+
+ ??test/integration/http/customer-review-production.test.ts:253:58
+    251|       { publicReferences: [{ ...publicReference, rights: 'allowed' }] ??    252|     ])
+    253|       expect((await post({ ...body, ...extra })).status).toBe(422)
+       |                                                          ^
+    254|     expect((await get(record.id, 'dataMode=demo')).status).toBe(400)
+    255|     expect((await get(record.id, 'dataMode=customer&dataMode=customer'??
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[3/9]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> ?꾩옱 DB 硫ㅻ쾭???뚯닔 ??怨쇨굅 actor쨌?숈씪 command??議고쉶쨌?ъ??μ쓣 ?고쉶?섏? 紐삵븳??error: new row for relation "memberships" violates check constraint "ck_memberships_status"
+ ??pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ??pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ??pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ??N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[4/9]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> 媛먯궗 ?ㅽ뙣??500?대ŉ ?앹꽦 receipt? 媛먯궗媛 ?④퍡 rollback?섍퀬 媛숈? ???ъ떆?꾧? ?깃났?쒕떎
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ??test/integration/http/customer-review-production.test.ts:292:44
+    290|       audit.mockRestore()
+    291|     }
+    292|     expect((await post(body, key)).status).toBe(201)
+       |                                            ^
+    293|     expect(await counts()).toEqual({ reviews: before.reviews + 1, audi??    294|   })
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[5/9]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> commit ??沅뚰븳 ?뚯닔瑜???snapshot??留됯퀬 receipt???좎??섏뿬 ?덉쟾??媛숈? ???ъ“?뚭? 媛?ν븯??AssertionError: expected 500 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 500
+
+ ??test/integration/http/customer-review-production.test.ts:310:31
+    308|     try {
+    309|       const response = await post(body, key)
+    310|       expect(response.status).toBe(404)
+       |                               ^
+    311|       expect(await response.text()).not.toContain('requirements')
+    312|       expect(await counts()).toEqual({ reviews: before.reviews + 1, au??
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[6/9]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> ?깅줉???ㅼ젣 怨듦컻 pointer???⑹꽦 unconfirmed쨌泥좏쉶쨌read ?뚯닔쨌留뚮즺???꾩옱 SQL head濡??먯젙?쒕떎
+TypeError: Cannot read properties of undefined (reading 'id')
+ ??get test/integration/http/customer-review-production.test.ts:170:28
+    168|     )
+    169|   }
+    170|   function get(id = record.id, query = 'dataMode=customer', org = ORG_??       |                            ^
+    171|     return read(new Request(root.replace(ORG_ID, org) + `/${id}?${quer??    172|       params: Promise.resolve({ organizationId: org, reviewId: id }),
+ ??test/integration/http/customer-review-production.test.ts:390:19
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[7/9]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> SQL? 鍮??낅젰???꾩“쨌?섏젙쨌??젣쨌truncate瑜?嫄곕??섍퀬 ?먮Ц?쒕? 蹂댁〈?쒕떎
+TypeError: Cannot read properties of undefined (reading 'id')
+ ??test/integration/http/customer-review-production.test.ts:468:17
+    466|       await client.query(
+    467|         'select payload::text from enterprise_customer_review_creation??    468|         [record.id],
+       |                 ^
+    469|       )
+    470|     ).rows
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[8/9]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> ?ㅼ젣 ?뷀샇??backup 蹂듭썝? ????μ냼??strict reader瑜??몄텧??臾몄꽌瑜???ы븳??TypeError: Cannot read properties of undefined (reading 'id')
+ ??test/integration/http/customer-review-production.test.ts:524:16
+    522|       expect(strict).toHaveBeenCalledWith(
+    523|         { organizationId: ORG_ID, dataMode: 'customer' },
+    524|         record.id,
+       |                ^
+    525|       )
+    526|     } finally {
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[9/9]??
+
+ Test Files  1 failed (1)
+      Tests  9 failed (9)
+   Start at  02:15:40
+   Duration  18.19s (tests 70%, transform 22%, import 8%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/customer-review-production/attempt-03-results.json

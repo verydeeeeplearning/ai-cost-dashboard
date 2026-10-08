@@ -1,0 +1,752 @@
+{
+  "dataDir": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\customer-review-production\\43b2f442-05ed-4438-8c4b-d4e5e810a733",
+  "transport": "actual route.ts export + production composition; Web Request/Response, no TCP/Clerk",
+  "mode": "synthetic customer-mode identity only; connection deferred",
+  "findings": [
+    {
+      "routeLog": {
+        "requestId": "c21f7343-07cb-417a-83d2-87d180bf7cfa",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 201,
+        "durationMs": 64,
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "8c394561-e7e7-4d64-955d-0f2cfb01c7ab",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 200,
+        "durationMs": 9
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "4a7b2379-19e3-4a57-a8d1-3de62850330d",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 201,
+        "durationMs": 14,
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "edd3e47b-f837-4e70-95c9-49e2671869a6",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 200,
+        "durationMs": 8
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "d48a289e-b5f0-448e-8f13-e1e2fc9d9d19",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 201,
+        "durationMs": 15,
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "2a089fc2-e438-4ac8-a6cc-c4907ff6bbdf",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 200,
+        "durationMs": 7
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "b286743a-8b50-46eb-b8d0-986dae495d69",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 201,
+        "durationMs": 14,
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "eb1af4c5-35c8-4d7c-9faf-25ae9c2bc25f",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 200,
+        "durationMs": 7
+      }
+    },
+    {
+      "flow": "four fixtures create/read/current registered audit; no inherited amount/observations/approval",
+      "status": "PASS"
+    },
+    {
+      "routeLog": {
+        "requestId": "d0c95f16-287a-4189-8f6f-5e17362c13ca",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 201,
+        "durationMs": 8,
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "d456dd74-15c7-4ada-96a7-e7c069d5a4c7",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 409,
+        "durationMs": 5,
+        "errorCode": "IDEMPOTENCY_KEY_REUSED",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "e6515164-1dd8-4384-8a72-d3ba91c670fb",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 201,
+        "durationMs": 19,
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "5f70e167-306f-4928-8184-5b48c3630fb9",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 201,
+        "durationMs": 22,
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "1b95a8d0-9605-4157-a137-1f4f812ba5da",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 422,
+        "durationMs": 1,
+        "errorCode": "ENGINE_VERSION_UNAVAILABLE",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "01314921-80ae-46a5-b8b2-ba9a6068725b",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 400,
+        "durationMs": 0,
+        "errorCode": "IDEMPOTENCY_KEY_REQUIRED",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "e361a9f6-d234-4bb4-9fe5-5203ac2efdde",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 400,
+        "durationMs": 1,
+        "errorCode": "MALFORMED_REQUEST",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "4a5f13b9-f65b-49a9-aa25-6ad47d9387e9",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 400,
+        "durationMs": 0,
+        "errorCode": "MALFORMED_REQUEST",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "3c7970a9-acbf-4dd6-ab47-5d7a2ab80625",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 400,
+        "durationMs": 0,
+        "errorCode": "MALFORMED_REQUEST",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "5da690a9-0fb1-4642-b8b3-d653714646b7",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 400,
+        "durationMs": 0,
+        "errorCode": "MALFORMED_REQUEST",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "86be43a5-cdcd-43d5-ba2b-90f339894e23",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 400,
+        "durationMs": 0,
+        "errorCode": "MALFORMED_REQUEST",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "cd476ad1-b1c1-4f23-85df-ca2a13d2fe39",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 400,
+        "durationMs": 0,
+        "errorCode": "MALFORMED_REQUEST",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "36cce7da-e2be-4ace-b72d-697cd62d87fe",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 400,
+        "durationMs": 0,
+        "errorCode": "MALFORMED_REQUEST"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "27c00b05-f59c-4765-99fc-911245f90995",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 400,
+        "durationMs": 0,
+        "errorCode": "MALFORMED_REQUEST"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "b9707fa4-43ef-4310-acc9-ba26e981e157",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 404,
+        "durationMs": 2,
+        "errorCode": "NOT_FOUND"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "a4229e7b-e2d5-4877-b212-a0965f74c395",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 401,
+        "durationMs": 0,
+        "errorCode": "UNAUTHENTICATED"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "87283d2f-dd28-40f3-860f-6c0f816fe49a",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 401,
+        "durationMs": 0,
+        "errorCode": "UNAUTHENTICATED"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "fba5306b-7bef-449e-a019-df0aeb662885",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 404,
+        "durationMs": 2,
+        "errorCode": "NOT_FOUND"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "e0febd35-7991-4c59-8b9a-bf6faf07610e",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 404,
+        "durationMs": 2,
+        "errorCode": "NOT_FOUND",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "c709bd56-7818-4eb7-9b4f-46907716301e",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 500,
+        "durationMs": 13,
+        "errorCode": "INTEGRITY_VIOLATION",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "3e2dfc1a-a09b-4ce3-a6e8-b571aaefe3ad",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 201,
+        "durationMs": 15,
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "94d5d520-f3f0-4cb1-a3d2-bdb5d900e9ec",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 404,
+        "durationMs": 12,
+        "errorCode": "NOT_FOUND",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "9dadb5b0-1b7e-4941-b6f9-01535b8ebf29",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 201,
+        "durationMs": 7,
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "d4f6cba7-5e12-4596-b8b5-61e22e920766",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 200,
+        "durationMs": 18
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "38663653-be48-4843-b3fb-56e300b3b1f7",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 404,
+        "durationMs": 9,
+        "errorCode": "NOT_FOUND"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "105373d7-08e1-404a-a1a6-5ff7bf1c8a90",
+        "method": "POST",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews",
+        "status": 404,
+        "durationMs": 12,
+        "errorCode": "NOT_FOUND",
+        "actorId": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "0c165a20-a895-46dd-a3f2-4b2ab8765aa4",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 404,
+        "durationMs": 12,
+        "errorCode": "NOT_FOUND"
+      }
+    },
+    {
+      "routeLog": {
+        "requestId": "3b0c6c67-4b2d-4b32-b723-b0a08cc4cc71",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 404,
+        "durationMs": 7,
+        "errorCode": "NOT_FOUND"
+      }
+    },
+    {
+      "flow": "actual bundled public pointer; synthetic registered current rights and source state; no rights grant/value copying",
+      "status": "PASS"
+    },
+    {
+      "routeLog": {
+        "requestId": "b873cc9b-09bf-4eb9-a219-a14fc3d62e46",
+        "method": "GET",
+        "route": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId",
+        "status": 404,
+        "durationMs": 10,
+        "errorCode": "NOT_FOUND"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "27d4bd8c-6bb6-4665-83b5-82df88b213f3",
+      "revision_id": "511935cc-9185-489a-9487-945106fe3380",
+      "logical_command_id": "8e791562-525b-4db1-8479-79f2d89d34e0",
+      "payload_hash": "92b300d5cc6e60db99be4edd09d13776701db6cba2b3c3265d9a3220824720d4",
+      "payload": {
+        "id": "27d4bd8c-6bb6-4665-83b5-82df88b213f3",
+        "status": "connection_deferred",
+        "dataMode": "customer",
+        "createdAt": "2026-10-08T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "revisionId": "511935cc-9185-489a-9487-945106fe3380",
+        "revisionNo": 1,
+        "derivedFrom": {
+          "relationship": "audit_only",
+          "fixtureRevisionId": "DEMO-OPS-MONTH-r1"
+        },
+        "payloadHash": "92b300d5cc6e60db99be4edd09d13776701db6cba2b3c3265d9a3220824720d4",
+        "resultState": "not_evaluated",
+        "observations": [],
+        "requirements": [
+          {
+            "key": "quality",
+            "fixed": null,
+            "status": "missing",
+            "question": "같은 모집단에서 품질과 사람 공수를 확인했나요?",
+            "ownerRole": "업무 책임자",
+            "disposition": "required",
+            "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+            "requiredFields": [
+              "qualityPopulation",
+              "acceptedOutcomes",
+              "reviewMinutes"
+            ]
+          }
+        ],
+        "schemaVersion": 1,
+        "internalValues": {},
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "parentRevisionId": null,
+        "publicReferences": [
+          {
+            "kind": "gpu_price",
+            "entryId": "aws-h100-on-demand",
+            "revisionId": "gpu-prices-2026-10"
+          }
+        ],
+        "customerConnection": "CUSTOMER-01~03",
+        "syntheticDependency": false
+      }
+    },
+    {
+      "id": "2e3489f6-b98e-4bb2-9f20-530869f58470",
+      "revision_id": "6fcf44f3-b91e-414e-b113-78850576fe05",
+      "logical_command_id": "55742ee6-4dbd-4798-ab5d-65bbf1ba2c90",
+      "payload_hash": "3fa8182696fd63e7843b3c37e367b6ecd17315675f57ddd021b6d2a9ee3e8f8d",
+      "payload": {
+        "id": "2e3489f6-b98e-4bb2-9f20-530869f58470",
+        "status": "connection_deferred",
+        "dataMode": "customer",
+        "createdAt": "2026-10-08T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "revisionId": "6fcf44f3-b91e-414e-b113-78850576fe05",
+        "revisionNo": 1,
+        "derivedFrom": {
+          "relationship": "audit_only",
+          "fixtureRevisionId": "DEMO-B-CASH-r1"
+        },
+        "payloadHash": "3fa8182696fd63e7843b3c37e367b6ecd17315675f57ddd021b6d2a9ee3e8f8d",
+        "resultState": "not_evaluated",
+        "observations": [],
+        "requirements": [
+          {
+            "key": "contract",
+            "fixed": null,
+            "status": "missing",
+            "question": "실제 현금·기간 원가·남은 계약 의무는 어떻게 다른가요?",
+            "ownerRole": "계약 책임자",
+            "disposition": "required",
+            "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+            "requiredFields": [
+              "paymentEvents",
+              "servicePeriod",
+              "terminationTerms"
+            ]
+          }
+        ],
+        "schemaVersion": 1,
+        "internalValues": {},
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "parentRevisionId": null,
+        "publicReferences": [
+          {
+            "kind": "gpu_price",
+            "entryId": "aws-h100-on-demand",
+            "revisionId": "gpu-prices-2026-10"
+          }
+        ],
+        "customerConnection": "CUSTOMER-01~03",
+        "syntheticDependency": false
+      }
+    },
+    {
+      "id": "58113c80-82e8-491d-b150-98d1e2eee4a9",
+      "revision_id": "272cd465-0972-4671-8941-4fc4888d4566",
+      "logical_command_id": "b4b4c72c-b06a-42a3-a5a8-79c6e0d0b307",
+      "payload_hash": "b53e4444e54750af143192ebf1bf82714e57e091704ee9ef31898a7d764eb66b",
+      "payload": {
+        "id": "58113c80-82e8-491d-b150-98d1e2eee4a9",
+        "status": "connection_deferred",
+        "dataMode": "customer",
+        "createdAt": "2026-10-08T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "revisionId": "272cd465-0972-4671-8941-4fc4888d4566",
+        "revisionNo": 1,
+        "derivedFrom": {
+          "relationship": "audit_only",
+          "fixtureRevisionId": "DEMO-PF-Q4-r1"
+        },
+        "payloadHash": "b53e4444e54750af143192ebf1bf82714e57e091704ee9ef31898a7d764eb66b",
+        "resultState": "not_evaluated",
+        "observations": [],
+        "requirements": [
+          {
+            "key": "investment",
+            "fixed": null,
+            "status": "missing",
+            "question": "투자 한도와 같은 기간의 증분 현금은 얼마인가요?",
+            "ownerRole": "재무 책임자",
+            "disposition": "required",
+            "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+            "requiredFields": [
+              "investmentLimit",
+              "incrementalCash",
+              "dependencies"
+            ]
+          }
+        ],
+        "schemaVersion": 1,
+        "internalValues": {},
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "parentRevisionId": null,
+        "publicReferences": [
+          {
+            "kind": "gpu_price",
+            "entryId": "aws-h100-on-demand",
+            "revisionId": "gpu-prices-2026-10"
+          }
+        ],
+        "customerConnection": "CUSTOMER-01~03",
+        "syntheticDependency": false
+      }
+    },
+    {
+      "id": "6c4cdc6e-3628-4e77-b92a-08b268b2e3b3",
+      "revision_id": "c2731cb3-d7b7-42a9-aa35-903f5f93dd1b",
+      "logical_command_id": "faa096b0-51b7-46b7-b3fe-f5d62147275b",
+      "payload_hash": "fc1213b0d081805eddbf653a353b4d6382b1201ac866c642c6dc503ae7ea04dd",
+      "payload": {
+        "id": "6c4cdc6e-3628-4e77-b92a-08b268b2e3b3",
+        "status": "connection_deferred",
+        "dataMode": "customer",
+        "createdAt": "2026-10-08T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "revisionId": "c2731cb3-d7b7-42a9-aa35-903f5f93dd1b",
+        "revisionNo": 1,
+        "derivedFrom": {
+          "relationship": "audit_only",
+          "fixtureRevisionId": "DEMO-PF-Q4-r1"
+        },
+        "payloadHash": "fc1213b0d081805eddbf653a353b4d6382b1201ac866c642c6dc503ae7ea04dd",
+        "resultState": "not_evaluated",
+        "observations": [],
+        "requirements": [
+          {
+            "key": "investment",
+            "fixed": null,
+            "status": "missing",
+            "question": "투자 한도와 같은 기간의 증분 현금은 얼마인가요?",
+            "ownerRole": "재무 책임자",
+            "disposition": "required",
+            "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+            "requiredFields": [
+              "investmentLimit",
+              "incrementalCash",
+              "dependencies"
+            ]
+          }
+        ],
+        "schemaVersion": 1,
+        "internalValues": {},
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "parentRevisionId": null,
+        "publicReferences": [
+          {
+            "kind": "gpu_price",
+            "entryId": "aws-h100-on-demand",
+            "revisionId": "gpu-prices-2026-10"
+          }
+        ],
+        "customerConnection": "CUSTOMER-01~03",
+        "syntheticDependency": false
+      }
+    },
+    {
+      "id": "e040497b-f3a6-4ae0-ae60-a713713846ed",
+      "revision_id": "eaa46bb0-2d38-44dc-aec7-4667513a948b",
+      "logical_command_id": "522f24f9-fee8-452f-9b75-f4d3826d203d",
+      "payload_hash": "4b71730ce87b633b8dbedf9a7799f71417dd7bf1e5f55310d18d8884fb96741d",
+      "payload": {
+        "id": "e040497b-f3a6-4ae0-ae60-a713713846ed",
+        "status": "connection_deferred",
+        "dataMode": "customer",
+        "createdAt": "2026-10-08T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "revisionId": "eaa46bb0-2d38-44dc-aec7-4667513a948b",
+        "revisionNo": 1,
+        "derivedFrom": {
+          "relationship": "audit_only",
+          "fixtureRevisionId": "DEMO-PF-Q4-r1"
+        },
+        "payloadHash": "4b71730ce87b633b8dbedf9a7799f71417dd7bf1e5f55310d18d8884fb96741d",
+        "resultState": "not_evaluated",
+        "observations": [],
+        "requirements": [
+          {
+            "key": "investment",
+            "fixed": null,
+            "status": "missing",
+            "question": "투자 한도와 같은 기간의 증분 현금은 얼마인가요?",
+            "ownerRole": "재무 책임자",
+            "disposition": "required",
+            "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+            "requiredFields": [
+              "investmentLimit",
+              "incrementalCash",
+              "dependencies"
+            ]
+          }
+        ],
+        "schemaVersion": 1,
+        "internalValues": {},
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "parentRevisionId": null,
+        "publicReferences": [
+          {
+            "kind": "gpu_price",
+            "entryId": "aws-h100-on-demand",
+            "revisionId": "gpu-prices-2026-10"
+          }
+        ],
+        "customerConnection": "CUSTOMER-01~03",
+        "syntheticDependency": false
+      }
+    },
+    {
+      "id": "f6065e31-d5aa-4d4e-b036-a146f93ed942",
+      "revision_id": "941b4211-5faf-4470-8337-4fa03532f168",
+      "logical_command_id": "87ab0990-af6c-4beb-b7e8-d33e9198aadb",
+      "payload_hash": "3cf2037e7691e3fbbaa6e40f102fa549a93e0cffd4126619b2c3a5d1dcd7a47a",
+      "payload": {
+        "id": "f6065e31-d5aa-4d4e-b036-a146f93ed942",
+        "status": "connection_deferred",
+        "dataMode": "customer",
+        "createdAt": "2026-10-08T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "revisionId": "941b4211-5faf-4470-8337-4fa03532f168",
+        "revisionNo": 1,
+        "derivedFrom": {
+          "relationship": "audit_only",
+          "fixtureRevisionId": "DEMO-PF-Q4-r1"
+        },
+        "payloadHash": "3cf2037e7691e3fbbaa6e40f102fa549a93e0cffd4126619b2c3a5d1dcd7a47a",
+        "resultState": "not_evaluated",
+        "observations": [],
+        "requirements": [
+          {
+            "key": "investment",
+            "fixed": null,
+            "status": "missing",
+            "question": "투자 한도와 같은 기간의 증분 현금은 얼마인가요?",
+            "ownerRole": "재무 책임자",
+            "disposition": "required",
+            "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+            "requiredFields": [
+              "investmentLimit",
+              "incrementalCash",
+              "dependencies"
+            ]
+          }
+        ],
+        "schemaVersion": 1,
+        "internalValues": {},
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "parentRevisionId": null,
+        "publicReferences": [
+          {
+            "kind": "gpu_price",
+            "entryId": "aws-h100-on-demand",
+            "revisionId": "gpu-prices-2026-10"
+          }
+        ],
+        "customerConnection": "CUSTOMER-01~03",
+        "syntheticDependency": false
+      }
+    },
+    {
+      "id": "f9540bf6-6eaf-4190-986d-ffeaf13cc34d",
+      "revision_id": "4d87513d-701e-4037-8f1a-3dab17af4604",
+      "logical_command_id": "24aaaabe-a5f5-4782-8abb-c0573c7cca8d",
+      "payload_hash": "b424eb89c0ff5e1d11a2f4c926294d818c7313b3f6cf7aaa759bae4cd051dff1",
+      "payload": {
+        "id": "f9540bf6-6eaf-4190-986d-ffeaf13cc34d",
+        "status": "connection_deferred",
+        "dataMode": "customer",
+        "createdAt": "2026-10-08T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "revisionId": "4d87513d-701e-4037-8f1a-3dab17af4604",
+        "revisionNo": 1,
+        "derivedFrom": {
+          "relationship": "audit_only",
+          "fixtureRevisionId": "DEMO-P-PRODUCT-r1"
+        },
+        "payloadHash": "b424eb89c0ff5e1d11a2f4c926294d818c7313b3f6cf7aaa759bae4cd051dff1",
+        "resultState": "not_evaluated",
+        "observations": [],
+        "requirements": [
+          {
+            "key": "revenue",
+            "fixed": null,
+            "status": "missing",
+            "question": "고객 상품의 매출·지원·환불 조건이 확인됐나요?",
+            "ownerRole": "상품 책임자",
+            "disposition": "required",
+            "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+            "requiredFields": [
+              "recognizedRevenue",
+              "supportHours",
+              "refunds"
+            ]
+          }
+        ],
+        "schemaVersion": 1,
+        "internalValues": {},
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "parentRevisionId": null,
+        "publicReferences": [
+          {
+            "kind": "gpu_price",
+            "entryId": "aws-h100-on-demand",
+            "revisionId": "gpu-prices-2026-10"
+          }
+        ],
+        "customerConnection": "CUSTOMER-01~03",
+        "syntheticDependency": false
+      }
+    }
+  ]
+}

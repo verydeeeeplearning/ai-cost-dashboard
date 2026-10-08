@@ -413,3 +413,11 @@ Worker 5e697df2/dc4c663d → integration5f6d0a13/4f5aed4c의 원본859 Git blob�
 ### 2026-10-08 Next 공개 export 필수 params 수정
 
 Worker 실제 생성 타입 TS2344 9개를 공통 NextRouteHandler 경계로 수정했다. 내부 선택적 RouteHandler는 유지하며 단언/검사제외/생성코드 수정을 하지 않았다. actual webpack build/typecheck/scoped ESLint warning0/arch 및 Next entry 회귀 PASS. 정확 범위는 [인계](next-route-context-contract/README.md)와 native 원본을 따른다. 빌드 폴더에 미완료 J08 adapter가 함께 있었으며 이 증거를 J08 인수로 확대하지 않는다. 전체180 96/0/84와 latest whole UNRUN을 유지한다.
+
+
+### 2026-10-08 Next context 계약과 J08 초기 서버 저장
+
+- Next16 generated route validator의 context optional 9오류를 internal RouteHandler와 required NextRouteHandler의 실제 forwarding 함수로 교정했다(60f354b3). 생성 파일 수정·tsconfig 제외·타입 assertion 없이 실제 webpack build/Next TypeScript/29 static pages 및 기존 native entry 11시험 PASS. 해당 source snapshot 증거는 next-route-context-contract/README.md에 고정했다.
+- J06/J08 UI 후속 b0459377/519f25c7을 67d88e6e/f051e81b로 반영했고 source/native190개9,224,614bytes Git SHA를 대사했다. 원본 owning115/Chromium3/compiled Next HTTP3은 worker baseline 증거로 유지한다. 최신 integration의 UI preparation non-UUID fixture3FAIL 및 strict negative DTO TS2345 한 건을 별도 기록하고 소유 worker에게 전달했다. 최신 whole typecheck/build PASS로 확대하지 않았다.
+- J08 초기 입력서의 SQL0044/strict reader/같은tx receipt·등록audit/현재권한/postcommit fresh read/defaultfalse writer와 실제 Next wrapper를 연결했다. 합성 fixture4의 empty customer 문서 생성·재방문·같은키·scope·권리·감사 rollback·암호화 restore를 disk PGlite에서 검증해 owning+leaf4파일76PASS, backup/T08 관련5파일17PASS다. db153/no drift, scoped lint0/format/arch1666·8600 PASS. backup session search_path 유출의 복원 guard도 실제 재현 뒤 검증했다. customer-review-production/README.md 및 api-contract.md 참조.
+- J01 공개 두 후보의 기존 조회/evidence/publicRates 계약 source84a5601d를154876a2로 반영하고 receiving2파일8시험 PASS. 자신의 시험 afterAll 재생성 보고서는 원문 보존하고 원본 worker blob을 유지했다. J08 부분자료 교체/잔여합성 재계산, billing production admission·projection·원자 영향 reader, parser/mapping chain, 최신 whole·브라우저/독립PG/180 전체 판정은 후속이다. 실제 고객·Clerk·운영·배포는 보류하며 공식96PASS/0FAIL/84PARTIAL을 자동 승격하지 않는다.

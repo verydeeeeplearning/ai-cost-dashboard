@@ -1,4 +1,5 @@
 import { DrizzleLegacyPlanProjectionRepository } from './repositories/legacy-plan-projection-repository'
+import { DrizzleCustomerReviewRepository } from './repositories/customer-review-repository'
 import { DrizzleSupportChargeRepository } from './repositories/support-charge-repository'
 import 'server-only'
 // CLI 전용 DB 백업·격리 복원 도구다. 계층 검사가 앱 코드의 가져오기를 거부한다.
@@ -154,16 +155,22 @@ async function snapshotOf(read: ReadRows): Promise<BackupSnapshot> {
 /** 시험용 PGlite는 덤프 전후 해시가 같은 경우만 암호화한다. */
 export async function createPgliteBackup(pg: PGlite, passphrase: string): Promise<Buffer> {
   requirePassphrase(passphrase)
-  const read: ReadRows = async (query) => (await pg.query<Record<string, unknown>>(query)).rows
-  const snapshot = await snapshotOf(read)
-  const { pgDump } = await import('@electric-sql/pglite-tools/pg_dump')
-  const file = await pgDump({ pg, args: DUMP_ARGS })
-  if (canonicalJson(await snapshotOf(read)) !== canonicalJson(snapshot))
-    throw new Error('백업 중 자료가 변경되었다.')
-  return encryptBackup(
-    { version: 1, createdAt: new Date().toISOString(), sql: await file.text(), snapshot },
-    passphrase,
-  )
+  const searchPath = (await pg.query<{ search_path: string }>('show search_path')).rows[0]!
+  try {
+    const read: ReadRows = async (query) => (await pg.query<Record<string, unknown>>(query)).rows
+    const snapshot = await snapshotOf(read)
+    const { pgDump } = await import('@electric-sql/pglite-tools/pg_dump')
+    const file = await pgDump({ pg, args: DUMP_ARGS })
+    if (canonicalJson(await snapshotOf(read)) !== canonicalJson(snapshot))
+      throw new Error('백업 중 자료가 변경되었다.')
+    return encryptBackup(
+      { version: 1, createdAt: new Date().toISOString(), sql: await file.text(), snapshot },
+      passphrase,
+    )
+  } finally {
+    // PGlite dump가 바꾼 세션 설정을 복원하여 같은 DB의 후속 조회를 보존한다.
+    await pg.query("select set_config('search_path',$1,false)", [searchPath.search_path])
+  }
 }
 
 /** 직접 연결의 읽기 전용 스냅숏을 pg_dump와 공유한다. 연결 주소는 자식 프로세스 인자에 포함하지 않는다. */
@@ -342,7 +349,9 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   const reviewShares = new DrizzleEnterpriseReviewShareRepository(db)
   const legacyProjections = new DrizzleLegacyPlanProjectionRepository(db)
   const supportCharges = new DrizzleSupportChargeRepository(db)
+  const customerReviews = new DrizzleCustomerReviewRepository(db)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
+    ['enterprise_customer_review_creations', (scope, id) => customerReviews.getById(scope, id)],
     ['tca_support_charge_policies', (scope, id) => supportCharges.getPolicy(scope, id)],
     [
       'tca_support_charge_policy_revisions',

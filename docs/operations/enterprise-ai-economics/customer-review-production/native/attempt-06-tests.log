@@ -1,0 +1,187 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> ?ㅼ젣 ?뷀샇??backup 蹂듭썝? ????μ냼??strict reader瑜??몄텧??臾몄꽌瑜???ы븳??Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ??|db| test/integration/http/customer-review-production.test.ts (9 tests | 6 failed) 15645ms
+   ??J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????(9)
+     ????fixture????ID쨌?꾨뱶蹂?誘몄닔吏??곹깭留???ν븯怨??꾩옱 媛먯궗? ?ъ“?뚭? ?쇱튂?쒕떎 312ms
+     ??媛숈? command??媛숈? 臾몄꽌瑜?諛섑솚?섍퀬 ?ㅻⅨ ?붿껌? 409?대ŉ 媛먯궗媛 ?섏? ?딅뒗??25ms
+     횞 mode쨌?ㅼ뿼 ?꾨뱶쨌以묐났 query쨌???꾨씫쨌? 議곗쭅쨌?듬챸? ????몄텧 ?놁씠 嫄곕??쒕떎 10ms
+     횞 ?꾩옱 DB 硫ㅻ쾭???뚯닔 ??怨쇨굅 actor쨌?숈씪 command??議고쉶쨌?ъ??μ쓣 ?고쉶?섏? 紐삵븳??5ms
+     ??媛먯궗 ?ㅽ뙣??500?대ŉ ?앹꽦 receipt? 媛먯궗媛 ?④퍡 rollback?섍퀬 媛숈? ???ъ떆?꾧? ?깃났?쒕떎 40ms
+     횞 commit ??沅뚰븳 ?뚯닔瑜???snapshot??留됯퀬 receipt???좎??섏뿬 ?덉쟾??媛숈? ???ъ“?뚭? 媛?ν븯??24ms
+     횞 ?깅줉???ㅼ젣 怨듦컻 pointer???⑹꽦 unconfirmed쨌泥좏쉶쨌read ?뚯닔쨌留뚮즺???꾩옱 SQL head濡??먯젙?쒕떎 237ms
+     횞 SQL? 鍮??낅젰???꾩“쨌?섏젙쨌??젣쨌truncate瑜?嫄곕??섍퀬 ?먮Ц?쒕? 蹂댁〈?쒕떎 6ms
+     횞 ?ㅼ젣 ?뷀샇??backup 蹂듭썝? ????μ냼??strict reader瑜??몄텧??臾몄꽌瑜???ы븳??3928ms
+
+??렞??렞??렞 Failed Suites 1 ??렞??렞??렞??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????error: relation "enterprise_customer_review_creations" does not exist
+ ??pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ??pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ??pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ??N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/7]??
+
+??렞??렞??렞??Failed Tests 6 ??렞??렞??렞??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> mode쨌?ㅼ뿼 ?꾨뱶쨌以묐났 query쨌???꾨씫쨌? 議곗쭅쨌?듬챸? ????몄텧 ?놁씠 嫄곕??쒕떎
+AssertionError: expected 400 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 400
+
+ ??test/integration/http/customer-review-production.test.ts:258:58
+    256|       { publicReferences: [{ ...publicReference, rights: 'allowed' }] ??    257|     ])
+    258|       expect((await post({ ...body, ...extra })).status).toBe(422)
+       |                                                          ^
+    259|     expect((await get(record.id, 'dataMode=demo')).status).toBe(400)
+    260|     expect((await get(record.id, 'dataMode=customer&dataMode=customer'??
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[2/7]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> ?꾩옱 DB 硫ㅻ쾭???뚯닔 ??怨쇨굅 actor쨌?숈씪 command??議고쉶쨌?ъ??μ쓣 ?고쉶?섏? 紐삵븳??error: new row for relation "memberships" violates check constraint "ck_memberships_status"
+ ??pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ??pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ??pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ??N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[3/7]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> commit ??沅뚰븳 ?뚯닔瑜???snapshot??留됯퀬 receipt???좎??섏뿬 ?덉쟾??媛숈? ???ъ“?뚭? 媛?ν븯??AssertionError: expected 500 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 500
+
+ ??test/integration/http/customer-review-production.test.ts:319:31
+    317|     try {
+    318|       const response = await post(body, key)
+    319|       expect(response.status).toBe(404)
+       |                               ^
+    320|       expect(await response.text()).not.toContain('requirements')
+    321|       expect(await counts()).toEqual({ reviews: before.reviews + 1, au??
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[4/7]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> ?깅줉???ㅼ젣 怨듦컻 pointer???⑹꽦 unconfirmed쨌泥좏쉶쨌read ?뚯닔쨌留뚮즺???꾩옱 SQL head濡??먯젙?쒕떎
+PlatformError: VALIDATION_FAILED
+ ??DrizzleEnterpriseEvidenceRepository.saveSourceState src/infrastructure/db/repositories/enterprise-evidence-repository.ts:454:13
+    452|         ['available', 'unconfirmed'].includes(value.state))
+    453|     )
+    454|       throw new PlatformError('VALIDATION_FAILED')
+       |             ^
+    455|     if (value.replacementRevisionId !== null) {
+    456|       const original = await this.getSourceRevision(context, value.sou?? ??test/integration/http/customer-review-production.test.ts:460:9
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[5/7]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> SQL? 鍮??낅젰???꾩“쨌?섏젙쨌??젣쨌truncate瑜?嫄곕??섍퀬 ?먮Ц?쒕? 蹂댁〈?쒕떎
+AssertionError: expected error: enterprise revision is immutable { ??18) } to match object { code: '23514' }
+(20 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "23514",
++ N {
++   "code": "P0001",
+  }
+
+ ??test/integration/http/customer-review-production.test.ts:484:51
+    482|       'delete from enterprise_customer_review_creations where id=$1',
+    483|     ])
+    484|       await expect(client.query(sql, [record.id])).rejects.toMatchObje??       |                                                   ^
+    485|     await expect(
+    486|       client.query('truncate enterprise_customer_review_creations'),
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[6/7]??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> ?ㅼ젣 ?뷀샇??backup 蹂듭썝? ????μ냼??strict reader瑜??몄텧??臾몄꽌瑜???ы븳??AssertionError: expected { code: 'NOT_FOUND', ??3) } to deeply equal { ??19) }
+
+- Expected
++ Received
+
+  {
+-   "createdAt": "2026-10-08T00:00:00.000Z",
+-   "createdBy": "00000000-0000-4000-8000-000000000101",
+-   "customerConnection": "CUSTOMER-01~03",
+-   "dataMode": "customer",
+-   "derivedFrom": {
+-     "fixtureRevisionId": "DEMO-PF-Q4-r1",
+-     "relationship": "audit_only",
+-   },
+-   "id": "38642f67-dbca-406f-96cf-6c84fe0d105a",
+-   "internalValues": {},
+-   "observations": [],
+-   "organizationId": "00000000-0000-4000-8000-000000000201",
+-   "parentRevisionId": null,
+-   "payloadHash": "ad8def5e5b3d5b630e60e80c212802d5a109ecb302e811d3eeb482bc12574d50",
+-   "publicReferences": [
+-     {
+-       "entryId": "aws-h100-on-demand",
+-       "kind": "gpu_price",
+-       "revisionId": "gpu-prices-2026-10",
+-     },
+-   ],
+-   "requirements": [
+-     {
+-       "disposition": "required",
+-       "fixed": null,
+-       "key": "investment",
+-       "missingReason": "怨좉컼 ?먮즺??誘몄엯?섏씠硫??ㅼ젣 ?곌껐? 蹂대쪟 以묒엯?덈떎.",
+-       "ownerRole": "?щТ 梨낆엫??,
+-       "question": "?ъ옄 ?쒕룄? 媛숈? 湲곌컙??利앸텇 ?꾧툑? ?쇰쭏?멸???",
+-       "requiredFields": [
+-         "investmentLimit",
+-         "incrementalCash",
+-         "dependencies",
+-       ],
+-       "status": "missing",
+-     },
+-   ],
+-   "resultState": "not_evaluated",
+-   "revisionId": "56c9bd9e-06ed-47ee-9a4d-36623aea5d30",
+-   "revisionNo": 1,
+-   "schemaVersion": 1,
+-   "status": "connection_deferred",
+-   "syntheticDependency": false,
++   "code": "NOT_FOUND",
++   "message": "??곸쓣 李얠쓣 ???녿떎. ??젣?섏뿀嫄곕굹 ?묎렐 沅뚰븳???녿뒗 ??곸씪 ???덈떎.",
++   "requestId": "010b6243-42ba-4924-ba98-2baf050d7015",
++   "retryable": false,
+  }
+
+ ??test/integration/http/customer-review-production.test.ts:538:40
+    536|       strict.mockRestore()
+    537|     }
+    538|     expect(await (await get()).json()).toEqual(record)
+       |                                        ^
+    539|   }, 120000)
+    540| })
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[7/7]??
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 3 passed (9)
+   Start at  02:23:21
+   Duration  23.79s (tests 66%, transform 23%, import 10%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/customer-review-production/attempt-06-results.json

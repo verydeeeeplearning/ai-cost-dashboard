@@ -1,4 +1,7 @@
 import { createLegacyPlanLedgerRoutes } from './enterprise-legacy-plan-ledgers-api'
+import { createEnterpriseCustomerReviewRoutes } from './enterprise-customer-reviews-api'
+import { DrizzleCustomerReviewUnitOfWork } from '@/infrastructure/db/customer-review-unit-of-work'
+import type { EnterpriseCustomerReviewUnitOfWork } from '@/application/enterprise/ports/customer-review-unit-of-work'
 import { randomBytes } from 'node:crypto'
 import type { EnterpriseReviewUnitOfWork } from '@/application/enterprise/ports/enterprise-review-reader'
 import { DrizzleEnterpriseReviewUnitOfWork } from '@/infrastructure/db/enterprise-review-unit-of-work'
@@ -403,5 +406,31 @@ export function enterpriseLegacyPlanLedgerRoute(
   return (request, context) => {
     legacyPlanRoutes ??= createLegacyPlanLedgerRoutes(enterpriseDependencies())
     return legacyPlanRoutes[id](request, context)
+  }
+}
+export function enterpriseCustomerReviewDependencies() {
+  const common = enterpriseDependencies(),
+    database = getDatabase(getServerContainer().config)
+  const unavailable = async (): Promise<never> => {
+    throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  }
+  const customerReviewUnitOfWork: EnterpriseCustomerReviewUnitOfWork = database.ok
+    ? new DrizzleCustomerReviewUnitOfWork(database.db)
+    : { run: unavailable, readSnapshot: unavailable }
+  return {
+    ...common,
+    customerReviewUnitOfWork,
+    customerReviewWriterEnabled: process.env.ENTERPRISE_CUSTOMER_REVIEW_WRITES_ENABLED === 'true',
+  }
+}
+let customerReviewRoutes: ReturnType<typeof createEnterpriseCustomerReviewRoutes> | null = null
+export function enterpriseCustomerReviewRoute(
+  id: keyof ReturnType<typeof createEnterpriseCustomerReviewRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    customerReviewRoutes ??= createEnterpriseCustomerReviewRoutes(
+      enterpriseCustomerReviewDependencies(),
+    )
+    return customerReviewRoutes[id](request, context)
   }
 }

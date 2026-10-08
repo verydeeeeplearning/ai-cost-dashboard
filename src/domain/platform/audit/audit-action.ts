@@ -29,6 +29,12 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.customer_review_created': spec(
+    'enterprise_customer_review',
+    ['fixtureRevisionId', 'relationship', 'dataMode', 'status', 'logicalCommandId'],
+    false,
+    true,
+  ),
   'enterprise.project_workload_registered': spec(
     'project_workload',
     ['projectId', 'projectWorkloadId', 'scenarioRevisionId', 'revisionId', 'dataMode'],
@@ -461,6 +467,14 @@ const observationDetails = {
 }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.customer_review_created': {
+    fixtureRevisionId: (value: unknown) =>
+      typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/.test(value),
+    relationship: (value: unknown) => value === 'audit_only',
+    dataMode: (value: unknown) => value === 'customer',
+    status: (value: unknown) => value === 'connection_deferred',
+    logicalCommandId: uuid,
+  },
   'enterprise.project_workload_registered': workloadRegistrationDetails,
   'enterprise.workload_binding_revised': { ...workloadRegistrationDetails, generation },
   'enterprise.workload_split_policy_revised': { ...workloadRegistrationDetails, generation },

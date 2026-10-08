@@ -1,0 +1,23 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ??|node| test/unit/domain/enterprise/customer-review.test.ts (28 tests) 10ms
+ ??|node| test/unit/infrastructure/persistence/customer-review-schema.test.ts (4 tests) 9ms
+ ??|node| test/unit/application/enterprise/customer-review-clone.test.ts (33 tests) 31ms
+stderr | test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????> ?ㅼ젣 ?뷀샇??backup 蹂듭썝? ????μ냼??strict reader瑜??몄텧??臾몄꽌瑜???ы븳??Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ??|db| test/integration/http/customer-review-production.test.ts (11 tests) 10321ms
+   ??J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????(11)
+     ???ㅼ젣 ?뷀샇??backup 蹂듭썝? ????μ냼??strict reader瑜??몄텧??臾몄꽌瑜???ы븳??2992ms
+
+ Test Files  4 passed (4)
+      Tests  76 passed (76)
+   Start at  02:43:12
+   Duration  15.07s (tests 69%, transform 22%, import 9%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/customer-review-production/final-02-results.json

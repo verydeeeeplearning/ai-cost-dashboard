@@ -1,0 +1,82 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ??|node| test/unit/infrastructure/db/backup-native.test.ts (4 tests) 95ms
+ ??|node| test/unit/infrastructure/db/backup.test.ts (2 tests) 301ms
+stderr | test/integration/db/enterprise/backup-restore.test.ts > ?꾩궗 異붽? ?ㅽ궎留덉쓽 寃⑸━ 諛깆뾽 蹂듭썝 > 援ы삎 怨꾩궛怨????낅Т 媛쒖젙쨌head쨌媛먯궗쨌?쒖빟???④퍡 蹂듭썝?쒕떎
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/backup-restore.test.ts > ?뷀샇?뷀븳 SQL 諛깆뾽??寃⑸━ 蹂듭썝 > 怨꾩궛 ?뚯씠釉붿씠 ?녿뒗 珥덇린 ?댁쁺 ?ㅽ궎留덈룄 蹂듭썝?????덈떎
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/backup-restore.test.ts > ?뷀샇?뷀븳 SQL 諛깆뾽??寃⑸━ 蹂듭썝 > ?ㅽ뻾쨌湲곗??뺣낫쨌?뱀씤쨌怨듦컻 留곹겕쨌援ъ꽦?먭낵 媛먯궗 湲곕줉???됀룻빐?쑣룰?怨꾨? 蹂듭썝?쒕떎
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/backup-restore.test.ts > ?꾩궗 異붽? ?ㅽ궎留덉쓽 寃⑸━ 諛깆뾽 蹂듭썝 > ?뷀샇?붿? ???댁떆媛 留욎븘????媛쒖젙 蹂몃Ц???대? ?댁떆媛 ?ㅻⅤ硫?蹂듭썝??嫄곕??쒕떎
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/backup-restore.test.ts > ?꾩궗 異붽? ?ㅽ궎留덉쓽 寃⑸━ 諛깆뾽 蹂듭썝 > 寃곌낵 ?뺤쓽???대? 蹂議??щ?(false)瑜??뺤씤??蹂듭썝?쒕떎
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ??|db| test/integration/db/backup-restore.test.ts (2 tests) 15634ms
+   ???뷀샇?뷀븳 SQL 諛깆뾽??寃⑸━ 蹂듭썝 (2)
+     ??怨꾩궛 ?뚯씠釉붿씠 ?녿뒗 珥덇린 ?댁쁺 ?ㅽ궎留덈룄 蹂듭썝?????덈떎 6523ms
+     ???ㅽ뻾쨌湲곗??뺣낫쨌?뱀씤쨌怨듦컻 留곹겕쨌援ъ꽦?먭낵 媛먯궗 湲곕줉???됀룻빐?쑣룰?怨꾨? 蹂듭썝?쒕떎 9110ms
+stderr | test/integration/db/enterprise/backup-restore.test.ts > ?꾩궗 異붽? ?ㅽ궎留덉쓽 寃⑸━ 諛깆뾽 蹂듭썝 > 寃곌낵 ?뺤쓽???대? 蹂議??щ?(true)瑜??뺤씤??蹂듭썝?쒕떎
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ??|db| test/integration/db/enterprise/backup-restore.test.ts (4 tests) 18473ms
+   ???꾩궗 異붽? ?ㅽ궎留덉쓽 寃⑸━ 諛깆뾽 蹂듭썝 (4)
+     ??援ы삎 怨꾩궛怨????낅Т 媛쒖젙쨌head쨌媛먯궗쨌?쒖빟???④퍡 蹂듭썝?쒕떎 7552ms
+     ???뷀샇?붿? ???댁떆媛 留욎븘????媛쒖젙 蹂몃Ц???대? ?댁떆媛 ?ㅻⅤ硫?蹂듭썝??嫄곕??쒕떎 3674ms
+     ??寃곌낵 ?뺤쓽???대? 蹂議??щ?(false)瑜??뺤씤??蹂듭썝?쒕떎 3795ms
+     ??寃곌낵 ?뺤쓽???대? 蹂議??щ?(true)瑜??뺤씤??蹂듭썝?쒕떎 3451ms
+stderr | test/integration/http/tca-unit-charge-production.test.ts > T08 ?ㅼ젣 ?⑥쐞 泥?뎄 HTTP쨌?뺤떇 migration쨌strict ?먯옣 ?뚮퉬 > raw SQL???먭린?쇱튂 湲덉븸 ?꾩“???ㅼ젣 trigger媛 嫄곕??섍퀬 ?뷀샇??backup? strict 蹂듭썝?쒕떎
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ??|db| test/integration/http/tca-unit-charge-production.test.ts (5 tests) 10854ms
+   ??T08 ?ㅼ젣 ?⑥쐞 泥?뎄 HTTP쨌?뺤떇 migration쨌strict ?먯옣 ?뚮퉬 (5)
+     ???ㅼ젣 怨좎젙 native 蹂??2媛쒕줈 GB?묰iB 諛?USD?묷RW瑜???踰?諛섏삱由쇳븳??339ms
+     ??raw SQL???먭린?쇱튂 湲덉븸 ?꾩“???ㅼ젣 trigger媛 嫄곕??섍퀬 ?뷀샇??backup? strict 蹂듭썝?쒕떎 2989ms
+
+ Test Files  5 passed (5)
+      Tests  17 passed (17)
+   Start at  02:42:17
+   Duration  33.18s (tests 81%, transform 10%, import 9%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/customer-review-production/backup-regression-results.json

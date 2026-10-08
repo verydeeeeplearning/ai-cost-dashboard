@@ -360,7 +360,7 @@
       "sourceNextMerge": "preserve two independent legacy projection import/reader entries"
     }
   },
-  "dataLifecycleContract": "data-lifecycle-integration-contract.md — planned, parser/mapping immutable revision binding and raw retention execution not implemented",
+  "dataLifecycleContract": "Raw retention immutable policy/expiry adapter implemented in cdf92b76/0042; parser and mapping transformation chain remains pending",
   "restoreFix": {
     "source": "278a930 ->77e2b16",
     "integration": "89984df ->e42bef3",
@@ -392,7 +392,7 @@
     "followupIntegration": "b98d7dc",
     "followupNative": "worker36criteria20PASS15PARTIAL1UNRUN;57 artifact entries checked separately"
   },
-  "integrationHead": "c1b1925f + local synthetic retention verified (checkpoint follows)",
+  "integrationHead": "154876a2 + root J08 initial-review production checkpoint; commit follows",
   "nextWorkerContract": "docs/operations/enterprise-ai-economics/integration-next-worker-contract.md",
   "decisionSourceRightsRepair": {
     "state": "local_scope_pass",
@@ -594,12 +594,12 @@
     "scopedLint": "PASS_WARNING0",
     "format": "PASS",
     "arch": "1646/8466 PASS",
-    "currentTcaArtifact": "11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b",
-    "currentProjectionArtifact": "7bf63192abff77e9a6ebbe6c4c7a8c714c2c6e6e1a2ab9768dbd7f95b1279a8e",
+    "currentTcaArtifact": "a9065b954d6d256d6a8f87edf749da0d70d6f1652f275ce8dc10c659c7050e9c",
+    "currentProjectionArtifact": "b93c41f9a1e1924a2eb912c48c45b310edeafc79ccc05e8afcfcda469756a066",
     "wholeG04": "PARTIAL; P01/UI/browser/nativePG/customer UNRUN"
   },
   "unitChargeProduction": {
-    "basis": "70a40665 + root-owned append-only0043; checkpoint follows",
+    "basis": "36eb6185fe827d599644868ea58c2d64d20804e9",
     "owningTests": 83,
     "relatedRegressionTests": 75,
     "archiveAndTailTests": 28,
@@ -610,5 +610,59 @@
     "scope": "actual disk PGlite/production HTTP UoW/registered audit; synthetic conversion source+actor; customer deferred",
     "wholeCriterion": "PARTIAL until UI/revisit/nativePG/latestwhole",
     "next": "J08 same-tx persistence/HTTP; billing mode admission/mapping/impact production reader"
+  },
+  "nextRouteContext": {
+    "commit": "60f354b36c990b7c90ce9eaa5022221876a2efbc",
+    "actualWebpackBuild": "PASS with generated Next TypeScript validation; 29 static pages",
+    "actualEntryTests": "3 files/11 PASS",
+    "proof": "next-route-context-contract/README.md",
+    "latestAfterUiFollowup": "typecheck BLOCKED by one UI-owned negative fixture, not the former nine context errors"
+  },
+  "customerReviewInitial": {
+    "state": "local_initial_storage_scope_pass",
+    "migration": "0044_enterprise_customer_reviews",
+    "api": "POST customer-reviews / GET customer-reviews/:reviewId?dataMode=customer",
+    "apiContract": "customer-review-production/api-contract.md",
+    "ownAndLeaf": "4 files/76 PASS",
+    "backupAndT08": "5 files/17 PASS",
+    "database": "153 tables/no drift",
+    "auditReceipt": "same transaction; current access before and after commit; logical command UUID receipt",
+    "mode": "synthetic customer-mode fixtures, real customer connection deferred",
+    "defaultWriter": false,
+    "partialReplacement": "PENDING; no endpoint supplied",
+    "wholeJ08": "PARTIAL",
+    "typecheck": "BLOCKED one UI-owned TS2345; root-owning files no errors",
+    "latestBuildAndBrowser": "UNRUN"
+  },
+  "j01PublicCandidates": {
+    "source": "84a5601dc1f2a7364562aa12fd1e9c9adc7d5e9a",
+    "integration": "154876a2",
+    "receivingTests": "2 files/8 PASS",
+    "productChanges": "none required in root; existing fixed published price API and native evidence capture -> publicRates contract",
+    "proof": "repairs/j01-public-candidates/README.md",
+    "receivingGeneratedResponse": "customer-review-production/native/j01-receiving-contract-response.json",
+    "originalWorkerReport": "preserved Git blob after own afterAll generation; matching SHA256 backup confirmed before restore",
+    "ui": "parent-assigned worker connecting existing API"
+  },
+  "uiJ06J08Followup": {
+    "sources": [
+      "b0459377b0b0a1643d685c4ab0749028d0de341c",
+      "519f25c7ac82ccd9ddeb0b2a4374481afc7a24ee"
+    ],
+    "integration": ["67d88e6e", "f051e81b"],
+    "nativeSourceBlobs": 190,
+    "bytes": 9224614,
+    "allHashesVerified": true,
+    "workerEvidence": "115 owning/3 Chromium/3 compiled Next HTTP PASS at worker baseline; not current latest integration whole run",
+    "latestCompatibility": "UUID fixture 3 FAIL; strict negative DTO TS2345 BLOCKED; owner UI",
+    "receipt": "ui-j06-j08-followup-receipt.json"
+  },
+  "wholeAcceptance": {
+    "pass": 96,
+    "fail": 0,
+    "partial": 84,
+    "autoPromotionFromLocalTests": false,
+    "latestWholeGate": "UNRUN; previous 999283e coverage exit1 (application branches89.3155%) preserved",
+    "task55Complete": false
   }
 }

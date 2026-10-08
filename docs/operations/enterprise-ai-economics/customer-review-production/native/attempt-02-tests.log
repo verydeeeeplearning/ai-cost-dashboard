@@ -1,0 +1,132 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ??|db| test/integration/http/customer-review-production.test.ts (9 tests | 9 skipped) 3631ms
+   ??J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????(9)
+     ????fixture????ID쨌?꾨뱶蹂?誘몄닔吏??곹깭留???ν븯怨??꾩옱 媛먯궗? ?ъ“?뚭? ?쇱튂?쒕떎
+     ??媛숈? command??媛숈? 臾몄꽌瑜?諛섑솚?섍퀬 ?ㅻⅨ ?붿껌? 409?대ŉ 媛먯궗媛 ?섏? ?딅뒗??     ??mode쨌?ㅼ뿼 ?꾨뱶쨌以묐났 query쨌???꾨씫쨌? 議곗쭅쨌?듬챸? ????몄텧 ?놁씠 嫄곕??쒕떎
+     ???꾩옱 DB 硫ㅻ쾭???뚯닔 ??怨쇨굅 actor쨌?숈씪 command??議고쉶쨌?ъ??μ쓣 ?고쉶?섏? 紐삵븳??     ??媛먯궗 ?ㅽ뙣??500?대ŉ ?앹꽦 receipt? 媛먯궗媛 ?④퍡 rollback?섍퀬 媛숈? ???ъ떆?꾧? ?깃났?쒕떎
+     ??commit ??沅뚰븳 ?뚯닔瑜???snapshot??留됯퀬 receipt???좎??섏뿬 ?덉쟾??媛숈? ???ъ“?뚭? 媛?ν븯??     ???깅줉???ㅼ젣 怨듦컻 pointer???⑹꽦 unconfirmed쨌泥좏쉶쨌read ?뚯닔쨌留뚮즺???꾩옱 SQL head濡??먯젙?쒕떎
+     ??SQL? 鍮??낅젰???꾩“쨌?섏젙쨌??젣쨌truncate瑜?嫄곕??섍퀬 ?먮Ц?쒕? 蹂댁〈?쒕떎
+
+??렞??렞??렞 Failed Suites 1 ??렞??렞??렞??
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 ?ㅼ젣 Next entry쨌production UoW??鍮?customer ?낅젰?????Error: Failed query: 
+CREATE FUNCTION validate_customer_review_creation() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE p jsonb:=NEW.payload; need jsonb; ref jsonb;
+ fields text[]:=ARRAY['id','revisionId','dataMode','status','customerConnection','derivedFrom','internalValues','observations','publicReferences','requirements','syntheticDependency','organizationId','schemaVersion','revisionNo','parentRevisionId','createdAt','createdBy','payloadHash','resultState'];
+BEGIN
+ IF NOT(p ?& fields) OR p-fields<>'{}'::jsonb OR
+  p->>'id' IS DISTINCT FROM NEW.id::text OR p->>'revisionId' IS DISTINCT FROM NEW.revision_id::text OR
+  p->>'organizationId' IS DISTINCT FROM NEW.organization_id::text OR p->>'createdBy' IS DISTINCT FROM NEW.actor_user_id::text OR
+  p->>'dataMode' IS DISTINCT FROM 'customer' OR p->>'status' IS DISTINCT FROM 'connection_deferred' OR
+  p->>'customerConnection' IS DISTINCT FROM 'CUSTOMER-01~03' OR p->>'resultState' IS DISTINCT FROM 'not_evaluated' OR
+  p->'schemaVersion' IS DISTINCT FROM '1'::jsonb OR p->'revisionNo' IS DISTINCT FROM '1'::jsonb OR
+  p->'parentRevisionId' IS DISTINCT FROM 'null'::jsonb OR p->'syntheticDependency' IS DISTINCT FROM 'false'::jsonb OR
+  p->'internalValues' IS DISTINCT FROM '{}'::jsonb OR p->'observations' IS DISTINCT FROM '[]'::jsonb OR
+  (p->>'createdAt')::timestamptz IS DISTINCT FROM NEW.created_at OR
+  p->>'payloadHash' IS DISTINCT FROM NEW.payload_hash OR
+  encode(sha256(convert_to(catalog_canonical_json(p-'payloadHash'),'UTF8')),'hex') IS DISTINCT FROM NEW.payload_hash OR
+  encode(sha256(convert_to(catalog_canonical_json(jsonb_build_object('scope',jsonb_build_object('organizationId',NEW.organization_id::text,'dataMode','customer'),'fixtureId',regexp_replace(substring(p->'derivedFrom'->>'fixtureRevisionId' from 6),'-r1$',''),'publicReferences',p->'publicReferences','logicalCommandId',NEW.logical_command_id::text)),'UTF8')),'hex') IS DISTINCT FROM NEW.request_hash OR
+  jsonb_typeof(p->'derivedFrom') IS DISTINCT FROM 'object' OR p->'derivedFrom'-ARRAY['fixtureRevisionId','relationship']<>'{}'::jsonb OR
+  p->'derivedFrom'->>'relationship' IS DISTINCT FROM 'audit_only' OR
+  COALESCE(p->'derivedFrom'->>'fixtureRevisionId','') !~ '^DEMO-(PF-Q4|B-CASH|OPS-MONTH|P-PRODUCT)-r1$' OR
+  jsonb_typeof(p->'requirements') IS DISTINCT FROM 'array' OR jsonb_array_length(p->'requirements') NOT BETWEEN 1 AND 64 OR
+  jsonb_typeof(p->'publicReferences') IS DISTINCT FROM 'array' OR jsonb_array_length(p->'publicReferences')>64
+ THEN RAISE EXCEPTION 'empty customer review with fixed audit-only provenance required' USING ERRCODE='23514'; END IF;
+ FOR need IN SELECT value FROM jsonb_array_elements(p->'requirements') LOOP
+  IF jsonb_typeof(need) IS DISTINCT FROM 'object' OR
+   NOT(need ?& ARRAY['key','question','ownerRole','missingReason','requiredFields','fixed','disposition','status']) OR
+   need-ARRAY['key','question','ownerRole','missingReason','requiredFields','fixed','disposition','status']<>'{}'::jsonb OR
+   need->>'status' IS DISTINCT FROM 'missing' OR need->'fixed' IS DISTINCT FROM 'null'::jsonb OR
+   need->>'disposition' NOT IN ('required','not_applicable') OR
+   COALESCE(length(btrim(need->>'key')),0)=0 OR COALESCE(length(btrim(need->>'question')),0)=0 OR
+   COALESCE(length(btrim(need->>'ownerRole')),0)=0 OR COALESCE(length(btrim(need->>'missingReason')),0)=0 OR
+   jsonb_typeof(need->'requiredFields') IS DISTINCT FROM 'array' OR jsonb_array_length(need->'requiredFields') NOT BETWEEN 1 AND 64
+  THEN RAISE EXCEPTION 'field-level missing customer requirements required' USING ERRCODE='23514'; END IF;
+ END LOOP;
+ FOR ref IN SELECT value FROM jsonb_array_elements(p->'publicReferences') LOOP
+  IF jsonb_typeof(ref) IS DISTINCT FROM 'object' OR COALESCE(ref->>'revisionId','') !~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$' OR
+   COALESCE(ref->>'revisionId','') ~* '^(latest|current|head|demo:|synthetic:|organization:)$' OR
+   CASE ref->>'kind'
+    WHEN 'gpu_price' THEN NOT(ref ?& ARRAY['kind','revisionId','entryId']) OR ref-ARRAY['kind','revisionId','entryId']<>'{}'::jsonb
+    WHEN 'benchmark' THEN NOT(ref ?& ARRAY['kind','revisionId','curveId']) OR ref-ARRAY['kind','revisionId','curveId']<>'{}'::jsonb
+    WHEN 'exchange_rate' THEN NOT(ref ?& ARRAY['kind','revisionId','currency']) OR ref-ARRAY['kind','revisionId','currency']<>'{}'::jsonb
+    ELSE true END
+  THEN RAISE EXCEPTION 'public reference pointer only; customer values and rights grants forbidden' USING ERRCODE='23514'; END IF;
+ END LOOP;
+ RETURN NEW;
+END $$;
+
+params: 
+ ??PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ??node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/dialect.ts:102:7
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: syntax error at end of input
+ ??pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ??pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ??pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ??N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞
+Serialized Error: { length: 93, severity: 'ERROR', code: '42601', detail: undefined, hint: undefined, position: '3926', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'scan.l', routine: 'scanner_yyerror', query: '
+CREATE FUNCTION validate_customer_review_creation() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE p jsonb:=NEW.payload; need jsonb; ref jsonb;
+ fields text[]:=ARRAY['id','revisionId','dataMode','status','customerConnection','derivedFrom','internalValues','observations','publicReferences','requirements','syntheticDependency','organizationId','schemaVersion','revisionNo','parentRevisionId','createdAt','createdBy','payloadHash','resultState'];
+BEGIN
+ IF NOT(p ?& fields) OR p-fields<>'{}'::jsonb OR
+  p->>'id' IS DISTINCT FROM NEW.id::text OR p->>'revisionId' IS DISTINCT FROM NEW.revision_id::text OR
+  p->>'organizationId' IS DISTINCT FROM NEW.organization_id::text OR p->>'createdBy' IS DISTINCT FROM NEW.actor_user_id::text OR
+  p->>'dataMode' IS DISTINCT FROM 'customer' OR p->>'status' IS DISTINCT FROM 'connection_deferred' OR
+  p->>'customerConnection' IS DISTINCT FROM 'CUSTOMER-01~03' OR p->>'resultState' IS DISTINCT FROM 'not_evaluated' OR
+  p->'schemaVersion' IS DISTINCT FROM '1'::jsonb OR p->'revisionNo' IS DISTINCT FROM '1'::jsonb OR
+  p->'parentRevisionId' IS DISTINCT FROM 'null'::jsonb OR p->'syntheticDependency' IS DISTINCT FROM 'false'::jsonb OR
+  p->'internalValues' IS DISTINCT FROM '{}'::jsonb OR p->'observations' IS DISTINCT FROM '[]'::jsonb OR
+  (p->>'createdAt')::timestamptz IS DISTINCT FROM NEW.created_at OR
+  p->>'payloadHash' IS DISTINCT FROM NEW.payload_hash OR
+  encode(sha256(convert_to(catalog_canonical_json(p-'payloadHash'),'UTF8')),'hex') IS DISTINCT FROM NEW.payload_hash OR
+  encode(sha256(convert_to(catalog_canonical_json(jsonb_build_object('scope',jsonb_build_object('organizationId',NEW.organization_id::text,'dataMode','customer'),'fixtureId',regexp_replace(substring(p->'derivedFrom'->>'fixtureRevisionId' from 6),'-r1$',''),'publicReferences',p->'publicReferences','logicalCommandId',NEW.logical_command_id::text)),'UTF8')),'hex') IS DISTINCT FROM NEW.request_hash OR
+  jsonb_typeof(p->'derivedFrom') IS DISTINCT FROM 'object' OR p->'derivedFrom'-ARRAY['fixtureRevisionId','relationship']<>'{}'::jsonb OR
+  p->'derivedFrom'->>'relationship' IS DISTINCT FROM 'audit_only' OR
+  COALESCE(p->'derivedFrom'->>'fixtureRevisionId','') !~ '^DEMO-(PF-Q4|B-CASH|OPS-MONTH|P-PRODUCT)-r1$' OR
+  jsonb_typeof(p->'requirements') IS DISTINCT FROM 'array' OR jsonb_array_length(p->'requirements') NOT BETWEEN 1 AND 64 OR
+  jsonb_typeof(p->'publicReferences') IS DISTINCT FROM 'array' OR jsonb_array_length(p->'publicReferences')>64
+ THEN RAISE EXCEPTION 'empty customer review with fixed audit-only provenance required' USING ERRCODE='23514'; END IF;
+ FOR need IN SELECT value FROM jsonb_array_elements(p->'requirements') LOOP
+  IF jsonb_typeof(need) IS DISTINCT FROM 'object' OR
+   NOT(need ?& ARRAY['key','question','ownerRole','missingReason','requiredFields','fixed','disposition','status']) OR
+   need-ARRAY['key','question','ownerRole','missingReason','requiredFields','fixed','disposition','status']<>'{}'::jsonb OR
+   need->>'status' IS DISTINCT FROM 'missing' OR need->'fixed' IS DISTINCT FROM 'null'::jsonb OR
+   need->>'disposition' NOT IN ('required','not_applicable') OR
+   COALESCE(length(btrim(need->>'key')),0)=0 OR COALESCE(length(btrim(need->>'question')),0)=0 OR
+   COALESCE(length(btrim(need->>'ownerRole')),0)=0 OR COALESCE(length(btrim(need->>'missingReason')),0)=0 OR
+   jsonb_typeof(need->'requiredFields') IS DISTINCT FROM 'array' OR jsonb_array_length(need->'requiredFields') NOT BETWEEN 1 AND 64
+  THEN RAISE EXCEPTION 'field-level missing customer requirements required' USING ERRCODE='23514'; END IF;
+ END LOOP;
+ FOR ref IN SELECT value FROM jsonb_array_elements(p->'publicReferences') LOOP
+  IF jsonb_typeof(ref) IS DISTINCT FROM 'object' OR COALESCE(ref->>'revisionId','') !~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$' OR
+   COALESCE(ref->>'revisionId','') ~* '^(latest|current|head|demo:|synthetic:|organization:)$' OR
+   CASE ref->>'kind'
+    WHEN 'gpu_price' THEN NOT(ref ?& ARRAY['kind','revisionId','entryId']) OR ref-ARRAY['kind','revisionId','entryId']<>'{}'::jsonb
+    WHEN 'benchmark' THEN NOT(ref ?& ARRAY['kind','revisionId','curveId']) OR ref-ARRAY['kind','revisionId','curveId']<>'{}'::jsonb
+    WHEN 'exchange_rate' THEN NOT(ref ?& ARRAY['kind','revisionId','currency']) OR ref-ARRAY['kind','revisionId','currency']<>'{}'::jsonb
+    ELSE true END
+  THEN RAISE EXCEPTION 'public reference pointer only; customer values and rights grants forbidden' USING ERRCODE='23514'; END IF;
+ END LOOP;
+ RETURN NEW;
+END $$;
+', params: [], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/1]??
+     ???ㅼ젣 ?뷀샇??backup 蹂듭썝? ????μ냼??strict reader瑜??몄텧??臾몄꽌瑜???ы븳??
+ Test Files  1 failed (1)
+      Tests  9 skipped (9)
+   Start at  02:14:13
+   Duration  9.07s (transform 42%, tests 41%, import 17%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/customer-review-production/attempt-02-results.json
