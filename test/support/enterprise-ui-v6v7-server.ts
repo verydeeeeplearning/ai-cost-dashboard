@@ -294,6 +294,8 @@ async function main() {
       'decisionRecordRead',
       ['caseId', 'recordId'],
     ],
+    ['POST', 'baseline-mappings', 'baselineMappingCreate', []],
+    ['GET', 'baseline-mapping-revisions/([^/]+)', 'baselineMappingRead', ['revisionId']],
     ['POST', 'portfolios', 'portfolioCreate', []],
     ['GET', 'portfolios/([^/]+)', 'portfolioRead', ['portfolioId']],
     ['POST', 'portfolios/([^/]+)/revisions', 'portfolioRevise', ['portfolioId']],

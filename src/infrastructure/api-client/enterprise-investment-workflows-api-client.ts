@@ -191,6 +191,16 @@ export class EnterpriseInvestmentWorkflowsApiClient {
       signal,
     )
   }
+  readBaselineMapping(
+    scope: EnterpriseScopeDto,
+    revisionId: string,
+    signal?: AbortSignal,
+  ): Promise<EnterpriseWire<Awaited<ReturnType<EnterpriseInvestments['readBaselineMapping']>>>> {
+    return this.api.request(
+      `${enterpriseServerPath(scope, `baseline-mapping-revisions/${enterpriseId(revisionId)}`)}?${new URLSearchParams({ dataMode: scope.dataMode })}`,
+      { signal },
+    )
+  }
   currentDecision(
     scope: EnterpriseScopeDto,
     portfolioId: string,

@@ -34,6 +34,9 @@ import { InvestmentComparisonResult } from '@/presentation/enterprise/investment
 import styles from '@/presentation/enterprise/screens.module.css'
 const api = new EnterpriseInvestmentWorkflowsApiClient(serverWorkspaceApi)
 type Selection = Awaited<ReturnType<EnterpriseInvestmentWorkflowsApiClient['currentDecision']>>
+type BaselineMapping = Awaited<
+  ReturnType<EnterpriseInvestmentWorkflowsApiClient['readBaselineMapping']>
+>
 export function ServerInvestmentWorkflowsPanel({
   bootstrap: b,
   view,
@@ -87,7 +90,8 @@ export function ServerInvestmentWorkflowsPanel({
     [allocationId, setAllocationId] = useState(''),
     [baselineId, setBaselineId] = useState(''),
     [projectId, setProjectId] = useState(b.projectId),
-    [mappingId, setMappingId] = useState('')
+    [mappingId, setMappingId] = useState(''),
+    [mapping, setMapping] = useState<BaselineMapping | null>(null)
   const command = useServerCommand(() => {
     setAllocation(null)
     setServices([])
@@ -96,6 +100,7 @@ export function ServerInvestmentWorkflowsPanel({
     setDependency(null)
     setAuthorization(null)
     setBudget(null)
+    setMapping(null)
   })
   const read = async (signal: AbortSignal) => {
     if (kind === 'resource' && 'period' in revision) {
@@ -125,6 +130,15 @@ export function ServerInvestmentWorkflowsPanel({
     }
     const authorizationId = serverRef(`authorization-${view.identity.id}`)
     if (authorizationId) setPreviousAuthorization(authorizationId)
+    const rememberedMapping = serverRef(`baselineMapping-${view.identity.id}`)
+    if (kind === 'portfolio' && rememberedMapping) {
+      const fixed = await api.readBaselineMapping(scope, rememberedMapping, signal)
+      signal.throwIfAborted()
+      setMapping(fixed)
+      setMappingId(fixed.id)
+      setBaselineId(fixed.baselineId)
+      setProjectId(fixed.projectId)
+    }
   }
   useServerInitialLoad(read, command.run)
   const blocked = parentBusy || command.busy
@@ -686,8 +700,61 @@ export function ServerInvestmentWorkflowsPanel({
           </label>
           <label className={styles.form}>
             기간·비용 기준 매핑 고정 개정
-            <input value={mappingId} onChange={(event) => setMappingId(event.target.value)} />
+            <input
+              disabled={blocked}
+              value={mappingId}
+              onChange={(event) => {
+                setMappingId(event.target.value)
+                setMapping(null)
+              }}
+            />
           </label>
+          <ScreenAction
+            unavailable={blocked || !mappingId.trim()}
+            onClick={() =>
+              void command.run(async (signal) => {
+                setMapping(null)
+                const fixed = await api.readBaselineMapping(scope, mappingId, signal)
+                signal.throwIfAborted()
+                setMapping(fixed)
+              })
+            }
+          >
+            현재 권한으로 기간·비용 매핑 조회
+          </ScreenAction>
+          {mapping && (
+            <section aria-label="고정 예산 기간·비용 매핑">
+              <p data-testid="investment-baseline-mapping">
+                고정 매핑 {mapping.id} · hash {mapping.payloadHash} · 개정 {mapping.revisionNo}
+              </p>
+              <p>
+                기준선 {mapping.baselineId} · 프로젝트 {mapping.projectId} · 원래 snapshot hash{' '}
+                {mapping.sourceSnapshotHash}
+              </p>
+              <p>
+                선택 기간 {mapping.selectedPeriodIds.join(', ')} · {mapping.period.start} ~{' '}
+                {mapping.period.end} · {mapping.period.timeZone} · {mapping.budgetBasis}
+              </p>
+              <p>
+                {mapping.interpretation} · 고정 근거{' '}
+                {mapping.evidence.map((item) => item.revisionId).join(', ')}
+              </p>
+              <ScreenAction
+                unavailable={blocked}
+                onClick={() => {
+                  setBaselineId(mapping.baselineId)
+                  setProjectId(mapping.projectId)
+                  rememberServerRef(`baselineMapping-${view.identity.id}`, mapping.id)
+                }}
+              >
+                조회한 매핑의 고정 기준선 참조 사용
+              </ScreenAction>
+              <p>
+                참조 적용은 승인·예약·예산 연결을 저장하지 않습니다. 같은 금액·기간·기준 및 현재
+                권리는 연결 시 서버가 다시 확인합니다.
+              </p>
+            </section>
+          )}
           <ScreenAction
             unavailable={
               blocked ||
@@ -695,7 +762,10 @@ export function ServerInvestmentWorkflowsPanel({
               !budget ||
               budget.link.status !== 'reserved' ||
               !baselineId ||
-              !mappingId
+              !mapping ||
+              mapping.id !== mappingId ||
+              mapping.baselineId !== baselineId ||
+              mapping.projectId !== projectId
             }
             onClick={() =>
               void command.run(async (signal) => {
