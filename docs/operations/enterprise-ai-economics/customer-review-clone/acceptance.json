@@ -1,0 +1,687 @@
+{
+  "baseCommit": "812226f1792e0e17940e8eb409d2337f68457d32",
+  "branch": "codex/windows-enterprise-customer-review",
+  "scope": "J08/E02-4 초기 빈 고객 검토의 application·domain·typed port",
+  "overall": "PASS_for_delegated_local_leaf_only",
+  "owning": {
+    "passed": 61,
+    "failed": 0,
+    "total": 61
+  },
+  "regression": {
+    "passed": 99,
+    "failed": 0,
+    "total": 99
+  },
+  "criteria": [
+    {
+      "criterionId": "EE-FLOW-10",
+      "leafStatus": "PASS",
+      "fullCriterionStatus": "UNRUN",
+      "observed": "네 fixture의 고객 입력서가 새 ID·개정·missing 필드/담당 역할과 빈 내부값/관측으로 생성되고 감사 관계만 저장됨",
+      "evidence": [
+        "J08 빈 고객 검토의 application 저장 계약 PF-Q4는 새 고객 ID·개정과 감사 관계만 저장한다",
+        "J08 빈 고객 검토의 application 저장 계약 B-CASH는 새 고객 ID·개정과 감사 관계만 저장한다",
+        "J08 빈 고객 검토의 application 저장 계약 OPS-MONTH는 새 고객 ID·개정과 감사 관계만 저장한다",
+        "J08 빈 고객 검토의 application 저장 계약 P-PRODUCT는 새 고객 ID·개정과 감사 관계만 저장한다",
+        "J08 빈 고객 검토의 application 저장 계약 준비 객체 생성은 자동 customer seed나 서버 저장이 아니다",
+        "J08 빈 고객 입력서의 domain 경계 dataMode 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 status 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 syntheticDependency 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 observations 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 internalValues 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 permissions 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 resultState 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 revisionNo 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 schemaVersion 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 parentRevisionId 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 미입수 필드를 일부만 라벨 변경해도 고정/확정 관측으로 채택하지 않는다"
+      ],
+      "limit": "실제 DB 저장·HTTP·브라우저 및 후속 고객 자료 교체는 통합 책임"
+    },
+    {
+      "criterionId": "EE-DATA-11",
+      "leafStatus": "PASS",
+      "fullCriterionStatus": "UNRUN",
+      "observed": "demo/customer 혼합·관측/권한 복제·ID 재사용·감사 원문 접근·성과 재라벨 거부, fixed public pointer는 현재 gate를 통과한 참조만 저장",
+      "evidence": [
+        "J08 빈 고객 검토의 application 저장 계약 PF-Q4는 새 고객 ID·개정과 감사 관계만 저장한다",
+        "J08 빈 고객 검토의 application 저장 계약 B-CASH는 새 고객 ID·개정과 감사 관계만 저장한다",
+        "J08 빈 고객 검토의 application 저장 계약 OPS-MONTH는 새 고객 ID·개정과 감사 관계만 저장한다",
+        "J08 빈 고객 검토의 application 저장 계약 P-PRODUCT는 새 고객 ID·개정과 감사 관계만 저장한다",
+        "J08 빈 고객 검토의 application 저장 계약 같은 명령 재전송과 반복 클릭은 같은 ID를 반환하고 감사·저장은 한 번이다",
+        "J08 빈 고객 검토의 application 저장 계약 감사 저장 실패는 고객 입력서와 명령 저장도 함께 되돌린다",
+        "J08 빈 고객 검토의 application 저장 계약 같은 명령 키의 다른 fixture는 충돌하고 원래 저장 사건이 남는다",
+        "J08 빈 고객 검토의 application 저장 계약 create는 현재 권한 회수 후 저장·응답을 거부한다",
+        "J08 빈 고객 검토의 application 저장 계약 replay는 현재 권한 회수 후 저장·응답을 거부한다",
+        "J08 빈 고객 검토의 application 저장 계약 read는 현재 권한 회수 후 저장·응답을 거부한다",
+        "J08 빈 고객 검토의 application 저장 계약 create는 공개 고정 참조의 현재 접근 회수를 거부한다",
+        "J08 빈 고객 검토의 application 저장 계약 replay는 공개 고정 참조의 현재 접근 회수를 거부한다",
+        "J08 빈 고객 검토의 application 저장 계약 read는 공개 고정 참조의 현재 접근 회수를 거부한다",
+        "J08 빈 고객 검토의 application 저장 계약 derivedFrom 입력은 고객 복제 필드로 받지 않는다",
+        "J08 빈 고객 검토의 application 저장 계약 demo mode·다른 조직·미인증 actor는 고객 생성에 사용할 수 없다",
+        "J08 빈 고객 검토의 application 저장 계약 존재하지 않는 고정 공개 참조는 고객 검토에 저장되지 않는다",
+        "J08 빈 고객 검토의 application 저장 계약 공개 pointer의 권한·가격 값·조직 내부 참조 확장은 저장하지 않는다",
+        "J08 빈 고객 검토의 application 저장 계약 저장된 observations 변조를 재조회·재전송에서 허용하지 않는다",
+        "J08 빈 고객 검토의 application 저장 계약 저장된 permissions 변조를 재조회·재전송에서 허용하지 않는다",
+        "J08 빈 고객 검토의 application 저장 계약 저장된 payloadHash 변조를 재조회·재전송에서 허용하지 않는다",
+        "J08 빈 고객 검토의 application 저장 계약 저장된 dataMode 변조를 재조회·재전송에서 허용하지 않는다",
+        "J08 빈 고객 검토의 application 저장 계약 derivedFrom의 demo ID를 고객 검토 원문 read 대상으로 해석하지 않는다",
+        "J08 빈 고객 검토의 application 저장 계약 저장 port가 다른 생성자를 반환한 재전송은 무결성 오류다",
+        "J08 빈 고객 검토의 application 저장 계약 재조회 첫 snapshot 이후 권한 회수도 반환 직전 새 snapshot에서 거부한다",
+        "J08 빈 고객 검토의 application 저장 계약 ID 공급자가 이미 저장한 고객 ID를 재사용하면 새 명령도 저장하지 않는다",
+        "J08 빈 고객 입력서의 domain 경계 dataMode 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 status 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 syntheticDependency 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 observations 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 internalValues 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 permissions 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 resultState 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 revisionNo 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 schemaVersion 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 parentRevisionId 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+        "J08 빈 고객 입력서의 domain 경계 ID 재사용과 감사 참조의 접근 권한 승격을 거부한다",
+        "J08 빈 고객 입력서의 domain 경계 customer scope에 역할·권한 또는 임의 확장 필드를 운반하지 않는다",
+        "J08 빈 고객 입력서의 domain 경계 latest는 고정 공개 개정 pointer가 아니다",
+        "J08 빈 고객 입력서의 domain 경계 CURRENT는 고정 공개 개정 pointer가 아니다",
+        "J08 빈 고객 입력서의 domain 경계 head는 고정 공개 개정 pointer가 아니다",
+        "J08 빈 고객 입력서의 domain 경계 demo:OPS-MONTH는 고정 공개 개정 pointer가 아니다",
+        "J08 빈 고객 입력서의 domain 경계 organization:bill는 고정 공개 개정 pointer가 아니다",
+        "J08 빈 고객 입력서의 domain 경계 는 고정 공개 개정 pointer가 아니다",
+        "J08 빈 고객 입력서의 domain 경계 with space는 고정 공개 개정 pointer가 아니다",
+        "J08 빈 고객 입력서의 domain 경계 3종 고정 공개 pointer는 값·권리를 복제하지 않고 독립된 배열로 반환한다",
+        "J08 빈 고객 입력서의 domain 경계 공개 pointer의 값·권리·내부 mode 혼합은 거부한다: gpu_price",
+        "J08 빈 고객 입력서의 domain 경계 공개 pointer의 값·권리·내부 mode 혼합은 거부한다: benchmark",
+        "J08 빈 고객 입력서의 domain 경계 공개 pointer의 값·권리·내부 mode 혼합은 거부한다: exchange_rate",
+        "J08 빈 고객 입력서의 domain 경계 공개 pointer의 값·권리·내부 mode 혼합은 거부한다: organization_invoice",
+        "J08 빈 고객 입력서의 domain 경계 공개 pointer의 값·권리·내부 mode 혼합은 거부한다: gpu_price"
+      ],
+      "limit": "일부 자료 교체 뒤 실제 provenance와 결과의 합성 라벨·승격 검증은 별도 자료 writer·통합에서 UNRUN"
+    }
+  ],
+  "tests": [
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 PF-Q4는 새 고객 ID·개정과 감사 관계만 저장한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 B-CASH는 새 고객 ID·개정과 감사 관계만 저장한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 OPS-MONTH는 새 고객 ID·개정과 감사 관계만 저장한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 P-PRODUCT는 새 고객 ID·개정과 감사 관계만 저장한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 같은 명령 재전송과 반복 클릭은 같은 ID를 반환하고 감사·저장은 한 번이다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 감사 저장 실패는 고객 입력서와 명령 저장도 함께 되돌린다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 재방문 read는 같은 고정 고객 입력서를 반환하며 저장·감사를 추가하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 같은 명령 키의 다른 fixture는 충돌하고 원래 저장 사건이 남는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 create는 현재 권한 회수 후 저장·응답을 거부한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 replay는 현재 권한 회수 후 저장·응답을 거부한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 read는 현재 권한 회수 후 저장·응답을 거부한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 create는 공개 고정 참조의 현재 접근 회수를 거부한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 replay는 공개 고정 참조의 현재 접근 회수를 거부한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 read는 공개 고정 참조의 현재 접근 회수를 거부한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 저장 직후 membership 접근 회수는 반환을 막고 저장 사건은 한 번 보존한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 저장 직후 reference 접근 회수는 반환을 막고 저장 사건은 한 번 보존한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 internalValues 입력은 고객 복제 필드로 받지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 observations 입력은 고객 복제 필드로 받지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 permissions 입력은 고객 복제 필드로 받지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 derivedFrom 입력은 고객 복제 필드로 받지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 resultState 입력은 고객 복제 필드로 받지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 demo mode·다른 조직·미인증 actor는 고객 생성에 사용할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 존재하지 않는 고정 공개 참조는 고객 검토에 저장되지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 공개 pointer의 권한·가격 값·조직 내부 참조 확장은 저장하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 저장된 observations 변조를 재조회·재전송에서 허용하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 저장된 permissions 변조를 재조회·재전송에서 허용하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 저장된 payloadHash 변조를 재조회·재전송에서 허용하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 저장된 dataMode 변조를 재조회·재전송에서 허용하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 derivedFrom의 demo ID를 고객 검토 원문 read 대상으로 해석하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 저장 port가 다른 생성자를 반환한 재전송은 무결성 오류다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 준비 객체 생성은 자동 customer seed나 서버 저장이 아니다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 재조회 첫 snapshot 이후 권한 회수도 반환 직전 새 snapshot에서 거부한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 검토의 application 저장 계약 ID 공급자가 이미 저장한 고객 ID를 재사용하면 새 명령도 저장하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 빈 입력서는 숫자 0이나 확인된 고객 성과로 표시하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 dataMode 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 status 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 syntheticDependency 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 observations 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 internalValues 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 permissions 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 resultState 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 revisionNo 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 schemaVersion 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 parentRevisionId 라벨/필드 변경으로 고객 실적으로 승격할 수 없다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 ID 재사용과 감사 참조의 접근 권한 승격을 거부한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 미입수 필드를 일부만 라벨 변경해도 고정/확정 관측으로 채택하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 customer scope에 역할·권한 또는 임의 확장 필드를 운반하지 않는다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 latest는 고정 공개 개정 pointer가 아니다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 CURRENT는 고정 공개 개정 pointer가 아니다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 head는 고정 공개 개정 pointer가 아니다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 demo:OPS-MONTH는 고정 공개 개정 pointer가 아니다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 organization:bill는 고정 공개 개정 pointer가 아니다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 는 고정 공개 개정 pointer가 아니다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 with space는 고정 공개 개정 pointer가 아니다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 3종 고정 공개 pointer는 값·권리를 복제하지 않고 독립된 배열로 반환한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 공개 pointer의 값·권리·내부 mode 혼합은 거부한다: gpu_price",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 공개 pointer의 값·권리·내부 mode 혼합은 거부한다: benchmark",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 공개 pointer의 값·권리·내부 mode 혼합은 거부한다: exchange_rate",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 공개 pointer의 값·권리·내부 mode 혼합은 거부한다: organization_invoice",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 공개 pointer의 값·권리·내부 mode 혼합은 거부한다: gpu_price",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    },
+    {
+      "criterion": "J08 빈 고객 입력서의 domain 경계 중복·과도한 pointer 배열을 버리지 않고 명시 거부한다",
+      "status": "PASS",
+      "evidenceFile": "owning.json",
+      "execution": "actual_application_domain_code_with_controlled_memory_transaction_ports",
+      "customerData": "mock",
+      "publicReferenceAccessGate": "controlled_mock_pointer_only_no_prices_or_raw_source_values",
+      "failureMessages": []
+    }
+  ],
+  "integrationDependencies": [
+    "typed customer-review repository와 receipt SQL/schema index",
+    "existing DB transaction에 고객 검토 UoW ports를 결합",
+    "실제 고정 공개 참조 및 현재 참조/권리 정책 gate",
+    "enterprise.customer_review_created audit registry/adapter",
+    "protected POST/GET·strict DTO·Same-Origin/Bearer·generic beforeReplay와 current-access"
+  ],
+  "unrun": [
+    {
+      "scope": "actual_Postgres_PGlite_customer_review_persistence_rollback_uniqueness",
+      "status": "UNRUN",
+      "owner": "integration"
+    },
+    {
+      "scope": "composition_HTTP_Next_J08_browser",
+      "status": "UNRUN",
+      "owner": "integration_UI"
+    },
+    {
+      "scope": "partial_customer_replacement_provenance_and_economic_result_label",
+      "status": "UNRUN",
+      "owner": "data_writer_integration"
+    },
+    {
+      "scope": "CUSTOMER-01~05",
+      "status": "UNRUN",
+      "reason": "사용자 결정으로 실제 고객 시스템/자료/운영 검증 보류"
+    },
+    {
+      "scope": "full_J08_or_180_acceptance_criteria",
+      "status": "UNRUN",
+      "reason": "위임된 초기 복제 application/domain 증거만 제출"
+    }
+  ]
+}

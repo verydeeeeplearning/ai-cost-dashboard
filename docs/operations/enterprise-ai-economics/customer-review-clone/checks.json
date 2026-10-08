@@ -1,0 +1,135 @@
+[
+  {
+    "name": "owning",
+    "command": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "test/unit/application/enterprise/customer-review-clone.test.ts",
+      "test/unit/domain/enterprise/customer-review.test.ts",
+      "--reporter=json",
+      "--outputFile=docs/operations/enterprise-ai-economics/customer-review-clone/owning.json"
+    ],
+    "startedAt": "2026-10-08T15:47:46.440Z",
+    "finishedAt": "2026-10-08T15:47:47.832Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/customer-review-clone/owning.log.raw",
+    "bytes": 171,
+    "sha256": "44f43812bb1e480d4562e96a56ce455959820541117e2e643d14d347224906f8"
+  },
+  {
+    "name": "regression",
+    "command": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "test/unit/application/enterprise/evidence-fixtures.test.ts",
+      "test/unit/application/enterprise/evidence-review.test.ts",
+      "test/unit/application/enterprise/evidence-gap-current-access.test.ts",
+      "test/unit/application/enterprise/evidence-rights-guards.test.ts",
+      "test/unit/domain/enterprise/context.test.ts",
+      "test/integration/http/enterprise/evidence-api.test.ts",
+      "--reporter=json",
+      "--outputFile=docs/operations/enterprise-ai-economics/customer-review-clone/regression.json"
+    ],
+    "startedAt": "2026-10-08T15:47:47.834Z",
+    "finishedAt": "2026-10-08T15:47:57.995Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/customer-review-clone/regression.log.raw",
+    "bytes": 175,
+    "sha256": "d0274b99d6c210d887bb7fb1e3956c62be19c14d7582d6ace772221a9fd12d70"
+  },
+  {
+    "name": "typecheck",
+    "command": [
+      "pnpm",
+      "typecheck"
+    ],
+    "startedAt": "2026-10-08T15:47:57.995Z",
+    "finishedAt": "2026-10-08T15:48:10.923Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/customer-review-clone/typecheck.log.raw",
+    "bytes": 127,
+    "sha256": "88c164948d25389f51826d6203164589c2e637a2ab29d7151c2868d02ac4f431"
+  },
+  {
+    "name": "architecture",
+    "command": [
+      "pnpm",
+      "lint:arch"
+    ],
+    "startedAt": "2026-10-08T15:48:10.925Z",
+    "finishedAt": "2026-10-08T15:48:21.316Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/customer-review-clone/architecture.log.raw",
+    "bytes": 243,
+    "sha256": "f4b76b8e3177b06c0a0b77d3059369139caf5389ab373de18025c8f00e270f4a"
+  },
+  {
+    "name": "eslint",
+    "command": [
+      "pnpm",
+      "exec",
+      "eslint",
+      "src/domain/enterprise/customer-review.ts",
+      "src/application/enterprise/ports/customer-review-repository.ts",
+      "src/application/enterprise/ports/customer-review-unit-of-work.ts",
+      "src/application/enterprise/use-cases/create-customer-review.ts",
+      "test/support/customer-review-clone.ts",
+      "test/unit/application/enterprise/customer-review-clone.test.ts",
+      "test/unit/domain/enterprise/customer-review.test.ts"
+    ],
+    "startedAt": "2026-10-08T15:48:21.317Z",
+    "finishedAt": "2026-10-08T15:48:28.591Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/customer-review-clone/eslint.log.raw",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "format",
+    "command": [
+      "pnpm",
+      "exec",
+      "prettier",
+      "--check",
+      "src/domain/enterprise/customer-review.ts",
+      "src/application/enterprise/ports/customer-review-repository.ts",
+      "src/application/enterprise/ports/customer-review-unit-of-work.ts",
+      "src/application/enterprise/use-cases/create-customer-review.ts",
+      "test/support/customer-review-clone.ts",
+      "test/unit/application/enterprise/customer-review-clone.test.ts",
+      "test/unit/domain/enterprise/customer-review.test.ts",
+      "docs/operations/enterprise-ai-economics/customer-review-clone/README.md",
+      "docs/operations/enterprise-ai-economics/customer-review-clone/verify.mjs"
+    ],
+    "startedAt": "2026-10-08T15:48:28.592Z",
+    "finishedAt": "2026-10-08T15:48:29.612Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/customer-review-clone/format.log.raw",
+    "bytes": 66,
+    "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+  },
+  {
+    "name": "database-drift",
+    "command": [
+      "pnpm",
+      "db:check"
+    ],
+    "startedAt": "2026-10-08T15:48:29.613Z",
+    "finishedAt": "2026-10-08T15:48:33.256Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/customer-review-clone/database-drift.log.raw",
+    "bytes": 8772,
+    "sha256": "ae3c1d8f60cf1df0df4d7206b790b444905538a54989e681980c1fad7e108f9c"
+  }
+]

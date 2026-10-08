@@ -1,0 +1,9 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-customer-review
+> tsc --noEmit
+
+test/unit/application/enterprise/customer-review-clone.test.ts(201,40): error TS2352: Conversion of type '({ permissions: string[]; values: { amount: string; }; kind: "gpu_price"; revisionId: string; entryId: string; } | { permissions: string[]; values: { amount: string; }; kind: "benchmark"; revisionId: string; curveId: string; } | { ...; })[]' to type 'CustomerReviewPublicReference[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ permissions: string[]; values: { amount: string; }; kind: "gpu_price"; revisionId: string; entryId: string; } | { permissions: string[]; values: { amount: string; }; kind: "benchmark"; revisionId: string; curveId: string; } | { ...; }' is not comparable to type 'CustomerReviewPublicReference'.
+    Object literal may only specify known properties, and 'permissions' does not exist in type '{ readonly kind: "exchange_rate"; readonly revisionId: string; readonly currency: string; }'.
+test/unit/domain/enterprise/customer-review.test.ts(84,14): error TS2352: Conversion of type '{ scope: string; dataMode: string; revisionId: `${string}-${string}-${string}-${string}-${string}`; }' to type 'null' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+ ELIFECYCLE  Command failed with exit code 2.
