@@ -1,0 +1,51 @@
+import type { EnterpriseReadPorts } from '@/application/enterprise/ports/enterprise-unit-of-work'
+import type { EnterpriseDataReference } from '@/application/enterprise/access'
+import type { RequestContext } from '@/application/platform/request-context'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
+import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
+import { requireTcaEvidenceAccess, enterpriseDataKindForSource } from './evidence-access'
+import { readTcaProjectionBindings } from './fixed-projections'
+import { readAccessibleTcaSupportBindings } from './support-charge-access'
+
+/** 고정 상세 조회도 원천 plan·지원료의 모든 현재 read 권한을 확인한다. */
+export async function requireTcaLedgerReadAccess(
+  tx: EnterpriseReadPorts,
+  context: RequestContext,
+  boundary: CostBoundaryRevision,
+  ledger: CostLedgerRevision,
+): Promise<void> {
+  const references: EnterpriseDataReference[] = ledger.lines
+    .filter((line) => line.origin === 'organization_record')
+    .map((line) => ({
+      kind: 'organization',
+      organizationId: boundary.organizationId,
+      dataKind: enterpriseDataKindForSource(line.provenance.sourceKind),
+    }))
+  if (boundary.target.type === 'project')
+    references.push({
+      kind: 'organization',
+      organizationId: boundary.organizationId,
+      dataKind: 'project',
+    })
+  await tx.currentAccess.requireReadAccess({
+    actor: context.actor,
+    organizationId: boundary.organizationId,
+    action: 'enterprise.read',
+    references,
+  })
+  await requireTcaEvidenceAccess(tx, context, boundary, ledger.lines, 'read')
+  if (ledger.lines.some((line) => line.sourceProjection !== undefined) && !tx.legacyPlanProjections)
+    throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+  if (tx.legacyPlanProjections) {
+    const bindings = await readTcaProjectionBindings(tx.legacyPlanProjections, ledger.lines)
+    for (const projection of new Map(bindings.map((b) => [b.projection.id, b.projection])).values())
+      await tx.currentAccess.requireReadAccess({
+        actor: context.actor,
+        organizationId: boundary.organizationId,
+        action: 'calculation.read',
+        references: await tx.legacyPlanProjections.requiredAccessReferences(projection),
+      })
+  }
+  await readAccessibleTcaSupportBindings(tx, context, ledger.lines, 'read')
+}

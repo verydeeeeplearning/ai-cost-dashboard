@@ -343,3 +343,9 @@ nullable 기준안과 후보0/1 작성 중 초안 저장·조회, BASELINE_MISSI
 
 - 지원료120da38b, 통합된numeric20PASS/UI13PASS와R1/R3 국소증거를180개원래ID에대사했다. 최신 공식표 집계는{'PARTIAL_PASS': 82, 'PASS': 95, 'FAIL': 3}이며 과거61/119를대체한다. UI13FAIL중실제native반례는UX02/UX08/EE-UX-04로분리했고 나머지불완전oracle는PARTIAL로유지하며worker결과를보존했다.
 - R3 기존G04손실반례기대는새adapter의p99보존/독립unit비교계약으로교정했다. native1PASS/40SKIP를전체41PASS로주장하지않는다. G04제품consumer미연결, R1전체UI여정, billingprojection+confirmsignal, T08소비/parser·mapping·rawretention/최신wholegate는남아있다. 고객보류는합성흐름구현의면제가아니다. acceptance-reconciliation-20261008/README.md 참조.
+
+
+### 2026-10-08 UI 후속과 고정 TC 원장 identity 조회
+
+- UI3commit7419e477/1f907a5c/c7761a26를d67e1fb0/17b1311a/e6449469로반영했다. native575/source15/이전911보고 GitbytesSHA 모두일치. 일회성core.longpaths로지정evidence디렉터리만복원했으며전역설정변경없음. shell2파일은부모배정UI소유유지.
+- GETtca-ledger-revisions/:revisionId?dataMode&expectedLedgerHash로strict고정identity/detail을조회하고기존read도plan/support transitive readguard를소비한다. 원래부재RED3FAIL→owning4PASS, 관련기존12PASS, type/lint0/format/archPASS. GET무쓰기/과거head변경/권리회수/fresh회수/간접원천403/고정원장보존을실제PGlite검증했다. fixed-ledger-detail-read/README.md·api-contract.md참조. UI/NextTCP/livePG/고객/최신whole미실행. 최신180은95PASS3FAIL82PARTIAL상태를유지하고UI후속자료/잔여gap을갱신했다.

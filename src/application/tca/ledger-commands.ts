@@ -22,6 +22,8 @@ import {
 import { assertCostLineRevision, type CostLineRevision } from '@/domain/tca/cost-line'
 import { evaluateCostLedger, type CostLedgerRevision } from '@/domain/tca/cost-ledger'
 import { requireTcaEvidenceAccess } from './evidence-access'
+import { requireTcaLedgerReadAccess } from './ledger-read-access'
+import { assertEnterpriseScope, assertEnterpriseUuid } from '@/domain/enterprise/context'
 import {
   projectPublicPriceLine,
   type TcaPublicRateInput,
@@ -360,12 +362,50 @@ export class TcaLedgerCommands {
       const identity = await tx.costLedgers.getLedger(scope, ledgerId)
       if (!identity || !identity.currentRevisionId) throw new PlatformError('NOT_FOUND')
       const fixed = await this.prior(tx, scope, ledgerId, revisionId ?? identity.currentRevisionId)
-      await requireTcaEvidenceAccess(tx, c, fixed.boundary, fixed.revision.lines, 'read')
+      await requireTcaLedgerReadAccess(tx, c, fixed.boundary, fixed.revision)
       return { ...scope, ledgerId, generation: identity.generation, ...fixed }
     })
     await this.d.currentAccess.requireReadAccess(request)
     await this.d.unitOfWork.readSnapshot((tx) =>
-      requireTcaEvidenceAccess(tx, c, view.boundary, view.revision.lines, 'read'),
+      requireTcaLedgerReadAccess(tx, c, view.boundary, view.revision),
+    )
+    return view
+  }
+  async readFixed(
+    c: RequestContext,
+    scope: EnterpriseScope,
+    revisionId: string,
+    expectedLedgerHash: string,
+  ): Promise<TcaLedgerView> {
+    assertEnterpriseScope(scope)
+    assertEnterpriseUuid(revisionId)
+    if (!/^[0-9a-f]{64}$/.test(expectedLedgerHash)) throw new PlatformError('VALIDATION_FAILED')
+    const request = {
+      actor: c.actor,
+      organizationId: scope.organizationId,
+      action: 'enterprise.read' as const,
+      references: [],
+    }
+    const view = await this.d.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess(request)
+      const revision = await tx.costLedgers.getLedgerRevision(scope, revisionId)
+      if (!revision) throw new PlatformError('NOT_FOUND')
+      const identity = await tx.costLedgers.getLedger(scope, revision.entityId)
+      const boundary = await tx.costLedgers.getBoundaryRevision(scope, revision.boundaryRevisionId)
+      if (!identity || !boundary) throw new PlatformError('INTEGRITY_VIOLATION')
+      await requireTcaLedgerReadAccess(tx, c, boundary, revision)
+      if (revision.payloadHash !== expectedLedgerHash) throw new PlatformError('REVISION_CONFLICT')
+      return {
+        ...scope,
+        ledgerId: identity.id,
+        generation: identity.generation,
+        boundary,
+        revision,
+      }
+    })
+    await this.d.currentAccess.requireReadAccess(request)
+    await this.d.unitOfWork.readSnapshot((tx) =>
+      requireTcaLedgerReadAccess(tx, c, view.boundary, view.revision),
     )
     return view
   }

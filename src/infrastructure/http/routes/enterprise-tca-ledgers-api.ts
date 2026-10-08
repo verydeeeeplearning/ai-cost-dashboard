@@ -71,6 +71,10 @@ const reviseBody = body.extend({
   expectedGeneration: z.number().int().positive(),
 })
 const query = z.strictObject({ dataMode: mode, revisionId: uuid.optional() })
+const fixedQuery = z.strictObject({
+  dataMode: mode,
+  expectedLedgerHash: z.string().regex(/^[0-9a-f]{64}$/),
+})
 function id(params: RouteParams, key: string) {
   const parsed = uuid.safeParse(params[key])
   if (!parsed.success) throw new PlatformError('MALFORMED_REQUEST')
@@ -96,6 +100,35 @@ export function createEnterpriseTcaLedgerRoutes(d: EnterpriseTcaApiDependencies)
     expectedGeneration: value.expectedGeneration,
   })
   return {
+    tcaLedgerReadFixed: defineRoute(
+      {
+        method: 'GET',
+        route: '/api/organizations/:organizationId/enterprise/tca-ledger-revisions/:revisionId',
+        requires: ['database', 'auth'],
+        handle: async (c) => {
+          const params = new URL(c.request.url).searchParams
+          if (new Set(params.keys()).size !== [...params.keys()].length)
+            throw new PlatformError('MALFORMED_REQUEST')
+          const parsed = fixedQuery.safeParse(Object.fromEntries(params))
+          if (!parsed.success) throw new PlatformError('MALFORMED_REQUEST')
+          return {
+            status: 200,
+            body: await commands.readFixed(
+              {
+                actor: await d.currentActor.current(),
+                requestId: c.requestId,
+                now: d.requestNow?.() ?? new Date(),
+              },
+              { organizationId: id(c.params, 'organizationId'), dataMode: parsed.data.dataMode },
+              id(c.params, 'revisionId'),
+              parsed.data.expectedLedgerHash,
+            ),
+            headers,
+          }
+        },
+      },
+      d,
+    ),
     tcaLedgerCreate: defineMutationRoute(
       {
         method: 'POST',
