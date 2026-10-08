@@ -1,4 +1,7 @@
 import { DrizzleBillingScopeMappingRepository } from './repositories/billing-scope-mapping-repository'
+import { DrizzleCustomerReviewMaterialResolver } from './repositories/customer-review-material-resolver'
+import { DrizzleCustomerReviewMaterialRepository } from './repositories/customer-review-material-repository'
+import { DrizzleCustomerReviewNativeDispatcher } from './repositories/customer-review-native-dispatcher'
 import { DrizzleLegacyPlanProjectionRepository } from './repositories/legacy-plan-projection-repository'
 import { DrizzleCustomerReviewRepository } from './repositories/customer-review-repository'
 import { DrizzleSupportChargeRepository } from './repositories/support-charge-repository'
@@ -162,6 +165,9 @@ export async function createPgliteBackup(pg: PGlite, passphrase: string): Promis
     const snapshot = await snapshotOf(read)
     const { pgDump } = await import('@electric-sql/pglite-tools/pg_dump')
     const file = await pgDump({ pg, args: DUMP_ARGS })
+    // The embedded pg_dump shares this isolated connection and can leave its read-only transaction
+    // open. End that dump transaction before reconciliation and later application transactions.
+    await pg.exec('ROLLBACK')
     if (canonicalJson(await snapshotOf(read)) !== canonicalJson(snapshot))
       throw new Error('백업 중 자료가 변경되었다.')
     return encryptBackup(
@@ -169,6 +175,7 @@ export async function createPgliteBackup(pg: PGlite, passphrase: string): Promis
       passphrase,
     )
   } finally {
+    await pg.exec('ROLLBACK')
     // PGlite dump가 바꾼 세션 설정을 복원하여 같은 DB의 후속 조회를 보존한다.
     await pg.query("select set_config('search_path',$1,false)", [searchPath.search_path])
   }
@@ -352,7 +359,24 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   const supportCharges = new DrizzleSupportChargeRepository(db)
   const customerReviews = new DrizzleCustomerReviewRepository(db)
   const billingMappings = new DrizzleBillingScopeMappingRepository(db, false, common)
+  const materialResolver = new DrizzleCustomerReviewMaterialResolver(db, common, observations)
+  const reviewMaterials = new DrizzleCustomerReviewMaterialRepository(db, false, materialResolver)
+  const customerNativeRuns = new DrizzleCustomerReviewNativeDispatcher(db, common, reviewMaterials)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
+    ['customer_review_material_revisions', (scope, id) => reviewMaterials.getRevision(scope, id)],
+    [
+      'customer_review_evaluation_links',
+      (scope, id) => reviewMaterials.getEvaluationLink(scope, id),
+    ],
+    [
+      'customer_review_native_runs',
+      (scope, id) =>
+        customerNativeRuns.readFixed(
+          { actor: { kind: 'anonymous' }, requestId: 'strict-local-restore', now: new Date() },
+          scope,
+          id,
+        ),
+    ],
     ['enterprise_billing_admissions', (scope, id) => billingMappings.admission(scope, id)],
     ['enterprise_billing_mappings', (scope, id) => billingMappings.current(scope, id)],
     ['enterprise_billing_mapping_revisions', (scope, id) => billingMappings.revision(scope, id)],
@@ -453,6 +477,45 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
         null
       )
         throw new Error('복원한 전사 개정을 읽을 수 없다.')
+    }
+  }
+  if (
+    snapshot.tables.some(
+      (t) => t.schema === 'public' && t.name === 'customer_review_material_heads',
+    )
+  ) {
+    const heads = await pg.query<{
+      organization_id: string
+      data_mode: 'customer'
+      review_id: string
+    }>('select * from customer_review_material_heads')
+    for (const h of heads.rows)
+      await reviewMaterials.getHead(
+        { organizationId: h.organization_id, dataMode: h.data_mode },
+        h.review_id,
+      )
+  }
+  if (
+    snapshot.tables.some(
+      (t) => t.schema === 'public' && t.name === 'customer_review_material_commands',
+    )
+  ) {
+    const commands = await pg.query<{
+      organization_id: string
+      data_mode: 'customer'
+      actor_user_id: string
+      logical_command_id: string
+    }>('select * from customer_review_material_commands')
+    for (const row of commands.rows) {
+      const scope = { organizationId: row.organization_id, dataMode: row.data_mode },
+        c = await reviewMaterials.findCommand(scope, row.actor_user_id, row.logical_command_id)
+      if (!c) throw new Error('Missing fixed material command')
+      const result =
+        c.kind === 'revision'
+          ? await reviewMaterials.getRevision(scope, c.resultId)
+          : await reviewMaterials.getEvaluationLink(scope, c.resultId)
+      if (!result || result.reviewId !== c.reviewId || result.createdBy !== c.actorUserId)
+        throw new Error('Material command owner/result mismatch')
     }
   }
 }

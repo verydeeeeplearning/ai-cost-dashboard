@@ -29,6 +29,8 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.customer_review_materials_revised': '고객 검토 자료 개정',
+  'enterprise.customer_review_evaluated': '고객 검토 새 평가 생성',
   'enterprise.billing_demo_admitted': '합성 청구 원문 등록',
   'enterprise.billing_scope_mapping_revised': '청구 비교 범위 매핑 개정',
   'enterprise.project_workload_registered': '프로젝트 업무 등록',

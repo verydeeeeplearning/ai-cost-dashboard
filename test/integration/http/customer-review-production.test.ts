@@ -510,7 +510,7 @@ describe('J08 실제 Next entry·production UoW의 빈 customer 입력서 저장
     ])
       await expect(client.query(sql, [record.id])).rejects.toMatchObject({ code: 'P0001' })
     await expect(
-      client.query('truncate enterprise_customer_review_creations'),
+      client.query('truncate enterprise_customer_review_creations cascade'),
     ).rejects.toMatchObject({ code: 'P0001' })
     const value = {
       ...record,

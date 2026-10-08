@@ -1,3 +1,6 @@
+import { createCustomerReviewMaterialRoutes } from './enterprise-customer-review-materials-api'
+import { DrizzleCustomerReviewMaterialUnitOfWork } from '@/infrastructure/db/customer-review-material-unit-of-work'
+import type { CustomerReviewMaterialUnitOfWork } from '@/application/enterprise/ports/customer-review-material-unit-of-work'
 import { createBillingProductionRoutes } from './enterprise-billing-scope-api'
 import { DrizzleBillingProductionUnitOfWork } from '@/infrastructure/db/billing-production-unit-of-work'
 import {
@@ -482,5 +485,33 @@ export function enterpriseBillingProductionRoute(
       enterpriseBillingProductionDependencies(),
     )
     return enterpriseBillingProductionRoutes[id](request, context)
+  }
+}
+
+export function customerReviewMaterialDependencies() {
+  const common = enterpriseDependencies(),
+    database = getDatabase(getServerContainer().config),
+    unavailable = async (): Promise<never> => {
+      throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+    }
+  const unitOfWork: CustomerReviewMaterialUnitOfWork = database.ok
+    ? new DrizzleCustomerReviewMaterialUnitOfWork(database.db, getEnterpriseCapabilities())
+    : { run: unavailable, readSnapshot: unavailable }
+  return {
+    ...common,
+    unitOfWork,
+    customerReviewWriterEnabled: process.env.ENTERPRISE_CUSTOMER_REVIEW_WRITES_ENABLED === 'true',
+  }
+}
+let customerReviewMaterialRoutes: ReturnType<typeof createCustomerReviewMaterialRoutes> | null =
+  null
+export function customerReviewMaterialRoute(
+  id: keyof ReturnType<typeof createCustomerReviewMaterialRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    customerReviewMaterialRoutes ??= createCustomerReviewMaterialRoutes(
+      customerReviewMaterialDependencies(),
+    )
+    return customerReviewMaterialRoutes[id](request, context)
   }
 }

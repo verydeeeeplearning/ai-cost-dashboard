@@ -1,0 +1,150 @@
+{
+  "baseline": "88094b0c3a0f5547d7f944b8a7c295257c9a9fac",
+  "mode": "exact staged Git blobs; worker domain/application files preserved",
+  "files": [
+    {
+      "path": "drizzle/0046_customer_review_materials.sql",
+      "gitBlob": "18fb5b38d0d160180207980b609ee8ed98eb9ca9",
+      "bytes": 26810,
+      "sha256": "104e6b908ec45b718e78c4919d8f2c5610101df0b4629c19fb9f07b47c4f5ab7"
+    },
+    {
+      "path": "drizzle/meta/0046_snapshot.json",
+      "gitBlob": "fc7c27460c7b6564df8c6e547e2647b21f3671b2",
+      "bytes": 923521,
+      "sha256": "6a9ea4c69aab7790239fcb4b1f8ffd68492af721ded765f8ef8bb2d6618c9649"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "gitBlob": "3b66e3e1b1cee074fe3f80261afd13765d13fb7e",
+      "bytes": 7155,
+      "sha256": "b19475c4ed3a50f0bcbe6d2aca2265e6a091778dd6bd08bd8f2b5179347d2f69"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/customer-reviews/[reviewId]/evaluations/[evaluationLinkId]/route.ts",
+      "gitBlob": "43dad5d9d946dea18fc45787566fc50604d60d4b",
+      "bytes": 234,
+      "sha256": "3d7b571b41c3f6d0615820f40bea5470e405acdde840faa8cd4090a79e96bb66"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/customer-reviews/[reviewId]/evaluations/route.ts",
+      "gitBlob": "c5b21e74473b84194b9df19dba615355787e2cb8",
+      "bytes": 237,
+      "sha256": "4f32a0b645861b4fe9e9f8e1898b7c448a516e39f75f265e8f8355e3ee8181b5"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/customer-reviews/[reviewId]/material-revisions/[revisionId]/route.ts",
+      "gitBlob": "73e282c75732e5bbe03e1b3570b689d9745bc171",
+      "bytes": 232,
+      "sha256": "81a8638ce575161ea6db4a8eda24f96603bee4e96a9dc64c7800b8999b4610f1"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/customer-reviews/[reviewId]/material-revisions/route.ts",
+      "gitBlob": "f2bac7e3db9f97066b2fb1fb66611d8add24ee03",
+      "bytes": 235,
+      "sha256": "e836dddc4ef88dfccb5397061e4d49750523a69fcdcb1ac9f43d3adb723ec638"
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "gitBlob": "41959c97d4db4b5ec91ad5aa9e7efb41e69917cd",
+      "bytes": 25311,
+      "sha256": "9f61351f402fecd8ef7b4aae2a2c0e63a56b2643b268d1a753509bc525488b21"
+    },
+    {
+      "path": "src/infrastructure/db/backup.ts",
+      "gitBlob": "bc5c83554776429ab3ce7adc152568f8100b1ee0",
+      "bytes": 26360,
+      "sha256": "2c4df883525da3b36e97fe305dda514f9d71c04914b505d3814754ab5aaef1f0"
+    },
+    {
+      "path": "src/infrastructure/db/customer-review-material-unit-of-work.ts",
+      "gitBlob": "82943c6a0e660291f513cff783ccc48c10b1e263",
+      "bytes": 5789,
+      "sha256": "95affed3c255c041246c6691d55419f0fadb0f27a7a110158687e5ec86b0a35d"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/customer-review-material-repository.ts",
+      "gitBlob": "e3c621e638e57c6c1ed294947265dee9ba687b69",
+      "bytes": 10681,
+      "sha256": "5cbf92a106c5152c6cd8cdd572d81d78e0b17bcdb9968c958a4810f99ecdd9a7"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/customer-review-material-resolver.ts",
+      "gitBlob": "d6f3ae7d501a04f9fe21c03fa2c90877b2004e16",
+      "bytes": 23007,
+      "sha256": "e9376d8ba20c4ecd2863d92c1f708833fd64da88a12335dbc47fb8ab057b946f"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/customer-review-native-dispatcher.ts",
+      "gitBlob": "aa30863219e0b0e06f70bc3fb3238b8d7bb3f1e8",
+      "bytes": 19850,
+      "sha256": "8b28e51b509e3bae5b9f2922d799c21df53038c8996af606a9cd4b8aca39b915"
+    },
+    {
+      "path": "src/infrastructure/db/schema/customer-review-materials.ts",
+      "gitBlob": "ce9daf7eb5a2dfd60e34530fd83483af62b60c8f",
+      "bytes": 10022,
+      "sha256": "34e4e0a1e8cef5a4474f406f081c88abea89eb29913711b1bda4553ffd8bb48f"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "gitBlob": "33b23504916b5a6ceca39b6763a86f1980f824ab",
+      "bytes": 5624,
+      "sha256": "9241a44d882446152a918cb4bf63707533764cee9b65e8b93cc41e62789a6626"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "gitBlob": "ae939a30aada52a7144987476700ff14286fffad",
+      "bytes": 23927,
+      "sha256": "b761c6f34b3ea4601635f42e86dc8b2fdbc4d9046315c148e212ba0e517a1824"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-customer-review-materials-api.ts",
+      "gitBlob": "fa3c4ca320706d9bead65db107d8b08de1602149",
+      "bytes": 5764,
+      "sha256": "45d45d68d13078a23e7881bbbb52a86b5f1f48074a2920cf27f597ac03990efd"
+    },
+    {
+      "path": "src/infrastructure/persistence/customer-review-material-schema.ts",
+      "gitBlob": "da51f7e1c0f95adba638b11c3f97af56138da55f",
+      "bytes": 1881,
+      "sha256": "b4bdc4e411d142a2da37e72619466c28e906ee3ceb9103f6d05f6eb4e12d31d8"
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "gitBlob": "1488483420d0e9cec475d9824d358c503196b576",
+      "bytes": 143139,
+      "sha256": "192c3d261f155ca888ba37429074b074993a3b68b3989270638ac829d69f8490"
+    },
+    {
+      "path": "test/integration/db/enterprise/billing-production-boundaries.test.ts",
+      "gitBlob": "01e8fe03ff01188dab2ddb86af112587e7dfa14c",
+      "bytes": 13612,
+      "sha256": "5fbdb2f0a9d53158a17efe01994df86a51ea4d2eb0d77fc2e0fffe2142e2e4ce"
+    },
+    {
+      "path": "test/integration/http/customer-review-material-next-entry.test.ts",
+      "gitBlob": "32bbc6d06d5af8b8aaddf39a80262cb2a34c8c37",
+      "bytes": 8119,
+      "sha256": "5e3ec1ccc1ec1540ff14577b7702e7effeabf5b35145994bb4234b79cb69a299"
+    },
+    {
+      "path": "test/integration/http/customer-review-material-production.test.ts",
+      "gitBlob": "61a32fa92bc332a95fd72f77f92d48e1b024294d",
+      "bytes": 33613,
+      "sha256": "ca0806cbedd4a58b11a1845b8a40ccb0400b0b6fce1922adc428d13ce99aca27"
+    },
+    {
+      "path": "test/integration/http/customer-review-production.test.ts",
+      "gitBlob": "882616908aea70d99031a6beb8bd470f08c24826",
+      "bytes": 23383,
+      "sha256": "b8eefe85f290950ec66ea7eb3ea68712bdd220ac59b636c5cea030269634baa8"
+    },
+    {
+      "path": "test/support/customer-review-material-production.ts",
+      "gitBlob": "9ccfc058cd8e15d18858175e80c4039b5270ea43",
+      "bytes": 16400,
+      "sha256": "d0a39de70b1b30af97f3dfd12b38d70c9b8be5fe141af4908f8f940748488408"
+    }
+  ]
+}

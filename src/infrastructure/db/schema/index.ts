@@ -177,3 +177,5 @@ export * from './enterprise-evidence-retention'
 export * from './enterprise-customer-reviews'
 
 export * from './enterprise-billing-scope-mappings'
+
+export * from './customer-review-materials'

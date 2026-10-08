@@ -1,0 +1,77 @@
+{
+  "utc": "2026-10-08T21:14:21.711772+00:00",
+  "baseline": "88094b0c3a0f5547d7f944b8a7c295257c9a9fac",
+  "workerSource": "ccb1c90baeaa5dfbd322cb93b4b7932f7c80b3e2",
+  "receivedWorker": "fbe9543d",
+  "sourceChangeSet": "material-source-manifest.json",
+  "owning": {
+    "command": "pnpm exec vitest run test/integration/http/customer-review-material-production.test.ts test/integration/http/customer-review-material-next-entry.test.ts --reporter=json --outputFile=.data/customer-material-owning-final-4.json",
+    "exit": 0,
+    "files": 2,
+    "tests": 18,
+    "proof": "native/customer-material-owning-final-4.json"
+  },
+  "related": {
+    "command": "pnpm exec vitest run test/unit/application/enterprise/customer-review-materials.test.ts test/unit/domain/enterprise/customer-review-materials.test.ts test/integration/http/customer-review-production.test.ts test/integration/http/billing-production.test.ts test/integration/http/enterprise-observations.test.ts test/integration/db/backup-restore.test.ts test/integration/db/enterprise/backup-restore.test.ts test/integration/db/enterprise/billing-production-boundaries.test.ts test/integration/http/customer-review-material-next-entry.test.ts --reporter=json --outputFile=.data/customer-material-related-final-3.json",
+    "exit": 0,
+    "files": 9,
+    "tests": 169,
+    "overlapWithOwning": 3,
+    "proof": "native/customer-material-related-final-3.json"
+  },
+  "typecheck": {
+    "command": "pnpm typecheck",
+    "exit": 0,
+    "proof": "native/customer-material-type-final-4.log"
+  },
+  "eslint": {
+    "command": "pnpm exec eslint --max-warnings 0 [changed TypeScript files]",
+    "exit": 0,
+    "proof": "native/customer-material-eslint-final-2.log",
+    "durableTestFollowup": {
+      "command": "pnpm exec eslint --max-warnings 0 test/integration/http/customer-review-material-production.test.ts test/integration/http/customer-review-material-next-entry.test.ts test/support/customer-review-material-production.ts",
+      "exit": 0,
+      "proof": "native/customer-material-eslint-final-3.log"
+    }
+  },
+  "format": {
+    "command": "pnpm exec prettier --check [changed supported files]",
+    "exit": 0,
+    "proof": "native/customer-material-format-check-final.log"
+  },
+  "architecture": {
+    "command": "pnpm lint:arch",
+    "exit": 0,
+    "modules": 1713,
+    "dependencies": 8928,
+    "proof": "native/customer-material-arch-final.log"
+  },
+  "schema": {
+    "command": "pnpm db:check",
+    "exit": 0,
+    "publicTables": 161,
+    "migration": "0046_customer_review_materials",
+    "proof": "native/customer-material-dbcheck-final.log"
+  },
+  "build": {
+    "command": "NEXT_DIST_DIR=.next-platform/integration-customer-material-proof pnpm exec next build --webpack",
+    "exit": 0,
+    "proof": "native/customer-material-next-build.log",
+    "tsconfigOriginalBytesRestored": true
+  },
+  "artifacts": {
+    "tca": "a9065b954d6d256d6a8f87edf749da0d70d6f1652f275ce8dc10c659c7050e9c",
+    "billingParser": "93bfcbfc41f810e6acf10f27ae073d8a7bce6fb8a1c375d402e13996a82a4003",
+    "exit": 0
+  },
+  "scope": "actual production repos/UoW/audit/native TC Result3/Economic1/Next route exports and physical closed/reopened PGlite; auth actor and internal materials explicitly synthetic",
+  "notClaimed": [
+    "compiled Next TCP/browser J08 material journey",
+    "live customer/Clerk/connector verification",
+    "native PostgreSQL independent-session race",
+    "commercial/revenue resolver end-to-end",
+    "latest whole coverage/180 adjudication",
+    "full billing ROI/counterfactual/downstream manifests"
+  ],
+  "nativeBytes": "Raw transcripts preserve CRLF/terminal blank lines using attributes scoped to native only; source formatting is checked separately."
+}

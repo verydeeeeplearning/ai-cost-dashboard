@@ -436,3 +436,8 @@ c487d8bb/787ebf1a를a878d07e/043ad236으로반영했고 source/report84Gitbytes 
 ### 2026-10-08 billing production admission/mapping/impact checkpoint
 
 Fixed server synthetic CSV admission + native E02 capture/rights + strict mapping + private HTTP comparison and actual same-tx correction signals are integrated. Formal 0045 migration/schema/strict backup gives 156 tables/no drift. Native PGlite own15 and related187 pass; type/scopedlint0/format/arch/parser artifact pass. Evidence: billing-scope/production/README.md and native-manifest.json. Last RED was invalid test removed membership without removed_at and is retained; corrected actual removal hides the postcommit response. Customer sources/auth/live PG/Next TCP/full ROI-counterfactual/downstream manifest and latest whole gates are UNRUN. J08 leaf ccb1c90b and UI8430/d88/5051 preserved; actual storage/dispatcher/HTTP follows. Original180 remains96PASS0FAIL84PARTIAL.
+
+
+### 2026-10-08 J08 자료 개정·새 native 평가 저장 연결
+
+worker ccb1c90b/fbe9543d leaf를 보존하고 0046/161table, 고정 source/capture/rights/applicability resolver, 등록 감사·CAS·명령 receipt·같은 tx TC Result3/Economic1을 연결했다. owning18 + related169(Next3 중복) PASS, 실제 disk 재개방/권리 회수 후 과거 Economic1 불변과 새 명령 차단, 암호화 strict 복원/자기일치 pin 손상 거부를 확인했다. 전체 type/변경 lint0/format/arch1713·8928/dbcheck161/webpack+generated route validator/artifact PASS. 자료는 명시적 합성/customer-mode이며 실제 고객 연결이 아니다. 근거 누락·복수 applicability 발견은 차단하고 과거 pin을 재사용한다. README/API/native bytes는 customer-review-production/materials/에 있다. J08 compiled TCP/browser, 계약·매출 source-kind 전체 검증, native PG 독립 세션, billing ROI/counterfactual/downstream manifests 및 latest whole/원본180 후속은 남아 있다. 기존96/0/84는 자동 승격하지 않는다.

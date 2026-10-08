@@ -262,7 +262,7 @@ describe('정식0045 청구 매핑 저장 경계', () => {
       spy = vi.spyOn(DrizzleBillingScopeMappingRepository.prototype, 'revision')
     expect(await restoreBackup(archive, passphrase)).toEqual(payload.snapshot)
     expect(spy).toHaveBeenCalled()
-    expect(payload.snapshot.tables.filter((t) => t.schema === 'public')).toHaveLength(156)
+    expect(payload.snapshot.tables.filter((t) => t.schema === 'public')).toHaveLength(161)
     expect(
       payload.snapshot.tables.find((t) => t.name === 'enterprise_billing_admissions')?.count,
     ).toBe(1)

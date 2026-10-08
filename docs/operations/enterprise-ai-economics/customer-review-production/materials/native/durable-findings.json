@@ -1,0 +1,112 @@
+{
+  "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\customer-material-durable\\57827eb4-5fd8-491c-b28e-60833b7ceeee",
+  "scopeMode": "customer-mode synthetic only; no live customer connection",
+  "physicalClosedAndReopened": true,
+  "sourceProcessRevoked": true,
+  "actualRun": {
+    "runId": "53090068-6485-47d0-a470-538083ff1b98",
+    "format": "ai-cost-dashboard/economic-evaluation",
+    "period": {
+      "end": "2026-11-01T00:00:00.000Z",
+      "start": "2026-10-01T00:00:00.000Z",
+      "timeZone": "UTC"
+    },
+    "version": 1,
+    "dataMode": "customer",
+    "inputHash": "de41140f56de0acaef28e75344e00dacc5761428f3a6925003c8e0806e47445a",
+    "nextInput": [
+      "quality.qualityPopulation",
+      "quality.reviewMinutes"
+    ],
+    "serviceId": "e9cdeb8e-6f56-469e-bda8-e7e89e578f94",
+    "resultHash": "56353a10caa7631028e2d0ba766a899cd27d65780b2da41606767a2b32310edf",
+    "resultState": "partial",
+    "engineVersion": "enterprise-economic-1.0.0",
+    "missingFields": [
+      "quality.qualityPopulation",
+      "quality.reviewMinutes"
+    ],
+    "evaluationKind": "economic",
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "materialRevisionId": "25bace5b-3293-45ff-8e46-0ca8f1b2cdb8",
+    "syntheticDependency": true,
+    "materialManifestHash": "9e4930d26ecad569378f8aac6d87ff9a481f8b231b0faae510489fecfe7745f4",
+    "remainingSyntheticDependencies": [
+      "quality.qualityPopulation",
+      "quality.reviewMinutes",
+      "quality.acceptedOutcomes"
+    ]
+  },
+  "nativeDocument": {
+    "roi": {
+      "basis": null,
+      "ratio": null,
+      "status": "unknown",
+      "reasonCode": "VALUE_UNKNOWN"
+    },
+    "cost": {
+      "amount": null,
+      "status": "unknown",
+      "reasonCode": "LEDGER_INPUTS_MISSING",
+      "knownPartial": "10",
+      "missingFields": [
+        "category.ai_seats",
+        "category.compute",
+        "category.facility_energy",
+        "category.data_search",
+        "category.platform",
+        "category.personnel",
+        "category.security_controls",
+        "category.model_development",
+        "category.change_management",
+        "category.maintenance_support"
+      ]
+    },
+    "value": {
+      "basis": null,
+      "status": "unknown",
+      "netBenefit": null,
+      "reasonCode": "COST_INCOMPLETE"
+    },
+    "format": "ai-cost-dashboard/economic-evaluation",
+    "period": {
+      "end": "2026-11-01T00:00:00.000Z",
+      "start": "2026-10-01T00:00:00.000Z",
+      "timeZone": "UTC"
+    },
+    "outcome": {
+      "value": "1",
+      "status": "calculated",
+      "reasonCode": null
+    },
+    "version": 1,
+    "currency": "USD",
+    "dataMode": "customer",
+    "manifest": {
+      "boundaryHash": "7ae12e9a253734250e57c2a974bc38815b11f41bd048059bdecc7711f77806c9",
+      "costLedgerHash": "2ff5abcdf100b104d5b1d78cd4202f862d4b1d2c89b19241a82520963b3e2a03",
+      "definitionHash": "adcec4130f6a66dbe192db7b599200d3cfcfa3b6bdb178998f04b2167a9c1750",
+      "valueRevisions": [],
+      "boundaryRevisionId": "c7f1b56d-b412-46b9-9dfe-1081c1569f0d",
+      "outcomeDatasetHash": "dc03a2f710ac87f9ed82fcdac34d7ff21bf017d269e2f4d55d8b45e2b54a8f01",
+      "costLedgerRevisionId": "f686b0d3-9eb5-47d6-8afc-4c0b8fe36ab7",
+      "definitionRevisionId": "fc3763b0-133d-4a6e-8227-53f00861c1c4",
+      "investmentAssumption": null,
+      "outcomeDatasetRevisionId": "4fb10c70-86bf-4ec5-9e2c-840b755b99f8"
+    },
+    "inputHash": "de41140f56de0acaef28e75344e00dacc5761428f3a6925003c8e0806e47445a",
+    "serviceId": "e9cdeb8e-6f56-469e-bda8-e7e89e578f94",
+    "resultHash": "56353a10caa7631028e2d0ba766a899cd27d65780b2da41606767a2b32310edf",
+    "engineVersion": "enterprise-economic-1.0.0",
+    "policyVersion": "scope-value-1",
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "restrictionCodes": [
+      "COST_INCOMPLETE",
+      "ROI_INVESTMENT_ASSUMPTION"
+    ],
+    "syntheticDependency": true
+  },
+  "commandCountBefore": 9,
+  "commandCountAfter": 9,
+  "transport": "actual disk PGlite and production strict UoW; authentication actor is local synthetic"
+}

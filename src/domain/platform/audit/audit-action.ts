@@ -29,6 +29,36 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.customer_review_materials_revised': spec(
+    'enterprise_customer_review',
+    [
+      'logicalCommandId',
+      'reviewRevisionId',
+      'materialManifestHash',
+      'generation',
+      'relationship',
+      'syntheticDependency',
+    ],
+    true,
+    true,
+  ),
+  'enterprise.customer_review_evaluated': spec(
+    'enterprise_customer_review_evaluation',
+    [
+      'logicalCommandId',
+      'reviewId',
+      'reviewRevisionId',
+      'materialRevisionId',
+      'materialManifestHash',
+      'runId',
+      'inputHash',
+      'resultHash',
+      'engineVersion',
+      'syntheticDependency',
+    ],
+    false,
+    true,
+  ),
   'enterprise.billing_demo_admitted': spec(
     'billing_import',
     ['revisionId', 'dataMode', 'sourceHash'],
@@ -474,6 +504,26 @@ const observationDetails = {
 }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.customer_review_materials_revised': {
+    logicalCommandId: uuid,
+    reviewRevisionId: uuid,
+    materialManifestHash: hash,
+    generation,
+    relationship: (v: unknown) => v === 'audit_only',
+    syntheticDependency: (v: unknown) => typeof v === 'boolean',
+  },
+  'enterprise.customer_review_evaluated': {
+    logicalCommandId: uuid,
+    reviewId: uuid,
+    reviewRevisionId: uuid,
+    materialRevisionId: uuid,
+    materialManifestHash: hash,
+    runId: uuid,
+    inputHash: hash,
+    resultHash: hash,
+    engineVersion: (v: unknown) => ['tca-1.0.0', 'enterprise-economic-1.0.0'].includes(String(v)),
+    syntheticDependency: (v: unknown) => typeof v === 'boolean',
+  },
   'enterprise.billing_demo_admitted': {
     revisionId: uuid,
     dataMode: (v: unknown) => v === 'demo',
