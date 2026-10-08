@@ -1,11 +1,20 @@
+import type { TailLatencyRow } from '@/domain/goodput/tail-latency'
 import type { Decimal } from '@/domain/value-objects/decimal'
 import { normalizeHardwareKey } from '@/domain/value-objects/gpu-hardware'
+
+/** parser가 보존한 정규 원시 행과 동일 행 p99다. 파싱 전 응답 바이트는 별도 원천 근거다. */
+export interface BenchmarkTailLatencyRow extends TailLatencyRow {
+  readonly rawRowCanonicalJson: string
+  readonly rawRowHashVersion: 'inferencex-json-row/1'
+}
 
 /**
  * 공개 벤치마크의 측정 행 1개다. InferenceX의 벤치마크 행을 인프라 계층이 BenchmarkRow 형식으로 바꾼다. 처리량은 입력과
  * 출력을 합한 물리 GPU 1개의 초당 토큰(tput_per_gpu)이고, 응답 속도는 사용자당 평균 초당 토큰(mean_intvty)이다.
  */
 export interface BenchmarkRow {
+  /** parser 행은 같은 행 근거와 null p99도 전달한다. 수동 legacy 행은 유지한다. */
+  readonly tailLatency?: BenchmarkTailLatencyRow
   readonly model: string
   /** 원본 하드웨어 키다. 예를 들어 h200_sxm이며, 그룹은 기본 키(h200)로 묶는다. */
   readonly hardware: string

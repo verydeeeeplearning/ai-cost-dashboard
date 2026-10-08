@@ -1,0 +1,60 @@
+{
+  "overallG04": "PARTIAL",
+  "independentAdapter": "PASS",
+  "criteria": [
+    {
+      "id": "G04.parser_normalizer_leaf_p99",
+      "status": "PASS",
+      "material": "synthetic actual adapter paths",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "G04.same_row_hash_unit_preservation",
+      "status": "PASS",
+      "material": "synthetic + actual fixed response",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "G04.missing_no_average_substitution",
+      "status": "PASS",
+      "material": "actual fixed44 + synthetic",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "G04.row_hash_alias_conflict_rejection",
+      "status": "PASS",
+      "material": "synthetic counterexamples",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "G04.legacy_golden_versions",
+      "status": "PASS",
+      "material": "actual fixed + existing regression",
+      "evidence": "evidence/regression.json"
+    },
+    {
+      "id": "G04.historical_drop_expectation",
+      "status": "FAIL",
+      "material": "historical synthetic probe kept unchanged",
+      "evidence": "evidence/historical-probe.json"
+    },
+    {
+      "id": "G04.actual_public_p99_positive",
+      "status": "UNRUN",
+      "material": "public fixed p99 fields absent",
+      "evidence": "public-fixed-field-audit.json"
+    },
+    {
+      "id": "G04.common_factory_persistence_HTTP_UI",
+      "status": "UNRUN",
+      "material": "integration owner",
+      "evidence": "consumer-contract.md"
+    },
+    {
+      "id": "G04.actual_customer",
+      "status": "UNRUN",
+      "material": "CUSTOMER-01~05 deferred",
+      "evidence": "README.md"
+    }
+  ]
+}

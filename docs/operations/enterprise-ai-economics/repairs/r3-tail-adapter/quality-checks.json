@@ -1,0 +1,46 @@
+{
+  "owning": {
+    "status": "PASS",
+    "tests": 39,
+    "exitCode": 0
+  },
+  "legacyRegression": {
+    "status": "PASS",
+    "tests": 122,
+    "exitCode": 0
+  },
+  "historicalG04": {
+    "status": "FAIL",
+    "testsFailed": 1,
+    "testsSkipped": 1,
+    "exitCode": 1,
+    "owner": "integration expectation update"
+  },
+  "typecheck": {
+    "status": "PASS",
+    "command": "pnpm typecheck",
+    "exitCode": 0
+  },
+  "scopedLint": {
+    "status": "PASS",
+    "command": "pnpm exec eslint [6 owned TS files] --max-warnings 0",
+    "exitCode": 0
+  },
+  "scopedFormat": {
+    "status": "PASS",
+    "command": "pnpm exec prettier --check [6 owned TS + report docs/metadata]",
+    "exitCode": 0
+  },
+  "arch": {
+    "status": "PASS",
+    "command": "pnpm lint:arch",
+    "exitCode": 0,
+    "modules": 1583,
+    "dependencies": 8036
+  },
+  "graft": {
+    "status": "PASS",
+    "command": "pnpm graft:map",
+    "exitCode": 0
+  }
+}
