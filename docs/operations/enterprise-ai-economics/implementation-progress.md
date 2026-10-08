@@ -384,3 +384,8 @@ ConfirmBillingImport의 저장된 배치·포함 행·서버 대체계획을 같
 ### 2026-10-08 승인·예약 중앙 GET 구성과 공개 tail application
 
 e810a4ae→ddbd48dd source/native53 Gitbytes 일치. 중앙 registry와 기존 wrapper GET 연결, 실제 Next export/production composition 새3+leaf26=29PASS. null 승인/1000·400·100·600만/고정mapping/권한·조직·query·GET무쓰기 대사. public tail 일반 application 새3+공개기존3=6PASS, 동일raw행/hash/조건/단위와actual154→64/90 미확인 p99를 유지. type/9TSlint0/format/arch/artifactsPASS. portfolio-state-composition·public-tail-latency-consumer README 참조. 실제 TCP/Clerk와 전체 UI/TC저장 tail은 후속이며 공식96/0/84 유지. T08 domain/parser/store narrow 소유 범위는 unit-charge-production-consumer-contract.md에 기록했고 root 미수정이다. billing production mapping/admission worker는 기존 독립 계약을 사용한다.
+
+
+### 2026-10-08 공개 tail 한도 API 전달
+
+실제 Next 공개 GET export/중앙 구성에4개 TTFT·ITL value/unit query를 전달했다. 부분·중복query400, 기존 한도 없는 응답 보존, actual154→64/90의 동일 원문행·hash·조건·권리·syntheticfalse 대사. 단위 없는64p99는undetermined/null이며 공동 통과율·고객 품질을 추정하지 않는다. 최초 RED1FAIL3SKIP→실제entry4+app3+공개기존3=10PASS, type/2TS scopedlintwarning0/format/arch1630·8372 exit0. public-tail-latency-api/README.md와 원래native manifest 참조. 예전3flow 증거는 보존하고 최신4flow findings를 별도 저장했다. 저장TC/보고/UI와 fullG04·latestwhole은후속, 공식96/0/84 유지다.

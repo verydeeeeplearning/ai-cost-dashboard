@@ -472,16 +472,55 @@ export function createEnterpriseEvidenceRoutes(deps: EnterpriseEvidenceApiDepend
         handle: async (context) => {
           const parsed = query(
             context.request,
-            z.strictObject({
-              revisionId: z.string().min(1).max(200),
-              model: z.string().min(1).max(200),
-              inputTokens: z.coerce.number().int().positive(),
-              outputTokens: z.coerce.number().int().positive(),
-            }),
+            z
+              .strictObject({
+                revisionId: z.string().min(1).max(200),
+                model: z.string().min(1).max(200),
+                inputTokens: z.coerce.number().int().positive(),
+                outputTokens: z.coerce.number().int().positive(),
+                ttftLimitValue: z
+                  .string()
+                  .max(40)
+                  .regex(/^(?:0|[1-9]\d*)(?:\.\d{1,12})?$/)
+                  .optional(),
+                ttftLimitUnit: z.enum(['s', 'ms', 'us', 'ns']).optional(),
+                itlLimitValue: z
+                  .string()
+                  .max(40)
+                  .regex(/^(?:0|[1-9]\d*)(?:\.\d{1,12})?$/)
+                  .optional(),
+                itlLimitUnit: z.enum(['s', 'ms', 'us', 'ns']).optional(),
+              })
+              .superRefine((value, issue) => {
+                const limits = [
+                  value.ttftLimitValue,
+                  value.ttftLimitUnit,
+                  value.itlLimitValue,
+                  value.itlLimitUnit,
+                ]
+                if (
+                  limits.some((field) => field !== undefined) &&
+                  limits.some((field) => field === undefined)
+                )
+                  issue.addIssue({
+                    code: 'custom',
+                    message: 'TTFT·ITL의 값과 단위를 모두 명시해야 한다.',
+                  })
+              }),
           )
+          const limits =
+            parsed.ttftLimitValue !== undefined &&
+            parsed.ttftLimitUnit !== undefined &&
+            parsed.itlLimitValue !== undefined &&
+            parsed.itlLimitUnit !== undefined
+              ? {
+                  ttft: { value: parsed.ttftLimitValue, unit: parsed.ttftLimitUnit },
+                  itl: { value: parsed.itlLimitValue, unit: parsed.itlLimitUnit },
+                }
+              : undefined
           return {
             status: 200,
-            body: await observations.execute(parsed.revisionId, parsed),
+            body: await observations.execute(parsed.revisionId, parsed, limits),
             headers: { 'Cache-Control': 'public, max-age=3600' },
           }
         },

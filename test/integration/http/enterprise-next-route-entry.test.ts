@@ -40,7 +40,8 @@ describe('실제 Next route entry와 production composition의 격리 DB 연결'
     freeze: RouteHandler,
     read: RouteHandler,
     exportCsv: RouteHandler,
-    fixedLedger: RouteHandler
+    fixedLedger: RouteHandler,
+    publicObservations: RouteHandler
   const root = `/api/organizations/${ORG_ID}/enterprise`
   const findings: Record<string, unknown>[] = []
   beforeAll(async () => {
@@ -91,6 +92,8 @@ describe('실제 Next route entry와 production composition의 격리 DB 연결'
     read = paths[2].GET
     exportCsv = paths[3].POST
     fixedLedger = paths[4].GET
+    publicObservations = (await import('@/app/api/enterprise/evidence/public-observations/route'))
+      .GET
   }, 120_000)
   afterAll(async () => {
     vi.useRealTimers()
@@ -140,6 +143,57 @@ describe('실제 Next route entry와 production composition의 격리 DB 연결'
       { params: Promise.resolve({ organizationId: ORG_ID, ...params }) },
     )
   }
+  it('public wrapper는 동일 행 p99와 한도를 전달하고 실제 단위 미확인을 유지한다', async () => {
+    const before = (await f.database.client.query('select count(*) from audit_events')).rows
+    const query =
+      'revisionId=inferencex-observed-2026-10-05&model=dsv4&inputTokens=8192&outputTokens=1024'
+    const url = 'https://example.test/api/enterprise/evidence/public-observations?'
+    const request = (suffix: string) =>
+      publicObservations(new Request(url + query + suffix), { params: Promise.resolve({}) })
+    const response = await request(
+      '&ttftLimitValue=800&ttftLimitUnit=ms&itlLimitValue=70&itlLimitUnit=ms',
+    )
+    expect(response.status).toBe(200)
+    const body = await response.json()
+    expect(body.selection).toMatchObject({ requestRows: 154, selectedRows: 64, excludedRows: 90 })
+    expect(body.fixed).toMatchObject({
+      syntheticDependency: false,
+      rights: 'unconfirmed',
+      rawBytesHash: null,
+    })
+    expect(body.tailLatency).toMatchObject({
+      engineVersion: 'goodput-tail-latency-v1',
+      scope: 'public_benchmark_configuration',
+      jointSuccessRate: null,
+      customerQualityConfirmed: false,
+    })
+    expect(body.tailLatency.rows).toHaveLength(64)
+    for (const row of body.tailLatency.rows) {
+      expect(row.evaluation.status).toBe('undetermined')
+      expect(row.evaluation.checks.ttft.measured).toBeNull()
+      expect(row.evaluation.checks.itl.measured).toBeNull()
+      expect(row.evaluation.row.rowId).toBe(row.id)
+      expect(row.fixed.normalizedHash).toBe(body.fixed.normalizedHash)
+    }
+    const ordinary = await request('')
+    expect(ordinary.status).toBe(200)
+    expect((await ordinary.json()).tailLatency).toBeUndefined()
+    expect((await request('&ttftLimitValue=800')).status).toBe(400)
+    expect(
+      (
+        await request(
+          '&ttftLimitValue=800&ttftLimitValue=900&ttftLimitUnit=ms&itlLimitValue=70&itlLimitUnit=ms',
+        )
+      ).status,
+    ).toBe(400)
+    expect((await f.database.client.query('select count(*) from audit_events')).rows).toEqual(
+      before,
+    )
+    findings.push({
+      flow: 'actual public route same-row p99/units/missing limits/no audit',
+      status: 'PASS',
+    })
+  })
   it('wrapper 미리보기→고정→같은키 재전송→고정 GET→기준 CSV를 실제 원장과 대사한다', async () => {
     const scenario = {
       ...original.record.document.scenario,
