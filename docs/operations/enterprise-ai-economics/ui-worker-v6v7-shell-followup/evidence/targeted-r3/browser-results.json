@@ -1,0 +1,273 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "test/support/enterprise-ui-v6v7-playwright.config.ts",
+      "shell-context.spec.ts",
+      "project-budget.spec.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/shell-followup/targeted-r3/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r3\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "project-budget.spec.ts",
+      "file": "project-budget.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "독립 원래 계획 예산: 취소·중복 클릭·실제 CAS/read·재방문·Enterprise 승인 별도",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1805,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:30:23.856Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e5ae1f98782b27187df-e4b50899d0a3254d7619",
+          "file": "project-budget.spec.ts",
+          "line": 4,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "shell-context.spec.ts",
+      "file": "shell-context.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shell 모바일 320/390·Escape·항목 재선택·키보드 초점·다른 경로와 뒤로가기",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2006,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:30:26.119Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6f25c0bee77833a03831-f4bf37a6fcf124374c84",
+          "file": "shell-context.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "TC header 기준 전환: 취소 무쓰기·새 경계·서버 미리보기/고정/CSV·과거 불변·재방문",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 33508,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByLabel('서버 CSV 본문', { exact: true })\nTimeout: 30000ms\n\u001b[32m- Expected substring  - 1\u001b[39m\n\u001b[31m+ Received string     + 4\u001b[39m\n\n\u001b[32m- nominal_cash\u001b[39m\n\u001b[31m+ \"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"projection\",\"dataMode\",\"syntheticDependency\",\"lineRevisionId\",\"status\",\"amount\",\"currency\",\"reasonCode\"\u001b[43m\r\u001b[49m\u001b[39m\n\u001b[31m+ \"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"cf85b198-32c7-4f3d-84ed-08772509fc48\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[43m\r\u001b[49m\u001b[39m\n\u001b[31m+ \"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"70397dc0-8b00-4abf-a7b2-feb7e910d9a1\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[43m\r\u001b[49m\u001b[39m\n\u001b[31m+\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByLabel('서버 CSV 본문', { exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('서버 CSV 본문', { exact: true })\u001b[22m\n\u001b[2m    61 × locator resolved to <textarea readonly rows=\"8\" aria-label=\"서버 CSV 본문\" class=\"screens-module__Rtglhq__form\">\"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"…</textarea>\u001b[22m\n\u001b[2m       - unexpected value \"\"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"projection\",\"dataMode\",\"syntheticDependency\",\"lineRevisionId\",\"status\",\"amount\",\"currency\",\"reasonCode\"\u001b[22m\r\n\u001b[2m\"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"cf85b198-32c7-4f3d-84ed-08772509fc48\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[22m\r\n\u001b[2m\"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"70397dc0-8b00-4abf-a7b2-feb7e910d9a1\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[22m\r\n\u001b[2m\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByLabel('서버 CSV 본문', { exact: true })\nTimeout: 30000ms\n\u001b[32m- Expected substring  - 1\u001b[39m\n\u001b[31m+ Received string     + 4\u001b[39m\n\n\u001b[32m- nominal_cash\u001b[39m\n\u001b[31m+ \"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"projection\",\"dataMode\",\"syntheticDependency\",\"lineRevisionId\",\"status\",\"amount\",\"currency\",\"reasonCode\"\u001b[43m\r\u001b[49m\u001b[39m\n\u001b[31m+ \"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"cf85b198-32c7-4f3d-84ed-08772509fc48\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[43m\r\u001b[49m\u001b[39m\n\u001b[31m+ \"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"70397dc0-8b00-4abf-a7b2-feb7e910d9a1\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[43m\r\u001b[49m\u001b[39m\n\u001b[31m+\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByLabel('서버 CSV 본문', { exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('서버 CSV 본문', { exact: true })\u001b[22m\n\u001b[2m    61 × locator resolved to <textarea readonly rows=\"8\" aria-label=\"서버 CSV 본문\" class=\"screens-module__Rtglhq__form\">\"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"…</textarea>\u001b[22m\n\u001b[2m       - unexpected value \"\"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"projection\",\"dataMode\",\"syntheticDependency\",\"lineRevisionId\",\"status\",\"amount\",\"currency\",\"reasonCode\"\u001b[22m\r\n\u001b[2m\"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"cf85b198-32c7-4f3d-84ed-08772509fc48\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[22m\r\n\u001b[2m\"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"70397dc0-8b00-4abf-a7b2-feb7e910d9a1\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[22m\r\n\u001b[2m\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:101:63",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                      "column": 63,
+                      "line": 101
+                    },
+                    "snippet": "   99 |   expect(newView.fingerprint).not.toBe(oldView.fingerprint)\n  100 |   await click(page, '서버 전체 CSV 받기')\n> 101 |   await expect(page.getByLabel('서버 CSV 본문', { exact: true })).toContainText('nominal_cash')\n      |                                                               ^\n  102 |   expect(\n  103 |     await (\n  104 |       await request.get(`${base}/tca-evaluations/${oldRun}?dataMode=demo`, { headers })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                        "column": 63,
+                        "line": 101
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByLabel('서버 CSV 본문', { exact: true })\nTimeout: 30000ms\n\u001b[32m- Expected substring  - 1\u001b[39m\n\u001b[31m+ Received string     + 4\u001b[39m\n\n\u001b[32m- nominal_cash\u001b[39m\n\u001b[31m+ \"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"projection\",\"dataMode\",\"syntheticDependency\",\"lineRevisionId\",\"status\",\"amount\",\"currency\",\"reasonCode\"\u001b[43m\r\u001b[49m\u001b[39m\n\u001b[31m+ \"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"cf85b198-32c7-4f3d-84ed-08772509fc48\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[43m\r\u001b[49m\u001b[39m\n\u001b[31m+ \"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"70397dc0-8b00-4abf-a7b2-feb7e910d9a1\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[43m\r\u001b[49m\u001b[39m\n\u001b[31m+\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByLabel('서버 CSV 본문', { exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('서버 CSV 본문', { exact: true })\u001b[22m\n\u001b[2m    61 × locator resolved to <textarea readonly rows=\"8\" aria-label=\"서버 CSV 본문\" class=\"screens-module__Rtglhq__form\">\"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"…</textarea>\u001b[22m\n\u001b[2m       - unexpected value \"\"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"projection\",\"dataMode\",\"syntheticDependency\",\"lineRevisionId\",\"status\",\"amount\",\"currency\",\"reasonCode\"\u001b[22m\r\n\u001b[2m\"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"cf85b198-32c7-4f3d-84ed-08772509fc48\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[22m\r\n\u001b[2m\"332256fb-0083-4a42-8b91-ba886e5844ac\",\"2fbda95a7acf66eff791dc4010bf1a4fadfff9d9fa89b605ca36f30e8ed93dbd\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"70397dc0-8b00-4abf-a7b2-feb7e910d9a1\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\u001b[22m\r\n\u001b[2m\"\u001b[22m\n\n\n   99 |   expect(newView.fingerprint).not.toBe(oldView.fingerprint)\n  100 |   await click(page, '서버 전체 CSV 받기')\n> 101 |   await expect(page.getByLabel('서버 CSV 본문', { exact: true })).toContainText('nominal_cash')\n      |                                                               ^\n  102 |   expect(\n  103 |     await (\n  104 |       await request.get(`${base}/tca-evaluations/${oldRun}?dataMode=demo`, { headers })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:101:63"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:30:28.134Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r3\\browser\\shell-context-TC-header-기준-84b9a-경계·서버-미리보기-고정-CSV·과거-불변·재방문\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r3\\browser\\shell-context-TC-header-기준-84b9a-경계·서버-미리보기-고정-CSV·과거-불변·재방문\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r3\\browser\\shell-context-TC-header-기준-84b9a-경계·서버-미리보기-고정-CSV·과거-불변·재방문\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                    "column": 63,
+                    "line": 101
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6f25c0bee77833a03831-aadf982948d92e35bb7e",
+          "file": "shell-context.spec.ts",
+          "line": 50,
+          "column": 5
+        },
+        {
+          "title": "서버 고정 header 문맥 320/390/768/1440/1920·문맥 포함 링크·재방문",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3952,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:31:02.554Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6f25c0bee77833a03831-5a81ea8c23031e4c4d05",
+          "file": "shell-context.spec.ts",
+          "line": 129,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T07:30:23.444Z",
+    "duration": 43602.081000000006,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

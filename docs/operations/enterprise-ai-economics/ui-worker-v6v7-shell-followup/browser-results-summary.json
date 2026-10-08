@@ -1,0 +1,404 @@
+{
+  "command": [
+    "pnpm.cmd",
+    "exec",
+    "playwright",
+    "test",
+    "--config",
+    "test/support/enterprise-ui-v6v7-playwright.config.ts"
+  ],
+  "stats": {
+    "startTime": "2026-10-08T07:33:08.232Z",
+    "duration": 213801.471,
+    "expected": 29,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "original26": {
+    "expected": 26
+  },
+  "new4": {
+    "expected": 3,
+    "unexpected": 1
+  },
+  "tests": [
+    {
+      "file": "boundaries.spec.ts",
+      "title": "V6 U01: 11 실제 화면을 다섯 viewport로 읽고 본문 넘침을 계측한다",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 29767,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "boundaries.spec.ts",
+      "title": "V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 13309,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "boundaries.spec.ts",
+      "title": "V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 1428,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "boundaries.spec.ts",
+      "title": "V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 5209,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "journeys.spec.ts",
+      "title": "J02 정확 공수 260/3→−80시간과 J13 수요·J14 계획 저장의 actual HTTP 참조",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3103,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "journeys.spec.ts",
+      "title": "J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재현",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 7780,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "journeys.spec.ts",
+      "title": "J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 과거 결과를 보존한다",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 5530,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "journeys.spec.ts",
+      "title": "J09 상품 수요·요금·한도·미확인 비용과 예상 매출의 actual 고정 개정",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2347,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "keyboard-fields.spec.ts",
+      "title": "소유 키보드·오류 복원: Goodput 음수/자릿수·작은 양수/빈 값, 상세 보기 Arrow/Home/End·재방문",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 4340,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "native-zoom.spec.ts",
+      "title": "native Chrome 200%: 전용 persistent profile에서 실제 탭 zoom과 11화면 reflow",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 9676,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "operations-policy.spec.ts",
+      "title": "운영 수요: 대기·거절·대체와 변경 한도의 실제 고정 개정, 운영 적용 구분",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 1831,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "product-conditions.spec.ts",
+      "title": "J09 상품 전체 조건: 지원·증분·품질·요금 실제 저장/복원·고정 preview·유리/불리/미확인·invalid 무쓰기",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3597,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "product-revenue.spec.ts",
+      "title": "상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 4400,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "project-budget.spec.ts",
+      "title": "독립 원래 계획 예산: 취소·중복 클릭·실제 CAS/read·재방문·Enterprise 승인 별도",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 1955,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "repair.spec.ts",
+      "title": "수리 TC: 900만×6개월·미확인1·0.001·작은 양수·큰 금액·drawer·과거 고정 보존",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 8056,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "repair.spec.ts",
+      "title": "수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 합성 계획",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 6586,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "repair.spec.ts",
+      "title": "수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 비용",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3566,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "repair.spec.ts",
+      "title": "수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인·예약·해제·재조회 보류",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 14473,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "repair.spec.ts",
+      "title": "수리 P01: A+C+S 1000만·130시간 → B+C+S 1100만·150시간과 선행 명시 포함",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 8168,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "repair.spec.ts",
+      "title": "수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 의무·과거 고정 보존",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3268,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "shell-context.spec.ts",
+      "title": "shell 모바일 320/390·Escape·항목 재선택·키보드 초점·다른 경로와 뒤로가기",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2119,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "shell-context.spec.ts",
+      "title": "TC header 기준 전환: 취소 무쓰기·새 경계·서버 미리보기/고정/CSV·과거 불변·재방문",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration": 5296,
+          "errors": [
+            {
+              "location": {
+                "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                "column": 15,
+                "line": 134
+              },
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"nominal_cash\"\u001b[39m\nReceived string:    \u001b[31m\"\\\"runId\\\",\\\"fingerprint\\\",\\\"projectionPolicyVersion\\\",\\\"projection\\\",\\\"dataMode\\\",\\\"syntheticDependency\\\",\\\"lineRevisionId\\\",\\\"status\\\",\\\"amount\\\",\\\"currency\\\",\\\"reasonCode\\\"\u001b[39m\n\u001b[31m\\\"5dc73e23-2cee-4538-9cdd-5241c37267e2\\\",\\\"91b302232332002504122c9094f7b0cb759904e7eadad191d01063583e416c83\\\",\\\"enterprise-tca-1-full\\\",\\\"full\\\",\\\"demo\\\",\\\"true\\\",\\\"d1508f33-01e8-4fc7-8884-9e71e0d84c0f\\\",\\\"unknown\\\",\\\"\\\",\\\"\\\",\\\"CASH_DATE_UNCONFIRMED\\\"\u001b[39m\n\u001b[31m\\\"5dc73e23-2cee-4538-9cdd-5241c37267e2\\\",\\\"91b302232332002504122c9094f7b0cb759904e7eadad191d01063583e416c83\\\",\\\"enterprise-tca-1-full\\\",\\\"full\\\",\\\"demo\\\",\\\"true\\\",\\\"1e40d7b7-b999-4d85-ba07-5c11c01c04b3\\\",\\\"unknown\\\",\\\"\\\",\\\"\\\",\\\"CASH_DATE_UNCONFIRMED\\\"\u001b[39m\n\u001b[31m\"\u001b[39m\n\n  132 |   await writeFile(`${output()}/cash-result.csv`, csv)\n  133 |   // Full CSV must explicitly carry the server-fixed recognition basis. Keep RED until the common exporter adds it.\n> 134 |   expect(csv).toContain('nominal_cash')\n      |               ^\n  135 | })\n  136 | test('서버 고정 header 문맥 320/390/768/1440/1920·문맥 포함 링크·재방문', async ({\n  137 |   page,\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:134:15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "shell-context.spec.ts",
+      "title": "서버 고정 header 문맥 320/390/768/1440/1920·문맥 포함 링크·재방문",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 4030,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "source-adoption.spec.ts",
+      "title": "UX09 actual TCP producer: empty·explicit mapping·preview cancel·single adoption·separate TC freeze·revisit preserve original",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 21491,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "states.spec.ts",
+      "title": "V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 4463,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "states.spec.ts",
+      "title": "EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 자동 주입하지 않는다",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 14616,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "states.spec.ts",
+      "title": "V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2905,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "states.spec.ts",
+      "title": "C10 지원 시연 계획 재방문과 EE-UX09 상품 favorable/adverse/unknown 같은 엔진",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 5076,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "tca-lineage.spec.ts",
+      "title": "TC 고정 원장 상세: 동일revision/hash의 담당·가정·수량단가·기간·세금·포함·배부, 정정 후 과거 상세 불변",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 8015,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "zz-current-rights.spec.ts",
+      "title": "J10 현재 권리·타 조직·실패·철회와 회색조 제한 상태를 실제 read로 확인한다",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3477,
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "onlyRemainingBrowserFailure": "full CSV recognitionBasis column absent; common source unchanged",
+  "originalOracleFilesByteUnchanged": [
+    "boundaries.spec.ts",
+    "journeys.spec.ts"
+  ],
+  "artifactsExclude": [
+    "native Chromium persistent profile/cache only; all actual screenshots/json/traces retained"
+  ]
+}

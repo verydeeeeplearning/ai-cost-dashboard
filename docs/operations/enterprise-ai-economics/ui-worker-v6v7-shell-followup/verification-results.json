@@ -1,0 +1,137 @@
+{
+  "scope": "synthetic actor/data; actual Chromium/Next pages + TCP production factories/UoW/migrated PGlite; not Next thin API wrapper/client customer acceptance",
+  "quality": [
+    {
+      "name": "owning-regression",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "vitest",
+        "run",
+        "test\\unit\\presentation\\enterprise\\customer-mutation.test.tsx",
+        "test\\unit\\presentation\\enterprise\\decision-baseline-notice.test.tsx",
+        "test\\unit\\presentation\\enterprise\\demo-flow.test.tsx",
+        "test\\unit\\presentation\\enterprise\\demo-review-storage.test.tsx",
+        "test\\unit\\presentation\\enterprise\\demo-screens.test.tsx",
+        "test\\unit\\presentation\\enterprise\\planning-panels.test.tsx",
+        "test\\unit\\presentation\\enterprise\\portfolio-screen.test.tsx",
+        "test\\unit\\presentation\\enterprise\\request-boundary.test.tsx",
+        "test\\unit\\presentation\\enterprise\\route-shell.test.tsx",
+        "test\\unit\\presentation\\enterprise\\server-tca-panel.test.tsx",
+        "test\\unit\\presentation\\enterprise\\ui-workspace.test.tsx",
+        "test\\unit\\application\\enterprise\\demo-economics.test.ts",
+        "test\\unit\\application\\enterprise\\demo-investment-panels.test.ts",
+        "test\\unit\\application\\enterprise\\demo-observations.test.ts",
+        "test\\unit\\application\\enterprise\\demo-planning.test.ts",
+        "test\\unit\\application\\enterprise\\demo-portfolio.test.ts",
+        "test\\unit\\application\\enterprise\\demo-tc-detail.test.ts",
+        "test\\unit\\infrastructure\\enterprise\\browser-demo-planning-repository.test.ts",
+        "test\\unit\\infrastructure\\enterprise\\browser-demo-review-repository.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-decision-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-tca-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-observation-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts",
+        "--maxWorkers=2"
+      ],
+      "exitCode": 0,
+      "seconds": 52.84493851661682
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm.cmd",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 63.940709590911865
+    },
+    {
+      "name": "lint-arch",
+      "command": [
+        "pnpm.cmd",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "seconds": 17.680342197418213
+    },
+    {
+      "name": "owning-lint",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "eslint",
+        "--max-warnings",
+        "0",
+        "src/app/enterprise/server/server-decision-panel.tsx",
+        "src/app/enterprise/server/server-investment-panel.tsx",
+        "src/app/enterprise/server/server-ledger-tca-panel.tsx",
+        "src/app/enterprise/server/server-operations-panel.tsx",
+        "src/app/enterprise/server/server-product-panel.tsx",
+        "src/application/enterprise/dtos/ui-editing.ts",
+        "src/presentation/enterprise/enterprise-shell.tsx",
+        "src/presentation/enterprise/server-tca-panel.tsx",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "src/app/enterprise/server/server-workspace-shell-context.ts",
+        "src/app/enterprise/server/server-project-budget-panel.tsx",
+        "src/infrastructure/api-client/enterprise-project-budget-api-client.ts",
+        "test/e2e/enterprise-ui-v6v7/shell-context.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/project-budget.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 39.520503520965576
+    },
+    {
+      "name": "owning-format",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--check",
+        "src/app/enterprise/server/server-decision-panel.tsx",
+        "src/app/enterprise/server/server-investment-panel.tsx",
+        "src/app/enterprise/server/server-ledger-tca-panel.tsx",
+        "src/app/enterprise/server/server-operations-panel.tsx",
+        "src/app/enterprise/server/server-product-panel.tsx",
+        "src/application/enterprise/dtos/ui-editing.ts",
+        "src/presentation/enterprise/enterprise-shell.module.css",
+        "src/presentation/enterprise/enterprise-shell.tsx",
+        "src/presentation/enterprise/server-tca-panel.tsx",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "src/app/enterprise/server/server-workspace-shell-context.ts",
+        "src/app/enterprise/server/server-project-budget-panel.tsx",
+        "src/infrastructure/api-client/enterprise-project-budget-api-client.ts",
+        "test/e2e/enterprise-ui-v6v7/shell-context.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/project-budget.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 1.1846487522125244
+    }
+  ],
+  "fullLint": "UNRUN this turn; previous109warnings0errors retained in previous report",
+  "fullFormat": "UNRUN this turn; previous1811issues FAIL retained, owningFormatPASS does not mean globalFormatPASS",
+  "ownPort": 3192,
+  "listenerCountAfterNormalShutdown": 0,
+  "databasePreserved": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\.data\\ui-v6v7\\e732bdce-27e7-492c-9697-e741c6f6afe0",
+  "tsconfigAutoDriftRestoredToOriginalBlob": true,
+  "commonApiDbAuthSqlRootModified": false,
+  "shellOwnershipException": [
+    "src/presentation/enterprise/enterprise-shell.tsx",
+    "src/presentation/enterprise/enterprise-shell.module.css"
+  ],
+  "patches": [
+    {
+      "path": "common-root-consumer.patch",
+      "applyCheckExitCode": 0,
+      "output": "",
+      "applied": false
+    },
+    {
+      "path": "common-tca-csv-basis.patch",
+      "applyCheckExitCode": 0,
+      "output": "",
+      "applied": false
+    }
+  ],
+  "actualCustomerAuthOperationalDbModelCallsOutboundPushMergeDeploy": "UNRUN / user excluded",
+  "durableTcaExportResend": "UNRUN; idempotencyExempt contract unchanged"
+}

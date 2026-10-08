@@ -1,0 +1,353 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "test/support/enterprise-ui-v6v7-playwright.config.ts",
+      "shell-context.spec.ts",
+      "project-budget.spec.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/shell-followup/targeted-r1/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r1\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "project-budget.spec.ts",
+      "file": "project-budget.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "독립 원래 계획 예산: 취소·중복 클릭·실제 CAS/read·재방문·Enterprise 승인 별도",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:24:50.303Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e5ae1f98782b27187df-e4b50899d0a3254d7619",
+          "file": "project-budget.spec.ts",
+          "line": 4,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "shell-context.spec.ts",
+      "file": "shell-context.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shell 모바일 320/390·Escape·항목 재선택·키보드 초점·다른 경로와 뒤로가기",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 31791,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \u001b[32m\"전사 현황\"\u001b[39m\nReceived: \u001b[31m\"업무·검토 요약\"\u001b[39m\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { level: 1 })\u001b[22m\n\u001b[2m    63 × locator resolved to <h1>업무·검토 요약</h1>\u001b[22m\n\u001b[2m       - unexpected value \"업무·검토 요약\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \u001b[32m\"전사 현황\"\u001b[39m\nReceived: \u001b[31m\"업무·검토 요약\"\u001b[39m\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { level: 1 })\u001b[22m\n\u001b[2m    63 × locator resolved to <h1>업무·검토 요약</h1>\u001b[22m\n\u001b[2m       - unexpected value \"업무·검토 요약\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:34:59",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                      "column": 59,
+                      "line": 34
+                    },
+                    "snippet": "  32 |     await expect(nav).toBeHidden()\n  33 |     await page.goBack()\n> 34 |     await expect(page.getByRole('heading', { level: 1 })).toHaveText('전사 현황')\n     |                                                           ^\n  35 |     await expect(nav).toBeHidden()\n  36 |     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)\n  37 |     expect(overflow).toBe(false)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                        "column": 59,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \u001b[32m\"전사 현황\"\u001b[39m\nReceived: \u001b[31m\"업무·검토 요약\"\u001b[39m\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { level: 1 })\u001b[22m\n\u001b[2m    63 × locator resolved to <h1>업무·검토 요약</h1>\u001b[22m\n\u001b[2m       - unexpected value \"업무·검토 요약\"\u001b[22m\n\n\n  32 |     await expect(nav).toBeHidden()\n  33 |     await page.goBack()\n> 34 |     await expect(page.getByRole('heading', { level: 1 })).toHaveText('전사 현황')\n     |                                                           ^\n  35 |     await expect(nav).toBeHidden()\n  36 |     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)\n  37 |     expect(overflow).toBe(false)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:34:59"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:25:00.455Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r1\\browser\\shell-context-shell-모바일-32-f872c-e·항목-재선택·키보드-초점·다른-경로와-뒤로가기\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r1\\browser\\shell-context-shell-모바일-32-f872c-e·항목-재선택·키보드-초점·다른-경로와-뒤로가기\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r1\\browser\\shell-context-shell-모바일-32-f872c-e·항목-재선택·키보드-초점·다른-경로와-뒤로가기\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                    "column": 59,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6f25c0bee77833a03831-f4bf37a6fcf124374c84",
+          "file": "shell-context.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "TC header 기준 전환: 취소 무쓰기·새 경계·서버 미리보기/고정/CSV·과거 불변·재방문",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 34493,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('금액 기준', { exact: true })\nExpected: focused\nReceived: inactive\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByLabel('금액 기준', { exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('금액 기준', { exact: true })\u001b[22m\n\u001b[2m    63 × locator resolved to <select aria-label=\"금액 기준\" aria-describedby=\"enterprise-basis-state\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('금액 기준', { exact: true })\nExpected: focused\nReceived: inactive\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByLabel('금액 기준', { exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('금액 기준', { exact: true })\u001b[22m\n\u001b[2m    63 × locator resolved to <select aria-label=\"금액 기준\" aria-describedby=\"enterprise-basis-state\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:72:23",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                      "column": 23,
+                      "line": 72
+                    },
+                    "snippet": "  70 |   await basis.selectOption('nominal_cash')\n  71 |   await page.keyboard.press('Escape')\n> 72 |   await expect(basis).toBeFocused()\n     |                       ^\n  73 |   await expect(basis).toHaveValue('period_cost')\n  74 |   expect((await (await request.get('/__ui-fixture/stats', { headers })).json()).counts).toEqual(\n  75 |     before.counts,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                        "column": 23,
+                        "line": 72
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('금액 기준', { exact: true })\nExpected: focused\nReceived: inactive\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByLabel('금액 기준', { exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('금액 기준', { exact: true })\u001b[22m\n\u001b[2m    63 × locator resolved to <select aria-label=\"금액 기준\" aria-describedby=\"enterprise-basis-state\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  70 |   await basis.selectOption('nominal_cash')\n  71 |   await page.keyboard.press('Escape')\n> 72 |   await expect(basis).toBeFocused()\n     |                       ^\n  73 |   await expect(basis).toHaveValue('period_cost')\n  74 |   expect((await (await request.get('/__ui-fixture/stats', { headers })).json()).counts).toEqual(\n  75 |     before.counts,\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:72:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:25:33.310Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r1\\browser\\shell-context-TC-header-기준-84b9a-경계·서버-미리보기-고정-CSV·과거-불변·재방문\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r1\\browser\\shell-context-TC-header-기준-84b9a-경계·서버-미리보기-고정-CSV·과거-불변·재방문\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r1\\browser\\shell-context-TC-header-기준-84b9a-경계·서버-미리보기-고정-CSV·과거-불변·재방문\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                    "column": 23,
+                    "line": 72
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6f25c0bee77833a03831-aadf982948d92e35bb7e",
+          "file": "shell-context.spec.ts",
+          "line": 50,
+          "column": 5
+        },
+        {
+          "title": "서버 고정 header 문맥 320/390/768/1440/1920·문맥 포함 링크·재방문",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4065,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"00000000-0000-4000-8000-000000000201\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"00000000-0000-4000-8000-000000000201\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:152:66",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                      "column": 66,
+                      "line": 152
+                    },
+                    "snippet": "  150 |   }\n  151 |   await page.getByRole('link', { name: '대안·비용', exact: true }).click()\n> 152 |   expect(new URL(page.url()).searchParams.get('organizationId')).toBe(b.scenario.tca.organizationId)\n      |                                                                  ^\n  153 |   expect(new URL(page.url()).searchParams.get('baselineAlternativeRevisionId')).toBe(\n  154 |     b.decision.revision.baselineAlternativeRevisionId,\n  155 |   )"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                        "column": 66,
+                        "line": 152
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"00000000-0000-4000-8000-000000000201\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  150 |   }\n  151 |   await page.getByRole('link', { name: '대안·비용', exact: true }).click()\n> 152 |   expect(new URL(page.url()).searchParams.get('organizationId')).toBe(b.scenario.tca.organizationId)\n      |                                                                  ^\n  153 |   expect(new URL(page.url()).searchParams.get('baselineAlternativeRevisionId')).toBe(\n  154 |     b.decision.revision.baselineAlternativeRevisionId,\n  155 |   )\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:152:66"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:26:09.147Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r1\\browser\\shell-context-서버-고정-header-c012e--768-1440-1920·문맥-포함-링크·재방문\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r1\\browser\\shell-context-서버-고정-header-c012e--768-1440-1920·문맥-포함-링크·재방문\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-r1\\browser\\shell-context-서버-고정-header-c012e--768-1440-1920·문맥-포함-링크·재방문\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                    "column": 66,
+                    "line": 152
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6f25c0bee77833a03831-5a81ea8c23031e4c4d05",
+          "file": "shell-context.spec.ts",
+          "line": 129,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T07:24:49.755Z",
+    "duration": 84251.462,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

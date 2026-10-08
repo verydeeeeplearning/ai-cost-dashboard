@@ -1,0 +1,372 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "test/support/enterprise-ui-v6v7-playwright.config.ts",
+      "shell-context.spec.ts",
+      "project-budget.spec.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/shell-followup/targeted-red/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "project-budget.spec.ts",
+      "file": "project-budget.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "독립 원래 계획 예산: 취소·중복 클릭·실제 CAS/read·재방문·Enterprise 승인 별도",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1306,
+                  "error": {
+                    "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/bootstrap\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+                    "stack": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/bootstrap\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\project-budget.spec.ts:8:34",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\project-budget.spec.ts",
+                      "column": 34,
+                      "line": 8
+                    },
+                    "snippet": "   6 |   request,\n   7 | }) => {\n>  8 |   const b = await (await request.get('/__ui-fixture/bootstrap')).json(),\n     |                                  ^\n   9 |     source = await (await request.get('/__ui-fixture/legacy-seed')).json()\n  10 |   await page.goto('/enterprise/synthetic-server/screens/portfolio')\n  11 |   const panel = page.getByRole('region', { name: '독립 프로젝트 예산 기준선', exact: true })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\project-budget.spec.ts",
+                        "column": 34,
+                        "line": 8
+                      },
+                      "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/bootstrap\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n\n   6 |   request,\n   7 | }) => {\n>  8 |   const b = await (await request.get('/__ui-fixture/bootstrap')).json(),\n     |                                  ^\n   9 |     source = await (await request.get('/__ui-fixture/legacy-seed')).json()\n  10 |   await page.goto('/enterprise/synthetic-server/screens/portfolio')\n  11 |   const panel = page.getByRole('region', { name: '독립 프로젝트 예산 기준선', exact: true })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\project-budget.spec.ts:8:34"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:23:07.201Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\project-budget-독립-원래-계획-예산-ab14e-S-read·재방문·Enterprise-승인-별도\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\project-budget-독립-원래-계획-예산-ab14e-S-read·재방문·Enterprise-승인-별도\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\project-budget-독립-원래-계획-예산-ab14e-S-read·재방문·Enterprise-승인-별도\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\project-budget.spec.ts",
+                    "column": 34,
+                    "line": 8
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0e5ae1f98782b27187df-e4b50899d0a3254d7619",
+          "file": "project-budget.spec.ts",
+          "line": 4,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "shell-context.spec.ts",
+      "file": "shell-context.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shell 모바일 320/390·Escape·항목 재선택·키보드 초점·다른 경로와 뒤로가기",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4,
+                  "error": {
+                    "message": "Error: browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp --remote-debugging-pipe --no-startup-window\n<launched> pid=2872\n[pid=2872][err] [2872:74860:1008/162311.067:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache: 디스크 공간이 부족합니다. (0x70)\n[pid=2872][err] [2872:74860:1008/162311.068:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 디스크 공간이 부족합니다. (0x70)\n[pid=2872][err] [2872:74648:1008/162311.100:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -8 sql::Database is not opened.\nCall log:\n\u001b[2m  - <launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=2872\u001b[22m\n\u001b[2m  - [pid=2872][err] [2872:74860:1008/162311.067:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache: 디스크 공간이 부족합니다. (0x70)\u001b[22m\n\u001b[2m  - [pid=2872][err] [2872:74860:1008/162311.068:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 디스크 공간이 부족합니다. (0x70)\u001b[22m\n\u001b[2m  - [pid=2872][err] [2872:74648:1008/162311.100:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -8 sql::Database is not opened.\u001b[22m\n\u001b[2m  - [pid=2872] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=2872] <kill>\u001b[22m\n\u001b[2m  - [pid=2872] <will force kill>\u001b[22m\n\u001b[2m  - [pid=2872] taskkill stderr: ����: ���μ��� \"2872\"��(��) ã�� �� �����ϴ�.\u001b[22m\n\u001b[2m  - [pid=2872] <process did exit: exitCode=0, signal=null>\u001b[22m\n\u001b[2m  - [pid=2872] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=2872] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=2872] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp --remote-debugging-pipe --no-startup-window\n<launched> pid=2872\n[pid=2872][err] [2872:74860:1008/162311.067:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache: 디스크 공간이 부족합니다. (0x70)\n[pid=2872][err] [2872:74860:1008/162311.068:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 디스크 공간이 부족합니다. (0x70)\n[pid=2872][err] [2872:74648:1008/162311.100:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -8 sql::Database is not opened.\nCall log:\n\u001b[2m  - <launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=2872\u001b[22m\n\u001b[2m  - [pid=2872][err] [2872:74860:1008/162311.067:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache: 디스크 공간이 부족합니다. (0x70)\u001b[22m\n\u001b[2m  - [pid=2872][err] [2872:74860:1008/162311.068:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 디스크 공간이 부족합니다. (0x70)\u001b[22m\n\u001b[2m  - [pid=2872][err] [2872:74648:1008/162311.100:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -8 sql::Database is not opened.\u001b[22m\n\u001b[2m  - [pid=2872] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=2872] <kill>\u001b[22m\n\u001b[2m  - [pid=2872] <will force kill>\u001b[22m\n\u001b[2m  - [pid=2872] taskkill stderr: ����: ���μ��� \"2872\"��(��) ã�� �� �����ϴ�.\u001b[22m\n\u001b[2m  - [pid=2872] <process did exit: exitCode=0, signal=null>\u001b[22m\n\u001b[2m  - [pid=2872] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=2872] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=2872] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp --remote-debugging-pipe --no-startup-window\n<launched> pid=2872\n[pid=2872][err] [2872:74860:1008/162311.067:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache: 디스크 공간이 부족합니다. (0x70)\n[pid=2872][err] [2872:74860:1008/162311.068:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 디스크 공간이 부족합니다. (0x70)\n[pid=2872][err] [2872:74648:1008/162311.100:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -8 sql::Database is not opened.\nCall log:\n\u001b[2m  - <launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=2872\u001b[22m\n\u001b[2m  - [pid=2872][err] [2872:74860:1008/162311.067:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache: 디스크 공간이 부족합니다. (0x70)\u001b[22m\n\u001b[2m  - [pid=2872][err] [2872:74860:1008/162311.068:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-WItFMp\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 디스크 공간이 부족합니다. (0x70)\u001b[22m\n\u001b[2m  - [pid=2872][err] [2872:74648:1008/162311.100:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -8 sql::Database is not opened.\u001b[22m\n\u001b[2m  - [pid=2872] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=2872] <kill>\u001b[22m\n\u001b[2m  - [pid=2872] <will force kill>\u001b[22m\n\u001b[2m  - [pid=2872] taskkill stderr: ����: ���μ��� \"2872\"��(��) ã�� �� �����ϴ�.\u001b[22m\n\u001b[2m  - [pid=2872] <process did exit: exitCode=0, signal=null>\u001b[22m\n\u001b[2m  - [pid=2872] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=2872] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=2872] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:23:10.761Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\shell-context-shell-모바일-32-f872c-e·항목-재선택·키보드-초점·다른-경로와-뒤로가기\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\shell-context-shell-모바일-32-f872c-e·항목-재선택·키보드-초점·다른-경로와-뒤로가기\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6f25c0bee77833a03831-f4bf37a6fcf124374c84",
+          "file": "shell-context.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "TC header 기준 전환: 취소 무쓰기·새 경계·서버 미리보기/고정/CSV·과거 불변·재방문",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 639,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\", waiting until \"load\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:54:14",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                      "column": 14,
+                      "line": 54
+                    },
+                    "snippet": "  52 |   request,\n  53 | }) => {\n> 54 |   await page.goto(`${root}/economics`)\n     |              ^\n  55 |   await laborUnknown(page)\n  56 |   await click(page, '서버 TC 고정 저장')\n  57 |   await click(page, '고정 저장 확인')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                        "column": 14,
+                        "line": 54
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\", waiting until \"load\"\u001b[22m\n\n\n  52 |   request,\n  53 | }) => {\n> 54 |   await page.goto(`${root}/economics`)\n     |              ^\n  55 |   await laborUnknown(page)\n  56 |   await click(page, '서버 TC 고정 저장')\n  57 |   await click(page, '고정 저장 확인')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:54:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:23:12.834Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\shell-context-TC-header-기준-84b9a-경계·서버-미리보기-고정-CSV·과거-불변·재방문\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\shell-context-TC-header-기준-84b9a-경계·서버-미리보기-고정-CSV·과거-불변·재방문\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\shell-context-TC-header-기준-84b9a-경계·서버-미리보기-고정-CSV·과거-불변·재방문\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                    "column": 14,
+                    "line": 54
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6f25c0bee77833a03831-aadf982948d92e35bb7e",
+          "file": "shell-context.spec.ts",
+          "line": 50,
+          "column": 5
+        },
+        {
+          "title": "서버 고정 header 문맥 320/390/768/1440/1920·문맥 포함 링크·재방문",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 572,
+                  "error": {
+                    "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/bootstrap\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+                    "stack": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/bootstrap\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:133:34",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                      "column": 34,
+                      "line": 133
+                    },
+                    "snippet": "  131 |   request,\n  132 | }) => {\n> 133 |   const b = await (await request.get('/__ui-fixture/bootstrap')).json(),\n      |                                  ^\n  134 |     proof = []\n  135 |   for (const width of [320, 390, 768, 1440, 1920]) {\n  136 |     await page.setViewportSize({ width, height: 1080 })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                        "column": 34,
+                        "line": 133
+                      },
+                      "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/bootstrap\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n\n  131 |   request,\n  132 | }) => {\n> 133 |   const b = await (await request.get('/__ui-fixture/bootstrap')).json(),\n      |                                  ^\n  134 |     proof = []\n  135 |   for (const width of [320, 390, 768, 1440, 1920]) {\n  136 |     await page.setViewportSize({ width, height: 1080 })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:133:34"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T07:23:14.641Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\shell-context-서버-고정-header-c012e--768-1440-1920·문맥-포함-링크·재방문\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\shell-context-서버-고정-header-c012e--768-1440-1920·문맥-포함-링크·재방문\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\shell-followup\\targeted-red\\browser\\shell-context-서버-고정-header-c012e--768-1440-1920·문맥-포함-링크·재방문\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                    "column": 34,
+                    "line": 133
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6f25c0bee77833a03831-5a81ea8c23031e4c4d05",
+          "file": "shell-context.spec.ts",
+          "line": 129,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T07:23:06.300Z",
+    "duration": 9486.437,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

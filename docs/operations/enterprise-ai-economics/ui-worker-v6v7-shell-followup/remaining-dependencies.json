@@ -1,0 +1,190 @@
+{
+  "commonReadOnlyHead": "0663f72961105634c8f7bb8d69a81ceb1adaeade",
+  "entries": [
+    {
+      "ids": [
+        "UX02",
+        "EE-UX-11",
+        "U03"
+      ],
+      "owner": "UI; two shell files reserved and implemented",
+      "kind": "product repair; ownership dependency",
+      "files": [
+        "src/presentation/enterprise/enterprise-shell.tsx:114 EnterpriseShell() / mobileOpen:141 / toggle:172",
+        "src/presentation/enterprise/enterprise-shell.module.css:275 <=700 / :381 <=1023"
+      ],
+      "current": "Original mobile Escape/current reselect focus oracle PASS; additional320/390 hidden/menu/back behavior PASS.",
+      "needed": "Resolved within owning source26a63eb0; no pending shell permission."
+    },
+    {
+      "ids": [
+        "UX08",
+        "EE-UX-01",
+        "EE-UX-04",
+        "EE-UX-08"
+      ],
+      "owner": "integration",
+      "kind": "common context/basis contract",
+      "files": [
+        "src/app/enterprise/server-workspace-client.tsx:66 ServerWorkspaceClient() / periodLabel:101 / navHrefs:105",
+        "src/application/enterprise/dtos/screen-context.ts:4 EnterpriseScreenContextDto",
+        "src/presentation/enterprise/enterprise-shell.tsx:245 basis selector"
+      ],
+      "current": "Shell typed context port+own8screen consumers and TC boundary switching implemented. common root context/secondary navigation/activeArea consumption pending; full CSV recognitionBasis column absent.",
+      "needed": "Apply/review common-root-consumer.patch and common-tca-csv-basis.patch with integration-owned validation. Other multi-object contexts/basis projections remain incomplete."
+    },
+    {
+      "ids": [
+        "J06",
+        "EE-UX-03"
+      ],
+      "owner": "integration",
+      "kind": "independent approval/current read contract",
+      "files": [
+        "src/infrastructure/http/routes/enterprise-investments-api.ts:850 portfolioAuthorize / :878 portfolioBudget",
+        "src/application/enterprise/use-cases/investments.ts:712 authorize() / :788 budget()",
+        "src/app/enterprise/server/server-investment-workflows-panel.tsx:37 ServerInvestmentWorkflowsPanel()"
+      ],
+      "current": "Legacy project BudgetBaseline actual F1/F2 exists and owning independent approve/read consumes it; cancel/doubleclick/CAS/revisit PASS. Enterprise authorize/reserve remain independent; current authorization/budget/mapping reads pending.",
+      "needed": "Do not add fictitious BudgetBaseline API. Connect fixed approved project baseline to correct enterprise period/basis mapping, plus current investment authorization/budget typed reads."
+    },
+    {
+      "ids": [
+        "UX07",
+        "EE-UX-06"
+      ],
+      "owner": "UI known-ledger done; integration unknown-entity projection",
+      "kind": "source trace contract partly completed",
+      "files": [
+        "src/presentation/enterprise/tca-result-detail.tsx:TcaResultDetail()",
+        "src/app/enterprise/server/server-ledger-tca-panel.tsx:readFixedDetails()",
+        "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx:readFixedDetails()",
+        "src/application/tca/documents.ts:32 costLineRevisions"
+      ],
+      "current": "Known entity uses existing TcaLedger GET exact historical revision, ledger/boundary/line hashes; owner,assumptions,quantity/rate,tax,inclusion,allocation,sourceProjection displayed. Correction preserves old owner; member removal hides detail; ledger/boundary/line mismatch transport fixtures hide detailed fields.",
+      "needed": "No new detailed DTO for known ledger IDs. For arbitrary historical TC with unknown entity ID, current Result3 manifest exposes revision/hash only: supply authorized ledgerId lookup/projection without leaking restricted document/source. Other derived amount lineage remains incomplete."
+    },
+    {
+      "ids": [
+        "J07"
+      ],
+      "owner": "integration billing-cost contract; owning mock revenue completed",
+      "kind": "distinct data contracts",
+      "files": [
+        "src/domain/enterprise/measurement-dataset.ts:29 MeasurementKind",
+        "src/infrastructure/http/routes/enterprise-observations-api.ts:427 revenuePreview / :505 revenueConfirm",
+        "src/application/enterprise/use-cases/observations.ts:previewRevenue()/confirmRevenue()",
+        "src/infrastructure/api-client/enterprise-revenue-api-client.ts"
+      ],
+      "current": "MeasurementKind = outcome/quality/labor; separate revenue-imports already available and now consumed. Mock revenue uses assumed + syntheticDependency true; observedRevenue remains null. This is revenue data, not billed usage/cost.",
+      "needed": "Typed billed usage/cost source preview/validate/confirm/replace/parser lineage and full-budget/partial-billing cost comparison for original J07. Do not add fictitious billing union or substitute revenue for billed cost."
+    },
+    {
+      "ids": [
+        "EE-UX-09",
+        "J09 report extension"
+      ],
+      "owner": "integration",
+      "kind": "commercial fixed report/CSV contract",
+      "files": [
+        "src/application/enterprise/dtos/enterprise-reviews.ts:29 ENTERPRISE_REVIEW_REPORT_KINDS",
+        "src/application/enterprise/use-cases/observations.ts:811 commercialPreview()",
+        "src/app/enterprise/server/server-product-panel.tsx",
+        "src/app/enterprise/server/server-product-revenue-panel.tsx"
+      ],
+      "current": "Product all fields save/revisit + favorable/adverse/unknown and fixed preview done. Mock revenue import/confirm/replace complete. Review report kinds are portfolio/decision/tca/economic; commercial absent.",
+      "needed": "Same fixed commercial plan + optional revenue revision + recognition basis projection for detail/report/CSV, with synthetic flag and observed revenue separation. J09 original S11 field oracle is separate from EE-UX-09 all report/CSV acceptance."
+    },
+    {
+      "ids": [
+        "UX09",
+        "EE-VERIFY-01"
+      ],
+      "owner": "integration",
+      "kind": "actual Next wrapper composition test seam",
+      "files": [
+        "src/infrastructure/http/routes/enterprise-composition.ts:59 enterpriseDependencies() / enterpriseLegacyPlanRoute()",
+        "src/infrastructure/config/server-container.ts:getServerContainer()"
+      ],
+      "current": "Actual Next page + localhost TCP production factory/UoW/PGlite browser done; thin Next wrappers use global pg/Clerk container without approved synthetic actor/PGlite injection entry.",
+      "needed": "Integration-owned authorized local synthetic dependency seam/checkpoint to run thin Next API wrapper, not customer credentials or production DB. Wrapper stays UNRUN."
+    },
+    {
+      "ids": [
+        "EE-UX-14"
+      ],
+      "owner": "integration/current delivery scope",
+      "kind": "actual operational evidence reader",
+      "files": [
+        "src/infrastructure/http/routes/enterprise-operations-api.ts",
+        "src/application/enterprise/use-cases/enterprise-operations.ts",
+        "src/domain/enterprise/operating-revisions.ts"
+      ],
+      "current": "UI synthetic planned/assignment/executed/observed fields and fixed refs available; actualExecutionReader null and actual writes rejected.",
+      "needed": "ActualExecutionReader and real source evidence chain only when scope authorizes; synthetic stage remains synthetic. Do not claim actual execution/observed result."
+    },
+    {
+      "ids": [
+        "C10",
+        "U02",
+        "U03",
+        "UX04",
+        "UX14",
+        "EE-UX-11",
+        "EE-UX-12"
+      ],
+      "owner": "UI owning tests/remaining implementations plus listed common dependencies",
+      "kind": "owning evidence gaps; not credential/native tool blockers",
+      "files": [
+        "src/presentation/enterprise/server-command-recovery.tsx:ServerCommandRecovery()/serverErrorState()",
+        "src/presentation/enterprise/screen-primitives.tsx:ScreenTabs()",
+        "src/presentation/enterprise/server-tca-panel.tsx:ServerTcaPanel()",
+        "src/presentation/enterprise/actuals-screen.tsx:ActualsScreen()"
+      ],
+      "current": "Product/Goodput negative/nondecimal/max length last-valid/focus/no-write + detail Arrow/Home/End/revisit now PASS. Native Chrome 200% 11 screens is actual PASS. Five state comparison/full keyboard surfaces/all error field guards/all recovery states not wholly proved.",
+      "needed": "Remain FAIL/UNRUN per exact original acceptance; use synthetic fixture states under delivery scope rather than treating absent real customer data or native tooling as blockers. Source collector raw/parser recovery and all screen combinations still need evidence."
+    },
+    {
+      "ids": [
+        "J08"
+      ],
+      "owner": "integration + UI mock clone; customer hold explicit",
+      "kind": "delivery boundary",
+      "files": [
+        "docs/plans/enterprise-ai-economics/05-current-delivery-scope.md",
+        "src/app/enterprise/server-workspace-client.tsx"
+      ],
+      "current": "Real customer connection paused by user. Normal customer page does not inject demo amounts. Synthetic clone new IDs/mode/source full path still UNRUN.",
+      "needed": "Complete mock clone contract/fixture without real customer auth; real customer activation only upon resumed delivery scope."
+    },
+    {
+      "ids": [
+        "R1",
+        "EE-FLOW-02"
+      ],
+      "owner": "integration readiness consumer contract",
+      "kind": "own checkout checkpoint dependency",
+      "files": [
+        "src/presentation/enterprise/decision-baseline-notice.tsx",
+        "src/infrastructure/http/routes/enterprise-decisions-api.ts:parent readiness/prepare strict API contract; consumer checkpoint pending"
+      ],
+      "current": "Owning nullable baseline notice units prove draft retained/freeze blocked. Latest parent readiness/prepare API consumer not executed in own checkpoint.",
+      "needed": "Exact readiness/prepare typed checkpoint/consumer connection; no fake baseline ID."
+    },
+    {
+      "ids": [
+        "S03 initial edit race"
+      ],
+      "owner": "integration common service initial load",
+      "kind": "common initial read/edit sequencing",
+      "files": [
+        "src/app/enterprise/server-workspace-client.tsx",
+        "src/app/enterprise/server/server-service-panel.tsx"
+      ],
+      "current": "Long Korean name and zoom checked after initial server read ACK; that wait does not repair early read/edit race.",
+      "needed": "Reserve owning consumer after common service read contract or integrate initial-load edit guard; keep existing command/CAS."
+    }
+  ],
+  "ownership": "No shell/common API/auth/DB/schema/root edits in this followup",
+  "parentContracts": "contracts.md; both proposals git apply --check PASS on own checkpoint; unapplied"
+}
