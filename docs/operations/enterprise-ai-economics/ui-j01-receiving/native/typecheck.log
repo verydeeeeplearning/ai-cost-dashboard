@@ -1,0 +1,10 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts(81,39): error TS2345: Argument of type '{ preparation: { internalValues: { acceptedOutcomes: string; }; id: string; revisionId: string; dataMode: "customer"; status: "connection_deferred"; customerConnection: "CUSTOMER-01~03"; ... 4 more ...; syntheticDependency: false; }; ... 4 more ...; commandKey: string; }' is not assignable to parameter of type 'CustomerReviewPreparationRecord'.
+  The types of 'preparation.internalValues' are incompatible between these types.
+    Type '{ acceptedOutcomes: string; }' is not assignable to type 'Readonly<Record<string, never>>'.
+      Property 'acceptedOutcomes' is incompatible with index signature.
+        Type 'string' is not assignable to type 'never'.
+?덭LIFECYCLE??Command failed with exit code 2.

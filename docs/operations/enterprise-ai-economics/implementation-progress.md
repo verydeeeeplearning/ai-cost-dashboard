@@ -426,3 +426,8 @@ Worker 실제 생성 타입 TS2344 9개를 공통 NextRouteHandler 경계로 수
 ### 2026-10-08 공통 UoW의 전체 callback 제한 재시도
 
 공통 DrizzleEnterpriseUnitOfWork read/write/run에 DB40001·40P01 최대3회 whole callback retry를 추가했다. 전용 nativePG16.15/5593/acdb_common_retry/정식0000~0044(153tables)에서 기존RED3PASS5FAIL→동일8PASS, 기존UoW/멱등/Next/J08 관련7파일35PASS다. 실제PID98/99 membership회수40001 후 fresh404와 업무·head·감사0건을 확인했으며 fault injection/deadlock 미실현 사례는 분리했다. scopedlint0/format/arch1666·8601PASS, whole type는 UI소유TS2345로BLOCKED다. 자신의 정확containerID만 정상종료하고 데이터보존했다. 별도UoW는 자동포함하지 않는다. common-transaction-retry/README.md 참조. J08 최신실제Next webpack51sPASS/typeBLOCKED 원문은 customer-review-production/next-build-followup, 원본J01와fresh Gitbytes차이는 j01-receiving-report-comparison에 별도기록했다. 부분자료 교체 appleaf범위는 material-replacement-leaf-contract.md로parent에게 전달했다. 전체55/180·billing production·최신whole는 미완료, 공식96/0/84 자동승격없음.
+
+
+### 2026-10-08 J01 공개 두 후보 UI의 소유 leaf 수신
+
+c487d8bb/787ebf1a를a878d07e/043ad236으로반영했고 source/report84Gitbytes 및 worker70artifact/59native SHA를대사했다. compiledNext Chromium1PASS/owning28파일121PASS는workerbaseline증거로보존한다. 최신root새client6시험과기존TCclient회귀결과는ui-j01-receiving에별도기록했다. typecheck는동일UI소유preparationTS2345로BLOCKED이며parent가담당에게수정배정했다. 해당교정없는J01leaf로최신wholePASS를주장하지않는다. J08초기2f795292/공통native재시도15032ae9의증거유지, 전체55/180·J08부분교체·billingproduction·최신whole미완료와공식96/0/84유지.

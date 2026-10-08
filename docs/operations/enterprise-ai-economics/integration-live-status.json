@@ -392,7 +392,7 @@
     "followupIntegration": "b98d7dc",
     "followupNative": "worker36criteria20PASS15PARTIAL1UNRUN;57 artifact entries checked separately"
   },
-  "integrationHead": "2f79529243005171a883ac27aaf1bcbb42c272ff + root common retry checkpoint; commit follows",
+  "integrationHead": "043ad236 + root UI J01 receipt checkpoint; commit follows",
   "nextWorkerContract": "docs/operations/enterprise-ai-economics/integration-next-worker-contract.md",
   "decisionSourceRightsRepair": {
     "state": "local_scope_pass",
@@ -453,16 +453,8 @@
     "commonOwnership": "integration; parent assigns independent UI panel/client/tests"
   },
   "uiV6V7Followup": {
-    "sources": [
-      "7419e477",
-      "1f907a5c",
-      "c7761a26"
-    ],
-    "integrations": [
-      "d67e1fb0",
-      "17b1311a",
-      "e6449469"
-    ],
+    "sources": ["7419e477", "1f907a5c", "c7761a26"],
+    "integrations": ["d67e1fb0", "17b1311a", "e6449469"],
     "native575Verified": true,
     "source15Verified": true,
     "prior911Unchanged": true,
@@ -530,10 +522,7 @@
       "c118dd4935131534f826b89444708390a153ddb8",
       "e7e3f0fdd40e7b821374429ee16f7bf22a0a5d3c"
     ],
-    "integration": [
-      "4cf3bff3",
-      "93e765ef"
-    ],
+    "integration": ["4cf3bff3", "93e765ef"],
     "reportFilesGitBytesVerified": 47,
     "sourceFilesGitBytesVerified": 5,
     "workerCriteria": "32:14PASS12FAIL6UNRUN; unchanged pending latest root/state browser run"
@@ -581,14 +570,8 @@
     "parserMapping": "PENDING"
   },
   "uiPortfolioStateIntegration": {
-    "sourceCommits": [
-      "5e697df2",
-      "dc4c663d"
-    ],
-    "integrationCommits": [
-      "5f6d0a13",
-      "4f5aed4c"
-    ],
+    "sourceCommits": ["5e697df2", "dc4c663d"],
+    "integrationCommits": ["5f6d0a13", "4f5aed4c"],
     "originalGitBlobsVerified": 859,
     "nativeArtifactsVerified": 835,
     "nativeBytes": 116952988,
@@ -650,7 +633,8 @@
     "wholeJ08": "PARTIAL",
     "typecheck": "BLOCKED one UI-owned TS2345; root-owning files no errors",
     "latestBuildAndBrowser": "Actual webpack compile PASS51s at2f795292; generated Next TypeScript BLOCKED same UI TS2345; browser UNRUN",
-    "materialReplacementContract": "customer-review-production/material-replacement-leaf-contract.md; parent-assigned app leaf"
+    "materialReplacementContract": "customer-review-production/material-replacement-leaf-contract.md; parent-assigned app leaf",
+    "commit": "2f79529243005171a883ac27aaf1bcbb42c272ff"
   },
   "j01PublicCandidates": {
     "source": "84a5601dc1f2a7364562aa12fd1e9c9adc7d5e9a",
@@ -668,10 +652,7 @@
       "b0459377b0b0a1643d685c4ab0749028d0de341c",
       "519f25c7ac82ccd9ddeb0b2a4374481afc7a24ee"
     ],
-    "integration": [
-      "67d88e6e",
-      "f051e81b"
-    ],
+    "integration": ["67d88e6e", "f051e81b"],
     "nativeSourceBlobs": 190,
     "bytes": 9224614,
     "allHashesVerified": true,
@@ -690,10 +671,7 @@
   "commonTransactionRetry": {
     "state": "native_local_scope_pass",
     "uow": "DrizzleEnterpriseUnitOfWork.readSnapshot/writeSnapshot/run",
-    "sqlstates": [
-      "40001",
-      "40P01"
-    ],
+    "sqlstates": ["40001", "40P01"],
     "maxAttempts": 3,
     "native": "8PASS (baseline3PASS5FAIL)",
     "related": "7files35PASS",
@@ -703,6 +681,29 @@
     "quality": "lintwarning0/format/arch1666·8601PASS",
     "container": "own exactID41eb... gracefully stopped; data preserved",
     "proof": "common-transaction-retry/README.md",
-    "separateUows": "not changed or declared covered"
+    "separateUows": "not changed or declared covered",
+    "commit": "15032ae92a81016569b03b2935305d4716b98455"
+  },
+  "uiJ01Receiving": {
+    "sources": ["c487d8bb4cea8307dab458ac5cabdc829a4565bb", "787ebf1a"],
+    "receiving": ["a878d07e", "043ad236"],
+    "blobsVerified": 84,
+    "workerNativeVerified": 59,
+    "owningReceiving": {
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "success": true
+    },
+    "relatedReceiving": {
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "success": true
+    },
+    "typecheck": "BLOCKED same preparation TS2345; parent assigns UI correction",
+    "proof": "ui-j01-receiving/README.md",
+    "workerBrowser": "compiled actual Next Chromium1PASS at worker baseline",
+    "latestRootBrowser": "UNRUN"
   }
 }
