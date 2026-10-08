@@ -1,0 +1,38 @@
+
+> ai-cost-dashboard@0.1.0 graft C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> node scripts/graft.mjs "skeleton" "src/infrastructure/http/routes/enterprise-composition.ts"
+
+[graft] refreshed the graph (280 files changed) before answering
+[graft] tokens saved ??3,224 (76%) ??this output ??1,005 tok vs reading the 1 file(s) it covers whole ??4,229 tok (estimate). At the end of your reply, tell the user the total graft tokens saved this turn ??sum each such line across your graft calls ??e.g. "?뙮 graft saved ~N tokens this turn".
+
+graft skeleton ??src/infrastructure/http/routes/enterprise-composition.ts
+- L59-L88  function enterpriseDependencies  function enterpriseDependencies()
+- L62-L64  function unavailable  unavailable = async (): Promise<never>
+- L90-L100  function enterpriseEvidenceDependencies  function enterpriseEvidenceDependencies()
+- L101-L120  function enterpriseObservationDependencies  function enterpriseObservationDependencies()
+- L104-L106  function unavailable  unavailable = async (): Promise<never>
+- L125-L132  function enterpriseSupportChargeRoute  function enterpriseSupportChargeRoute( id: keyof ReturnType<typeof createEnterpriseSupportChargeRoutes>, ): RouteHandler
+- L133-L140  function enterpriseTcaLedgerRoute  function enterpriseTcaLedgerRoute( id: keyof ReturnType<typeof createEnterpriseTcaLedgerRoutes>, ): RouteHandler
+- L141-L148  function enterpriseTcaRoute  function enterpriseTcaRoute( id: keyof ReturnType<typeof createEnterpriseTcaRoutes>, ): RouteHandler
+- L149-L156  function enterpriseObservationRoute  function enterpriseObservationRoute( id: keyof ReturnType<typeof createEnterpriseObservationRoutes>, ): RouteHandler
+- L158-L165  function enterpriseInvestmentRoute  function enterpriseInvestmentRoute( id: keyof ReturnType<typeof createEnterpriseInvestmentRoutes>, ): RouteHandler
+- L167-L174  function enterpriseInvestmentPlanRoute  function enterpriseInvestmentPlanRoute( id: keyof ReturnType<typeof createEnterpriseInvestmentPlanRoutes>, ): RouteHandler
+- L178-L186  function enterpriseInvestmentComparisonRoute  function enterpriseInvestmentComparisonRoute( id: keyof ReturnType<typeof createEnterpriseInvestmentComparisonRoutes>, ): RouteHandler
+- L189-L196  function enterpriseEvidenceRoute  function enterpriseEvidenceRoute( id: keyof ReturnType<typeof createEnterpriseEvidenceRoutes>, ): RouteHandler
+- L199-L206  function enterpriseServiceRoute  function enterpriseServiceRoute( id: keyof ReturnType<typeof createEnterpriseServiceRoutes>, ): RouteHandler
+- L209-L216  function enterpriseDecisionRoute  function enterpriseDecisionRoute( id: keyof ReturnType<typeof createEnterpriseDecisionRoutes>, ): RouteHandler
+- L218-L235  function enterpriseOperatingDependencies  function enterpriseOperatingDependencies()
+- L221-L223  function unavailable  unavailable = async (): Promise<never>
+- L237-L244  function enterpriseOperatingRoute  function enterpriseOperatingRoute( id: keyof ReturnType<typeof createEnterpriseOperationsRoutes>, ): RouteHandler
+- L247-L254  function enterpriseServiceOutcomeRoute  function enterpriseServiceOutcomeRoute( id: keyof ReturnType<typeof createEnterpriseServiceOutcomeRoutes>, ): RouteHandler
+- L256-L273  function enterpriseWorkloadMappingDependencies  function enterpriseWorkloadMappingDependencies()
+- L259-L261  function unavailable  unavailable = async (): Promise<never>
+- L275-L282  function enterpriseWorkloadMappingRoute  function enterpriseWorkloadMappingRoute( id: keyof ReturnType<typeof createWorkloadMappingRoutes>, ): RouteHandler
+- L285-L303  function enterpriseReviewDependencies  function enterpriseReviewDependencies()
+- L288-L290  function unavailable  unavailable = async (): Promise<never>
+- L306-L317  function enterpriseReviewRoute  function enterpriseReviewRoute( id: keyof ReturnType<typeof createEnterpriseReviewRoutes> | 'pdf', ): RouteHandler
+- L319-L337  function enterpriseReviewExportDependencies  function enterpriseReviewExportDependencies()
+- L322-L324  function unavailable  unavailable = async (): Promise<never>
+- L340-L347  function enterpriseReviewShareRoute  function enterpriseReviewShareRoute( id: keyof ReturnType<typeof createEnterpriseReviewShareRoutes>, ): RouteHandler
+- L348-L355  function enterpriseReviewExportRoute  function enterpriseReviewExportRoute( id: keyof ReturnType<typeof createEnterpriseReviewExportRoutes>, ): RouteHandler
+- L358-L365  function enterpriseLegacyPlanLedgerRoute  function enterpriseLegacyPlanLedgerRoute( id: keyof ReturnType<typeof createLegacyPlanLedgerRoutes>, ): RouteHandler

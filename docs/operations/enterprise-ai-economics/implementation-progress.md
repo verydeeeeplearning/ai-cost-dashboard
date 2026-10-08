@@ -364,3 +364,8 @@ nullable 기준안과 후보0/1 작성 중 초안 저장·조회, BASELINE_MISSI
 ### 2026-10-08 공통 UI문맥·고정TC CSV 기준 소비
 
 UI406b6d95/8bc6e9e4 native466/source15 Gitbytes검증. commonroot typed문맥/activearea/context nav와고정CSV recognitionBasis 연결. 실제browsermobile/context/기준3+독립BudgetBaseline1PASS(첫Origin포트fixture403보존), actualCSVHTTP6PASS/full기준열/제한CSV비노출. type/lint0/format/archPASS. ui-common-context-csv/README.md참조. 공식180은96PASS/0FAIL/84PARTIAL, 이전FAIL증거/원래oracle보존. 추가승인·예산read는부모배정observationworker소유, 통합factory등록만수행. 최신whole/모든문맥/실Next APIwrapper는후속.
+
+
+### 2026-10-08 실제 Next API 진입점과 공통 구성 검증
+
+실제 route.ts 다섯 경로의 export를 실제 composition/UoW/저장소에 연결해 정식 migration disk PGlite에서 세 흐름을 검증했다. TC 미리보기·고정·멱등·조회·기준 CSV, 고정 원장 조직/인증/query/무쓰기, 권리 회수 후 마스킹/CSV 거부/과거 bytes 불변이 PASS다. 첫 fixture 참조 오류의 RED를 보존했고 제품 코드 변경 없이 수정했다. type/scopedlint/format/architecture exit0. 증거는 next-route-entry-composition/README.md다. 합성 actor·시험 DB 주입이며 live Next compiler/TCP API·실제 인증은 미실행이다. 공식 180은 96PASS/0FAIL/84PARTIAL 유지, 최신 whole gate와 55 전체 완료는 미충족이다. 예산 상태 leaf는 부모 배정 worker 소유로 root의 composition 등록만 이어간다. T08/billing 원자 확인/parser·mapping·raw 보존 소비는 후속이다.

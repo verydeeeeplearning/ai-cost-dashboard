@@ -1,14 +1,11 @@
 {
-  "updatedUtc": "2026-10-08T07:34:38.205885+00:00",
-  "head": "e6449469",
+  "updatedUtc": "2026-10-08T08:33:14.145731+00:00",
+  "head": "8c3207b1 (verified source baseline; this record is committed with the following proof checkpoint)",
   "lastCompletedCommand": {
-    "command": "NEXT_DIST_DIR=.next/local-share-build pnpm build",
-    "runnerPid": 68628,
+    "command": "pnpm lint:arch",
     "state": "completed",
     "exit": 0,
-    "endUtc": "2026-10-08T01:06:37.7200268Z",
-    "startUtc": "2026-10-08T01:05:15.1056614Z",
-    "tsconfigRestoreExit": 0
+    "proof": "next-route-entry-composition/native/arch.log"
   },
   "wholeTests": {
     "filesPassed": 681,
@@ -24,7 +21,7 @@
     "domainPass": true,
     "sourceHead": "999283eca01c348a1128c31aa399008a3f7a1b0b"
   },
-  "activeWork": "Support charge same-DB API/storage/TC/backup consumer verified and ready for local commit/UI adoption. Billing projection+confirm signal and T08 consumer pending; R3 raw tail adapter imported. Latest whole gate remains unrun.",
+  "activeWork": "Actual Next route entry/composition verified on migrated PGlite. Parent-assigned budget state leaf awaits composition registration; T08 and billing projection/atomic confirmation/lineage consumers remain pending. Latest whole-source gate UNRUN.",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": true,
@@ -112,12 +109,12 @@
     "wholeLatestGate": "UNRUN"
   },
   "acceptance": {
-    "localExactOraclePass": 95,
-    "partialPass": 82,
+    "localExactOraclePass": 96,
+    "partialPass": 84,
     "customer": "CUSTOMER-01~05 deferred; mock gaps remain actionable",
     "r0Evidence": "r0-local-oracle-review/README.md",
-    "nativeCounterexampleFail": 3,
-    "latestReconciliation": "acceptance-reconciliation-20261008/README.md",
+    "nativeCounterexampleFail": 0,
+    "latestReconciliation": "ui-common-context-csv/acceptance-summary.json",
     "wholeLatestGate": "UNRUN"
   },
   "localShares": {
@@ -321,8 +318,9 @@
     "producerCurrent": "3files27PASS, type/lint/format/artifacts/archPASS"
   },
   "pendingLeafDeliveries": {
-    "supportCharge": "c412244fa43b32a96dc90c7ac6dc946fe1ec7641",
-    "billingScope": "8bfac33105790d86eb80a0c14391ae15c344615a"
+    "budgetState": "parent-assigned observations worker; root composition only",
+    "tcaUnitsV2": "parent-assigned domain/parser worker",
+    "billingProjection": "production leaf assignment not confirmed; root atomic hook reserved"
   },
   "leafIntegration": {
     "supportCharge": {
@@ -394,7 +392,7 @@
     "followupIntegration": "b98d7dc",
     "followupNative": "worker36criteria20PASS15PARTIAL1UNRUN;57 artifact entries checked separately"
   },
-  "integrationHead": "e6449469fb829e1367eea912d85263e6c21fe12a",
+  "integrationHead": "8c3207b1 (verified source baseline; this record is committed with the following proof checkpoint)",
   "nextWorkerContract": "docs/operations/enterprise-ai-economics/integration-next-worker-contract.md",
   "decisionSourceRightsRepair": {
     "state": "local_scope_pass",
@@ -470,5 +468,41 @@
     "proof": "fixed-ledger-detail-read/README.md",
     "apiContract": "fixed-ledger-detail-read/api-contract.md",
     "uiNext": "UNRUN"
+  },
+  "fixedEnginePreservation": {
+    "proof": "engine-preservation-953-aaa/README.md",
+    "tcHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+    "projectionHash": "aaa49ae40373e5fb3599083a2cf3a3ce1d86ff1457198ecc298cc76c3a63f788",
+    "testsPassed": 39,
+    "oldArchivesUnchanged": true
+  },
+  "publicEvidenceBoundary": {
+    "proof": "public-evidence-reference-boundary/README.md",
+    "testsPassed": 24,
+    "binding": "public catalog strings allowed; actual fixed capture/rights/applicability UUID required before DB query",
+    "sqlOrUowChanged": false
+  },
+  "uiCommonContextCsv": {
+    "proof": "ui-common-context-csv/README.md",
+    "browserFlowsPassed": 4,
+    "relatedHttpPassed": 6,
+    "originalPortFixtureFailurePreserved": true,
+    "shellOwner": "parent-assigned UI worker"
+  },
+  "nextRouteEntry": {
+    "proof": "next-route-entry-composition/README.md",
+    "testsPassed": 3,
+    "actualComposition": true,
+    "db": "migrated disk PGlite",
+    "actor": "synthetic",
+    "liveNextCompilerTcp": "UNRUN",
+    "customer": "DEFERRED"
+  },
+  "decisionNativeRaceClassification": {
+    "proof": "public-evidence-reference-boundary/README.md",
+    "originalSixStrictFailures": "preserved; old snapshot 40001 -> retryable503 is valid rollback/non-disclosure contract",
+    "securityRepairRequiredFromTheseFailures": false,
+    "boundedRetryAndSameKeyRetry": "UNRUN",
+    "wholeCriteria": "EE-MODEL-11 and EE-SYS-05 PARTIAL"
   }
 }
