@@ -16,6 +16,7 @@ import {
   ScreenLink,
 } from '@/presentation/enterprise/screen-primitives'
 import { ScreenDialog } from '@/presentation/enterprise/screen-dialog'
+import { ServerReviewSharePanel } from './server-review-share-client'
 import {
   localSyntheticToken,
   useServerCommand,
@@ -253,6 +254,7 @@ export function ServerReviewOutputPanel({ target: t }: { readonly target: Review
         {receipt && (
           <ScreenLink href={returnHref(receipt)}>저장 당시 검토 위치로 돌아가기</ScreenLink>
         )}
+        {receipt && <ServerReviewSharePanel key={receipt.id} scope={t.scope} receipt={receipt} />}
         <ScreenDialog open={confirm} title="고정 출력 저장 확인" onCancel={() => setConfirm(false)}>
           <p>
             {projection === 'full' ? '전체 고정 문서' : '제한 메타정보'} · {format.toUpperCase()}를

@@ -1,0 +1,303 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\playwright@1.63.0\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "test/support/enterprise-local-share-playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-local-share-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/enterprise-local-shares",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-local-shares/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/enterprise-local-shares",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\enterprise-local-shares\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "shares.spec.ts",
+      "file": "shares.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "공유 생성·취소·반복 클릭과 원본 파일 보존을 실제 브라우저에서 대사한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 46337,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T00:44:31.898Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a8d0046c1771c49b315b-5e8281f8c282ef405e96",
+          "file": "shares.spec.ts",
+          "line": 61,
+          "column": 5
+        },
+        {
+          "title": "링크는 인증을 부여하지 않으며 현재 권리 회수 뒤 작성자가 취소할 수 있다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6588,
+                  "error": {
+                    "message": "Error: apiRequestContext.get: read ECONNRESET\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3196/__ui-fixture/stats\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer synthetic-session\u001b[22m\n\u001b[2m    - Origin: http://127.0.0.1:3196\u001b[22m\n",
+                    "stack": "Error: apiRequestContext.get: read ECONNRESET\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3196/__ui-fixture/stats\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer synthetic-session\u001b[22m\n\u001b[2m    - Origin: http://127.0.0.1:3196\u001b[22m\n\n    at stats (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:8:25)\n    at save (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:20:19)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:145:19",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts",
+                      "column": 25,
+                      "line": 8
+                    },
+                    "snippet": "   6 | const output = 'output/enterprise-local-shares/evidence'\n   7 | async function stats(request: APIRequestContext) {\n>  8 |   return (await request.get('/__ui-fixture/stats', { headers })).json()\n     |                         ^\n   9 | }\n  10 | async function control(request: APIRequestContext, data: unknown) {\n  11 |   expect((await request.post('/__ui-fixture/control', { headers, data })).status()).toBe(200)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts",
+                        "column": 25,
+                        "line": 8
+                      },
+                      "message": "Error: apiRequestContext.get: read ECONNRESET\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3196/__ui-fixture/stats\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer synthetic-session\u001b[22m\n\u001b[2m    - Origin: http://127.0.0.1:3196\u001b[22m\n\n\n   6 | const output = 'output/enterprise-local-shares/evidence'\n   7 | async function stats(request: APIRequestContext) {\n>  8 |   return (await request.get('/__ui-fixture/stats', { headers })).json()\n     |                         ^\n   9 | }\n  10 | async function control(request: APIRequestContext, data: unknown) {\n  11 |   expect((await request.post('/__ui-fixture/control', { headers, data })).status()).toBe(200)\n    at stats (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:8:25)\n    at save (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:20:19)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:145:19"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T00:45:19.281Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\enterprise-local-shares\\browser\\shares-링크는-인증을-부여하지-않으며-현재-권리-회수-뒤-작성자가-취소할-수-있다\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\enterprise-local-shares\\browser\\shares-링크는-인증을-부여하지-않으며-현재-권리-회수-뒤-작성자가-취소할-수-있다\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\enterprise-local-shares\\browser\\shares-링크는-인증을-부여하지-않으며-현재-권리-회수-뒤-작성자가-취소할-수-있다\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts",
+                    "column": 25,
+                    "line": 8
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a8d0046c1771c49b315b-8bb36f63a1e9d53b2a5e",
+          "file": "shares.spec.ts",
+          "line": 141,
+          "column": 5
+        },
+        {
+          "title": "공유 감사 실패는 전체 rollback하며 같은 명령 재시도가 하나의 참조와 취소 사건을 만든다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17696,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T00:45:26.687Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a8d0046c1771c49b315b-812bafa5f90a1be00ead",
+          "file": "shares.spec.ts",
+          "line": 165,
+          "column": 5
+        },
+        {
+          "title": "320px에서 대화상자 취소·재방문과 현재 조직 자격 회수를 처리한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6734,
+                  "error": {
+                    "message": "Error: apiRequestContext.get: read ECONNRESET\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3196/__ui-fixture/stats\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer synthetic-session\u001b[22m\n\u001b[2m    - Origin: http://127.0.0.1:3196\u001b[22m\n",
+                    "stack": "Error: apiRequestContext.get: read ECONNRESET\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3196/__ui-fixture/stats\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer synthetic-session\u001b[22m\n\u001b[2m    - Origin: http://127.0.0.1:3196\u001b[22m\n\n    at stats (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:8:25)\n    at save (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:20:19)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:209:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts",
+                      "column": 25,
+                      "line": 8
+                    },
+                    "snippet": "   6 | const output = 'output/enterprise-local-shares/evidence'\n   7 | async function stats(request: APIRequestContext) {\n>  8 |   return (await request.get('/__ui-fixture/stats', { headers })).json()\n     |                         ^\n   9 | }\n  10 | async function control(request: APIRequestContext, data: unknown) {\n  11 |   expect((await request.post('/__ui-fixture/control', { headers, data })).status()).toBe(200)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts",
+                        "column": 25,
+                        "line": 8
+                      },
+                      "message": "Error: apiRequestContext.get: read ECONNRESET\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3196/__ui-fixture/stats\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer synthetic-session\u001b[22m\n\u001b[2m    - Origin: http://127.0.0.1:3196\u001b[22m\n\n\n   6 | const output = 'output/enterprise-local-shares/evidence'\n   7 | async function stats(request: APIRequestContext) {\n>  8 |   return (await request.get('/__ui-fixture/stats', { headers })).json()\n     |                         ^\n   9 | }\n  10 | async function control(request: APIRequestContext, data: unknown) {\n  11 |   expect((await request.post('/__ui-fixture/control', { headers, data })).status()).toBe(200)\n    at stats (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:8:25)\n    at save (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:20:19)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts:209:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T00:45:44.712Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\enterprise-local-shares\\browser\\shares-320px에서-대화상자-취소·재방문과-현재-조직-자격-회수를-처리한다\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\enterprise-local-shares\\browser\\shares-320px에서-대화상자-취소·재방문과-현재-조직-자격-회수를-처리한다\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\enterprise-local-shares\\browser\\shares-320px에서-대화상자-취소·재방문과-현재-조직-자격-회수를-처리한다\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-local-shares\\shares.spec.ts",
+                    "column": 25,
+                    "line": 8
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a8d0046c1771c49b315b-58e3a5e21dfbd0859ae1",
+          "file": "shares.spec.ts",
+          "line": 204,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T00:44:30.182Z",
+    "duration": 81581.177,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

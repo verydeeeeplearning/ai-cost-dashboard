@@ -2,7 +2,10 @@ import { test, expect, type Page, type APIRequestContext } from '@playwright/tes
 import { createHash } from 'node:crypto'
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import type { EnterpriseReviewExportReceipt } from '@/application/enterprise/ports/enterprise-review-export'
-const headers = { Authorization: 'Bearer synthetic-session', Origin: 'http://127.0.0.1:3188' },
+const headers = {
+    Authorization: 'Bearer synthetic-session',
+    Origin: `http://127.0.0.1:${process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188'}`,
+  },
   root = '/enterprise/synthetic-server/review-output',
   out = 'output/enterprise-ui-exports/evidence'
 const control = async (request: APIRequestContext, data: unknown) => {

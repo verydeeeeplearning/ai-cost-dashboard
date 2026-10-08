@@ -269,3 +269,8 @@ strict저장repository의getCurrentDecision을읽기Pick/same-tx binding에추�
 0038/141tables·현재 인증만 사용하는 출력 참조·created/revoked 불변 사건·작성자 취소·현재권리 download/replay·동일tx 등록 감사를 구현했다. HTTP8와 감사22시험 PASS, 실제 암호화 복원/자기일치 미등록필드 거부도 PASS다. 기존 export13시험은 초기 combined 명령에서 국소 PASS였고 그 명령 전체의 fixture 실패를 숨기지 않았다. 전체type/변경lint warning0/format/arch1536·7739/dbcheck141/static95fe+a57/build23:14:53~23:16:21UTC PASS. 원래tsconfig bytes복원. [정확 API·RED/GREEN·raw 증거](local-review-shares/README.md)를 보존한다.
 
 coverage 두 워커 c5e61c3 및 e84f5f5→119ac99의 owning 파일만 모두 반영했다(현재HEAD67d350f). application30+97/infra18+6은 과거 native 분모의 국소 delta이며 최신 전체 gate PASS가 아니다. 부모 배정 UI는67d350f 별도worktree에서 영속 출력/receipt/원본 binary 브라우저를 수행한다. 공유·취소 browser/PG독립 세션/자동 원장bridge/최종whole·55/180 대사는 계속 진행한다. 공식180은50 local exact oraclePASS/130PARTIAL을 유지하며 국소 시험 수로 기능 완료를 선언하지 않는다. 원본 Desktop dirty·실고객·운영·push/merge/배포는 보존/보류한다.
+
+
+## 2026-10-08T01:03:18.883404+00:00 출력 UI 통합·현재 인증 공유 Chromium GREEN
+
+UI5197f1e를8908b3a로통합하고96committedraw artifact SHA/bytes를확인했다. 현재 공유4Chromium/기존출력5Chromium/adapter15/현재141-table mapping29시험 PASS, 정상종료 DB재개방 writerfalse/renderer0 및 원본CSV/hash/count불변을확인했다. 정확5oracle를현재근거와대사하여180은55localPASS/125PARTIAL로기록한다. [국소범위·nativeRED/GREEN·복원](local-review-share-browser/README.md)를따른다.30332와98935는최종JSON/coverage/exit없이중단되어raw로그와2472pinned-source불변검사를보존했다. 최신전체coverage통과로표시하지않으며hidden native결과writer로새gate를이어실행한다. 자동bridge/public·cache전체/독립PG/남은여정·55전체는진행중이다. 완료조건부main반영승인과기존운영DBbackup/restore보류를별도로유지한다.

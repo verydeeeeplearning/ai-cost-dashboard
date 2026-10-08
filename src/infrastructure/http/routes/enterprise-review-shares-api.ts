@@ -79,6 +79,7 @@ export function createEnterpriseReviewShareRoutes(deps: EnterpriseReviewExportAp
               'X-Content-Hash': result.stored.receipt.contentHash,
               'X-Fixed-Fingerprint': result.stored.receipt.fixed.fingerprint,
               'X-Projection-Hash': result.stored.receipt.projectionHash,
+              'X-Output-Policy': `${result.stored.receipt.outputPolicy.version}-${result.stored.receipt.outputPolicy.projection}`,
             },
           }
         },

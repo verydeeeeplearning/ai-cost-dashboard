@@ -12,6 +12,8 @@ _DELETE_REVIEW/
 .next-platform/
 .playwright-cli/
 output/playwright/
+output/enterprise-local-shares/
+output/enterprise-ui-exports/
 out/
 coverage/
 captures/
@@ -88,3 +90,9 @@ docs/operations/enterprise-ai-economics/pf-q4-p01-server/evidence/after-head-rev
 # 실제 저장 receipt와 build 명령 원문은 durable-review-exports/manifest.json의 raw SHA로 검증한다.
 docs/operations/enterprise-ai-economics/durable-review-exports/artifacts/stored-receipt.json
 docs/operations/enterprise-ai-economics/durable-review-exports/build-command.json
+
+# UI와 공유 native 결과의 원본 bytes는 각 evidence manifest의 SHA256으로 검사한다.
+docs/operations/enterprise-ai-economics/ui-worker-exports/*.json
+docs/operations/enterprise-ai-economics/ui-worker-exports/evidence/**/*.json
+docs/operations/enterprise-ai-economics/local-review-share-browser/*.json
+docs/operations/enterprise-ai-economics/local-review-share-browser/evidence/**/*.json

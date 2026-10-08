@@ -82,6 +82,28 @@ export class EnterpriseReviewExportApiClient {
     signal?: AbortSignal,
   ): Promise<ReviewExportFile> {
     const path = `${root(scope)}/review-exports/${id(receipt.id)}/download?dataMode=${scope.dataMode}`
+    return this.downloadAt(scope, receipt, path, signal)
+  }
+  /** 공유의 현재 상태를 검사하는 endpoint로만 받으며 직접 receipt 경로로 우회하지 않는다. */
+  async downloadShared(
+    scope: EnterpriseScope,
+    shareId: string,
+    receipt: EnterpriseReviewExportReceipt,
+    signal?: AbortSignal,
+  ): Promise<ReviewExportFile> {
+    return this.downloadAt(
+      scope,
+      receipt,
+      `${root(scope)}/review-shares/${id(shareId)}/download?dataMode=${scope.dataMode}`,
+      signal,
+    )
+  }
+  private async downloadAt(
+    scope: EnterpriseScope,
+    receipt: EnterpriseReviewExportReceipt,
+    path: string,
+    signal?: AbortSignal,
+  ): Promise<ReviewExportFile> {
     if (receipt.organizationId !== scope.organizationId || receipt.dataMode !== scope.dataMode)
       throw new TypeError('receipt 조직과 현재 조직이 다릅니다.')
     signal?.throwIfAborted()

@@ -4,7 +4,11 @@ import { DrizzleEnterpriseReviewExportUnitOfWork } from '@/infrastructure/db/ent
 import { HmacEnterpriseReviewCursor } from '@/infrastructure/enterprise/enterprise-review-cursor'
 import { ChromiumEnterpriseReviewPdfRenderer } from '@/infrastructure/enterprise/enterprise-review-pdf'
 import { createEnterpriseReviewRoutes } from '@/infrastructure/http/routes/enterprise-reviews-api'
-import { createEnterpriseReviewExportRoutes } from '@/infrastructure/http/routes/enterprise-review-exports-api'
+import {
+  createEnterpriseReviewExportRoutes,
+  type EnterpriseReviewExportApiDependencies,
+} from '@/infrastructure/http/routes/enterprise-review-exports-api'
+import { createEnterpriseReviewShareRoutes } from '@/infrastructure/http/routes/enterprise-review-shares-api'
 import { createEnterpriseTcaLedgerRoutes } from '@/infrastructure/http/routes/enterprise-tca-ledgers-api'
 import { seedUiFinal } from './enterprise-ui-final-seed'
 import { createEnterpriseOperationsRoutes } from '@/infrastructure/http/routes/enterprise-operations-api'
@@ -114,7 +118,7 @@ async function main() {
     authorizationNow: () => crossContext.now,
   }
   const exportUow = new DrizzleEnterpriseReviewExportUnitOfWork(fixture.database.db)
-  const exportRoutes = createEnterpriseReviewExportRoutes({
+  const exportDeps: EnterpriseReviewExportApiDependencies = {
     ...reviewDeps,
     unitOfWork: exportUow,
     idempotency: { ...deps.idempotency, unitOfWork: exportUow },
@@ -130,13 +134,19 @@ async function main() {
         return nativeRenderer.render(report)
       },
     },
-  })
+  }
+  const exportRoutes = createEnterpriseReviewExportRoutes(exportDeps)
+  const shareRoutes = createEnterpriseReviewShareRoutes(exportDeps)
   const reviewRoutes = createEnterpriseReviewRoutes(reviewDeps)
   const routes = {
     reviewReportRead: reviewRoutes.readReport,
     reviewExportCreate: exportRoutes.create,
     reviewReceiptRead: exportRoutes.receiptRead,
     reviewArtifactDownload: exportRoutes.download,
+    reviewShareCreate: shareRoutes.create,
+    reviewShareRead: shareRoutes.read,
+    reviewShareDownload: shareRoutes.download,
+    reviewShareRevoke: shareRoutes.revoke,
     ...createEnterpriseServiceRoutes(deps),
     ...createEnterpriseServiceOutcomeRoutes(deps),
     ...createEnterpriseDecisionRoutes(deps),
@@ -209,6 +219,10 @@ async function main() {
     ['POST', 'review-exports', 'reviewExportCreate', []],
     ['GET', 'review-exports/([^/]+)', 'reviewReceiptRead', ['exportId']],
     ['GET', 'review-exports/([^/]+)/download', 'reviewArtifactDownload', ['exportId']],
+    ['POST', 'review-shares', 'reviewShareCreate', []],
+    ['GET', 'review-shares/([^/]+)', 'reviewShareRead', ['shareId']],
+    ['GET', 'review-shares/([^/]+)/download', 'reviewShareDownload', ['shareId']],
+    ['POST', 'review-shares/([^/]+)/revoke', 'reviewShareRevoke', ['shareId']],
     ['POST', 'services', 'servicesCreate', []],
     ['GET', 'services', 'servicesList', []],
     ['GET', 'services/([^/]+)', 'serviceRead', ['serviceId']],
@@ -314,7 +328,7 @@ async function main() {
   const stats = async () =>
     (
       await fixture.database.client.query(
-        `select (select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
+        `select (select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
       )
     ).rows[0]
   const server = createServer(async (req, res) => {
@@ -352,6 +366,12 @@ async function main() {
               dataDirectory: fixture.dataDirectory,
             }),
           )
+          return
+        }
+        if (url.pathname === '/__ui-fixture/shutdown' && req.method === 'POST') {
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ closing: true }))
+          setTimeout(() => void close(), 100)
           return
         }
         let text = ''
@@ -450,13 +470,17 @@ async function main() {
       res.end('SYNTHETIC_FIXTURE_FAILURE')
     }
   })
+  // 계측 API와 브라우저가 같은 localhost HTTP 서버의 연결을 재사용한다.
+  server.keepAliveTimeout = 60_000
+  server.headersTimeout = 65_000
   server.listen(port, '127.0.0.1', () =>
     console.log(`UI export synthetic HTTP/DB server http://127.0.0.1:${port}`),
   )
   const close = async () => {
-    await mkdir('output/enterprise-ui-exports', { recursive: true })
+    const output = process.env.ENTERPRISE_UI_OUTPUT_DIRECTORY ?? 'output/enterprise-ui-exports'
+    await mkdir(output, { recursive: true })
     await writeFile(
-      'output/enterprise-ui-exports/server-journal.json',
+      `${output}/server-journal.json`,
       JSON.stringify(
         { journal, counts: await stats(), dataDirectory: fixture.dataDirectory },
         null,

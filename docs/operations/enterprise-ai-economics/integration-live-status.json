@@ -1,12 +1,14 @@
 {
-  "updatedUtc": "2026-10-07T23:23:04.723697+00:00",
-  "head": "67d350fb6e62fa9898d7fa9010862173c1f0ddc3",
+  "updatedUtc": "2026-10-08T01:08:32.758413+00:00",
+  "head": "8908b3a84c303122e4edd43ddadd56b543aeb100",
   "lastCompletedCommand": {
+    "command": "NEXT_DIST_DIR=.next/local-share-build pnpm build",
+    "runnerPid": 68628,
+    "state": "completed",
     "exit": 0,
-    "endUtc": "2026-10-07T23:16:21.3391149Z",
-    "command": "NEXT_DIST_DIR=.next/review-share-local pnpm build",
-    "tsconfigBackup": "C:\\Users\\aquap\\AppData\\Local\\Temp\\enterprise-review-share-tsconfig-before-build.json",
-    "startUtc": "2026-10-07T23:14:53.4730077Z"
+    "endUtc": "2026-10-08T01:06:37.7200268Z",
+    "startUtc": "2026-10-08T01:05:15.1056614Z",
+    "tsconfigRestoreExit": 0
   },
   "wholeTests": {
     "filesPassed": 664,
@@ -19,10 +21,10 @@
     "infrastructureBranches": 12,
     "domainPass": true
   },
-  "activeWork": "Local share0038 commit preparation; latest whole coverage next",
+  "activeWork": "Commit verified share browser/source; start detached full gate with maxWorkers2 for current31.5GiB host; prepare strict automatic bridge outside pinned source",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
-  "coverageRepeated": false,
+  "coverageRepeated": true,
   "independentLeafBaseline": "d367d566d0f443f9a2e8aa7719015431cd2169f2",
   "nativeBranchLocations": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\integration-full-35f28ba\\coverage-analysis.json",
   "independentTasks": [
@@ -51,7 +53,10 @@
     "allowed": "review client/panel/P01/S09 browser + helper original binary forwarding; no common/share API edits",
     "contract": "durable-review-exports/api-contract.md",
     "binaryTransport": "enterprise-ui-server.ts response.text must forward original arrayBuffer bytes for PDF; root has not edited UI helper",
-    "assignment": "Existing UI worker assigned by parent, separate enterprise-ui-exports worktree"
+    "assignment": "Existing UI worker assigned by parent, separate enterprise-ui-exports worktree",
+    "delivery": "5197f1e3e1c149d90f4fd8cbdd06c9013f2a6e56",
+    "committedRawArtifactsVerified": 96,
+    "integration": "8908b3a84c303122e4edd43ddadd56b543aeb100"
   },
   "currentDecisionDelivery": "5979653a1efaa182f590f62e62d47967664fc749",
   "durableExports": {
@@ -59,7 +64,7 @@
     "tables": 141,
     "buildPass": true,
     "proof": "durable-review-exports/README.md",
-    "uiNewEndpointBrowser": "UNRUN",
+    "uiNewEndpointBrowser": "Worker5197f1 realChromium5+mobile1 PASS; committed artifacts96 verified; root current source integration done",
     "localShareRevocation": "0038 local HTTP8 PASS; browser UNRUN",
     "newWholeCoverage": "UNRUN"
   },
@@ -73,11 +78,25 @@
     "wholeLatestGate": "UNRUN"
   },
   "environmentCheck": {
-    "afterReconnectActualCommand": "git status + local proof read",
+    "afterReconnectActualCommand": "Escalated read-only Git/status/coverage-file read",
     "exit": 0,
+    "defaultReadError": "setup refresh had errors",
     "workingChangesPreserved": true,
-    "staticCompletedExit": 0,
-    "blocker": null
+    "headAndCleanVerified": true,
+    "oldSession30332": "Unknown process id",
+    "oldFinalResultsAbsent": true,
+    "oldVitestProcessAbsent": true,
+    "pinnedSources2472Unchanged": true,
+    "resumedSession": 98935,
+    "resumedRun": ".data/integration-full-c2f7b91-resumed-20261008",
+    "blocker": null,
+    "latestSuccessfulCommands": [
+      "gitUIcherry-pick8908b3a",
+      "unit15PASS",
+      "scopedlintwarning0PASS",
+      "StartProcessHidden3196alive"
+    ],
+    "afterUserFullPermissions": "default read still helper_unknown_error: setup refresh had errors; approved PowerShell path succeeded"
   },
   "observationsGap": {
     "worker": "e84f5f5bf92ec1dad0c64d92bf59665f211f1a96 ->119ac99bdcf8d4fe2e014b7ba6885acd9070cbfc",
@@ -90,8 +109,37 @@
     "wholeLatestGate": "UNRUN"
   },
   "acceptance": {
-    "localExactOraclePass": 50,
-    "partialPass": 130,
+    "localExactOraclePass": 55,
+    "partialPass": 125,
     "customer": "CUSTOMER-01~05 deferred; mock gaps remain actionable"
+  },
+  "localShares": {
+    "implementation": "414d9cd",
+    "manifestCorrection": "c2f7b91",
+    "rawGitArtifactsVerified": 22,
+    "httpPassed": 8,
+    "auditPassed": 22,
+    "tables": 141,
+    "browser": "Actual Chromium4 PASS plus original exports5 regression PASS; sameDB production reopen PASS; own3196 stopped exit0",
+    "proof": "local-review-shares/README.md",
+    "browserProof": "local-review-share-browser/README.md",
+    "browserRawArtifacts": 50,
+    "currentBuild": "PASS01:05:15~01:06:37UTC",
+    "currentFullFormat": "PASS"
+  },
+  "wholeLatest": {
+    "head": "c2f7b91b2efcf9773325a468066dbe68b5875071",
+    "session": 98935,
+    "commandFile": ".data/integration-full-c2f7b91-resumed-20261008/command.json",
+    "state": "INTERRUPTED_NO_EXIT_RESULT",
+    "sourceFrozen": false,
+    "thresholdsChanged": false,
+    "interruptedRunPreserved": ".data/integration-full-c2f7b91",
+    "interruptionConfirmation": ".data\\integration-full-c2f7b91-resumed-20261008\\interruption-confirmation.json"
+  },
+  "postCompletionMainAuthorization": {
+    "sourceThread": "01a11856-9de6-75b7-a70c-571e8d28803b",
+    "userQuote": "다 작업 끝내면 main에 반영하자",
+    "condition": "Complete55/180/latestgates before main; production DB backup/restore pending remains; parent handles remaining specific DB approval"
   }
 }

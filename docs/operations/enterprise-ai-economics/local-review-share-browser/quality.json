@@ -1,0 +1,73 @@
+{
+  "verifiedUtc": "2026-10-08T01:08:32.758413+00:00",
+  "sourceBase": "8908b3a84c303122e4edd43ddadd56b543aeb100",
+  "commands": [
+    {
+      "command": "pnpm typecheck",
+      "exit": 0
+    },
+    {
+      "command": "pnpm lint",
+      "exit": 0,
+      "errors": 0,
+      "baselineWarnings": 58
+    },
+    {
+      "command": "scoped ESLint --max-warnings 0",
+      "exit": 0
+    },
+    {
+      "command": "pnpm format:check",
+      "exit": 0
+    },
+    {
+      "command": "pnpm lint:arch",
+      "exit": 0,
+      "modules": 1544,
+      "dependencies": 7777
+    },
+    {
+      "command": "pnpm db:check",
+      "exit": 0,
+      "tables": 141
+    },
+    {
+      "command": "pnpm check:static",
+      "exit": 0,
+      "currentArtifact": "95fe799e6dd1df97f220770cea85ada3b581120b59c059346b5ce0127b5a7968"
+    },
+    {
+      "command": "NEXT_DIST_DIR=.next/local-share-build pnpm build",
+      "exit": 0,
+      "nativeMetadata": "build-command.json.raw"
+    },
+    {
+      "command": "pnpm exec vitest run share/export api client tests",
+      "exit": 0,
+      "passed": 15
+    },
+    {
+      "command": "pnpm exec vitest run typed workload mapping current exact oracles",
+      "exit": 0,
+      "passed": 29
+    },
+    {
+      "command": "pnpm exec playwright test --config test/support/enterprise-local-share-playwright.config.ts",
+      "exit": 0,
+      "passed": 4
+    },
+    {
+      "command": "ENTERPRISE_UI_SERVER_PORT=3196 pnpm exec playwright test --config test/support/enterprise-ui-export-playwright.config.ts",
+      "exit": 0,
+      "passed": 5
+    },
+    {
+      "command": "pnpm exec tsx --tsconfig test/support/enterprise-ui-server-tsconfig.json test/support/enterprise-local-share-reopen.ts",
+      "exit": 0,
+      "writerEnabled": false,
+      "rendererCalls": 0
+    }
+  ],
+  "fullLatestCoverage": "UNRUN",
+  "customerAuth": "mock"
+}
