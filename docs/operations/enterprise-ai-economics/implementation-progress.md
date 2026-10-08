@@ -399,3 +399,8 @@ e810a4ae→ddbd48dd source/native53 Gitbytes 일치. 중앙 registry와 기존 w
 ## E07 후속: 현재 승인·예산 재조회 UI 통합
 
 Worker 5e697df2/dc4c663d → integration5f6d0a13/4f5aed4c의 원본859 Git blob과835 native SHA-256을 대사했다. 현재 client3+actual Next entry3, typecheck/owning5 lint warning0/format PASS. [증거](ui-portfolio-state-integration/README.md)에 원래 representative31PASS와 compound14PASS/12FAIL/6UNRUN의 경계를 보존했다. [J01/J06/J08 계약](ui-j01-j06-j08-server-contract.md)을 전달했고 J08 복제 저장 명령과 J07 production 청구 소비는 남아 있다. 공식180의96/0/84와 최신 전체UNRUN은 유지한다.
+
+
+## G04 후속: 고정 공개 p99를 입력7·Result3·HTTP·DB에 연결
+
+[정확 계약과 증거](tca-public-tail-consumer/README.md)에 server reader→같은 공개행/hash/단위한도→manifest/Result3→동일tx 저장→actual Next GET/CSV→암호화 strict backup을 연결했다. 실제 단위 미기록은undetermined/jointnull이고 비용·업무분모는 그대로다. 서로 다른51시험과 type/lint/format/arch PASS, old953/aaa를 보존한 new11a/7bf archive 검증 PASS. P01·UI/browser/nativePG·고객 연결과 전체G04는 별도UNRUN이며 공식96/0/84를 유지한다. 부모가 J08application을 관측담당에게 맡겨 root중복편집하지 않으며 T08·billing 생산 저장/common 연결을 다음 우선 작업으로 유지한다.

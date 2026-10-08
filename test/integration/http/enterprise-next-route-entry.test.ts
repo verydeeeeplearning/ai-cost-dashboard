@@ -195,11 +195,28 @@ describe('실제 Next route entry와 production composition의 격리 DB 연결'
     })
   })
   it('wrapper 미리보기→고정→같은키 재전송→고정 GET→기준 CSV를 실제 원장과 대사한다', async () => {
+    const publicResponse = await publicObservations(
+      new Request(
+        'http://localhost:3000/api/enterprise/evidence/public-observations?revisionId=inferencex-observed-2026-10-05&model=dsv4&inputTokens=8192&outputTokens=1024&ttftLimitValue=800&ttftLimitUnit=ms&itlLimitValue=70&itlLimitUnit=ms',
+      ),
+      { params: Promise.resolve({}) },
+    )
+    expect(publicResponse.status).toBe(200)
+    const publicFixed = await publicResponse.json()
     const scenario = {
       ...original.record.document.scenario,
       tca: {
         ...original.record.document.scenario.tca,
         outcome: { status: 'unknown' as const, reasonCode: 'NEXT_ENTRY_SYNTHETIC_PLANNING' },
+        publicTailLatency: {
+          revisionId: publicFixed.fixed.revisionId,
+          normalizedHash: publicFixed.fixed.normalizedHash,
+          rowId: publicFixed.tailLatency.rows[0].id,
+          model: 'dsv4',
+          inputTokens: 8192,
+          outputTokens: 1024,
+          limits: { ttft: { value: '800', unit: 'ms' }, itl: { value: '70', unit: 'ms' } },
+        },
       },
     }
     const p = await call(preview, '/tca-evaluations/preview', {}, { scenario })
@@ -210,6 +227,14 @@ describe('실제 Next route entry와 production composition의 격리 DB 연결'
     const first = await call(freeze, '/tca-evaluations', {}, command, key)
     expect(first.status).toBe(201)
     const saved = await first.json()
+    expect(saved.document.result.publicTailLatency).toMatchObject({
+      evaluation: { status: 'undetermined' },
+      jointSuccessRate: null,
+      customerQualityConfirmed: false,
+      publicationAllowed: false,
+      source: { rights: 'unconfirmed', syntheticDependency: false },
+    })
+    expect(saved.document.result.total).toEqual(original.record.document.result.total)
     const replay = await call(freeze, '/tca-evaluations', {}, command, key)
     expect(replay.status).toBe(201)
     expect(await replay.json()).toEqual(saved)
@@ -233,12 +258,15 @@ describe('실제 Next route entry와 production composition의 격리 DB 연결'
     expect(text).toContain(saved.document.fingerprint)
     expect(text).toContain('recognitionBasis')
     expect(text).toContain('period_cost')
+    expect(text).toContain('publicTailStatus')
+    expect(text).toContain(publicFixed.fixed.normalizedHash)
     expect((await f.database.client.query('select id from tca_evaluations')).rows).toHaveLength(2)
     findings.push({
       flow: 'preview/freeze/replay/read/csv',
       runId: saved.id,
       fingerprint: saved.document.fingerprint,
       status: 'PASS',
+      publicTail: saved.document.result.publicTailLatency,
     })
   }, 60_000)
   it('고정 상세의 현재 권한·조직·query 검증을 wrapper에서 유지하고 GET 쓰기가 없다', async () => {

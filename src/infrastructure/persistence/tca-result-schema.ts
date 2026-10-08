@@ -1,6 +1,7 @@
 import 'server-only'
 import {
   KNOWN_TCA_ARTIFACT_HASHES,
+  ARCHIVED_11A_TCA_ARTIFACT_HASH,
   normalizeScenarioForTcaArtifact,
 } from '@/infrastructure/tca/engine-artifact-registry'
 import { createHash } from 'node:crypto'
@@ -18,6 +19,11 @@ import {
   enterpriseEvidenceRefSchema,
 } from './enterprise-context-schema'
 import { parseTcaScenarioInput, tcaOutcomeSchema } from './tca-scenario-schema'
+import {
+  tcaPublicTailLatencyManifestSchema,
+  tcaPublicTailLatencyResultSchema,
+} from './tca-public-tail-latency-schema'
+import { TCA_ENGINE_ARTIFACT_HASH } from '@/application/tca/engine-artifact'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const fields = z.array(z.string().min(1).max(200)).max(10000)
@@ -75,6 +81,7 @@ const manifest = z.strictObject({
   evidenceBindings: z.array(evidenceBinding).max(10000),
   projectionBindings: z.array(projectionBinding).max(10000).optional(),
   supportBindings: z.array(supportBinding).max(10000).optional(),
+  publicTailLatency: tcaPublicTailLatencyManifestSchema.optional(),
   outcomeDefinition: z.strictObject({ id: enterpriseUuidSchema, hash }).nullable(),
   policyVersion: z.literal(TCA_POLICY_VERSION),
 })
@@ -111,6 +118,7 @@ const resultSchema = z
     }),
     unitCost: enterpriseCostValueSchema,
     outcome: tcaOutcomeSchema,
+    publicTailLatency: tcaPublicTailLatencyResultSchema.optional(),
   })
   .superRefine((result, context) => {
     if (
@@ -150,6 +158,37 @@ export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
   const refs = document.inputManifest.costLineRevisions
   const plan = document.scenario.tca
   const bindings = document.inputManifest.evidenceBindings
+  const tail = document.result.publicTailLatency
+  const tailManifest = document.inputManifest.publicTailLatency
+  if (plan.publicTailLatency === undefined) {
+    if (tail || tailManifest) throw new PlatformError('INTEGRITY_VIOLATION')
+  } else if (
+    !tail ||
+    !tailManifest ||
+    ![TCA_ENGINE_ARTIFACT_HASH, ARCHIVED_11A_TCA_ARTIFACT_HASH].includes(
+      document.engineArtifactHash ?? '',
+    ) ||
+    canonicalJson(plan.publicTailLatency) !== canonicalJson(tailManifest.request) ||
+    canonicalJson(tail.source) !== canonicalJson(tailManifest.source) ||
+    tail.source.revisionId !== plan.publicTailLatency.revisionId ||
+    tail.source.normalizedHash !== plan.publicTailLatency.normalizedHash ||
+    tail.conditions.model !== plan.publicTailLatency.model ||
+    tail.conditions.inputTokens !== plan.publicTailLatency.inputTokens ||
+    tail.conditions.outputTokens !== plan.publicTailLatency.outputTokens ||
+    tail.evaluation.row.rowId !== plan.publicTailLatency.rowId ||
+    tailManifest.rawRow.rowId !== tail.evaluation.row.rowId ||
+    tailManifest.rawRow.hash !== tail.evaluation.row.rawRowHash ||
+    tailManifest.rawRow.hashVersion !== tail.rawRowHashVersion ||
+    sha(tail.evaluation) !== tailManifest.evaluationHash ||
+    createHash('sha256').update(tail.rawRowCanonicalJson).digest('hex') !==
+      tailManifest.rawRow.hash ||
+    canonicalJson({
+      ttft: tail.evaluation.checks.ttft.limit,
+      itl: tail.evaluation.checks.itl.limit,
+    }) !== canonicalJson(plan.publicTailLatency.limits) ||
+    (tail.source.syntheticDependency && !document.result.syntheticDependency)
+  )
+    throw new PlatformError('INTEGRITY_VIOLATION')
   if (
     document.engineArtifactHash !== document.inputManifest.engineArtifactHash ||
     sha(normalizeScenarioForTcaArtifact(document.engineArtifactHash, document.scenario)) !==

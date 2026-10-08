@@ -22,6 +22,8 @@ import type { ResultDocument3, ScenarioInput7 } from './documents'
 import type { TcaEvaluationRecord } from './ports/tca-evaluation-repository'
 import { evaluateTca } from './evaluate-tca'
 import { enterpriseDataKindForSource, requireTcaEvidenceAccess } from './evidence-access'
+import { readTcaPublicTailLatency } from './public-tail-latency'
+import type { EnterprisePublicObservationReader } from '@/application/enterprise/ports/public-evidence-observation-reader'
 
 export const TCA_PROJECTION_POLICY = 'enterprise-tca-1'
 export interface TcaEvaluationView extends EnterpriseScope {
@@ -41,6 +43,7 @@ export interface TcaEvaluationDependencies {
   readonly ids: IdGenerator
   readonly capabilities: EnterpriseCapabilities
   readonly currentAccess: EnterpriseCurrentReadAccessReader
+  readonly publicObservations?: EnterprisePublicObservationReader
 }
 const restricted = (error: unknown): error is PlatformError =>
   error instanceof PlatformError && ['FORBIDDEN', 'EVIDENCE_ACCESS_REVOKED'].includes(error.code)
@@ -63,6 +66,14 @@ export class TcaEvaluations {
     purpose: 'read' | 'process',
   ) {
     const scope = scenario.tca
+    if (scope.publicTailLatency && !this.dependencies.publicObservations)
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    const publicTailLatency = scope.publicTailLatency
+      ? await readTcaPublicTailLatency(
+          this.dependencies.publicObservations!,
+          scope.publicTailLatency,
+        )
+      : undefined
     const boundary = await tx.costLedgers.getBoundaryRevision(scope, scope.boundaryRevisionId)
     const ledger = await tx.costLedgers.getLedgerRevision(scope, scope.ledgerRevisionId)
     if (boundary === null || ledger === null) throw new PlatformError('NOT_FOUND')
@@ -141,6 +152,7 @@ export class TcaEvaluations {
       projectionBindings,
       supportBindings,
       references,
+      ...(publicTailLatency === undefined ? {} : { publicTailLatency }),
     }
   }
   async authorizeReplay(
@@ -368,6 +380,53 @@ export class TcaEvaluations {
           row.cost.status === 'calculated' ? row.cost.value.currency : '',
           row.cost.status === 'calculated' ? '' : row.cost.reasonCode,
         ])
+    const publicTail =
+      input.projection === 'full' ? fresh.document?.result.publicTailLatency : undefined
+    if (publicTail) {
+      rows[0]!.push(
+        'publicTailStatus',
+        'publicTailSourceRevisionId',
+        'publicTailNormalizedHash',
+        'publicTailRowId',
+        'publicTailRawRowHash',
+        'publicTailRawRowHashVersion',
+        'publicTailConditions',
+        'publicTailLimits',
+        'publicTailTtftMeasured',
+        'publicTailItlMeasured',
+        'publicTailRights',
+        'publicTailSyntheticDependency',
+        'publicTailJointSuccessRate',
+        'publicTailCustomerQualityConfirmed',
+        'publicTailPublicationAllowed',
+      )
+      if (rows.length === 1) rows.push([...prefix, '', '', '', 'public_reference_only', '', '', ''])
+      for (const row of rows.slice(1))
+        row.push(
+          publicTail.evaluation.status,
+          publicTail.source.revisionId,
+          publicTail.source.normalizedHash,
+          publicTail.evaluation.row.rowId,
+          publicTail.evaluation.row.rawRowHash,
+          publicTail.rawRowHashVersion,
+          JSON.stringify(publicTail.conditions),
+          JSON.stringify({
+            ttft: publicTail.evaluation.checks.ttft.limit,
+            itl: publicTail.evaluation.checks.itl.limit,
+          }),
+          publicTail.evaluation.checks.ttft.measured === null
+            ? ''
+            : JSON.stringify(publicTail.evaluation.checks.ttft.measured),
+          publicTail.evaluation.checks.itl.measured === null
+            ? ''
+            : JSON.stringify(publicTail.evaluation.checks.itl.measured),
+          publicTail.source.rights,
+          String(publicTail.source.syntheticDependency),
+          '',
+          'false',
+          'false',
+        )
+    }
     return {
       filename: `tca-${fresh.runId}.csv`,
       content: '\uFEFF' + rows.map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n',

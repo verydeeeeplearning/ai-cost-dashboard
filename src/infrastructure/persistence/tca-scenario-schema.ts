@@ -3,6 +3,7 @@ import type { ScenarioInput7 } from '@/application/tca/documents'
 import { TCA_POLICY_VERSION } from '@/application/tca/documents'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { scenarioInputSchema } from './scenario-schema'
+import { tcaPublicTailLatencyRequestSchema } from './tca-public-tail-latency-schema'
 import {
   enterpriseScopeSchema,
   enterpriseUuidSchema,
@@ -31,6 +32,7 @@ export const tcaPlanSchema = z
     policyVersion: z.literal(TCA_POLICY_VERSION),
     outcomeDefinitionRevisionId: enterpriseUuidSchema.nullable(),
     outcome: tcaOutcomeSchema,
+    publicTailLatency: tcaPublicTailLatencyRequestSchema.optional(),
   })
   .superRefine((plan, context) => {
     if (

@@ -37,6 +37,7 @@ import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
 import { DrizzleIdempotencyStore } from '@/infrastructure/db/repositories/idempotency-store'
 import { DrizzleEnterpriseCurrentAccessReader } from '@/infrastructure/db/repositories/enterprise-current-access-reader'
 import { BundledEnterprisePublicEvidenceReader } from '@/infrastructure/enterprise/bundled-public-evidence-reader'
+import { FixedEnterprisePublicObservationReader } from '@/infrastructure/enterprise/fixed-public-observation-reader'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
 import type { RouteHandler } from '../route'
@@ -84,6 +85,7 @@ export function enterpriseDependencies() {
     currentAccess: database.ok
       ? new DrizzleEnterpriseCurrentAccessReader(database.db)
       : { requireReadAccess: unavailable },
+    publicObservations: new FixedEnterprisePublicObservationReader(),
     capabilities: getEnterpriseCapabilities(),
     ...(database.ok
       ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }

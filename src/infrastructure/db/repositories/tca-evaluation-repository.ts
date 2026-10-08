@@ -28,6 +28,8 @@ import { DrizzleCostLedgerRepository } from './tca-ledger-repository'
 import { DrizzleEnterpriseMeasurementRepository } from './enterprise-measurement-repository'
 import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repository'
 import type { PlatformDatabase } from './platform-database'
+import { readTcaPublicTailLatency } from '@/application/tca/public-tail-latency'
+import { FixedEnterprisePublicObservationReader } from '@/infrastructure/enterprise/fixed-public-observation-reader'
 
 type Row = Record<string, unknown>
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
@@ -141,6 +143,14 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
         evidenceBindings,
         projectionBindings,
         supportBindings,
+        ...(document.scenario.tca.publicTailLatency === undefined
+          ? {}
+          : {
+              publicTailLatency: await readTcaPublicTailLatency(
+                new FixedEnterprisePublicObservationReader(),
+                document.scenario.tca.publicTailLatency,
+              ),
+            }),
       },
       hasher,
     )

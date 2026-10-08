@@ -18,6 +18,13 @@ import {
   evaluateArchivedTca as evaluate953Tca,
   normalizeArchivedTcaScenario as normalize953Tca,
 } from './archives/tca-953320.mjs'
+import {
+  evaluateArchivedTca as evaluate11aTca,
+  normalizeArchivedTcaScenario as normalize11aTca,
+} from './archives/tca-11a0b9.mjs'
+
+export const ARCHIVED_11A_TCA_ARTIFACT_HASH =
+  '11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b'
 
 export const ARCHIVED_953_TCA_ARTIFACT_HASH =
   '953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441'
@@ -35,6 +42,7 @@ export const KNOWN_TCA_ARTIFACT_HASHES = [
   ARCHIVED_95FE_TCA_ARTIFACT_HASH,
   ARCHIVED_979_TCA_ARTIFACT_HASH,
   ARCHIVED_953_TCA_ARTIFACT_HASH,
+  ARCHIVED_11A_TCA_ARTIFACT_HASH,
 ] as const
 
 /** 보관된 정확 버전만 선택한다. 파일 경로나 임의 모듈을 요청값에서 해석하지 않는다. */
@@ -49,6 +57,8 @@ function engine(artifactHash: string | undefined) {
     return { evaluate: evaluateTca, normalize: normalizeTcaScenario }
   if (artifactHash === ARCHIVED_953_TCA_ARTIFACT_HASH)
     return { evaluate: evaluate953Tca, normalize: normalize953Tca }
+  if (artifactHash === ARCHIVED_11A_TCA_ARTIFACT_HASH)
+    return { evaluate: evaluate11aTca, normalize: normalize11aTca }
   throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
 }
 

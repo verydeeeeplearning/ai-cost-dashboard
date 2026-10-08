@@ -1,0 +1,334 @@
+{
+  "dataDir": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\evidence-cross\\26aa1928-f1ac-4898-9b6d-376a24ff97db",
+  "kind": "actual isolated disk PGlite + HTTP factory + synthetic actor; customer deferred",
+  "record": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "43769347-c31e-45c5-8510-596564ee83c9",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "createdAt": "2026-10-07T00:00:00.000Z",
+    "document": {
+      "format": "ai-cost-dashboard/result",
+      "version": 3,
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b",
+      "policyVersion": "tca-recognition/1",
+      "scenario": {
+        "schemaVersion": 7,
+        "releaseId": "synthetic-release",
+        "pricingCondition": "reserved_1_year",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "employees": "1000"
+          },
+          {
+            "periodId": "Y2",
+            "employees": "2000"
+          }
+        ],
+        "selection": {
+          "chat": "api-basic",
+          "analysis": "gpu-rental",
+          "agent": "api-flagship"
+        },
+        "baselineSelection": {
+          "chat": "api-basic",
+          "analysis": "api-balanced",
+          "agent": "api-flagship"
+        },
+        "workloadSetId": "synthetic-set",
+        "workloads": [
+          {
+            "workloadId": "chat",
+            "requiredTier": "basic",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.5",
+              "Y2": "0.5"
+            }
+          },
+          {
+            "workloadId": "analysis",
+            "requiredTier": "balanced",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.2",
+              "Y2": "0.2"
+            }
+          },
+          {
+            "workloadId": "agent",
+            "requiredTier": "flagship",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.1",
+              "Y2": "0.1"
+            }
+          }
+        ],
+        "tca": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+          "boundaryHash": "60101fe7312500fe0b06c39c2656f79a45d2a611496f0af3a62631071018691b",
+          "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
+          "ledgerHash": "adc3dad2486e71bd484189f43f7f4bbcd74eaea7f99a25065608affb9e3269f2",
+          "policyVersion": "tca-recognition/1",
+          "outcomeDefinitionRevisionId": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "publicTailLatency": {
+            "revisionId": "inferencex-observed-2026-10-05",
+            "normalizedHash": "ee7677f9604729232de7062936817334d0a6db25211bd2fe68cc9d8ab3166e47",
+            "rowId": "440994",
+            "model": "dsv4",
+            "inputTokens": 8192,
+            "outputTokens": 1024,
+            "limits": {
+              "ttft": {
+                "value": "800",
+                "unit": "ms"
+              },
+              "itl": {
+                "value": "70",
+                "unit": "ms"
+              }
+            }
+          }
+        }
+      },
+      "inputManifest": {
+        "engineArtifactHash": "11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b",
+        "scenarioHash": "ab80ed96a3ea0c1209a96ae0fdf7261bb28b79ef2566471ec0d883e02b249311",
+        "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+        "boundaryHash": "60101fe7312500fe0b06c39c2656f79a45d2a611496f0af3a62631071018691b",
+        "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
+        "ledgerHash": "adc3dad2486e71bd484189f43f7f4bbcd74eaea7f99a25065608affb9e3269f2",
+        "costLineRevisions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000020",
+            "hash": "1a477bd143a692775027ea885d58bc150066b38d1f9a26d44eeb3b5ecd5552c9"
+          }
+        ],
+        "evidenceBindings": [
+          {
+            "lineRevisionId": "00000000-0000-4000-8000-000000000020",
+            "ref": {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "dataType": "telemetry",
+              "revisionId": "00000000-0000-4000-8000-000000002107",
+              "applicabilityRevisionId": "00000000-0000-4000-8000-000000004303"
+            },
+            "source": {
+              "id": "00000000-0000-4000-8000-000000002102",
+              "hash": "4adba8255a932ba85afefcaf50ad4b44e28301744d4ad0863358ed88abd200a0",
+              "schemaVersion": "fixture/1"
+            },
+            "capture": {
+              "id": "00000000-0000-4000-8000-000000002105",
+              "hash": "633a2d8a427cfc31d7eaf0d6484e7ea80d093ea51c3a8b3ce23985c95e98276f",
+              "mode": "stored",
+              "rawBytesHash": "36634e3871b4e1e02c435538dc99da79ea228f412ada88ba9649f27c54a1ea58",
+              "capturedAt": "2026-10-07T00:00:00.000Z"
+            },
+            "evidence": {
+              "id": "00000000-0000-4000-8000-000000002107",
+              "hash": "a82792a467b6de00f3fd3b60a28b2524a729b559361ec8d20cf1d026da3a7dde",
+              "referenceRevisionId": null
+            },
+            "captureRights": {
+              "id": "00000000-0000-4000-8000-000000002103",
+              "hash": "1b39d5c5a52c055bf4da45ac22a626ec2a17f53dc09bc97f6f86346185f49909"
+            },
+            "processingRights": {
+              "id": "00000000-0000-4000-8000-000000002103",
+              "hash": "1b39d5c5a52c055bf4da45ac22a626ec2a17f53dc09bc97f6f86346185f49909"
+            },
+            "applicability": {
+              "id": "00000000-0000-4000-8000-000000004303",
+              "hash": "4011b002a79179eabb7d33073c2dcfa61f57064e16172614e7fdac49f9f2a952"
+            }
+          }
+        ],
+        "publicTailLatency": {
+          "request": {
+            "revisionId": "inferencex-observed-2026-10-05",
+            "normalizedHash": "ee7677f9604729232de7062936817334d0a6db25211bd2fe68cc9d8ab3166e47",
+            "rowId": "440994",
+            "model": "dsv4",
+            "inputTokens": 8192,
+            "outputTokens": 1024,
+            "limits": {
+              "ttft": {
+                "value": "800",
+                "unit": "ms"
+              },
+              "itl": {
+                "value": "70",
+                "unit": "ms"
+              }
+            }
+          },
+          "source": {
+            "revisionId": "inferencex-observed-2026-10-05",
+            "sourceKind": "public_benchmark",
+            "syntheticDependency": false,
+            "rights": "unconfirmed",
+            "normalizedHash": "ee7677f9604729232de7062936817334d0a6db25211bd2fe68cc9d8ab3166e47",
+            "rawBytesHash": null,
+            "retrievedAt": "2026-10-05T16:18:00.726550+00:00",
+            "sourceLocation": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4-Pro&sequence=8k%2F1k&powerValid=strictV2"
+          },
+          "rawRow": {
+            "rowId": "440994",
+            "hash": "51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb",
+            "hashVersion": "inferencex-json-row/1"
+          },
+          "evaluationHash": "bbb1a168e97988d39ea61ccac512f50e9cfa5dfaf8f0ef9f2295b1b7d359e1db"
+        },
+        "outcomeDefinition": null,
+        "policyVersion": "tca-recognition/1"
+      },
+      "inputHash": "6cd4f41a1f34c05ccfa2c758042e1ae8b6bee49c6a0caa211ba3676aad12aa8b",
+      "resultHash": "0805f43758d3ab8b36e76bd57f2530423b5a691c5599c314517170ac70d7424d",
+      "fingerprint": "3e4b320e06f6721579666e6c420877315e84d91a6eb025455efbbbf17ba761c4",
+      "result": {
+        "total": {
+          "status": "calculated",
+          "value": {
+            "amount": "5000000",
+            "currency": "KRW"
+          }
+        },
+        "recognitionBasis": "period_cost",
+        "rows": [
+          {
+            "lineRevisionId": "00000000-0000-4000-8000-000000000020",
+            "sourceLineKey": "api",
+            "economicEventId": "00000000-0000-4000-8000-000000000200",
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "5000000",
+                "currency": "KRW"
+              }
+            },
+            "includedInTotal": true
+          }
+        ],
+        "completeness": {
+          "status": "complete",
+          "requiredCount": 1,
+          "resolvedCount": 1,
+          "missingFields": []
+        },
+        "syntheticDependency": true,
+        "evidenceLevels": [
+          "assumed"
+        ],
+        "excludedCategories": [],
+        "unallocated": {
+          "status": "calculated",
+          "value": {
+            "amount": "5000000",
+            "currency": "KRW"
+          }
+        },
+        "claimEligibility": {
+          "boundaryTotal": true,
+          "realizedSavings": false
+        },
+        "publicTailLatency": {
+          "scope": "public_benchmark_configuration",
+          "source": {
+            "revisionId": "inferencex-observed-2026-10-05",
+            "sourceKind": "public_benchmark",
+            "syntheticDependency": false,
+            "rights": "unconfirmed",
+            "normalizedHash": "ee7677f9604729232de7062936817334d0a6db25211bd2fe68cc9d8ab3166e47",
+            "rawBytesHash": null,
+            "retrievedAt": "2026-10-05T16:18:00.726550+00:00",
+            "sourceLocation": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4-Pro&sequence=8k%2F1k&powerValid=strictV2"
+          },
+          "conditions": {
+            "model": "dsv4",
+            "hardware": "b200",
+            "benchmarkType": "single_turn",
+            "inputTokens": 8192,
+            "outputTokens": 1024
+          },
+          "rawRowHashVersion": "inferencex-json-row/1",
+          "rawRowCanonicalJson": "{\"benchmark_type\":\"single_turn\",\"conc\":64,\"curve_date\":\"2026-09-03\",\"curve_run_started_at\":\"2026-09-03 22:38:12+00\",\"curve_workflow_run_id\":\"2401\",\"date\":\"2026-09-03\",\"decode_dp_attention\":true,\"decode_ep\":8,\"decode_num_workers\":0,\"decode_tp\":8,\"disagg\":false,\"framework\":\"vllm\",\"hardware\":\"b200\",\"id\":\"440994\",\"image\":\"vllm/vllm-openai:nightly-7c5dc571cbd1064ecc8a9b1045637ff647aa22cb\",\"is_multinode\":false,\"isl\":8192,\"metrics\":{\"avg_power_w\":645.911,\"avg_total_gpu_power_w\":5167.287,\"dcp_size\":1,\"input_tput_per_gpu\":1288.7971959815943,\"joules_per_input_token\":0.501173,\"joules_per_output_token\":4.016292,\"joules_per_successful_query\":3702.061148,\"joules_per_total_token\":0.445573,\"kv_cache_pool_tokens\":375856,\"mean_e2el\":45.069108867611796,\"mean_intvty\":20.936662574199314,\"mean_itl\":0.0478271600887815,\"mean_tpot\":0.04776310438476097,\"mean_ttft\":1.0317282624597284,\"median_e2el\":46.22518243198283,\"median_intvty\":20.05353172202492,\"median_itl\":0.027836429188027978,\"median_tpot\":0.04986652794438665,\"median_ttft\":0.5964291490381584,\"output_tput_per_gpu\":160.82267313299127,\"p90_e2el\":52.447500177426264,\"p90_intvty\":18.81392088790799,\"p90_itl\":0.02869328819215298,\"p90_tpot\":0.0531521316560184,\"p90_ttft\":1.2788338783662767,\"p99.9_e2el\":57.56937823016834,\"p99.9_intvty\":17.86344810934821,\"p99.9_itl\":0.5241070262109863,\"p99.9_tpot\":0.05598023370844541,\"p99.9_ttft\":7.162278276194121,\"p99_e2el\":55.14904502678663,\"p99_intvty\":18.208689584478815,\"p99_itl\":0.47335140021052213,\"p99_tpot\":0.0549188339644389,\"p99_ttft\":6.396307386890985,\"pcp_size\":1,\"power_metric_schema_version\":2,\"power_valid\":1,\"pp\":1,\"std_e2el\":6.317680577736385,\"std_intvty\":165.061078989086,\"std_itl\":0.0904199112731381,\"std_tpot\":0.006058363401744884,\"std_ttft\":1.1392729191662505,\"total_gpu_energy_j\":2369319.135,\"tput_per_gpu\":1449.6198691145855},\"model\":\"dsv4\",\"num_decode_gpu\":64,\"num_prefill_gpu\":64,\"offload_mode\":\"off\",\"osl\":1024,\"power_audit\":null,\"power_invalid_reasons\":null,\"precision\":\"fp4\",\"prefill_dp_attention\":true,\"prefill_ep\":8,\"prefill_num_workers\":0,\"prefill_tp\":8,\"recipe_fingerprint\":\"c8ce592d441bf2e96809f26e68de623f14d7de2060a76e4ca423d36b2b851ecb\",\"run_url\":\"https://github.com/SemiAnalysisAI/InferenceX/actions/runs/33554397154/attempts/1\",\"spec_method\":\"none\",\"workers\":null}",
+          "evaluation": {
+            "engineVersion": "goodput-tail-latency-v1",
+            "status": "undetermined",
+            "row": {
+              "rowId": "440994",
+              "rawRowHash": "51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb"
+            },
+            "checks": {
+              "ttft": {
+                "kind": "ttft",
+                "row": {
+                  "rowId": "440994",
+                  "rawRowHash": "51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb"
+                },
+                "sourceField": null,
+                "measured": null,
+                "limit": {
+                  "value": "800",
+                  "unit": "ms"
+                },
+                "status": "undetermined",
+                "reasonCode": "P99_MISSING"
+              },
+              "itl": {
+                "kind": "itl",
+                "row": {
+                  "rowId": "440994",
+                  "rawRowHash": "51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb"
+                },
+                "sourceField": null,
+                "measured": null,
+                "limit": {
+                  "value": "70",
+                  "unit": "ms"
+                },
+                "status": "undetermined",
+                "reasonCode": "P99_MISSING"
+              }
+            }
+          },
+          "jointSuccessRate": null,
+          "customerQualityConfirmed": false,
+          "publicationAllowed": false
+        },
+        "unitCost": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED",
+          "missingFields": [
+            "outcome"
+          ]
+        },
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_UNCONFIRMED"
+        }
+      }
+    }
+  },
+  "stored": {
+    "document": "{\"format\": \"ai-cost-dashboard/result\", \"result\": {\"rows\": [{\"cost\": {\"value\": {\"amount\": \"5000000\", \"currency\": \"KRW\"}, \"status\": \"calculated\"}, \"sourceLineKey\": \"api\", \"lineRevisionId\": \"00000000-0000-4000-8000-000000000020\", \"economicEventId\": \"00000000-0000-4000-8000-000000000200\", \"includedInTotal\": true}], \"total\": {\"value\": {\"amount\": \"5000000\", \"currency\": \"KRW\"}, \"status\": \"calculated\"}, \"outcome\": {\"status\": \"unknown\", \"reasonCode\": \"OUTCOME_UNCONFIRMED\"}, \"unitCost\": {\"status\": \"unknown\", \"reasonCode\": \"OUTCOME_NOT_MEASURED\", \"missingFields\": [\"outcome\"]}, \"unallocated\": {\"value\": {\"amount\": \"5000000\", \"currency\": \"KRW\"}, \"status\": \"calculated\"}, \"completeness\": {\"status\": \"complete\", \"missingFields\": [], \"requiredCount\": 1, \"resolvedCount\": 1}, \"evidenceLevels\": [\"assumed\"], \"claimEligibility\": {\"boundaryTotal\": true, \"realizedSavings\": false}, \"recognitionBasis\": \"period_cost\", \"publicTailLatency\": {\"scope\": \"public_benchmark_configuration\", \"source\": {\"rights\": \"unconfirmed\", \"revisionId\": \"inferencex-observed-2026-10-05\", \"sourceKind\": \"public_benchmark\", \"retrievedAt\": \"2026-10-05T16:18:00.726550+00:00\", \"rawBytesHash\": null, \"normalizedHash\": \"ee7677f9604729232de7062936817334d0a6db25211bd2fe68cc9d8ab3166e47\", \"sourceLocation\": \"https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4-Pro&sequence=8k%2F1k&powerValid=strictV2\", \"syntheticDependency\": false}, \"conditions\": {\"model\": \"dsv4\", \"hardware\": \"b200\", \"inputTokens\": 8192, \"outputTokens\": 1024, \"benchmarkType\": \"single_turn\"}, \"evaluation\": {\"row\": {\"rowId\": \"440994\", \"rawRowHash\": \"51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb\"}, \"checks\": {\"itl\": {\"row\": {\"rowId\": \"440994\", \"rawRowHash\": \"51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb\"}, \"kind\": \"itl\", \"limit\": {\"unit\": \"ms\", \"value\": \"70\"}, \"status\": \"undetermined\", \"measured\": null, \"reasonCode\": \"P99_MISSING\", \"sourceField\": null}, \"ttft\": {\"row\": {\"rowId\": \"440994\", \"rawRowHash\": \"51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb\"}, \"kind\": \"ttft\", \"limit\": {\"unit\": \"ms\", \"value\": \"800\"}, \"status\": \"undetermined\", \"measured\": null, \"reasonCode\": \"P99_MISSING\", \"sourceField\": null}}, \"status\": \"undetermined\", \"engineVersion\": \"goodput-tail-latency-v1\"}, \"jointSuccessRate\": null, \"rawRowHashVersion\": \"inferencex-json-row/1\", \"publicationAllowed\": false, \"rawRowCanonicalJson\": \"{\\\"benchmark_type\\\":\\\"single_turn\\\",\\\"conc\\\":64,\\\"curve_date\\\":\\\"2026-09-03\\\",\\\"curve_run_started_at\\\":\\\"2026-09-03 22:38:12+00\\\",\\\"curve_workflow_run_id\\\":\\\"2401\\\",\\\"date\\\":\\\"2026-09-03\\\",\\\"decode_dp_attention\\\":true,\\\"decode_ep\\\":8,\\\"decode_num_workers\\\":0,\\\"decode_tp\\\":8,\\\"disagg\\\":false,\\\"framework\\\":\\\"vllm\\\",\\\"hardware\\\":\\\"b200\\\",\\\"id\\\":\\\"440994\\\",\\\"image\\\":\\\"vllm/vllm-openai:nightly-7c5dc571cbd1064ecc8a9b1045637ff647aa22cb\\\",\\\"is_multinode\\\":false,\\\"isl\\\":8192,\\\"metrics\\\":{\\\"avg_power_w\\\":645.911,\\\"avg_total_gpu_power_w\\\":5167.287,\\\"dcp_size\\\":1,\\\"input_tput_per_gpu\\\":1288.7971959815943,\\\"joules_per_input_token\\\":0.501173,\\\"joules_per_output_token\\\":4.016292,\\\"joules_per_successful_query\\\":3702.061148,\\\"joules_per_total_token\\\":0.445573,\\\"kv_cache_pool_tokens\\\":375856,\\\"mean_e2el\\\":45.069108867611796,\\\"mean_intvty\\\":20.936662574199314,\\\"mean_itl\\\":0.0478271600887815,\\\"mean_tpot\\\":0.04776310438476097,\\\"mean_ttft\\\":1.0317282624597284,\\\"median_e2el\\\":46.22518243198283,\\\"median_intvty\\\":20.05353172202492,\\\"median_itl\\\":0.027836429188027978,\\\"median_tpot\\\":0.04986652794438665,\\\"median_ttft\\\":0.5964291490381584,\\\"output_tput_per_gpu\\\":160.82267313299127,\\\"p90_e2el\\\":52.447500177426264,\\\"p90_intvty\\\":18.81392088790799,\\\"p90_itl\\\":0.02869328819215298,\\\"p90_tpot\\\":0.0531521316560184,\\\"p90_ttft\\\":1.2788338783662767,\\\"p99.9_e2el\\\":57.56937823016834,\\\"p99.9_intvty\\\":17.86344810934821,\\\"p99.9_itl\\\":0.5241070262109863,\\\"p99.9_tpot\\\":0.05598023370844541,\\\"p99.9_ttft\\\":7.162278276194121,\\\"p99_e2el\\\":55.14904502678663,\\\"p99_intvty\\\":18.208689584478815,\\\"p99_itl\\\":0.47335140021052213,\\\"p99_tpot\\\":0.0549188339644389,\\\"p99_ttft\\\":6.396307386890985,\\\"pcp_size\\\":1,\\\"power_metric_schema_version\\\":2,\\\"power_valid\\\":1,\\\"pp\\\":1,\\\"std_e2el\\\":6.317680577736385,\\\"std_intvty\\\":165.061078989086,\\\"std_itl\\\":0.0904199112731381,\\\"std_tpot\\\":0.006058363401744884,\\\"std_ttft\\\":1.1392729191662505,\\\"total_gpu_energy_j\\\":2369319.135,\\\"tput_per_gpu\\\":1449.6198691145855},\\\"model\\\":\\\"dsv4\\\",\\\"num_decode_gpu\\\":64,\\\"num_prefill_gpu\\\":64,\\\"offload_mode\\\":\\\"off\\\",\\\"osl\\\":1024,\\\"power_audit\\\":null,\\\"power_invalid_reasons\\\":null,\\\"precision\\\":\\\"fp4\\\",\\\"prefill_dp_attention\\\":true,\\\"prefill_ep\\\":8,\\\"prefill_num_workers\\\":0,\\\"prefill_tp\\\":8,\\\"recipe_fingerprint\\\":\\\"c8ce592d441bf2e96809f26e68de623f14d7de2060a76e4ca423d36b2b851ecb\\\",\\\"run_url\\\":\\\"https://github.com/SemiAnalysisAI/InferenceX/actions/runs/33554397154/attempts/1\\\",\\\"spec_method\\\":\\\"none\\\",\\\"workers\\\":null}\", \"customerQualityConfirmed\": false}, \"excludedCategories\": [], \"syntheticDependency\": true}, \"version\": 3, \"scenario\": {\"tca\": {\"outcome\": {\"status\": \"unknown\", \"reasonCode\": \"OUTCOME_UNCONFIRMED\"}, \"dataMode\": \"demo\", \"ledgerHash\": \"adc3dad2486e71bd484189f43f7f4bbcd74eaea7f99a25065608affb9e3269f2\", \"boundaryHash\": \"60101fe7312500fe0b06c39c2656f79a45d2a611496f0af3a62631071018691b\", \"policyVersion\": \"tca-recognition/1\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"ledgerRevisionId\": \"00000000-0000-4000-8000-000000000004\", \"publicTailLatency\": {\"model\": \"dsv4\", \"rowId\": \"440994\", \"limits\": {\"itl\": {\"unit\": \"ms\", \"value\": \"70\"}, \"ttft\": {\"unit\": \"ms\", \"value\": \"800\"}}, \"revisionId\": \"inferencex-observed-2026-10-05\", \"inputTokens\": 8192, \"outputTokens\": 1024, \"normalizedHash\": \"ee7677f9604729232de7062936817334d0a6db25211bd2fe68cc9d8ab3166e47\"}, \"boundaryRevisionId\": \"00000000-0000-4000-8000-000000000003\", \"outcomeDefinitionRevisionId\": null}, \"periods\": [{\"periodId\": \"Y1\", \"employees\": \"1000\"}, {\"periodId\": \"Y2\", \"employees\": \"2000\"}], \"releaseId\": \"synthetic-release\", \"selection\": {\"chat\": \"api-basic\", \"agent\": \"api-flagship\", \"analysis\": \"gpu-rental\"}, \"workloads\": [{\"workloadId\": \"chat\", \"requiredTier\": \"basic\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.5\", \"Y2\": \"0.5\"}}, {\"workloadId\": \"analysis\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.2\", \"Y2\": \"0.2\"}}, {\"workloadId\": \"agent\", \"requiredTier\": \"flagship\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.1\", \"Y2\": \"0.1\"}}], \"schemaVersion\": 7, \"workloadSetId\": \"synthetic-set\", \"pricingCondition\": \"reserved_1_year\", \"baselineSelection\": {\"chat\": \"api-basic\", \"agent\": \"api-flagship\", \"analysis\": \"api-balanced\"}}, \"inputHash\": \"6cd4f41a1f34c05ccfa2c758042e1ae8b6bee49c6a0caa211ba3676aad12aa8b\", \"resultHash\": \"0805f43758d3ab8b36e76bd57f2530423b5a691c5599c314517170ac70d7424d\", \"fingerprint\": \"3e4b320e06f6721579666e6c420877315e84d91a6eb025455efbbbf17ba761c4\", \"engineVersion\": \"tca-1.0.0\", \"inputManifest\": {\"ledgerHash\": \"adc3dad2486e71bd484189f43f7f4bbcd74eaea7f99a25065608affb9e3269f2\", \"boundaryHash\": \"60101fe7312500fe0b06c39c2656f79a45d2a611496f0af3a62631071018691b\", \"scenarioHash\": \"ab80ed96a3ea0c1209a96ae0fdf7261bb28b79ef2566471ec0d883e02b249311\", \"policyVersion\": \"tca-recognition/1\", \"evidenceBindings\": [{\"ref\": {\"scope\": \"organization\", \"dataMode\": \"demo\", \"dataType\": \"telemetry\", \"revisionId\": \"00000000-0000-4000-8000-000000002107\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"applicabilityRevisionId\": \"00000000-0000-4000-8000-000000004303\"}, \"source\": {\"id\": \"00000000-0000-4000-8000-000000002102\", \"hash\": \"4adba8255a932ba85afefcaf50ad4b44e28301744d4ad0863358ed88abd200a0\", \"schemaVersion\": \"fixture/1\"}, \"capture\": {\"id\": \"00000000-0000-4000-8000-000000002105\", \"hash\": \"633a2d8a427cfc31d7eaf0d6484e7ea80d093ea51c3a8b3ce23985c95e98276f\", \"mode\": \"stored\", \"capturedAt\": \"2026-10-07T00:00:00.000Z\", \"rawBytesHash\": \"36634e3871b4e1e02c435538dc99da79ea228f412ada88ba9649f27c54a1ea58\"}, \"evidence\": {\"id\": \"00000000-0000-4000-8000-000000002107\", \"hash\": \"a82792a467b6de00f3fd3b60a28b2524a729b559361ec8d20cf1d026da3a7dde\", \"referenceRevisionId\": null}, \"applicability\": {\"id\": \"00000000-0000-4000-8000-000000004303\", \"hash\": \"4011b002a79179eabb7d33073c2dcfa61f57064e16172614e7fdac49f9f2a952\"}, \"captureRights\": {\"id\": \"00000000-0000-4000-8000-000000002103\", \"hash\": \"1b39d5c5a52c055bf4da45ac22a626ec2a17f53dc09bc97f6f86346185f49909\"}, \"lineRevisionId\": \"00000000-0000-4000-8000-000000000020\", \"processingRights\": {\"id\": \"00000000-0000-4000-8000-000000002103\", \"hash\": \"1b39d5c5a52c055bf4da45ac22a626ec2a17f53dc09bc97f6f86346185f49909\"}}], \"ledgerRevisionId\": \"00000000-0000-4000-8000-000000000004\", \"costLineRevisions\": [{\"id\": \"00000000-0000-4000-8000-000000000020\", \"hash\": \"1a477bd143a692775027ea885d58bc150066b38d1f9a26d44eeb3b5ecd5552c9\"}], \"outcomeDefinition\": null, \"publicTailLatency\": {\"rawRow\": {\"hash\": \"51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb\", \"rowId\": \"440994\", \"hashVersion\": \"inferencex-json-row/1\"}, \"source\": {\"rights\": \"unconfirmed\", \"revisionId\": \"inferencex-observed-2026-10-05\", \"sourceKind\": \"public_benchmark\", \"retrievedAt\": \"2026-10-05T16:18:00.726550+00:00\", \"rawBytesHash\": null, \"normalizedHash\": \"ee7677f9604729232de7062936817334d0a6db25211bd2fe68cc9d8ab3166e47\", \"sourceLocation\": \"https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4-Pro&sequence=8k%2F1k&powerValid=strictV2\", \"syntheticDependency\": false}, \"request\": {\"model\": \"dsv4\", \"rowId\": \"440994\", \"limits\": {\"itl\": {\"unit\": \"ms\", \"value\": \"70\"}, \"ttft\": {\"unit\": \"ms\", \"value\": \"800\"}}, \"revisionId\": \"inferencex-observed-2026-10-05\", \"inputTokens\": 8192, \"outputTokens\": 1024, \"normalizedHash\": \"ee7677f9604729232de7062936817334d0a6db25211bd2fe68cc9d8ab3166e47\"}, \"evaluationHash\": \"bbb1a168e97988d39ea61ccac512f50e9cfa5dfaf8f0ef9f2295b1b7d359e1db\"}, \"boundaryRevisionId\": \"00000000-0000-4000-8000-000000000003\", \"engineArtifactHash\": \"11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b\"}, \"policyVersion\": \"tca-recognition/1\", \"engineArtifactHash\": \"11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b\"}",
+    "input_hash": "6cd4f41a1f34c05ccfa2c758042e1ae8b6bee49c6a0caa211ba3676aad12aa8b",
+    "result_hash": "0805f43758d3ab8b36e76bd57f2530423b5a691c5599c314517170ac70d7424d",
+    "fingerprint": "3e4b320e06f6721579666e6c420877315e84d91a6eb025455efbbbf17ba761c4"
+  },
+  "originalFixedRecordId": "7a635e44-cacb-4b23-ac13-8aac40cc85e8",
+  "originalSqlJsonUnchanged": true,
+  "publicData": "actual frozen InferenceX row; normalized rawRowCanonicalJson; rawBytesHash null; rights unconfirmed"
+}

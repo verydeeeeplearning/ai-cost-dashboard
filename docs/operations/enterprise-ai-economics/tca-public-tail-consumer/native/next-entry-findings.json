@@ -1,0 +1,92 @@
+{
+  "entry": "actual src/app/api route.ts exports; actual enterprise-composition.ts factories/UoW",
+  "injection": "test-only DB resolver and synthetic actor; real migrated disk PGlite",
+  "transport": "Web Request/Response route entry invocation; live Next compiler/TCP not exercised",
+  "dataDir": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\evidence-cross\\2f5931d6-cfa4-4053-9e8a-505eac15c947",
+  "findings": [
+    {
+      "flow": "actual public route same-row p99/units/missing limits/no audit",
+      "status": "PASS"
+    },
+    {
+      "flow": "preview/freeze/replay/read/csv",
+      "runId": "ee4cc006-5916-4f88-98b9-39ab38e13b35",
+      "fingerprint": "5477cf1b318d9cd9cf156fea3167ec90ad71a0b771a8c56fc7e08eb0736fd1e5",
+      "status": "PASS",
+      "publicTail": {
+        "scope": "public_benchmark_configuration",
+        "source": {
+          "revisionId": "inferencex-observed-2026-10-05",
+          "sourceKind": "public_benchmark",
+          "syntheticDependency": false,
+          "rights": "unconfirmed",
+          "normalizedHash": "ee7677f9604729232de7062936817334d0a6db25211bd2fe68cc9d8ab3166e47",
+          "rawBytesHash": null,
+          "retrievedAt": "2026-10-05T16:18:00.726550+00:00",
+          "sourceLocation": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4-Pro&sequence=8k%2F1k&powerValid=strictV2"
+        },
+        "conditions": {
+          "model": "dsv4",
+          "hardware": "b200",
+          "benchmarkType": "single_turn",
+          "inputTokens": 8192,
+          "outputTokens": 1024
+        },
+        "rawRowHashVersion": "inferencex-json-row/1",
+        "rawRowCanonicalJson": "{\"benchmark_type\":\"single_turn\",\"conc\":64,\"curve_date\":\"2026-09-03\",\"curve_run_started_at\":\"2026-09-03 22:38:12+00\",\"curve_workflow_run_id\":\"2401\",\"date\":\"2026-09-03\",\"decode_dp_attention\":true,\"decode_ep\":8,\"decode_num_workers\":0,\"decode_tp\":8,\"disagg\":false,\"framework\":\"vllm\",\"hardware\":\"b200\",\"id\":\"440994\",\"image\":\"vllm/vllm-openai:nightly-7c5dc571cbd1064ecc8a9b1045637ff647aa22cb\",\"is_multinode\":false,\"isl\":8192,\"metrics\":{\"avg_power_w\":645.911,\"avg_total_gpu_power_w\":5167.287,\"dcp_size\":1,\"input_tput_per_gpu\":1288.7971959815943,\"joules_per_input_token\":0.501173,\"joules_per_output_token\":4.016292,\"joules_per_successful_query\":3702.061148,\"joules_per_total_token\":0.445573,\"kv_cache_pool_tokens\":375856,\"mean_e2el\":45.069108867611796,\"mean_intvty\":20.936662574199314,\"mean_itl\":0.0478271600887815,\"mean_tpot\":0.04776310438476097,\"mean_ttft\":1.0317282624597284,\"median_e2el\":46.22518243198283,\"median_intvty\":20.05353172202492,\"median_itl\":0.027836429188027978,\"median_tpot\":0.04986652794438665,\"median_ttft\":0.5964291490381584,\"output_tput_per_gpu\":160.82267313299127,\"p90_e2el\":52.447500177426264,\"p90_intvty\":18.81392088790799,\"p90_itl\":0.02869328819215298,\"p90_tpot\":0.0531521316560184,\"p90_ttft\":1.2788338783662767,\"p99.9_e2el\":57.56937823016834,\"p99.9_intvty\":17.86344810934821,\"p99.9_itl\":0.5241070262109863,\"p99.9_tpot\":0.05598023370844541,\"p99.9_ttft\":7.162278276194121,\"p99_e2el\":55.14904502678663,\"p99_intvty\":18.208689584478815,\"p99_itl\":0.47335140021052213,\"p99_tpot\":0.0549188339644389,\"p99_ttft\":6.396307386890985,\"pcp_size\":1,\"power_metric_schema_version\":2,\"power_valid\":1,\"pp\":1,\"std_e2el\":6.317680577736385,\"std_intvty\":165.061078989086,\"std_itl\":0.0904199112731381,\"std_tpot\":0.006058363401744884,\"std_ttft\":1.1392729191662505,\"total_gpu_energy_j\":2369319.135,\"tput_per_gpu\":1449.6198691145855},\"model\":\"dsv4\",\"num_decode_gpu\":64,\"num_prefill_gpu\":64,\"offload_mode\":\"off\",\"osl\":1024,\"power_audit\":null,\"power_invalid_reasons\":null,\"precision\":\"fp4\",\"prefill_dp_attention\":true,\"prefill_ep\":8,\"prefill_num_workers\":0,\"prefill_tp\":8,\"recipe_fingerprint\":\"c8ce592d441bf2e96809f26e68de623f14d7de2060a76e4ca423d36b2b851ecb\",\"run_url\":\"https://github.com/SemiAnalysisAI/InferenceX/actions/runs/33554397154/attempts/1\",\"spec_method\":\"none\",\"workers\":null}",
+        "evaluation": {
+          "engineVersion": "goodput-tail-latency-v1",
+          "status": "undetermined",
+          "row": {
+            "rowId": "440994",
+            "rawRowHash": "51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb"
+          },
+          "checks": {
+            "ttft": {
+              "kind": "ttft",
+              "row": {
+                "rowId": "440994",
+                "rawRowHash": "51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb"
+              },
+              "sourceField": null,
+              "measured": null,
+              "limit": {
+                "value": "800",
+                "unit": "ms"
+              },
+              "status": "undetermined",
+              "reasonCode": "P99_MISSING"
+            },
+            "itl": {
+              "kind": "itl",
+              "row": {
+                "rowId": "440994",
+                "rawRowHash": "51b8c8b09a8fa641f76df66bc8a85e68ab20cca68d05631195e7755fddc86ecb"
+              },
+              "sourceField": null,
+              "measured": null,
+              "limit": {
+                "value": "70",
+                "unit": "ms"
+              },
+              "status": "undetermined",
+              "reasonCode": "P99_MISSING"
+            }
+          }
+        },
+        "jointSuccessRate": null,
+        "customerQualityConfirmed": false,
+        "publicationAllowed": false
+      }
+    },
+    {
+      "flow": "fixed-read scope/query/actor/no-write",
+      "status": "PASS"
+    },
+    {
+      "flow": "current rights masking/csv denial/immutable past documents",
+      "status": "PASS"
+    }
+  ],
+  "customer": "deferred"
+}

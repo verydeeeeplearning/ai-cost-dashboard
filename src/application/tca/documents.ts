@@ -4,6 +4,11 @@ import type { OutcomeDenominator } from '@/domain/enterprise/alternative'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { EnterpriseEvidenceRef } from '@/domain/enterprise/context'
 import type { CostLedgerEvaluation } from '@/domain/tca/cost-ledger'
+import type {
+  TcaPublicTailLatencyRequest,
+  TcaPublicTailLatencyManifest,
+  TcaPublicTailLatencyResult,
+} from './public-tail-latency'
 
 export const TCA_ENGINE_VERSION = 'tca-1.0.0'
 export const TCA_POLICY_VERSION = 'tca-recognition/1'
@@ -19,6 +24,7 @@ export interface ScenarioInput7 extends Omit<ScenarioInput, 'schemaVersion'> {
     readonly policyVersion: typeof TCA_POLICY_VERSION
     readonly outcomeDefinitionRevisionId: string | null
     readonly outcome: OutcomeDenominator
+    readonly publicTailLatency?: TcaPublicTailLatencyRequest
   }
 }
 
@@ -33,6 +39,7 @@ export interface TcaInputManifest {
   readonly evidenceBindings: readonly TcaEvidenceBindingManifest[]
   readonly projectionBindings?: readonly TcaProjectionBindingManifest[]
   readonly supportBindings?: readonly TcaSupportBindingManifest[]
+  readonly publicTailLatency?: TcaPublicTailLatencyManifest
   readonly outcomeDefinition: { readonly id: string; readonly hash: string } | null
   readonly policyVersion: typeof TCA_POLICY_VERSION
 }
@@ -75,6 +82,7 @@ export type TcaPlanResult = Omit<CostLedgerEvaluation, 'total' | 'unallocated' |
   readonly unallocated: EnterpriseCostValueDto
   readonly unitCost: EnterpriseCostValueDto
   readonly outcome: OutcomeDenominator
+  readonly publicTailLatency?: TcaPublicTailLatencyResult
   readonly rows: readonly (Omit<CostLedgerEvaluation['rows'][number], 'cost'> & {
     readonly cost: EnterpriseCostValueDto
   })[]

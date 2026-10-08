@@ -32,6 +32,7 @@ import {
   type ResultDocument3,
 } from './documents'
 import type { TcaFixedEvidence } from './fixed-evidence'
+import { evaluateTcaPublicTailLatency, type TcaFixedPublicTailLatency } from './public-tail-latency'
 
 export function normalizeTcaScenario(input: ScenarioInput7) {
   const { tca, ...base } = input
@@ -74,6 +75,7 @@ export async function evaluateTca(
     readonly evidenceBindings?: readonly TcaFixedEvidence[]
     readonly projectionBindings?: readonly TcaFixedProjection[]
     readonly supportBindings?: readonly TcaFixedSupportCharge[]
+    readonly publicTailLatency?: TcaFixedPublicTailLatency
   },
   hasher: Hasher,
 ): Promise<ResultDocument3> {
@@ -108,6 +110,11 @@ export async function evaluateTca(
     hasher,
   )
   const evaluated = evaluateCostLedger(boundary, ledger)
+  const publicTailLatency = await evaluateTcaPublicTailLatency(
+    plan.publicTailLatency,
+    input.publicTailLatency,
+    hasher,
+  )
   const outcome = plan.outcome
   const definition = input.definition ?? null
   if (plan.outcomeDefinitionRevisionId !== null) {
@@ -160,12 +167,20 @@ export async function evaluateTca(
     evidenceBindings,
     ...(projections.length === 0 ? {} : { projectionBindings: projections }),
     ...(supports.length === 0 ? {} : { supportBindings: supports }),
+    ...(publicTailLatency === null ? {} : { publicTailLatency: publicTailLatency.manifest }),
     outcomeDefinition:
       definition === null ? null : { id: definition.id, hash: definition.payloadHash },
     policyVersion: TCA_POLICY_VERSION,
   }
   const result = {
     ...evaluated,
+    ...(publicTailLatency === null
+      ? {}
+      : {
+          publicTailLatency: publicTailLatency.result,
+          syntheticDependency:
+            evaluated.syntheticDependency || publicTailLatency.result.source.syntheticDependency,
+        }),
     total: tcaCostDto(evaluated.total),
     unallocated: tcaCostDto(evaluated.unallocated),
     unitCost: tcaCostDto(unitCost),

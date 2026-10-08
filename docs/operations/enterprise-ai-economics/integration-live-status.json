@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T15:06:56.830034+00:00",
-  "head": "4f5aed4c (UI receiver verified; contract checkpoint follows)",
+  "updatedUtc": "2026-10-08T15:47:10.170510+00:00",
+  "head": "812226f1 + public-tail stored consumer verified (checkpoint follows)",
   "lastCompletedCommand": {
     "command": "pnpm lint:arch",
     "state": "completed",
@@ -21,7 +21,7 @@
     "domainPass": true,
     "sourceHead": "999283eca01c348a1128c31aa399008a3f7a1b0b"
   },
-  "activeWork": "UI source/evidence original859 and native835 verified; client+actual Next entry6 PASS. J01/J06/J08 exact server handoff published. Stored public tail consumer in progress; T08/billing production leaves reserved to parent; parser/mapping chain pending; latest whole gate UNRUN.",
+  "activeWork": "Stored public tail server/Input7/Result3/strict DB/actual Next/CSV/backup51 distinct tests verified; 11a/7bf archive preserved. Parent J08 leaf assigned; T08 and billing production common integration now priority; parser/mapping/P01/UI full tail pending; latest whole gate UNRUN.",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": true,
@@ -582,5 +582,20 @@
     "browser": "worker31PASS at ddbd48dd; current integration browser UNRUN",
     "contract": "ui-j01-j06-j08-server-contract.md",
     "proof": "ui-portfolio-state-integration/README.md"
+  },
+  "storedPublicTail": {
+    "proof": "tca-public-tail-consumer/README.md",
+    "api": "tca-public-tail-consumer/api-contract.md",
+    "distinctTestsPassed": 51,
+    "actualNextEntryTestsPassed": 4,
+    "unitActualAndSyntheticTestsPassed": 7,
+    "productionHttpTestsPassed": 3,
+    "typecheck": "PASS",
+    "scopedLint": "PASS_WARNING0",
+    "format": "PASS",
+    "arch": "1646/8466 PASS",
+    "currentTcaArtifact": "11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b",
+    "currentProjectionArtifact": "7bf63192abff77e9a6ebbe6c4c7a8c714c2c6e6e1a2ab9768dbd7f95b1279a8e",
+    "wholeG04": "PARTIAL; P01/UI/browser/nativePG/customer UNRUN"
   }
 }
