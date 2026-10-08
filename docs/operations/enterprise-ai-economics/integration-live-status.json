@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T02:31:17.570358+00:00",
-  "head": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+  "updatedUtc": "2026-10-08T02:45:41.936462+00:00",
+  "head": "48e02e51bf7a7dc474b21bc32e8aa2ba68284b9f",
   "lastCompletedCommand": {
     "command": "NEXT_DIST_DIR=.next/local-share-build pnpm build",
     "runnerPid": 68628,
@@ -110,9 +110,10 @@
     "wholeLatestGate": "UNRUN"
   },
   "acceptance": {
-    "localExactOraclePass": 55,
-    "partialPass": 125,
-    "customer": "CUSTOMER-01~05 deferred; mock gaps remain actionable"
+    "localExactOraclePass": 61,
+    "partialPass": 119,
+    "customer": "CUSTOMER-01~05 deferred; mock gaps remain actionable",
+    "r0Evidence": "r0-local-oracle-review/README.md"
   },
   "localShares": {
     "implementation": "414d9cd",
@@ -321,5 +322,19 @@
   "pendingLeafDeliveries": {
     "supportCharge": "c412244fa43b32a96dc90c7ac6dc946fe1ec7641",
     "billingScope": "8bfac33105790d86eb80a0c14391ae15c344615a"
+  },
+  "leafIntegration": {
+    "supportCharge": {
+      "source": "c412244",
+      "integration": "cd523c2",
+      "ownTests": 46
+    },
+    "billingScope": {
+      "source": "8bfac331",
+      "integration": "48e02e5",
+      "ownTests": 51
+    },
+    "typecheck": "PASS",
+    "productionApiUi": "PENDING"
   }
 }

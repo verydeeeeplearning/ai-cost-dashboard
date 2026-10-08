@@ -282,3 +282,7 @@ UI5197f1e를8908b3a로통합하고96committedraw artifact SHA/bytes를확인했�
 ## 2026-10-08 999283e native 전체 회귀 완료
 
 고정2495개 raw source/config는 모두 불변이었다. native681파일/6950시험 PASS,0FAIL,2시험 SKIP이며 process exit1은 application branch8234/9219=89.31554%의90% 기준 미달64분기 때문이다. infra branches80.0794%,domain91.0809%는각 기준을 통과했다. [원문 증거](full-regression/999283e-native-coverage/README.md)에 nativeJSON/gzip/V8 및 종료시각을 연결했다. 시험 PASS를55작업/180기준 완료로 환산하지 않는다. 기준·시험 제외는 변경하지 않았다. 다음은 지원료c412244와청구8bfac331 leaf 통합 및 별도 source-next의 자동 원장 proof 구현이다. 고객 연결은 보류,main 반영 조건은 전체 기능/인수/최신 품질 완료다.
+
+## R0 원래 oracle 재판정 및 지원료·청구 leaf 수신
+
+[좁은 재판정](r0-local-oracle-review/README.md)으로6기준을로컬PASS로갱신해180은61PASS/119PARTIAL이다. EE-VERIFY-02의증거참조대사는유지한다. 지원료c412244→cd523c2의46시험,청구8bfac331→48e02e5의51시험,결합HEAD전체타입은PASS다. production정책/매핑/projection/UoW/API/UI연결은남아전체기능완료로올리지않는다. 전체native6950PASS/coverageexit1은원래999283e고정소스증거다.

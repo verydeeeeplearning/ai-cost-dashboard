@@ -1,5 +1,7 @@
 # 현재 55작업·180기준 재판정
 
+2026-10-08 최신 [R0 국소 재판정](../r0-local-oracle-review/README.md)을 반영해 현재180은61PASS/119PARTIAL_PASS다. 여섯 기준은 원래 oracle 범위에서 현재 native assertion·source SHA·실제 고정 PDF/CSV에 대사했다. 999283e 전체시험6950PASS와 coverage exit1(application64분기 부족)을 구분한다. 지원료·청구 leaf는48e02e5까지 반영했고 실제 owning46+51시험·전체타입은PASS이나 API/UI/projection 연결은 남는다. 아래 bf010bd의50/130은 당시 재판정 이력이다.
+
 기준 `bf010bdab8bd604505c4fd2e55d4e59d0989bfb2`의 실제 구현과 원문 concrete oracle를 대조했다. 전체 회귀 native 결과는 35f28ba의 6738 PASS/2 SKIP/0 FAIL이며 coverage gate exit 1을 유지한다. 새 report/current GET/PDF는 별도 국소 명령 결과다. 이번 문서 변경으로 시험을 다시 실행했다고 주장하지 않는다.
 
 [180 기준](../integration-criterion-results.csv)은 50 PASS/130 PARTIAL_PASS다. PASS는 직접 대조한 현재 합성/공개 자료의 해당 산술·자료 oracle다. PARTIAL_PASS는 국소 증거가 있으나 원문의 사용자 흐름/경계/저장/출력 조건이 남은 상태이며 제품 전체 완료가 아니다. 시험 수를 기능 수로 환산하지 않았다. 정적 source만으로 실패 시험을 만들어 기재하지 않았다.

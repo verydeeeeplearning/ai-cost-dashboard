@@ -1,0 +1,275 @@
+{
+  "head": "48e02e51bf7a7dc474b21bc32e8aa2ba68284b9f",
+  "reviewedUtc": "2026-10-08T02:45:41.936462+00:00",
+  "nativeHead": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+  "nativeProcessExit": 1,
+  "coverageNotPassed": true,
+  "sourceChecks": [
+    {
+      "path": "test/integration/db/calculation-golden.test.ts",
+      "bytes": 14376,
+      "sha256": "c9bcb2088b43fe5c680f018e6094804ca56867fcd36adf4a35dc022e75272142",
+      "sameAsNative999": true
+    },
+    {
+      "path": "test/unit/application/platform/calculation/decision-result-version.test.ts",
+      "bytes": 5785,
+      "sha256": "4b0a993b3ec0748d67688c15be1668c6f26efe7c61c412630dc988ef32eec25c",
+      "sameAsNative999": true
+    },
+    {
+      "path": "test/unit/application/platform/revision-input-hash.test.ts",
+      "bytes": 2951,
+      "sha256": "966b6a8ab7a86aa574e9928aafeddc29e817998235b217e1d6cf5706707ab91b",
+      "sameAsNative999": true
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "bytes": 3861,
+      "sha256": "234cfae76ce04c5d2614efcbc068bf427e059a2dbf032588ed79ef01cde10cee",
+      "sameAsNative999": true
+    },
+    {
+      "path": "test/integration/http/enterprise/pf-q4-fixed-report.test.ts",
+      "bytes": 6029,
+      "sha256": "cf8c22fc148c02c220e7c95fe6c59d2660aae8a57ebe03ab7bd7e778723596c1",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/application/scenario/normalize-scenario-input.ts",
+      "bytes": 12033,
+      "sha256": "012bede4b8e01744f4c4f48607b10be99abc100adf9af063123dfc8865d6ceb4",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/application/scenario/prepare-scenario.ts",
+      "bytes": 9430,
+      "sha256": "9fe23117df71a2fa82fa8560cf01bb2849970d4b94419b1a4bbce0f893eec848",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/application/mappers/canonical-json.ts",
+      "bytes": 677,
+      "sha256": "f393183971916526857bd47f21c024bba4f9a49c0caf435e5cc8b0a7a5d90735",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/application/platform/calculation/calculate-revision.ts",
+      "bytes": 7028,
+      "sha256": "b11d49d616b5c339cac946d2b25d1bd2af88f264c94d34506da591a0ba1af42f",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/application/platform/calculation/result-hash.ts",
+      "bytes": 569,
+      "sha256": "e2869f31e35df8bfead30f501a2ce94eef504b634c078cecd4a4c7afe9d15156",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/application/use-cases/build-report.ts",
+      "bytes": 3888,
+      "sha256": "60c295ec0708d7c452a2810d12f61d004b55ac3efa5cc8de4d78b050b070b616",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/infrastructure/persistence/result-document-schema.ts",
+      "bytes": 16493,
+      "sha256": "7221c9b915e7f6d17c7feaf09342b92ce8923886dd12735dc6edf03f6645b481",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/infrastructure/persistence/scenario-schema.ts",
+      "bytes": 15023,
+      "sha256": "7c25203bd5c68d21f482b023a98c0d24833b21120216898b8ac962bc1bc91dfe",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/application/enterprise/dtos/enterprise-reviews.ts",
+      "bytes": 4137,
+      "sha256": "336b7590769470dd56a077795493ec79c62110085b16d532adf0536fe2c71aef",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-reviews-api.ts",
+      "bytes": 7712,
+      "sha256": "2e310f16d8af250da66e3cf95d60373870a102e6c3ee846c5881b96291a44467",
+      "sameAsNative999": true
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-review-pdf-api.ts",
+      "bytes": 4264,
+      "sha256": "0436366efe9796b776d17dbefd0363216179abe6d43996f959aa28418729a92c",
+      "sameAsNative999": true
+    }
+  ],
+  "nativeAssertions": [
+    {
+      "path": "test/integration/db/calculation-golden.test.ts",
+      "fullName": "서버 계산의 고정 결과와 브라우저 JSON 동일성 전사 기본 시나리오의 서버 결과는 브라우저 JSON 문서와 같다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/db/calculation-golden.test.ts",
+      "fullName": "서버 계산의 고정 결과와 브라우저 JSON 동일성 업무 단위 기본 시나리오의 서버 결과는 브라우저 JSON 문서와 같다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/db/calculation-golden.test.ts",
+      "fullName": "서버 계산의 고정 결과와 브라우저 JSON 동일성 원화 표시와 기간별 예산 시나리오의 서버 결과는 브라우저 JSON 문서와 같다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/db/calculation-golden.test.ts",
+      "fullName": "서버 계산의 고정 결과와 브라우저 JSON 동일성 미산정 단가 시나리오의 서버 결과는 브라우저 JSON 문서와 같다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/db/calculation-golden.test.ts",
+      "fullName": "서버 계산의 고정 결과와 브라우저 JSON 동일성 좌석형 선택 시나리오의 서버 결과는 브라우저 JSON 문서와 같다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/db/calculation-golden.test.ts",
+      "fullName": "서버 계산의 고정 결과와 브라우저 JSON 동일성 GPU 공유 비용 배분 시나리오의 서버 결과는 브라우저 JSON 문서와 같다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/db/calculation-golden.test.ts",
+      "fullName": "서버 계산의 고정 결과와 브라우저 JSON 동일성 실험 설정 시나리오의 서버 결과는 브라우저 JSON 문서와 같다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/db/calculation-golden.test.ts",
+      "fullName": "서버 계산의 고정 결과와 브라우저 JSON 동일성 형식 4 하드웨어 대안 시나리오의 서버 결과는 같은 스냅숏으로 계산한 브라우저 JSON 문서와 같다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/db/calculation-golden.test.ts",
+      "fullName": "서버 계산의 고정 결과와 브라우저 JSON 동일성 발행 릴리스 스냅숏의 곡선을 선택한 형식 5 시나리오도 서버 결과와 브라우저 JSON 문서가 같다(2C 5-7)",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/http/enterprise/pf-q4-fixed-report.test.ts",
+      "fullName": "PF-Q4 실제 고정 원장과 P01 합성 출력 A+C+S는 같은 저장 실행의 현금1000만원·7800분/130시간·품질미확인·승인전을 출력한다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/http/enterprise/pf-q4-fixed-report.test.ts",
+      "fullName": "PF-Q4 실제 고정 원장과 P01 합성 출력 현재 조합을A+S로정정해도과거고정보고의manifest·hash·1000만원·130시간은변하지않는다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "parseJsonStrict JSON을 해석한다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "parseJsonStrict 객체의 프로토타입을 가리키는 속성 이름은 위치와 관계없이 거부한다: {\"__proto__\":{\"polluted\":true}}",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "parseJsonStrict 객체의 프로토타입을 가리키는 속성 이름은 위치와 관계없이 거부한다: {\"a\":{\"__proto__\":\"x\"}}",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "parseJsonStrict 객체의 프로토타입을 가리키는 속성 이름은 위치와 관계없이 거부한다: [{\"__proto__\":1}]",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "scenarioInputSchema 형식 4 형식 4의 하드웨어 대안(대안 ID, 하드웨어, 호스팅, 가격과 출처, 임대 단위, 모델 키, 업무별 곡선과 운영점, 스냅숏 ID와 해시)을 읽고, 같은 값으로 다시 기록한다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "scenarioInputSchema 형식 4 하드웨어 대안이 없는 형식 4는 하드웨어 대안 목록 없이 형식 3으로 읽는다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "scenarioInputSchema 형식 4 형식 1과 2는 하드웨어 대안이 없는 형식 3으로 변환하고, 형식 4를 읽을 수 있는 버전에 포함한다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "scenarioInputSchema 형식 4 형식 3에 하드웨어 대안이 있으면, 거부한다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "scenarioInputSchema 형식 4 하드웨어 대안의 입력 오류(정의되지 않은 항목)를 필드 경로와 함께 거부한다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "scenarioInputSchema 형식 4 하드웨어 대안의 입력 오류(정의되지 않은 호스팅)를 필드 경로와 함께 거부한다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "scenarioInputSchema 형식 4 하드웨어 대안의 입력 오류(정의되지 않은 가격 출처)를 필드 경로와 함께 거부한다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "scenarioInputSchema 형식 4 하드웨어 대안의 입력 오류(ID 형식이 아닌 대안 ID)를 필드 경로와 함께 거부한다",
+      "status": "passed"
+    },
+    {
+      "path": "test/integration/infrastructure/scenario-schema.test.ts",
+      "fullName": "scenarioInputSchema 형식 4 하드웨어 대안의 입력 오류(200자를 넘는 곡선 ID)를 필드 경로와 함께 거부한다",
+      "status": "passed"
+    },
+    {
+      "path": "test/unit/application/platform/revision-input-hash.test.ts",
+      "fullName": "revisionInputHash 키 순서와 10진 표기만 다른 입력은 같은 해시다",
+      "status": "passed"
+    },
+    {
+      "path": "test/unit/application/platform/revision-input-hash.test.ts",
+      "fullName": "revisionInputHash 실험 설정이나 기준정보 릴리스가 다르면 다른 해시다",
+      "status": "passed"
+    },
+    {
+      "path": "test/unit/application/platform/revision-input-hash.test.ts",
+      "fullName": "revisionInputHash 버전 1과 2 입력은 변환한 버전 3 입력과 같은 해시다",
+      "status": "passed"
+    },
+    {
+      "path": "test/unit/application/platform/revision-input-hash.test.ts",
+      "fullName": "revisionInputHash 브라우저와 서버의 SHA-256 구현에서 같은 해시를 만든다",
+      "status": "passed"
+    },
+    {
+      "path": "test/unit/application/platform/calculation/decision-result-version.test.ts",
+      "fullName": "신규 의미의 엔진 2와 결과 형식 2 구체 가격 입력은 별도 엔진·결과 2로 계산하고 서버와 브라우저 JSON이 같다",
+      "status": "passed"
+    },
+    {
+      "path": "test/unit/application/platform/calculation/decision-result-version.test.ts",
+      "fullName": "신규 의미의 엔진 2와 결과 형식 2 대안의 입력 순서만 바뀌어도 신규 계산 키·결과 해시는 같다",
+      "status": "passed"
+    },
+    {
+      "path": "test/unit/application/platform/calculation/decision-result-version.test.ts",
+      "fullName": "신규 의미의 엔진 2와 결과 형식 2 단가 미산정과 준비 실패도 신규 엔진으로 기록하고 구형 경로로 돌아가지 않는다",
+      "status": "passed"
+    },
+    {
+      "path": "test/unit/application/platform/calculation/decision-result-version.test.ts",
+      "fullName": "신규 의미의 엔진 2와 결과 형식 2 새 항목이 없으면 구형 엔진·결과·해시를 유지한다",
+      "status": "passed"
+    }
+  ],
+  "actualPdf": {
+    "path": "docs/operations/enterprise-ai-economics/ui-worker-exports/evidence/outputs/pf-q4-full.pdf",
+    "pages": 6,
+    "bytes": 90302,
+    "sha256": "419f5d742f1bd752a266133a699cae80831b07c83e3353318c5333e8d5b6eca8"
+  },
+  "parentDiagnosticThread": "01a118da-1315-7608-ae58-6146ca14e03a",
+  "rule": "Original oracle only; whole product completion separately pending"
+}

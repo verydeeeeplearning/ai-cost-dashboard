@@ -800,29 +800,31 @@
     },
     {
       "criterionId": "C02",
-      "status": "PARTIAL_PASS",
+      "status": "PASS",
       "oracle": "입력 3~6의 정규화와 저장된 canonical 결과·해시가 원본 golden과 같다.",
-      "provenScope": "구형/TC/Economic reader·현재 접근·멱등·고정 자료 회귀",
-      "remaining": "영속 파일 재전송/로컬 공유·모든 형식 복원·전체 사용자 여정/권한 교집합 추가 검증",
+      "provenScope": "정규화·canonical 저장·형식3~6/엔진1.3·2의 고정 golden/hash native PASS;원래 좁은 oracle의 로컬 판정이며55/180전체·고객·운영·최신coverage완료 아님",
+      "remaining": "",
       "proofTest": "test/unit/application/tca/evaluate-tca.test.ts",
       "nativeStatus": "passed",
       "nativePassedCases": 11,
       "proofTestSha256": "7575e2b475fe014224e596689ed734bfaad2167402530cab1be112d08a9baa93",
-      "evidence": "docs/operations/enterprise-ai-economics/full-regression/coverage-after-leafs/README.md",
-      "classification": "explicit oracle review; native case count is not feature completion"
+      "evidence": "docs/operations/enterprise-ai-economics/r0-local-oracle-review/verification.json;docs/operations/enterprise-ai-economics/full-regression/999283e-native-coverage/README.md;test/integration/db/calculation-golden.test.ts;test/unit/application/platform/calculation/decision-result-version.test.ts;test/integration/infrastructure/scenario-schema.test.ts",
+      "classification": "Exact original local oracle review; whole gate/whole product/customer completion separate",
+      "r0Review": "../r0-local-oracle-review/verification.json"
     },
     {
       "criterionId": "C03",
-      "status": "PARTIAL_PASS",
+      "status": "PASS",
       "oracle": "같은 고정 입력·정책·엔진의 브라우저와 서버 결과 구조·값·해시가 동일하다.",
-      "provenScope": "구형/TC/Economic reader·현재 접근·멱등·고정 자료 회귀",
-      "remaining": "영속 파일 재전송/로컬 공유·모든 형식 복원·전체 사용자 여정/권한 교집합 추가 검증",
+      "provenScope": "같은 고정 입력·정책·버전의 서버 결과와 브라우저 JSON 구조·값·hash 동일성 native PASS;원래 좁은 oracle의 로컬 판정이며55/180전체·고객·운영·최신coverage완료 아님",
+      "remaining": "",
       "proofTest": "test/unit/application/tca/evaluate-tca.test.ts",
       "nativeStatus": "passed",
       "nativePassedCases": 11,
       "proofTestSha256": "7575e2b475fe014224e596689ed734bfaad2167402530cab1be112d08a9baa93",
-      "evidence": "docs/operations/enterprise-ai-economics/full-regression/coverage-after-leafs/README.md",
-      "classification": "explicit oracle review; native case count is not feature completion"
+      "evidence": "docs/operations/enterprise-ai-economics/r0-local-oracle-review/verification.json;docs/operations/enterprise-ai-economics/full-regression/999283e-native-coverage/README.md;test/integration/db/calculation-golden.test.ts;test/unit/application/platform/revision-input-hash.test.ts;test/unit/application/platform/calculation/decision-result-version.test.ts",
+      "classification": "Exact original local oracle review; whole gate/whole product/customer completion separate",
+      "r0Review": "../r0-local-oracle-review/verification.json"
     },
     {
       "criterionId": "C04",
@@ -969,29 +971,31 @@
     },
     {
       "criterionId": "U05",
-      "status": "PARTIAL_PASS",
+      "status": "PASS",
       "oracle": "A4 보고서에 비용 기준·기간·통화·출처·가정·runId가 같은 고정 실행에서 출력된다.",
-      "provenScope": "실제 Chromium 11화면과 모바일·200%·초점 및 새 실제 A4 PDF",
-      "remaining": "실제 4형식/PF-Q4 A4 PDF·동일 fixture head 변경 불변 PASS; 브라우저 서버 PDF 원본 bytes 전달/다운로드 대사 남음",
+      "provenScope": "동일 PF-Q4 run의 실제6페이지 A4 PDF90302bytes; KRW10000000/7800분130시간/기간/가정/미확인·승인전/run/개정/hash 대사;원래 좁은 oracle의 로컬 판정이며55/180전체·고객·운영·최신coverage완료 아님",
+      "remaining": "",
       "proofTest": "test/unit/presentation/enterprise/demo-flow.test.tsx",
       "nativeStatus": "passed",
       "nativePassedCases": 17,
       "proofTestSha256": "9fea14f0a972eaf5b3ae3122af5944cc516418b57e1a075f69b33d07fd23ac53",
-      "evidence": "docs/operations/enterprise-ai-economics/ui-worker-server-final/README.md",
-      "classification": "explicit oracle review; native case count is not feature completion"
+      "evidence": "docs/operations/enterprise-ai-economics/r0-local-oracle-review/verification.json;docs/operations/enterprise-ai-economics/full-regression/999283e-native-coverage/README.md;docs/operations/enterprise-ai-economics/ui-worker-exports/README.md;docs/operations/enterprise-ai-economics/pf-q4-p01-server/README.md",
+      "classification": "Exact original local oracle review; whole gate/whole product/customer completion separate",
+      "r0Review": "../r0-local-oracle-review/verification.json"
     },
     {
       "criterionId": "U06",
-      "status": "PARTIAL_PASS",
+      "status": "PASS",
       "oracle": "저장 실행 하나의 화면·보고·CSV가 금액·단위·자료 상태·근거 개정에서 일치한다.",
-      "provenScope": "실제 Chromium 11화면과 모바일·200%·초점 및 새 실제 A4 PDF",
-      "remaining": "TC/portfolio 서버 CSV와 고정 report 각각 PASS; 동일 화면/report/CSV·권한/근거 revision 전체 대사 남음",
+      "provenScope": "PF-Q4 같은 저장 실행의 화면·보고·CSV 금액·단위·기간·상태·고정 개정/fingerprint 일치; 실제 browser binary/hash 대사;원래 좁은 oracle의 로컬 판정이며55/180전체·고객·운영·최신coverage완료 아님",
+      "remaining": "",
       "proofTest": "test/unit/presentation/enterprise/demo-flow.test.tsx",
       "nativeStatus": "passed",
       "nativePassedCases": 17,
       "proofTestSha256": "9fea14f0a972eaf5b3ae3122af5944cc516418b57e1a075f69b33d07fd23ac53",
-      "evidence": "docs/operations/enterprise-ai-economics/ui-worker-server-final/README.md",
-      "classification": "explicit oracle review; native case count is not feature completion"
+      "evidence": "docs/operations/enterprise-ai-economics/r0-local-oracle-review/verification.json;docs/operations/enterprise-ai-economics/full-regression/999283e-native-coverage/README.md;docs/operations/enterprise-ai-economics/ui-worker-exports/README.md;docs/operations/enterprise-ai-economics/ui-worker-exports/evidence/outputs/pdf-content-check.json",
+      "classification": "Exact original local oracle review; whole gate/whole product/customer completion separate",
+      "r0Review": "../r0-local-oracle-review/verification.json"
     },
     {
       "criterionId": "UX01",
@@ -2259,7 +2263,7 @@
       "status": "PARTIAL_PASS",
       "oracle": "TC 90+EE 90의 원본 ID가 누락·중복 없이 담당 작업·시험·실행 상태·증거에 대응한다.",
       "provenScope": "실제 로컬 시험·DB·브라우저·복원·독립 산술의 증거와 실행 경계",
-      "remaining": "180 ID/담당/fixture/원문 oracle 연결 완료; 모든 criterion의 요구 evidence 전체 충족은 아래 remaining_gap에 남음",
+      "remaining": "180 ID/원본 oracle/담당/경로 인벤토리는 완전; EE-UX01~14의 proofTest·hash·native 결합 및 오래된7행 evidence 참조 대사 필요. 다른180기준 전체 완료를 조건으로 추가하지 않음",
       "proofTest": "test/unit/domain/enterprise/investment-cash-flow.test.ts",
       "nativeStatus": "passed",
       "nativePassedCases": 23,
@@ -2308,16 +2312,17 @@
     },
     {
       "criterionId": "EE-VERIFY-06",
-      "status": "PARTIAL_PASS",
+      "status": "PASS",
       "oracle": "문서·합성 시연·로컬 기능·운영 연결·실제 고객 효과의 상태와 요구 증거가 별개이며 증거 없는 승격은 없다.",
-      "provenScope": "실제 로컬 시험·DB·브라우저·복원·독립 산술의 증거와 실행 경계",
-      "remaining": "최종 전체 coverage/quality·J01~J10/180 oracle·cold/DB/HTTP/20후보 성능 및 모든 종류 복원을 완료",
+      "provenScope": "문서/합성 시연/실제 로컬 adapter/운영 연결/실고객 효과를 별도 상태·증거로 기록; customer 보류 유지;원래 좁은 oracle의 로컬 판정이며55/180전체·고객·운영·최신coverage완료 아님",
+      "remaining": "",
       "proofTest": "test/unit/domain/enterprise/investment-cash-flow.test.ts",
       "nativeStatus": "passed",
       "nativePassedCases": 23,
       "proofTestSha256": "b538ce30f234a98f994f7880fbc5d3fb81d7b6ece116f0ce680910150a7cf817",
-      "evidence": "docs/operations/enterprise-ai-economics/implementation-progress.md",
-      "classification": "explicit oracle review; native case count is not feature completion"
+      "evidence": "docs/operations/enterprise-ai-economics/r0-local-oracle-review/verification.json;docs/operations/enterprise-ai-economics/full-regression/999283e-native-coverage/README.md;docs/plans/enterprise-ai-economics/05-current-delivery-scope.md;AGENTS.md;docs/operations/enterprise-ai-economics/integration-criterion-results.csv",
+      "classification": "Exact original local oracle review; whole gate/whole product/customer completion separate",
+      "r0Review": "../r0-local-oracle-review/verification.json"
     },
     {
       "criterionId": "EE-VERIFY-07",
@@ -2334,16 +2339,37 @@
     },
     {
       "criterionId": "EE-VERIFY-08",
-      "status": "PARTIAL_PASS",
+      "status": "PASS",
       "oracle": "앞 영역의 고객 자료·판매 완료 없이 고정 공통 계약·fixture로 독립 작업군을 검증하고 제품 효과로 승격하지 않는다.",
-      "provenScope": "실제 로컬 시험·DB·브라우저·복원·독립 산술의 증거와 실행 경계",
-      "remaining": "최종 전체 coverage/quality·J01~J10/180 oracle·cold/DB/HTTP/20후보 성능 및 모든 종류 복원을 완료",
+      "provenScope": "고정 계약·fixture로 독립 작업군을 검증하고 실제 고객/판매/production 연결/제품 효과 완료로 승격하지 않음;원래 좁은 oracle의 로컬 판정이며55/180전체·고객·운영·최신coverage완료 아님",
+      "remaining": "",
       "proofTest": "test/unit/domain/enterprise/investment-cash-flow.test.ts",
       "nativeStatus": "passed",
       "nativePassedCases": 23,
       "proofTestSha256": "b538ce30f234a98f994f7880fbc5d3fb81d7b6ece116f0ce680910150a7cf817",
-      "evidence": "docs/operations/enterprise-ai-economics/implementation-progress.md",
-      "classification": "explicit oracle review; native case count is not feature completion"
+      "evidence": "docs/operations/enterprise-ai-economics/r0-local-oracle-review/verification.json;docs/operations/enterprise-ai-economics/full-regression/999283e-native-coverage/README.md;docs/operations/enterprise-ai-economics/parallel-verification-contracts.md;docs/operations/enterprise-ai-economics/support-charge/production-contract.md;docs/operations/enterprise-ai-economics/billing-scope/contract.md",
+      "classification": "Exact original local oracle review; whole gate/whole product/customer completion separate",
+      "r0Review": "../r0-local-oracle-review/verification.json"
     }
-  ]
+  ],
+  "latestR0Review": {
+    "head": "48e02e51bf7a7dc474b21bc32e8aa2ba68284b9f",
+    "reviewedUtc": "2026-10-08T02:45:41.936462+00:00",
+    "criteria": [
+      "C02",
+      "C03",
+      "U05",
+      "U06",
+      "EE-VERIFY-06",
+      "EE-VERIFY-08"
+    ],
+    "proof": "docs/operations/enterprise-ai-economics/r0-local-oracle-review/verification.json;docs/operations/enterprise-ai-economics/full-regression/999283e-native-coverage/README.md",
+    "nativeHead": "999283eca01c348a1128c31aa399008a3f7a1b0b",
+    "wholeGate": "exit1 application64branches short",
+    "counts": {
+      "PARTIAL_PASS": 119,
+      "PASS": 61
+    },
+    "eeVerify02": "PARTIAL proof/reference association gaps"
+  }
 }
