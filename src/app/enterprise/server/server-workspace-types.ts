@@ -14,6 +14,11 @@ import type {
 import type { EnterpriseWire } from '@/infrastructure/api-client/enterprise-wire'
 import type { WorkloadServerSource } from '@/infrastructure/api-client/enterprise-workload-mapping-api-client'
 export interface ServerWorkspaceBootstrap extends SyntheticServerBootstrap {
+  readonly billing?: Omit<
+    import('@/domain/enterprise/billing-scope-mapping').BillingMappingFields,
+    'admissionIds' | 'rowRules'
+  >
+
   readonly publicApi?: {
     readonly releaseId: string
     readonly bindings: readonly import('@/infrastructure/api-client/enterprise-public-price-api-client').PublicApiEvidenceBinding[]

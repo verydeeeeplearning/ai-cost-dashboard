@@ -1,3 +1,4 @@
+import { seedJ07Billing } from './enterprise-ui-j07-billing'
 import { seedJ01PublicCandidates, J01_RELEASE_ID } from './enterprise-ui-j01-public-candidates'
 import { fixedEvidenceRevision } from './enterprise-evidence'
 import { installUiNextHttpRuntime, readUiNextHttpRuntime } from './enterprise-ui-next-http-runtime'
@@ -84,6 +85,7 @@ async function main() {
     unitOfWork,
     currentAccess,
     capabilities: enterpriseCapabilities({
+      billing_scope: process.env.ENTERPRISE_BILLING_SCOPE_WRITES_ENABLED === 'true',
       operations: true,
       workload_mappings: true,
       tca: true,
@@ -237,9 +239,26 @@ async function main() {
           applicability: fixture.applicability,
         })
       : null
+  const j07 =
+    process.env.ENTERPRISE_UI_J07 === 'true'
+      ? await seedJ07Billing(fixture.database, crossContext)
+      : null
+  if (j07)
+    await new Observations(fixture.dependencies).revise(crossContext, {
+      scope: crossScope,
+      expectedRevisionId: null,
+      expectedGeneration: 0,
+      fields: {
+        recordKind: 'review_condition',
+        serviceId: j07.service.service.id,
+        targetRevisionId: j07.service.revision.id,
+        condition: { kind: 'evidence_event', event: 'corrected' },
+      },
+    })
   const j01Rights = new Map(j01?.bindings.map((b) => [b.source.id, b.rights]) ?? [])
   const bootstrap: ServerWorkspaceBootstrap = {
     ...finalSeed,
+    ...(j07 ? { billing: j07.fields } : {}),
     ...(j01
       ? {
           publicApi: {
@@ -457,7 +476,7 @@ async function main() {
   const stats = async () =>
     (
       await fixture.database.client.query(
-        `select (select count(*)::int from enterprise_customer_review_creations) customer_reviews,(select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from observation_revenue_imports) revenue_imports,(select count(*)::int from observation_revisions where record_kind='revenue_dataset') revenue_datasets,(select count(*)::int from budget_baselines) baselines,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
+        `select (select count(*)::int from billing_dataset_heads) billing_heads,(select count(*)::int from billing_imports) billing_imports,(select count(*)::int from enterprise_billing_admissions) billing_admissions,(select count(*)::int from enterprise_billing_mapping_revisions) billing_mapping_revisions,(select count(*)::int from observation_revisions where record_kind='review_signal') review_signals,(select count(*)::int from enterprise_customer_review_creations) customer_reviews,(select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from observation_revenue_imports) revenue_imports,(select count(*)::int from observation_revisions where record_kind='revenue_dataset') revenue_datasets,(select count(*)::int from budget_baselines) baselines,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
       )
     ).rows[0]
   const server = createServer(async (req, res) => {
@@ -559,6 +578,39 @@ async function main() {
         let text = ''
         for await (const chunk of req) text += String(chunk)
         const input = JSON.parse(text || '{}')
+        if (url.pathname === '/__ui-fixture/billing-control' && j07) {
+          if (!['allowed', 'denied'].includes(input.process) || typeof input.sourceId !== 'string')
+            throw new Error('합성 source/processing 값 필요')
+          const context = { ...crossScope, scope: 'organization' as const }
+          const updated = await unitOfWork.writeSnapshot(async (tx) => {
+            const rights = await tx.evidence.requireCurrentRights(
+              context,
+              input.sourceId,
+              ['read'],
+              new Date().toISOString(),
+            )
+            const next = fixedEvidenceRevision({
+              ...rights,
+              id: randomUUID(),
+              parentRevisionId: rights.id,
+              revisionNo: rights.revisionNo + 1,
+              createdAt: new Date().toISOString(),
+              permissions: { ...rights.permissions, process: input.process },
+            })
+            if (
+              !(await tx.evidence.saveRightsRevision(context, {
+                revision: next,
+                expectedRevisionId: rights.id,
+                expectedGeneration: rights.revisionNo,
+              }))
+            )
+              throw new Error('합성 청구 권리 CAS 충돌')
+            return next.id
+          })
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ syntheticRights: true, rightsRevisionId: updated }))
+          return
+        }
         if (url.pathname === '/__ui-fixture/j01-control' && j01) {
           for (const b of j01.bindings) {
             const rights = j01Rights.get(b.source.id)!

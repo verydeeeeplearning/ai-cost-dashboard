@@ -21,6 +21,8 @@ import {
   PlatformApiError,
 } from '@/infrastructure/api-client/platform-api-client'
 import { ServerTcaPanel } from '@/presentation/enterprise/server-tca-panel'
+import { ServerBillingScopePanel } from './server/server-billing-scope-panel'
+import { localSyntheticToken } from './server/server-workspace-session'
 import { ServerMeasurementPanel } from '@/presentation/enterprise/server-measurement-panel'
 import {
   ScreenAction,
@@ -30,11 +32,7 @@ import {
 } from '@/presentation/enterprise/screen-primitives'
 import styles from '@/presentation/enterprise/screens.module.css'
 import { EnterpriseShell } from '@/presentation/enterprise/enterprise-shell'
-const localSession = async () =>
-  window.location.hostname === '127.0.0.1' &&
-  window.location.port === (process.env.NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT ?? '3188')
-    ? 'synthetic-session'
-    : null
+const localSession = localSyntheticToken
 const api = new PlatformApiClient({ getToken: localSession }),
   files = new EnterprisePostFileClient({ getToken: localSession }),
   tca = new EnterpriseTcaApiClient(api, (path, body, signal) => files.download(path, body, signal)),
@@ -285,6 +283,7 @@ export function ServerDemoClient({
           }}
         />
       )}
+      {bootstrap && scope && screen === '실적·경제성' && <ServerBillingScopePanel />}
       {bootstrap && scope && screen === '실적·경제성' && (
         <SyntheticMeasurementPlan scope={scope} serviceId={bootstrap.serviceId} />
       )}

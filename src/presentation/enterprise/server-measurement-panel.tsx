@@ -82,7 +82,7 @@ export function ServerMeasurementPanel({
           <option value="quality">품질 · 공동 판정</option>
           <option value="labor">공수 · 원단위 시간</option>
           <option value="billing" disabled>
-            청구 · typed import 계약 연결 필요
+            청구 · 위의 고정 합성 CSV 경로 이용
           </option>
         </select>
       </label>

@@ -1,0 +1,437 @@
+'use client'
+import { useState } from 'react'
+import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
+import type { BillingImportDetailDto } from '@/application/platform/dtos/billing'
+import type { BillingScopeComparisonDto } from '@/application/enterprise/dtos/billing-scope-comparison'
+import type { BillingMappingFields } from '@/domain/enterprise/billing-scope-mapping'
+import {
+  EnterpriseBillingScopeApiClient,
+  type BillingFixtureView,
+  type BillingPreviewView,
+  type BillingMappingView,
+} from '@/infrastructure/api-client/enterprise-billing-scope-api-client'
+import {
+  ScreenAction,
+  ScreenNotice,
+  ScreenPanel,
+  ScreenTable,
+} from '@/presentation/enterprise/screen-primitives'
+import { ScreenDialog } from '@/presentation/enterprise/screen-dialog'
+import styles from '@/presentation/enterprise/screens.module.css'
+import {
+  serverWorkspaceApi,
+  localSyntheticToken,
+  rememberServerRef,
+  serverRef,
+  useServerCommand,
+  useServerInitialLoad,
+} from './server-workspace-session'
+import type { ServerWorkspaceBootstrap } from './server-workspace-types'
+const api = new EnterpriseBillingScopeApiClient(serverWorkspaceApi)
+export function ServerBillingScopePanel() {
+  const [scope, setScope] = useState<EnterpriseScopeDto | null>(null),
+    [base, setBase] = useState<ServerWorkspaceBootstrap['billing']>(),
+    [fixtures, setFixtures] = useState<readonly BillingFixtureView[]>([]),
+    [fixtureId, setFixtureId] = useState('B-CASH-BASE'),
+    [preview, setPreview] = useState<BillingPreviewView | null>(null),
+    [imported, setImported] = useState<BillingImportDetailDto | null>(null),
+    [mapping, setMapping] = useState<BillingMappingView | null>(null),
+    [historical, setHistorical] = useState<BillingMappingView | null>(null),
+    [comparison, setComparison] = useState<BillingScopeComparisonDto | null>(null),
+    [rules, setRules] = useState<Readonly<Record<string, string>>>({}),
+    [components, setComponents] = useState('charge'),
+    [replace, setReplace] = useState(false),
+    [join, setJoin] = useState<'cost_only' | 'cost_outcome_value'>('cost_only'),
+    [dialog, setDialog] = useState<'preview' | 'confirm' | 'mapping' | null>(null)
+  const command = useServerCommand(() => {
+    setPreview(null)
+    setImported(null)
+    setMapping(null)
+    setHistorical(null)
+    setComparison(null)
+    setDialog(null)
+  })
+  const load = async (signal: AbortSignal) => {
+    if (!(await localSyntheticToken())) throw new Error('전용 합성 서버가 필요합니다.')
+    const response = await fetch('/__ui-fixture/bootstrap', { signal, cache: 'no-store' })
+    if (!response.ok) throw new Error('고정 청구 참조 조회가 필요합니다.')
+    const b = (await response.json()) as ServerWorkspaceBootstrap,
+      next = { organizationId: b.scenario.tca.organizationId, dataMode: 'demo' as const }
+    signal.throwIfAborted()
+    setScope(next)
+    setBase(b.billing)
+    const fs = await api.fixtures(next, signal)
+    signal.throwIfAborted()
+    setFixtures(fs)
+    const remembered = serverRef('billingPreviewFixture')
+    if (remembered && fs.some((f) => f.fixtureId === remembered)) setFixtureId(remembered)
+    const importId = serverRef('billingImport')
+    if (importId) {
+      const d = await api.readImport(importId, signal)
+      signal.throwIfAborted()
+      setImported(d)
+    }
+    const mappingId = serverRef('billingMapping')
+    if (mappingId) {
+      const v = await api.read(next, mappingId, undefined, signal)
+      const c = await api.compare(next, v.revision.id, join, undefined, signal)
+      signal.throwIfAborted()
+      setMapping(v)
+      setComparison(c)
+    }
+  }
+  useServerInitialLoad(load, command.run)
+  const rowIds =
+      preview?.admission.rows.map((r) => r.original.sourceRecordId!).filter(Boolean) ?? [],
+    canMap = !!base && !!preview && rowIds.length > 0 && rowIds.every((id) => rules[id]?.trim())
+  const execute = () =>
+    command.run(async (signal) => {
+      if (!scope) throw new Error('청구 조직 범위가 필요합니다.')
+      if (dialog === 'preview') {
+        const same =
+            serverRef('billingPreviewFixture') === fixtureId &&
+            serverRef('billingPreviewOrganization') === scope.organizationId,
+          key = same
+            ? (serverRef('billingPreviewCommand') ?? crypto.randomUUID())
+            : crypto.randomUUID()
+        rememberServerRef('billingPreviewFixture', fixtureId)
+        rememberServerRef('billingPreviewOrganization', scope.organizationId)
+        rememberServerRef('billingPreviewCommand', key)
+        const v = await api.preview(scope, fixtureId, key, signal)
+        signal.throwIfAborted()
+        const fresh = await api.readImport(v.import.id, signal)
+        signal.throwIfAborted()
+        setPreview(v)
+        setImported(fresh)
+        setComparison(null)
+        setReplace(false)
+        setRules({})
+        rememberServerRef('billingImport', v.import.id)
+      } else if (dialog === 'confirm') {
+        if (!imported) throw new Error('청구 import를 다시 조회해 주세요.')
+        const body = {
+            fileHash: imported.import.fileHash,
+            expectedCurrentImportIds: imported.overlap.currentImportIds,
+            replace,
+          },
+          v = await api.confirm(
+            imported.import.id,
+            body,
+            command.key('billing-confirm:' + imported.import.id, body),
+            signal,
+          )
+        signal.throwIfAborted()
+        setImported(v)
+        setComparison(null)
+      } else if (dialog === 'mapping') {
+        if (!base || !preview || !canMap)
+          throw new Error('모든 청구 행의 사건 ID와 고정 참조가 필요합니다.')
+        const fields: BillingMappingFields = {
+            ...base,
+            admissionIds: [preview.admission.id],
+            components: components === 'charge' ? ['charge'] : ['charge', 'tax', 'credit'],
+            rowRules: rowIds.map((sourceRecordId) => ({
+              sourceRecordId,
+              economicEventId: rules[sourceRecordId]!.trim(),
+            })),
+          },
+          expected = mapping
+            ? { revisionId: mapping.revision.id, generation: mapping.generation }
+            : null
+        const body = { fields, expected },
+          v =
+            mapping && expected
+              ? await api.revise(
+                  scope,
+                  mapping.mappingId,
+                  fields,
+                  expected,
+                  command.key('billing-revise', body),
+                  signal,
+                )
+              : await api.create(scope, fields, command.key('billing-create', body), signal)
+        signal.throwIfAborted()
+        setMapping(v)
+        setComparison(null)
+        rememberServerRef('billingMapping', v.mappingId)
+        rememberServerRef('billingMappingRevision', v.revision.id)
+        if (!serverRef('billingOriginalRevision'))
+          rememberServerRef('billingOriginalRevision', v.revision.id)
+      }
+      setDialog(null)
+    })
+  const compare = () =>
+    command.run(async (signal) => {
+      if (!scope || !mapping) throw new Error('고정 비교 범위가 필요합니다.')
+      setComparison(null)
+      const v = await api.compare(scope, mapping.revision.id, join, undefined, signal)
+      signal.throwIfAborted()
+      setComparison(v)
+    })
+  return (
+    <ScreenPanel title="합성 청구 · 제한범위 비교">
+      <ScreenNotice title="선택한 API 비용 · 전체 절감액 미산정">
+        서버 고정 합성 CSV를 미리보기·확정하고 명시한 원장 행과 비교합니다. 내부 공수·품질 실적은
+        아래의 별도 입력 흐름이며, 같은 범위의 성과·편익 참조가 연결되기 전에는 미확인입니다. 고객
+        파일과 공급업체 계정은 연결하지 않습니다.
+      </ScreenNotice>
+      {!base && <p role="status">이 전용 서버의 청구 고정 원장 참조가 아직 준비되지 않았습니다.</p>}
+      {command.error && <p role="alert">{command.error}</p>}
+      <label className={styles.form}>
+        고정 합성 청구 원문
+        <select
+          aria-label="고정 합성 청구 원문"
+          value={fixtureId}
+          disabled={command.busy}
+          onChange={(e) => {
+            setFixtureId(e.target.value)
+            setPreview(null)
+            setImported(null)
+            setComparison(null)
+            setRules({})
+            setDialog(null)
+          }}
+        >
+          {fixtures.map((f) => (
+            <option key={f.fixtureId} value={f.fixtureId}>
+              {f.fixtureId}
+            </option>
+          ))}
+        </select>
+      </label>
+      {fixtures
+        .filter((f) => f.fixtureId === fixtureId)
+        .map((f) => (
+          <p key={f.fixtureId}>
+            {f.provider} · {f.externalAccountId} · {f.period.start}~{f.period.end} UTC ·{' '}
+            {f.costKind} · 합성 원문 SHA {f.rawBytesHash} · parser {f.parser.version} /{' '}
+            {f.parser.artifactHash}
+          </p>
+        ))}
+      <ScreenAction
+        unavailable={command.busy || !base || !fixtures.length}
+        onClick={() => setDialog('preview')}
+      >
+        청구 미리보기 저장 확인
+      </ScreenAction>
+      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+        현재 권한으로 청구 다시 조회
+      </ScreenAction>
+      {command.error && (
+        <ScreenAction unavailable={command.busy} onClick={command.retry}>
+          같은 청구 요청 재시도
+        </ScreenAction>
+      )}
+      {imported && (
+        <div data-testid="billing-import">
+          <p>
+            청구 import {imported.import.id} · {imported.import.status} ·{' '}
+            {imported.import.completeness} · 원문 {imported.import.fileHash}
+          </p>
+          <ScreenTable
+            label="서버 합성 청구 원열"
+            headings={['행', '원천 ID', '금액', '통화', '구성', '문제']}
+          >
+            {imported.records.map((row) => (
+              <tr key={row.rowNumber}>
+                <th scope="row">{row.rowNumber}</th>
+                <td>{row.sourceRecordId}</td>
+                <td>{row.amount ?? '미확인'}</td>
+                <td>{row.currency ?? '미확인'}</td>
+                <td>{row.component ?? '미확인'}</td>
+                <td>{row.issues.map((i) => i.code).join(' / ') || '없음'}</td>
+              </tr>
+            ))}
+          </ScreenTable>
+          <p>
+            현재 겹치는 배치 {imported.overlap.currentImportIds.join(' / ') || '없음'} · 기존
+            완전자료 {String(imported.overlap.includesComplete)}
+          </p>
+          <label>
+            <input
+              type="checkbox"
+              checked={replace}
+              disabled={command.busy}
+              onChange={(e) => setReplace(e.target.checked)}
+            />
+            현재 청구 배치 대체를 명시합니다
+          </label>
+          <ScreenAction
+            unavailable={command.busy || imported.import.status !== 'previewed'}
+            onClick={() => setDialog('confirm')}
+          >
+            청구 확정·정정 확인
+          </ScreenAction>
+        </div>
+      )}
+      {preview && (
+        <div>
+          <p>
+            서버 admission {preview.admission.id} · source {preview.admission.source.id} · capture{' '}
+            {preview.admission.capture.id} · 합성 의존{' '}
+            {String(preview.admission.syntheticDependency)}
+          </p>
+          {rowIds.map((id) => (
+            <label key={id} className={styles.form}>
+              청구 사건 ID · {id}
+              <input
+                value={rules[id] ?? ''}
+                maxLength={200}
+                disabled={command.busy}
+                onChange={(e) => setRules({ ...rules, [id]: e.target.value })}
+              />
+            </label>
+          ))}
+          <label className={styles.form}>
+            비교 구성 요소
+            <select
+              aria-label="비교 구성 요소"
+              value={components}
+              disabled={command.busy}
+              onChange={(e) => setComponents(e.target.value)}
+            >
+              <option value="charge">charge만</option>
+              <option value="charge,tax,credit">charge·tax·credit</option>
+            </select>
+          </label>
+          <ScreenAction unavailable={command.busy || !canMap} onClick={() => setDialog('mapping')}>
+            {mapping ? '청구 비교 범위 새 개정 확인' : '청구 비교 범위 고정 확인'}
+          </ScreenAction>
+        </div>
+      )}
+      {mapping && (
+        <div data-testid="billing-mapping">
+          <p>
+            고정 비교 범위 {mapping.mappingId} · 개정 {mapping.revision.id} · generation{' '}
+            {mapping.generation} · hash {mapping.revision.payloadHash}
+          </p>
+          <p>
+            업무 {mapping.revision.serviceId} · 기간 {mapping.revision.period.start}~
+            {mapping.revision.period.end} {mapping.revision.period.timeZone} ·{' '}
+            {mapping.revision.currency} · {mapping.revision.recognitionBasis} ·{' '}
+            {mapping.revision.components.join(' / ')}
+          </p>
+          <p>
+            원장 {mapping.revision.ledger.id} · 경계 {mapping.revision.boundary.id} · 정의{' '}
+            {mapping.revision.definition.id} · 선택 비용행{' '}
+            {mapping.revision.costLines.map((l) => l.id).join(' / ')}
+          </p>
+          <label className={styles.form}>
+            청구 비교 연결
+            <select
+              aria-label="청구 비교 연결"
+              value={join}
+              disabled={command.busy}
+              onChange={(e) => {
+                setJoin(e.target.value as typeof join)
+                setComparison(null)
+              }}
+            >
+              <option value="cost_only">선택 비용만</option>
+              <option value="cost_outcome_value">같은 범위의 성과·편익 확인</option>
+            </select>
+          </label>
+          <ScreenAction unavailable={command.busy} onClick={() => void compare()}>
+            선택 범위 청구 비교 새 조회
+          </ScreenAction>
+        </div>
+      )}
+      <ScreenAction
+        unavailable={command.busy || !scope}
+        onClick={() =>
+          void command.run(async (signal) => {
+            if (!scope) throw new Error('조직 범위 필요')
+            const mappingId = serverRef('billingMapping')
+            if (!mappingId) throw new Error('고정 비교 범위 필요')
+            const id = serverRef('billingOriginalRevision')
+            if (!id) throw new Error('이전 고정 개정 필요')
+            const v = await api.read(scope, mappingId, id, signal)
+            signal.throwIfAborted()
+            setHistorical(v)
+          })
+        }
+      >
+        이전 고정 청구 범위 조회
+      </ScreenAction>
+      {historical && (
+        <p data-testid="billing-historical">
+          이전 고정 개정 {historical.revision.id} · 원문 admission{' '}
+          {historical.revision.admissions.map((a) => a.id).join(' / ')} · hash{' '}
+          {historical.revision.payloadHash} · 원래 개정은 불변이며 비교 조회는 현재 청구 head를
+          사용합니다.
+        </p>
+      )}
+      {comparison && (
+        <div data-testid="billing-comparison">
+          <p>
+            현재 비교 fingerprint {comparison.dataFingerprint} · {comparison.sourceMode} · 현재 청구{' '}
+            {comparison.headImportIds.join(' / ')}
+          </p>
+          {comparison.costComparison.status === 'calculated' ? (
+            <p>
+              계획 API 비용 {comparison.costComparison.planned} {comparison.costComparison.currency}{' '}
+              · 같은 범위 청구 {comparison.costComparison.actual}{' '}
+              {comparison.costComparison.currency} · 비용 차이 {comparison.costComparison.delta}{' '}
+              {comparison.costComparison.currency}
+            </p>
+          ) : (
+            <p>제한범위 비용 미확인 · {comparison.costComparison.reasonCode}</p>
+          )}
+          <p>
+            전체 TCA {String(comparison.costComparison.wholeTca)} · 전체 절감액 미산정 · saving{' '}
+            {String(comparison.saving)}
+          </p>
+          <p>
+            성과·편익 연결 {comparison.joinedScope.status}
+            {comparison.joinedScope.status === 'unknown'
+              ? ` · ${comparison.joinedScope.reasonCode}`
+              : ''}{' '}
+            · 실현 ROI 미산정 · {comparison.realizedRoi.reasonCode}
+          </p>
+          <p>
+            차이 설명 {comparison.variance.status}
+            {comparison.variance.status === 'unknown'
+              ? ` · ${comparison.variance.reasonCode}`
+              : ''}{' '}
+            · 인과 효과 미확인
+          </p>
+          {comparison.lineage && (
+            <details>
+              <summary>고정 원문·파서·업무 매핑 근거</summary>
+              <p>
+                mapping {comparison.lineage.mapping.id} / {comparison.lineage.mapping.payloadHash}
+              </p>
+              {comparison.lineage.sources.map((s) => (
+                <p key={s.admission.id}>
+                  admission {s.admission.id} · raw {s.rawBytesHash} · parser {s.parser.version} /{' '}
+                  {s.parser.artifactHash} · field mapping {s.parser.fieldMappingHash} · normalized{' '}
+                  {s.parser.normalizedHash} · source {s.source.id} / {s.source.payloadHash} ·
+                  capture {s.capture.id} · rights {s.rights.id} · applicability {s.applicability.id}
+                </p>
+              ))}
+            </details>
+          )}
+        </div>
+      )}
+      <ScreenDialog
+        open={dialog !== null}
+        title="합성 청구 서버 저장 확인"
+        onCancel={() => setDialog(null)}
+      >
+        <p>
+          {dialog === 'preview'
+            ? '서버 번들 원문만 저장합니다. 임의 금액·CSV를 보내지 않습니다.'
+            : dialog === 'confirm'
+              ? '고정 원문 hash와 현재 배치를 재확인합니다. 정정은 대체를 명시한 경우에만 허용하며 과거 개정·보고를 다시 쓰지 않습니다.'
+              : '청구 행별 사건과 선택 원장 행의 범위를 새 서버 개정으로 고정합니다. 비용 차이는 전체 절감액이 아닙니다.'}
+        </p>
+        <ScreenAction unavailable={command.busy} onClick={() => setDialog(null)}>
+          청구 저장 취소
+        </ScreenAction>
+        <ScreenAction unavailable={command.busy} onClick={() => void execute()}>
+          청구 단계 저장
+        </ScreenAction>
+      </ScreenDialog>
+    </ScreenPanel>
+  )
+}
