@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": "e02-regression",
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "test/unit/application/enterprise/evidence-review.test.ts",
+    "test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts",
+    "test/integration/db/enterprise/evidence-repository.test.ts",
+    "--maxWorkers=1",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=.data/evidence-contract-correction/quality/e02-regression.vitest.json"
+  ],
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance",
+  "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+  "start": "2026-10-08T08:03:42.658Z",
+  "finish": "2026-10-08T08:04:01.646Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null
+}

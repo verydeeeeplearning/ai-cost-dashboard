@@ -1,0 +1,39 @@
+{
+  "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+  "containerId": "dc85cf33336a434472d4f1109aaab5c4da50d094341b19275d56199d8a18f9e6",
+  "containerName": "/enterprise-evidence-acceptance-pg-4100210",
+  "imageId": "sha256:081f1bc7bd5e143dbb6e487b710bbc27712cdcfaced4c071b8e47349aa1b4171",
+  "mount": {
+    "Type": "bind",
+    "Source": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/native-postgres",
+    "Destination": "/var/lib/postgresql/data",
+    "Mode": "",
+    "RW": true,
+    "Propagation": "rprivate"
+  },
+  "bindings": {
+    "5432/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "5549"
+      }
+    ]
+  },
+  "stopExactId": "dc85cf33336a434472d4f1109aaab5c4da50d094341b19275d56199d8a18f9e6",
+  "stoppedAt": "2026-10-08T08:16:32.996Z",
+  "checkedAt": "2026-10-08T08:16:33.976Z",
+  "autoRemoved": false,
+  "ports": [
+    {
+      "port": 5549,
+      "active": false,
+      "code": "ECONNREFUSED"
+    },
+    {
+      "port": 3181,
+      "active": false,
+      "code": "ECONNREFUSED"
+    }
+  ],
+  "dataRetained": true
+}

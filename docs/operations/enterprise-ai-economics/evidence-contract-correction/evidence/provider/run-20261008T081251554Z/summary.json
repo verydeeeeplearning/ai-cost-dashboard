@@ -1,0 +1,371 @@
+{
+  "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+  "finalHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+  "runId": "run-20261008T081251554Z",
+  "exitStatus": 1,
+  "command": {
+    "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+    "runId": "run-20261008T081251554Z",
+    "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "pnpm": "C:/Users/aquap/AppData/Roaming/npm/node_modules/pnpm/bin/pnpm.cjs",
+    "args": [
+      "exec",
+      "vitest",
+      "run",
+      "test/integration/http/enterprise/evidence-correction-provider-http.test.ts",
+      "test/integration/db/enterprise/evidence-d4-provider-public.test.ts",
+      "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "--maxWorkers=1",
+      "--reporter=default",
+      "--reporter=json",
+      "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\.data\\evidence-contract-correction\\provider\\run-20261008T081251554Z\\vitest-results.json"
+    ],
+    "startedAt": "2026-10-08T08:12:51.733Z",
+    "expectedTestInventory": {
+      "newHttp": 5,
+      "canonicalRegression": 3,
+      "originalProvider": 8,
+      "uniqueTotal": 16
+    },
+    "limitations": [
+      "typed Request adapter; no Next TCP",
+      "PGlite; no native PostgreSQL",
+      "customer and rights policy are synthetic"
+    ]
+  },
+  "argsEvidence": "command.json",
+  "uniqueTests": {
+    "total": 16,
+    "pass": 11,
+    "fail": 5,
+    "unrun": 0
+  },
+  "suites": [
+    {
+      "file": "test/integration/db/enterprise/evidence-d4-provider-public.test.ts",
+      "total": 3,
+      "pass": 3,
+      "fail": 0,
+      "tests": [
+        {
+          "name": "P01 partial 고정 공개 원문·가격·catalogId와 org 업무의 UUID 사슬을 보존한다",
+          "status": "passed"
+        },
+        {
+          "name": "P03 partial canonical 공개 가격의 unknown 평가에는 0등급·자동순위를 만들지 않는다",
+          "status": "passed"
+        },
+        {
+          "name": "P06 partial 고정 실행·선택은 불변이며 처리권 회수 뒤 새 preview만 차단한다",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "total": 8,
+      "pass": 5,
+      "fail": 3,
+      "tests": [
+        {
+          "name": "P01 실제 가격3상품으로 다른 대안을 영속화하되 공급상품/독립가격 개정 GAP를 드러낸다",
+          "status": "failed"
+        },
+        {
+          "name": "P02 GAP 실제 DB의 적용target 계약에는 공급상품이 없어 독립 평가/기술 적용을 연결할 수 없다",
+          "status": "passed"
+        },
+        {
+          "name": "P03 평가없는 실제 저장 공급대안은 0등급/자동순위가 없으나 provider assessment unknown 모델도 없다",
+          "status": "failed"
+        },
+        {
+          "name": "P04 positive control 동일 지원조건이면 선언한 전체 TCA의 비교가 허용된다",
+          "status": "passed"
+        },
+        {
+          "name": "P04 RED 서로다른 지원포함 견적은 공통범위 확인 전에 완전 총액 비교를 허용하지 않는다",
+          "status": "passed"
+        },
+        {
+          "name": "P05 positive control calculator 기본값은 hypothesis로만 저장되고 executed는 차단된다",
+          "status": "passed"
+        },
+        {
+          "name": "P05 RED calculator 기본값만으로 customer형 공급자 견적 상태를 등록하지 않는다",
+          "status": "passed"
+        },
+        {
+          "name": "P06 GAP 실제 고정 실행/선택 manifest에는 공급업체 평가 개정 연결·가격개정·승인 기능이 없다",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "file": "test/integration/http/enterprise/evidence-correction-provider-http.test.ts",
+      "total": 5,
+      "pass": 3,
+      "fail": 2,
+      "tests": [
+        {
+          "name": "canonical positive HTTP create/read/preview/freeze는 같은 공개 원문·고정 사슬을 보존한다",
+          "status": "passed"
+        },
+        {
+          "name": "RED opaque catalogId/manual-fixed-catalog-reference에는 선언된 404/422를 반환한다",
+          "status": "failed"
+        },
+        {
+          "name": "RED 실제 evidence UUID라도 미등록 manual-fixed-catalog-reference에는 선언된 404/422를 반환한다",
+          "status": "failed"
+        },
+        {
+          "name": "등록 적용 UUID와 불일치하는 공개 text source는 NOT_FOUND 404로 거부한다",
+          "status": "passed"
+        },
+        {
+          "name": "공백을 포함한 공개 적용 ID는 HTTP schema에서 VALIDATION_FAILED 422으로 거부한다",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "fiveFindings": [
+    {
+      "name": "canonical HTTP positive control",
+      "status": "PASS"
+    },
+    {
+      "name": "original opaque public catalog + unregistered manual applicability",
+      "status": "FAIL",
+      "idEncoding": {
+        "revisionId": "non_uuid_public_string",
+        "applicabilityRevisionId": "non_uuid_public_string"
+      },
+      "expected": {
+        "statuses": [
+          404,
+          422
+        ],
+        "codes": [
+          "NOT_FOUND",
+          "VALIDATION_FAILED"
+        ]
+      },
+      "actual": {
+        "status": 500,
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.",
+          "retryable": false,
+          "requestId": "project-http-7"
+        },
+        "sqlstates": [
+          "22P02"
+        ]
+      },
+      "unchangedBusinessAndAudit": true
+    },
+    {
+      "name": "canonical public evidence + unregistered manual applicability",
+      "status": "FAIL",
+      "idEncoding": {
+        "revisionId": "uuid",
+        "applicabilityRevisionId": "non_uuid_public_string"
+      },
+      "expected": {
+        "statuses": [
+          404,
+          422
+        ],
+        "codes": [
+          "NOT_FOUND",
+          "VALIDATION_FAILED"
+        ]
+      },
+      "actual": {
+        "status": 500,
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.",
+          "retryable": false,
+          "requestId": "project-http-8"
+        },
+        "sqlstates": [
+          "22P02"
+        ]
+      },
+      "unchangedBusinessAndAudit": true
+    },
+    {
+      "name": "unknown public source text + registered applicability UUID",
+      "status": "PASS",
+      "idEncoding": {
+        "revisionId": "non_uuid_public_string",
+        "applicabilityRevisionId": "uuid"
+      },
+      "expected": {
+        "statuses": [
+          404
+        ],
+        "codes": [
+          "NOT_FOUND"
+        ]
+      },
+      "actual": {
+        "status": 404,
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+          "retryable": false,
+          "requestId": "project-http-9"
+        },
+        "sqlstates": []
+      },
+      "unchangedBusinessAndAudit": true
+    },
+    {
+      "name": "invalid public applicability syntax",
+      "status": "PASS",
+      "idEncoding": {
+        "revisionId": "uuid",
+        "applicabilityRevisionId": "non_uuid_public_string"
+      },
+      "expected": {
+        "statuses": [
+          422
+        ],
+        "codes": [
+          "VALIDATION_FAILED"
+        ]
+      },
+      "actual": {
+        "status": 422,
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "입력 항목을 확인한다.",
+          "retryable": false,
+          "requestId": "project-http-10",
+          "fieldErrors": [
+            {
+              "path": "candidates.0.evidence.0.applicabilityRevisionId",
+              "code": "invalid_format",
+              "message": "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/"
+            }
+          ]
+        },
+        "sqlstates": []
+      },
+      "unchangedBusinessAndAudit": true
+    }
+  ],
+  "canonicalHttp": {
+    "adapter": "actual typed createEnterpriseDecisionRoutes + Promise params Request adapter + migrated PGlite + production UoW/repositories",
+    "statuses": {
+      "create": 201,
+      "replay": 201,
+      "read": 200,
+      "preview": 200,
+      "freeze": 201,
+      "fixedEvaluationRead": 200
+    },
+    "fixedProofHashBefore": "8e9c9345f2bcaa67cf18dfc4fb343c9c7d5d93b3092c75348b4ef2e67bb96dde",
+    "fixedProofHashAfter": "8e9c9345f2bcaa67cf18dfc4fb343c9c7d5d93b3092c75348b4ef2e67bb96dde",
+    "exactSameFixedLineage": true,
+    "resultHash": "8564ab1c4435eac1d6e37ed11391ee25f788e9e20dae09a37ad91046a383bc92",
+    "inputManifestHash": "6b2d7c1bfc0f7cb02e25e476c5625b8ff201581da029dcb664c90806efeb3757",
+    "rawSource": {
+      "path": "src/infrastructure/reference-data/gpu-prices/2026-10.json",
+      "sha256": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+      "bytes": 56129,
+      "actual": true
+    },
+    "fixedPrices": [
+      "6.88",
+      "8.6",
+      "16.5915"
+    ],
+    "fixedGpuHours": "46720",
+    "synthetic": [
+      "actor",
+      "organization/service",
+      "46720 GPU-hours",
+      "allowed rights",
+      "logical capture clock"
+    ],
+    "publicCatalogRights": "Bundled public metadata unconfirmed; allowed fixture rights explicitly synthetic_test_only",
+    "scopeBoundary": "Actual public source with organization/customer applicability targeting exact fixture business_service revision; production UoW/repository accepted canonical binding",
+    "limitations": "no native PostgreSQL, real Next TCP, customer auth or operations data",
+    "providerAcceptance": "P01/P03/P06 remain PARTIAL; separate canonical controls do not close original provider model gaps or replace original 3 FAIL"
+  },
+  "originalThreeClassification": {
+    "ref": {
+      "scope": "public",
+      "dataType": "official_price",
+      "revisionId": "gpu-prices-2026-10",
+      "applicabilityRevisionId": "manual-fixed-catalog-reference"
+    },
+    "syntaxAllowed": true,
+    "catalogMetadataId": "gpu-prices-2026-10",
+    "semanticApplicability": "unregistered fixture identifier",
+    "canonicalBinding": "absent in original fixture",
+    "originalPublicRights": "unconfirmed",
+    "originalThreeFailures": "preserved; not canonical fixed-binding failures"
+  },
+  "ownerBlocker": {
+    "location": "src/application/enterprise/evidence-reference-access.ts:requireEvidenceReferenceAccess",
+    "cause": "Public reference syntax permits opaque strings, fixed E02 applicability query expects UUID; no pre-query structured rejection, so manual applicability raises database 22P02 and HTTP500",
+    "judgment": "Input syntax allowed; original manual applicability semantically unregistered; rights unconfirmed. Original 3 failures are not proof of a valid canonical lineage regression.",
+    "requiredDecision": "Owner must choose structured 404/422 handling for non-canonical identifiers and legacy-read compatibility; no product/guard/SQL change by verifier"
+  },
+  "preservation": {
+    "protectedCount": 16,
+    "allExactSha256AndBytes": true,
+    "receipts": "protected-after-receipts.json",
+    "restoredPaths": [
+      {
+        "path": ".data/evidence-d4-reverify/provider-canonical-rerun/canonical-findings.json",
+        "beforeSha256": "050ffa072b97fc669d36014ac69c6e736904c2d9e4a37d3c52fb1987739787cf",
+        "duringSha256": "ae0e7e43b2a548b22f7b6eee9c27d42d7a13317bfc1506c6ad3d53ad03e709e4",
+        "afterSha256": "050ffa072b97fc669d36014ac69c6e736904c2d9e4a37d3c52fb1987739787cf"
+      }
+    ],
+    "newCanonicalRegressionArchive": "canonical-regression-new-findings.json",
+    "originalRegressionRawPreserved": true
+  },
+  "filesFrozen": [
+    {
+      "path": "test/support/evidence-correction-provider-http.ts",
+      "sha256": "8b49d6c6059baaa00a80d9bc25cce93573eeb6db9b81791174b0ce7a09246bca",
+      "bytes": 5175
+    },
+    {
+      "path": "test/integration/http/enterprise/evidence-correction-provider-http.test.ts",
+      "sha256": "8215f3282f0588b72c213a213db34d764e93788388a06399806099ecebd8664f",
+      "bytes": 11857
+    }
+  ],
+  "attemptHistory": [
+    {
+      "directory": "run-20261008T080809446Z",
+      "total": 16,
+      "pass": 10,
+      "fail": 6,
+      "note": "Initial new invalid-format test incorrectly expected400/MALFORMED_REQUEST. Corrected new test to declared route validateMutationBody invalid_format->VALIDATION_FAILED422; initial run raw remains untouched."
+    },
+    {
+      "directory": "run-20261008T081251554Z",
+      "total": 16,
+      "pass": 11,
+      "fail": 5
+    }
+  ],
+  "quality": {
+    "prettier": "PASS on two new files",
+    "parentReported": "Global typecheck PASS; new TS format PASS; provider scoped lint0",
+    "workerBroadChecks": "Not repeated; owned by parent",
+    "commit": "Parent owns final commit"
+  },
+  "existingCanonicalMetadata": "Existing canonical test retains its original d4 baseline metadata unchanged. This run command/exit and this summary record actual executionHead6966103."
+}

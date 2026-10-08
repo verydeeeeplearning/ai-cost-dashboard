@@ -1,0 +1,82 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+stdout | test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청
+✓ Running next.config.mjs took 57ms
+
+stdout | test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청
+○ Compiling /[...fixture] ...
+
+ GET /__fixture/ready 200 in 5.6s (next.js: 5.5s, application-code: 65ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > 실제 Next compiled App Router와 두 실제 PostgreSQL backend를 사용합니다 7ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 201 in 253ms (next.js: 22ms, application-code: 231ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 201 in 190ms (next.js: 3ms, application-code: 187ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 403 in 125ms (next.js: 17ms, application-code: 108ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 403 in 90ms (next.js: 4ms, application-code: 86ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.create: 성공 key 뒤 B회수 commit→동일key/fresh403과 원래 고정 자료를 보존합니다 3959ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 503 in 124ms (next.js: 16ms, application-code: 107ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 403 in 84ms (next.js: 3ms, application-code: 81ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 403 in 38ms (next.js: 2ms, application-code: 35ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.create: 첫503뒤 정확동일key/body TCP재요청은403이며 예약이 붙잡히지 않습니다 2489ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b0f43d58-c29e-8cc4-8964-3c123ff34529/revisions 201 in 459ms (next.js: 20ms, application-code: 439ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b0f43d58-c29e-8cc4-8964-3c123ff34529/revisions 201 in 180ms (next.js: 18ms, application-code: 163ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b0f43d58-c29e-8cc4-8964-3c123ff34529/revisions 403 in 106ms (next.js: 2ms, application-code: 104ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b0f43d58-c29e-8cc4-8964-3c123ff34529/revisions 403 in 109ms (next.js: 2ms, application-code: 106ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.revise: 성공 key 뒤 B회수 commit→동일key/fresh403과 원래 고정 자료를 보존합니다 3030ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/386bb9c0-932d-8427-898c-f40df8b769e9/revisions 503 in 159ms (next.js: 17ms, application-code: 142ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/386bb9c0-932d-8427-898c-f40df8b769e9/revisions 403 in 161ms (next.js: 3ms, application-code: 158ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/386bb9c0-932d-8427-898c-f40df8b769e9/revisions 403 in 154ms (next.js: 2ms, application-code: 152ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.revise: 첫503뒤 정확동일key/body TCP재요청은403이며 예약이 붙잡히지 않습니다 2636ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/60054a5b-55d6-8b64-84e5-5c3590f5fae8/evaluations/preview 200 in 223ms (next.js: 19ms, application-code: 204ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/60054a5b-55d6-8b64-84e5-5c3590f5fae8/evaluations/preview 200 in 198ms (next.js: 2ms, application-code: 196ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/60054a5b-55d6-8b64-84e5-5c3590f5fae8/evaluations/preview 403 in 121ms (next.js: 16ms, application-code: 106ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/60054a5b-55d6-8b64-84e5-5c3590f5fae8/evaluations/preview 403 in 111ms (next.js: 2ms, application-code: 108ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.preview: 성공 key 뒤 B회수 commit→동일key/fresh403과 원래 고정 자료를 보존합니다 2990ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/620500ec-031b-84d2-8814-764a9f6fc8b5/evaluations/preview 503 in 163ms (next.js: 15ms, application-code: 148ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/620500ec-031b-84d2-8814-764a9f6fc8b5/evaluations/preview 403 in 163ms (next.js: 4ms, application-code: 159ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/620500ec-031b-84d2-8814-764a9f6fc8b5/evaluations/preview 403 in 113ms (next.js: 3ms, application-code: 110ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.preview: 첫503뒤 정확동일key/body TCP재요청은403이며 예약이 붙잡히지 않습니다 2531ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2d107a12-419e-8139-8af7-0b67c4367a4b/evaluations 201 in 221ms (next.js: 15ms, application-code: 205ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2d107a12-419e-8139-8af7-0b67c4367a4b/evaluations 201 in 138ms (next.js: 2ms, application-code: 135ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2d107a12-419e-8139-8af7-0b67c4367a4b/evaluations 403 in 100ms (next.js: 19ms, application-code: 81ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2d107a12-419e-8139-8af7-0b67c4367a4b/evaluations 403 in 92ms (next.js: 3ms, application-code: 90ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.freeze: 성공 key 뒤 B회수 commit→동일key/fresh403과 원래 고정 자료를 보존합니다 2571ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b3256d9b-a165-8456-8b48-8d32cbadcc1b/evaluations 503 in 109ms (next.js: 15ms, application-code: 94ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b3256d9b-a165-8456-8b48-8d32cbadcc1b/evaluations 403 in 95ms (next.js: 1.3ms, application-code: 94ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b3256d9b-a165-8456-8b48-8d32cbadcc1b/evaluations 403 in 117ms (next.js: 2ms, application-code: 115ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.freeze: 첫503뒤 정확동일key/body TCP재요청은403이며 예약이 붙잡히지 않습니다 2127ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f67ac7f3-1c35-81d7-8a18-c895de783c79/decisions 201 in 377ms (next.js: 13ms, application-code: 364ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f67ac7f3-1c35-81d7-8a18-c895de783c79/decisions 201 in 150ms (next.js: 3ms, application-code: 148ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f67ac7f3-1c35-81d7-8a18-c895de783c79/decisions 403 in 78ms (next.js: 9ms, application-code: 69ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f67ac7f3-1c35-81d7-8a18-c895de783c79/decisions 403 in 94ms (next.js: 1.8ms, application-code: 92ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.record: 성공 key 뒤 B회수 commit→동일key/fresh403과 원래 고정 자료를 보존합니다 2419ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/39032b0c-73ef-897b-824b-5af4f7061a81/decisions 503 in 173ms (next.js: 16ms, application-code: 156ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/39032b0c-73ef-897b-824b-5af4f7061a81/decisions 403 in 109ms (next.js: 2ms, application-code: 107ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/39032b0c-73ef-897b-824b-5af4f7061a81/decisions 403 in 85ms (next.js: 4ms, application-code: 82ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.record: 첫503뒤 정확동일key/body TCP재요청은403이며 예약이 붙잡히지 않습니다 2129ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/ea25496b-83bf-441b-9dee-5a9524eaedf6/decisions 201 in 696ms (next.js: 15ms, application-code: 681ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/ea25496b-83bf-441b-9dee-5a9524eaedf6/decisions 201 in 613ms (next.js: 14ms, application-code: 598ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/ea25496b-83bf-441b-9dee-5a9524eaedf6/decisions 403 in 207ms (next.js: 13ms, application-code: 193ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/ea25496b-83bf-441b-9dee-5a9524eaedf6/decisions 403 in 279ms (next.js: 2ms, application-code: 277ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > portfolio.decision: 성공 key 뒤 B회수 commit→동일key/fresh403과 원래 고정 자료를 보존합니다 3849ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4e36c53c-c0e7-42a5-ae63-06e071e2b08c/decisions 503 in 584ms (next.js: 15ms, application-code: 570ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4e36c53c-c0e7-42a5-ae63-06e071e2b08c/decisions 403 in 503ms (next.js: 15ms, application-code: 488ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4e36c53c-c0e7-42a5-ae63-06e071e2b08c/decisions 403 in 194ms (next.js: 2ms, application-code: 192ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > portfolio.decision: 첫503뒤 정확동일key/body TCP재요청은403이며 예약이 붙잡히지 않습니다 3074ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 503 in 110ms (next.js: 16ms, application-code: 94ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 201 in 183ms (next.js: 2ms, application-code: 181ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 201 in 141ms (next.js: 2ms, application-code: 139ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.create: 허용권리 새head 경합503뒤 동일key성공1회와 stable replay를 보존합니다 2318ms
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/8e2dce7d-28d1-8b20-874c-e4ac27833ca4/evaluations 503 in 169ms (next.js: 16ms, application-code: 153ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/8e2dce7d-28d1-8b20-874c-e4ac27833ca4/evaluations 201 in 301ms (next.js: 3ms, application-code: 299ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/8e2dce7d-28d1-8b20-874c-e4ac27833ca4/evaluations 201 in 190ms (next.js: 3ms, application-code: 187ms)
+ ✓ |db| test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts > 기존503 계약에 따른 실제 Next/native PostgreSQL 동일키 재요청 > decision.freeze: 허용권리 새head 경합503뒤 동일key성공1회와 stable replay를 보존합니다 2452ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  17:13:07
+   Duration  92.76s (tests 90%, transform 6%, import 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-contract-correction/native-next/vitest-results.json
+
+STDERR

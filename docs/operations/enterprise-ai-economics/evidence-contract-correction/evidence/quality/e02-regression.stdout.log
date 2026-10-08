@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ✓ |db| test/integration/db/enterprise/evidence-repository.test.ts (10 tests) 11385ms
+   ✓ 전사 출처·원문·권리의 고정 저장과 현재 제한 (10)
+     ✓ 기존 공개 원문을 복제하지 않고 실제 원문·정규화 고정 개정에 연결한다 4302ms
+     ✓ 정정은 새 source 개정과 후속 상태를 남기고 이전 근거를 덮어쓰지 않는다 920ms
+     ✓ 새 출처는 미확인이며 실제 bytes hash·길이·합성 상태를 왕복한다 857ms
+     ✓ 철회·만료는 새 이용만 막고 고정 원문·근거 hash를 바꾸지 않는다 807ms
+     ✓ 권리 최신 head의 만료·denied를 과거 allowed 라벨로 우회하지 않는다 689ms
+     ✓ 권리·source head CAS 실패는 새 개정 INSERT0이다 639ms
+     ✓ 같은 scope의 원문은 한 번만 저장하고 다른 조직·mode 읽기를 숨긴다 824ms
+     ✓ link_only는 미확인 권리로 참고를 남기며 원문 hash를 만들지 않는다 814ms
+     ✓ 가짜 hash·과거 UPDATE·head generation 조작을 거부한다 791ms
+     ✓ 오래된 actor의 관리자·발행자 라벨은 현재 권리 검토를 허용하지 않는다 740ms
+ ✓ |node| test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts (3 tests) 11ms
+ ✓ |node| test/unit/application/enterprise/evidence-review.test.ts (3 tests) 9ms
+
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+   Start at  17:03:45
+   Duration  16.37s (tests 74%, import 23%, transform 3%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-contract-correction/quality/e02-regression.vitest.json

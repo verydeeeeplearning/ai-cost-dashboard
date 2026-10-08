@@ -1,0 +1,1315 @@
+{
+  "schemaVersion": 1,
+  "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+  "productBaseline": "d4b44b63c33f37fb3ab61cac283b50d81ad7423a",
+  "sqlRepairIncluded": "50daa1a871733cba2311af31a24851c1ac048bda",
+  "uniqueSelectedTests": {
+    "passed": 49,
+    "failed": 5,
+    "total": 54,
+    "unrunSelected": 0,
+    "excludedOriginalMutationTests": 42
+  },
+  "runs": [
+    {
+      "group": "native-next",
+      "selectedCount": 15,
+      "passed": 15,
+      "failed": 0,
+      "excluded": 0,
+      "evidence": "evidence/native-next/vitest-results.json"
+    },
+    {
+      "group": "provider",
+      "selectedCount": 16,
+      "passed": 11,
+      "failed": 5,
+      "excluded": 0,
+      "evidence": "evidence/provider/run-20261008T081251554Z/vitest-results.json"
+    },
+    {
+      "group": "e02-regression",
+      "selectedCount": 16,
+      "passed": 16,
+      "failed": 0,
+      "excluded": 0,
+      "evidence": "evidence/quality/e02-regression.vitest.json"
+    },
+    {
+      "group": "original-source7",
+      "selectedCount": 7,
+      "passed": 7,
+      "failed": 0,
+      "excluded": 42,
+      "evidence": "evidence/original-source7/vitest-results.json"
+    }
+  ],
+  "failedCases": [
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "case": "P01 실제 가격3상품으로 다른 대안을 영속화하되 공급상품/독립가격 개정 GAP를 드러낸다",
+      "status": "FAIL",
+      "classification": "legacy syntactically allowed, semantically unregistered applicability; not valid canonical chain",
+      "failureMessages": [
+        "Error: Failed query: select * from \"enterprise_applicability_revisions\" where id=$1 and scope_key=$2\nparams: manual-fixed-catalog-reference,org:00000000-0000-4000-8000-000000000201:customer\n    at PglitePreparedQuery.queryWithCache (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/drizzle-orm/pg-core/session.js:41:15)\n    at DrizzleEnterpriseEvidenceRepository.get (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:100:20)\n    at DrizzleEnterpriseEvidenceRepository.readFixedEvidenceBinding (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:949:20)\n    at requireEvidenceReferenceAccess (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/evidence-reference-access.ts:80:23)\n    at EnterpriseDecisions.sources (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:119:7)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:435:21\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744"
+      ]
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "case": "P03 평가없는 실제 저장 공급대안은 0등급/자동순위가 없으나 provider assessment unknown 모델도 없다",
+      "status": "FAIL",
+      "classification": "legacy syntactically allowed, semantically unregistered applicability; not valid canonical chain",
+      "failureMessages": [
+        "Error: Failed query: select * from \"enterprise_applicability_revisions\" where id=$1 and scope_key=$2\nparams: manual-fixed-catalog-reference,org:00000000-0000-4000-8000-000000000201:customer\n    at PglitePreparedQuery.queryWithCache (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/drizzle-orm/pg-core/session.js:41:15)\n    at DrizzleEnterpriseEvidenceRepository.get (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:100:20)\n    at DrizzleEnterpriseEvidenceRepository.readFixedEvidenceBinding (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:949:20)\n    at requireEvidenceReferenceAccess (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/evidence-reference-access.ts:80:23)\n    at EnterpriseDecisions.sources (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:119:7)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:435:21\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744"
+      ]
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "case": "P06 GAP 실제 고정 실행/선택 manifest에는 공급업체 평가 개정 연결·가격개정·승인 기능이 없다",
+      "status": "FAIL",
+      "classification": "legacy syntactically allowed, semantically unregistered applicability; not valid canonical chain",
+      "failureMessages": [
+        "Error: Failed query: select * from \"enterprise_applicability_revisions\" where id=$1 and scope_key=$2\nparams: manual-fixed-catalog-reference,org:00000000-0000-4000-8000-000000000201:customer\n    at PglitePreparedQuery.queryWithCache (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/drizzle-orm/pg-core/session.js:41:15)\n    at DrizzleEnterpriseEvidenceRepository.get (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:100:20)\n    at DrizzleEnterpriseEvidenceRepository.readFixedEvidenceBinding (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:949:20)\n    at requireEvidenceReferenceAccess (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/evidence-reference-access.ts:80:23)\n    at EnterpriseDecisions.sources (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:119:7)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:435:21\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744"
+      ]
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/http/enterprise/evidence-correction-provider-http.test.ts",
+      "case": "RED opaque catalogId/manual-fixed-catalog-reference에는 선언된 404/422를 반환한다",
+      "status": "FAIL",
+      "classification": "structured rejection boundary defect:500 INTERNAL_ERROR/22P02",
+      "failureMessages": [
+        "AssertionError: expected [ 404, 422 ] to include 500\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:2078:15)\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:1950:22)\n    at Proxy.methodWrapper (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/chai@6.2.2/node_modules/chai/index.js:1700:25)\n    at reject (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/http/enterprise/evidence-correction-provider-http.test.ts:247:34)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/http/enterprise/evidence-correction-provider-http.test.ts:256:5\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20",
+        "AssertionError: expected [ 'NOT_FOUND', 'VALIDATION_FAILED' ] to include 'INTERNAL_ERROR'\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:2078:15)\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:1950:22)\n    at Proxy.methodWrapper (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/chai@6.2.2/node_modules/chai/index.js:1700:25)\n    at reject (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/http/enterprise/evidence-correction-provider-http.test.ts:248:31)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/http/enterprise/evidence-correction-provider-http.test.ts:256:5\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/http/enterprise/evidence-correction-provider-http.test.ts",
+      "case": "RED 실제 evidence UUID라도 미등록 manual-fixed-catalog-reference에는 선언된 404/422를 반환한다",
+      "status": "FAIL",
+      "classification": "structured rejection boundary defect:500 INTERNAL_ERROR/22P02",
+      "failureMessages": [
+        "AssertionError: expected [ 404, 422 ] to include 500\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:2078:15)\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:1950:22)\n    at Proxy.methodWrapper (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/chai@6.2.2/node_modules/chai/index.js:1700:25)\n    at reject (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/http/enterprise/evidence-correction-provider-http.test.ts:247:34)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/http/enterprise/evidence-correction-provider-http.test.ts:266:5\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20",
+        "AssertionError: expected [ 'NOT_FOUND', 'VALIDATION_FAILED' ] to include 'INTERNAL_ERROR'\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:2078:15)\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:1950:22)\n    at Proxy.methodWrapper (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/chai@6.2.2/node_modules/chai/index.js:1700:25)\n    at reject (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/http/enterprise/evidence-correction-provider-http.test.ts:248:31)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/http/enterprise/evidence-correction-provider-http.test.ts:266:5\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    }
+  ],
+  "native": {
+    "actual": "actual compiled Next App Router/TCP → typed factory → native PostgreSQL16 A/B",
+    "connections": {
+      "A": {
+        "pid": 77,
+        "version": "PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+        "database": "acdb_integration",
+        "server_version": "16.14 (Debian 16.14-1.pgdg13+1)"
+      },
+      "B": {
+        "pid": 78,
+        "database": "acdb_integration"
+      }
+    },
+    "compiled": {
+      "manifest": {
+        "/[...fixture]/route": "app/[...fixture]/route.js"
+      },
+      "manifestSha256": "33337da2bba2992f2c172409014589dd11d8e90c274dffb8103db06775fdf40c",
+      "compiledPath": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\.data\\evidence-contract-correction\\native-next\\next-app\\.next\\dev\\server\\app\\[...fixture]\\route.js",
+      "compiledBytes": 75815,
+      "compiledSha256": "c22ec402ef306e15fbcd9fe6f8666f77146c6b3cb451b9b2611c258b3d1bae34"
+    },
+    "observations": [
+      {
+        "path": "decision.create",
+        "scenario": "sequential-success-then-revocation",
+        "status": "PASS",
+        "statuses": {
+          "first": 201,
+          "replay": 403,
+          "fresh": 403
+        },
+        "assertions": {
+          "originalSuccess": true,
+          "stableAllowedReplay": true,
+          "allowedReplayNoDuplicate": true,
+          "replay403": true,
+          "fresh403": true,
+          "noBusinessOrAuditAfterRevocation": true,
+          "noSuccessfulKeyAfterRevocation": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "originalSuccessKeyUnchanged": true,
+          "successKeyWasCompleted": true,
+          "rejectedFreshReservationCompleted403": true
+        },
+        "bCommits": null,
+        "writeCallbacks": null,
+        "sqlstates": [],
+        "reservationAfter503": null,
+        "reservationAfterRetry": null
+      },
+      {
+        "path": "decision.create",
+        "scenario": "503-same-key-denied-retry",
+        "status": "PASS",
+        "statuses": {
+          "first": 503,
+          "retry": 403,
+          "repeat": 403
+        },
+        "assertions": {
+          "first503ExistingContract": true,
+          "exactlyOneBCommit": true,
+          "actual40001": true,
+          "reservationWasInProgress": true,
+          "releasedAfter503": true,
+          "exactSameWireAndKey": true,
+          "sameKeyRetry403": true,
+          "sameKeyRepeat403": true,
+          "retryReservationCompleted403": true,
+          "repeatedReservationUnchanged": true,
+          "noBusinessOrAudit": true,
+          "noSuccessfulKeys": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "currentRightsRemainDenied": true
+        },
+        "bCommits": 1,
+        "writeCallbacks": 3,
+        "sqlstates": ["40001"],
+        "reservationAfter503": [],
+        "reservationAfterRetry": [
+          {
+            "actor_user_id": "00000000-0000-4000-8000-000000000101",
+            "key": "76bb13ba-f79f-4fdd-be43-d8ddda90acbd",
+            "route": "POST /api/organizations/:organizationId/enterprise/decision-cases",
+            "request_hash": "68f215b49b89fa71db4e97d8620833ce5909c1345d3c5bc01e23ace488ff5249",
+            "status": "completed",
+            "response_status": 403,
+            "response_body": {
+              "code": "EVIDENCE_ACCESS_REVOKED",
+              "message": "참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.",
+              "requestId": "38c32b6f-8b05-420c-ac49-cac3de445084",
+              "retryable": false
+            },
+            "created_at": "2026-10-07T00:00:00.000Z",
+            "expires_at": "2026-10-08T00:00:00.000Z",
+            "claimedAt": "2026-10-07T00:00:00.000Z",
+            "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "path": "decision.revise",
+        "scenario": "sequential-success-then-revocation",
+        "status": "PASS",
+        "statuses": {
+          "first": 201,
+          "replay": 403,
+          "fresh": 403
+        },
+        "assertions": {
+          "originalSuccess": true,
+          "stableAllowedReplay": true,
+          "allowedReplayNoDuplicate": true,
+          "replay403": true,
+          "fresh403": true,
+          "noBusinessOrAuditAfterRevocation": true,
+          "noSuccessfulKeyAfterRevocation": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "originalSuccessKeyUnchanged": true,
+          "successKeyWasCompleted": true,
+          "rejectedFreshReservationCompleted403": true
+        },
+        "bCommits": null,
+        "writeCallbacks": null,
+        "sqlstates": [],
+        "reservationAfter503": null,
+        "reservationAfterRetry": null
+      },
+      {
+        "path": "decision.revise",
+        "scenario": "503-same-key-denied-retry",
+        "status": "PASS",
+        "statuses": {
+          "first": 503,
+          "retry": 403,
+          "repeat": 403
+        },
+        "assertions": {
+          "first503ExistingContract": true,
+          "exactlyOneBCommit": true,
+          "actual40001": true,
+          "reservationWasInProgress": true,
+          "releasedAfter503": true,
+          "exactSameWireAndKey": true,
+          "sameKeyRetry403": true,
+          "sameKeyRepeat403": true,
+          "retryReservationCompleted403": true,
+          "repeatedReservationUnchanged": true,
+          "noBusinessOrAudit": true,
+          "noSuccessfulKeys": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "currentRightsRemainDenied": true
+        },
+        "bCommits": 1,
+        "writeCallbacks": 3,
+        "sqlstates": ["40001", "EVIDENCE_ACCESS_REVOKED"],
+        "reservationAfter503": [],
+        "reservationAfterRetry": [
+          {
+            "actor_user_id": "00000000-0000-4000-8000-000000000101",
+            "key": "b6beff01-f3b7-4402-856d-3edef85b792d",
+            "route": "POST /api/organizations/:organizationId/enterprise/decision-cases/:caseId/revisions",
+            "request_hash": "feaee8b33c53082e3713ff9bdbec736c0f703264eeefe906a7a5a11de55f8b97",
+            "status": "completed",
+            "response_status": 403,
+            "response_body": {
+              "code": "EVIDENCE_ACCESS_REVOKED",
+              "message": "참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.",
+              "requestId": "f02102c3-e8ce-4dae-90d8-bafd239d1e94",
+              "retryable": false
+            },
+            "created_at": "2026-10-07T00:00:00.000Z",
+            "expires_at": "2026-10-08T00:00:00.000Z",
+            "claimedAt": "2026-10-07T00:00:00.000Z",
+            "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "path": "decision.preview",
+        "scenario": "sequential-success-then-revocation",
+        "status": "PASS",
+        "statuses": {
+          "first": 200,
+          "replay": 403,
+          "fresh": 403
+        },
+        "assertions": {
+          "originalSuccess": true,
+          "stableAllowedReplay": true,
+          "allowedReplayNoDuplicate": true,
+          "replay403": true,
+          "fresh403": true,
+          "noBusinessOrAuditAfterRevocation": true,
+          "noSuccessfulKeyAfterRevocation": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "originalSuccessKeyUnchanged": true,
+          "successKeyWasCompleted": true,
+          "rejectedFreshReservationCompleted403": true
+        },
+        "bCommits": null,
+        "writeCallbacks": null,
+        "sqlstates": [],
+        "reservationAfter503": null,
+        "reservationAfterRetry": null
+      },
+      {
+        "path": "decision.preview",
+        "scenario": "503-same-key-denied-retry",
+        "status": "PASS",
+        "statuses": {
+          "first": 503,
+          "retry": 403,
+          "repeat": 403
+        },
+        "assertions": {
+          "first503ExistingContract": true,
+          "exactlyOneBCommit": true,
+          "actual40001": true,
+          "reservationWasInProgress": true,
+          "releasedAfter503": true,
+          "exactSameWireAndKey": true,
+          "sameKeyRetry403": true,
+          "sameKeyRepeat403": true,
+          "retryReservationCompleted403": true,
+          "repeatedReservationUnchanged": true,
+          "noBusinessOrAudit": true,
+          "noSuccessfulKeys": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "currentRightsRemainDenied": true
+        },
+        "bCommits": 1,
+        "writeCallbacks": 3,
+        "sqlstates": ["40001", "EVIDENCE_ACCESS_REVOKED"],
+        "reservationAfter503": [],
+        "reservationAfterRetry": [
+          {
+            "actor_user_id": "00000000-0000-4000-8000-000000000101",
+            "key": "4cea6b14-7e7c-4515-ba8e-c61937c48152",
+            "route": "POST /api/organizations/:organizationId/enterprise/decision-cases/:caseId/evaluations/preview",
+            "request_hash": "89a214d3595120334db69f2d0dadfa5a3943ce4d7573fc54772885e0ad495c64",
+            "status": "completed",
+            "response_status": 403,
+            "response_body": {
+              "code": "EVIDENCE_ACCESS_REVOKED",
+              "message": "참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.",
+              "requestId": "e702a614-8e72-4bf4-bda7-cefd10db4b0a",
+              "retryable": false
+            },
+            "created_at": "2026-10-07T00:00:00.000Z",
+            "expires_at": "2026-10-08T00:00:00.000Z",
+            "claimedAt": "2026-10-07T00:00:00.000Z",
+            "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "path": "decision.freeze",
+        "scenario": "sequential-success-then-revocation",
+        "status": "PASS",
+        "statuses": {
+          "first": 201,
+          "replay": 403,
+          "fresh": 403
+        },
+        "assertions": {
+          "originalSuccess": true,
+          "stableAllowedReplay": true,
+          "allowedReplayNoDuplicate": true,
+          "replay403": true,
+          "fresh403": true,
+          "noBusinessOrAuditAfterRevocation": true,
+          "noSuccessfulKeyAfterRevocation": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "originalSuccessKeyUnchanged": true,
+          "successKeyWasCompleted": true,
+          "rejectedFreshReservationCompleted403": true
+        },
+        "bCommits": null,
+        "writeCallbacks": null,
+        "sqlstates": [],
+        "reservationAfter503": null,
+        "reservationAfterRetry": null
+      },
+      {
+        "path": "decision.freeze",
+        "scenario": "503-same-key-denied-retry",
+        "status": "PASS",
+        "statuses": {
+          "first": 503,
+          "retry": 403,
+          "repeat": 403
+        },
+        "assertions": {
+          "first503ExistingContract": true,
+          "exactlyOneBCommit": true,
+          "actual40001": true,
+          "reservationWasInProgress": true,
+          "releasedAfter503": true,
+          "exactSameWireAndKey": true,
+          "sameKeyRetry403": true,
+          "sameKeyRepeat403": true,
+          "retryReservationCompleted403": true,
+          "repeatedReservationUnchanged": true,
+          "noBusinessOrAudit": true,
+          "noSuccessfulKeys": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "currentRightsRemainDenied": true
+        },
+        "bCommits": 1,
+        "writeCallbacks": 3,
+        "sqlstates": ["40001", "EVIDENCE_ACCESS_REVOKED"],
+        "reservationAfter503": [],
+        "reservationAfterRetry": [
+          {
+            "actor_user_id": "00000000-0000-4000-8000-000000000101",
+            "key": "275ecf1c-a0ab-426b-ac60-96b06c7ee6f7",
+            "route": "POST /api/organizations/:organizationId/enterprise/decision-cases/:caseId/evaluations",
+            "request_hash": "74b2d6c3231048c58eef96abc7942a4ee4e0025ec11068c3cdb30481784f27c4",
+            "status": "completed",
+            "response_status": 403,
+            "response_body": {
+              "code": "EVIDENCE_ACCESS_REVOKED",
+              "message": "참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.",
+              "requestId": "6436d521-b47c-4e4b-bad0-ba678ca44b56",
+              "retryable": false
+            },
+            "created_at": "2026-10-07T00:00:00.000Z",
+            "expires_at": "2026-10-08T00:00:00.000Z",
+            "claimedAt": "2026-10-07T00:00:00.000Z",
+            "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "path": "decision.record",
+        "scenario": "sequential-success-then-revocation",
+        "status": "PASS",
+        "statuses": {
+          "first": 201,
+          "replay": 403,
+          "fresh": 403
+        },
+        "assertions": {
+          "originalSuccess": true,
+          "stableAllowedReplay": true,
+          "allowedReplayNoDuplicate": true,
+          "replay403": true,
+          "fresh403": true,
+          "noBusinessOrAuditAfterRevocation": true,
+          "noSuccessfulKeyAfterRevocation": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "originalSuccessKeyUnchanged": true,
+          "successKeyWasCompleted": true,
+          "rejectedFreshReservationCompleted403": true
+        },
+        "bCommits": null,
+        "writeCallbacks": null,
+        "sqlstates": [],
+        "reservationAfter503": null,
+        "reservationAfterRetry": null
+      },
+      {
+        "path": "decision.record",
+        "scenario": "503-same-key-denied-retry",
+        "status": "PASS",
+        "statuses": {
+          "first": 503,
+          "retry": 403,
+          "repeat": 403
+        },
+        "assertions": {
+          "first503ExistingContract": true,
+          "exactlyOneBCommit": true,
+          "actual40001": true,
+          "reservationWasInProgress": true,
+          "releasedAfter503": true,
+          "exactSameWireAndKey": true,
+          "sameKeyRetry403": true,
+          "sameKeyRepeat403": true,
+          "retryReservationCompleted403": true,
+          "repeatedReservationUnchanged": true,
+          "noBusinessOrAudit": true,
+          "noSuccessfulKeys": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "currentRightsRemainDenied": true
+        },
+        "bCommits": 1,
+        "writeCallbacks": 3,
+        "sqlstates": ["40001", "EVIDENCE_ACCESS_REVOKED"],
+        "reservationAfter503": [],
+        "reservationAfterRetry": [
+          {
+            "actor_user_id": "00000000-0000-4000-8000-000000000101",
+            "key": "4fb3f367-bf2b-42c5-b93e-bbf46f821e55",
+            "route": "POST /api/organizations/:organizationId/enterprise/decision-cases/:caseId/decisions",
+            "request_hash": "8db095ce853852fe14905d31723fbce7db2e1c7695fdad20c82f0dacf0f35064",
+            "status": "completed",
+            "response_status": 403,
+            "response_body": {
+              "code": "EVIDENCE_ACCESS_REVOKED",
+              "message": "참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.",
+              "requestId": "822b9aa7-2dab-4b32-8377-ae821dd9264d",
+              "retryable": false
+            },
+            "created_at": "2026-10-07T00:00:00.000Z",
+            "expires_at": "2026-10-08T00:00:00.000Z",
+            "claimedAt": "2026-10-07T00:00:00.000Z",
+            "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "path": "portfolio.decision",
+        "scenario": "sequential-success-then-revocation",
+        "status": "PASS",
+        "statuses": {
+          "first": 201,
+          "replay": 403,
+          "fresh": 403
+        },
+        "assertions": {
+          "originalSuccess": true,
+          "stableAllowedReplay": true,
+          "allowedReplayNoDuplicate": true,
+          "replay403": true,
+          "fresh403": true,
+          "noBusinessOrAuditAfterRevocation": true,
+          "noSuccessfulKeyAfterRevocation": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "originalSuccessKeyUnchanged": true,
+          "successKeyWasCompleted": true,
+          "rejectedFreshReservationCompleted403": true
+        },
+        "bCommits": null,
+        "writeCallbacks": null,
+        "sqlstates": [],
+        "reservationAfter503": null,
+        "reservationAfterRetry": null
+      },
+      {
+        "path": "portfolio.decision",
+        "scenario": "503-same-key-denied-retry",
+        "status": "PASS",
+        "statuses": {
+          "first": 503,
+          "retry": 403,
+          "repeat": 403
+        },
+        "assertions": {
+          "first503ExistingContract": true,
+          "exactlyOneBCommit": true,
+          "actual40001": true,
+          "reservationWasInProgress": true,
+          "releasedAfter503": true,
+          "exactSameWireAndKey": true,
+          "sameKeyRetry403": true,
+          "sameKeyRepeat403": true,
+          "retryReservationCompleted403": true,
+          "repeatedReservationUnchanged": true,
+          "noBusinessOrAudit": true,
+          "noSuccessfulKeys": true,
+          "noCanary": true,
+          "historicalBindingUnchanged": true,
+          "currentRightsRemainDenied": true
+        },
+        "bCommits": 1,
+        "writeCallbacks": 3,
+        "sqlstates": ["40001", "EVIDENCE_ACCESS_REVOKED"],
+        "reservationAfter503": [],
+        "reservationAfterRetry": [
+          {
+            "actor_user_id": "00000000-0000-4000-8000-000000000101",
+            "key": "0a23b9d4-f7ec-4ffa-85ba-32be196fdd85",
+            "route": "POST /api/organizations/:organizationId/enterprise/portfolios/:portfolioId/decisions",
+            "request_hash": "668b2c4d379f8eefe6b83b913a4e6d40f099fab40947470ee2dc0039a98c4587",
+            "status": "completed",
+            "response_status": 403,
+            "response_body": {
+              "code": "EVIDENCE_ACCESS_REVOKED",
+              "message": "참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.",
+              "requestId": "c6f78bbb-351a-416f-831d-3b2671dfd447",
+              "retryable": false
+            },
+            "created_at": "2026-10-07T00:00:00.000Z",
+            "expires_at": "2026-10-08T00:00:00.000Z",
+            "claimedAt": "2026-10-07T00:00:00.000Z",
+            "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "path": "decision.create",
+        "scenario": "503-same-key-allowed-retry",
+        "status": "PASS",
+        "statuses": {
+          "first": 503,
+          "retry": 201,
+          "repeat": 201
+        },
+        "assertions": {
+          "first503ExistingContract": true,
+          "actual40001": true,
+          "exactlyOneBAllowedCommit": true,
+          "reservationWasInProgress": true,
+          "releasedAfter503": true,
+          "exactSameWireAndKey": true,
+          "failedAttemptAtomic": true,
+          "sameKeyRetrySuccess": true,
+          "stableSuccessfulReplay": true,
+          "exactlyOneSuccessKey": true,
+          "exactlyExpectedBusinessAndAudit": true,
+          "successfulReplayNoDuplicate": true,
+          "successReservationCompleted": true,
+          "repeatedReservationUnchanged": true,
+          "historicalBindingUnchanged": true,
+          "currentAllowedRevisionMatchesB": true,
+          "allCurrentUsesAllowed": true
+        },
+        "bCommits": 1,
+        "writeCallbacks": 3,
+        "sqlstates": ["40001"],
+        "reservationAfter503": [],
+        "reservationAfterRetry": [
+          {
+            "actor_user_id": "00000000-0000-4000-8000-000000000101",
+            "key": "38f18789-2bbd-450b-b7fb-9186fd0dd55a",
+            "route": "POST /api/organizations/:organizationId/enterprise/decision-cases",
+            "request_hash": "68f215b49b89fa71db4e97d8620833ce5909c1345d3c5bc01e23ace488ff5249",
+            "status": "completed",
+            "response_status": 201,
+            "response_body": {
+              "revision": {
+                "id": "a357a2ab-592e-8356-8c14-f5581695df51",
+                "name": "d4 native 권리 canary 안건",
+                "state": "reviewing",
+                "period": {
+                  "end": "2027-01-01T00:00:00Z",
+                  "start": "2026-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "purpose": "원래 913725 합성 파생값의 권리 회수 검증",
+                "targets": [
+                  {
+                    "type": "service",
+                    "dataMode": "demo",
+                    "serviceId": "9dc9d54c-75c0-49f5-9f79-22b4b35a62c9",
+                    "organizationId": "00000000-0000-4000-8000-000000000201",
+                    "serviceRevisionId": "23113476-45a6-4de0-b1c1-f766757d847b"
+                  }
+                ],
+                "currency": "KRW",
+                "dataMode": "demo",
+                "deadline": null,
+                "entityId": "59cf97ad-2f93-8d2a-8363-e5f9b2c353b7",
+                "costBasis": "period_cost",
+                "createdAt": "2026-10-07T00:00:00.000Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "ownerRole": "operator",
+                "revisionNo": 1,
+                "constraints": [],
+                "payloadHash": "9cd153e5f6622ec63d6d9d6e0c2292a5738804c418b51509dee884e5869dc44d",
+                "decisionType": "operating_model",
+                "schemaVersion": 1,
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "parentRevisionId": null,
+                "requirementRevisionId": null,
+                "alternativeRevisionIds": [
+                  "47d8ef0f-05c9-8508-88c2-a80d5aa6f371",
+                  "f0f654e4-0d73-8c46-87df-ce12d9478524"
+                ],
+                "costBoundaryRevisionId": null,
+                "reviewPolicyRevisionId": null,
+                "outcomeDefinitionRevisionId": null,
+                "baselineAlternativeRevisionId": "47d8ef0f-05c9-8508-88c2-a80d5aa6f371"
+              },
+              "readiness": {
+                "scope": "baseline_selection",
+                "status": "ready",
+                "nextInput": null,
+                "reasonCode": null,
+                "fixedEvaluation": {
+                  "status": "baseline_ready",
+                  "reasonCode": null
+                },
+                "draftDisposition": "preserve",
+                "baselineAlternativeRevisionId": "47d8ef0f-05c9-8508-88c2-a80d5aa6f371"
+              },
+              "alternatives": [
+                {
+                  "id": "47d8ef0f-05c9-8508-88c2-a80d5aa6f371",
+                  "name": "base",
+                  "period": {
+                    "end": "2027-01-01T00:00:00Z",
+                    "start": "2026-10-01T00:00:00Z",
+                    "timeZone": "UTC"
+                  },
+                  "outcome": {
+                    "status": "unknown",
+                    "reasonCode": "OUTCOME_UNCONFIRMED"
+                  },
+                  "currency": "KRW",
+                  "dataMode": "demo",
+                  "entityId": "da3a35b6-2902-8ca9-8a06-c1ab50067444",
+                  "evidence": [
+                    {
+                      "scope": "organization",
+                      "dataMode": "demo",
+                      "dataType": "telemetry",
+                      "revisionId": "381ab616-6ac4-4856-9ae9-ce0e38a193b7",
+                      "organizationId": "00000000-0000-4000-8000-000000000201",
+                      "applicabilityRevisionId": "b2a2ed20-0c4d-4757-9095-96e43be8b046"
+                    }
+                  ],
+                  "createdAt": "2026-10-07T00:00:00.000Z",
+                  "createdBy": "00000000-0000-4000-8000-000000000101",
+                  "changeType": "api",
+                  "components": [
+                    {
+                      "id": "152552a7-97d8-8d64-8390-cee77ae91790",
+                      "period": {
+                        "end": "2027-01-01T00:00:00Z",
+                        "start": "2026-10-01T00:00:00Z",
+                        "timeZone": "UTC"
+                      },
+                      "target": {
+                        "type": "service",
+                        "dataMode": "demo",
+                        "serviceId": "9dc9d54c-75c0-49f5-9f79-22b4b35a62c9",
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "serviceRevisionId": "23113476-45a6-4de0-b1c1-f766757d847b"
+                      },
+                      "costLines": [
+                        {
+                          "id": "05221178-0083-8a5d-8ed4-54db608b6be9",
+                          "cost": {
+                            "value": {
+                              "amount": "800000",
+                              "currency": "KRW"
+                            },
+                            "status": "calculated"
+                          },
+                          "period": {
+                            "end": "2027-01-01T00:00:00Z",
+                            "start": "2026-10-01T00:00:00Z",
+                            "timeZone": "UTC"
+                          },
+                          "inclusion": "included",
+                          "provenance": {
+                            "sourceKind": "synthetic_fixture",
+                            "syntheticDependency": true
+                          },
+                          "sourceLineKey": "invoice-base",
+                          "economicEventId": "eeb46874-fe3c-8d7f-8e96-55afd037483b",
+                          "exclusionReason": null,
+                          "recognitionBasis": "period_cost",
+                          "includedInEconomicEventId": null
+                        }
+                      ],
+                      "execution": null,
+                      "humanMinutes": "40",
+                      "appliedEffectRefs": []
+                    }
+                  ],
+                  "revisionNo": 1,
+                  "assumptions": [
+                    {
+                      "field": "manual_inputs",
+                      "statement": "사용자가 입력한 비용·공수 가정입니다."
+                    },
+                    {
+                      "field": "cost",
+                      "statement": "실제 invoice가 아닌 합성 비용 가정"
+                    }
+                  ],
+                  "payloadHash": "21bf64b414ac276b1bae1c5b935ae5587981b24dd5ba0884bdec8e70b50d2741",
+                  "costCoverage": "direct_only",
+                  "qualityRatio": null,
+                  "schemaVersion": 1,
+                  "caseRevisionId": "a357a2ab-592e-8356-8c14-f5581695df51",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "parentRevisionId": null,
+                  "missingCostFields": [],
+                  "syntheticDependency": true,
+                  "requirementRevisionId": null,
+                  "outcomeDefinitionRevisionId": null
+                },
+                {
+                  "id": "f0f654e4-0d73-8c46-87df-ce12d9478524",
+                  "name": "api",
+                  "period": {
+                    "end": "2027-01-01T00:00:00Z",
+                    "start": "2026-10-01T00:00:00Z",
+                    "timeZone": "UTC"
+                  },
+                  "outcome": {
+                    "status": "unknown",
+                    "reasonCode": "OUTCOME_UNCONFIRMED"
+                  },
+                  "currency": "KRW",
+                  "dataMode": "demo",
+                  "entityId": "fbea2be0-4abc-8429-84fe-b4ae3382a413",
+                  "evidence": [
+                    {
+                      "scope": "organization",
+                      "dataMode": "demo",
+                      "dataType": "telemetry",
+                      "revisionId": "381ab616-6ac4-4856-9ae9-ce0e38a193b7",
+                      "organizationId": "00000000-0000-4000-8000-000000000201",
+                      "applicabilityRevisionId": "b2a2ed20-0c4d-4757-9095-96e43be8b046"
+                    }
+                  ],
+                  "createdAt": "2026-10-07T00:00:00.000Z",
+                  "createdBy": "00000000-0000-4000-8000-000000000101",
+                  "changeType": "api",
+                  "components": [
+                    {
+                      "id": "e18fdaad-4ecb-8312-826c-25648f925f92",
+                      "period": {
+                        "end": "2027-01-01T00:00:00Z",
+                        "start": "2026-10-01T00:00:00Z",
+                        "timeZone": "UTC"
+                      },
+                      "target": {
+                        "type": "service",
+                        "dataMode": "demo",
+                        "serviceId": "9dc9d54c-75c0-49f5-9f79-22b4b35a62c9",
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "serviceRevisionId": "23113476-45a6-4de0-b1c1-f766757d847b"
+                      },
+                      "costLines": [
+                        {
+                          "id": "0fcfdc0d-472a-84a6-8e17-26198e9322f2",
+                          "cost": {
+                            "value": {
+                              "amount": "913725",
+                              "currency": "KRW"
+                            },
+                            "status": "calculated"
+                          },
+                          "period": {
+                            "end": "2027-01-01T00:00:00Z",
+                            "start": "2026-10-01T00:00:00Z",
+                            "timeZone": "UTC"
+                          },
+                          "inclusion": "included",
+                          "provenance": {
+                            "sourceKind": "synthetic_fixture",
+                            "syntheticDependency": true
+                          },
+                          "sourceLineKey": "invoice-api",
+                          "economicEventId": "2885e953-3221-8452-8dd6-de6cefd8461d",
+                          "exclusionReason": null,
+                          "recognitionBasis": "period_cost",
+                          "includedInEconomicEventId": null
+                        }
+                      ],
+                      "execution": null,
+                      "humanMinutes": "40",
+                      "appliedEffectRefs": []
+                    }
+                  ],
+                  "revisionNo": 1,
+                  "assumptions": [
+                    {
+                      "field": "manual_inputs",
+                      "statement": "사용자가 입력한 비용·공수 가정입니다."
+                    },
+                    {
+                      "field": "cost",
+                      "statement": "실제 invoice가 아닌 합성 비용 가정"
+                    }
+                  ],
+                  "payloadHash": "5263c51bba3a8f947ed822c4b632bed1284df0fadf15f6311d30a6320bff4014",
+                  "costCoverage": "direct_only",
+                  "qualityRatio": null,
+                  "schemaVersion": 1,
+                  "caseRevisionId": "a357a2ab-592e-8356-8c14-f5581695df51",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "parentRevisionId": null,
+                  "missingCostFields": [],
+                  "syntheticDependency": true,
+                  "requirementRevisionId": null,
+                  "outcomeDefinitionRevisionId": null
+                }
+              ],
+              "decisionCase": {
+                "id": "59cf97ad-2f93-8d2a-8363-e5f9b2c353b7",
+                "dataMode": "demo",
+                "createdAt": "2026-10-07T00:00:00.000Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "updatedAt": "2026-10-07T00:00:00.000Z",
+                "archivedAt": null,
+                "generation": 1,
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "currentRevisionId": "a357a2ab-592e-8356-8c14-f5581695df51"
+              },
+              "currentDecisionRecordId": null
+            },
+            "created_at": "2026-10-07T00:00:00.000Z",
+            "expires_at": "2026-10-08T00:00:00.000Z",
+            "claimedAt": "2026-10-07T00:00:00.000Z",
+            "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "path": "decision.freeze",
+        "scenario": "503-same-key-allowed-retry",
+        "status": "PASS",
+        "statuses": {
+          "first": 503,
+          "retry": 201,
+          "repeat": 201
+        },
+        "assertions": {
+          "first503ExistingContract": true,
+          "actual40001": true,
+          "exactlyOneBAllowedCommit": true,
+          "reservationWasInProgress": true,
+          "releasedAfter503": true,
+          "exactSameWireAndKey": true,
+          "failedAttemptAtomic": true,
+          "sameKeyRetrySuccess": true,
+          "stableSuccessfulReplay": true,
+          "exactlyOneSuccessKey": true,
+          "exactlyExpectedBusinessAndAudit": true,
+          "successfulReplayNoDuplicate": true,
+          "successReservationCompleted": true,
+          "repeatedReservationUnchanged": true,
+          "historicalBindingUnchanged": true,
+          "currentAllowedRevisionMatchesB": true,
+          "allCurrentUsesAllowed": true
+        },
+        "bCommits": 1,
+        "writeCallbacks": 3,
+        "sqlstates": ["40001"],
+        "reservationAfter503": [],
+        "reservationAfterRetry": [
+          {
+            "actor_user_id": "00000000-0000-4000-8000-000000000101",
+            "key": "1909cb3f-e41e-44d7-9d04-f819671c664b",
+            "route": "POST /api/organizations/:organizationId/enterprise/decision-cases/:caseId/evaluations",
+            "request_hash": "bc0dfd2c2ddf243bd283fa154e7640a04eda7b728c84dfb71a08dd75ea75d4a9",
+            "status": "completed",
+            "response_status": 201,
+            "response_body": {
+              "id": "d19d91bc-392b-8fa0-8ca3-c615692dc517",
+              "dataMode": "demo",
+              "document": {
+                "format": "ai-cost-dashboard/decision-evaluation",
+                "result": {
+                  "dataMode": "demo",
+                  "completeness": "partial",
+                  "inputManifest": {
+                    "engineVersion": "enterprise-decision-1.0.0",
+                    "caseRevisionId": "ffe7d760-b554-86d3-8958-4851beb86a7d",
+                    "casePayloadHash": "1e25282aec59285297d604b187729e410f90a8c3754f549764190e433fbd1939",
+                    "alternativeRevisions": [
+                      {
+                        "id": "01e92796-3eae-800e-83e3-7fa9750a53ea",
+                        "components": [
+                          {
+                            "id": "d73d2d0b-5d75-8cf0-8e76-b485dbb5f1cc",
+                            "target": {
+                              "type": "service",
+                              "dataMode": "demo",
+                              "serviceId": "9dc9d54c-75c0-49f5-9f79-22b4b35a62c9",
+                              "organizationId": "00000000-0000-4000-8000-000000000201",
+                              "serviceRevisionId": "23113476-45a6-4de0-b1c1-f766757d847b"
+                            },
+                            "execution": null,
+                            "economicEventIds": ["a7b1f185-233f-83dc-8386-dc64cf7f3758"]
+                          }
+                        ],
+                        "payloadHash": "168b725d441d8165eadbd9efb13de95eb750ff1d65825690557291f4272051e6"
+                      },
+                      {
+                        "id": "6626fb24-5234-8902-8b34-d8e3f84ba8e5",
+                        "components": [
+                          {
+                            "id": "67cdee91-c2ba-85bd-8d6a-6b8689160e0f",
+                            "target": {
+                              "type": "service",
+                              "dataMode": "demo",
+                              "serviceId": "9dc9d54c-75c0-49f5-9f79-22b4b35a62c9",
+                              "organizationId": "00000000-0000-4000-8000-000000000201",
+                              "serviceRevisionId": "23113476-45a6-4de0-b1c1-f766757d847b"
+                            },
+                            "execution": null,
+                            "economicEventIds": ["035ba362-d64e-8578-86e5-5a1fed364d98"]
+                          }
+                        ],
+                        "payloadHash": "9e104b4b1386642412f33ec84d99f73ad468279f4c2b6149958de313fe2b2a7d"
+                      }
+                    ],
+                    "requirementRevisionId": null,
+                    "costBoundaryRevisionId": null,
+                    "reviewPolicyRevisionId": null,
+                    "outcomeDefinitionRevisionId": null,
+                    "baselineAlternativeRevisionId": "01e92796-3eae-800e-83e3-7fa9750a53ea"
+                  },
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "alternativeResults": [
+                    {
+                      "costs": {
+                        "cash": {
+                          "status": "unknown",
+                          "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                          "missingFields": ["cash"]
+                        },
+                        "avoidable": {
+                          "status": "unknown",
+                          "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                          "missingFields": ["avoidable"]
+                        },
+                        "commitment": {
+                          "status": "unknown",
+                          "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                          "missingFields": ["commitment"]
+                        },
+                        "incremental": {
+                          "status": "unknown",
+                          "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                          "missingFields": ["incremental"]
+                        },
+                        "period_cost": {
+                          "value": {
+                            "amount": "800000",
+                            "currency": "KRW"
+                          },
+                          "status": "calculated"
+                        }
+                      },
+                      "unitCost": {
+                        "status": "unknown",
+                        "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                        "missingFields": ["outcome", "costBoundary"]
+                      },
+                      "totalCost": {
+                        "value": {
+                          "amount": "800000",
+                          "currency": "KRW"
+                        },
+                        "status": "calculated"
+                      },
+                      "completeness": {
+                        "status": "partial",
+                        "missingFields": ["outcome"]
+                      },
+                      "humanMinutes": "40",
+                      "comparability": {
+                        "status": "unknown",
+                        "differences": ["COMPARISON_SCOPE_UNCONFIRMED"]
+                      },
+                      "totalCostScope": "direct_only",
+                      "claimEligibility": {
+                        "fullTca": false,
+                        "realizedRoi": false,
+                        "directCostComparison": false
+                      },
+                      "constraintResults": [],
+                      "alternativeRevisionId": "01e92796-3eae-800e-83e3-7fa9750a53ea",
+                      "knownPartialHumanMinutes": "40"
+                    },
+                    {
+                      "costs": {
+                        "cash": {
+                          "status": "unknown",
+                          "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                          "missingFields": ["cash"]
+                        },
+                        "avoidable": {
+                          "status": "unknown",
+                          "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                          "missingFields": ["avoidable"]
+                        },
+                        "commitment": {
+                          "status": "unknown",
+                          "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                          "missingFields": ["commitment"]
+                        },
+                        "incremental": {
+                          "status": "unknown",
+                          "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                          "missingFields": ["incremental"]
+                        },
+                        "period_cost": {
+                          "value": {
+                            "amount": "913725",
+                            "currency": "KRW"
+                          },
+                          "status": "calculated"
+                        }
+                      },
+                      "unitCost": {
+                        "status": "unknown",
+                        "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                        "missingFields": ["outcome", "costBoundary"]
+                      },
+                      "totalCost": {
+                        "value": {
+                          "amount": "913725",
+                          "currency": "KRW"
+                        },
+                        "status": "calculated"
+                      },
+                      "completeness": {
+                        "status": "partial",
+                        "missingFields": ["outcome"]
+                      },
+                      "humanMinutes": "40",
+                      "comparability": {
+                        "status": "unknown",
+                        "differences": ["COMPARISON_SCOPE_UNCONFIRMED"]
+                      },
+                      "totalCostScope": "direct_only",
+                      "claimEligibility": {
+                        "fullTca": false,
+                        "realizedRoi": false,
+                        "directCostComparison": false
+                      },
+                      "constraintResults": [],
+                      "alternativeRevisionId": "6626fb24-5234-8902-8b34-d8e3f84ba8e5",
+                      "knownPartialHumanMinutes": "40"
+                    }
+                  ],
+                  "syntheticDependency": true
+                },
+                "version": 1,
+                "resultHash": "ac3804f946b9ed6b56554aedc1f8a3dba1c407f5e08ec02a768bd5c4ef51c46e",
+                "fingerprint": "21f73b93dbee0ee6614fc9d82754329ed560a3fae1db2e15153bb3175131ebc1",
+                "engineVersion": "enterprise-decision-1.0.0",
+                "inputManifestHash": "f145353f1b32bee8d5103b97710752a815014db5de564b5dbec8d1e790acdb00"
+              },
+              "createdAt": "2026-10-07T00:00:00.000Z",
+              "createdBy": "00000000-0000-4000-8000-000000000101",
+              "caseRevisionId": "ffe7d760-b554-86d3-8958-4851beb86a7d",
+              "organizationId": "00000000-0000-4000-8000-000000000201"
+            },
+            "created_at": "2026-10-07T00:00:00.000Z",
+            "expires_at": "2026-10-08T00:00:00.000Z",
+            "claimedAt": "2026-10-07T00:00:00.000Z",
+            "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+          }
+        ]
+      }
+    ],
+    "reservations": "503 releases actual in_progress reservation; same exact key/body can run against current rights",
+    "first503Classification": "safe retryable_conflict/whole transaction rollback under existing declared contract",
+    "oldStrictFail": "original six strict first403/404 assertions remain byte-identical FAIL; new contract suite does not overwrite them"
+  },
+  "provider": {
+    "positive": "registered actual public raw JSON with UUID source/capture/rights/evidence/applicability; HTTP create/replay/read/preview/freeze/fixedRead",
+    "publicOriginal": {
+      "path": "src/infrastructure/reference-data/gpu-prices/2026-10.json",
+      "bytes": 56129,
+      "sha256": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+      "originalRights": "unconfirmed"
+    },
+    "synthetic": [
+      "actor/bearer/organization/business service",
+      "46720 GPU-hours",
+      "explicit synthetic_test_only allowed rights",
+      "logical capture timestamp"
+    ],
+    "classification": "catalog metadata ID is genuine; manual applicability marker is unregistered; source/access rights not established by old fixture",
+    "original8": {
+      "pass": 5,
+      "fail": 3
+    },
+    "canonical3": {
+      "pass": 3,
+      "fail": 0
+    },
+    "newHttp5": {
+      "pass": 3,
+      "fail": 2
+    },
+    "ownerBlocker": "requireEvidenceReferenceAccess: structured 404/422 before UUID lookup for public syntax-allowed opaque IDs; decide historical opaque read/list/readEvaluation policy without upgrading unconfirmed rights"
+  },
+  "quality": [
+    {
+      "schemaVersion": 1,
+      "name": "typecheck",
+      "command": ["pnpm", "typecheck"],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance",
+      "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+      "start": "2026-10-08T08:13:24.476Z",
+      "finish": "2026-10-08T08:13:48.243Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "schemaVersion": 1,
+      "name": "scoped-lint-final",
+      "command": [
+        "pnpm",
+        "exec",
+        "eslint",
+        "test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts",
+        "test/integration/http/enterprise/evidence-correction-provider-http.test.ts",
+        "test/support/evidence-correction-native-next-journey.ts",
+        "test/support/evidence-correction-native-next-server.ts",
+        "test/support/evidence-correction-provider-http.ts",
+        "--max-warnings=0"
+      ],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance",
+      "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+      "start": "2026-10-08T08:18:30.088Z",
+      "finish": "2026-10-08T08:18:36.060Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "schemaVersion": 1,
+      "name": "scoped-format-final",
+      "command": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "--check",
+        "test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts",
+        "test/integration/http/enterprise/evidence-correction-provider-http.test.ts",
+        "test/support/evidence-correction-native-next-journey.ts",
+        "test/support/evidence-correction-native-next-server.ts",
+        "test/support/evidence-correction-provider-http.ts"
+      ],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance",
+      "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+      "start": "2026-10-08T08:18:29.929Z",
+      "finish": "2026-10-08T08:18:30.723Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "schemaVersion": 1,
+      "name": "arch",
+      "command": ["pnpm", "lint:arch"],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance",
+      "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+      "start": "2026-10-08T08:04:23.008Z",
+      "finish": "2026-10-08T08:04:44.579Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "schemaVersion": 1,
+      "name": "db-check",
+      "command": ["pnpm", "db:check"],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance",
+      "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+      "start": "2026-10-08T08:04:24.112Z",
+      "finish": "2026-10-08T08:04:30.432Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    }
+  ],
+  "attemptHistory": [
+    {
+      "evidence": "evidence/provider/run-20261008T080809446Z/",
+      "passed": 10,
+      "failed": 6,
+      "reason": "new verifier initially expected malformed400 for invalid_format; declared validateMutationBody contract is VALIDATION_FAILED422; corrected new assertion only; raw first attempt retained"
+    },
+    {
+      "evidence": "evidence/quality/scoped-lint.result.json",
+      "exitCode": 1,
+      "reason": "unused randomUUID import in new native helper; removed one import only; final scopedlint PASS; execution/final hashes kept separately"
+    }
+  ],
+  "limits": [
+    "whole180 acceptance UNRUN",
+    "production AppRouter composition/Clerk UNRUN",
+    "real customer connections and customer acceptance CUSTOMER-01..05 deferred",
+    "automatic common bounded retry policy not changed or proved for all callbacks",
+    "offering/assessment/independent-price/approval models remain partial"
+  ],
+  "cleanup": {
+    "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+    "containerId": "dc85cf33336a434472d4f1109aaab5c4da50d094341b19275d56199d8a18f9e6",
+    "autoRemoved": true,
+    "inspectExitCode": 1,
+    "inspectStdout": "[]\n",
+    "inspectStderr": "error: no such object: dc85cf33336a434472d4f1109aaab5c4da50d094341b19275d56199d8a18f9e6\n",
+    "ports": [
+      {
+        "port": 5549,
+        "active": false,
+        "code": "ECONNREFUSED"
+      },
+      {
+        "port": 3181,
+        "active": false,
+        "code": "ECONNREFUSED"
+      }
+    ],
+    "dataRetained": true,
+    "checkedAt": "2026-10-08T08:17:57.700Z",
+    "note": "Initial stop receipt was taken during Docker auto-removal and preserved unchanged. Final exact-ID inspection confirms removal. Receipt parser corrected to case-insensitive Docker error matching; original raw inspection retained."
+  }
+}

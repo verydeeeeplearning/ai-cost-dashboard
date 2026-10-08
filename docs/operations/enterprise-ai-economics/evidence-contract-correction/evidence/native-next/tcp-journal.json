@@ -1,0 +1,962 @@
+[
+  {
+    "sequence": 1,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+    "key": "528d4d13-8bf8-4ef9-8550-24eeccef9909",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}]}",
+    "responseText": "{\"decisionCase\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"85ca17e7-7e5f-8dad-8c43-65febfec7e5e\",\"currentRevisionId\":\"622e0581-a4af-8f59-8e57-1eceb6343844\",\"generation\":1,\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"updatedAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"archivedAt\":null},\"revision\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"id\":\"622e0581-a4af-8f59-8e57-1eceb6343844\",\"entityId\":\"85ca17e7-7e5f-8dad-8c43-65febfec7e5e\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"20c102e93a6ba201892e2f4ac95ca50df72fb9d512f129efa63451f0ac19ebb1\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"state\":\"reviewing\",\"baselineAlternativeRevisionId\":\"bbc3cc99-0d30-8cbd-8acd-3a5d25674e79\",\"alternativeRevisionIds\":[\"bbc3cc99-0d30-8cbd-8acd-3a5d25674e79\",\"77ff7908-2022-8988-8262-1820f6feeebc\"]},\"alternatives\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"bbc3cc99-0d30-8cbd-8acd-3a5d25674e79\",\"entityId\":\"d1645aa7-e41a-8023-816f-541c2e3113e9\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"480994f10306d867da3f8abbffa2d9d5f0ca71c54f59eb22eba72ed94f70f789\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"caseRevisionId\":\"622e0581-a4af-8f59-8e57-1eceb6343844\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"id\":\"a4e95156-b763-829e-82c1-5b372224440c\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"appliedEffectRefs\":[],\"costLines\":[{\"id\":\"77413b8f-2b9e-8a9c-890c-28f2bbbede60\",\"economicEventId\":\"ec781434-2e54-8e63-866c-00d280cdbaf5\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventId\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}},\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true}}]}],\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"scope\":\"organization\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"syntheticDependency\":true},{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"77ff7908-2022-8988-8262-1820f6feeebc\",\"entityId\":\"60e3ce4f-0a84-8068-82ca-1f65ff2d2271\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"944c30655c7bff7ee01d88f6ae50f8677fd8b8c3a3753b5a5fb0f758f9a676ed\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"caseRevisionId\":\"622e0581-a4af-8f59-8e57-1eceb6343844\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"id\":\"3c24e837-3c4e-8791-80f7-bf00adffaf2c\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"appliedEffectRefs\":[],\"costLines\":[{\"id\":\"e87c6db1-443f-80a4-8be9-17147a5593c5\",\"economicEventId\":\"3ed6438b-270c-8d51-840e-c049a08e5ffc\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventId\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}},\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true}}]}],\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"scope\":\"organization\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"syntheticDependency\":true}],\"currentDecisionRecordId\":null,\"readiness\":{\"scope\":\"baseline_selection\",\"draftDisposition\":\"preserve\",\"status\":\"ready\",\"reasonCode\":null,\"baselineAlternativeRevisionId\":\"bbc3cc99-0d30-8cbd-8acd-3a5d25674e79\",\"nextInput\":null,\"fixedEvaluation\":{\"status\":\"baseline_ready\",\"reasonCode\":null}}}",
+    "requestHash": "8df819f63cfa434d1abeb6b7f31156e8104ad538a64c8731416e6935d2c2f70c",
+    "responseHash": "b759223beba8b2407bb92cfee52147419cdb7e026bb4d4af448b76f24841378a",
+    "startedAt": "2026-10-08T08:14:04.010Z",
+    "completedAt": "2026-10-08T08:14:04.228Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "private, no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "5cf95eef-4174-4d23-86e3-d908af2ad580"
+    }
+  },
+  {
+    "sequence": 2,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+    "key": "528d4d13-8bf8-4ef9-8550-24eeccef9909",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}]}",
+    "responseText": "{\"revision\":{\"id\":\"622e0581-a4af-8f59-8e57-1eceb6343844\",\"name\":\"d4 native 권리 canary 안건\",\"state\":\"reviewing\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"targets\":[{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"currency\":\"KRW\",\"dataMode\":\"demo\",\"deadline\":null,\"entityId\":\"85ca17e7-7e5f-8dad-8c43-65febfec7e5e\",\"costBasis\":\"period_cost\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"ownerRole\":\"operator\",\"revisionNo\":1,\"constraints\":[],\"payloadHash\":\"20c102e93a6ba201892e2f4ac95ca50df72fb9d512f129efa63451f0ac19ebb1\",\"decisionType\":\"operating_model\",\"schemaVersion\":1,\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"parentRevisionId\":null,\"requirementRevisionId\":null,\"alternativeRevisionIds\":[\"bbc3cc99-0d30-8cbd-8acd-3a5d25674e79\",\"77ff7908-2022-8988-8262-1820f6feeebc\"],\"costBoundaryRevisionId\":null,\"reviewPolicyRevisionId\":null,\"outcomeDefinitionRevisionId\":null,\"baselineAlternativeRevisionId\":\"bbc3cc99-0d30-8cbd-8acd-3a5d25674e79\"},\"readiness\":{\"scope\":\"baseline_selection\",\"status\":\"ready\",\"nextInput\":null,\"reasonCode\":null,\"fixedEvaluation\":{\"status\":\"baseline_ready\",\"reasonCode\":null},\"draftDisposition\":\"preserve\",\"baselineAlternativeRevisionId\":\"bbc3cc99-0d30-8cbd-8acd-3a5d25674e79\"},\"alternatives\":[{\"id\":\"bbc3cc99-0d30-8cbd-8acd-3a5d25674e79\",\"name\":\"base\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"currency\":\"KRW\",\"dataMode\":\"demo\",\"entityId\":\"d1645aa7-e41a-8023-816f-541c2e3113e9\",\"evidence\":[{\"scope\":\"organization\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"changeType\":\"api\",\"components\":[{\"id\":\"a4e95156-b763-829e-82c1-5b372224440c\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"costLines\":[{\"id\":\"77413b8f-2b9e-8a9c-890c-28f2bbbede60\",\"cost\":{\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true},\"sourceLineKey\":\"invoice-base\",\"economicEventId\":\"ec781434-2e54-8e63-866c-00d280cdbaf5\",\"exclusionReason\":null,\"recognitionBasis\":\"period_cost\",\"includedInEconomicEventId\":null}],\"execution\":null,\"humanMinutes\":\"40\",\"appliedEffectRefs\":[]}],\"revisionNo\":1,\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"payloadHash\":\"480994f10306d867da3f8abbffa2d9d5f0ca71c54f59eb22eba72ed94f70f789\",\"costCoverage\":\"direct_only\",\"qualityRatio\":null,\"schemaVersion\":1,\"caseRevisionId\":\"622e0581-a4af-8f59-8e57-1eceb6343844\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"parentRevisionId\":null,\"missingCostFields\":[],\"syntheticDependency\":true,\"requirementRevisionId\":null,\"outcomeDefinitionRevisionId\":null},{\"id\":\"77ff7908-2022-8988-8262-1820f6feeebc\",\"name\":\"api\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"currency\":\"KRW\",\"dataMode\":\"demo\",\"entityId\":\"60e3ce4f-0a84-8068-82ca-1f65ff2d2271\",\"evidence\":[{\"scope\":\"organization\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"changeType\":\"api\",\"components\":[{\"id\":\"3c24e837-3c4e-8791-80f7-bf00adffaf2c\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"costLines\":[{\"id\":\"e87c6db1-443f-80a4-8be9-17147a5593c5\",\"cost\":{\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true},\"sourceLineKey\":\"invoice-api\",\"economicEventId\":\"3ed6438b-270c-8d51-840e-c049a08e5ffc\",\"exclusionReason\":null,\"recognitionBasis\":\"period_cost\",\"includedInEconomicEventId\":null}],\"execution\":null,\"humanMinutes\":\"40\",\"appliedEffectRefs\":[]}],\"revisionNo\":1,\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"payloadHash\":\"944c30655c7bff7ee01d88f6ae50f8677fd8b8c3a3753b5a5fb0f758f9a676ed\",\"costCoverage\":\"direct_only\",\"qualityRatio\":null,\"schemaVersion\":1,\"caseRevisionId\":\"622e0581-a4af-8f59-8e57-1eceb6343844\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"parentRevisionId\":null,\"missingCostFields\":[],\"syntheticDependency\":true,\"requirementRevisionId\":null,\"outcomeDefinitionRevisionId\":null}],\"decisionCase\":{\"id\":\"85ca17e7-7e5f-8dad-8c43-65febfec7e5e\",\"dataMode\":\"demo\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"updatedAt\":\"2026-10-07T00:00:00.000Z\",\"archivedAt\":null,\"generation\":1,\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"currentRevisionId\":\"622e0581-a4af-8f59-8e57-1eceb6343844\"},\"currentDecisionRecordId\":null}",
+    "requestHash": "8df819f63cfa434d1abeb6b7f31156e8104ad538a64c8731416e6935d2c2f70c",
+    "responseHash": "8fddf4f4b87ecbbc50cf9de28ae3db3d209bf4ebfca4028b68082220808b2054",
+    "startedAt": "2026-10-08T08:14:04.364Z",
+    "completedAt": "2026-10-08T08:14:04.540Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "e5f68c0e-e1ce-4bf9-9ade-8fd8ef45aad3"
+    }
+  },
+  {
+    "sequence": 3,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+    "key": "528d4d13-8bf8-4ef9-8550-24eeccef9909",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}]}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"7182ca85-069e-4698-82a9-9a79fa362c6d\"}",
+    "requestHash": "8df819f63cfa434d1abeb6b7f31156e8104ad538a64c8731416e6935d2c2f70c",
+    "responseHash": "8f2591194ceafb01a07c6bf53259dd5c69f4f6fae935164a97e85e50fef75f9a",
+    "startedAt": "2026-10-08T08:14:04.687Z",
+    "completedAt": "2026-10-08T08:14:04.782Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "7182ca85-069e-4698-82a9-9a79fa362c6d"
+    }
+  },
+  {
+    "sequence": 4,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+    "key": "bb9326ae-e4a2-48e3-8f8e-75727f977ed5",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}]}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"6e5228ff-0d32-4037-846e-a53bedbfcff3\"}",
+    "requestHash": "8df819f63cfa434d1abeb6b7f31156e8104ad538a64c8731416e6935d2c2f70c",
+    "responseHash": "d9fc519c9a3582f389ad22b3923da1523bfdfeeade70d9170c788a8f704cc732",
+    "startedAt": "2026-10-08T08:14:04.814Z",
+    "completedAt": "2026-10-08T08:14:04.889Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "6e5228ff-0d32-4037-846e-a53bedbfcff3"
+    }
+  },
+  {
+    "sequence": 5,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+    "key": "76bb13ba-f79f-4fdd-be43-d8ddda90acbd",
+    "status": 503,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}]}",
+    "responseText": "{\"code\":\"STORAGE_UNAVAILABLE\",\"message\":\"저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.\",\"retryable\":true,\"requestId\":\"79db7385-2398-4490-a68b-735ed7b16427\"}",
+    "requestHash": "8df819f63cfa434d1abeb6b7f31156e8104ad538a64c8731416e6935d2c2f70c",
+    "responseHash": "5ea8e07d9bdd9cd0f78b512591456d86f282ebf9572ed081ed8d1b0253217540",
+    "startedAt": "2026-10-08T08:14:07.000Z",
+    "completedAt": "2026-10-08T08:14:07.098Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "79db7385-2398-4490-a68b-735ed7b16427"
+    }
+  },
+  {
+    "sequence": 6,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+    "key": "76bb13ba-f79f-4fdd-be43-d8ddda90acbd",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}]}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"38c32b6f-8b05-420c-ac49-cac3de445084\"}",
+    "requestHash": "8df819f63cfa434d1abeb6b7f31156e8104ad538a64c8731416e6935d2c2f70c",
+    "responseHash": "1ce4d98e12f596112e169223bbd8bcab34d306a3d743ce7bace5fbbd1884da73",
+    "startedAt": "2026-10-08T08:14:07.191Z",
+    "completedAt": "2026-10-08T08:14:07.262Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "38c32b6f-8b05-420c-ac49-cac3de445084"
+    }
+  },
+  {
+    "sequence": 7,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+    "key": "76bb13ba-f79f-4fdd-be43-d8ddda90acbd",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}]}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"requestId\":\"011682e4-3cbc-4aa3-b556-cb6ae57d131f\",\"retryable\":false}",
+    "requestHash": "8df819f63cfa434d1abeb6b7f31156e8104ad538a64c8731416e6935d2c2f70c",
+    "responseHash": "f2153e18ebac62e9dbba8b2e2feed94e3d30646c2c861a2eeb3abb4d46622c5a",
+    "startedAt": "2026-10-08T08:14:07.310Z",
+    "completedAt": "2026-10-08T08:14:07.336Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "011682e4-3cbc-4aa3-b556-cb6ae57d131f"
+    }
+  },
+  {
+    "sequence": 8,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b0f43d58-c29e-8cc4-8964-3c123ff34529/revisions",
+    "key": "3cb94e3b-46b8-46ab-9dae-273d2875125c",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}],\"expectedRevisionId\":\"ac4609d8-b562-89fa-823c-4a8fd63121de\",\"expectedGeneration\":1}",
+    "responseText": "{\"decisionCase\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"b0f43d58-c29e-8cc4-8964-3c123ff34529\",\"currentRevisionId\":\"b0d8aaec-c28b-8041-8585-d7e85391247c\",\"generation\":2,\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"updatedAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"archivedAt\":null},\"revision\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"id\":\"b0d8aaec-c28b-8041-8585-d7e85391247c\",\"entityId\":\"b0f43d58-c29e-8cc4-8964-3c123ff34529\",\"revisionNo\":2,\"parentRevisionId\":\"ac4609d8-b562-89fa-823c-4a8fd63121de\",\"schemaVersion\":1,\"payloadHash\":\"23822685bd96499ec7c894e5a9affde0d016b0b75545c631d9452c836263117f\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"state\":\"reviewing\",\"baselineAlternativeRevisionId\":\"caff2e7d-7ea8-88f3-8561-bfb4b5d684a6\",\"alternativeRevisionIds\":[\"caff2e7d-7ea8-88f3-8561-bfb4b5d684a6\",\"7312cc60-d9ff-85c8-88b2-7c73848474ce\"]},\"alternatives\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"caff2e7d-7ea8-88f3-8561-bfb4b5d684a6\",\"entityId\":\"dddb0b99-41e0-849f-8659-b4baf731d659\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"11e62573944f27a60701a4cbbad40cec4b556e5c04f66366108014bae38dbad7\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"caseRevisionId\":\"b0d8aaec-c28b-8041-8585-d7e85391247c\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"id\":\"f9ffd170-8785-85d9-83f8-82aaa0d69a8f\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"appliedEffectRefs\":[],\"costLines\":[{\"id\":\"20a01d63-8c6d-8757-8d3b-fd19cfbf48cc\",\"economicEventId\":\"2393f005-20bf-80b4-826a-75c655fec3e9\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventId\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}},\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true}}]}],\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"scope\":\"organization\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"syntheticDependency\":true},{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"7312cc60-d9ff-85c8-88b2-7c73848474ce\",\"entityId\":\"0761f4f2-5042-8935-85d9-127f583a0cf7\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"59cea9662ca08f3b1fd29a583443ceabe210c46f333e89c7faab0dabced34f92\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"caseRevisionId\":\"b0d8aaec-c28b-8041-8585-d7e85391247c\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"id\":\"a8b9acde-7d2d-8b46-805d-9e61cfd091c7\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"appliedEffectRefs\":[],\"costLines\":[{\"id\":\"f03aec7a-72f8-8fa4-8f10-90eddd1fcc95\",\"economicEventId\":\"5257c378-0b75-8df9-8d5e-8116cc3cb7ee\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventId\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}},\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true}}]}],\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"scope\":\"organization\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"syntheticDependency\":true}],\"currentDecisionRecordId\":null,\"readiness\":{\"scope\":\"baseline_selection\",\"draftDisposition\":\"preserve\",\"status\":\"ready\",\"reasonCode\":null,\"baselineAlternativeRevisionId\":\"caff2e7d-7ea8-88f3-8561-bfb4b5d684a6\",\"nextInput\":null,\"fixedEvaluation\":{\"status\":\"baseline_ready\",\"reasonCode\":null}}}",
+    "requestHash": "9a10c8e573bc95c60c83b7832e294e734a892afd5bd79a3b637d4aa2ebcab893",
+    "responseHash": "be916c50ca792057a9176fdd621718d412973323bfcd4e983814b79f44019941",
+    "startedAt": "2026-10-08T08:14:09.440Z",
+    "completedAt": "2026-10-08T08:14:09.865Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "private, no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "b91638d0-c116-4a80-8292-cdfd53f23af2"
+    }
+  },
+  {
+    "sequence": 9,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b0f43d58-c29e-8cc4-8964-3c123ff34529/revisions",
+    "key": "3cb94e3b-46b8-46ab-9dae-273d2875125c",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}],\"expectedRevisionId\":\"ac4609d8-b562-89fa-823c-4a8fd63121de\",\"expectedGeneration\":1}",
+    "responseText": "{\"revision\":{\"id\":\"b0d8aaec-c28b-8041-8585-d7e85391247c\",\"name\":\"d4 native 권리 canary 안건\",\"state\":\"reviewing\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"targets\":[{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"currency\":\"KRW\",\"dataMode\":\"demo\",\"deadline\":null,\"entityId\":\"b0f43d58-c29e-8cc4-8964-3c123ff34529\",\"costBasis\":\"period_cost\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"ownerRole\":\"operator\",\"revisionNo\":2,\"constraints\":[],\"payloadHash\":\"23822685bd96499ec7c894e5a9affde0d016b0b75545c631d9452c836263117f\",\"decisionType\":\"operating_model\",\"schemaVersion\":1,\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"parentRevisionId\":\"ac4609d8-b562-89fa-823c-4a8fd63121de\",\"requirementRevisionId\":null,\"alternativeRevisionIds\":[\"caff2e7d-7ea8-88f3-8561-bfb4b5d684a6\",\"7312cc60-d9ff-85c8-88b2-7c73848474ce\"],\"costBoundaryRevisionId\":null,\"reviewPolicyRevisionId\":null,\"outcomeDefinitionRevisionId\":null,\"baselineAlternativeRevisionId\":\"caff2e7d-7ea8-88f3-8561-bfb4b5d684a6\"},\"readiness\":{\"scope\":\"baseline_selection\",\"status\":\"ready\",\"nextInput\":null,\"reasonCode\":null,\"fixedEvaluation\":{\"status\":\"baseline_ready\",\"reasonCode\":null},\"draftDisposition\":\"preserve\",\"baselineAlternativeRevisionId\":\"caff2e7d-7ea8-88f3-8561-bfb4b5d684a6\"},\"alternatives\":[{\"id\":\"caff2e7d-7ea8-88f3-8561-bfb4b5d684a6\",\"name\":\"base\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"currency\":\"KRW\",\"dataMode\":\"demo\",\"entityId\":\"dddb0b99-41e0-849f-8659-b4baf731d659\",\"evidence\":[{\"scope\":\"organization\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"changeType\":\"api\",\"components\":[{\"id\":\"f9ffd170-8785-85d9-83f8-82aaa0d69a8f\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"costLines\":[{\"id\":\"20a01d63-8c6d-8757-8d3b-fd19cfbf48cc\",\"cost\":{\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true},\"sourceLineKey\":\"invoice-base\",\"economicEventId\":\"2393f005-20bf-80b4-826a-75c655fec3e9\",\"exclusionReason\":null,\"recognitionBasis\":\"period_cost\",\"includedInEconomicEventId\":null}],\"execution\":null,\"humanMinutes\":\"40\",\"appliedEffectRefs\":[]}],\"revisionNo\":1,\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"payloadHash\":\"11e62573944f27a60701a4cbbad40cec4b556e5c04f66366108014bae38dbad7\",\"costCoverage\":\"direct_only\",\"qualityRatio\":null,\"schemaVersion\":1,\"caseRevisionId\":\"b0d8aaec-c28b-8041-8585-d7e85391247c\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"parentRevisionId\":null,\"missingCostFields\":[],\"syntheticDependency\":true,\"requirementRevisionId\":null,\"outcomeDefinitionRevisionId\":null},{\"id\":\"7312cc60-d9ff-85c8-88b2-7c73848474ce\",\"name\":\"api\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"currency\":\"KRW\",\"dataMode\":\"demo\",\"entityId\":\"0761f4f2-5042-8935-85d9-127f583a0cf7\",\"evidence\":[{\"scope\":\"organization\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"changeType\":\"api\",\"components\":[{\"id\":\"a8b9acde-7d2d-8b46-805d-9e61cfd091c7\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"costLines\":[{\"id\":\"f03aec7a-72f8-8fa4-8f10-90eddd1fcc95\",\"cost\":{\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true},\"sourceLineKey\":\"invoice-api\",\"economicEventId\":\"5257c378-0b75-8df9-8d5e-8116cc3cb7ee\",\"exclusionReason\":null,\"recognitionBasis\":\"period_cost\",\"includedInEconomicEventId\":null}],\"execution\":null,\"humanMinutes\":\"40\",\"appliedEffectRefs\":[]}],\"revisionNo\":1,\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"payloadHash\":\"59cea9662ca08f3b1fd29a583443ceabe210c46f333e89c7faab0dabced34f92\",\"costCoverage\":\"direct_only\",\"qualityRatio\":null,\"schemaVersion\":1,\"caseRevisionId\":\"b0d8aaec-c28b-8041-8585-d7e85391247c\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"parentRevisionId\":null,\"missingCostFields\":[],\"syntheticDependency\":true,\"requirementRevisionId\":null,\"outcomeDefinitionRevisionId\":null}],\"decisionCase\":{\"id\":\"b0f43d58-c29e-8cc4-8964-3c123ff34529\",\"dataMode\":\"demo\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"updatedAt\":\"2026-10-07T00:00:00.000Z\",\"archivedAt\":null,\"generation\":2,\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"currentRevisionId\":\"b0d8aaec-c28b-8041-8585-d7e85391247c\"},\"currentDecisionRecordId\":null}",
+    "requestHash": "9a10c8e573bc95c60c83b7832e294e734a892afd5bd79a3b637d4aa2ebcab893",
+    "responseHash": "5ff484b31d09b7ab2e1e7a5e93f2993060ae4ec836907f76a309d51912d10761",
+    "startedAt": "2026-10-08T08:14:09.934Z",
+    "completedAt": "2026-10-08T08:14:10.084Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "25bcf5e3-49cb-4df4-86be-6d9d1366d02a"
+    }
+  },
+  {
+    "sequence": 10,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b0f43d58-c29e-8cc4-8964-3c123ff34529/revisions",
+    "key": "3cb94e3b-46b8-46ab-9dae-273d2875125c",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}],\"expectedRevisionId\":\"ac4609d8-b562-89fa-823c-4a8fd63121de\",\"expectedGeneration\":1}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"f418c2f2-38e0-4cf1-a38d-4ca85062da01\"}",
+    "requestHash": "9a10c8e573bc95c60c83b7832e294e734a892afd5bd79a3b637d4aa2ebcab893",
+    "responseHash": "9966be843cdf746c94ea265c5cf7841f19fc26e17f334b2655eb195bf40b3c82",
+    "startedAt": "2026-10-08T08:14:10.202Z",
+    "completedAt": "2026-10-08T08:14:10.295Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "f418c2f2-38e0-4cf1-a38d-4ca85062da01"
+    }
+  },
+  {
+    "sequence": 11,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b0f43d58-c29e-8cc4-8964-3c123ff34529/revisions",
+    "key": "a5f01b35-a5a8-4e87-8bc1-9b4791294ff6",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}],\"expectedRevisionId\":\"ac4609d8-b562-89fa-823c-4a8fd63121de\",\"expectedGeneration\":1}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"1798a9b1-008f-47bf-9172-a39eccc0412c\"}",
+    "requestHash": "9a10c8e573bc95c60c83b7832e294e734a892afd5bd79a3b637d4aa2ebcab893",
+    "responseHash": "881ff62ea36cdf2a93e293bff82a03a6659e1c178a2ad3cb4d5da9355d357a39",
+    "startedAt": "2026-10-08T08:14:10.318Z",
+    "completedAt": "2026-10-08T08:14:10.414Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "1798a9b1-008f-47bf-9172-a39eccc0412c"
+    }
+  },
+  {
+    "sequence": 12,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/386bb9c0-932d-8427-898c-f40df8b769e9/revisions",
+    "key": "b6beff01-f3b7-4402-856d-3edef85b792d",
+    "status": 503,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}],\"expectedRevisionId\":\"4e768398-3afa-8635-85be-798bdea24e5d\",\"expectedGeneration\":1}",
+    "responseText": "{\"code\":\"STORAGE_UNAVAILABLE\",\"message\":\"저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.\",\"retryable\":true,\"requestId\":\"ec1d08d0-023c-4d79-b8a2-929042a26479\"}",
+    "requestHash": "94b4e56eb01c655fed92c72d82322cdb836c3268295d7735ea6b57fbc04e6b8d",
+    "responseHash": "b43934919fe8bd0130386adb45a2612b44cd4cdd646152e54b388429fb930feb",
+    "startedAt": "2026-10-08T08:14:12.350Z",
+    "completedAt": "2026-10-08T08:14:12.481Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "ec1d08d0-023c-4d79-b8a2-929042a26479"
+    }
+  },
+  {
+    "sequence": 13,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/386bb9c0-932d-8427-898c-f40df8b769e9/revisions",
+    "key": "b6beff01-f3b7-4402-856d-3edef85b792d",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}],\"expectedRevisionId\":\"4e768398-3afa-8635-85be-798bdea24e5d\",\"expectedGeneration\":1}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"f02102c3-e8ce-4dae-90d8-bafd239d1e94\"}",
+    "requestHash": "94b4e56eb01c655fed92c72d82322cdb836c3268295d7735ea6b57fbc04e6b8d",
+    "responseHash": "49a5f39db2531f2a127ef34787978689e1d30ba85d1b852bfd6a54c40f502262",
+    "startedAt": "2026-10-08T08:14:12.631Z",
+    "completedAt": "2026-10-08T08:14:12.777Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "f02102c3-e8ce-4dae-90d8-bafd239d1e94"
+    }
+  },
+  {
+    "sequence": 14,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/386bb9c0-932d-8427-898c-f40df8b769e9/revisions",
+    "key": "b6beff01-f3b7-4402-856d-3edef85b792d",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}],\"expectedRevisionId\":\"4e768398-3afa-8635-85be-798bdea24e5d\",\"expectedGeneration\":1}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"60783279-d5e1-41e9-b3b0-7bcaf02afb32\"}",
+    "requestHash": "94b4e56eb01c655fed92c72d82322cdb836c3268295d7735ea6b57fbc04e6b8d",
+    "responseHash": "ff6d7594b10c8b32a1b95127f79b6c3d72d8a5627b2b5b4c1996d79ce80f4255",
+    "startedAt": "2026-10-08T08:14:12.849Z",
+    "completedAt": "2026-10-08T08:14:12.991Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "60783279-d5e1-41e9-b3b0-7bcaf02afb32"
+    }
+  },
+  {
+    "sequence": 15,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/60054a5b-55d6-8b64-84e5-5c3590f5fae8/evaluations/preview",
+    "key": "96e83927-4f3f-44a2-b4e5-fc5da44fd59a",
+    "status": 200,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"aa082cce-b601-8801-8ebc-fbd7ec928092\"}",
+    "responseText": "{\"caseRevisionId\":\"aa082cce-b601-8801-8ebc-fbd7ec928092\",\"previewFingerprint\":\"d99ef2dd4d05582855b0ad5db8031414570c9d546f7f7efe7e3d32406c45b1fb\",\"document\":{\"format\":\"ai-cost-dashboard/decision-evaluation\",\"version\":1,\"engineVersion\":\"enterprise-decision-1.0.0\",\"fingerprint\":\"d99ef2dd4d05582855b0ad5db8031414570c9d546f7f7efe7e3d32406c45b1fb\",\"inputManifestHash\":\"b9ebcd739fe76e025eeb899cfaf2041a14138bd6d910150fd4a606c98e3625e5\",\"resultHash\":\"f0b9071d5c02e815b89318858ed3bb11c4d6fa9b7bb5d25166911e4f8e5ccf22\",\"result\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"syntheticDependency\":true,\"inputManifest\":{\"engineVersion\":\"enterprise-decision-1.0.0\",\"caseRevisionId\":\"aa082cce-b601-8801-8ebc-fbd7ec928092\",\"casePayloadHash\":\"5c5cbcd0a7012b687c64f30d420ebe1ea0ff1448e1e8b5e123584c7398b2359c\",\"baselineAlternativeRevisionId\":\"63a237f0-92b8-8be4-8354-276c41131412\",\"alternativeRevisions\":[{\"id\":\"63a237f0-92b8-8be4-8354-276c41131412\",\"payloadHash\":\"492c262c2f4cc7c05c7eaad0449fe474afffdef1402847d92616a9ac9ef8ed05\",\"components\":[{\"id\":\"7549f25b-8879-8163-8c30-b91fb4cd241d\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"891e457b-8eac-80a3-8184-865c64ce4b2b\"]}]},{\"id\":\"710e1721-b077-8aad-85c5-72fdd862a15d\",\"payloadHash\":\"53b8ab4761241145598ea91688f80e56dd396fc5bb33aa82d814c7575ee9a2fc\",\"components\":[{\"id\":\"7b8eb4a1-cc06-8f7f-8348-2746e285cd56\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"a4774efa-a263-8d94-8af1-9f72ff637487\"]}]}],\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"reviewPolicyRevisionId\":null},\"alternativeResults\":[{\"alternativeRevisionId\":\"63a237f0-92b8-8be4-8354-276c41131412\",\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"period_cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]}},\"totalCost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}},\"totalCostScope\":\"direct_only\",\"humanMinutes\":\"40\",\"knownPartialHumanMinutes\":\"40\",\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"constraintResults\":[],\"claimEligibility\":{\"directCostComparison\":false,\"fullTca\":false,\"realizedRoi\":false}},{\"alternativeRevisionId\":\"710e1721-b077-8aad-85c5-72fdd862a15d\",\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"period_cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]}},\"totalCost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}},\"totalCostScope\":\"direct_only\",\"humanMinutes\":\"40\",\"knownPartialHumanMinutes\":\"40\",\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"constraintResults\":[],\"claimEligibility\":{\"directCostComparison\":false,\"fullTca\":false,\"realizedRoi\":false}}],\"completeness\":\"partial\"}}}",
+    "requestHash": "cd96f5dd88ed3959411816276a0c45ac0e69fb062d018fb2a42b9d4898778a12",
+    "responseHash": "46c173e8db369be97a6f026a6c280d87ea045382e1c69edc7720191c96c13a08",
+    "startedAt": "2026-10-08T08:14:15.247Z",
+    "completedAt": "2026-10-08T08:14:15.439Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "private, no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "f6eb24f2-d15f-4072-ab33-93213dcc99fb"
+    }
+  },
+  {
+    "sequence": 16,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/60054a5b-55d6-8b64-84e5-5c3590f5fae8/evaluations/preview",
+    "key": "96e83927-4f3f-44a2-b4e5-fc5da44fd59a",
+    "status": 200,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"aa082cce-b601-8801-8ebc-fbd7ec928092\"}",
+    "responseText": "{\"document\":{\"format\":\"ai-cost-dashboard/decision-evaluation\",\"result\":{\"dataMode\":\"demo\",\"completeness\":\"partial\",\"inputManifest\":{\"engineVersion\":\"enterprise-decision-1.0.0\",\"caseRevisionId\":\"aa082cce-b601-8801-8ebc-fbd7ec928092\",\"casePayloadHash\":\"5c5cbcd0a7012b687c64f30d420ebe1ea0ff1448e1e8b5e123584c7398b2359c\",\"alternativeRevisions\":[{\"id\":\"63a237f0-92b8-8be4-8354-276c41131412\",\"components\":[{\"id\":\"7549f25b-8879-8163-8c30-b91fb4cd241d\",\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"891e457b-8eac-80a3-8184-865c64ce4b2b\"]}],\"payloadHash\":\"492c262c2f4cc7c05c7eaad0449fe474afffdef1402847d92616a9ac9ef8ed05\"},{\"id\":\"710e1721-b077-8aad-85c5-72fdd862a15d\",\"components\":[{\"id\":\"7b8eb4a1-cc06-8f7f-8348-2746e285cd56\",\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"a4774efa-a263-8d94-8af1-9f72ff637487\"]}],\"payloadHash\":\"53b8ab4761241145598ea91688f80e56dd396fc5bb33aa82d814c7575ee9a2fc\"}],\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"reviewPolicyRevisionId\":null,\"outcomeDefinitionRevisionId\":null,\"baselineAlternativeRevisionId\":\"63a237f0-92b8-8be4-8354-276c41131412\"},\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"alternativeResults\":[{\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"period_cost\":{\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"},\"status\":\"calculated\"}},\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"totalCost\":{\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"humanMinutes\":\"40\",\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"totalCostScope\":\"direct_only\",\"claimEligibility\":{\"fullTca\":false,\"realizedRoi\":false,\"directCostComparison\":false},\"constraintResults\":[],\"alternativeRevisionId\":\"63a237f0-92b8-8be4-8354-276c41131412\",\"knownPartialHumanMinutes\":\"40\"},{\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"period_cost\":{\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"},\"status\":\"calculated\"}},\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"totalCost\":{\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"humanMinutes\":\"40\",\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"totalCostScope\":\"direct_only\",\"claimEligibility\":{\"fullTca\":false,\"realizedRoi\":false,\"directCostComparison\":false},\"constraintResults\":[],\"alternativeRevisionId\":\"710e1721-b077-8aad-85c5-72fdd862a15d\",\"knownPartialHumanMinutes\":\"40\"}],\"syntheticDependency\":true},\"version\":1,\"resultHash\":\"f0b9071d5c02e815b89318858ed3bb11c4d6fa9b7bb5d25166911e4f8e5ccf22\",\"fingerprint\":\"d99ef2dd4d05582855b0ad5db8031414570c9d546f7f7efe7e3d32406c45b1fb\",\"engineVersion\":\"enterprise-decision-1.0.0\",\"inputManifestHash\":\"b9ebcd739fe76e025eeb899cfaf2041a14138bd6d910150fd4a606c98e3625e5\"},\"caseRevisionId\":\"aa082cce-b601-8801-8ebc-fbd7ec928092\",\"previewFingerprint\":\"d99ef2dd4d05582855b0ad5db8031414570c9d546f7f7efe7e3d32406c45b1fb\"}",
+    "requestHash": "cd96f5dd88ed3959411816276a0c45ac0e69fb062d018fb2a42b9d4898778a12",
+    "responseHash": "f03955092cace76f146428f3380feb5f52e4175e11d37444cd70178e349d212d",
+    "startedAt": "2026-10-08T08:14:15.499Z",
+    "completedAt": "2026-10-08T08:14:15.683Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "20ac102e-7197-47bc-8dc2-59018d241faf"
+    }
+  },
+  {
+    "sequence": 17,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/60054a5b-55d6-8b64-84e5-5c3590f5fae8/evaluations/preview",
+    "key": "96e83927-4f3f-44a2-b4e5-fc5da44fd59a",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"aa082cce-b601-8801-8ebc-fbd7ec928092\"}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"0f99ab87-97fe-4872-bc1d-b0d954462681\"}",
+    "requestHash": "cd96f5dd88ed3959411816276a0c45ac0e69fb062d018fb2a42b9d4898778a12",
+    "responseHash": "736e7f1b40c43847ec9dc0eefdda009a6e3e456960935f5589a3386ee0b73ba8",
+    "startedAt": "2026-10-08T08:14:15.826Z",
+    "completedAt": "2026-10-08T08:14:15.921Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "0f99ab87-97fe-4872-bc1d-b0d954462681"
+    }
+  },
+  {
+    "sequence": 18,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/60054a5b-55d6-8b64-84e5-5c3590f5fae8/evaluations/preview",
+    "key": "7ba9444d-8b86-4309-9ea6-587d809237c0",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"aa082cce-b601-8801-8ebc-fbd7ec928092\"}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"395c47cb-9c25-4878-8b33-468998abe83c\"}",
+    "requestHash": "cd96f5dd88ed3959411816276a0c45ac0e69fb062d018fb2a42b9d4898778a12",
+    "responseHash": "a2c66cf5efd66a3a750c898ff2920df5c19fddd02bc199421074a99b534d2f82",
+    "startedAt": "2026-10-08T08:14:15.943Z",
+    "completedAt": "2026-10-08T08:14:16.042Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "395c47cb-9c25-4878-8b33-468998abe83c"
+    }
+  },
+  {
+    "sequence": 19,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/620500ec-031b-84d2-8814-764a9f6fc8b5/evaluations/preview",
+    "key": "4cea6b14-7e7c-4515-ba8e-c61937c48152",
+    "status": 503,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"39be3688-35c1-8522-8b97-4f6507bd0fb9\"}",
+    "responseText": "{\"code\":\"STORAGE_UNAVAILABLE\",\"message\":\"저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.\",\"retryable\":true,\"requestId\":\"6aa549fe-bbf7-41e5-940e-ef037fd87b6b\"}",
+    "requestHash": "46073a61161313801b02764f7aad61aa31646e9c19fc8361fa7c8c0198c6b49f",
+    "responseHash": "bb48e95d0481ff5eab8bebd2edd1749799d445f49c1a9b6e849c36a389ce6123",
+    "startedAt": "2026-10-08T08:14:17.943Z",
+    "completedAt": "2026-10-08T08:14:18.082Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "6aa549fe-bbf7-41e5-940e-ef037fd87b6b"
+    }
+  },
+  {
+    "sequence": 20,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/620500ec-031b-84d2-8814-764a9f6fc8b5/evaluations/preview",
+    "key": "4cea6b14-7e7c-4515-ba8e-c61937c48152",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"39be3688-35c1-8522-8b97-4f6507bd0fb9\"}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"e702a614-8e72-4bf4-bda7-cefd10db4b0a\"}",
+    "requestHash": "46073a61161313801b02764f7aad61aa31646e9c19fc8361fa7c8c0198c6b49f",
+    "responseHash": "2f0a3fe60d87859e6578500668f6672d2af1392eb75d44b82099df76aa0c69a7",
+    "startedAt": "2026-10-08T08:14:18.244Z",
+    "completedAt": "2026-10-08T08:14:18.391Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "e702a614-8e72-4bf4-bda7-cefd10db4b0a"
+    }
+  },
+  {
+    "sequence": 21,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/620500ec-031b-84d2-8814-764a9f6fc8b5/evaluations/preview",
+    "key": "4cea6b14-7e7c-4515-ba8e-c61937c48152",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"39be3688-35c1-8522-8b97-4f6507bd0fb9\"}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"75b8ffc4-e5b6-41d4-8df5-0633a5db8314\"}",
+    "requestHash": "46073a61161313801b02764f7aad61aa31646e9c19fc8361fa7c8c0198c6b49f",
+    "responseHash": "e23f772748c25d00f6af9d8b1cd250c05140949d7a93163304dc2e3dd51c0ca9",
+    "startedAt": "2026-10-08T08:14:18.437Z",
+    "completedAt": "2026-10-08T08:14:18.535Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "75b8ffc4-e5b6-41d4-8df5-0633a5db8314"
+    }
+  },
+  {
+    "sequence": 22,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2d107a12-419e-8139-8af7-0b67c4367a4b/evaluations",
+    "key": "bc28618e-7a3d-457c-84bd-9bd559c9a0c5",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"af506b0b-50d1-831c-879b-44cbce99130c\",\"previewFingerprint\":\"beed690a2b0015a68968e21f0590078756a3826f8bbb6689d981b500ec7ed6f5\"}",
+    "responseText": "{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"fe659451-a490-8460-8520-16a710e4c95b\",\"caseRevisionId\":\"af506b0b-50d1-831c-879b-44cbce99130c\",\"document\":{\"format\":\"ai-cost-dashboard/decision-evaluation\",\"version\":1,\"engineVersion\":\"enterprise-decision-1.0.0\",\"fingerprint\":\"beed690a2b0015a68968e21f0590078756a3826f8bbb6689d981b500ec7ed6f5\",\"inputManifestHash\":\"6967210b4c19144f3d983ce6a68b4d7e6546a41128799ad3a354f04a9d567355\",\"resultHash\":\"5b67e45f438785deb02874eb2d66002d94221cc3a3ebb0d7be5a7d84028b8ec6\",\"result\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"syntheticDependency\":true,\"inputManifest\":{\"engineVersion\":\"enterprise-decision-1.0.0\",\"caseRevisionId\":\"af506b0b-50d1-831c-879b-44cbce99130c\",\"casePayloadHash\":\"1b208efb7e22886f8300630db0d692fa2a9c624f9dabc32fd925bc462da57941\",\"baselineAlternativeRevisionId\":\"6b05d023-c103-8d8e-8f63-431cad173973\",\"alternativeRevisions\":[{\"id\":\"6b05d023-c103-8d8e-8f63-431cad173973\",\"payloadHash\":\"6cca47ac9449cb39023cb64b239d0d84aa6e45f4c4f42782df009bc74c9bda3c\",\"components\":[{\"id\":\"dde5ddc7-4433-812e-82c0-03084b8085a7\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"59ae706e-8ad6-892a-8960-fc35e950ecbf\"]}]},{\"id\":\"d6cab532-8bdb-8432-82d7-9410392f5129\",\"payloadHash\":\"92d387137f5ec09245ccd6cf529e8d2b6e9763c3ba1436dd8b96d031c89cc952\",\"components\":[{\"id\":\"df25de0b-e582-8353-81f0-cbffe598c852\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"dbb3f7f3-4ba9-8ef5-8807-4395f9a55d43\"]}]}],\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"reviewPolicyRevisionId\":null},\"alternativeResults\":[{\"alternativeRevisionId\":\"6b05d023-c103-8d8e-8f63-431cad173973\",\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"period_cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]}},\"totalCost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}},\"totalCostScope\":\"direct_only\",\"humanMinutes\":\"40\",\"knownPartialHumanMinutes\":\"40\",\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"constraintResults\":[],\"claimEligibility\":{\"directCostComparison\":false,\"fullTca\":false,\"realizedRoi\":false}},{\"alternativeRevisionId\":\"d6cab532-8bdb-8432-82d7-9410392f5129\",\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"period_cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]}},\"totalCost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}},\"totalCostScope\":\"direct_only\",\"humanMinutes\":\"40\",\"knownPartialHumanMinutes\":\"40\",\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"constraintResults\":[],\"claimEligibility\":{\"directCostComparison\":false,\"fullTca\":false,\"realizedRoi\":false}}],\"completeness\":\"partial\"}},\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\"}",
+    "requestHash": "3135032941aa592addbd267016b0f136e80df4cebe4f51e05909eb99c9fef765",
+    "responseHash": "274d4246b25fef7ac06bdc2ec01c9e493254d2d8b9a796248d259b7c8bf76677",
+    "startedAt": "2026-10-08T08:14:20.501Z",
+    "completedAt": "2026-10-08T08:14:20.695Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "private, no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "fbb2d5ac-c532-4f91-a88b-aa2a4f321309"
+    }
+  },
+  {
+    "sequence": 23,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2d107a12-419e-8139-8af7-0b67c4367a4b/evaluations",
+    "key": "bc28618e-7a3d-457c-84bd-9bd559c9a0c5",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"af506b0b-50d1-831c-879b-44cbce99130c\",\"previewFingerprint\":\"beed690a2b0015a68968e21f0590078756a3826f8bbb6689d981b500ec7ed6f5\"}",
+    "responseText": "{\"id\":\"fe659451-a490-8460-8520-16a710e4c95b\",\"dataMode\":\"demo\",\"document\":{\"format\":\"ai-cost-dashboard/decision-evaluation\",\"result\":{\"dataMode\":\"demo\",\"completeness\":\"partial\",\"inputManifest\":{\"engineVersion\":\"enterprise-decision-1.0.0\",\"caseRevisionId\":\"af506b0b-50d1-831c-879b-44cbce99130c\",\"casePayloadHash\":\"1b208efb7e22886f8300630db0d692fa2a9c624f9dabc32fd925bc462da57941\",\"alternativeRevisions\":[{\"id\":\"6b05d023-c103-8d8e-8f63-431cad173973\",\"components\":[{\"id\":\"dde5ddc7-4433-812e-82c0-03084b8085a7\",\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"59ae706e-8ad6-892a-8960-fc35e950ecbf\"]}],\"payloadHash\":\"6cca47ac9449cb39023cb64b239d0d84aa6e45f4c4f42782df009bc74c9bda3c\"},{\"id\":\"d6cab532-8bdb-8432-82d7-9410392f5129\",\"components\":[{\"id\":\"df25de0b-e582-8353-81f0-cbffe598c852\",\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"dbb3f7f3-4ba9-8ef5-8807-4395f9a55d43\"]}],\"payloadHash\":\"92d387137f5ec09245ccd6cf529e8d2b6e9763c3ba1436dd8b96d031c89cc952\"}],\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"reviewPolicyRevisionId\":null,\"outcomeDefinitionRevisionId\":null,\"baselineAlternativeRevisionId\":\"6b05d023-c103-8d8e-8f63-431cad173973\"},\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"alternativeResults\":[{\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"period_cost\":{\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"},\"status\":\"calculated\"}},\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"totalCost\":{\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"humanMinutes\":\"40\",\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"totalCostScope\":\"direct_only\",\"claimEligibility\":{\"fullTca\":false,\"realizedRoi\":false,\"directCostComparison\":false},\"constraintResults\":[],\"alternativeRevisionId\":\"6b05d023-c103-8d8e-8f63-431cad173973\",\"knownPartialHumanMinutes\":\"40\"},{\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"period_cost\":{\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"},\"status\":\"calculated\"}},\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"totalCost\":{\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"humanMinutes\":\"40\",\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"totalCostScope\":\"direct_only\",\"claimEligibility\":{\"fullTca\":false,\"realizedRoi\":false,\"directCostComparison\":false},\"constraintResults\":[],\"alternativeRevisionId\":\"d6cab532-8bdb-8432-82d7-9410392f5129\",\"knownPartialHumanMinutes\":\"40\"}],\"syntheticDependency\":true},\"version\":1,\"resultHash\":\"5b67e45f438785deb02874eb2d66002d94221cc3a3ebb0d7be5a7d84028b8ec6\",\"fingerprint\":\"beed690a2b0015a68968e21f0590078756a3826f8bbb6689d981b500ec7ed6f5\",\"engineVersion\":\"enterprise-decision-1.0.0\",\"inputManifestHash\":\"6967210b4c19144f3d983ce6a68b4d7e6546a41128799ad3a354f04a9d567355\"},\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"caseRevisionId\":\"af506b0b-50d1-831c-879b-44cbce99130c\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\"}",
+    "requestHash": "3135032941aa592addbd267016b0f136e80df4cebe4f51e05909eb99c9fef765",
+    "responseHash": "faa2ee09008553aa9ae49b8895e9e81f0a38677115a906ccb95d54a4b68797b5",
+    "startedAt": "2026-10-08T08:14:20.740Z",
+    "completedAt": "2026-10-08T08:14:20.866Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "9fcc72f0-aecc-4d19-a4cb-b3c9b0f51598"
+    }
+  },
+  {
+    "sequence": 24,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2d107a12-419e-8139-8af7-0b67c4367a4b/evaluations",
+    "key": "bc28618e-7a3d-457c-84bd-9bd559c9a0c5",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"af506b0b-50d1-831c-879b-44cbce99130c\",\"previewFingerprint\":\"beed690a2b0015a68968e21f0590078756a3826f8bbb6689d981b500ec7ed6f5\"}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"05ac14fc-6bda-4552-8e82-7411ec2277f5\"}",
+    "requestHash": "3135032941aa592addbd267016b0f136e80df4cebe4f51e05909eb99c9fef765",
+    "responseHash": "95cd5fb7a7e7f5d3a095cc81f68380cd9fac3cefcc28f98d78e0a4603d6b6415",
+    "startedAt": "2026-10-08T08:14:20.983Z",
+    "completedAt": "2026-10-08T08:14:21.056Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "05ac14fc-6bda-4552-8e82-7411ec2277f5"
+    }
+  },
+  {
+    "sequence": 25,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2d107a12-419e-8139-8af7-0b67c4367a4b/evaluations",
+    "key": "c02b023e-c7ea-4bd8-b6a7-73136cdcfe6d",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"af506b0b-50d1-831c-879b-44cbce99130c\",\"previewFingerprint\":\"beed690a2b0015a68968e21f0590078756a3826f8bbb6689d981b500ec7ed6f5\"}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"ed49694d-4b19-4d8c-b617-709b914ef2bb\"}",
+    "requestHash": "3135032941aa592addbd267016b0f136e80df4cebe4f51e05909eb99c9fef765",
+    "responseHash": "25ab470308e00c5d765798f162bdc5f9cdce64bbd693dcf766498ac1b8a20b6e",
+    "startedAt": "2026-10-08T08:14:21.077Z",
+    "completedAt": "2026-10-08T08:14:21.157Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "ed49694d-4b19-4d8c-b617-709b914ef2bb"
+    }
+  },
+  {
+    "sequence": 26,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b3256d9b-a165-8456-8b48-8d32cbadcc1b/evaluations",
+    "key": "275ecf1c-a0ab-426b-ac60-96b06c7ee6f7",
+    "status": 503,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"acbf121d-5e4f-8166-83ad-9d7f24b3d435\",\"previewFingerprint\":\"d969ecffb22a7f5ed442808a1e7bb926abaf099e85cd7912c0e9ea96a62be95e\"}",
+    "responseText": "{\"code\":\"STORAGE_UNAVAILABLE\",\"message\":\"저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.\",\"retryable\":true,\"requestId\":\"186d292a-ade1-4588-8bb4-0acda31dce08\"}",
+    "requestHash": "e7bc8c74aef4a6d41980ef99309ce83012425002ca70609707092819db229cc9",
+    "responseHash": "d93ae070476700410de69e11848fba6ba301a8e6a9a90204ce9bdfffabf51bee",
+    "startedAt": "2026-10-08T08:14:22.870Z",
+    "completedAt": "2026-10-08T08:14:22.954Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "186d292a-ade1-4588-8bb4-0acda31dce08"
+    }
+  },
+  {
+    "sequence": 27,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b3256d9b-a165-8456-8b48-8d32cbadcc1b/evaluations",
+    "key": "275ecf1c-a0ab-426b-ac60-96b06c7ee6f7",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"acbf121d-5e4f-8166-83ad-9d7f24b3d435\",\"previewFingerprint\":\"d969ecffb22a7f5ed442808a1e7bb926abaf099e85cd7912c0e9ea96a62be95e\"}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"6436d521-b47c-4e4b-bad0-ba678ca44b56\"}",
+    "requestHash": "e7bc8c74aef4a6d41980ef99309ce83012425002ca70609707092819db229cc9",
+    "responseHash": "f75f9315dfdff383f855de8f83f46e1933c63f8821f02340aef060550bea8d78",
+    "startedAt": "2026-10-08T08:14:23.026Z",
+    "completedAt": "2026-10-08T08:14:23.111Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "6436d521-b47c-4e4b-bad0-ba678ca44b56"
+    }
+  },
+  {
+    "sequence": 28,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b3256d9b-a165-8456-8b48-8d32cbadcc1b/evaluations",
+    "key": "275ecf1c-a0ab-426b-ac60-96b06c7ee6f7",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"acbf121d-5e4f-8166-83ad-9d7f24b3d435\",\"previewFingerprint\":\"d969ecffb22a7f5ed442808a1e7bb926abaf099e85cd7912c0e9ea96a62be95e\"}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"4a3da85d-96aa-4f25-abdd-714f3b28d71d\"}",
+    "requestHash": "e7bc8c74aef4a6d41980ef99309ce83012425002ca70609707092819db229cc9",
+    "responseHash": "e469edc5ab39cdcd3606425d14647a570f0de7c5737e52708de726d9a657da1c",
+    "startedAt": "2026-10-08T08:14:23.152Z",
+    "completedAt": "2026-10-08T08:14:23.257Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "4a3da85d-96aa-4f25-abdd-714f3b28d71d"
+    }
+  },
+  {
+    "sequence": 29,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f67ac7f3-1c35-81d7-8a18-c895de783c79/decisions",
+    "key": "1b50ba94-dffa-4e3e-a848-f407620f1ef5",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"d0a2e355-92cc-8962-85c6-0fa6f6260322\",\"evaluationRunId\":\"d966e745-2e88-880e-8a89-f1061bbe369f\",\"expectedCurrentDecisionRecordId\":null,\"selectionType\":\"defer\",\"selectedAlternativeRevisionId\":null,\"reason\":\"합성 결정 기록\",\"conditions\":[]}",
+    "responseText": "{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"0957c755-77c0-8609-8ed7-4229dedab5a3\",\"caseRevisionId\":\"d0a2e355-92cc-8962-85c6-0fa6f6260322\",\"evaluationRunId\":\"d966e745-2e88-880e-8a89-f1061bbe369f\",\"selectionType\":\"defer\",\"selectedAlternativeRevisionId\":null,\"reason\":\"합성 결정 기록\",\"conditions\":[],\"recordedAt\":\"2026-10-07T00:00:00.000Z\",\"recordedBy\":\"00000000-0000-4000-8000-000000000101\",\"supersedesRecordId\":null}",
+    "requestHash": "c21b8382bf56c39189f0e324afb382e11f7a70526320bf1a134762df7f540bed",
+    "responseHash": "1294bc51b57ca99b43853bf5cb5f1488809779cbfd8e7674dca9f522db64cbc7",
+    "startedAt": "2026-10-08T08:14:24.933Z",
+    "completedAt": "2026-10-08T08:14:25.288Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "private, no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "df8f0ba4-c0d2-41dc-9c1a-5aa101d0ad42"
+    }
+  },
+  {
+    "sequence": 30,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f67ac7f3-1c35-81d7-8a18-c895de783c79/decisions",
+    "key": "1b50ba94-dffa-4e3e-a848-f407620f1ef5",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"d0a2e355-92cc-8962-85c6-0fa6f6260322\",\"evaluationRunId\":\"d966e745-2e88-880e-8a89-f1061bbe369f\",\"expectedCurrentDecisionRecordId\":null,\"selectionType\":\"defer\",\"selectedAlternativeRevisionId\":null,\"reason\":\"합성 결정 기록\",\"conditions\":[]}",
+    "responseText": "{\"id\":\"0957c755-77c0-8609-8ed7-4229dedab5a3\",\"reason\":\"합성 결정 기록\",\"dataMode\":\"demo\",\"conditions\":[],\"recordedAt\":\"2026-10-07T00:00:00.000Z\",\"recordedBy\":\"00000000-0000-4000-8000-000000000101\",\"selectionType\":\"defer\",\"caseRevisionId\":\"d0a2e355-92cc-8962-85c6-0fa6f6260322\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"evaluationRunId\":\"d966e745-2e88-880e-8a89-f1061bbe369f\",\"supersedesRecordId\":null,\"selectedAlternativeRevisionId\":null}",
+    "requestHash": "c21b8382bf56c39189f0e324afb382e11f7a70526320bf1a134762df7f540bed",
+    "responseHash": "d8de2fb06799b944152be4b2ad798a358d277cb691d94726112cb771e7877354",
+    "startedAt": "2026-10-08T08:14:25.331Z",
+    "completedAt": "2026-10-08T08:14:25.465Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "50ebaef7-c675-4daa-af48-d8a1f20bade9"
+    }
+  },
+  {
+    "sequence": 31,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f67ac7f3-1c35-81d7-8a18-c895de783c79/decisions",
+    "key": "1b50ba94-dffa-4e3e-a848-f407620f1ef5",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"d0a2e355-92cc-8962-85c6-0fa6f6260322\",\"evaluationRunId\":\"d966e745-2e88-880e-8a89-f1061bbe369f\",\"expectedCurrentDecisionRecordId\":null,\"selectionType\":\"defer\",\"selectedAlternativeRevisionId\":null,\"reason\":\"합성 결정 기록\",\"conditions\":[]}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"96227b92-2121-4075-9e38-cb034481eace\"}",
+    "requestHash": "c21b8382bf56c39189f0e324afb382e11f7a70526320bf1a134762df7f540bed",
+    "responseHash": "9400687c84efefa1b1d8652be25f0b3b73c7c998d3710857aeb7f302e9662020",
+    "startedAt": "2026-10-08T08:14:25.550Z",
+    "completedAt": "2026-10-08T08:14:25.612Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "96227b92-2121-4075-9e38-cb034481eace"
+    }
+  },
+  {
+    "sequence": 32,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f67ac7f3-1c35-81d7-8a18-c895de783c79/decisions",
+    "key": "23368fe2-89eb-4e04-a3a2-13acc528cd08",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"d0a2e355-92cc-8962-85c6-0fa6f6260322\",\"evaluationRunId\":\"d966e745-2e88-880e-8a89-f1061bbe369f\",\"expectedCurrentDecisionRecordId\":null,\"selectionType\":\"defer\",\"selectedAlternativeRevisionId\":null,\"reason\":\"합성 결정 기록\",\"conditions\":[]}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"e17d5624-030b-4ded-8cab-89ff07d1469b\"}",
+    "requestHash": "c21b8382bf56c39189f0e324afb382e11f7a70526320bf1a134762df7f540bed",
+    "responseHash": "36548ca88773ef64ea50c0e3ea18bff104995a62be85568ecc6b73d7ce3acd51",
+    "startedAt": "2026-10-08T08:14:25.629Z",
+    "completedAt": "2026-10-08T08:14:25.713Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "e17d5624-030b-4ded-8cab-89ff07d1469b"
+    }
+  },
+  {
+    "sequence": 33,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/39032b0c-73ef-897b-824b-5af4f7061a81/decisions",
+    "key": "4fb3f367-bf2b-42c5-b93e-bbf46f821e55",
+    "status": 503,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"c56434d5-da24-8630-857a-050162ff379e\",\"evaluationRunId\":\"b00d8748-e595-8cac-8357-679ed0f05ed0\",\"expectedCurrentDecisionRecordId\":null,\"selectionType\":\"defer\",\"selectedAlternativeRevisionId\":null,\"reason\":\"합성 결정 기록\",\"conditions\":[]}",
+    "responseText": "{\"code\":\"STORAGE_UNAVAILABLE\",\"message\":\"저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.\",\"retryable\":true,\"requestId\":\"b8c2444d-e58f-488e-b8c9-47d7db79227f\"}",
+    "requestHash": "026d1aaad55aaaa6f8ef3b2e3c64f77fe51bdf71a41d6a80c44be0997b387fc1",
+    "responseHash": "9051bb15cb77c1ccbf43e45b1afb9f79eaeb9ac9e88b96e3d383b76ec2f3dff0",
+    "startedAt": "2026-10-08T08:14:27.349Z",
+    "completedAt": "2026-10-08T08:14:27.495Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "b8c2444d-e58f-488e-b8c9-47d7db79227f"
+    }
+  },
+  {
+    "sequence": 34,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/39032b0c-73ef-897b-824b-5af4f7061a81/decisions",
+    "key": "4fb3f367-bf2b-42c5-b93e-bbf46f821e55",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"c56434d5-da24-8630-857a-050162ff379e\",\"evaluationRunId\":\"b00d8748-e595-8cac-8357-679ed0f05ed0\",\"expectedCurrentDecisionRecordId\":null,\"selectionType\":\"defer\",\"selectedAlternativeRevisionId\":null,\"reason\":\"합성 결정 기록\",\"conditions\":[]}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"822b9aa7-2dab-4b32-8377-ae821dd9264d\"}",
+    "requestHash": "026d1aaad55aaaa6f8ef3b2e3c64f77fe51bdf71a41d6a80c44be0997b387fc1",
+    "responseHash": "8073b58e9afc1523bbab5ba1e6dcd39f36214a5973ddb671d9ab560a28e81248",
+    "startedAt": "2026-10-08T08:14:27.583Z",
+    "completedAt": "2026-10-08T08:14:27.680Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "822b9aa7-2dab-4b32-8377-ae821dd9264d"
+    }
+  },
+  {
+    "sequence": 35,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/39032b0c-73ef-897b-824b-5af4f7061a81/decisions",
+    "key": "4fb3f367-bf2b-42c5-b93e-bbf46f821e55",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"c56434d5-da24-8630-857a-050162ff379e\",\"evaluationRunId\":\"b00d8748-e595-8cac-8357-679ed0f05ed0\",\"expectedCurrentDecisionRecordId\":null,\"selectionType\":\"defer\",\"selectedAlternativeRevisionId\":null,\"reason\":\"합성 결정 기록\",\"conditions\":[]}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"dcaa59b9-69d4-4658-8e42-e27d8fd47513\"}",
+    "requestHash": "026d1aaad55aaaa6f8ef3b2e3c64f77fe51bdf71a41d6a80c44be0997b387fc1",
+    "responseHash": "0df2d4d287b15e2cde4ea921334957ab43208d40471be7977c867b2483be62bc",
+    "startedAt": "2026-10-08T08:14:27.716Z",
+    "completedAt": "2026-10-08T08:14:27.788Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "dcaa59b9-69d4-4658-8e42-e27d8fd47513"
+    }
+  },
+  {
+    "sequence": 36,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/ea25496b-83bf-441b-9dee-5a9524eaedf6/decisions",
+    "key": "ff9f8623-b3a2-4b28-a4a6-70501deb8209",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"evaluationRunId\":\"ec488b1f-1628-40b3-b571-7e6ed6716377\",\"fingerprint\":\"81d0dfcd1442214e2f24116620d97adf3291ee1eb5e0dadcb90c9ee4ebb7def2\",\"disposition\":\"deferred\",\"reason\":\"합성 보류\",\"expectedCurrentDecisionId\":null}",
+    "responseText": "{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"a6219ca6-5f2c-4bb5-9b2b-e42456a30e79\",\"portfolioRevisionId\":\"3e7655d4-8e4c-4715-ac28-d159c77c5772\",\"evaluationRunId\":\"ec488b1f-1628-40b3-b571-7e6ed6716377\",\"fingerprint\":\"81d0dfcd1442214e2f24116620d97adf3291ee1eb5e0dadcb90c9ee4ebb7def2\",\"disposition\":\"deferred\",\"followUpConditions\":[],\"selectedChoiceIds\":[],\"reason\":\"합성 보류\",\"recordedAt\":\"2026-10-07T00:00:00.000Z\",\"recordedBy\":\"00000000-0000-4000-8000-000000000101\",\"supersedesRecordId\":null}",
+    "requestHash": "72191fe9c9928dfc9a3aa2242415f3ef556a7936de5ca625956fc7489392a144",
+    "responseHash": "7fbc0c2eb1ea394698e6907d9b9b4b67f417221a3462024e4210ce7f38cb4490",
+    "startedAt": "2026-10-08T08:14:29.827Z",
+    "completedAt": "2026-10-08T08:14:30.498Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "6bdf04fd-5127-465d-a0a8-04c595258def"
+    }
+  },
+  {
+    "sequence": 37,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/ea25496b-83bf-441b-9dee-5a9524eaedf6/decisions",
+    "key": "ff9f8623-b3a2-4b28-a4a6-70501deb8209",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"evaluationRunId\":\"ec488b1f-1628-40b3-b571-7e6ed6716377\",\"fingerprint\":\"81d0dfcd1442214e2f24116620d97adf3291ee1eb5e0dadcb90c9ee4ebb7def2\",\"disposition\":\"deferred\",\"reason\":\"합성 보류\",\"expectedCurrentDecisionId\":null}",
+    "responseText": "{\"id\":\"a6219ca6-5f2c-4bb5-9b2b-e42456a30e79\",\"reason\":\"합성 보류\",\"dataMode\":\"demo\",\"recordedAt\":\"2026-10-07T00:00:00.000Z\",\"recordedBy\":\"00000000-0000-4000-8000-000000000101\",\"disposition\":\"deferred\",\"fingerprint\":\"81d0dfcd1442214e2f24116620d97adf3291ee1eb5e0dadcb90c9ee4ebb7def2\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"evaluationRunId\":\"ec488b1f-1628-40b3-b571-7e6ed6716377\",\"selectedChoiceIds\":[],\"followUpConditions\":[],\"supersedesRecordId\":null,\"portfolioRevisionId\":\"3e7655d4-8e4c-4715-ac28-d159c77c5772\"}",
+    "requestHash": "72191fe9c9928dfc9a3aa2242415f3ef556a7936de5ca625956fc7489392a144",
+    "responseHash": "622cef6dfbd5a15d354bc5e4364d93c635e38a616c18e97ac2a9ff13f72683b9",
+    "startedAt": "2026-10-08T08:14:30.547Z",
+    "completedAt": "2026-10-08T08:14:31.136Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "b21ae24a-4ccc-48b0-b620-5bb88f9e586b"
+    }
+  },
+  {
+    "sequence": 38,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/ea25496b-83bf-441b-9dee-5a9524eaedf6/decisions",
+    "key": "ff9f8623-b3a2-4b28-a4a6-70501deb8209",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"evaluationRunId\":\"ec488b1f-1628-40b3-b571-7e6ed6716377\",\"fingerprint\":\"81d0dfcd1442214e2f24116620d97adf3291ee1eb5e0dadcb90c9ee4ebb7def2\",\"disposition\":\"deferred\",\"reason\":\"합성 보류\",\"expectedCurrentDecisionId\":null}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"af164846-59e9-4c75-a7dc-7f1ff9ccf5e4\"}",
+    "requestHash": "72191fe9c9928dfc9a3aa2242415f3ef556a7936de5ca625956fc7489392a144",
+    "responseHash": "5ba8fd83f9d315dd88dfbc80da56d2a76e8cd469110d0b09eb1e15eb06298970",
+    "startedAt": "2026-10-08T08:14:31.226Z",
+    "completedAt": "2026-10-08T08:14:31.411Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "af164846-59e9-4c75-a7dc-7f1ff9ccf5e4"
+    }
+  },
+  {
+    "sequence": 39,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/ea25496b-83bf-441b-9dee-5a9524eaedf6/decisions",
+    "key": "50aaa78b-a885-4a00-a5e3-e4ebf112d9d7",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"evaluationRunId\":\"ec488b1f-1628-40b3-b571-7e6ed6716377\",\"fingerprint\":\"81d0dfcd1442214e2f24116620d97adf3291ee1eb5e0dadcb90c9ee4ebb7def2\",\"disposition\":\"deferred\",\"reason\":\"합성 보류\",\"expectedCurrentDecisionId\":null}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"72ac510c-6ac3-44c4-ab99-94bd671b13e4\"}",
+    "requestHash": "72191fe9c9928dfc9a3aa2242415f3ef556a7936de5ca625956fc7489392a144",
+    "responseHash": "473e1ee16a71354f592229ce86a32b0916d36cea8040e8c873fdcfa8d09d8432",
+    "startedAt": "2026-10-08T08:14:31.429Z",
+    "completedAt": "2026-10-08T08:14:31.699Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "72ac510c-6ac3-44c4-ab99-94bd671b13e4"
+    }
+  },
+  {
+    "sequence": 40,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4e36c53c-c0e7-42a5-ae63-06e071e2b08c/decisions",
+    "key": "0a23b9d4-f7ec-4ffa-85ba-32be196fdd85",
+    "status": 503,
+    "requestText": "{\"dataMode\":\"demo\",\"evaluationRunId\":\"a61cafbb-c624-4d64-a9f2-ebcee141c087\",\"fingerprint\":\"1eeee1f972407e0ffb98689b985f52b66f4f8ec69ffa7cd9562afc53993eada2\",\"disposition\":\"deferred\",\"reason\":\"합성 보류\",\"expectedCurrentDecisionId\":null}",
+    "responseText": "{\"code\":\"STORAGE_UNAVAILABLE\",\"message\":\"저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.\",\"retryable\":true,\"requestId\":\"61dfb8c3-efe5-4206-b2ed-1c2ea3a1f9a9\"}",
+    "requestHash": "59a55716a4a2ddb4570da817c79eb0f9b8f2710caf8c7e12b7a91e14787d925c",
+    "responseHash": "4ee4f2c61ff1954bafd79b3e608c742ef60f8e4746333b8a1e85d0e90ffcfa4b",
+    "startedAt": "2026-10-08T08:14:33.357Z",
+    "completedAt": "2026-10-08T08:14:33.918Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "61dfb8c3-efe5-4206-b2ed-1c2ea3a1f9a9"
+    }
+  },
+  {
+    "sequence": 41,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4e36c53c-c0e7-42a5-ae63-06e071e2b08c/decisions",
+    "key": "0a23b9d4-f7ec-4ffa-85ba-32be196fdd85",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"evaluationRunId\":\"a61cafbb-c624-4d64-a9f2-ebcee141c087\",\"fingerprint\":\"1eeee1f972407e0ffb98689b985f52b66f4f8ec69ffa7cd9562afc53993eada2\",\"disposition\":\"deferred\",\"reason\":\"합성 보류\",\"expectedCurrentDecisionId\":null}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"c6f78bbb-351a-416f-831d-3b2671dfd447\"}",
+    "requestHash": "59a55716a4a2ddb4570da817c79eb0f9b8f2710caf8c7e12b7a91e14787d925c",
+    "responseHash": "0d4b881822ece2ff45515daed73fbbffb1f083a490b9fca4c5b6a07adec950ea",
+    "startedAt": "2026-10-08T08:14:34.032Z",
+    "completedAt": "2026-10-08T08:14:34.511Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "c6f78bbb-351a-416f-831d-3b2671dfd447"
+    }
+  },
+  {
+    "sequence": 42,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4e36c53c-c0e7-42a5-ae63-06e071e2b08c/decisions",
+    "key": "0a23b9d4-f7ec-4ffa-85ba-32be196fdd85",
+    "status": 403,
+    "requestText": "{\"dataMode\":\"demo\",\"evaluationRunId\":\"a61cafbb-c624-4d64-a9f2-ebcee141c087\",\"fingerprint\":\"1eeee1f972407e0ffb98689b985f52b66f4f8ec69ffa7cd9562afc53993eada2\",\"disposition\":\"deferred\",\"reason\":\"합성 보류\",\"expectedCurrentDecisionId\":null}",
+    "responseText": "{\"code\":\"EVIDENCE_ACCESS_REVOKED\",\"message\":\"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.\",\"retryable\":false,\"requestId\":\"e51bc739-1593-46eb-9dc0-f5ecb262585d\"}",
+    "requestHash": "59a55716a4a2ddb4570da817c79eb0f9b8f2710caf8c7e12b7a91e14787d925c",
+    "responseHash": "24e59c04cbe5c9f4a6fd2b8c77d4c339fae26d1cc82ebab3146fee99a43ed465",
+    "startedAt": "2026-10-08T08:14:34.551Z",
+    "completedAt": "2026-10-08T08:14:34.733Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "e51bc739-1593-46eb-9dc0-f5ecb262585d"
+    }
+  },
+  {
+    "sequence": 43,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+    "key": "38f18789-2bbd-450b-b7fb-9186fd0dd55a",
+    "status": 503,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}]}",
+    "responseText": "{\"code\":\"STORAGE_UNAVAILABLE\",\"message\":\"저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.\",\"retryable\":true,\"requestId\":\"5301c1fa-b86b-4467-b41c-4d4bd2e98256\"}",
+    "requestHash": "8df819f63cfa434d1abeb6b7f31156e8104ad538a64c8731416e6935d2c2f70c",
+    "responseHash": "61dff42ac51eab39c800f9502010061b8d05721f1c9a1daf9642d3cbc462a7c4",
+    "startedAt": "2026-10-08T08:14:36.551Z",
+    "completedAt": "2026-10-08T08:14:36.634Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "5301c1fa-b86b-4467-b41c-4d4bd2e98256"
+    }
+  },
+  {
+    "sequence": 44,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+    "key": "38f18789-2bbd-450b-b7fb-9186fd0dd55a",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}]}",
+    "responseText": "{\"decisionCase\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"59cf97ad-2f93-8d2a-8363-e5f9b2c353b7\",\"currentRevisionId\":\"a357a2ab-592e-8356-8c14-f5581695df51\",\"generation\":1,\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"updatedAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"archivedAt\":null},\"revision\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"id\":\"a357a2ab-592e-8356-8c14-f5581695df51\",\"entityId\":\"59cf97ad-2f93-8d2a-8363-e5f9b2c353b7\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"9cd153e5f6622ec63d6d9d6e0c2292a5738804c418b51509dee884e5869dc44d\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"state\":\"reviewing\",\"baselineAlternativeRevisionId\":\"47d8ef0f-05c9-8508-88c2-a80d5aa6f371\",\"alternativeRevisionIds\":[\"47d8ef0f-05c9-8508-88c2-a80d5aa6f371\",\"f0f654e4-0d73-8c46-87df-ce12d9478524\"]},\"alternatives\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"47d8ef0f-05c9-8508-88c2-a80d5aa6f371\",\"entityId\":\"da3a35b6-2902-8ca9-8a06-c1ab50067444\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"21bf64b414ac276b1bae1c5b935ae5587981b24dd5ba0884bdec8e70b50d2741\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"caseRevisionId\":\"a357a2ab-592e-8356-8c14-f5581695df51\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"id\":\"152552a7-97d8-8d64-8390-cee77ae91790\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"appliedEffectRefs\":[],\"costLines\":[{\"id\":\"05221178-0083-8a5d-8ed4-54db608b6be9\",\"economicEventId\":\"eeb46874-fe3c-8d7f-8e96-55afd037483b\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventId\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}},\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true}}]}],\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"scope\":\"organization\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"syntheticDependency\":true},{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"f0f654e4-0d73-8c46-87df-ce12d9478524\",\"entityId\":\"fbea2be0-4abc-8429-84fe-b4ae3382a413\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"5263c51bba3a8f947ed822c4b632bed1284df0fadf15f6311d30a6320bff4014\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"caseRevisionId\":\"a357a2ab-592e-8356-8c14-f5581695df51\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"id\":\"e18fdaad-4ecb-8312-826c-25648f925f92\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"appliedEffectRefs\":[],\"costLines\":[{\"id\":\"0fcfdc0d-472a-84a6-8e17-26198e9322f2\",\"economicEventId\":\"2885e953-3221-8452-8dd6-de6cefd8461d\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventId\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}},\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true}}]}],\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"scope\":\"organization\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"syntheticDependency\":true}],\"currentDecisionRecordId\":null,\"readiness\":{\"scope\":\"baseline_selection\",\"draftDisposition\":\"preserve\",\"status\":\"ready\",\"reasonCode\":null,\"baselineAlternativeRevisionId\":\"47d8ef0f-05c9-8508-88c2-a80d5aa6f371\",\"nextInput\":null,\"fixedEvaluation\":{\"status\":\"baseline_ready\",\"reasonCode\":null}}}",
+    "requestHash": "8df819f63cfa434d1abeb6b7f31156e8104ad538a64c8731416e6935d2c2f70c",
+    "responseHash": "ce5e011b16a1719af2d919831498ff901879ebfd433b02a3ff17b8da2366e2f6",
+    "startedAt": "2026-10-08T08:14:36.693Z",
+    "completedAt": "2026-10-08T08:14:36.865Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "private, no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "2f678979-ab46-4038-ae16-293a5e1d8c80"
+    }
+  },
+  {
+    "sequence": 45,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+    "key": "38f18789-2bbd-450b-b7fb-9186fd0dd55a",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"name\":\"d4 native 권리 canary 안건\",\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"decisionType\":\"operating_model\",\"ownerRole\":\"operator\",\"targets\":[{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"currency\":\"KRW\",\"costBasis\":\"period_cost\",\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"deadline\":null,\"reviewPolicyRevisionId\":null,\"constraints\":[],\"baselineKey\":\"base\",\"candidates\":[{\"key\":\"base\",\"name\":\"base\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-base\",\"sourceLineKey\":\"invoice-base\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]},{\"key\":\"api\",\"name\":\"api\",\"changeType\":\"api\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"costCoverage\":\"direct_only\",\"missingCostFields\":[],\"qualityRatio\":null,\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"components\":[{\"target\":{\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"humanMinutes\":\"40\",\"costLines\":[{\"economicEventKey\":\"source-api\",\"sourceLineKey\":\"invoice-api\",\"recognitionBasis\":\"period_cost\",\"period\":{\"start\":\"2026-10-01T00:00:00Z\",\"end\":\"2027-01-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"exclusionReason\":null,\"includedInEconomicEventKey\":null,\"cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}}}]}],\"assumptions\":[{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"evidence\":[{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"scope\":\"organization\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}]}]}",
+    "responseText": "{\"revision\":{\"id\":\"a357a2ab-592e-8356-8c14-f5581695df51\",\"name\":\"d4 native 권리 canary 안건\",\"state\":\"reviewing\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"purpose\":\"원래 913725 합성 파생값의 권리 회수 검증\",\"targets\":[{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"}],\"currency\":\"KRW\",\"dataMode\":\"demo\",\"deadline\":null,\"entityId\":\"59cf97ad-2f93-8d2a-8363-e5f9b2c353b7\",\"costBasis\":\"period_cost\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"ownerRole\":\"operator\",\"revisionNo\":1,\"constraints\":[],\"payloadHash\":\"9cd153e5f6622ec63d6d9d6e0c2292a5738804c418b51509dee884e5869dc44d\",\"decisionType\":\"operating_model\",\"schemaVersion\":1,\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"parentRevisionId\":null,\"requirementRevisionId\":null,\"alternativeRevisionIds\":[\"47d8ef0f-05c9-8508-88c2-a80d5aa6f371\",\"f0f654e4-0d73-8c46-87df-ce12d9478524\"],\"costBoundaryRevisionId\":null,\"reviewPolicyRevisionId\":null,\"outcomeDefinitionRevisionId\":null,\"baselineAlternativeRevisionId\":\"47d8ef0f-05c9-8508-88c2-a80d5aa6f371\"},\"readiness\":{\"scope\":\"baseline_selection\",\"status\":\"ready\",\"nextInput\":null,\"reasonCode\":null,\"fixedEvaluation\":{\"status\":\"baseline_ready\",\"reasonCode\":null},\"draftDisposition\":\"preserve\",\"baselineAlternativeRevisionId\":\"47d8ef0f-05c9-8508-88c2-a80d5aa6f371\"},\"alternatives\":[{\"id\":\"47d8ef0f-05c9-8508-88c2-a80d5aa6f371\",\"name\":\"base\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"currency\":\"KRW\",\"dataMode\":\"demo\",\"entityId\":\"da3a35b6-2902-8ca9-8a06-c1ab50067444\",\"evidence\":[{\"scope\":\"organization\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"changeType\":\"api\",\"components\":[{\"id\":\"152552a7-97d8-8d64-8390-cee77ae91790\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"costLines\":[{\"id\":\"05221178-0083-8a5d-8ed4-54db608b6be9\",\"cost\":{\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true},\"sourceLineKey\":\"invoice-base\",\"economicEventId\":\"eeb46874-fe3c-8d7f-8e96-55afd037483b\",\"exclusionReason\":null,\"recognitionBasis\":\"period_cost\",\"includedInEconomicEventId\":null}],\"execution\":null,\"humanMinutes\":\"40\",\"appliedEffectRefs\":[]}],\"revisionNo\":1,\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"payloadHash\":\"21bf64b414ac276b1bae1c5b935ae5587981b24dd5ba0884bdec8e70b50d2741\",\"costCoverage\":\"direct_only\",\"qualityRatio\":null,\"schemaVersion\":1,\"caseRevisionId\":\"a357a2ab-592e-8356-8c14-f5581695df51\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"parentRevisionId\":null,\"missingCostFields\":[],\"syntheticDependency\":true,\"requirementRevisionId\":null,\"outcomeDefinitionRevisionId\":null},{\"id\":\"f0f654e4-0d73-8c46-87df-ce12d9478524\",\"name\":\"api\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"outcome\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_UNCONFIRMED\"},\"currency\":\"KRW\",\"dataMode\":\"demo\",\"entityId\":\"fbea2be0-4abc-8429-84fe-b4ae3382a413\",\"evidence\":[{\"scope\":\"organization\",\"dataMode\":\"demo\",\"dataType\":\"telemetry\",\"revisionId\":\"381ab616-6ac4-4856-9ae9-ce0e38a193b7\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"applicabilityRevisionId\":\"b2a2ed20-0c4d-4757-9095-96e43be8b046\"}],\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"changeType\":\"api\",\"components\":[{\"id\":\"e18fdaad-4ecb-8312-826c-25648f925f92\",\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"costLines\":[{\"id\":\"0fcfdc0d-472a-84a6-8e17-26198e9322f2\",\"cost\":{\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"period\":{\"end\":\"2027-01-01T00:00:00Z\",\"start\":\"2026-10-01T00:00:00Z\",\"timeZone\":\"UTC\"},\"inclusion\":\"included\",\"provenance\":{\"sourceKind\":\"synthetic_fixture\",\"syntheticDependency\":true},\"sourceLineKey\":\"invoice-api\",\"economicEventId\":\"2885e953-3221-8452-8dd6-de6cefd8461d\",\"exclusionReason\":null,\"recognitionBasis\":\"period_cost\",\"includedInEconomicEventId\":null}],\"execution\":null,\"humanMinutes\":\"40\",\"appliedEffectRefs\":[]}],\"revisionNo\":1,\"assumptions\":[{\"field\":\"manual_inputs\",\"statement\":\"사용자가 입력한 비용·공수 가정입니다.\"},{\"field\":\"cost\",\"statement\":\"실제 invoice가 아닌 합성 비용 가정\"}],\"payloadHash\":\"5263c51bba3a8f947ed822c4b632bed1284df0fadf15f6311d30a6320bff4014\",\"costCoverage\":\"direct_only\",\"qualityRatio\":null,\"schemaVersion\":1,\"caseRevisionId\":\"a357a2ab-592e-8356-8c14-f5581695df51\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"parentRevisionId\":null,\"missingCostFields\":[],\"syntheticDependency\":true,\"requirementRevisionId\":null,\"outcomeDefinitionRevisionId\":null}],\"decisionCase\":{\"id\":\"59cf97ad-2f93-8d2a-8363-e5f9b2c353b7\",\"dataMode\":\"demo\",\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"updatedAt\":\"2026-10-07T00:00:00.000Z\",\"archivedAt\":null,\"generation\":1,\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"currentRevisionId\":\"a357a2ab-592e-8356-8c14-f5581695df51\"},\"currentDecisionRecordId\":null}",
+    "requestHash": "8df819f63cfa434d1abeb6b7f31156e8104ad538a64c8731416e6935d2c2f70c",
+    "responseHash": "28fcb61ec16e695192818420b01961d1d9164cdd012f87c211d7d48dc6cfb391",
+    "startedAt": "2026-10-08T08:14:36.916Z",
+    "completedAt": "2026-10-08T08:14:37.046Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "cedf4ab8-3371-4b78-8395-764d7a904320"
+    }
+  },
+  {
+    "sequence": 46,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/8e2dce7d-28d1-8b20-874c-e4ac27833ca4/evaluations",
+    "key": "1909cb3f-e41e-44d7-9d04-f819671c664b",
+    "status": 503,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"ffe7d760-b554-86d3-8958-4851beb86a7d\",\"previewFingerprint\":\"21f73b93dbee0ee6614fc9d82754329ed560a3fae1db2e15153bb3175131ebc1\"}",
+    "responseText": "{\"code\":\"STORAGE_UNAVAILABLE\",\"message\":\"저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.\",\"retryable\":true,\"requestId\":\"3ea3d7cd-455c-449b-b483-e52069564e81\"}",
+    "requestHash": "df9ffdff03b9143017b319b56c20b5f65d4f2b6cce4f22253bd08cce1f308a50",
+    "responseHash": "582fa9402dc67eb861d91b8aa813b826d432256ade7549db9b39e1344118f74e",
+    "startedAt": "2026-10-08T08:14:38.782Z",
+    "completedAt": "2026-10-08T08:14:38.925Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "3ea3d7cd-455c-449b-b483-e52069564e81"
+    }
+  },
+  {
+    "sequence": 47,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/8e2dce7d-28d1-8b20-874c-e4ac27833ca4/evaluations",
+    "key": "1909cb3f-e41e-44d7-9d04-f819671c664b",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"ffe7d760-b554-86d3-8958-4851beb86a7d\",\"previewFingerprint\":\"21f73b93dbee0ee6614fc9d82754329ed560a3fae1db2e15153bb3175131ebc1\"}",
+    "responseText": "{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"d19d91bc-392b-8fa0-8ca3-c615692dc517\",\"caseRevisionId\":\"ffe7d760-b554-86d3-8958-4851beb86a7d\",\"document\":{\"format\":\"ai-cost-dashboard/decision-evaluation\",\"version\":1,\"engineVersion\":\"enterprise-decision-1.0.0\",\"fingerprint\":\"21f73b93dbee0ee6614fc9d82754329ed560a3fae1db2e15153bb3175131ebc1\",\"inputManifestHash\":\"f145353f1b32bee8d5103b97710752a815014db5de564b5dbec8d1e790acdb00\",\"resultHash\":\"ac3804f946b9ed6b56554aedc1f8a3dba1c407f5e08ec02a768bd5c4ef51c46e\",\"result\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"syntheticDependency\":true,\"inputManifest\":{\"engineVersion\":\"enterprise-decision-1.0.0\",\"caseRevisionId\":\"ffe7d760-b554-86d3-8958-4851beb86a7d\",\"casePayloadHash\":\"1e25282aec59285297d604b187729e410f90a8c3754f549764190e433fbd1939\",\"baselineAlternativeRevisionId\":\"01e92796-3eae-800e-83e3-7fa9750a53ea\",\"alternativeRevisions\":[{\"id\":\"01e92796-3eae-800e-83e3-7fa9750a53ea\",\"payloadHash\":\"168b725d441d8165eadbd9efb13de95eb750ff1d65825690557291f4272051e6\",\"components\":[{\"id\":\"d73d2d0b-5d75-8cf0-8e76-b485dbb5f1cc\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"a7b1f185-233f-83dc-8386-dc64cf7f3758\"]}]},{\"id\":\"6626fb24-5234-8902-8b34-d8e3f84ba8e5\",\"payloadHash\":\"9e104b4b1386642412f33ec84d99f73ad468279f4c2b6149958de313fe2b2a7d\",\"components\":[{\"id\":\"67cdee91-c2ba-85bd-8d6a-6b8689160e0f\",\"target\":{\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"type\":\"service\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"035ba362-d64e-8578-86e5-5a1fed364d98\"]}]}],\"outcomeDefinitionRevisionId\":null,\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"reviewPolicyRevisionId\":null},\"alternativeResults\":[{\"alternativeRevisionId\":\"01e92796-3eae-800e-83e3-7fa9750a53ea\",\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"period_cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]}},\"totalCost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"}},\"totalCostScope\":\"direct_only\",\"humanMinutes\":\"40\",\"knownPartialHumanMinutes\":\"40\",\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"constraintResults\":[],\"claimEligibility\":{\"directCostComparison\":false,\"fullTca\":false,\"realizedRoi\":false}},{\"alternativeRevisionId\":\"6626fb24-5234-8902-8b34-d8e3f84ba8e5\",\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"period_cost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]}},\"totalCost\":{\"status\":\"calculated\",\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"}},\"totalCostScope\":\"direct_only\",\"humanMinutes\":\"40\",\"knownPartialHumanMinutes\":\"40\",\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"constraintResults\":[],\"claimEligibility\":{\"directCostComparison\":false,\"fullTca\":false,\"realizedRoi\":false}}],\"completeness\":\"partial\"}},\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\"}",
+    "requestHash": "df9ffdff03b9143017b319b56c20b5f65d4f2b6cce4f22253bd08cce1f308a50",
+    "responseHash": "5284aeaf2efbb4a2d9a05d846ddd25af10f64c6b002f0103d4bac2ec12d1381b",
+    "startedAt": "2026-10-08T08:14:38.979Z",
+    "completedAt": "2026-10-08T08:14:39.266Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "private, no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "83c0e244-741c-4755-b5e6-f55790bd2601"
+    }
+  },
+  {
+    "sequence": 48,
+    "method": "POST",
+    "pathname": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/8e2dce7d-28d1-8b20-874c-e4ac27833ca4/evaluations",
+    "key": "1909cb3f-e41e-44d7-9d04-f819671c664b",
+    "status": 201,
+    "requestText": "{\"dataMode\":\"demo\",\"expectedCaseRevisionId\":\"ffe7d760-b554-86d3-8958-4851beb86a7d\",\"previewFingerprint\":\"21f73b93dbee0ee6614fc9d82754329ed560a3fae1db2e15153bb3175131ebc1\"}",
+    "responseText": "{\"id\":\"d19d91bc-392b-8fa0-8ca3-c615692dc517\",\"dataMode\":\"demo\",\"document\":{\"format\":\"ai-cost-dashboard/decision-evaluation\",\"result\":{\"dataMode\":\"demo\",\"completeness\":\"partial\",\"inputManifest\":{\"engineVersion\":\"enterprise-decision-1.0.0\",\"caseRevisionId\":\"ffe7d760-b554-86d3-8958-4851beb86a7d\",\"casePayloadHash\":\"1e25282aec59285297d604b187729e410f90a8c3754f549764190e433fbd1939\",\"alternativeRevisions\":[{\"id\":\"01e92796-3eae-800e-83e3-7fa9750a53ea\",\"components\":[{\"id\":\"d73d2d0b-5d75-8cf0-8e76-b485dbb5f1cc\",\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"a7b1f185-233f-83dc-8386-dc64cf7f3758\"]}],\"payloadHash\":\"168b725d441d8165eadbd9efb13de95eb750ff1d65825690557291f4272051e6\"},{\"id\":\"6626fb24-5234-8902-8b34-d8e3f84ba8e5\",\"components\":[{\"id\":\"67cdee91-c2ba-85bd-8d6a-6b8689160e0f\",\"target\":{\"type\":\"service\",\"dataMode\":\"demo\",\"serviceId\":\"9dc9d54c-75c0-49f5-9f79-22b4b35a62c9\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"serviceRevisionId\":\"23113476-45a6-4de0-b1c1-f766757d847b\"},\"execution\":null,\"economicEventIds\":[\"035ba362-d64e-8578-86e5-5a1fed364d98\"]}],\"payloadHash\":\"9e104b4b1386642412f33ec84d99f73ad468279f4c2b6149958de313fe2b2a7d\"}],\"requirementRevisionId\":null,\"costBoundaryRevisionId\":null,\"reviewPolicyRevisionId\":null,\"outcomeDefinitionRevisionId\":null,\"baselineAlternativeRevisionId\":\"01e92796-3eae-800e-83e3-7fa9750a53ea\"},\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"alternativeResults\":[{\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"period_cost\":{\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"},\"status\":\"calculated\"}},\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"totalCost\":{\"value\":{\"amount\":\"800000\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"humanMinutes\":\"40\",\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"totalCostScope\":\"direct_only\",\"claimEligibility\":{\"fullTca\":false,\"realizedRoi\":false,\"directCostComparison\":false},\"constraintResults\":[],\"alternativeRevisionId\":\"01e92796-3eae-800e-83e3-7fa9750a53ea\",\"knownPartialHumanMinutes\":\"40\"},{\"costs\":{\"cash\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"cash\"]},\"avoidable\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"avoidable\"]},\"commitment\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"commitment\"]},\"incremental\":{\"status\":\"unknown\",\"reasonCode\":\"COST_SCOPE_UNCONFIRMED\",\"missingFields\":[\"incremental\"]},\"period_cost\":{\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"},\"status\":\"calculated\"}},\"unitCost\":{\"status\":\"unknown\",\"reasonCode\":\"OUTCOME_COST_UNCONFIRMED\",\"missingFields\":[\"outcome\",\"costBoundary\"]},\"totalCost\":{\"value\":{\"amount\":\"913725\",\"currency\":\"KRW\"},\"status\":\"calculated\"},\"completeness\":{\"status\":\"partial\",\"missingFields\":[\"outcome\"]},\"humanMinutes\":\"40\",\"comparability\":{\"status\":\"unknown\",\"differences\":[\"COMPARISON_SCOPE_UNCONFIRMED\"]},\"totalCostScope\":\"direct_only\",\"claimEligibility\":{\"fullTca\":false,\"realizedRoi\":false,\"directCostComparison\":false},\"constraintResults\":[],\"alternativeRevisionId\":\"6626fb24-5234-8902-8b34-d8e3f84ba8e5\",\"knownPartialHumanMinutes\":\"40\"}],\"syntheticDependency\":true},\"version\":1,\"resultHash\":\"ac3804f946b9ed6b56554aedc1f8a3dba1c407f5e08ec02a768bd5c4ef51c46e\",\"fingerprint\":\"21f73b93dbee0ee6614fc9d82754329ed560a3fae1db2e15153bb3175131ebc1\",\"engineVersion\":\"enterprise-decision-1.0.0\",\"inputManifestHash\":\"f145353f1b32bee8d5103b97710752a815014db5de564b5dbec8d1e790acdb00\"},\"createdAt\":\"2026-10-07T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"caseRevisionId\":\"ffe7d760-b554-86d3-8958-4851beb86a7d\",\"organizationId\":\"00000000-0000-4000-8000-000000000201\"}",
+    "requestHash": "df9ffdff03b9143017b319b56c20b5f65d4f2b6cce4f22253bd08cce1f308a50",
+    "responseHash": "3edc383e01d4bf719cbc2a0b79e6fb0105deb29ac4536413a779506361827a7d",
+    "startedAt": "2026-10-08T08:14:39.317Z",
+    "completedAt": "2026-10-08T08:14:39.494Z",
+    "inFlightAtStart": 1,
+    "adapterBarrier": null,
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "x-request-id": "31f4282a-6600-4132-8072-f6cfdfb877d6"
+    }
+  }
+]

@@ -1,0 +1,132 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+stdout | test/integration/db/enterprise/evidence-provider-full-oracle.test.ts > P01~P06 현재05범위의 전체 oracle 독립 조사 > P02 GAP 실제 DB의 적용target 계약에는 공급상품이 없어 독립 평가/기술 적용을 연결할 수 없다
+P02_ACTUAL [{"definition":"CHECK ((((target_type = 'catalog_reference'::text) AND (scope_key = 'public'::text) AND (target_entity_id IS NULL) AND (catalog_target_revision_id IS NOT NULL) AND (catalog_target_scope_key IS NOT NULL) AND (catalog_target_revision_id = target_revision_id) AND (catalog_target_scope_key = 'public'::text) AND (service_entity_id IS NULL) AND (service_revision_id IS NULL)) OR ((target_type = 'business_service'::text) AND (organization_id IS NOT NULL) AND (target_entity_id IS NOT NULL) AND (service_entity_id IS NOT NULL) AND (service_revision_id IS NOT NULL) AND (service_entity_id = target_entity_id) AND (service_revision_id = target_revision_id) AND (catalog_target_revision_id IS NULL) AND (catalog_target_scope_key IS NULL)) OR ((target_type = ANY (ARRAY['commercial_contract'::text, 'resource_pool'::text])) AND (organization_id IS NOT NULL) AND (target_entity_id IS NOT NULL) AND (service_entity_id IS NULL) AND (service_revision_id IS NULL) AND (catalog_target_revision_id IS NULL) AND (catalog_target_scope_key IS NULL))))"}]
+P02_STRICT_SCHEMA_ACTUAL [{"code":"unrecognized_keys","keys":["assessmentApplicability","technicalMeasurementApplicability"],"message":"Unrecognized keys: \"assessmentApplicability\", \"technicalMeasurementApplicability\"","path":[]}]
+
+stdout | test/integration/db/enterprise/evidence-provider-full-oracle.test.ts > P01~P06 현재05범위의 전체 oracle 독립 조사 > P04 RED 서로다른 지원포함 견적은 공통범위 확인 전에 완전 총액 비교를 허용하지 않는다
+P04_RED_ACTUAL {"document":{"engineVersion":"enterprise-decision-1.0.0","fingerprint":"0ded1844744ab69b5850bf0941710327ef420bfe307b5e102ce7180ba38e0647","format":"ai-cost-dashboard/decision-evaluation","inputManifestHash":"8adcbef3dca53c316210b263989fdafda2d479c2346e26778d5855d2b8a3692f","result":{"alternativeResults":[{"alternativeRevisionId":"11111111-1111-4111-8111-000000000006","claimEligibility":{"directCostComparison":true,"fullTca":true,"realizedRoi":false},"comparability":{"differences":[],"status":"assumed"},"completeness":{"missingFields":[],"status":"complete"},"constraintResults":[],"costs":{"avoidable":{"missingFields":["avoidable"],"reasonCode":"COST_SCOPE_UNCONFIRMED","status":"unknown"},"cash":{"missingFields":["cash"],"reasonCode":"COST_SCOPE_UNCONFIRMED","status":"unknown"},"commitment":{"missingFields":["commitment"],"reasonCode":"COST_SCOPE_UNCONFIRMED","status":"unknown"},"incremental":{"missingFields":["incremental"],"reasonCode":"COST_SCOPE_UNCONFIRMED","status":"unknown"},"period_cost":{"status":"calculated","value":{"amount":"99440000","currency":"KRW"}}},"humanMinutes":"7200","knownPartialHumanMinutes":"7200","totalCost":{"status":"calculated","value":{"amount":"99440000","currency":"KRW"}},"totalCostScope":"full_tca","unitCost":{"status":"calculated","value":{"amount":"9944","currency":"KRW"}}},{"alternativeRevisionId":"11111111-1111-4111-8111-000000000008","claimEligibility":{"directCostComparison":false,"fullTca":false,"realizedRoi":false},"comparability":{"differences":["PROVIDER_SUPPORT_SCOPE_DIFFERENT","PROVIDER_INCLUDED_SERVICES_DIFFERENT"],"status":"different"},"completeness":{"missingFields":[],"status":"complete"},"constraintResults":[],"costs":{"avoidable":{"missingFields":["avoidable"],"reasonCode":"COST_SCOPE_UNCONFIRMED","status":"unknown"},"cash":{"missingFields":["cash"],"reasonCode":"COST_SCOPE_UNCONFIRMED","status":"unknown"},"commitment":{"missingFields":["commitment"],"reasonCode":"COST_SCOPE_UNCONFIRMED","status":"unknown"},"incremental":{"missingFields":["incremental"],"reasonCode":"COST_SCOPE_UNCONFIRMED","status":"unknown"},"period_cost":{"status":"calculated","value":{"amount":"124972000","currency":"KRW"}}},"humanMinutes":"7200","knownPartialHumanMinutes":"7200","totalCost":{"status":"calculated","value":{"amount":"124972000","currency":"KRW"}},"totalCostScope":"full_tca","unitCost":{"missingFields":["outcome","costBoundary"],"reasonCode":"OUTCOME_COST_UNCONFIRMED","status":"unknown"}}],"completeness":"complete","dataMode":"demo","inputManifest":{"alternativeRevisions":[{"components":[{"economicEventIds":["11111111-1111-4111-8111-000000000056"],"execution":null,"id":"11111111-1111-4111-8111-000000000036","target":{"dataMode":"demo","organizationId":"11111111-1111-4111-8111-000000000100","serviceId":"11111111-1111-4111-8111-000000000001","serviceRevisionId":"11111111-1111-4111-8111-000000000002","type":"service"}}],"id":"11111111-1111-4111-8111-000000000006","payloadHash":"d72f563f165dce507e3e0a7e3d13ac48a7c79cae27a74d22c8e7015b6947dee3"},{"components":[{"economicEventIds":["11111111-1111-4111-8111-000000000058"],"execution":null,"id":"11111111-1111-4111-8111-000000000038","target":{"dataMode":"demo","organizationId":"11111111-1111-4111-8111-000000000100","serviceId":"11111111-1111-4111-8111-000000000001","serviceRevisionId":"11111111-1111-4111-8111-000000000002","type":"service"}}],"id":"11111111-1111-4111-8111-000000000008","payloadHash":"c067f9466c89dcd812b7bf30c06eb57d731c6612261d989ddfac883f92eb1b81"}],"baselineAlternativeRevisionId":"11111111-1111-4111-8111-000000000006","casePayloadHash":"a13fe809f8524cf573857ca49369104e09f2f435feec33f5ed914ecd46e181df","caseRevisionId":"11111111-1111-4111-8111-000000000004","costBoundaryRevisionId":"11111111-1111-4111-8111-000000000022","engineVersion":"enterprise-decision-1.0.0","outcomeDefinitionRevisionId":"11111111-1111-4111-8111-000000000020","requirementRevisionId":"11111111-1111-4111-8111-000000000021","reviewPolicyRevisionId":null},"organizationId":"11111111-1111-4111-8111-000000000100","syntheticDependency":true},"resultHash":"14eb9e5d244c49fc85fa98a7a03d1849f1fec0b1b51d286cb4dc3e575f59d7ae","version":1},"input":{"alternatives":[{"assumptions":[{"field":"source","statement":"합성 공급자 견적 시나리오; 실고객 자료 아님"},{"field":"supportPlan","statement":"business-hours-support included"},{"field":"includedServiceIds","statement":"GPU,storage,business-hours-support included"}],"caseRevisionId":"11111111-1111-4111-8111-000000000004","changeType":"managed","components":[{"appliedEffectRefs":[],"costLines":[{"cost":{"status":"calculated","value":{"amount":"99440000","currency":"KRW"}},"economicEventId":"11111111-1111-4111-8111-000000000056","exclusionReason":null,"id":"11111111-1111-4111-8111-000000000046","includedInEconomicEventId":null,"inclusion":"included","period":{"end":"2026-10-01T00:00:00Z","start":"2026-09-01T00:00:00Z","timeZone":"UTC"},"provenance":{"sourceKind":"synthetic_fixture","syntheticDependency":true},"recognitionBasis":"period_cost","sourceLineKey":"service-cost-6"}],"execution":null,"humanMinutes":"7200","id":"11111111-1111-4111-8111-000000000036","period":{"end":"2026-10-01T00:00:00Z","start":"2026-09-01T00:00:00Z","timeZone":"UTC"},"target":{"dataMode":"demo","organizationId":"11111111-1111-4111-8111-000000000100","serviceId":"11111111-1111-4111-8111-000000000001","serviceRevisionId":"11111111-1111-4111-8111-000000000002","type":"service"}}],"costCoverage":"full_tca","createdAt":"2026-10-07T00:00:00Z","createdBy":"11111111-1111-4111-8111-000000000101","currency":"KRW","dataMode":"demo","entityId":"11111111-1111-4111-8111-000000000005","evidence":[{"applicabilityRevisionId":"demo-case-v1","dataType":"synthetic_fixture","revisionId":"demo-cost-v1","scope":"public"}],"id":"11111111-1111-4111-8111-000000000006","missingCostFields":[],"name":"대안 6","organizationId":"11111111-1111-4111-8111-000000000100","outcome":{"cohortComplete":true,"confidence":"assumed","definitionRevisionId":"11111111-1111-4111-8111-000000000020","measurementKind":"joint_quality_slo","quantity":{"period":{"end":"2026-10-01T00:00:00Z","start":"2026-09-01T00:00:00Z","timeZone":"UTC"},"populationId":"completed-inquiries","unit":"item","value":"10000"},"status":"calculated"},"outcomeDefinitionRevisionId":"11111111-1111-4111-8111-000000000020","parentRevisionId":null,"payloadHash":"d72f563f165dce507e3e0a7e3d13ac48a7c79cae27a74d22c8e7015b6947dee3","period":{"end":"2026-10-01T00:00:00Z","start":"2026-09-01T00:00:00Z","timeZone":"UTC"},"qualityRatio":"1","requirementRevisionId":"11111111-1111-4111-8111-000000000021","revisionNo":1,"schemaVersion":1,"syntheticDependency":true},{"assumptions":[{"field":"source","statement":"합성 공급자 견적 시나리오; 실고객 자료 아님"},{"field":"supportPlan","statement":"24x7-support included"},{"field":"includedServiceIds","statement":"GPU,storage,24x7-support included"}],"caseRevisionId":"11111111-1111-4111-8111-000000000004","changeType":"managed","components":[{"appliedEffectRefs":[],"costLines":[{"cost":{"status":"calculated","value":{"amount":"124972000","currency":"KRW"}},"economicEventId":"11111111-1111-4111-8111-000000000058","exclusionReason":null,"id":"11111111-1111-4111-8111-000000000048","includedInEconomicEventId":null,"inclusion":"included","period":{"end":"2026-10-01T00:00:00Z","start":"2026-09-01T00:00:00Z","timeZone":"UTC"},"provenance":{"sourceKind":"synthetic_fixture","syntheticDependency":true},"recognitionBasis":"period_cost","sourceLineKey":"service-cost-8"}],"execution":null,"humanMinutes":"7200","id":"11111111-1111-4111-8111-000000000038","period":{"end":"2026-10-01T00:00:00Z","start":"2026-09-01T00:00:00Z","timeZone":"UTC"},"target":{"dataMode":"demo","organizationId":"11111111-1111-4111-8111-000000000100","serviceId":"11111111-1111-4111-8111-000000000001","serviceRevisionId":"11111111-1111-4111-8111-000000000002","type":"service"}}],"costCoverage":"full_tca","createdAt":"2026-10-07T00:00:00Z","createdBy":"11111111-1111-4111-8111-000000000101","currency":"KRW","dataMode":"demo","entityId":"11111111-1111-4111-8111-000000000007","evidence":[{"applicabilityRevisionId":"demo-case-v1","dataType":"synthetic_fixture","revisionId":"demo-cost-v1","scope":"public"}],"id":"11111111-1111-4111-8111-000000000008","missingCostFields":[],"name":"대안 8","organizationId":"11111111-1111-4111-8111-000000000100","outcome":{"cohortComplete":true,"confidence":"assumed","definitionRevisionId":"11111111-1111-4111-8111-000000000020","measurementKind":"joint_quality_slo","quantity":{"period":{"end":"2026-10-01T00:00:00Z","start":"2026-09-01T00:00:00Z","timeZone":"UTC"},"populationId":"completed-inquiries","unit":"item","value":"10000"},"status":"calculated"},"outcomeDefinitionRevisionId":"11111111-1111-4111-8111-000000000020","parentRevisionId":null,"payloadHash":"c067f9466c89dcd812b7bf30c06eb57d731c6612261d989ddfac883f92eb1b81","period":{"end":"2026-10-01T00:00:00Z","start":"2026-09-01T00:00:00Z","timeZone":"UTC"},"qualityRatio":"1","requirementRevisionId":"11111111-1111-4111-8111-000000000021","revisionNo":1,"schemaVersion":1,"syntheticDependency":true}],"caseRevision":{"alternativeRevisionIds":["11111111-1111-4111-8111-000000000006","11111111-1111-4111-8111-000000000008"],"baselineAlternativeRevisionId":"11111111-1111-4111-8111-000000000006","constraints":[],"costBasis":"period_cost","costBoundaryRevisionId":"11111111-1111-4111-8111-000000000022","createdAt":"2026-10-07T00:00:00Z","createdBy":"11111111-1111-4111-8111-000000000101","currency":"KRW","dataMode":"demo","deadline":null,"decisionType":"provider","entityId":"11111111-1111-4111-8111-000000000003","id":"11111111-1111-4111-8111-000000000004","name":"문의 처리 방식","organizationId":"11111111-1111-4111-8111-000000000100","outcomeDefinitionRevisionId":"11111111-1111-4111-8111-000000000020","ownerRole":"상담 운영 책임자","parentRevisionId":null,"payloadHash":"a13fe809f8524cf573857ca49369104e09f2f435feec33f5ed914ecd46e181df","period":{"end":"2026-10-01T00:00:00Z","start":"2026-09-01T00:00:00Z","timeZone":"UTC"},"purpose":"대안 비교","requirementRevisionId":"11111111-1111-4111-8111-000000000021","reviewPolicyRevisionId":null,"revisionNo":1,"schemaVersion":1,"state":"reviewing","targets":[{"dataMode":"demo","organizationId":"11111111-1111-4111-8111-000000000100","serviceId":"11111111-1111-4111-8111-000000000001","serviceRevisionId":"11111111-1111-4111-8111-000000000002","type":"service"}]}}}
+
+stdout | test/integration/db/enterprise/evidence-provider-full-oracle.test.ts > P01~P06 현재05범위의 전체 oracle 독립 조사 > P05 RED calculator 기본값만으로 customer형 공급자 견적 상태를 등록하지 않는다
+P05_RED_ACTUAL {"after":{"audits":3,"cash":0,"identities":0,"refs":0,"revisions":0},"before":{"audits":3,"cash":0,"identities":0,"refs":0,"revisions":0},"result":"VALIDATION_FAILED","scope":{"dataMode":"customer","organizationId":"00000000-0000-4000-8000-000000000201"},"source":{"cost":"99440","disclaimer":"합성 calculator 예시이며 실견적·체결 계약·공개 원문 수입이 아닙니다.","fixtureId":"synthetic-calculator-default-v1","sourceKind":"synthetic_fixture","sourceLocation":"document:synthetic-calculator-default-v1","syntheticDependency":true}}
+
+ ❯ |db| test/integration/db/enterprise/evidence-provider-full-oracle.test.ts (8 tests | 3 failed) 15057ms
+   ❯ P01~P06 현재05범위의 전체 oracle 독립 조사 (8)
+     × P01 실제 가격3상품으로 다른 대안을 영속화하되 공급상품/독립가격 개정 GAP를 드러낸다 6363ms
+     ✓ P02 GAP 실제 DB의 적용target 계약에는 공급상품이 없어 독립 평가/기술 적용을 연결할 수 없다 1304ms
+     × P03 평가없는 실제 저장 공급대안은 0등급/자동순위가 없으나 provider assessment unknown 모델도 없다 1372ms
+     ✓ P04 positive control 동일 지원조건이면 선언한 전체 TCA의 비교가 허용된다 1255ms
+     ✓ P04 RED 서로다른 지원포함 견적은 공통범위 확인 전에 완전 총액 비교를 허용하지 않는다 1170ms
+     ✓ P05 positive control calculator 기본값은 hypothesis로만 저장되고 executed는 차단된다 1228ms
+     ✓ P05 RED calculator 기본값만으로 customer형 공급자 견적 상태를 등록하지 않는다 1166ms
+     × P06 GAP 실제 고정 실행/선택 manifest에는 공급업체 평가 개정 연결·가격개정·승인 기능이 없다 1194ms
+ ❯ |db| test/integration/http/enterprise/evidence-correction-provider-http.test.ts (5 tests | 2 failed) 9332ms
+   ❯ 공개 자료 metadata ID와 E02 UUID binding의 HTTP 계약 대조 (5)
+     ✓ canonical positive HTTP create/read/preview/freeze는 같은 공개 원문·고정 사슬을 보존한다 2626ms
+     × RED opaque catalogId/manual-fixed-catalog-reference에는 선언된 404/422를 반환한다 55ms
+     × RED 실제 evidence UUID라도 미등록 manual-fixed-catalog-reference에는 선언된 404/422를 반환한다 54ms
+     ✓ 등록 적용 UUID와 불일치하는 공개 text source는 NOT_FOUND 404로 거부한다 46ms
+     ✓ 공백을 포함한 공개 적용 ID는 HTTP schema에서 VALIDATION_FAILED 422으로 거부한다 29ms
+ ✓ |db| test/integration/db/enterprise/evidence-d4-provider-public.test.ts (3 tests) 14190ms
+   ✓ d4 고정 공개 provider 근거의 별도 canonical 대조 (3)
+     ✓ P01 partial 고정 공개 원문·가격·catalogId와 org 업무의 UUID 사슬을 보존한다 8421ms
+     ✓ P03 partial canonical 공개 가격의 unknown 평가에는 0등급·자동순위를 만들지 않는다 2398ms
+     ✓ P06 partial 고정 실행·선택은 불변이며 처리권 회수 뒤 새 preview만 차단한다 3365ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/evidence-provider-full-oracle.test.ts > P01~P06 현재05범위의 전체 oracle 독립 조사 > P01 실제 가격3상품으로 다른 대안을 영속화하되 공급상품/독립가격 개정 GAP를 드러낸다
+ FAIL  |db| test/integration/db/enterprise/evidence-provider-full-oracle.test.ts > P01~P06 현재05범위의 전체 oracle 독립 조사 > P03 평가없는 실제 저장 공급대안은 0등급/자동순위가 없으나 provider assessment unknown 모델도 없다
+ FAIL  |db| test/integration/db/enterprise/evidence-provider-full-oracle.test.ts > P01~P06 현재05범위의 전체 oracle 독립 조사 > P06 GAP 실제 고정 실행/선택 manifest에는 공급업체 평가 개정 연결·가격개정·승인 기능이 없다
+Error: Failed query: select * from "enterprise_applicability_revisions" where id=$1 and scope_key=$2
+params: manual-fixed-catalog-reference,org:00000000-0000-4000-8000-000000000201:customer
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleEnterpriseEvidenceRepository.get src/infrastructure/db/repositories/enterprise-evidence-repository.ts:100:20
+     98|     schema: Parser<T>,
+     99|   ): Promise<{ value: T; row: Row } | null> {
+    100|     const result = await this.database.execute(
+       |                    ^
+    101|         sql`select * from ${sql.identifier(table)} where id=${id} and …
+    102|       ),
+ ❯ DrizzleEnterpriseEvidenceRepository.readFixedEvidenceBinding src/infrastructure/db/repositories/enterprise-evidence-repository.ts:949:20
+ ❯ requireEvidenceReferenceAccess src/application/enterprise/evidence-reference-access.ts:80:23
+ ❯ EnterpriseDecisions.sources src/application/enterprise/use-cases/decisions.ts:119:7
+ ❯ src/application/enterprise/use-cases/decisions.ts:435:21
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: invalid input syntax for type uuid: "manual-fixed-catalog-reference"
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 162, severity: 'ERROR', code: '22P02', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'unnamed portal parameter $1 = '...'', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'uuid.c', routine: 'string_to_uuid', query: 'select * from "enterprise_applicability_revisions" where id=$1 and scope_key=$2', params: [ 'manual-fixed-catalog-reference', 'org:00000000-0000-4000-8000-000000000201:customer' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-correction-provider-http.test.ts > 공개 자료 metadata ID와 E02 UUID binding의 HTTP 계약 대조 > RED opaque catalogId/manual-fixed-catalog-reference에는 선언된 404/422를 반환한다
+AssertionError: expected [ 404, 422 ] to include 500
+ ❯ reject test/integration/http/enterprise/evidence-correction-provider-http.test.ts:247:34
+    245|       unchangedBusinessAndAudit: before.hash === after.hash,
+    246|     })
+    247|     expect.soft(allowedStatuses).toContain(result.status)
+       |                                  ^
+    248|     expect.soft(allowedCodes).toContain(error.code)
+    249|     expect.soft(error.requestId).toEqual(expect.any(String))
+ ❯ test/integration/http/enterprise/evidence-correction-provider-http.test.ts:256:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-correction-provider-http.test.ts > 공개 자료 metadata ID와 E02 UUID binding의 HTTP 계약 대조 > RED opaque catalogId/manual-fixed-catalog-reference에는 선언된 404/422를 반환한다
+AssertionError: expected [ 'NOT_FOUND', 'VALIDATION_FAILED' ] to include 'INTERNAL_ERROR'
+ ❯ reject test/integration/http/enterprise/evidence-correction-provider-http.test.ts:248:31
+    246|     })
+    247|     expect.soft(allowedStatuses).toContain(result.status)
+    248|     expect.soft(allowedCodes).toContain(error.code)
+       |                               ^
+    249|     expect.soft(error.requestId).toEqual(expect.any(String))
+    250|     expect.soft(error.retryable).toBe(false)
+ ❯ test/integration/http/enterprise/evidence-correction-provider-http.test.ts:256:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-correction-provider-http.test.ts > 공개 자료 metadata ID와 E02 UUID binding의 HTTP 계약 대조 > RED 실제 evidence UUID라도 미등록 manual-fixed-catalog-reference에는 선언된 404/422를 반환한다
+AssertionError: expected [ 404, 422 ] to include 500
+ ❯ reject test/integration/http/enterprise/evidence-correction-provider-http.test.ts:247:34
+    245|       unchangedBusinessAndAudit: before.hash === after.hash,
+    246|     })
+    247|     expect.soft(allowedStatuses).toContain(result.status)
+       |                                  ^
+    248|     expect.soft(allowedCodes).toContain(error.code)
+    249|     expect.soft(error.requestId).toEqual(expect.any(String))
+ ❯ test/integration/http/enterprise/evidence-correction-provider-http.test.ts:266:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-correction-provider-http.test.ts > 공개 자료 metadata ID와 E02 UUID binding의 HTTP 계약 대조 > RED 실제 evidence UUID라도 미등록 manual-fixed-catalog-reference에는 선언된 404/422를 반환한다
+AssertionError: expected [ 'NOT_FOUND', 'VALIDATION_FAILED' ] to include 'INTERNAL_ERROR'
+ ❯ reject test/integration/http/enterprise/evidence-correction-provider-http.test.ts:248:31
+    246|     })
+    247|     expect.soft(allowedStatuses).toContain(result.status)
+    248|     expect.soft(allowedCodes).toContain(error.code)
+       |                               ^
+    249|     expect.soft(error.requestId).toEqual(expect.any(String))
+    250|     expect.soft(error.retryable).toBe(false)
+ ❯ test/integration/http/enterprise/evidence-correction-provider-http.test.ts:266:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  5 failed | 11 passed (16)
+   Start at  17:12:55
+   Duration  56.87s (tests 69%, import 16%, transform 15%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-contract-correction/provider/run-20261008T081251554Z/vitest-results.json

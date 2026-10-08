@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+  "scope": "repo declarations and original test schedule; source files unchanged",
+  "records": [
+    {
+      "path": "docs/plans/enterprise-ai-economics/01-integration-contracts.md",
+      "sha256": "265ae1a44cb641f9b953dfe1fa5b33e44696cd0e453fcee96649b949dbe777e1",
+      "startLine": 203,
+      "endLine": 215,
+      "meaning": "serialization rollback and bounded retry policy; no fixed first403 guarantee",
+      "extract": "1. transaction 밖에서 인증 문맥·본문·원문 업로드/추출 상태를 확인합니다. 계산할 원문이 필요한 경우 먼저 불변 원문/검토 후보로 저장하고 이 단계는 사용자 확정과 분리합니다.\n2. 멱등 예약 뒤 read/write transaction을 열고 첫 업무 조회 전에 repeatable-read 격리를 설정합니다. read-only 실적 포트를 호출하지 않습니다.\n3. 잠금 순서는 **행위자 user → 조직 → 현재 membership → 자원 종류·ID로 정렬한 head → baseline/authorization의 고정 순서**로 제안합니다. 같은 종류는 ID 오름차순입니다. 기존 조직/구성원 변경 경로와 잠금 순서를 대조하고 공통 회귀 시험으로 교착을 확인합니다.\n4. 삭제/비활성 user와 현재 membership/역할을 DB에서 다시 검사합니다. membership은 역할 변경·제거와 충돌하는 행 잠금으로 보호합니다. repeatable-read에서 오래된 actor snapshot만 다시 읽는 것으로 권한 재검사를 대신하지 않습니다. 잠금 대기 중 행이 변경되어 serialization failure가 발생하면 transaction 전체를 되돌립니다.\n5. 요청이 기대한 head/generation만 검사하고 실제 고정 개정·해시·자료 mode·필수 권한·철회/권리 정책을 해석해 manifest를 만듭니다. 최신 값을 요청하지 않은 과거 고정 개정을 현재 head로 바꾸지 않습니다.\n6. 외부 I/O 없이 순수 계산을 수행합니다. 상태·제약 위반은 구조화된 결과로 표현합니다. 조직·중복·저장 충돌 같은 무결성 실패는 저장을 거부합니다.\n7. 개정/행/평가·head CAS·결정 사건·감사·멱등 성공을 같은 transaction으로 저장합니다. 실패 시 부분 저장하지 않습니다. 동일 inputHash만으로 서로 다른 조직·자료 mode의 결과를 재사용하지 않습니다.\n\n40001/40P01 재시도는 고정 입력과 멱등 점유를 유지하는 유스케이스 경계에서 제한적으로 수행하는 신규 정책입니다. 무제한 재시도나 외부 호출의 재실행을 숨기지 않습니다. 최종 충돌은 허용된 현재 상태와 사용자 초안을 보존하는 응답으로 반환합니다. 재시도 횟수·대기 상한은 경쟁 시험으로 확정합니다.\n\n조회는 같은 고정 입력 집합을 일관되게 읽되 현재 접근은 매 요청 확인합니다. read-only snapshot은 잠금을 요구하는 변경 포트와 섞지 않습니다. 민감 출력 전에 별도 짧은 현재 접근 검사 또는 권한 조건을 포함한 일관 조회로 membership·이용권의 현재 상태를 확인합니다. 응답에는 private, no-store를 기본으로 사용하고 현재 접근을 확인하지 않은 과거 응답을 재사용하지 않습니다. 권한 회수 후 새 조회·다운로드·멱등 재전송도 같은 제한을 적용합니다.\n\n### 멱등 prepare의 경계"
+    },
+    {
+      "path": "docs/design/enterprise-ai-economics/acceptance.csv",
+      "sha256": "21b3febe9d0b830f043bfa31782fd821b12ab6d6cab6f7ccd5c88986c7a9d3da",
+      "startLine": 18,
+      "endLine": 25,
+      "meaning": "MODEL11 original no duplicate/current access oracle",
+      "extract": "\"EE-MODEL-07\",\"실행 선행 그래프의 순환과 무제한 재시도, 동일 인력 용량의 이중 사용을 검출합니다. 일반 자원 참조의 순환은 실행 선행 오류로 처리하지 않습니다.\",\"docs/design/enterprise-ai-economics/02-domain-and-state.md\",\"domain;db;application\",\"W-A;W-D;W-E;W-F;W-G\",\"not_started\",\"\"\n\"EE-MODEL-08\",\"계약 가격 릴리스만으로 체결 계약·지급 일정·잔여 의무를 생성하지 않습니다.\",\"docs/design/enterprise-ai-economics/02-domain-and-state.md\",\"domain;db;application\",\"W-A;W-D;W-E;W-F;W-G\",\"not_started\",\"\"\n\"EE-MODEL-09\",\"동일한 공유 원천 비용·편익을 여러 하위 평가가 참조해도 전사 집계에서 중복하지 않습니다.\",\"docs/design/enterprise-ai-economics/02-domain-and-state.md\",\"domain;db;application\",\"W-A;W-D;W-E;W-F;W-G\",\"not_started\",\"\"\n\"EE-MODEL-10\",\"포트폴리오 선택·승인으로 기존 프로젝트 승인 예산이 자동 교체되지 않습니다.\",\"docs/design/enterprise-ai-economics/02-domain-and-state.md\",\"domain;db;application\",\"W-A;W-D;W-E;W-F;W-G\",\"not_started\",\"\"\n\"EE-MODEL-11\",\"개정 충돌·재전송에서 중복 결정·평가·승인이 생기지 않고 권한을 다시 검사합니다.\",\"docs/design/enterprise-ai-economics/02-domain-and-state.md\",\"domain;db;application\",\"W-A;W-D;W-E;W-F;W-G\",\"not_started\",\"\"\n\"EE-MODEL-12\",\"자료 정정·철회와 접근 회수 후 과거 값의 불변성과 현재 접근 제한을 함께 유지합니다.\",\"docs/design/enterprise-ai-economics/02-domain-and-state.md\",\"domain;db;application\",\"W-A;W-D;W-E;W-F;W-G\",\"not_started\",\"\"\n\"EE-MODEL-13\",\"재검토 조건의 자료 부족을 미충족으로 오인하지 않고 같은 원인 사건의 중복 신호를 억제하며 기존 결정을 자동 변경하지 않습니다.\",\"docs/design/enterprise-ai-economics/02-domain-and-state.md\",\"domain;db;application\",\"W-A;W-D;W-E;W-F;W-G\",\"not_started\",\"\"\n\"EE-CALC-01\",\"기간·품질·통화·비용 기준이 다른 대안 또는 필수 운영비 미입수 / 공통 범위·조건 차이·부분합을 반환합니다. 미입수를 0으로 채운 전체 TCA·완전 순위를 생성하지 않습니다.\",\"docs/design/enterprise-ai-economics/03-economics-and-decisions.md\",\"domain;property;integration\",\"W-C;W-D;W-E;W-F;W-G;W-H\",\"not_started\",\"\""
+    },
+    {
+      "path": "src/infrastructure/db/errors.ts",
+      "sha256": "f2d83a6c9975b5dbd1bdc10635dbe11f7bc578f6dd87d8755dd6d2d7cea8f977",
+      "startLine": 65,
+      "endLine": 107,
+      "meaning": "40001/40P01 retryable conflict classification",
+      "extract": "\n/** pg 연결 풀이 코드 없이 발생시키는 연결 오류의 메시지다. */\nconst CONNECTION_ERROR_MESSAGES = [\n  /timeout exceeded when trying to connect/i,\n  /connection terminated/i,\n]\n\nconst RETRYABLE_CODES = new Set(['40P01', '40001'])\n\n/** Postgres 오류 응답의 SQLSTATE 코드 형식이다(숫자와 대문자 5자). */\nconst SQLSTATE = /^[0-9A-Z]{5}$/\n\nconst MAX_CAUSE_DEPTH = 5\n\n/**\n * DB 오류를 분류한다. Drizzle 0.45.x는 드라이버 오류를 DrizzleQueryError의 cause로 감싸므로, cause 연쇄에서 첫 오류\n * 코드를 읽는다. 반면 지연 확인 외래키처럼 커밋 시점에 발생한 오류는 감싸지 않은 드라이버 오류로 전달된다. 또한 DB에서\n * 발생하지 않은 오류(예를 들어 외부 API 호출의 연결 실패, 애플리케이션 오류 코드)는 코드가 있어도 unknown으로 분류한다.\n */\nexport function classifyDatabaseError(error: unknown): DatabaseErrorClassification {\n  const chain = causeChain(error)\n  if (!isDatabaseOriginated(chain)) {\n    return { kind: 'unknown', code: null }\n  }\n  const driverError = chain.find((entry) => typeof entry.code === 'string')\n  if (driverError === undefined) {\n    return isConnectionMessage(chain)\n      ? { kind: 'unavailable', code: null }\n      : { kind: 'unknown', code: null }\n  }\n  const code = driverError.code as string\n  const constraint = stringField(driverError, 'constraint')\n  const table = stringField(driverError, 'table')\n  if (code === '23505') {\n    return { kind: 'unique_violation', constraint, table }\n  }\n  if (RETRYABLE_CODES.has(code)) {\n    return { kind: 'retryable_conflict', code }\n  }\n  if (isUnavailableCode(code)) {\n    return { kind: 'unavailable', code }\n  }\n  if (code === '23503' || code === '23514') {"
+    },
+    {
+      "path": "src/infrastructure/http/responses.ts",
+      "sha256": "55730a3c1372a691df05402c01d3d5aec733ab2696d869318bb673b835c6c405",
+      "startLine": 253,
+      "endLine": 270,
+      "meaning": "STORAGE_UNAVAILABLE 503/retryable declaration",
+      "extract": "    status: 500,\n    retryable: false,\n    message: '작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.',\n  },\n  PLATFORM_NOT_CONFIGURED: {\n    status: 503,\n    retryable: false,\n    message: '저장 기능을 사용할 수 없는 환경이다. 조회 화면은 계속 사용할 수 있다.',\n  },\n  STORAGE_UNAVAILABLE: {\n    status: 503,\n    retryable: true,\n    message: '저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.',\n  },\n  INVALID_IMPORT: {\n    status: 422,\n    retryable: false,\n    message: '파일을 읽을 수 없다. 오류 항목을 고친 뒤 다시 입력한다.',"
+    },
+    {
+      "path": "src/domain/enterprise/context.ts",
+      "sha256": "3ea35917872adc250f2ab420469c1fe3dbee7289bdf0aaed0ba76d3a48bbb9af",
+      "startLine": 227,
+      "endLine": 257,
+      "meaning": "public syntactic text ID distinct from canonical registered binding",
+      "extract": "  }\n  if (!ENTERPRISE_RECOGNITION_BASES.includes(value.recognitionBasis)) {\n    throw new InvalidInputError('recognitionBasis', '금액의 인식 기준이 필요하다.')\n  }\n  return Money.of(amount, value.currency)\n}\n\nexport function assertEnterpriseEvidenceRef(\n  ref: EnterpriseEvidenceRef,\n  scope: EnterpriseScope,\n): void {\n  assertEnterpriseScope(scope)\n  if (!ENTERPRISE_SOURCE_KINDS.includes(ref.dataType)) {\n    throw new InvalidInputError('dataType', '근거의 자료 유형이 유효하지 않다.')\n  }\n  if (ref.scope === 'public') {\n    for (const field of ['revisionId', 'applicabilityRevisionId'] as const) {\n      if (\n        typeof ref[field] !== 'string' ||\n        !FIXED_PUBLIC_ID_PATTERN.test(ref[field]) ||\n        /^(latest|current|head)$/i.test(ref[field])\n      ) {\n        throw new InvalidInputError(field, '공개 근거는 정확한 고정 개정 ID가 필요하다.')\n      }\n    }\n    return\n  }\n  if (ref.scope !== 'organization') {\n    throw new InvalidInputError('scope', '근거 범위는 public 또는 organization이어야 한다.')\n  }\n  assertSameEnterpriseScope(scope, ref)"
+    },
+    {
+      "path": "src/infrastructure/persistence/enterprise-context-schema.ts",
+      "sha256": "d464d5b4e6854062dae32e586c1ba2689e51bd2cb80e752abfbd2f0066257e18",
+      "startLine": 59,
+      "endLine": 89,
+      "meaning": "public HTTP schema syntax acceptance",
+      "extract": "  .superRefine(checkDomain(assertEnterpriseQuantity))\n\nexport const enterpriseMoneySchema = z\n  .strictObject({\n    amount: enterpriseDecimalSchema,\n    currency: z.string(),\n    recognitionBasis: z.enum(ENTERPRISE_RECOGNITION_BASES),\n  })\n  .superRefine(checkDomain(assertEnterpriseMoney))\n\nconst fixedPublicIdSchema = z\n  .string()\n  .regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/)\n  .refine((value) => !/^(latest|current|head)$/i.test(value), '고정된 공개 개정 ID가 필요합니다.')\n\nexport const enterpriseEvidenceRefSchema = z.discriminatedUnion('scope', [\n  z.strictObject({\n    scope: z.literal('public'),\n    dataType: z.enum(ENTERPRISE_SOURCE_KINDS),\n    revisionId: fixedPublicIdSchema,\n    applicabilityRevisionId: fixedPublicIdSchema,\n  }),\n  z.strictObject({\n    scope: z.literal('organization'),\n    organizationId: enterpriseUuidSchema,\n    dataMode: enterpriseDataModeSchema,\n    dataType: z.enum(ENTERPRISE_SOURCE_KINDS),\n    revisionId: enterpriseUuidSchema,\n    applicabilityRevisionId: enterpriseUuidSchema,\n  }),\n])"
+    },
+    {
+      "path": "src/application/enterprise/evidence-reference-access.ts",
+      "sha256": "959135b6e8e5e72d666e39e49454205f611d0a73e4d2f3dfe61a504c1206898d",
+      "startLine": 43,
+      "endLine": 89,
+      "meaning": "fixed binding read boundary",
+      "extract": "                entityId: target.contractId,\n                revisionId: target.contractRevisionId,\n              },\n            ]\n          : [],\n  )\n}\n\n/** 자료 종류만으로 접근을 허용하지 않고 고정 대상·capture·권리 계보를 서버에서 복원한다. */\nexport async function requireEvidenceReferenceAccess(\n  tx: Pick<EnterpriseReadPorts, 'evidence'>,\n  context: RequestContext,\n  scope: EnterpriseScope,\n  references: readonly EnterpriseEvidenceRef[],\n  targets: readonly EnterpriseApplicabilityTarget[],\n  purpose: 'read' | 'process',\n): Promise<void> {\n  for (const ref of references.toSorted((a, b) =>\n    `${a.revisionId}:${a.applicabilityRevisionId}`.localeCompare(\n      `${b.revisionId}:${b.applicabilityRevisionId}`,\n    ),\n  )) {\n    assertEnterpriseEvidenceRef(ref, scope)\n    // 기존 순수 합성 가정의 불투명 버전은 실제 출처나 현재 이용권을 주장하지 않는다.\n    if (\n      ref.scope === 'public' &&\n      ref.dataType === 'synthetic_fixture' &&\n      !/^[a-f0-9-]{36}$/i.test(ref.revisionId)\n    )\n      continue\n    const contexts: EnterpriseEvidenceContext[] = [\n      { scope: 'organization', ...scope },\n      ...(ref.scope === 'public' ? [{ scope: 'public' as const }] : []),\n    ]\n    let binding: EnterpriseFixedEvidenceBinding | null = null\n    for (const candidate of contexts) {\n      for (const target of targets) {\n        const fixed = await tx.evidence.readFixedEvidenceBinding(\n          candidate,\n          ref.revisionId,\n          ref.applicabilityRevisionId,\n          target.revisionId,\n        )\n        if (!fixed) continue\n        const actual = fixed.applicability.target\n        if (\n          actual.type !== target.type ||"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "sha256": "619dc88d55b66bc4438e85e6f3ad55245225c6875a464fa1350265a28dc0be7e",
+      "startLine": 86,
+      "endLine": 103,
+      "meaning": "UUID DB lookup at generic get",
+      "extract": "      !same(row.created_by, value.createdBy) ||\n      enterpriseEvidenceRevisionHash(value) !== value.payloadHash ||\n      canonicalJson(row.payload) !== canonicalJson(value)\n    )\n      throw new PlatformError('INTEGRITY_VIOLATION')\n    if ('context' in value)\n      assertSameEvidenceContext(context, value.context as EnterpriseEvidenceContext)\n  }\n  private async get<T extends EnterpriseRevision>(\n    table: string,\n    context: EnterpriseEvidenceContext,\n    id: string,\n    schema: Parser<T>,\n  ): Promise<{ value: T; row: Row } | null> {\n    const result = await this.database.execute(\n        sql`select * from ${sql.identifier(table)} where id=${id} and scope_key=${enterpriseEvidenceScopeKey(context)}`,\n      ),\n      row = result.rows[0]"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-public-reference.ts",
+      "sha256": "51d31f70607d94c874e8e37c62ec40ed159144e1b84009e5d3606773f0cc71ba",
+      "startLine": 1,
+      "endLine": 39,
+      "meaning": "manual-only reference and unconfirmed original rights",
+      "extract": "import { PlatformError } from '@/application/platform/platform-errors'\nimport type {\n  EnterprisePublicEvidenceReader,\n  EnterprisePublicReferenceRequest,\n} from '../ports/public-evidence-reader'\nexport type EnterprisePublicReferencePurpose =\n  | 'cost_reference'\n  | 'throughput_reference'\n  | 'exchange_reference'\n  | 'customer_quality'\n  | 'provider_availability'\n/** 저장한 공개 고정자료를 수동 참고로 연결하며 미확인 재배포 권리를 허용으로 바꾸지 않습니다. */\nexport class ReviewEnterprisePublicReference {\n  constructor(private readonly reader: EnterprisePublicEvidenceReader) {}\n  async execute(\n    request: EnterprisePublicReferenceRequest,\n    purpose: EnterprisePublicReferencePurpose,\n  ) {\n    if (['customer_quality', 'provider_availability'].includes(purpose))\n      throw new PlatformError('VALIDATION_BLOCKED')\n    const expected =\n      request.kind === 'gpu_price'\n        ? 'cost_reference'\n        : request.kind === 'benchmark'\n          ? 'throughput_reference'\n          : 'exchange_reference'\n    if (purpose !== expected || /^(latest|current|head)$/i.test(request.revisionId))\n      throw new PlatformError('VALIDATION_FAILED')\n    const reference = await this.reader.readFixed(request)\n    if (reference === null) throw new PlatformError('NOT_FOUND')\n    return {\n      reference,\n      adoption: 'manual_reference_only' as const,\n      publicationAllowed: false as const,\n      reason: '공개 참고 자료입니다. 신규 발행에는 현재 이용권과 대상 적용 검토가 필요합니다.',\n    }\n  }\n}\n"
+    },
+    {
+      "path": "test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts",
+      "sha256": "c4bd15b548554b767ba51a61d0e9851b1f63297567e09a0f113f27db884b0ebd",
+      "startLine": 235,
+      "endLine": 268,
+      "meaning": "original sequential commit followed by replay/fresh oracle",
+      "extract": "      name + ' 성공 재전송과 새 명령은 현재 source rights 회수를 검사합니다',\n      async () => {\n        const f = await createReviewMutationFixture(),\n          spec = f.specs.find((s) => s.name === name)!\n        try {\n          const key = randomUUID(),\n            first = await callRoute(spec.handler, request(spec, spec.body, key), spec.params)\n          expect(first.status, JSON.stringify(first.body)).toBe(spec.status)\n          const before = await mutationRows(f.database, [...spec.businessTables, 'audit_events'])\n          const available = await f.rightsProof()\n          expect(available.rights?.permissions.process).toBe('allowed')\n          await f.revokeRights()\n          const revoked = await f.rightsProof()\n          expect(revoked.rights?.permissions.process).toBe('denied')\n          expect(revoked.rights?.permissions.read).toBe('denied')\n          const replay = await callRoute(spec.handler, request(spec, spec.body, key), spec.params)\n          const fresh = await callRoute(spec.handler, request(spec), spec.params)\n          const after = await mutationRows(f.database, [...spec.businessTables, 'audit_events'])\n          record(\n            spec,\n            'source-rights-revoked',\n            { replayDenied: true, freshDenied: true, unchanged: true, canaryAbsent: true },\n            {\n              replayDenied: [403, 404].includes(replay.status),\n              freshDenied: [403, 404].includes(fresh.status),\n              unchanged: before.hash === after.hash,\n              canaryAbsent: !JSON.stringify([replay.body, fresh.body]).includes('913725'),\n            },\n            before,\n            after,\n            {\n              firstStatus: first.status,\n              lineageBefore: available,\n              lineageAfter: revoked,"
+    },
+    {
+      "path": "test/integration/db/enterprise/evidence-d4-native-rights.test.ts",
+      "sha256": "389aff521974907d87724aa2edc431cbcb32b43e8012dd3b8e48a307ba8d0eb1",
+      "startLine": 124,
+      "endLine": 174,
+      "meaning": "preserved strict first response oracle additional assumption",
+      "extract": "      name + ': A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다',\n      async () => {\n        if (!f) throw new Error('native fixture 필요')\n        const finding: Record<string, unknown> = { path: name, scenario: 'stale-repeatable-read' }\n        const observation: NativeRaceObservation = {\n          timeline: [],\n          writeCallbacks: 0,\n          bCommits: 0,\n          errors: [],\n        }\n        try {\n          await setNativeSourceRights(f, 'allowed')\n          const c = await createNativeMutationCase(f)\n          const spec = createNativeMutationSpecs(f, c, nativeRightsRaceUow(f, observation)).find(\n            (item) => item.name === name,\n          )!\n          const before = await nativeMutationState(f, spec)\n          const available = await nativeLineageProof(f, c)\n          const response = await callNativeMutation(spec)\n          const after = await nativeMutationState(f, spec)\n          const revoked = await nativeLineageProof(f, c)\n          const actual = {\n            denied: [403, 404].includes(response.status),\n            businessAndAuditUnchanged: before.hash === after.hash,\n            successKeysUnchanged: before.successfulKeysHash === after.successfulKeysHash,\n            canaryAbsent: !JSON.stringify(response.body).includes('913725'),\n            historicalBindingUnchanged:\n              available.immutableBindingHash === revoked.immutableBindingHash,\n            independentBCommit: observation.bCommits === 1,\n            currentRightsDenied:\n              revoked.currentRights?.permissions.read === 'denied' &&\n              revoked.currentRights.permissions.process === 'denied' &&\n              revoked.currentRights.permissions.internal_report === 'denied',\n          }\n          Object.assign(finding, {\n            actual,\n            before,\n            after,\n            lineageBefore: available,\n            lineageAfter: revoked,\n            response: { status: response.status, body: response.body },\n            observation,\n            status: Object.values(actual).every(Boolean) ? 'PASS' : 'FAIL',\n          })\n          // 503 serialization failure는 권리 거부의 403/404 GREEN으로 바꾸지 않는다.\n          expect(actual).toEqual(Object.fromEntries(Object.keys(actual).map((key) => [key, true])))\n        } catch (error) {\n          finding.status = 'FAIL'\n          finding.error =\n            error instanceof Error ? { name: error.name, message: error.message } : String(error)\n          throw error"
+    },
+    {
+      "path": "docs/design/enterprise-ai-economics/acceptance.csv",
+      "sha256": "21b3febe9d0b830f043bfa31782fd821b12ab6d6cab6f7ccd5c88986c7a9d3da",
+      "startLine": 71,
+      "endLine": 79,
+      "meaning": "SYS05 original duplicate/body/current-rights oracle",
+      "extract": "\"EE-SYS-01\",\"기존 입력 1·2 이관과 3~6, Result1·2의 canonical 결과·해시·승인 금액을 보존합니다.\",\"docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md\",\"db;http;compatibility;security\",\"W-A;W-I\",\"not_started\",\"\"\n\"EE-SYS-02\",\"기존 TC7/3/economic1과 신규 decision/portfolio 형식을 구분하고 잘못된 엔진 선택을 거부합니다.\",\"docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md\",\"db;http;compatibility;security\",\"W-A;W-I\",\"not_started\",\"\"\n\"EE-SYS-03\",\"조직 복합 FK와 대상 유형 제약으로 타 조직·잘못된 유형 참조를 차단합니다.\",\"docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md\",\"db;http;compatibility;security\",\"W-A;W-I\",\"not_started\",\"\"\n\"EE-SYS-04\",\"공개 공유·URL·캐시·첨부·보고·CSV·재전송에서 내부 원문과 파생값이 노출되지 않습니다.\",\"docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md\",\"db;http;compatibility;security\",\"W-A;W-I\",\"not_started\",\"\"\n\"EE-SYS-05\",\"동일 멱등 키 재시도는 중복 저장을 만들지 않으며 다른 본문·권한 회수를 검사합니다.\",\"docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md\",\"db;http;compatibility;security\",\"W-A;W-I\",\"not_started\",\"\"\n\"EE-SYS-06\",\"평가 저장은 하나의 고정 입력 집합을 사용하며 transaction 안에서 외부 API·추출을 실행하지 않습니다.\",\"docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md\",\"db;http;compatibility;security\",\"W-A;W-I\",\"not_started\",\"\"\n\"EE-SYS-07\",\"계약 가격 발행 API와 상업 계약 API가 다른 저장·권한·자료 의미를 유지합니다.\",\"docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md\",\"db;http;compatibility;security\",\"W-A;W-I\",\"not_started\",\"\"\n\"EE-SYS-08\",\"포트폴리오 승인은 별도 자원이고 기존 예산 baseline 링크에서 배정·승인액을 중복 계산하지 않습니다.\",\"docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md\",\"db;http;compatibility;security\",\"W-A;W-I\",\"not_started\",\"\"\n\"EE-SYS-09\",\"신규 writer를 끈 상태에서도 이미 저장한 새 결과·보고를 읽고 복원 검증할 수 있습니다.\",\"docs/design/enterprise-ai-economics/06-architecture-and-compatibility.md\",\"db;http;compatibility;security\",\"W-A;W-I\",\"not_started\",\"\""
+    },
+    {
+      "path": "src/infrastructure/http/route.ts",
+      "sha256": "47229c582bff401a796f8e67e0865e1d24dfd0dfa9a4fbb3e7ce56a89098690b",
+      "startLine": 339,
+      "endLine": 365,
+      "meaning": "validateMutationBody semantic invalid_format maps VALIDATION_FAILED422",
+      "extract": "function validateMutationBody<TBody>(schema: z.ZodType<TBody>, rawBody: unknown): TBody {\n  const parsed = schema.safeParse(rawBody)\n  if (!parsed.success) {\n    const malformed = parsed.error.issues.some((issue) => issue.code === 'unrecognized_keys')\n    throw new PlatformError(malformed ? 'MALFORMED_REQUEST' : 'VALIDATION_FAILED', undefined, {\n      fieldErrors: parsed.error.issues.map((issue) => ({\n        path: issue.path.join('.'),\n        code: issue.code,\n        message: issue.message,\n      })),\n    })\n  }\n  return parsed.data\n}\n\nfunction responseErrorCode(body: unknown): PlatformErrorCode | null {\n  if (body === null || typeof body !== 'object' || !('code' in body)) return null\n  const code = body.code\n  return typeof code === 'string' && Object.hasOwn(ERROR_RESPONSES, code)\n    ? (code as PlatformErrorCode)\n    : null\n}\n\nfunction isErrorBody(\n  body: unknown,\n): body is { readonly requestId: string; readonly [key: string]: unknown } {\n  return body !== null && typeof body === 'object' && 'requestId' in body"
+    },
+    {
+      "path": "src/infrastructure/http/route.ts",
+      "sha256": "47229c582bff401a796f8e67e0865e1d24dfd0dfa9a4fbb3e7ce56a89098690b",
+      "startLine": 370,
+      "endLine": 385,
+      "meaning": "toFailure database error classification boundary",
+      "extract": "  readonly status: number | null\n  readonly options: Parameters<typeof errorBody>[2]\n  /** 처리하지 않은 예외의 오류 클래스 이름이다. 메시지와 스택 추적 없이 원인의 종류만 로그에 기록한다. */\n  readonly errorName: string | null\n  readonly db: DatabaseErrorLogFields | null\n}\n\n/**\n * 예외를 오류 코드로 바꾼다. 저장소 어댑터가 바꾸지 않은 DB 오류의 경우, 오류 분류 결과로 코드를 정한다. 또한 DB에서\n * 발생하지 않은 예외는 코드가 있어도 INTERNAL_ERROR로 처리하고, 로그에 DB 오류 값을 기록하지 않는다.\n */\nfunction toFailure(error: unknown): Failure {\n  if (error instanceof PlatformError) {\n    return {\n      code: error.code,\n      status: error.status,"
+    },
+    {
+      "path": "src/infrastructure/http/route.ts",
+      "sha256": "47229c582bff401a796f8e67e0865e1d24dfd0dfa9a4fbb3e7ce56a89098690b",
+      "startLine": 433,
+      "endLine": 444,
+      "meaning": "retryable_conflict maps STORAGE_UNAVAILABLE",
+      "extract": "  const db =\n    classification.kind === 'unknown' && classification.code === null\n      ? null\n      : databaseErrorLogFields(error)\n  switch (classification.kind) {\n    case 'unavailable':\n    case 'retryable_conflict':\n      return { code: 'STORAGE_UNAVAILABLE', status: null, options: {}, errorName: null, db }\n    case 'integrity_violation':\n      return { code: 'INTEGRITY_VIOLATION', status: null, options: {}, errorName: null, db }\n    default:\n      return {"
+    }
+  ]
+}

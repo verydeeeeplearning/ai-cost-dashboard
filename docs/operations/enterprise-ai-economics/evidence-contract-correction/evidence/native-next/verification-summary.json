@@ -1,0 +1,417 @@
+{
+  "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+  "pass": 14,
+  "fail": 0,
+  "vitestTests": 15,
+  "nativeBackendPids": {
+    "A": {
+      "pid": 77,
+      "version": "PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "database": "acdb_integration",
+      "server_version": "16.14 (Debian 16.14-1.pgdg13+1)"
+    },
+    "B": {
+      "pid": 78,
+      "database": "acdb_integration"
+    }
+  },
+  "originalSourcesUnchanged": true,
+  "scenarios": [
+    {
+      "path": "decision.create",
+      "scenario": "sequential-success-then-revocation",
+      "status": "PASS",
+      "firstStatus": 201,
+      "replayStatus": 403,
+      "freshStatus": 403
+    },
+    {
+      "path": "decision.create",
+      "scenario": "503-same-key-denied-retry",
+      "status": "PASS",
+      "firstStatus": 503,
+      "retryStatus": 403,
+      "repeatStatus": 403,
+      "sqlStates": [
+        "40001"
+      ],
+      "bCommits": 1,
+      "callbacksAcrossThreeHttpRequests": 3,
+      "reservationStates": [
+        [
+          "in_progress"
+        ],
+        [
+          "in_progress"
+        ],
+        [
+          "completed"
+        ]
+      ],
+      "reservationAfter503": [],
+      "reservationAfterRetry": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "68f215b49b89fa71db4e97d8620833ce5909c1345d3c5bc01e23ace488ff5249",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "reservationAfterRepeat": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "68f215b49b89fa71db4e97d8620833ce5909c1345d3c5bc01e23ace488ff5249",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "sameKeyRawWireReplayed": true
+    },
+    {
+      "path": "decision.revise",
+      "scenario": "sequential-success-then-revocation",
+      "status": "PASS",
+      "firstStatus": 201,
+      "replayStatus": 403,
+      "freshStatus": 403
+    },
+    {
+      "path": "decision.revise",
+      "scenario": "503-same-key-denied-retry",
+      "status": "PASS",
+      "firstStatus": 503,
+      "retryStatus": 403,
+      "repeatStatus": 403,
+      "sqlStates": [
+        "40001",
+        "EVIDENCE_ACCESS_REVOKED"
+      ],
+      "bCommits": 1,
+      "callbacksAcrossThreeHttpRequests": 3,
+      "reservationStates": [
+        [
+          "in_progress"
+        ],
+        [
+          "in_progress"
+        ],
+        [
+          "completed"
+        ]
+      ],
+      "reservationAfter503": [],
+      "reservationAfterRetry": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "feaee8b33c53082e3713ff9bdbec736c0f703264eeefe906a7a5a11de55f8b97",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "reservationAfterRepeat": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "feaee8b33c53082e3713ff9bdbec736c0f703264eeefe906a7a5a11de55f8b97",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "sameKeyRawWireReplayed": true
+    },
+    {
+      "path": "decision.preview",
+      "scenario": "sequential-success-then-revocation",
+      "status": "PASS",
+      "firstStatus": 200,
+      "replayStatus": 403,
+      "freshStatus": 403
+    },
+    {
+      "path": "decision.preview",
+      "scenario": "503-same-key-denied-retry",
+      "status": "PASS",
+      "firstStatus": 503,
+      "retryStatus": 403,
+      "repeatStatus": 403,
+      "sqlStates": [
+        "40001",
+        "EVIDENCE_ACCESS_REVOKED"
+      ],
+      "bCommits": 1,
+      "callbacksAcrossThreeHttpRequests": 3,
+      "reservationStates": [
+        [
+          "in_progress"
+        ],
+        [
+          "in_progress"
+        ],
+        [
+          "completed"
+        ]
+      ],
+      "reservationAfter503": [],
+      "reservationAfterRetry": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "89a214d3595120334db69f2d0dadfa5a3943ce4d7573fc54772885e0ad495c64",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "reservationAfterRepeat": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "89a214d3595120334db69f2d0dadfa5a3943ce4d7573fc54772885e0ad495c64",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "sameKeyRawWireReplayed": true
+    },
+    {
+      "path": "decision.freeze",
+      "scenario": "sequential-success-then-revocation",
+      "status": "PASS",
+      "firstStatus": 201,
+      "replayStatus": 403,
+      "freshStatus": 403
+    },
+    {
+      "path": "decision.freeze",
+      "scenario": "503-same-key-denied-retry",
+      "status": "PASS",
+      "firstStatus": 503,
+      "retryStatus": 403,
+      "repeatStatus": 403,
+      "sqlStates": [
+        "40001",
+        "EVIDENCE_ACCESS_REVOKED"
+      ],
+      "bCommits": 1,
+      "callbacksAcrossThreeHttpRequests": 3,
+      "reservationStates": [
+        [
+          "in_progress"
+        ],
+        [
+          "in_progress"
+        ],
+        [
+          "completed"
+        ]
+      ],
+      "reservationAfter503": [],
+      "reservationAfterRetry": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "74b2d6c3231048c58eef96abc7942a4ee4e0025ec11068c3cdb30481784f27c4",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "reservationAfterRepeat": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "74b2d6c3231048c58eef96abc7942a4ee4e0025ec11068c3cdb30481784f27c4",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "sameKeyRawWireReplayed": true
+    },
+    {
+      "path": "decision.record",
+      "scenario": "sequential-success-then-revocation",
+      "status": "PASS",
+      "firstStatus": 201,
+      "replayStatus": 403,
+      "freshStatus": 403
+    },
+    {
+      "path": "decision.record",
+      "scenario": "503-same-key-denied-retry",
+      "status": "PASS",
+      "firstStatus": 503,
+      "retryStatus": 403,
+      "repeatStatus": 403,
+      "sqlStates": [
+        "40001",
+        "EVIDENCE_ACCESS_REVOKED"
+      ],
+      "bCommits": 1,
+      "callbacksAcrossThreeHttpRequests": 3,
+      "reservationStates": [
+        [
+          "in_progress"
+        ],
+        [
+          "in_progress"
+        ],
+        [
+          "completed"
+        ]
+      ],
+      "reservationAfter503": [],
+      "reservationAfterRetry": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "8db095ce853852fe14905d31723fbce7db2e1c7695fdad20c82f0dacf0f35064",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "reservationAfterRepeat": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "8db095ce853852fe14905d31723fbce7db2e1c7695fdad20c82f0dacf0f35064",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "sameKeyRawWireReplayed": true
+    },
+    {
+      "path": "portfolio.decision",
+      "scenario": "sequential-success-then-revocation",
+      "status": "PASS",
+      "firstStatus": 201,
+      "replayStatus": 403,
+      "freshStatus": 403
+    },
+    {
+      "path": "portfolio.decision",
+      "scenario": "503-same-key-denied-retry",
+      "status": "PASS",
+      "firstStatus": 503,
+      "retryStatus": 403,
+      "repeatStatus": 403,
+      "sqlStates": [
+        "40001",
+        "EVIDENCE_ACCESS_REVOKED"
+      ],
+      "bCommits": 1,
+      "callbacksAcrossThreeHttpRequests": 3,
+      "reservationStates": [
+        [
+          "in_progress"
+        ],
+        [
+          "in_progress"
+        ],
+        [
+          "completed"
+        ]
+      ],
+      "reservationAfter503": [],
+      "reservationAfterRetry": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "668b2c4d379f8eefe6b83b913a4e6d40f099fab40947470ee2dc0039a98c4587",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "reservationAfterRepeat": [
+        {
+          "status": "completed",
+          "responseStatus": 403,
+          "requestHash": "668b2c4d379f8eefe6b83b913a4e6d40f099fab40947470ee2dc0039a98c4587",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "sameKeyRawWireReplayed": true
+    },
+    {
+      "path": "decision.create",
+      "scenario": "503-same-key-allowed-retry",
+      "status": "PASS",
+      "firstStatus": 503,
+      "retryStatus": 201,
+      "repeatStatus": 201,
+      "sqlStates": [
+        "40001"
+      ],
+      "bCommits": 1,
+      "callbacksAcrossThreeHttpRequests": 3,
+      "reservationStates": [
+        [
+          "in_progress"
+        ],
+        [
+          "in_progress"
+        ],
+        [
+          "completed"
+        ]
+      ],
+      "reservationAfter503": [],
+      "reservationAfterRetry": [
+        {
+          "status": "completed",
+          "responseStatus": 201,
+          "requestHash": "68f215b49b89fa71db4e97d8620833ce5909c1345d3c5bc01e23ace488ff5249",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "reservationAfterRepeat": [
+        {
+          "status": "completed",
+          "responseStatus": 201,
+          "requestHash": "68f215b49b89fa71db4e97d8620833ce5909c1345d3c5bc01e23ace488ff5249",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "sameKeyRawWireReplayed": true
+    },
+    {
+      "path": "decision.freeze",
+      "scenario": "503-same-key-allowed-retry",
+      "status": "PASS",
+      "firstStatus": 503,
+      "retryStatus": 201,
+      "repeatStatus": 201,
+      "sqlStates": [
+        "40001"
+      ],
+      "bCommits": 1,
+      "callbacksAcrossThreeHttpRequests": 3,
+      "reservationStates": [
+        [
+          "in_progress"
+        ],
+        [
+          "in_progress"
+        ],
+        [
+          "completed"
+        ]
+      ],
+      "reservationAfter503": [],
+      "reservationAfterRetry": [
+        {
+          "status": "completed",
+          "responseStatus": 201,
+          "requestHash": "bc0dfd2c2ddf243bd283fa154e7640a04eda7b728c84dfb71a08dd75ea75d4a9",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "reservationAfterRepeat": [
+        {
+          "status": "completed",
+          "responseStatus": 201,
+          "requestHash": "bc0dfd2c2ddf243bd283fa154e7640a04eda7b728c84dfb71a08dd75ea75d4a9",
+          "leaseExpiresAt": "2026-10-08T00:00:00.000Z"
+        }
+      ],
+      "sameKeyRawWireReplayed": true
+    }
+  ],
+  "cleanupReceipt": "container-cleanup-final.json",
+  "first503Classification": "retryable_conflict safe rollback under existing HTTP contract",
+  "unrun": [
+    "production AppRouter composition and real Clerk authentication",
+    "real customer/operational accounts, APIs, raw documents or credentials",
+    "whole180 acceptance; common automatic bounded-retry policy"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+  "runId": "run-20261008T081251554Z",
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "pnpm": "C:/Users/aquap/AppData/Roaming/npm/node_modules/pnpm/bin/pnpm.cjs",
+  "args": [
+    "exec",
+    "vitest",
+    "run",
+    "test/integration/http/enterprise/evidence-correction-provider-http.test.ts",
+    "test/integration/db/enterprise/evidence-d4-provider-public.test.ts",
+    "test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+    "--maxWorkers=1",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\.data\\evidence-contract-correction\\provider\\run-20261008T081251554Z\\vitest-results.json"
+  ],
+  "startedAt": "2026-10-08T08:12:51.733Z",
+  "expectedTestInventory": {
+    "newHttp": 5,
+    "canonicalRegression": 3,
+    "originalProvider": 8,
+    "uniqueTotal": 16
+  },
+  "limitations": [
+    "typed Request adapter; no Next TCP",
+    "PGlite; no native PostgreSQL",
+    "customer and rights policy are synthetic"
+  ]
+}

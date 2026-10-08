@@ -1,0 +1,3797 @@
+{
+  "executionHead": "69661030a4fc5fad4cf4249fb7804d91d99e89ea",
+  "adapter": "actual typed createEnterpriseDecisionRoutes + Promise params Request adapter + migrated PGlite + production UoW/repositories",
+  "publicOriginal": "actual immutable src/infrastructure/reference-data/gpu-prices/2026-10.json",
+  "synthetic": [
+    "actor",
+    "organization/service",
+    "46720 GPU-hours",
+    "allowed rights",
+    "logical capture clock"
+  ],
+  "customerConnection": "deferred",
+  "originalProviderClassification": {
+    "ref": {
+      "scope": "public",
+      "dataType": "official_price",
+      "revisionId": "gpu-prices-2026-10",
+      "applicabilityRevisionId": "manual-fixed-catalog-reference"
+    },
+    "syntaxAllowed": true,
+    "catalogMetadataId": "gpu-prices-2026-10",
+    "semanticApplicability": "unregistered fixture identifier",
+    "canonicalBinding": "absent in original fixture",
+    "originalPublicRights": "unconfirmed",
+    "originalThreeFailures": "preserved; not canonical fixed-binding failures"
+  },
+  "observations": [
+    {
+      "name": "canonical HTTP positive control",
+      "status": "PASS",
+      "statuses": {
+        "create": 201,
+        "replay": 201,
+        "read": 200,
+        "preview": 200,
+        "freeze": 201,
+        "fixedEvaluationRead": 200
+      },
+      "fixedProofBefore": {
+        "catalogId": "gpu-prices-2026-10",
+        "originalJsonRawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+        "byteLength": 56129,
+        "syntheticGpuHours": "46720",
+        "logicalCaptureTime": "2026-10-07T00:00:00Z",
+        "bindings": [
+          {
+            "entryId": "aws-h100-on-demand",
+            "catalogId": "gpu-prices-2026-10",
+            "originalPublicSourceLocation": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+            "originalAsOf": "2026-09-29",
+            "originalRights": "unconfirmed",
+            "rightsSetting": "synthetic_test_only",
+            "ref": {
+              "scope": "public",
+              "dataType": "official_price",
+              "revisionId": "c4342a33-4239-4d93-953f-7016e0cffda1",
+              "applicabilityRevisionId": "74fc14d2-b0f6-472e-878f-4dec78ef1a1b"
+            },
+            "binding": {
+              "evidence": {
+                "id": "c4342a33-4239-4d93-953f-7016e0cffda1",
+                "entityId": "083bbac1-29d3-4b59-830a-f8339a829224",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "886842627192934903258150508b5b95cdd003c75a55fad79c757526e6c21ba1",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "67f52c77-9f69-4159-aae5-c9bc60f35ab0",
+                "captureRevisionId": "7b327e9f-0a47-4511-b4c4-89b13d3ab0b0",
+                "rightsRevisionId": "a287626e-3b01-4eb2-9241-12a776e44681",
+                "provenance": {
+                  "sourceKind": "official_price",
+                  "syntheticDependency": false
+                },
+                "obtainedBy": "reported",
+                "method": "배포된 고정 JSON src/infrastructure/reference-data/gpu-prices/2026-10.json; catalogId=gpu-prices-2026-10; entryId=aws-h100-on-demand; originalSourceRef=https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json; 외부 원문을 새로 조회하지 않음",
+                "population": "AWS p5.48xlarge (us-east-1)",
+                "measurementBoundary": "고정 공개 GPU 임대 요금; 원문 기준일 2026-09-29",
+                "originalUnit": "USD/gpu_hour",
+                "completeness": "partial",
+                "missingScope": "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                "referenceRevisionId": null
+              },
+              "source": {
+                "id": "67f52c77-9f69-4159-aae5-c9bc60f35ab0",
+                "entityId": "51afb120-b2ea-4c56-b499-7fdf4fcff99c",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "63fd0d826d9b24f1f4fdc063b0d5e0d5e47c944ea40c3e8fdd94bdefbadb667e",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceKind": "official_price",
+                "publisher": "AWS 공개 요금의 고정 카탈로그 항목",
+                "sourceLocation": "document:gpu-prices-2026-10.aws-h100-on-demand",
+                "accessMethod": "upload",
+                "sourceUnit": "USD/gpu_hour",
+                "sourceSchemaVersion": "gpu-price-catalog/1",
+                "catalogSourceId": null
+              },
+              "capture": {
+                "id": "7b327e9f-0a47-4511-b4c4-89b13d3ab0b0",
+                "entityId": "62b52681-4274-4d04-a70d-4bd5e374ec72",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "8fde19a2dea4d41bad6d89bc093188f3f3533ccd5ba4043cad2a6629ea519d2b",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "67f52c77-9f69-4159-aae5-c9bc60f35ab0",
+                "rightsRevisionId": "a287626e-3b01-4eb2-9241-12a776e44681",
+                "capture": {
+                  "mode": "stored",
+                  "sourceLocation": "document:gpu-prices-2026-10.aws-h100-on-demand",
+                  "storageLocation": "native:24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "bodyStored": true,
+                  "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "capturedAt": "2026-10-07T00:00:00Z",
+                  "mimeType": "application/json",
+                  "encoding": "UTF-8",
+                  "byteLength": 56129
+                },
+                "storage": {
+                  "kind": "native"
+                }
+              },
+              "rights": {
+                "id": "a287626e-3b01-4eb2-9241-12a776e44681",
+                "entityId": "b784d758-5995-4832-b1d9-0fb8ef76dead",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "2b598c2e201a1fdd60bd4d9a5fc712828f506577d8088e3afc9c946156813da5",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "sourceKind": "official_price",
+                "sourceRevisionId": "67f52c77-9f69-4159-aae5-c9bc60f35ab0",
+                "checkedAt": "2026-10-07T00:00:00Z",
+                "evidenceLocation": "document:synthetic-public-catalog-rights-test-only",
+                "permissions": {
+                  "read": "allowed",
+                  "store": "allowed",
+                  "process": "allowed",
+                  "internal_report": "allowed",
+                  "external_report": "unconfirmed",
+                  "redistribute": "unconfirmed"
+                },
+                "validFrom": null,
+                "validUntil": null,
+                "attribution": "AWS; gpu-prices-2026-10; https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+                "restrictions": [
+                  "합성 로컬 시험의 권리 설정이며 공개 원문의 실제 이용권 확인이 아닙니다.",
+                  "기존 BundledEnterprisePublicEvidenceReader의 rights=unconfirmed는 그대로입니다."
+                ]
+              },
+              "applicability": {
+                "id": "74fc14d2-b0f6-472e-878f-4dec78ef1a1b",
+                "entityId": "be58ac75-949c-4ff2-8b16-adbcdc29c155",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "e42bdeefa84962f76ac95e06d93cd44322e2c8ecc8cdc57610156fbd27b8b573",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "organization",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer"
+                },
+                "evidenceContext": {
+                  "scope": "public"
+                },
+                "evidenceRevisionId": "c4342a33-4239-4d93-953f-7016e0cffda1",
+                "target": {
+                  "type": "business_service",
+                  "entityId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "revisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "status": "approximate",
+                "reviewedAs": "general_reference",
+                "differences": [
+                  "46720 GPU-hours는 실제 고객 사용량이 아닌 합성 시나리오 입력입니다.",
+                  "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                  "현재 fixture의 업무 기간과 원문 가격 기준일은 같다고 단언하지 않습니다."
+                ],
+                "reason": "합성 조직 업무에서 고정 공개 요금을 참고하는 로컬 시험입니다.",
+                "reviewerId": "00000000-0000-4000-8000-000000000101",
+                "reviewedAt": "2026-10-07T00:00:00Z"
+              }
+            },
+            "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+            "byteLength": 56129
+          },
+          {
+            "entryId": "aws-h100-on-demand-asia",
+            "catalogId": "gpu-prices-2026-10",
+            "originalPublicSourceLocation": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Tokyo)/Linux/index.json",
+            "originalAsOf": "2026-10-01",
+            "originalRights": "unconfirmed",
+            "rightsSetting": "synthetic_test_only",
+            "ref": {
+              "scope": "public",
+              "dataType": "official_price",
+              "revisionId": "6e0575e5-2c0d-42dd-8d09-9499b9a298b6",
+              "applicabilityRevisionId": "934d399b-82c0-40f6-8394-8a0503079b71"
+            },
+            "binding": {
+              "evidence": {
+                "id": "6e0575e5-2c0d-42dd-8d09-9499b9a298b6",
+                "entityId": "fac24cbb-2e19-4718-a8d0-f1d0cc2eed50",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "d16a24505daede4263dda32f5d3e46f91344fa03e15c4ff5cbb0b4ce672a1833",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "eb645fcf-fafa-4ba4-8be8-f7adba05abcc",
+                "captureRevisionId": "cd3f8377-9c3b-4e68-b2da-3cddd882b7f9",
+                "rightsRevisionId": "c1021ee3-dd3e-4ead-8c68-0e33f513b4a1",
+                "provenance": {
+                  "sourceKind": "official_price",
+                  "syntheticDependency": false
+                },
+                "obtainedBy": "reported",
+                "method": "배포된 고정 JSON src/infrastructure/reference-data/gpu-prices/2026-10.json; catalogId=gpu-prices-2026-10; entryId=aws-h100-on-demand-asia; originalSourceRef=https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Tokyo)/Linux/index.json; 외부 원문을 새로 조회하지 않음",
+                "population": "AWS p5.48xlarge (ap-northeast-1)",
+                "measurementBoundary": "고정 공개 GPU 임대 요금; 원문 기준일 2026-10-01",
+                "originalUnit": "USD/gpu_hour",
+                "completeness": "partial",
+                "missingScope": "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                "referenceRevisionId": null
+              },
+              "source": {
+                "id": "eb645fcf-fafa-4ba4-8be8-f7adba05abcc",
+                "entityId": "03200c1c-f1e0-4459-8383-383c7a29a55b",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "88602998756f2b7823324aeeb215cff9d0e255f38d1d92eb6022eaad7a6f0a86",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceKind": "official_price",
+                "publisher": "AWS 공개 요금의 고정 카탈로그 항목",
+                "sourceLocation": "document:gpu-prices-2026-10.aws-h100-on-demand-asia",
+                "accessMethod": "upload",
+                "sourceUnit": "USD/gpu_hour",
+                "sourceSchemaVersion": "gpu-price-catalog/1",
+                "catalogSourceId": null
+              },
+              "capture": {
+                "id": "cd3f8377-9c3b-4e68-b2da-3cddd882b7f9",
+                "entityId": "b8503b8e-1867-4b7a-b551-961d33c8338e",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "14642cabcc59ac671b19c778eb9450aac901ada71f7df5132fa9a2cc429fc650",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "eb645fcf-fafa-4ba4-8be8-f7adba05abcc",
+                "rightsRevisionId": "c1021ee3-dd3e-4ead-8c68-0e33f513b4a1",
+                "capture": {
+                  "mode": "stored",
+                  "sourceLocation": "document:gpu-prices-2026-10.aws-h100-on-demand-asia",
+                  "storageLocation": "native:24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "bodyStored": true,
+                  "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "capturedAt": "2026-10-07T00:00:00Z",
+                  "mimeType": "application/json",
+                  "encoding": "UTF-8",
+                  "byteLength": 56129
+                },
+                "storage": {
+                  "kind": "native"
+                }
+              },
+              "rights": {
+                "id": "c1021ee3-dd3e-4ead-8c68-0e33f513b4a1",
+                "entityId": "6dc8b06f-98c3-475a-8d7f-d177202191b9",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "5bb3cce81da46506ad35bb5fb88023223668a10bfb7263320fe45bf0feed2eab",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "sourceKind": "official_price",
+                "sourceRevisionId": "eb645fcf-fafa-4ba4-8be8-f7adba05abcc",
+                "checkedAt": "2026-10-07T00:00:00Z",
+                "evidenceLocation": "document:synthetic-public-catalog-rights-test-only",
+                "permissions": {
+                  "read": "allowed",
+                  "store": "allowed",
+                  "process": "allowed",
+                  "internal_report": "allowed",
+                  "external_report": "unconfirmed",
+                  "redistribute": "unconfirmed"
+                },
+                "validFrom": null,
+                "validUntil": null,
+                "attribution": "AWS; gpu-prices-2026-10; https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Tokyo)/Linux/index.json",
+                "restrictions": [
+                  "합성 로컬 시험의 권리 설정이며 공개 원문의 실제 이용권 확인이 아닙니다.",
+                  "기존 BundledEnterprisePublicEvidenceReader의 rights=unconfirmed는 그대로입니다."
+                ]
+              },
+              "applicability": {
+                "id": "934d399b-82c0-40f6-8394-8a0503079b71",
+                "entityId": "fa06d93a-4bb6-47c8-802a-1b3b2bfd6bd5",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "3f7d17b31eb2aef1debb0f967c51722242340d1723fec9b05824f9b770626cad",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "organization",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer"
+                },
+                "evidenceContext": {
+                  "scope": "public"
+                },
+                "evidenceRevisionId": "6e0575e5-2c0d-42dd-8d09-9499b9a298b6",
+                "target": {
+                  "type": "business_service",
+                  "entityId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "revisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "status": "approximate",
+                "reviewedAs": "general_reference",
+                "differences": [
+                  "46720 GPU-hours는 실제 고객 사용량이 아닌 합성 시나리오 입력입니다.",
+                  "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                  "현재 fixture의 업무 기간과 원문 가격 기준일은 같다고 단언하지 않습니다."
+                ],
+                "reason": "합성 조직 업무에서 고정 공개 요금을 참고하는 로컬 시험입니다.",
+                "reviewerId": "00000000-0000-4000-8000-000000000101",
+                "reviewedAt": "2026-10-07T00:00:00Z"
+              }
+            },
+            "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+            "byteLength": 56129
+          },
+          {
+            "entryId": "microsoft-azure-h100-on-demand-asia",
+            "catalogId": "gpu-prices-2026-10",
+            "originalPublicSourceLocation": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20armRegionName%20eq%20%27koreacentral%27%20and%20armSkuName%20eq%20%27Standard_ND96isr_H100_v5%27",
+            "originalAsOf": "2026-10-01",
+            "originalRights": "unconfirmed",
+            "rightsSetting": "synthetic_test_only",
+            "ref": {
+              "scope": "public",
+              "dataType": "official_price",
+              "revisionId": "c52e8286-0f7b-45b8-bbb5-fb38f4cfa9c9",
+              "applicabilityRevisionId": "03535f24-c736-483d-8a9f-b53ef0a57fbb"
+            },
+            "binding": {
+              "evidence": {
+                "id": "c52e8286-0f7b-45b8-bbb5-fb38f4cfa9c9",
+                "entityId": "e98e9df1-6508-4665-b730-ca4641503d77",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "371841e460c772aad1c71e735bbd4f39178cdfa50b76fd44c6a32954397ff234",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "ec407e9e-9b8f-4ddd-afb2-f342cee1672f",
+                "captureRevisionId": "148f3b58-73cd-4ff2-9cb4-44b9890049e3",
+                "rightsRevisionId": "b79a4349-c70c-4b37-8948-4ef1697445e0",
+                "provenance": {
+                  "sourceKind": "official_price",
+                  "syntheticDependency": false
+                },
+                "obtainedBy": "reported",
+                "method": "배포된 고정 JSON src/infrastructure/reference-data/gpu-prices/2026-10.json; catalogId=gpu-prices-2026-10; entryId=microsoft-azure-h100-on-demand-asia; originalSourceRef=https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20armRegionName%20eq%20%27koreacentral%27%20and%20armSkuName%20eq%20%27Standard_ND96isr_H100_v5%27; 외부 원문을 새로 조회하지 않음",
+                "population": "Microsoft Azure Standard_ND96isr_H100_v5 (koreacentral)",
+                "measurementBoundary": "고정 공개 GPU 임대 요금; 원문 기준일 2026-10-01",
+                "originalUnit": "USD/gpu_hour",
+                "completeness": "partial",
+                "missingScope": "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                "referenceRevisionId": null
+              },
+              "source": {
+                "id": "ec407e9e-9b8f-4ddd-afb2-f342cee1672f",
+                "entityId": "fdd6e674-2413-4eaa-9ee3-7d0db12a4cca",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "ff28d42c6faf9c28fb196862a6150032c5a90a342ce2af5da3ec54a3081ddb2e",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceKind": "official_price",
+                "publisher": "Microsoft Azure 공개 요금의 고정 카탈로그 항목",
+                "sourceLocation": "document:gpu-prices-2026-10.microsoft-azure-h100-on-demand-asia",
+                "accessMethod": "upload",
+                "sourceUnit": "USD/gpu_hour",
+                "sourceSchemaVersion": "gpu-price-catalog/1",
+                "catalogSourceId": null
+              },
+              "capture": {
+                "id": "148f3b58-73cd-4ff2-9cb4-44b9890049e3",
+                "entityId": "b1e8fce2-895d-48e5-ab72-4593f86c4bd1",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "b1ab6229138581e747ac2f53e5e7b1392e4fad272098d31fec095d9d901a472c",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "ec407e9e-9b8f-4ddd-afb2-f342cee1672f",
+                "rightsRevisionId": "b79a4349-c70c-4b37-8948-4ef1697445e0",
+                "capture": {
+                  "mode": "stored",
+                  "sourceLocation": "document:gpu-prices-2026-10.microsoft-azure-h100-on-demand-asia",
+                  "storageLocation": "native:24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "bodyStored": true,
+                  "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "capturedAt": "2026-10-07T00:00:00Z",
+                  "mimeType": "application/json",
+                  "encoding": "UTF-8",
+                  "byteLength": 56129
+                },
+                "storage": {
+                  "kind": "native"
+                }
+              },
+              "rights": {
+                "id": "b79a4349-c70c-4b37-8948-4ef1697445e0",
+                "entityId": "d77e7760-5178-4b21-a019-53f343a4200d",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "ec32436d48ddbcce53d7dd6ccd900289424b4c81542c91471028ceb3b6f25331",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "sourceKind": "official_price",
+                "sourceRevisionId": "ec407e9e-9b8f-4ddd-afb2-f342cee1672f",
+                "checkedAt": "2026-10-07T00:00:00Z",
+                "evidenceLocation": "document:synthetic-public-catalog-rights-test-only",
+                "permissions": {
+                  "read": "allowed",
+                  "store": "allowed",
+                  "process": "allowed",
+                  "internal_report": "allowed",
+                  "external_report": "unconfirmed",
+                  "redistribute": "unconfirmed"
+                },
+                "validFrom": null,
+                "validUntil": null,
+                "attribution": "Microsoft Azure; gpu-prices-2026-10; https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20armRegionName%20eq%20%27koreacentral%27%20and%20armSkuName%20eq%20%27Standard_ND96isr_H100_v5%27",
+                "restrictions": [
+                  "합성 로컬 시험의 권리 설정이며 공개 원문의 실제 이용권 확인이 아닙니다.",
+                  "기존 BundledEnterprisePublicEvidenceReader의 rights=unconfirmed는 그대로입니다."
+                ]
+              },
+              "applicability": {
+                "id": "03535f24-c736-483d-8a9f-b53ef0a57fbb",
+                "entityId": "e8897821-202b-4919-98fc-b074016416dd",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "fc45bc28f4008a0a2ed9c6efd4c8d3872b80b647ba516891d1768599ea3b19e4",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "organization",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer"
+                },
+                "evidenceContext": {
+                  "scope": "public"
+                },
+                "evidenceRevisionId": "c52e8286-0f7b-45b8-bbb5-fb38f4cfa9c9",
+                "target": {
+                  "type": "business_service",
+                  "entityId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "revisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "status": "approximate",
+                "reviewedAs": "general_reference",
+                "differences": [
+                  "46720 GPU-hours는 실제 고객 사용량이 아닌 합성 시나리오 입력입니다.",
+                  "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                  "현재 fixture의 업무 기간과 원문 가격 기준일은 같다고 단언하지 않습니다."
+                ],
+                "reason": "합성 조직 업무에서 고정 공개 요금을 참고하는 로컬 시험입니다.",
+                "reviewerId": "00000000-0000-4000-8000-000000000101",
+                "reviewedAt": "2026-10-07T00:00:00Z"
+              }
+            },
+            "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+            "byteLength": 56129
+          }
+        ],
+        "hash": "8e9c9345f2bcaa67cf18dfc4fb343c9c7d5d93b3092c75348b4ef2e67bb96dde"
+      },
+      "fixedProofAfter": {
+        "catalogId": "gpu-prices-2026-10",
+        "originalJsonRawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+        "byteLength": 56129,
+        "syntheticGpuHours": "46720",
+        "logicalCaptureTime": "2026-10-07T00:00:00Z",
+        "bindings": [
+          {
+            "entryId": "aws-h100-on-demand",
+            "catalogId": "gpu-prices-2026-10",
+            "originalPublicSourceLocation": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+            "originalAsOf": "2026-09-29",
+            "originalRights": "unconfirmed",
+            "rightsSetting": "synthetic_test_only",
+            "ref": {
+              "scope": "public",
+              "dataType": "official_price",
+              "revisionId": "c4342a33-4239-4d93-953f-7016e0cffda1",
+              "applicabilityRevisionId": "74fc14d2-b0f6-472e-878f-4dec78ef1a1b"
+            },
+            "binding": {
+              "evidence": {
+                "id": "c4342a33-4239-4d93-953f-7016e0cffda1",
+                "entityId": "083bbac1-29d3-4b59-830a-f8339a829224",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "886842627192934903258150508b5b95cdd003c75a55fad79c757526e6c21ba1",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "67f52c77-9f69-4159-aae5-c9bc60f35ab0",
+                "captureRevisionId": "7b327e9f-0a47-4511-b4c4-89b13d3ab0b0",
+                "rightsRevisionId": "a287626e-3b01-4eb2-9241-12a776e44681",
+                "provenance": {
+                  "sourceKind": "official_price",
+                  "syntheticDependency": false
+                },
+                "obtainedBy": "reported",
+                "method": "배포된 고정 JSON src/infrastructure/reference-data/gpu-prices/2026-10.json; catalogId=gpu-prices-2026-10; entryId=aws-h100-on-demand; originalSourceRef=https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json; 외부 원문을 새로 조회하지 않음",
+                "population": "AWS p5.48xlarge (us-east-1)",
+                "measurementBoundary": "고정 공개 GPU 임대 요금; 원문 기준일 2026-09-29",
+                "originalUnit": "USD/gpu_hour",
+                "completeness": "partial",
+                "missingScope": "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                "referenceRevisionId": null
+              },
+              "source": {
+                "id": "67f52c77-9f69-4159-aae5-c9bc60f35ab0",
+                "entityId": "51afb120-b2ea-4c56-b499-7fdf4fcff99c",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "63fd0d826d9b24f1f4fdc063b0d5e0d5e47c944ea40c3e8fdd94bdefbadb667e",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceKind": "official_price",
+                "publisher": "AWS 공개 요금의 고정 카탈로그 항목",
+                "sourceLocation": "document:gpu-prices-2026-10.aws-h100-on-demand",
+                "accessMethod": "upload",
+                "sourceUnit": "USD/gpu_hour",
+                "sourceSchemaVersion": "gpu-price-catalog/1",
+                "catalogSourceId": null
+              },
+              "capture": {
+                "id": "7b327e9f-0a47-4511-b4c4-89b13d3ab0b0",
+                "entityId": "62b52681-4274-4d04-a70d-4bd5e374ec72",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "8fde19a2dea4d41bad6d89bc093188f3f3533ccd5ba4043cad2a6629ea519d2b",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "67f52c77-9f69-4159-aae5-c9bc60f35ab0",
+                "rightsRevisionId": "a287626e-3b01-4eb2-9241-12a776e44681",
+                "capture": {
+                  "mode": "stored",
+                  "sourceLocation": "document:gpu-prices-2026-10.aws-h100-on-demand",
+                  "storageLocation": "native:24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "bodyStored": true,
+                  "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "capturedAt": "2026-10-07T00:00:00Z",
+                  "mimeType": "application/json",
+                  "encoding": "UTF-8",
+                  "byteLength": 56129
+                },
+                "storage": {
+                  "kind": "native"
+                }
+              },
+              "rights": {
+                "id": "a287626e-3b01-4eb2-9241-12a776e44681",
+                "entityId": "b784d758-5995-4832-b1d9-0fb8ef76dead",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "2b598c2e201a1fdd60bd4d9a5fc712828f506577d8088e3afc9c946156813da5",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "sourceKind": "official_price",
+                "sourceRevisionId": "67f52c77-9f69-4159-aae5-c9bc60f35ab0",
+                "checkedAt": "2026-10-07T00:00:00Z",
+                "evidenceLocation": "document:synthetic-public-catalog-rights-test-only",
+                "permissions": {
+                  "read": "allowed",
+                  "store": "allowed",
+                  "process": "allowed",
+                  "internal_report": "allowed",
+                  "external_report": "unconfirmed",
+                  "redistribute": "unconfirmed"
+                },
+                "validFrom": null,
+                "validUntil": null,
+                "attribution": "AWS; gpu-prices-2026-10; https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+                "restrictions": [
+                  "합성 로컬 시험의 권리 설정이며 공개 원문의 실제 이용권 확인이 아닙니다.",
+                  "기존 BundledEnterprisePublicEvidenceReader의 rights=unconfirmed는 그대로입니다."
+                ]
+              },
+              "applicability": {
+                "id": "74fc14d2-b0f6-472e-878f-4dec78ef1a1b",
+                "entityId": "be58ac75-949c-4ff2-8b16-adbcdc29c155",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "e42bdeefa84962f76ac95e06d93cd44322e2c8ecc8cdc57610156fbd27b8b573",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "organization",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer"
+                },
+                "evidenceContext": {
+                  "scope": "public"
+                },
+                "evidenceRevisionId": "c4342a33-4239-4d93-953f-7016e0cffda1",
+                "target": {
+                  "type": "business_service",
+                  "entityId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "revisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "status": "approximate",
+                "reviewedAs": "general_reference",
+                "differences": [
+                  "46720 GPU-hours는 실제 고객 사용량이 아닌 합성 시나리오 입력입니다.",
+                  "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                  "현재 fixture의 업무 기간과 원문 가격 기준일은 같다고 단언하지 않습니다."
+                ],
+                "reason": "합성 조직 업무에서 고정 공개 요금을 참고하는 로컬 시험입니다.",
+                "reviewerId": "00000000-0000-4000-8000-000000000101",
+                "reviewedAt": "2026-10-07T00:00:00Z"
+              }
+            },
+            "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+            "byteLength": 56129
+          },
+          {
+            "entryId": "aws-h100-on-demand-asia",
+            "catalogId": "gpu-prices-2026-10",
+            "originalPublicSourceLocation": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Tokyo)/Linux/index.json",
+            "originalAsOf": "2026-10-01",
+            "originalRights": "unconfirmed",
+            "rightsSetting": "synthetic_test_only",
+            "ref": {
+              "scope": "public",
+              "dataType": "official_price",
+              "revisionId": "6e0575e5-2c0d-42dd-8d09-9499b9a298b6",
+              "applicabilityRevisionId": "934d399b-82c0-40f6-8394-8a0503079b71"
+            },
+            "binding": {
+              "evidence": {
+                "id": "6e0575e5-2c0d-42dd-8d09-9499b9a298b6",
+                "entityId": "fac24cbb-2e19-4718-a8d0-f1d0cc2eed50",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "d16a24505daede4263dda32f5d3e46f91344fa03e15c4ff5cbb0b4ce672a1833",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "eb645fcf-fafa-4ba4-8be8-f7adba05abcc",
+                "captureRevisionId": "cd3f8377-9c3b-4e68-b2da-3cddd882b7f9",
+                "rightsRevisionId": "c1021ee3-dd3e-4ead-8c68-0e33f513b4a1",
+                "provenance": {
+                  "sourceKind": "official_price",
+                  "syntheticDependency": false
+                },
+                "obtainedBy": "reported",
+                "method": "배포된 고정 JSON src/infrastructure/reference-data/gpu-prices/2026-10.json; catalogId=gpu-prices-2026-10; entryId=aws-h100-on-demand-asia; originalSourceRef=https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Tokyo)/Linux/index.json; 외부 원문을 새로 조회하지 않음",
+                "population": "AWS p5.48xlarge (ap-northeast-1)",
+                "measurementBoundary": "고정 공개 GPU 임대 요금; 원문 기준일 2026-10-01",
+                "originalUnit": "USD/gpu_hour",
+                "completeness": "partial",
+                "missingScope": "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                "referenceRevisionId": null
+              },
+              "source": {
+                "id": "eb645fcf-fafa-4ba4-8be8-f7adba05abcc",
+                "entityId": "03200c1c-f1e0-4459-8383-383c7a29a55b",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "88602998756f2b7823324aeeb215cff9d0e255f38d1d92eb6022eaad7a6f0a86",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceKind": "official_price",
+                "publisher": "AWS 공개 요금의 고정 카탈로그 항목",
+                "sourceLocation": "document:gpu-prices-2026-10.aws-h100-on-demand-asia",
+                "accessMethod": "upload",
+                "sourceUnit": "USD/gpu_hour",
+                "sourceSchemaVersion": "gpu-price-catalog/1",
+                "catalogSourceId": null
+              },
+              "capture": {
+                "id": "cd3f8377-9c3b-4e68-b2da-3cddd882b7f9",
+                "entityId": "b8503b8e-1867-4b7a-b551-961d33c8338e",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "14642cabcc59ac671b19c778eb9450aac901ada71f7df5132fa9a2cc429fc650",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "eb645fcf-fafa-4ba4-8be8-f7adba05abcc",
+                "rightsRevisionId": "c1021ee3-dd3e-4ead-8c68-0e33f513b4a1",
+                "capture": {
+                  "mode": "stored",
+                  "sourceLocation": "document:gpu-prices-2026-10.aws-h100-on-demand-asia",
+                  "storageLocation": "native:24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "bodyStored": true,
+                  "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "capturedAt": "2026-10-07T00:00:00Z",
+                  "mimeType": "application/json",
+                  "encoding": "UTF-8",
+                  "byteLength": 56129
+                },
+                "storage": {
+                  "kind": "native"
+                }
+              },
+              "rights": {
+                "id": "c1021ee3-dd3e-4ead-8c68-0e33f513b4a1",
+                "entityId": "6dc8b06f-98c3-475a-8d7f-d177202191b9",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "5bb3cce81da46506ad35bb5fb88023223668a10bfb7263320fe45bf0feed2eab",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "sourceKind": "official_price",
+                "sourceRevisionId": "eb645fcf-fafa-4ba4-8be8-f7adba05abcc",
+                "checkedAt": "2026-10-07T00:00:00Z",
+                "evidenceLocation": "document:synthetic-public-catalog-rights-test-only",
+                "permissions": {
+                  "read": "allowed",
+                  "store": "allowed",
+                  "process": "allowed",
+                  "internal_report": "allowed",
+                  "external_report": "unconfirmed",
+                  "redistribute": "unconfirmed"
+                },
+                "validFrom": null,
+                "validUntil": null,
+                "attribution": "AWS; gpu-prices-2026-10; https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Tokyo)/Linux/index.json",
+                "restrictions": [
+                  "합성 로컬 시험의 권리 설정이며 공개 원문의 실제 이용권 확인이 아닙니다.",
+                  "기존 BundledEnterprisePublicEvidenceReader의 rights=unconfirmed는 그대로입니다."
+                ]
+              },
+              "applicability": {
+                "id": "934d399b-82c0-40f6-8394-8a0503079b71",
+                "entityId": "fa06d93a-4bb6-47c8-802a-1b3b2bfd6bd5",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "3f7d17b31eb2aef1debb0f967c51722242340d1723fec9b05824f9b770626cad",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "organization",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer"
+                },
+                "evidenceContext": {
+                  "scope": "public"
+                },
+                "evidenceRevisionId": "6e0575e5-2c0d-42dd-8d09-9499b9a298b6",
+                "target": {
+                  "type": "business_service",
+                  "entityId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "revisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "status": "approximate",
+                "reviewedAs": "general_reference",
+                "differences": [
+                  "46720 GPU-hours는 실제 고객 사용량이 아닌 합성 시나리오 입력입니다.",
+                  "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                  "현재 fixture의 업무 기간과 원문 가격 기준일은 같다고 단언하지 않습니다."
+                ],
+                "reason": "합성 조직 업무에서 고정 공개 요금을 참고하는 로컬 시험입니다.",
+                "reviewerId": "00000000-0000-4000-8000-000000000101",
+                "reviewedAt": "2026-10-07T00:00:00Z"
+              }
+            },
+            "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+            "byteLength": 56129
+          },
+          {
+            "entryId": "microsoft-azure-h100-on-demand-asia",
+            "catalogId": "gpu-prices-2026-10",
+            "originalPublicSourceLocation": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20armRegionName%20eq%20%27koreacentral%27%20and%20armSkuName%20eq%20%27Standard_ND96isr_H100_v5%27",
+            "originalAsOf": "2026-10-01",
+            "originalRights": "unconfirmed",
+            "rightsSetting": "synthetic_test_only",
+            "ref": {
+              "scope": "public",
+              "dataType": "official_price",
+              "revisionId": "c52e8286-0f7b-45b8-bbb5-fb38f4cfa9c9",
+              "applicabilityRevisionId": "03535f24-c736-483d-8a9f-b53ef0a57fbb"
+            },
+            "binding": {
+              "evidence": {
+                "id": "c52e8286-0f7b-45b8-bbb5-fb38f4cfa9c9",
+                "entityId": "e98e9df1-6508-4665-b730-ca4641503d77",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "371841e460c772aad1c71e735bbd4f39178cdfa50b76fd44c6a32954397ff234",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "ec407e9e-9b8f-4ddd-afb2-f342cee1672f",
+                "captureRevisionId": "148f3b58-73cd-4ff2-9cb4-44b9890049e3",
+                "rightsRevisionId": "b79a4349-c70c-4b37-8948-4ef1697445e0",
+                "provenance": {
+                  "sourceKind": "official_price",
+                  "syntheticDependency": false
+                },
+                "obtainedBy": "reported",
+                "method": "배포된 고정 JSON src/infrastructure/reference-data/gpu-prices/2026-10.json; catalogId=gpu-prices-2026-10; entryId=microsoft-azure-h100-on-demand-asia; originalSourceRef=https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20armRegionName%20eq%20%27koreacentral%27%20and%20armSkuName%20eq%20%27Standard_ND96isr_H100_v5%27; 외부 원문을 새로 조회하지 않음",
+                "population": "Microsoft Azure Standard_ND96isr_H100_v5 (koreacentral)",
+                "measurementBoundary": "고정 공개 GPU 임대 요금; 원문 기준일 2026-10-01",
+                "originalUnit": "USD/gpu_hour",
+                "completeness": "partial",
+                "missingScope": "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                "referenceRevisionId": null
+              },
+              "source": {
+                "id": "ec407e9e-9b8f-4ddd-afb2-f342cee1672f",
+                "entityId": "fdd6e674-2413-4eaa-9ee3-7d0db12a4cca",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "ff28d42c6faf9c28fb196862a6150032c5a90a342ce2af5da3ec54a3081ddb2e",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceKind": "official_price",
+                "publisher": "Microsoft Azure 공개 요금의 고정 카탈로그 항목",
+                "sourceLocation": "document:gpu-prices-2026-10.microsoft-azure-h100-on-demand-asia",
+                "accessMethod": "upload",
+                "sourceUnit": "USD/gpu_hour",
+                "sourceSchemaVersion": "gpu-price-catalog/1",
+                "catalogSourceId": null
+              },
+              "capture": {
+                "id": "148f3b58-73cd-4ff2-9cb4-44b9890049e3",
+                "entityId": "b1e8fce2-895d-48e5-ab72-4593f86c4bd1",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "b1ab6229138581e747ac2f53e5e7b1392e4fad272098d31fec095d9d901a472c",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "public"
+                },
+                "sourceRevisionId": "ec407e9e-9b8f-4ddd-afb2-f342cee1672f",
+                "rightsRevisionId": "b79a4349-c70c-4b37-8948-4ef1697445e0",
+                "capture": {
+                  "mode": "stored",
+                  "sourceLocation": "document:gpu-prices-2026-10.microsoft-azure-h100-on-demand-asia",
+                  "storageLocation": "native:24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "bodyStored": true,
+                  "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+                  "capturedAt": "2026-10-07T00:00:00Z",
+                  "mimeType": "application/json",
+                  "encoding": "UTF-8",
+                  "byteLength": 56129
+                },
+                "storage": {
+                  "kind": "native"
+                }
+              },
+              "rights": {
+                "id": "b79a4349-c70c-4b37-8948-4ef1697445e0",
+                "entityId": "d77e7760-5178-4b21-a019-53f343a4200d",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "ec32436d48ddbcce53d7dd6ccd900289424b4c81542c91471028ceb3b6f25331",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "sourceKind": "official_price",
+                "sourceRevisionId": "ec407e9e-9b8f-4ddd-afb2-f342cee1672f",
+                "checkedAt": "2026-10-07T00:00:00Z",
+                "evidenceLocation": "document:synthetic-public-catalog-rights-test-only",
+                "permissions": {
+                  "read": "allowed",
+                  "store": "allowed",
+                  "process": "allowed",
+                  "internal_report": "allowed",
+                  "external_report": "unconfirmed",
+                  "redistribute": "unconfirmed"
+                },
+                "validFrom": null,
+                "validUntil": null,
+                "attribution": "Microsoft Azure; gpu-prices-2026-10; https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20armRegionName%20eq%20%27koreacentral%27%20and%20armSkuName%20eq%20%27Standard_ND96isr_H100_v5%27",
+                "restrictions": [
+                  "합성 로컬 시험의 권리 설정이며 공개 원문의 실제 이용권 확인이 아닙니다.",
+                  "기존 BundledEnterprisePublicEvidenceReader의 rights=unconfirmed는 그대로입니다."
+                ]
+              },
+              "applicability": {
+                "id": "03535f24-c736-483d-8a9f-b53ef0a57fbb",
+                "entityId": "e8897821-202b-4919-98fc-b074016416dd",
+                "revisionNo": 1,
+                "parentRevisionId": null,
+                "schemaVersion": 1,
+                "payloadHash": "fc45bc28f4008a0a2ed9c6efd4c8d3872b80b647ba516891d1768599ea3b19e4",
+                "createdAt": "2026-10-07T00:00:00Z",
+                "createdBy": "00000000-0000-4000-8000-000000000101",
+                "context": {
+                  "scope": "organization",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer"
+                },
+                "evidenceContext": {
+                  "scope": "public"
+                },
+                "evidenceRevisionId": "c52e8286-0f7b-45b8-bbb5-fb38f4cfa9c9",
+                "target": {
+                  "type": "business_service",
+                  "entityId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "revisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "status": "approximate",
+                "reviewedAs": "general_reference",
+                "differences": [
+                  "46720 GPU-hours는 실제 고객 사용량이 아닌 합성 시나리오 입력입니다.",
+                  "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
+                  "현재 fixture의 업무 기간과 원문 가격 기준일은 같다고 단언하지 않습니다."
+                ],
+                "reason": "합성 조직 업무에서 고정 공개 요금을 참고하는 로컬 시험입니다.",
+                "reviewerId": "00000000-0000-4000-8000-000000000101",
+                "reviewedAt": "2026-10-07T00:00:00Z"
+              }
+            },
+            "rawBytesHash": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+            "byteLength": 56129
+          }
+        ],
+        "hash": "8e9c9345f2bcaa67cf18dfc4fb343c9c7d5d93b3092c75348b4ef2e67bb96dde"
+      },
+      "evaluationRunId": "9dd901a3-e0e5-805c-8e29-d8f960a7fb7d",
+      "resultHash": "8564ab1c4435eac1d6e37ed11391ee25f788e9e20dae09a37ad91046a383bc92",
+      "inputManifestHash": "6b2d7c1bfc0f7cb02e25e476c5625b8ff201581da029dcb664c90806efeb3757",
+      "manifestHashRecomputed": "6b2d7c1bfc0f7cb02e25e476c5625b8ff201581da029dcb664c90806efeb3757",
+      "providerCriteria": "P01/P03/P06 remain PARTIAL; no new provider offering/assessment/price/approval model"
+    },
+    {
+      "name": "original opaque public catalog + unregistered manual applicability",
+      "status": "FAIL",
+      "reference": {
+        "scope": "public",
+        "dataType": "official_price",
+        "revisionId": "gpu-prices-2026-10",
+        "applicabilityRevisionId": "manual-fixed-catalog-reference"
+      },
+      "inputFormat": "syntax allowed",
+      "idEncoding": {
+        "revisionId": "non_uuid_public_string",
+        "applicabilityRevisionId": "non_uuid_public_string"
+      },
+      "semantics": "unregistered source/applicability identifier; not a valid canonical binding",
+      "expected": {
+        "statuses": [
+          404,
+          422
+        ],
+        "codes": [
+          "NOT_FOUND",
+          "VALIDATION_FAILED"
+        ]
+      },
+      "actual": {
+        "status": 500,
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.",
+          "retryable": false,
+          "requestId": "project-http-7"
+        },
+        "sanitizedRouteLogs": [
+          {
+            "requestId": "project-http-7",
+            "method": "POST",
+            "route": "/api/organizations/:organizationId/enterprise/decision-cases",
+            "status": 500,
+            "durationMs": 0,
+            "errorCode": "INTERNAL_ERROR",
+            "errorName": "DrizzleQueryError",
+            "actorId": "00000000-0000-4000-8000-000000000101",
+            "dbCode": "22P02"
+          }
+        ],
+        "sqlstates": [
+          "22P02"
+        ]
+      },
+      "businessAndAuditHashBefore": "541b2aca3ae01537b03342a9955487f2f29e11417e28f00afca166af63a61471",
+      "businessAndAuditHashAfter": "541b2aca3ae01537b03342a9955487f2f29e11417e28f00afca166af63a61471",
+      "unchangedBusinessAndAudit": true
+    },
+    {
+      "name": "canonical public evidence + unregistered manual applicability",
+      "status": "FAIL",
+      "reference": {
+        "scope": "public",
+        "dataType": "official_price",
+        "revisionId": "c4342a33-4239-4d93-953f-7016e0cffda1",
+        "applicabilityRevisionId": "manual-fixed-catalog-reference"
+      },
+      "inputFormat": "syntax allowed",
+      "idEncoding": {
+        "revisionId": "uuid",
+        "applicabilityRevisionId": "non_uuid_public_string"
+      },
+      "semantics": "unregistered source/applicability identifier; not a valid canonical binding",
+      "expected": {
+        "statuses": [
+          404,
+          422
+        ],
+        "codes": [
+          "NOT_FOUND",
+          "VALIDATION_FAILED"
+        ]
+      },
+      "actual": {
+        "status": 500,
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.",
+          "retryable": false,
+          "requestId": "project-http-8"
+        },
+        "sanitizedRouteLogs": [
+          {
+            "requestId": "project-http-8",
+            "method": "POST",
+            "route": "/api/organizations/:organizationId/enterprise/decision-cases",
+            "status": 500,
+            "durationMs": 0,
+            "errorCode": "INTERNAL_ERROR",
+            "errorName": "DrizzleQueryError",
+            "actorId": "00000000-0000-4000-8000-000000000101",
+            "dbCode": "22P02"
+          }
+        ],
+        "sqlstates": [
+          "22P02"
+        ]
+      },
+      "businessAndAuditHashBefore": "541b2aca3ae01537b03342a9955487f2f29e11417e28f00afca166af63a61471",
+      "businessAndAuditHashAfter": "541b2aca3ae01537b03342a9955487f2f29e11417e28f00afca166af63a61471",
+      "unchangedBusinessAndAudit": true
+    },
+    {
+      "name": "unknown public source text + registered applicability UUID",
+      "status": "PASS",
+      "reference": {
+        "scope": "public",
+        "dataType": "official_price",
+        "revisionId": "gpu-prices-not-registered",
+        "applicabilityRevisionId": "74fc14d2-b0f6-472e-878f-4dec78ef1a1b"
+      },
+      "inputFormat": "syntax allowed",
+      "idEncoding": {
+        "revisionId": "non_uuid_public_string",
+        "applicabilityRevisionId": "uuid"
+      },
+      "semantics": "unregistered source/applicability identifier; not a valid canonical binding",
+      "expected": {
+        "statuses": [
+          404
+        ],
+        "codes": [
+          "NOT_FOUND"
+        ]
+      },
+      "actual": {
+        "status": 404,
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+          "retryable": false,
+          "requestId": "project-http-9"
+        },
+        "sanitizedRouteLogs": [
+          {
+            "requestId": "project-http-9",
+            "method": "POST",
+            "route": "/api/organizations/:organizationId/enterprise/decision-cases",
+            "status": 404,
+            "durationMs": 0,
+            "errorCode": "NOT_FOUND",
+            "actorId": "00000000-0000-4000-8000-000000000101"
+          }
+        ],
+        "sqlstates": []
+      },
+      "businessAndAuditHashBefore": "541b2aca3ae01537b03342a9955487f2f29e11417e28f00afca166af63a61471",
+      "businessAndAuditHashAfter": "541b2aca3ae01537b03342a9955487f2f29e11417e28f00afca166af63a61471",
+      "unchangedBusinessAndAudit": true
+    },
+    {
+      "name": "invalid public applicability syntax",
+      "status": "PASS",
+      "reference": {
+        "scope": "public",
+        "dataType": "official_price",
+        "revisionId": "c4342a33-4239-4d93-953f-7016e0cffda1",
+        "applicabilityRevisionId": "manual fixed catalog reference"
+      },
+      "inputFormat": "syntax rejected",
+      "idEncoding": {
+        "revisionId": "uuid",
+        "applicabilityRevisionId": "non_uuid_public_string"
+      },
+      "semantics": "unregistered source/applicability identifier; not a valid canonical binding",
+      "expected": {
+        "statuses": [
+          422
+        ],
+        "codes": [
+          "VALIDATION_FAILED"
+        ]
+      },
+      "actual": {
+        "status": 422,
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "message": "입력 항목을 확인한다.",
+          "retryable": false,
+          "requestId": "project-http-10",
+          "fieldErrors": [
+            {
+              "path": "candidates.0.evidence.0.applicabilityRevisionId",
+              "code": "invalid_format",
+              "message": "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/"
+            }
+          ]
+        },
+        "sanitizedRouteLogs": [
+          {
+            "requestId": "project-http-10",
+            "method": "POST",
+            "route": "/api/organizations/:organizationId/enterprise/decision-cases",
+            "status": 422,
+            "durationMs": 0,
+            "errorCode": "VALIDATION_FAILED",
+            "actorId": "00000000-0000-4000-8000-000000000101"
+          }
+        ],
+        "sqlstates": []
+      },
+      "businessAndAuditHashBefore": "541b2aca3ae01537b03342a9955487f2f29e11417e28f00afca166af63a61471",
+      "businessAndAuditHashAfter": "541b2aca3ae01537b03342a9955487f2f29e11417e28f00afca166af63a61471",
+      "unchangedBusinessAndAudit": true
+    }
+  ],
+  "httpResponses": [
+    {
+      "route": "casesCreate",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+      "method": "POST",
+      "idempotencyKey": "7046061d-37dd-4ca6-a92d-bf230a4e85e0",
+      "status": 201,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "project-http-1"
+      },
+      "body": {
+        "decisionCase": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "customer",
+          "id": "7768ffe7-4a72-8a29-8896-2abd4d08ec2b",
+          "currentRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+          "generation": 1,
+          "createdAt": "2026-10-07T00:00:00.000Z",
+          "updatedAt": "2026-10-07T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "archivedAt": null
+        },
+        "revision": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "customer",
+          "name": "합성 공급 상품 비교",
+          "purpose": "P01~P06 고정 공개자료와 합성 입력의 독립 검증",
+          "decisionType": "provider",
+          "ownerRole": "합성 검토 책임자",
+          "targets": [
+            {
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "customer",
+              "type": "service",
+              "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+              "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+            }
+          ],
+          "period": {
+            "start": "2026-10-01T00:00:00Z",
+            "end": "2027-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "currency": "USD",
+          "costBasis": "period_cost",
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costBoundaryRevisionId": null,
+          "deadline": null,
+          "reviewPolicyRevisionId": null,
+          "constraints": [],
+          "id": "12fb0b41-7951-8e54-808c-66c03259b649",
+          "entityId": "7768ffe7-4a72-8a29-8896-2abd4d08ec2b",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "35f262fa07ec1a8efd6ca7de5b1e6556803e940f6d3df81a8917391297ea6e32",
+          "createdAt": "2026-10-07T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "state": "reviewing",
+          "baselineAlternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+          "alternativeRevisionIds": [
+            "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+            "4fbdde57-2001-833d-8cec-edc628e3e45e",
+            "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47"
+          ]
+        },
+        "alternatives": [
+          {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "customer",
+            "id": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+            "entityId": "1040e5f8-8934-88f1-8b3b-f47a045f2cbe",
+            "revisionNo": 1,
+            "parentRevisionId": null,
+            "schemaVersion": 1,
+            "payloadHash": "9f7a6f9572b8b4f1c7a4c8e71ef4eb265e7896c726c9b216f6839cb0fea24a3f",
+            "createdAt": "2026-10-07T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+            "name": "AWS p5.48xlarge (us-east-1)",
+            "changeType": "managed",
+            "period": {
+              "start": "2026-10-01T00:00:00Z",
+              "end": "2027-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "currency": "USD",
+            "outcomeDefinitionRevisionId": null,
+            "requirementRevisionId": null,
+            "costCoverage": "direct_only",
+            "missingCostFields": [
+              "supportScope",
+              "operatingCost"
+            ],
+            "qualityRatio": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED"
+            },
+            "components": [
+              {
+                "id": "849156fc-7b04-86a0-8e72-98087c293145",
+                "target": {
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer",
+                  "type": "service",
+                  "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "execution": null,
+                "period": {
+                  "start": "2026-10-01T00:00:00Z",
+                  "end": "2027-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "humanMinutes": null,
+                "appliedEffectRefs": [],
+                "costLines": [
+                  {
+                    "id": "4ff52e4f-6abc-837d-81f6-70ec25f56fa6",
+                    "economicEventId": "fef7aece-6e8b-8827-85d8-593fc10b3390",
+                    "sourceLineKey": "aws-h100-on-demand",
+                    "recognitionBasis": "period_cost",
+                    "period": {
+                      "start": "2026-10-01T00:00:00Z",
+                      "end": "2027-10-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "inclusion": "included",
+                    "exclusionReason": null,
+                    "includedInEconomicEventId": null,
+                    "cost": {
+                      "status": "calculated",
+                      "value": {
+                        "amount": "321433.6",
+                        "currency": "USD"
+                      }
+                    },
+                    "provenance": {
+                      "sourceKind": "user_assumption",
+                      "syntheticDependency": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              },
+              {
+                "field": "providerId",
+                "statement": "AWS"
+              },
+              {
+                "field": "region",
+                "statement": "us-east-1"
+              },
+              {
+                "field": "sku",
+                "statement": "p5.48xlarge (us-east-1)"
+              },
+              {
+                "field": "publicPriceEntryId",
+                "statement": "aws-h100-on-demand"
+              },
+              {
+                "field": "gpuHours",
+                "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+              },
+              {
+                "field": "publicPriceCatalogId",
+                "statement": "gpu-prices-2026-10"
+              }
+            ],
+            "evidence": [
+              {
+                "scope": "public",
+                "dataType": "official_price",
+                "revisionId": "c4342a33-4239-4d93-953f-7016e0cffda1",
+                "applicabilityRevisionId": "74fc14d2-b0f6-472e-878f-4dec78ef1a1b"
+              }
+            ],
+            "syntheticDependency": false
+          },
+          {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "customer",
+            "id": "4fbdde57-2001-833d-8cec-edc628e3e45e",
+            "entityId": "7c588ab5-9902-8597-8f55-4d77e394d544",
+            "revisionNo": 1,
+            "parentRevisionId": null,
+            "schemaVersion": 1,
+            "payloadHash": "b8982e8411a47bb02e2c09260e892cc857976b376cee99e902b0030fccc1dcac",
+            "createdAt": "2026-10-07T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+            "name": "AWS p5.48xlarge (ap-northeast-1)",
+            "changeType": "managed",
+            "period": {
+              "start": "2026-10-01T00:00:00Z",
+              "end": "2027-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "currency": "USD",
+            "outcomeDefinitionRevisionId": null,
+            "requirementRevisionId": null,
+            "costCoverage": "direct_only",
+            "missingCostFields": [
+              "supportScope",
+              "operatingCost"
+            ],
+            "qualityRatio": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED"
+            },
+            "components": [
+              {
+                "id": "08acbb02-ddc2-8578-83ff-8517deb03486",
+                "target": {
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer",
+                  "type": "service",
+                  "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "execution": null,
+                "period": {
+                  "start": "2026-10-01T00:00:00Z",
+                  "end": "2027-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "humanMinutes": null,
+                "appliedEffectRefs": [],
+                "costLines": [
+                  {
+                    "id": "6dd24290-3677-80dc-8602-10d330f6458d",
+                    "economicEventId": "b009ecc2-9b8d-84fd-8d3c-f5472c6f1948",
+                    "sourceLineKey": "aws-h100-on-demand-asia",
+                    "recognitionBasis": "period_cost",
+                    "period": {
+                      "start": "2026-10-01T00:00:00Z",
+                      "end": "2027-10-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "inclusion": "included",
+                    "exclusionReason": null,
+                    "includedInEconomicEventId": null,
+                    "cost": {
+                      "status": "calculated",
+                      "value": {
+                        "amount": "401792",
+                        "currency": "USD"
+                      }
+                    },
+                    "provenance": {
+                      "sourceKind": "user_assumption",
+                      "syntheticDependency": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              },
+              {
+                "field": "providerId",
+                "statement": "AWS"
+              },
+              {
+                "field": "region",
+                "statement": "ap-northeast-1"
+              },
+              {
+                "field": "sku",
+                "statement": "p5.48xlarge (ap-northeast-1)"
+              },
+              {
+                "field": "publicPriceEntryId",
+                "statement": "aws-h100-on-demand-asia"
+              },
+              {
+                "field": "gpuHours",
+                "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+              },
+              {
+                "field": "publicPriceCatalogId",
+                "statement": "gpu-prices-2026-10"
+              }
+            ],
+            "evidence": [
+              {
+                "scope": "public",
+                "dataType": "official_price",
+                "revisionId": "6e0575e5-2c0d-42dd-8d09-9499b9a298b6",
+                "applicabilityRevisionId": "934d399b-82c0-40f6-8394-8a0503079b71"
+              }
+            ],
+            "syntheticDependency": false
+          },
+          {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "customer",
+            "id": "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47",
+            "entityId": "e01269e5-116e-83b1-85b9-76675a5fee8b",
+            "revisionNo": 1,
+            "parentRevisionId": null,
+            "schemaVersion": 1,
+            "payloadHash": "2c393df465980ac9ab9f386f077792fa559f10222a8e3d0083e171e793a7dcd2",
+            "createdAt": "2026-10-07T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+            "name": "Microsoft Azure Standard_ND96isr_H100_v5 (koreacentral)",
+            "changeType": "managed",
+            "period": {
+              "start": "2026-10-01T00:00:00Z",
+              "end": "2027-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "currency": "USD",
+            "outcomeDefinitionRevisionId": null,
+            "requirementRevisionId": null,
+            "costCoverage": "direct_only",
+            "missingCostFields": [
+              "supportScope",
+              "operatingCost"
+            ],
+            "qualityRatio": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED"
+            },
+            "components": [
+              {
+                "id": "050d7b17-b927-813a-8e35-2beea02af2e3",
+                "target": {
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer",
+                  "type": "service",
+                  "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "execution": null,
+                "period": {
+                  "start": "2026-10-01T00:00:00Z",
+                  "end": "2027-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "humanMinutes": null,
+                "appliedEffectRefs": [],
+                "costLines": [
+                  {
+                    "id": "b6e178a4-2846-844c-8069-9334d85e49b8",
+                    "economicEventId": "0f188ff9-52ad-833e-89c6-62205d686557",
+                    "sourceLineKey": "microsoft-azure-h100-on-demand-asia",
+                    "recognitionBasis": "period_cost",
+                    "period": {
+                      "start": "2026-10-01T00:00:00Z",
+                      "end": "2027-10-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "inclusion": "included",
+                    "exclusionReason": null,
+                    "includedInEconomicEventId": null,
+                    "cost": {
+                      "status": "calculated",
+                      "value": {
+                        "amount": "775154.88",
+                        "currency": "USD"
+                      }
+                    },
+                    "provenance": {
+                      "sourceKind": "user_assumption",
+                      "syntheticDependency": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              },
+              {
+                "field": "providerId",
+                "statement": "Microsoft Azure"
+              },
+              {
+                "field": "region",
+                "statement": "koreacentral"
+              },
+              {
+                "field": "sku",
+                "statement": "Standard_ND96isr_H100_v5 (koreacentral)"
+              },
+              {
+                "field": "publicPriceEntryId",
+                "statement": "microsoft-azure-h100-on-demand-asia"
+              },
+              {
+                "field": "gpuHours",
+                "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+              },
+              {
+                "field": "publicPriceCatalogId",
+                "statement": "gpu-prices-2026-10"
+              }
+            ],
+            "evidence": [
+              {
+                "scope": "public",
+                "dataType": "official_price",
+                "revisionId": "c52e8286-0f7b-45b8-bbb5-fb38f4cfa9c9",
+                "applicabilityRevisionId": "03535f24-c736-483d-8a9f-b53ef0a57fbb"
+              }
+            ],
+            "syntheticDependency": false
+          }
+        ],
+        "currentDecisionRecordId": null,
+        "readiness": {
+          "scope": "baseline_selection",
+          "draftDisposition": "preserve",
+          "status": "ready",
+          "reasonCode": null,
+          "baselineAlternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+          "nextInput": null,
+          "fixedEvaluation": {
+            "status": "baseline_ready",
+            "reasonCode": null
+          }
+        }
+      }
+    },
+    {
+      "route": "casesCreate",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+      "method": "POST",
+      "idempotencyKey": "7046061d-37dd-4ca6-a92d-bf230a4e85e0",
+      "status": 201,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "project-http-2"
+      },
+      "body": {
+        "revision": {
+          "id": "12fb0b41-7951-8e54-808c-66c03259b649",
+          "name": "합성 공급 상품 비교",
+          "state": "reviewing",
+          "period": {
+            "end": "2027-10-01T00:00:00Z",
+            "start": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "purpose": "P01~P06 고정 공개자료와 합성 입력의 독립 검증",
+          "targets": [
+            {
+              "type": "service",
+              "dataMode": "customer",
+              "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+            }
+          ],
+          "currency": "USD",
+          "dataMode": "customer",
+          "deadline": null,
+          "entityId": "7768ffe7-4a72-8a29-8896-2abd4d08ec2b",
+          "costBasis": "period_cost",
+          "createdAt": "2026-10-07T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "ownerRole": "합성 검토 책임자",
+          "revisionNo": 1,
+          "constraints": [],
+          "payloadHash": "35f262fa07ec1a8efd6ca7de5b1e6556803e940f6d3df81a8917391297ea6e32",
+          "decisionType": "provider",
+          "schemaVersion": 1,
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "parentRevisionId": null,
+          "requirementRevisionId": null,
+          "alternativeRevisionIds": [
+            "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+            "4fbdde57-2001-833d-8cec-edc628e3e45e",
+            "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47"
+          ],
+          "costBoundaryRevisionId": null,
+          "reviewPolicyRevisionId": null,
+          "outcomeDefinitionRevisionId": null,
+          "baselineAlternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f"
+        },
+        "readiness": {
+          "scope": "baseline_selection",
+          "status": "ready",
+          "nextInput": null,
+          "reasonCode": null,
+          "fixedEvaluation": {
+            "status": "baseline_ready",
+            "reasonCode": null
+          },
+          "draftDisposition": "preserve",
+          "baselineAlternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f"
+        },
+        "alternatives": [
+          {
+            "id": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+            "name": "AWS p5.48xlarge (us-east-1)",
+            "period": {
+              "end": "2027-10-01T00:00:00Z",
+              "start": "2026-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED"
+            },
+            "currency": "USD",
+            "dataMode": "customer",
+            "entityId": "1040e5f8-8934-88f1-8b3b-f47a045f2cbe",
+            "evidence": [
+              {
+                "scope": "public",
+                "dataType": "official_price",
+                "revisionId": "c4342a33-4239-4d93-953f-7016e0cffda1",
+                "applicabilityRevisionId": "74fc14d2-b0f6-472e-878f-4dec78ef1a1b"
+              }
+            ],
+            "createdAt": "2026-10-07T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "changeType": "managed",
+            "components": [
+              {
+                "id": "849156fc-7b04-86a0-8e72-98087c293145",
+                "period": {
+                  "end": "2027-10-01T00:00:00Z",
+                  "start": "2026-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "target": {
+                  "type": "service",
+                  "dataMode": "customer",
+                  "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "costLines": [
+                  {
+                    "id": "4ff52e4f-6abc-837d-81f6-70ec25f56fa6",
+                    "cost": {
+                      "value": {
+                        "amount": "321433.6",
+                        "currency": "USD"
+                      },
+                      "status": "calculated"
+                    },
+                    "period": {
+                      "end": "2027-10-01T00:00:00Z",
+                      "start": "2026-10-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "inclusion": "included",
+                    "provenance": {
+                      "sourceKind": "user_assumption",
+                      "syntheticDependency": false
+                    },
+                    "sourceLineKey": "aws-h100-on-demand",
+                    "economicEventId": "fef7aece-6e8b-8827-85d8-593fc10b3390",
+                    "exclusionReason": null,
+                    "recognitionBasis": "period_cost",
+                    "includedInEconomicEventId": null
+                  }
+                ],
+                "execution": null,
+                "humanMinutes": null,
+                "appliedEffectRefs": []
+              }
+            ],
+            "revisionNo": 1,
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              },
+              {
+                "field": "providerId",
+                "statement": "AWS"
+              },
+              {
+                "field": "region",
+                "statement": "us-east-1"
+              },
+              {
+                "field": "sku",
+                "statement": "p5.48xlarge (us-east-1)"
+              },
+              {
+                "field": "publicPriceEntryId",
+                "statement": "aws-h100-on-demand"
+              },
+              {
+                "field": "gpuHours",
+                "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+              },
+              {
+                "field": "publicPriceCatalogId",
+                "statement": "gpu-prices-2026-10"
+              }
+            ],
+            "payloadHash": "9f7a6f9572b8b4f1c7a4c8e71ef4eb265e7896c726c9b216f6839cb0fea24a3f",
+            "costCoverage": "direct_only",
+            "qualityRatio": null,
+            "schemaVersion": 1,
+            "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "parentRevisionId": null,
+            "missingCostFields": [
+              "supportScope",
+              "operatingCost"
+            ],
+            "syntheticDependency": false,
+            "requirementRevisionId": null,
+            "outcomeDefinitionRevisionId": null
+          },
+          {
+            "id": "4fbdde57-2001-833d-8cec-edc628e3e45e",
+            "name": "AWS p5.48xlarge (ap-northeast-1)",
+            "period": {
+              "end": "2027-10-01T00:00:00Z",
+              "start": "2026-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED"
+            },
+            "currency": "USD",
+            "dataMode": "customer",
+            "entityId": "7c588ab5-9902-8597-8f55-4d77e394d544",
+            "evidence": [
+              {
+                "scope": "public",
+                "dataType": "official_price",
+                "revisionId": "6e0575e5-2c0d-42dd-8d09-9499b9a298b6",
+                "applicabilityRevisionId": "934d399b-82c0-40f6-8394-8a0503079b71"
+              }
+            ],
+            "createdAt": "2026-10-07T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "changeType": "managed",
+            "components": [
+              {
+                "id": "08acbb02-ddc2-8578-83ff-8517deb03486",
+                "period": {
+                  "end": "2027-10-01T00:00:00Z",
+                  "start": "2026-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "target": {
+                  "type": "service",
+                  "dataMode": "customer",
+                  "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "costLines": [
+                  {
+                    "id": "6dd24290-3677-80dc-8602-10d330f6458d",
+                    "cost": {
+                      "value": {
+                        "amount": "401792",
+                        "currency": "USD"
+                      },
+                      "status": "calculated"
+                    },
+                    "period": {
+                      "end": "2027-10-01T00:00:00Z",
+                      "start": "2026-10-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "inclusion": "included",
+                    "provenance": {
+                      "sourceKind": "user_assumption",
+                      "syntheticDependency": false
+                    },
+                    "sourceLineKey": "aws-h100-on-demand-asia",
+                    "economicEventId": "b009ecc2-9b8d-84fd-8d3c-f5472c6f1948",
+                    "exclusionReason": null,
+                    "recognitionBasis": "period_cost",
+                    "includedInEconomicEventId": null
+                  }
+                ],
+                "execution": null,
+                "humanMinutes": null,
+                "appliedEffectRefs": []
+              }
+            ],
+            "revisionNo": 1,
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              },
+              {
+                "field": "providerId",
+                "statement": "AWS"
+              },
+              {
+                "field": "region",
+                "statement": "ap-northeast-1"
+              },
+              {
+                "field": "sku",
+                "statement": "p5.48xlarge (ap-northeast-1)"
+              },
+              {
+                "field": "publicPriceEntryId",
+                "statement": "aws-h100-on-demand-asia"
+              },
+              {
+                "field": "gpuHours",
+                "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+              },
+              {
+                "field": "publicPriceCatalogId",
+                "statement": "gpu-prices-2026-10"
+              }
+            ],
+            "payloadHash": "b8982e8411a47bb02e2c09260e892cc857976b376cee99e902b0030fccc1dcac",
+            "costCoverage": "direct_only",
+            "qualityRatio": null,
+            "schemaVersion": 1,
+            "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "parentRevisionId": null,
+            "missingCostFields": [
+              "supportScope",
+              "operatingCost"
+            ],
+            "syntheticDependency": false,
+            "requirementRevisionId": null,
+            "outcomeDefinitionRevisionId": null
+          },
+          {
+            "id": "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47",
+            "name": "Microsoft Azure Standard_ND96isr_H100_v5 (koreacentral)",
+            "period": {
+              "end": "2027-10-01T00:00:00Z",
+              "start": "2026-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED"
+            },
+            "currency": "USD",
+            "dataMode": "customer",
+            "entityId": "e01269e5-116e-83b1-85b9-76675a5fee8b",
+            "evidence": [
+              {
+                "scope": "public",
+                "dataType": "official_price",
+                "revisionId": "c52e8286-0f7b-45b8-bbb5-fb38f4cfa9c9",
+                "applicabilityRevisionId": "03535f24-c736-483d-8a9f-b53ef0a57fbb"
+              }
+            ],
+            "createdAt": "2026-10-07T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "changeType": "managed",
+            "components": [
+              {
+                "id": "050d7b17-b927-813a-8e35-2beea02af2e3",
+                "period": {
+                  "end": "2027-10-01T00:00:00Z",
+                  "start": "2026-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "target": {
+                  "type": "service",
+                  "dataMode": "customer",
+                  "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "costLines": [
+                  {
+                    "id": "b6e178a4-2846-844c-8069-9334d85e49b8",
+                    "cost": {
+                      "value": {
+                        "amount": "775154.88",
+                        "currency": "USD"
+                      },
+                      "status": "calculated"
+                    },
+                    "period": {
+                      "end": "2027-10-01T00:00:00Z",
+                      "start": "2026-10-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "inclusion": "included",
+                    "provenance": {
+                      "sourceKind": "user_assumption",
+                      "syntheticDependency": false
+                    },
+                    "sourceLineKey": "microsoft-azure-h100-on-demand-asia",
+                    "economicEventId": "0f188ff9-52ad-833e-89c6-62205d686557",
+                    "exclusionReason": null,
+                    "recognitionBasis": "period_cost",
+                    "includedInEconomicEventId": null
+                  }
+                ],
+                "execution": null,
+                "humanMinutes": null,
+                "appliedEffectRefs": []
+              }
+            ],
+            "revisionNo": 1,
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              },
+              {
+                "field": "providerId",
+                "statement": "Microsoft Azure"
+              },
+              {
+                "field": "region",
+                "statement": "koreacentral"
+              },
+              {
+                "field": "sku",
+                "statement": "Standard_ND96isr_H100_v5 (koreacentral)"
+              },
+              {
+                "field": "publicPriceEntryId",
+                "statement": "microsoft-azure-h100-on-demand-asia"
+              },
+              {
+                "field": "gpuHours",
+                "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+              },
+              {
+                "field": "publicPriceCatalogId",
+                "statement": "gpu-prices-2026-10"
+              }
+            ],
+            "payloadHash": "2c393df465980ac9ab9f386f077792fa559f10222a8e3d0083e171e793a7dcd2",
+            "costCoverage": "direct_only",
+            "qualityRatio": null,
+            "schemaVersion": 1,
+            "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "parentRevisionId": null,
+            "missingCostFields": [
+              "supportScope",
+              "operatingCost"
+            ],
+            "syntheticDependency": false,
+            "requirementRevisionId": null,
+            "outcomeDefinitionRevisionId": null
+          }
+        ],
+        "decisionCase": {
+          "id": "7768ffe7-4a72-8a29-8896-2abd4d08ec2b",
+          "dataMode": "customer",
+          "createdAt": "2026-10-07T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "updatedAt": "2026-10-07T00:00:00.000Z",
+          "archivedAt": null,
+          "generation": 1,
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "currentRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649"
+        },
+        "currentDecisionRecordId": null
+      }
+    },
+    {
+      "route": "caseRead",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/7768ffe7-4a72-8a29-8896-2abd4d08ec2b?dataMode=customer",
+      "method": "GET",
+      "idempotencyKey": null,
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "project-http-3"
+      },
+      "body": {
+        "decisionCase": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "customer",
+          "id": "7768ffe7-4a72-8a29-8896-2abd4d08ec2b",
+          "currentRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+          "generation": 1,
+          "createdAt": "2026-10-07T00:00:00.000Z",
+          "updatedAt": "2026-10-07T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "archivedAt": null
+        },
+        "revision": {
+          "id": "12fb0b41-7951-8e54-808c-66c03259b649",
+          "entityId": "7768ffe7-4a72-8a29-8896-2abd4d08ec2b",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "35f262fa07ec1a8efd6ca7de5b1e6556803e940f6d3df81a8917391297ea6e32",
+          "createdAt": "2026-10-07T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "customer",
+          "name": "합성 공급 상품 비교",
+          "purpose": "P01~P06 고정 공개자료와 합성 입력의 독립 검증",
+          "decisionType": "provider",
+          "ownerRole": "합성 검토 책임자",
+          "state": "reviewing",
+          "targets": [
+            {
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "customer",
+              "type": "service",
+              "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+              "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+            }
+          ],
+          "baselineAlternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+          "alternativeRevisionIds": [
+            "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+            "4fbdde57-2001-833d-8cec-edc628e3e45e",
+            "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47"
+          ],
+          "period": {
+            "start": "2026-10-01T00:00:00Z",
+            "end": "2027-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "currency": "USD",
+          "costBasis": "period_cost",
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costBoundaryRevisionId": null,
+          "deadline": null,
+          "reviewPolicyRevisionId": null,
+          "constraints": []
+        },
+        "alternatives": [
+          {
+            "id": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+            "entityId": "1040e5f8-8934-88f1-8b3b-f47a045f2cbe",
+            "revisionNo": 1,
+            "parentRevisionId": null,
+            "schemaVersion": 1,
+            "payloadHash": "9f7a6f9572b8b4f1c7a4c8e71ef4eb265e7896c726c9b216f6839cb0fea24a3f",
+            "createdAt": "2026-10-07T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "customer",
+            "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+            "name": "AWS p5.48xlarge (us-east-1)",
+            "changeType": "managed",
+            "period": {
+              "start": "2026-10-01T00:00:00Z",
+              "end": "2027-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "currency": "USD",
+            "outcomeDefinitionRevisionId": null,
+            "requirementRevisionId": null,
+            "costCoverage": "direct_only",
+            "missingCostFields": [
+              "supportScope",
+              "operatingCost"
+            ],
+            "qualityRatio": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED"
+            },
+            "components": [
+              {
+                "id": "849156fc-7b04-86a0-8e72-98087c293145",
+                "target": {
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer",
+                  "type": "service",
+                  "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "execution": null,
+                "period": {
+                  "start": "2026-10-01T00:00:00Z",
+                  "end": "2027-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "humanMinutes": null,
+                "appliedEffectRefs": [],
+                "costLines": [
+                  {
+                    "id": "4ff52e4f-6abc-837d-81f6-70ec25f56fa6",
+                    "economicEventId": "fef7aece-6e8b-8827-85d8-593fc10b3390",
+                    "sourceLineKey": "aws-h100-on-demand",
+                    "recognitionBasis": "period_cost",
+                    "period": {
+                      "start": "2026-10-01T00:00:00Z",
+                      "end": "2027-10-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "inclusion": "included",
+                    "exclusionReason": null,
+                    "includedInEconomicEventId": null,
+                    "cost": {
+                      "status": "calculated",
+                      "value": {
+                        "amount": "321433.6",
+                        "currency": "USD"
+                      }
+                    },
+                    "provenance": {
+                      "sourceKind": "user_assumption",
+                      "syntheticDependency": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              },
+              {
+                "field": "providerId",
+                "statement": "AWS"
+              },
+              {
+                "field": "region",
+                "statement": "us-east-1"
+              },
+              {
+                "field": "sku",
+                "statement": "p5.48xlarge (us-east-1)"
+              },
+              {
+                "field": "publicPriceEntryId",
+                "statement": "aws-h100-on-demand"
+              },
+              {
+                "field": "gpuHours",
+                "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+              },
+              {
+                "field": "publicPriceCatalogId",
+                "statement": "gpu-prices-2026-10"
+              }
+            ],
+            "evidence": [
+              {
+                "scope": "public",
+                "dataType": "official_price",
+                "revisionId": "c4342a33-4239-4d93-953f-7016e0cffda1",
+                "applicabilityRevisionId": "74fc14d2-b0f6-472e-878f-4dec78ef1a1b"
+              }
+            ],
+            "syntheticDependency": false
+          },
+          {
+            "id": "4fbdde57-2001-833d-8cec-edc628e3e45e",
+            "entityId": "7c588ab5-9902-8597-8f55-4d77e394d544",
+            "revisionNo": 1,
+            "parentRevisionId": null,
+            "schemaVersion": 1,
+            "payloadHash": "b8982e8411a47bb02e2c09260e892cc857976b376cee99e902b0030fccc1dcac",
+            "createdAt": "2026-10-07T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "customer",
+            "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+            "name": "AWS p5.48xlarge (ap-northeast-1)",
+            "changeType": "managed",
+            "period": {
+              "start": "2026-10-01T00:00:00Z",
+              "end": "2027-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "currency": "USD",
+            "outcomeDefinitionRevisionId": null,
+            "requirementRevisionId": null,
+            "costCoverage": "direct_only",
+            "missingCostFields": [
+              "supportScope",
+              "operatingCost"
+            ],
+            "qualityRatio": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED"
+            },
+            "components": [
+              {
+                "id": "08acbb02-ddc2-8578-83ff-8517deb03486",
+                "target": {
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer",
+                  "type": "service",
+                  "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "execution": null,
+                "period": {
+                  "start": "2026-10-01T00:00:00Z",
+                  "end": "2027-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "humanMinutes": null,
+                "appliedEffectRefs": [],
+                "costLines": [
+                  {
+                    "id": "6dd24290-3677-80dc-8602-10d330f6458d",
+                    "economicEventId": "b009ecc2-9b8d-84fd-8d3c-f5472c6f1948",
+                    "sourceLineKey": "aws-h100-on-demand-asia",
+                    "recognitionBasis": "period_cost",
+                    "period": {
+                      "start": "2026-10-01T00:00:00Z",
+                      "end": "2027-10-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "inclusion": "included",
+                    "exclusionReason": null,
+                    "includedInEconomicEventId": null,
+                    "cost": {
+                      "status": "calculated",
+                      "value": {
+                        "amount": "401792",
+                        "currency": "USD"
+                      }
+                    },
+                    "provenance": {
+                      "sourceKind": "user_assumption",
+                      "syntheticDependency": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              },
+              {
+                "field": "providerId",
+                "statement": "AWS"
+              },
+              {
+                "field": "region",
+                "statement": "ap-northeast-1"
+              },
+              {
+                "field": "sku",
+                "statement": "p5.48xlarge (ap-northeast-1)"
+              },
+              {
+                "field": "publicPriceEntryId",
+                "statement": "aws-h100-on-demand-asia"
+              },
+              {
+                "field": "gpuHours",
+                "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+              },
+              {
+                "field": "publicPriceCatalogId",
+                "statement": "gpu-prices-2026-10"
+              }
+            ],
+            "evidence": [
+              {
+                "scope": "public",
+                "dataType": "official_price",
+                "revisionId": "6e0575e5-2c0d-42dd-8d09-9499b9a298b6",
+                "applicabilityRevisionId": "934d399b-82c0-40f6-8394-8a0503079b71"
+              }
+            ],
+            "syntheticDependency": false
+          },
+          {
+            "id": "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47",
+            "entityId": "e01269e5-116e-83b1-85b9-76675a5fee8b",
+            "revisionNo": 1,
+            "parentRevisionId": null,
+            "schemaVersion": 1,
+            "payloadHash": "2c393df465980ac9ab9f386f077792fa559f10222a8e3d0083e171e793a7dcd2",
+            "createdAt": "2026-10-07T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "customer",
+            "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+            "name": "Microsoft Azure Standard_ND96isr_H100_v5 (koreacentral)",
+            "changeType": "managed",
+            "period": {
+              "start": "2026-10-01T00:00:00Z",
+              "end": "2027-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "currency": "USD",
+            "outcomeDefinitionRevisionId": null,
+            "requirementRevisionId": null,
+            "costCoverage": "direct_only",
+            "missingCostFields": [
+              "supportScope",
+              "operatingCost"
+            ],
+            "qualityRatio": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "CUSTOMER_OUTCOME_UNCONFIRMED"
+            },
+            "components": [
+              {
+                "id": "050d7b17-b927-813a-8e35-2beea02af2e3",
+                "target": {
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "customer",
+                  "type": "service",
+                  "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                  "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                },
+                "execution": null,
+                "period": {
+                  "start": "2026-10-01T00:00:00Z",
+                  "end": "2027-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "humanMinutes": null,
+                "appliedEffectRefs": [],
+                "costLines": [
+                  {
+                    "id": "b6e178a4-2846-844c-8069-9334d85e49b8",
+                    "economicEventId": "0f188ff9-52ad-833e-89c6-62205d686557",
+                    "sourceLineKey": "microsoft-azure-h100-on-demand-asia",
+                    "recognitionBasis": "period_cost",
+                    "period": {
+                      "start": "2026-10-01T00:00:00Z",
+                      "end": "2027-10-01T00:00:00Z",
+                      "timeZone": "UTC"
+                    },
+                    "inclusion": "included",
+                    "exclusionReason": null,
+                    "includedInEconomicEventId": null,
+                    "cost": {
+                      "status": "calculated",
+                      "value": {
+                        "amount": "775154.88",
+                        "currency": "USD"
+                      }
+                    },
+                    "provenance": {
+                      "sourceKind": "user_assumption",
+                      "syntheticDependency": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              },
+              {
+                "field": "providerId",
+                "statement": "Microsoft Azure"
+              },
+              {
+                "field": "region",
+                "statement": "koreacentral"
+              },
+              {
+                "field": "sku",
+                "statement": "Standard_ND96isr_H100_v5 (koreacentral)"
+              },
+              {
+                "field": "publicPriceEntryId",
+                "statement": "microsoft-azure-h100-on-demand-asia"
+              },
+              {
+                "field": "gpuHours",
+                "statement": "46720 합성 GPU-hour; 고객 사용량 아님"
+              },
+              {
+                "field": "publicPriceCatalogId",
+                "statement": "gpu-prices-2026-10"
+              }
+            ],
+            "evidence": [
+              {
+                "scope": "public",
+                "dataType": "official_price",
+                "revisionId": "c52e8286-0f7b-45b8-bbb5-fb38f4cfa9c9",
+                "applicabilityRevisionId": "03535f24-c736-483d-8a9f-b53ef0a57fbb"
+              }
+            ],
+            "syntheticDependency": false
+          }
+        ],
+        "currentDecisionRecordId": null,
+        "readiness": {
+          "scope": "baseline_selection",
+          "draftDisposition": "preserve",
+          "status": "ready",
+          "reasonCode": null,
+          "baselineAlternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+          "nextInput": null,
+          "fixedEvaluation": {
+            "status": "baseline_ready",
+            "reasonCode": null
+          }
+        }
+      }
+    },
+    {
+      "route": "decisionPreview",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/7768ffe7-4a72-8a29-8896-2abd4d08ec2b/evaluations/preview",
+      "method": "POST",
+      "idempotencyKey": "edabdb38-6de4-4dfa-b7a2-f67941c826dc",
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "project-http-4"
+      },
+      "body": {
+        "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+        "previewFingerprint": "dfd4137bc7d29ef767c2775c1190e2a84848de6f4c80087e62d2c5e210745677",
+        "document": {
+          "format": "ai-cost-dashboard/decision-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-decision-1.0.0",
+          "fingerprint": "dfd4137bc7d29ef767c2775c1190e2a84848de6f4c80087e62d2c5e210745677",
+          "inputManifestHash": "6b2d7c1bfc0f7cb02e25e476c5625b8ff201581da029dcb664c90806efeb3757",
+          "resultHash": "8564ab1c4435eac1d6e37ed11391ee25f788e9e20dae09a37ad91046a383bc92",
+          "result": {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "customer",
+            "syntheticDependency": false,
+            "inputManifest": {
+              "engineVersion": "enterprise-decision-1.0.0",
+              "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+              "casePayloadHash": "35f262fa07ec1a8efd6ca7de5b1e6556803e940f6d3df81a8917391297ea6e32",
+              "baselineAlternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+              "alternativeRevisions": [
+                {
+                  "id": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+                  "payloadHash": "9f7a6f9572b8b4f1c7a4c8e71ef4eb265e7896c726c9b216f6839cb0fea24a3f",
+                  "components": [
+                    {
+                      "id": "849156fc-7b04-86a0-8e72-98087c293145",
+                      "target": {
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "dataMode": "customer",
+                        "type": "service",
+                        "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                        "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                      },
+                      "execution": null,
+                      "economicEventIds": [
+                        "fef7aece-6e8b-8827-85d8-593fc10b3390"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "4fbdde57-2001-833d-8cec-edc628e3e45e",
+                  "payloadHash": "b8982e8411a47bb02e2c09260e892cc857976b376cee99e902b0030fccc1dcac",
+                  "components": [
+                    {
+                      "id": "08acbb02-ddc2-8578-83ff-8517deb03486",
+                      "target": {
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "dataMode": "customer",
+                        "type": "service",
+                        "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                        "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                      },
+                      "execution": null,
+                      "economicEventIds": [
+                        "b009ecc2-9b8d-84fd-8d3c-f5472c6f1948"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47",
+                  "payloadHash": "2c393df465980ac9ab9f386f077792fa559f10222a8e3d0083e171e793a7dcd2",
+                  "components": [
+                    {
+                      "id": "050d7b17-b927-813a-8e35-2beea02af2e3",
+                      "target": {
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "dataMode": "customer",
+                        "type": "service",
+                        "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                        "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                      },
+                      "execution": null,
+                      "economicEventIds": [
+                        "0f188ff9-52ad-833e-89c6-62205d686557"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "outcomeDefinitionRevisionId": null,
+              "requirementRevisionId": null,
+              "costBoundaryRevisionId": null,
+              "reviewPolicyRevisionId": null
+            },
+            "alternativeResults": [
+              {
+                "alternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+                "costs": {
+                  "cash": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "cash"
+                    ]
+                  },
+                  "period_cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "321433.6",
+                      "currency": "USD"
+                    }
+                  },
+                  "commitment": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "commitment"
+                    ]
+                  },
+                  "incremental": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "incremental"
+                    ]
+                  },
+                  "avoidable": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "avoidable"
+                    ]
+                  }
+                },
+                "totalCost": {
+                  "status": "unknown",
+                  "reasonCode": "COST_FIELDS_MISSING",
+                  "missingFields": [
+                    "supportScope",
+                    "operatingCost"
+                  ],
+                  "knownPartial": {
+                    "amount": "321433.6",
+                    "currency": "USD"
+                  }
+                },
+                "totalCostScope": "direct_only",
+                "humanMinutes": null,
+                "knownPartialHumanMinutes": "0",
+                "unitCost": {
+                  "status": "unknown",
+                  "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                  "missingFields": [
+                    "outcome",
+                    "costBoundary"
+                  ]
+                },
+                "comparability": {
+                  "status": "unknown",
+                  "differences": [
+                    "PROVIDER_SUPPORT_SCOPE_UNCONFIRMED"
+                  ]
+                },
+                "completeness": {
+                  "status": "partial",
+                  "missingFields": [
+                    "humanMinutes",
+                    "operatingCost",
+                    "outcome",
+                    "supportScope"
+                  ]
+                },
+                "constraintResults": [],
+                "claimEligibility": {
+                  "directCostComparison": false,
+                  "fullTca": false,
+                  "realizedRoi": false
+                }
+              },
+              {
+                "alternativeRevisionId": "4fbdde57-2001-833d-8cec-edc628e3e45e",
+                "costs": {
+                  "cash": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "cash"
+                    ]
+                  },
+                  "period_cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "401792",
+                      "currency": "USD"
+                    }
+                  },
+                  "commitment": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "commitment"
+                    ]
+                  },
+                  "incremental": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "incremental"
+                    ]
+                  },
+                  "avoidable": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "avoidable"
+                    ]
+                  }
+                },
+                "totalCost": {
+                  "status": "unknown",
+                  "reasonCode": "COST_FIELDS_MISSING",
+                  "missingFields": [
+                    "supportScope",
+                    "operatingCost"
+                  ],
+                  "knownPartial": {
+                    "amount": "401792",
+                    "currency": "USD"
+                  }
+                },
+                "totalCostScope": "direct_only",
+                "humanMinutes": null,
+                "knownPartialHumanMinutes": "0",
+                "unitCost": {
+                  "status": "unknown",
+                  "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                  "missingFields": [
+                    "outcome",
+                    "costBoundary"
+                  ]
+                },
+                "comparability": {
+                  "status": "unknown",
+                  "differences": [
+                    "PROVIDER_SUPPORT_SCOPE_UNCONFIRMED"
+                  ]
+                },
+                "completeness": {
+                  "status": "partial",
+                  "missingFields": [
+                    "humanMinutes",
+                    "operatingCost",
+                    "outcome",
+                    "supportScope"
+                  ]
+                },
+                "constraintResults": [],
+                "claimEligibility": {
+                  "directCostComparison": false,
+                  "fullTca": false,
+                  "realizedRoi": false
+                }
+              },
+              {
+                "alternativeRevisionId": "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47",
+                "costs": {
+                  "cash": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "cash"
+                    ]
+                  },
+                  "period_cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "775154.88",
+                      "currency": "USD"
+                    }
+                  },
+                  "commitment": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "commitment"
+                    ]
+                  },
+                  "incremental": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "incremental"
+                    ]
+                  },
+                  "avoidable": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "avoidable"
+                    ]
+                  }
+                },
+                "totalCost": {
+                  "status": "unknown",
+                  "reasonCode": "COST_FIELDS_MISSING",
+                  "missingFields": [
+                    "supportScope",
+                    "operatingCost"
+                  ],
+                  "knownPartial": {
+                    "amount": "775154.88",
+                    "currency": "USD"
+                  }
+                },
+                "totalCostScope": "direct_only",
+                "humanMinutes": null,
+                "knownPartialHumanMinutes": "0",
+                "unitCost": {
+                  "status": "unknown",
+                  "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                  "missingFields": [
+                    "outcome",
+                    "costBoundary"
+                  ]
+                },
+                "comparability": {
+                  "status": "unknown",
+                  "differences": [
+                    "PROVIDER_SUPPORT_SCOPE_UNCONFIRMED"
+                  ]
+                },
+                "completeness": {
+                  "status": "partial",
+                  "missingFields": [
+                    "humanMinutes",
+                    "operatingCost",
+                    "outcome",
+                    "supportScope"
+                  ]
+                },
+                "constraintResults": [],
+                "claimEligibility": {
+                  "directCostComparison": false,
+                  "fullTca": false,
+                  "realizedRoi": false
+                }
+              }
+            ],
+            "completeness": "partial"
+          }
+        }
+      }
+    },
+    {
+      "route": "decisionFreeze",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/7768ffe7-4a72-8a29-8896-2abd4d08ec2b/evaluations",
+      "method": "POST",
+      "idempotencyKey": "9f29942b-bf6b-4884-8a5a-cc4e26273f3a",
+      "status": 201,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "project-http-5"
+      },
+      "body": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "customer",
+        "id": "9dd901a3-e0e5-805c-8e29-d8f960a7fb7d",
+        "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+        "document": {
+          "format": "ai-cost-dashboard/decision-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-decision-1.0.0",
+          "fingerprint": "dfd4137bc7d29ef767c2775c1190e2a84848de6f4c80087e62d2c5e210745677",
+          "inputManifestHash": "6b2d7c1bfc0f7cb02e25e476c5625b8ff201581da029dcb664c90806efeb3757",
+          "resultHash": "8564ab1c4435eac1d6e37ed11391ee25f788e9e20dae09a37ad91046a383bc92",
+          "result": {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "customer",
+            "syntheticDependency": false,
+            "inputManifest": {
+              "engineVersion": "enterprise-decision-1.0.0",
+              "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+              "casePayloadHash": "35f262fa07ec1a8efd6ca7de5b1e6556803e940f6d3df81a8917391297ea6e32",
+              "baselineAlternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+              "alternativeRevisions": [
+                {
+                  "id": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+                  "payloadHash": "9f7a6f9572b8b4f1c7a4c8e71ef4eb265e7896c726c9b216f6839cb0fea24a3f",
+                  "components": [
+                    {
+                      "id": "849156fc-7b04-86a0-8e72-98087c293145",
+                      "target": {
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "dataMode": "customer",
+                        "type": "service",
+                        "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                        "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                      },
+                      "execution": null,
+                      "economicEventIds": [
+                        "fef7aece-6e8b-8827-85d8-593fc10b3390"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "4fbdde57-2001-833d-8cec-edc628e3e45e",
+                  "payloadHash": "b8982e8411a47bb02e2c09260e892cc857976b376cee99e902b0030fccc1dcac",
+                  "components": [
+                    {
+                      "id": "08acbb02-ddc2-8578-83ff-8517deb03486",
+                      "target": {
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "dataMode": "customer",
+                        "type": "service",
+                        "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                        "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                      },
+                      "execution": null,
+                      "economicEventIds": [
+                        "b009ecc2-9b8d-84fd-8d3c-f5472c6f1948"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47",
+                  "payloadHash": "2c393df465980ac9ab9f386f077792fa559f10222a8e3d0083e171e793a7dcd2",
+                  "components": [
+                    {
+                      "id": "050d7b17-b927-813a-8e35-2beea02af2e3",
+                      "target": {
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "dataMode": "customer",
+                        "type": "service",
+                        "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                        "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                      },
+                      "execution": null,
+                      "economicEventIds": [
+                        "0f188ff9-52ad-833e-89c6-62205d686557"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "outcomeDefinitionRevisionId": null,
+              "requirementRevisionId": null,
+              "costBoundaryRevisionId": null,
+              "reviewPolicyRevisionId": null
+            },
+            "alternativeResults": [
+              {
+                "alternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+                "costs": {
+                  "cash": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "cash"
+                    ]
+                  },
+                  "period_cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "321433.6",
+                      "currency": "USD"
+                    }
+                  },
+                  "commitment": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "commitment"
+                    ]
+                  },
+                  "incremental": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "incremental"
+                    ]
+                  },
+                  "avoidable": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "avoidable"
+                    ]
+                  }
+                },
+                "totalCost": {
+                  "status": "unknown",
+                  "reasonCode": "COST_FIELDS_MISSING",
+                  "missingFields": [
+                    "supportScope",
+                    "operatingCost"
+                  ],
+                  "knownPartial": {
+                    "amount": "321433.6",
+                    "currency": "USD"
+                  }
+                },
+                "totalCostScope": "direct_only",
+                "humanMinutes": null,
+                "knownPartialHumanMinutes": "0",
+                "unitCost": {
+                  "status": "unknown",
+                  "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                  "missingFields": [
+                    "outcome",
+                    "costBoundary"
+                  ]
+                },
+                "comparability": {
+                  "status": "unknown",
+                  "differences": [
+                    "PROVIDER_SUPPORT_SCOPE_UNCONFIRMED"
+                  ]
+                },
+                "completeness": {
+                  "status": "partial",
+                  "missingFields": [
+                    "humanMinutes",
+                    "operatingCost",
+                    "outcome",
+                    "supportScope"
+                  ]
+                },
+                "constraintResults": [],
+                "claimEligibility": {
+                  "directCostComparison": false,
+                  "fullTca": false,
+                  "realizedRoi": false
+                }
+              },
+              {
+                "alternativeRevisionId": "4fbdde57-2001-833d-8cec-edc628e3e45e",
+                "costs": {
+                  "cash": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "cash"
+                    ]
+                  },
+                  "period_cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "401792",
+                      "currency": "USD"
+                    }
+                  },
+                  "commitment": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "commitment"
+                    ]
+                  },
+                  "incremental": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "incremental"
+                    ]
+                  },
+                  "avoidable": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "avoidable"
+                    ]
+                  }
+                },
+                "totalCost": {
+                  "status": "unknown",
+                  "reasonCode": "COST_FIELDS_MISSING",
+                  "missingFields": [
+                    "supportScope",
+                    "operatingCost"
+                  ],
+                  "knownPartial": {
+                    "amount": "401792",
+                    "currency": "USD"
+                  }
+                },
+                "totalCostScope": "direct_only",
+                "humanMinutes": null,
+                "knownPartialHumanMinutes": "0",
+                "unitCost": {
+                  "status": "unknown",
+                  "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                  "missingFields": [
+                    "outcome",
+                    "costBoundary"
+                  ]
+                },
+                "comparability": {
+                  "status": "unknown",
+                  "differences": [
+                    "PROVIDER_SUPPORT_SCOPE_UNCONFIRMED"
+                  ]
+                },
+                "completeness": {
+                  "status": "partial",
+                  "missingFields": [
+                    "humanMinutes",
+                    "operatingCost",
+                    "outcome",
+                    "supportScope"
+                  ]
+                },
+                "constraintResults": [],
+                "claimEligibility": {
+                  "directCostComparison": false,
+                  "fullTca": false,
+                  "realizedRoi": false
+                }
+              },
+              {
+                "alternativeRevisionId": "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47",
+                "costs": {
+                  "cash": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "cash"
+                    ]
+                  },
+                  "period_cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "775154.88",
+                      "currency": "USD"
+                    }
+                  },
+                  "commitment": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "commitment"
+                    ]
+                  },
+                  "incremental": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "incremental"
+                    ]
+                  },
+                  "avoidable": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "avoidable"
+                    ]
+                  }
+                },
+                "totalCost": {
+                  "status": "unknown",
+                  "reasonCode": "COST_FIELDS_MISSING",
+                  "missingFields": [
+                    "supportScope",
+                    "operatingCost"
+                  ],
+                  "knownPartial": {
+                    "amount": "775154.88",
+                    "currency": "USD"
+                  }
+                },
+                "totalCostScope": "direct_only",
+                "humanMinutes": null,
+                "knownPartialHumanMinutes": "0",
+                "unitCost": {
+                  "status": "unknown",
+                  "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                  "missingFields": [
+                    "outcome",
+                    "costBoundary"
+                  ]
+                },
+                "comparability": {
+                  "status": "unknown",
+                  "differences": [
+                    "PROVIDER_SUPPORT_SCOPE_UNCONFIRMED"
+                  ]
+                },
+                "completeness": {
+                  "status": "partial",
+                  "missingFields": [
+                    "humanMinutes",
+                    "operatingCost",
+                    "outcome",
+                    "supportScope"
+                  ]
+                },
+                "constraintResults": [],
+                "claimEligibility": {
+                  "directCostComparison": false,
+                  "fullTca": false,
+                  "realizedRoi": false
+                }
+              }
+            ],
+            "completeness": "partial"
+          }
+        },
+        "createdAt": "2026-10-07T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "route": "decisionEvaluationRead",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/7768ffe7-4a72-8a29-8896-2abd4d08ec2b/evaluations/9dd901a3-e0e5-805c-8e29-d8f960a7fb7d?dataMode=customer",
+      "method": "GET",
+      "idempotencyKey": null,
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "project-http-6"
+      },
+      "body": {
+        "id": "9dd901a3-e0e5-805c-8e29-d8f960a7fb7d",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "customer",
+        "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+        "document": {
+          "format": "ai-cost-dashboard/decision-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-decision-1.0.0",
+          "fingerprint": "dfd4137bc7d29ef767c2775c1190e2a84848de6f4c80087e62d2c5e210745677",
+          "inputManifestHash": "6b2d7c1bfc0f7cb02e25e476c5625b8ff201581da029dcb664c90806efeb3757",
+          "resultHash": "8564ab1c4435eac1d6e37ed11391ee25f788e9e20dae09a37ad91046a383bc92",
+          "result": {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "customer",
+            "syntheticDependency": false,
+            "inputManifest": {
+              "engineVersion": "enterprise-decision-1.0.0",
+              "caseRevisionId": "12fb0b41-7951-8e54-808c-66c03259b649",
+              "casePayloadHash": "35f262fa07ec1a8efd6ca7de5b1e6556803e940f6d3df81a8917391297ea6e32",
+              "baselineAlternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+              "alternativeRevisions": [
+                {
+                  "id": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+                  "payloadHash": "9f7a6f9572b8b4f1c7a4c8e71ef4eb265e7896c726c9b216f6839cb0fea24a3f",
+                  "components": [
+                    {
+                      "id": "849156fc-7b04-86a0-8e72-98087c293145",
+                      "target": {
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "dataMode": "customer",
+                        "type": "service",
+                        "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                        "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                      },
+                      "execution": null,
+                      "economicEventIds": [
+                        "fef7aece-6e8b-8827-85d8-593fc10b3390"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "4fbdde57-2001-833d-8cec-edc628e3e45e",
+                  "payloadHash": "b8982e8411a47bb02e2c09260e892cc857976b376cee99e902b0030fccc1dcac",
+                  "components": [
+                    {
+                      "id": "08acbb02-ddc2-8578-83ff-8517deb03486",
+                      "target": {
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "dataMode": "customer",
+                        "type": "service",
+                        "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                        "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                      },
+                      "execution": null,
+                      "economicEventIds": [
+                        "b009ecc2-9b8d-84fd-8d3c-f5472c6f1948"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47",
+                  "payloadHash": "2c393df465980ac9ab9f386f077792fa559f10222a8e3d0083e171e793a7dcd2",
+                  "components": [
+                    {
+                      "id": "050d7b17-b927-813a-8e35-2beea02af2e3",
+                      "target": {
+                        "organizationId": "00000000-0000-4000-8000-000000000201",
+                        "dataMode": "customer",
+                        "type": "service",
+                        "serviceId": "e5db48c7-35ad-405d-b99d-fce45a24d5fd",
+                        "serviceRevisionId": "9caed584-59c8-45ef-bfc0-ad4ae6a692df"
+                      },
+                      "execution": null,
+                      "economicEventIds": [
+                        "0f188ff9-52ad-833e-89c6-62205d686557"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "outcomeDefinitionRevisionId": null,
+              "requirementRevisionId": null,
+              "costBoundaryRevisionId": null,
+              "reviewPolicyRevisionId": null
+            },
+            "alternativeResults": [
+              {
+                "alternativeRevisionId": "d4563f04-b884-8f76-8204-35a7e5d17e4f",
+                "costs": {
+                  "cash": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "cash"
+                    ]
+                  },
+                  "period_cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "321433.6",
+                      "currency": "USD"
+                    }
+                  },
+                  "commitment": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "commitment"
+                    ]
+                  },
+                  "incremental": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "incremental"
+                    ]
+                  },
+                  "avoidable": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "avoidable"
+                    ]
+                  }
+                },
+                "totalCost": {
+                  "status": "unknown",
+                  "reasonCode": "COST_FIELDS_MISSING",
+                  "missingFields": [
+                    "supportScope",
+                    "operatingCost"
+                  ],
+                  "knownPartial": {
+                    "amount": "321433.6",
+                    "currency": "USD"
+                  }
+                },
+                "totalCostScope": "direct_only",
+                "humanMinutes": null,
+                "knownPartialHumanMinutes": "0",
+                "unitCost": {
+                  "status": "unknown",
+                  "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                  "missingFields": [
+                    "outcome",
+                    "costBoundary"
+                  ]
+                },
+                "comparability": {
+                  "status": "unknown",
+                  "differences": [
+                    "PROVIDER_SUPPORT_SCOPE_UNCONFIRMED"
+                  ]
+                },
+                "completeness": {
+                  "status": "partial",
+                  "missingFields": [
+                    "humanMinutes",
+                    "operatingCost",
+                    "outcome",
+                    "supportScope"
+                  ]
+                },
+                "constraintResults": [],
+                "claimEligibility": {
+                  "directCostComparison": false,
+                  "fullTca": false,
+                  "realizedRoi": false
+                }
+              },
+              {
+                "alternativeRevisionId": "4fbdde57-2001-833d-8cec-edc628e3e45e",
+                "costs": {
+                  "cash": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "cash"
+                    ]
+                  },
+                  "period_cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "401792",
+                      "currency": "USD"
+                    }
+                  },
+                  "commitment": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "commitment"
+                    ]
+                  },
+                  "incremental": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "incremental"
+                    ]
+                  },
+                  "avoidable": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "avoidable"
+                    ]
+                  }
+                },
+                "totalCost": {
+                  "status": "unknown",
+                  "reasonCode": "COST_FIELDS_MISSING",
+                  "missingFields": [
+                    "supportScope",
+                    "operatingCost"
+                  ],
+                  "knownPartial": {
+                    "amount": "401792",
+                    "currency": "USD"
+                  }
+                },
+                "totalCostScope": "direct_only",
+                "humanMinutes": null,
+                "knownPartialHumanMinutes": "0",
+                "unitCost": {
+                  "status": "unknown",
+                  "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                  "missingFields": [
+                    "outcome",
+                    "costBoundary"
+                  ]
+                },
+                "comparability": {
+                  "status": "unknown",
+                  "differences": [
+                    "PROVIDER_SUPPORT_SCOPE_UNCONFIRMED"
+                  ]
+                },
+                "completeness": {
+                  "status": "partial",
+                  "missingFields": [
+                    "humanMinutes",
+                    "operatingCost",
+                    "outcome",
+                    "supportScope"
+                  ]
+                },
+                "constraintResults": [],
+                "claimEligibility": {
+                  "directCostComparison": false,
+                  "fullTca": false,
+                  "realizedRoi": false
+                }
+              },
+              {
+                "alternativeRevisionId": "0b1c2ea2-8a2b-878e-8362-64a87c8e5a47",
+                "costs": {
+                  "cash": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "cash"
+                    ]
+                  },
+                  "period_cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "775154.88",
+                      "currency": "USD"
+                    }
+                  },
+                  "commitment": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "commitment"
+                    ]
+                  },
+                  "incremental": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "incremental"
+                    ]
+                  },
+                  "avoidable": {
+                    "status": "unknown",
+                    "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                    "missingFields": [
+                      "avoidable"
+                    ]
+                  }
+                },
+                "totalCost": {
+                  "status": "unknown",
+                  "reasonCode": "COST_FIELDS_MISSING",
+                  "missingFields": [
+                    "supportScope",
+                    "operatingCost"
+                  ],
+                  "knownPartial": {
+                    "amount": "775154.88",
+                    "currency": "USD"
+                  }
+                },
+                "totalCostScope": "direct_only",
+                "humanMinutes": null,
+                "knownPartialHumanMinutes": "0",
+                "unitCost": {
+                  "status": "unknown",
+                  "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+                  "missingFields": [
+                    "outcome",
+                    "costBoundary"
+                  ]
+                },
+                "comparability": {
+                  "status": "unknown",
+                  "differences": [
+                    "PROVIDER_SUPPORT_SCOPE_UNCONFIRMED"
+                  ]
+                },
+                "completeness": {
+                  "status": "partial",
+                  "missingFields": [
+                    "humanMinutes",
+                    "operatingCost",
+                    "outcome",
+                    "supportScope"
+                  ]
+                },
+                "constraintResults": [],
+                "claimEligibility": {
+                  "directCostComparison": false,
+                  "fullTca": false,
+                  "realizedRoi": false
+                }
+              }
+            ],
+            "completeness": "partial"
+          }
+        },
+        "createdAt": "2026-10-07T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101"
+      }
+    },
+    {
+      "route": "casesCreate",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+      "method": "POST",
+      "idempotencyKey": "034f779d-4907-4296-b21e-32dc3b313beb",
+      "status": 500,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "project-http-7"
+      },
+      "body": {
+        "code": "INTERNAL_ERROR",
+        "message": "작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.",
+        "retryable": false,
+        "requestId": "project-http-7"
+      }
+    },
+    {
+      "route": "casesCreate",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+      "method": "POST",
+      "idempotencyKey": "7daccb5c-1f6b-470b-90b7-f4a06b3f7791",
+      "status": 500,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "project-http-8"
+      },
+      "body": {
+        "code": "INTERNAL_ERROR",
+        "message": "작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.",
+        "retryable": false,
+        "requestId": "project-http-8"
+      }
+    },
+    {
+      "route": "casesCreate",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+      "method": "POST",
+      "idempotencyKey": "e5bff8d7-122b-4d7c-8bfb-5531e843b078",
+      "status": 404,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "project-http-9"
+      },
+      "body": {
+        "code": "NOT_FOUND",
+        "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+        "retryable": false,
+        "requestId": "project-http-9"
+      }
+    },
+    {
+      "route": "casesCreate",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases",
+      "method": "POST",
+      "idempotencyKey": "83a6c666-c861-4807-b6a8-828767b5c057",
+      "status": 422,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "project-http-10"
+      },
+      "body": {
+        "code": "VALIDATION_FAILED",
+        "message": "입력 항목을 확인한다.",
+        "retryable": false,
+        "requestId": "project-http-10",
+        "fieldErrors": [
+          {
+            "path": "candidates.0.evidence.0.applicabilityRevisionId",
+            "code": "invalid_format",
+            "message": "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/"
+          }
+        ]
+      }
+    }
+  ],
+  "actualSanitizedRouteLogs": [
+    {
+      "requestId": "project-http-1",
+      "method": "POST",
+      "route": "/api/organizations/:organizationId/enterprise/decision-cases",
+      "status": 201,
+      "durationMs": 0,
+      "actorId": "00000000-0000-4000-8000-000000000101"
+    },
+    {
+      "requestId": "project-http-2",
+      "method": "POST",
+      "route": "/api/organizations/:organizationId/enterprise/decision-cases",
+      "status": 201,
+      "durationMs": 0,
+      "actorId": "00000000-0000-4000-8000-000000000101"
+    },
+    {
+      "requestId": "project-http-3",
+      "method": "GET",
+      "route": "/api/organizations/:organizationId/enterprise/decision-cases/:caseId",
+      "status": 200,
+      "durationMs": 0
+    },
+    {
+      "requestId": "project-http-4",
+      "method": "POST",
+      "route": "/api/organizations/:organizationId/enterprise/decision-cases/:caseId/evaluations/preview",
+      "status": 200,
+      "durationMs": 0,
+      "actorId": "00000000-0000-4000-8000-000000000101"
+    },
+    {
+      "requestId": "project-http-5",
+      "method": "POST",
+      "route": "/api/organizations/:organizationId/enterprise/decision-cases/:caseId/evaluations",
+      "status": 201,
+      "durationMs": 0,
+      "actorId": "00000000-0000-4000-8000-000000000101"
+    },
+    {
+      "requestId": "project-http-6",
+      "method": "GET",
+      "route": "/api/organizations/:organizationId/enterprise/decision-cases/:caseId/evaluations/:evaluationRunId",
+      "status": 200,
+      "durationMs": 0
+    },
+    {
+      "requestId": "project-http-7",
+      "method": "POST",
+      "route": "/api/organizations/:organizationId/enterprise/decision-cases",
+      "status": 500,
+      "durationMs": 0,
+      "errorCode": "INTERNAL_ERROR",
+      "errorName": "DrizzleQueryError",
+      "actorId": "00000000-0000-4000-8000-000000000101",
+      "dbCode": "22P02"
+    },
+    {
+      "requestId": "project-http-8",
+      "method": "POST",
+      "route": "/api/organizations/:organizationId/enterprise/decision-cases",
+      "status": 500,
+      "durationMs": 0,
+      "errorCode": "INTERNAL_ERROR",
+      "errorName": "DrizzleQueryError",
+      "actorId": "00000000-0000-4000-8000-000000000101",
+      "dbCode": "22P02"
+    },
+    {
+      "requestId": "project-http-9",
+      "method": "POST",
+      "route": "/api/organizations/:organizationId/enterprise/decision-cases",
+      "status": 404,
+      "durationMs": 0,
+      "errorCode": "NOT_FOUND",
+      "actorId": "00000000-0000-4000-8000-000000000101"
+    },
+    {
+      "requestId": "project-http-10",
+      "method": "POST",
+      "route": "/api/organizations/:organizationId/enterprise/decision-cases",
+      "status": 422,
+      "durationMs": 0,
+      "errorCode": "VALIDATION_FAILED",
+      "actorId": "00000000-0000-4000-8000-000000000101"
+    }
+  ],
+  "limitation": "no native PostgreSQL, real Next TCP, customer auth or operations data"
+}
