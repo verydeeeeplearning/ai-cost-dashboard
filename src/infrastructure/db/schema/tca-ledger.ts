@@ -1,3 +1,4 @@
+import { tcaLegacyProjectionRows } from './tca-legacy-plan-projections'
 import { sql } from 'drizzle-orm'
 import {
   check,
@@ -183,6 +184,8 @@ export const tcaCostLineRevisions = pgTable(
     amountState: text('amount_state').notNull(),
     originalAmount: text('original_amount'),
     originalCurrency: text('original_currency'),
+    projectionId: uuid('projection_id'),
+    projectionRowKey: text('projection_row_key'),
   },
   (t) => [
     uniqueIndex('ux_tca_line_scope').on(t.organizationId, t.dataMode, t.boundaryRevisionId, t.id),
@@ -204,6 +207,20 @@ export const tcaCostLineRevisions = pgTable(
         tcaBoundaryRevisions.id,
       ],
     }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_tca_line_projection',
+      columns: [t.organizationId, t.dataMode, t.projectionId, t.projectionRowKey],
+      foreignColumns: [
+        tcaLegacyProjectionRows.organizationId,
+        tcaLegacyProjectionRows.dataMode,
+        tcaLegacyProjectionRows.projectionId,
+        tcaLegacyProjectionRows.rowKey,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'ck_tca_line_projection',
+      sql`(${t.projectionId} is null)=(${t.projectionRowKey} is null)`,
+    ),
     check(
       'ck_tca_line_version',
       sql`${t.schemaVersion}=1 and ${t.revisionNo}>=1 and (${t.revisionNo}=1)=(${t.parentRevisionId} is null) and ${t.id}<>${t.entityId}`,

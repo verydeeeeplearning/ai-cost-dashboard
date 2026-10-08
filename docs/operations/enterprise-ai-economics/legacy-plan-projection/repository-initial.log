@@ -1,0 +1,52 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next
+
+ ??|db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts (8 tests | 8 failed) 4523ms
+   ???ㅼ젣 援ы삎 ?ㅽ뻾??mode ?깅줉 proof reader (3)
+     횞 援ы삎 ?ㅽ뻾??mode瑜??먮룞 遺숈씠吏 ?딄퀬 紐⑤뱺 ?낅Т ?깅줉???붽뎄?쒕떎 4516ms
+     횞 紐낆떆???꾩껜 demo ?깅줉 ?ㅻ쭔 ?ы쁽?섍퀬 customer쨌?ㅻⅨ 議곗쭅?쇰줈 ?꾩슜?섏? ?딅뒗??2ms
+     횞 怨좎젙 reader ?щ갑臾몄? ?먮낯쨌?깅줉쨌媛먯궗쨌硫깅벑???덈줈 ??ν븯吏 ?딅뒗??0ms
+   ??怨좎젙 怨꾩궛?먯꽌 ?덈줈???먯옣 異쒖쿂 proof ?앹꽦 (1)
+     횞 ?먮옒 湲덉븸쨌媛?빧룰린媛꽷룹뾽臾??깅줉????ы븯怨??꾧툑?쇱쓣 誘명솗?몄쑝濡??좎??쒕떎 0ms
+   ???뺤떇0039 migration怨?怨꾩궛 ?먯옣 異쒖쿂??媛숈? DB transaction (4)
+     횞 ?ㅼ젣 source ?ы쁽쨌?먯떇 李몄“瑜???ν븯怨?議고쉶媛 ??湲곕줉??留뚮뱾吏 ?딅뒗??1ms
+     횞 row 湲덉븸怨?record hash瑜??④퍡 ?꾩“?대룄 ?먮옒 怨꾩궛 source?먯꽌 蹂듭썝??嫄곕??쒕떎 0ms
+     횞 ????ㅽ뙣??proof쨌rows쨌classification???④퍡 rollback?쒕떎 0ms
+     횞 怨꾪쉷 蹂닿? ??怨쇨굅 怨좎젙 proof???좎??섍퀬 ?좉퇋 泥섎━留?嫄곕??쒕떎 0ms
+
+??렞??렞??렞??Failed Tests 8 ??렞??렞??렞??
+ FAIL  |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts > ?ㅼ젣 援ы삎 ?ㅽ뻾??mode ?깅줉 proof reader > 援ы삎 ?ㅽ뻾??mode瑜??먮룞 遺숈씠吏 ?딄퀬 紐⑤뱺 ?낅Т ?깅줉???붽뎄?쒕떎
+ FAIL  |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts > ?ㅼ젣 援ы삎 ?ㅽ뻾??mode ?깅줉 proof reader > 紐낆떆???꾩껜 demo ?깅줉 ?ㅻ쭔 ?ы쁽?섍퀬 customer쨌?ㅻⅨ 議곗쭅?쇰줈 ?꾩슜?섏? ?딅뒗?? FAIL  |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts > ?ㅼ젣 援ы삎 ?ㅽ뻾??mode ?깅줉 proof reader > 怨좎젙 reader ?щ갑臾몄? ?먮낯쨌?깅줉쨌媛먯궗쨌硫깅벑???덈줈 ??ν븯吏 ?딅뒗?? FAIL  |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts > 怨좎젙 怨꾩궛?먯꽌 ?덈줈???먯옣 異쒖쿂 proof ?앹꽦 > ?먮옒 湲덉븸쨌媛?빧룰린媛꽷룹뾽臾??깅줉????ы븯怨??꾧툑?쇱쓣 誘명솗?몄쑝濡??좎??쒕떎
+ FAIL  |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts > ?뺤떇0039 migration怨?怨꾩궛 ?먯옣 異쒖쿂??媛숈? DB transaction > ?ㅼ젣 source ?ы쁽쨌?먯떇 李몄“瑜???ν븯怨?議고쉶媛 ??湲곕줉??留뚮뱾吏 ?딅뒗?? FAIL  |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts > ?뺤떇0039 migration怨?怨꾩궛 ?먯옣 異쒖쿂??媛숈? DB transaction > row 湲덉븸怨?record hash瑜??④퍡 ?꾩“?대룄 ?먮옒 怨꾩궛 source?먯꽌 蹂듭썝??嫄곕??쒕떎
+ FAIL  |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts > ?뺤떇0039 migration怨?怨꾩궛 ?먯옣 異쒖쿂??媛숈? DB transaction > ????ㅽ뙣??proof쨌rows쨌classification???④퍡 rollback?쒕떎
+ FAIL  |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts > ?뺤떇0039 migration怨?怨꾩궛 ?먯옣 異쒖쿂??媛숈? DB transaction > 怨꾪쉷 蹂닿? ??怨쇨굅 怨좎젙 proof???좎??섍퀬 ?좉퇋 泥섎━留?嫄곕??쒕떎
+Error: Failed query: 
+ALTER TABLE "tca_legacy_projection_classifications" ADD CONSTRAINT "fk_legacy_class_projection" FOREIGN KEY ("organization_id","data_mode","projection_id") REFERENCES "public"."tca_legacy_plan_projections"("organization_id","data_mode","id") ON DELETE restrict ON UPDATE no action;
+params: 
+ ??PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ??node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/dialect.ts:102:7
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: there is no unique constraint matching given keys for referenced table "tca_legacy_plan_projections"
+ ??pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ??pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ??pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ??N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞
+Serialized Error: { length: 173, severity: 'ERROR', code: '42830', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'tablecmds.c', routine: 'transformFkeyCheckAttrs', query: '
+ALTER TABLE "tca_legacy_projection_classifications" ADD CONSTRAINT "fk_legacy_class_projection" FOREIGN KEY ("organization_id","data_mode","projection_id") REFERENCES "public"."tca_legacy_plan_projections"("organization_id","data_mode","id") ON DELETE restrict ON UPDATE no action;', params: [], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/8]??
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  11:25:00
+   Duration  11.25s (transform 43%, tests 41%, import 16%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next/.data/plan-source-replay/repository-initial.json

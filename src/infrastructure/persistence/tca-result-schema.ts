@@ -45,6 +45,26 @@ const manifest = z.strictObject({
   ledgerHash: hash,
   costLineRevisions: z.array(z.strictObject({ id: enterpriseUuidSchema, hash })).max(10000),
   evidenceBindings: z.array(evidenceBinding).max(10000),
+  projectionBindings: z
+    .array(
+      z.strictObject({
+        lineRevisionId: enterpriseUuidSchema,
+        projection: node.extend({ artifactHash: hash }),
+        rowKey: hash,
+        economicEventId: enterpriseUuidSchema,
+        source: z.strictObject({
+          runId: enterpriseUuidSchema,
+          scenarioRevisionId: enterpriseUuidSchema,
+          inputHash: hash,
+          resultHash: hash,
+          documentHash: hash,
+          manifestHash: hash,
+        }),
+        classifications: z.array(node).min(1).max(10000),
+      }),
+    )
+    .max(10000)
+    .optional(),
   outcomeDefinition: z.strictObject({ id: enterpriseUuidSchema, hash }).nullable(),
   policyVersion: z.literal(TCA_POLICY_VERSION),
 })

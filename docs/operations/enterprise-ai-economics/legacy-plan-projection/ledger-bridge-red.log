@@ -1,0 +1,62 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next
+
+ ??|db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts (9 tests | 1 failed) 15187ms
+   ???ㅼ젣 援ы삎 ?ㅽ뻾??mode ?깅줉 proof reader (3)
+     ??援ы삎 ?ㅽ뻾??mode瑜??먮룞 遺숈씠吏 ?딄퀬 紐⑤뱺 ?낅Т ?깅줉???붽뎄?쒕떎 3423ms
+     ??紐낆떆???꾩껜 demo ?깅줉 ?ㅻ쭔 ?ы쁽?섍퀬 customer쨌?ㅻⅨ 議곗쭅?쇰줈 ?꾩슜?섏? ?딅뒗??1188ms
+     ??怨좎젙 reader ?щ갑臾몄? ?먮낯쨌?깅줉쨌媛먯궗쨌硫깅벑???덈줈 ??ν븯吏 ?딅뒗??880ms
+   ??怨좎젙 怨꾩궛?먯꽌 ?덈줈???먯옣 異쒖쿂 proof ?앹꽦 (1)
+     ???먮옒 湲덉븸쨌媛?빧룰린媛꽷룹뾽臾??깅줉????ы븯怨??꾧툑?쇱쓣 誘명솗?몄쑝濡??좎??쒕떎 1090ms
+   ???뺤떇0039 migration怨?怨꾩궛 ?먯옣 異쒖쿂??媛숈? DB transaction (4)
+     ???ㅼ젣 source ?ы쁽쨌?먯떇 李몄“瑜???ν븯怨?議고쉶媛 ??湲곕줉??留뚮뱾吏 ?딅뒗??1888ms
+     ??row 湲덉븸怨?record hash瑜??④퍡 ?꾩“?대룄 ?먮옒 怨꾩궛 source?먯꽌 蹂듭썝??嫄곕??쒕떎 1394ms
+     ??????ㅽ뙣??proof쨌rows쨌classification???④퍡 rollback?쒕떎 1446ms
+     ??怨꾪쉷 蹂닿? ??怨쇨굅 怨좎젙 proof???좎??섍퀬 ?좉퇋 泥섎━留?嫄곕??쒕떎 1753ms
+   ???먮옒 鍮꾩슜 ?붿냼 ???먯옣 ??TC3 ??μ쓽 strict bridge (1)
+     횞 ?숈씪 ?⑷퀎瑜???踰덈쭔 ??ν븯硫??ㅽ뻾 manifest???먮낯쨌?깅줉 proof瑜?怨좎젙?쒕떎 2122ms
+
+??렞??렞??렞??Failed Tests 1 ??렞??렞??렞??
+ FAIL  |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts > ?먮옒 鍮꾩슜 ?붿냼 ???먯옣 ??TC3 ??μ쓽 strict bridge > ?숈씪 ?⑷퀎瑜???踰덈쭔 ??ν븯硫??ㅽ뻾 manifest???먮낯쨌?깅줉 proof瑜?怨좎젙?쒕떎
+Error: Failed query: insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values($1,$2,$3,$4,$5,$6,1,$7,$8::jsonb,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)
+params: 9127fbf4-384c-4b92-a756-22be7dfeef9b,00000000-0000-4000-8000-000000000201,demo,d6bd07be-b6d2-4b6c-8ab8-4918070b535a,1,,21607ff6564512deee0766fe4a25452bc73042c8b0c809b250925c9e7c74af30,{"id":"9127fbf4-384c-4b92-a756-22be7dfeef9b","entityId":"d6bd07be-b6d2-4b6c-8ab8-4918070b535a","revisionNo":1,"parentRevisionId":null,"schemaVersion":1,"payloadHash":"21607ff6564512deee0766fe4a25452bc73042c8b0c809b250925c9e7c74af30","createdAt":"2026-10-08T00:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","boundaryRevisionId":"751f7aca-795d-4548-be9b-e82ff9d042ed","economicEventId":"68825872-5030-8315-8144-02a2f13428ca","sourceLineKey":"legacy:b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49","categoryId":"model_api","legacyComponent":"compute","tags":["legacy_plan","api","direct"],"origin":"engine_projection","provenance":{"sourceKind":"user_assumption","syntheticDependency":true},"evidenceLevel":"assumed","chargeType":"charge","originalAmount":{"status":"calculated","value":{"amount":"4460.544","currency":"USD"}},"fx":null,"quantity":null,"rate":null,"rateUnitQuantity":null,"servicePeriod":{"start":"2026-01-01T00:00:00Z","end":"2027-01-01T00:00:00Z","timeZone":"UTC"},"cashDate":null,"recognitionPolicy":"as_reported","recurrence":"recurring","inclusion":"separate","includedInLineId":null,"scope":{"kind":"direct_workload","projectWorkloadId":"56ec59a0-df9c-47e4-9bad-0b01d92af5d5"},"ownerRole":"plan_owner","taxRecoverable":null,"sourceProjection":{"projectionId":"b2403198-8b18-4b83-b0cb-779e470a13b1","rowKey":"b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49"},"evidence":[],"assumptions":["紐낆떆???낅Т ?깅줉???곌껐???⑹꽦 怨꾪쉷 鍮꾩슜?대ŉ ?ㅼ륫 泥?뎄媛 ?꾨떃?덈떎."]},00000000-0000-4000-8000-000000000101,Thu Oct 08 2026 09:00:00 GMT+0900 (??쒕?援??쒖???,751f7aca-795d-4548-be9b-e82ff9d042ed,68825872-5030-8315-8144-02a2f13428ca,legacy:b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49,model_api,separate,,calculated,4460.544,USD,b2403198-8b18-4b83-b0cb-779e470a13b1,b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49
+ ??PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ??DrizzleCostLedgerRepository.insertCostLineRevision src/infrastructure/db/repositories/tca-ledger-repository.ts:400:5
+
+ ??test/integration/db/enterprise/legacy-plan-source-reader.test.ts:194:28
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: invalid input syntax for type json
+ ??pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ??pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ??pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ??N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ??node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ??null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞
+Serialized Error: { length: 2292, severity: 'ERROR', code: '22P02', detail: 'Token "sourceProjection" is invalid.', hint: undefined, position: undefined, internalPosition: '173', internalQuery: 'projection.id IS NULL OR fixed_row.projection_id IS NULL OR boundary.id IS NULL OR boundary.target_type<>'project' OR boundary.project_id<>projection.project_id
+ OR line->'sourceProjection'-ARRAY['projectionId','rowKey']<>'{}'::jsonb OR line->>'origin'<>'engine_projection' OR line->'evidence'<>'[]'::jsonb OR line->>'evidenceLevel'<>'assumed' OR line->'provenance'->>'syntheticDependency'<>'true'
+ OR line->>'economicEventId'<>fixed_row.economic_event_id::text OR line->>'sourceLineKey'<>'legacy:'||fixed_row.row_key OR line->>'categoryId'<>r->>'categoryId' OR line->>'legacyComponent'<>r->>'legacyComponent'
+ OR line->'originalAmount' IS DISTINCT FROM r->'calculation'->'cost' OR line->'servicePeriod' IS DISTINCT FROM r->'servicePeriod' OR line->'cashDate' IS DISTINCT FROM r->'cashDate'
+ OR line->'quantity'<>'null'::jsonb OR line->'rate'<>'null'::jsonb OR line->'rateUnitQuantity'<>'null'::jsonb OR line->>'recognitionPolicy'<>'as_reported' OR line->>'inclusion'<>'separate' OR at_time<projection.created_at
+ OR EXISTS(SELECT 1 FROM jsonb_array_elements_text(r->'projectWorkloadIds') id WHERE NOT EXISTS(SELECT 1 FROM tca_boundary_workloads w WHERE w.organization_id=org_id AND w.data_mode=mode AND w.boundary_revision_id=boundary_id AND w.project_workload_id=id::uuid))
+ OR (r->'source'->>'part'='direct' AND (jsonb_array_length(r->'projectWorkloadIds')<>1 OR line->'scope' IS DISTINCT FROM jsonb_build_object('kind','direct_workload','projectWorkloadId',r->'projectWorkloadIds'->>0)))
+ OR (r->'source'->>'part'='shared' AND line->'scope' IS DISTINCT FROM '{"kind":"unallocated"}'::jsonb)', where: 'JSON data, line 1: sourceProjection
+PL/pgSQL function validate_tca_legacy_projection(uuid,uuid,text,jsonb,timestamp with time zone) line 8 at IF
+SQL statement "SELECT validate_tca_legacy_projection(boundary_id,org_id,mode,line,at_time)"
+PL/pgSQL function validate_tca_fixed_evidence(uuid,uuid,text,jsonb,timestamp with time zone) line 5 at PERFORM
+SQL statement "SELECT validate_tca_fixed_evidence(NEW.boundary_revision_id,NEW.organization_id,NEW.data_mode,p,NEW.created_at)"
+PL/pgSQL function validate_tca_revision_payload() line 28 at PERFORM', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'jsonfuncs.c', routine: 'json_errsave_error', query: 'insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values($1,$2,$3,$4,$5,$6,1,$7,$8::jsonb,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)', params: [ '9127fbf4-384c-4b92-a756-22be7dfeef9b', '00000000-0000-4000-8000-000000000201', 'demo', 'd6bd07be-b6d2-4b6c-8ab8-4918070b535a', 1, null, '21607ff6564512deee0766fe4a25452bc73042c8b0c809b250925c9e7c74af30', '{"id":"9127fbf4-384c-4b92-a756-22be7dfeef9b","entityId":"d6bd07be-b6d2-4b6c-8ab8-4918070b535a","revisionNo":1,"parentRevisionId":null,"schemaVersion":1,"payloadHash":"21607ff6564512deee0766fe4a25452bc73042c8b0c809b250925c9e7c74af30","createdAt":"2026-10-08T00:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","boundaryRevisionId":"751f7aca-795d-4548-be9b-e82ff9d042ed","economicEventId":"68825872-5030-8315-8144-02a2f13428ca","sourceLineKey":"legacy:b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49","categoryId":"model_api","legacyComponent":"compute","tags":["legacy_plan","api","direct"],"origin":"engine_projection","provenance":{"sourceKind":"user_assumption","syntheticDependency":true},"evidenceLevel":"assumed","chargeType":"charge","originalAmount":{"status":"calculated","value":{"amount":"4460.544","currency":"USD"}},"fx":null,"quantity":null,"rate":null,"rateUnitQuantity":null,"servicePeriod":{"start":"2026-01-01T00:00:00Z","end":"2027-01-01T00:00:00Z","timeZone":"UTC"},"cashDate":null,"recognitionPolicy":"as_reported","recurrence":"recurring","inclusion":"separate","includedInLineId":null,"scope":{"kind":"direct_workload","projectWorkloadId":"56ec59a0-df9c-47e4-9bad-0b01d92af5d5"},"ownerRole":"plan_owner","taxRecoverable":null,"sourceProjection":{"projectionId":"b2403198-8b18-4b83-b0cb-779e470a13b1","rowKey":"b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49"},"evidence":[],"assumptions":["紐낆떆???낅Т ?깅줉???곌껐???⑹꽦 怨꾪쉷 鍮꾩슜?대ŉ ?ㅼ륫 泥?뎄媛 ?꾨떃?덈떎."]}', '00000000-0000-4000-8000-000000000101', '2026-10-08T00:00:00.000Z', '751f7aca-795d-4548-be9b-e82ff9d042ed', '68825872-5030-8315-8144-02a2f13428ca', 'legacy:b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49', 'model_api', 'separate', null, 'calculated', '4460.544', 'USD', 'b2403198-8b18-4b83-b0cb-779e470a13b1', 'b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/1]??
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  11:42:34
+   Duration  18.71s (tests 82%, transform 13%, import 5%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next/.data/plan-source-replay/ledger-bridge-red.json

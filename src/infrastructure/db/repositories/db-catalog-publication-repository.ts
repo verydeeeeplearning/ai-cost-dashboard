@@ -178,6 +178,24 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
     }
   }
 
+  /** 불변 고정 proof의 내부 대사용이다. 접근 권한을 부여하지 않으며 HTTP reader가 호출하지 않는다. */
+  async readFixedDataForIntegrity(releaseId: string): Promise<ReleaseData> {
+    const result = (await this.database.execute(sql`
+      select r.content,r.content_hash,c.content as catalog,c.content_hash as catalog_hash,
+        m.manifest,m.content_hash as manifest_hash,m.base_public_release_id,m.contract_policy,m.source,
+        coalesce((select jsonb_agg(jsonb_build_object('id',v.id,'kind',v.kind,'scope_key',v.scope_key,
+          'logical_key',v.logical_key,'payload',v.payload,'content_hash',v.content_hash) order by v.id)
+          from catalog_release_items i join reference_revisions v on v.id=i.revision_id
+          where i.release_id=r.id),'[]'::jsonb) as revisions
+      from reference_releases r join model_catalogs c on c.release_id=r.id
+      join catalog_release_manifests m on m.release_id=r.id
+      where r.id=${releaseId} and r.status='published' and ${this.context.kind === 'public' ? sql`r.scope='public'` : sql`r.scope='organization' and r.organization_id=${this.context.organizationId}`}
+    `)) as { rows: DataRow[] }
+    const row = result.rows[0]
+    if (row === undefined) throw new PlatformError('INTEGRITY_VIOLATION')
+    return this.validateData(releaseId, row)
+  }
+
   private async validateData(releaseId: string, row: DataRow): Promise<ReleaseData> {
     const hasher = new Sha256Hasher()
     const hash = (value: unknown) => hasher.sha256Hex(canonicalJson(value))

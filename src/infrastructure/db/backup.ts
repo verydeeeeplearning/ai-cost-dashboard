@@ -1,3 +1,4 @@
+import { DrizzleLegacyPlanProjectionRepository } from './repositories/legacy-plan-projection-repository'
 import 'server-only'
 // CLI 전용 DB 백업·격리 복원 도구다. 계층 검사가 앱 코드의 가져오기를 거부한다.
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'node:crypto'
@@ -281,6 +282,7 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
     new DrizzleEnterpriseReviewReader(db, common, observations),
   )
   const reviewShares = new DrizzleEnterpriseReviewShareRepository(db)
+  const legacyProjections = new DrizzleLegacyPlanProjectionRepository(db)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
     ['enterprise_resource_pool_revisions', (scope, id) => common.resources.getRevision(scope, id)],
     [
@@ -288,6 +290,7 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
       (scope, id) => common.commercialContracts.getRevision(scope, id),
     ],
     ['enterprise_portfolio_evaluations', (scope, id) => common.portfolios.getEvaluation(scope, id)],
+    ['tca_legacy_plan_projections', (scope, id) => legacyProjections.getById(scope, id)],
     ['enterprise_review_shares', (scope, id) => reviewShares.getById(scope, id)],
     ['enterprise_review_export_receipts', (scope, id) => reviewExports.getById(scope, id)],
     ['workload_split_policy_revisions', (scope, id) => splitPolicies.getRevision(scope, id)],

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next
+
+ ✓ |node| test/unit/infrastructure/persistence/tca-95fe-archive-integrity.test.ts (4 tests) 7ms
+ ✓ |node| test/unit/domain/tca/legacy-plan-source-rows.test.ts (9 tests) 19ms
+ ✓ |node| test/unit/infrastructure/persistence/tca-95fe-engine-replay.test.ts (7 tests) 64ms
+ ✓ |node| test/unit/application/tca/legacy-plan-replay.test.ts (13 tests) 275ms
+ ✓ |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts (10 tests) 38615ms
+   ✓ 실제 구형 실행의 mode 등록 proof reader (3)
+     ✓ 구형 실행에 mode를 자동 붙이지 않고 모든 업무 등록을 요구한다 5881ms
+     ✓ 명시적 전체 demo 등록 뒤만 재현하고 customer·다른 조직으로 전용하지 않는다 1948ms
+     ✓ 고정 reader 재방문은 원본·등록·감사·멱등을 새로 저장하지 않는다 1516ms
+   ✓ 고정 계산에서 새로운 원장 출처 proof 생성 (1)
+     ✓ 원래 금액·가정·기간·업무 등록을 대사하고 현금일을 미확인으로 유지한다 1652ms
+   ✓ 정식0039 migration과 계산 원장 출처의 같은 DB transaction (4)
+     ✓ 실제 source 재현·자식 참조를 저장하고 조회가 새 기록을 만들지 않는다 2433ms
+     ✓ row 금액과 record hash를 함께 위조해도 원래 계산 source에서 복원해 거부한다 2121ms
+     ✓ 저장 실패는 proof·rows·classification을 함께 rollback한다 2245ms
+     ✓ 계획 보관 뒤 과거 고정 proof는 유지하고 신규 처리만 거부한다 2583ms
+   ✓ 원래 비용 요소 → 원장 → TC3 저장의 strict bridge (2)
+     ✓ fixed plan elements retain original currency and fixed FX=false 9388ms
+     ✓ fixed plan elements retain original currency and fixed FX=true 8844ms
+
+ Test Files  5 passed (5)
+      Tests  43 passed (43)
+   Start at  12:49:50
+   Duration  43.78s (tests 87%, transform 9%, import 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next/.data/plan-source-replay/checkpoint-owning.json

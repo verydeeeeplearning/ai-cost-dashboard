@@ -1,3 +1,4 @@
+import { projectionManifestForLines, type TcaFixedProjection } from './fixed-projections'
 import { TCA_ENGINE_ARTIFACT_HASH } from './engine-artifact'
 import type { Hasher } from '@/application/ports/hasher'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -70,6 +71,7 @@ export async function evaluateTca(
     readonly ledger: CostLedgerRevision
     readonly definition?: OutcomeDefinitionRevision | null
     readonly evidenceBindings?: readonly TcaFixedEvidence[]
+    readonly projectionBindings?: readonly TcaFixedProjection[]
   },
   hasher: Hasher,
 ): Promise<ResultDocument3> {
@@ -89,6 +91,8 @@ export async function evaluateTca(
   await requireHash(boundary, hasher)
   await requireHash(ledger, hasher)
   for (const line of ledger.lines) await requireHash(line, hasher)
+  for (const fixed of input.projectionBindings ?? []) await requireHash(fixed.projection, hasher)
+  const projections = projectionManifestForLines(ledger.lines, input.projectionBindings ?? [])
   const fixedBindings = input.evidenceBindings ?? []
   const evidenceBindings: TcaEvidenceBindingManifest[] = []
   const used = new Set<TcaFixedEvidence>()
@@ -198,6 +202,7 @@ export async function evaluateTca(
     ledgerHash: ledger.payloadHash,
     costLineRevisions: ledger.lines.map((line) => ({ id: line.id, hash: line.payloadHash })),
     evidenceBindings,
+    ...(projections.length === 0 ? {} : { projectionBindings: projections }),
     outcomeDefinition:
       definition === null ? null : { id: definition.id, hash: definition.payloadHash },
     policyVersion: TCA_POLICY_VERSION,

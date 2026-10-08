@@ -1,3 +1,4 @@
+import { readTcaProjectionBindings } from './fixed-projections'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import type { RequestContext } from '@/application/platform/request-context'
@@ -49,7 +50,7 @@ export class TcaEvaluations {
   private request(
     context: RequestContext,
     scope: EnterpriseScope,
-    action: 'enterprise.read' | 'enterprise.write',
+    action: 'enterprise.read' | 'enterprise.write' | 'calculation.read',
     references: readonly EnterpriseDataReference[] = [],
   ) {
     return { actor: context.actor, organizationId: scope.organizationId, action, references }
@@ -75,7 +76,33 @@ export class TcaEvaluations {
       ledger.lines,
       purpose,
     )
+    if (
+      ledger.lines.some((line) => line.sourceProjection !== undefined) &&
+      !tx.legacyPlanProjections
+    )
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    const projectionBindings = tx.legacyPlanProjections
+      ? await readTcaProjectionBindings(tx.legacyPlanProjections, ledger.lines)
+      : []
+    if (projectionBindings.length > 0) {
+      const actor = await tx.currentAccess.requireReadAccess(
+        this.request(context, scope, 'calculation.read'),
+      )
+      if (purpose === 'process')
+        for (const p of [
+          ...new Map(
+            projectionBindings.map((binding) => [binding.projection.id, binding.projection]),
+          ).values(),
+        ])
+          await tx.legacyPlanProjections!.requireCurrentProcessing(p, actor.userId)
+    }
     const references: EnterpriseDataReference[] = []
+    for (const p of [
+      ...new Map(
+        projectionBindings.map((binding) => [binding.projection.id, binding.projection]),
+      ).values(),
+    ])
+      references.push(...(await tx.legacyPlanProjections!.requiredAccessReferences(p)))
     for (const line of ledger.lines)
       if (line.origin === 'organization_record')
         references.push({
@@ -99,7 +126,7 @@ export class TcaEvaluations {
     await tx.currentAccess.requireReadAccess(
       this.request(context, scope, 'enterprise.read', references),
     )
-    return { boundary, ledger, definition, evidenceBindings, references }
+    return { boundary, ledger, definition, evidenceBindings, projectionBindings, references }
   }
   async authorizeReplay(
     context: RequestContext,

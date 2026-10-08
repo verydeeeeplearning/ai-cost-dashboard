@@ -1,0 +1,21 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next
+
+ ??|db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts (0 test)
+
+??렞??렞??렞 Failed Suites 1 ??렞??렞??렞??
+ FAIL  |db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts [ test/integration/db/enterprise/legacy-plan-source-reader.test.ts ]
+Error: Cannot find package '@/infrastructure/persistence/legacy-plan-projection-schema' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next/test/integration/db/enterprise/legacy-plan-source-reader.test.ts
+ ??test/integration/db/enterprise/legacy-plan-source-reader.test.ts:2:1
+      1| import { buildLegacyPlanProjection } from '@/application/tca/build-leg??      2| import { parseLegacyPlanProjection } from '@/infrastructure/persistenc??       | ^
+      3| import { randomUUID } from 'node:crypto'
+      4| import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/1]??
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  11:15:48
+   Duration  536ms (worker 96%, environment 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next/.data/plan-source-replay/projection-red.json

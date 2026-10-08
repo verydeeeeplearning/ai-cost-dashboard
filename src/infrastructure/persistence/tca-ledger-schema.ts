@@ -192,6 +192,12 @@ export const costLineRevisionSchema = z
     ]),
     ownerRole: z.string().min(1).max(200),
     taxRecoverable: z.boolean().nullable(),
+    sourceProjection: z
+      .strictObject({
+        projectionId: enterpriseUuidSchema,
+        rowKey: z.string().regex(/^[a-f0-9]{64}$/),
+      })
+      .optional(),
     evidence: z.array(enterpriseEvidenceRefSchema).max(1000),
     assumptions: z.array(z.string().min(1).max(2000)).max(1000),
   })

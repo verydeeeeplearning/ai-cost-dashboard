@@ -165,3 +165,9 @@ export {
   enterpriseReviewExportArtifacts,
 } from './enterprise-review-exports'
 export { enterpriseReviewShares, enterpriseReviewShareEvents } from './enterprise-review-shares'
+
+export {
+  tcaLegacyPlanProjections,
+  tcaLegacyProjectionRows,
+  tcaLegacyProjectionClassifications,
+} from './tca-legacy-plan-projections'

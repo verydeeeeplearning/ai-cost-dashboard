@@ -1,3 +1,4 @@
+import { DrizzleLegacyPlanProjectionRepository } from './repositories/legacy-plan-projection-repository'
 import 'server-only'
 import { sql } from 'drizzle-orm'
 import type {
@@ -27,6 +28,7 @@ import { DrizzleDecisionTargetReader } from './repositories/decision-target-read
 
 /** 호출자가 연 transaction에 포트를 결합한다. 이 함수는 새 transaction을 열지 않는다. */
 export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadPorts {
+  const legacyPlanProjections = new DrizzleLegacyPlanProjectionRepository(db)
   const access = new DrizzleEnterpriseCurrentAccessReader(db)
   const services = new DrizzleBusinessServiceRepository(db)
   const cases = new DrizzleDecisionCaseRepository(db)
@@ -41,6 +43,13 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db, false, evidence)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
   return {
+    legacyPlanProjections: {
+      getById: legacyPlanProjections.getById.bind(legacyPlanProjections),
+      requiredAccessReferences:
+        legacyPlanProjections.requiredAccessReferences.bind(legacyPlanProjections),
+      requireCurrentProcessing:
+        legacyPlanProjections.requireCurrentProcessing.bind(legacyPlanProjections),
+    },
     decisionTargets: new DrizzleDecisionTargetReader(db),
     tcaEvaluations: {
       getById: tcaEvaluations.getById.bind(tcaEvaluations),
@@ -143,6 +152,7 @@ export function createEnterpriseTransactionalPorts(
   const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
   return {
+    legacyPlanProjections: new DrizzleLegacyPlanProjectionRepository(db, true),
     decisionTargets: new DrizzleDecisionTargetReader(db),
     tcaEvaluations: new DrizzleTcaEvaluationRepository(db, true),
     investmentPlans: new DrizzleEnterpriseInvestmentPlanRepository(db, true, evidence),

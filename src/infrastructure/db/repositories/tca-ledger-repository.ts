@@ -1,3 +1,4 @@
+import { DrizzleLegacyPlanProjectionRepository } from './legacy-plan-projection-repository'
 import 'server-only'
 import { sql } from 'drizzle-orm'
 import type {
@@ -41,6 +42,7 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
     private readonly database: PlatformDatabase,
     private readonly inWriteTransaction = false,
   ) {}
+  private projectionProofs: DrizzleLegacyPlanProjectionRepository | null = null
   private write() {
     if (!this.inWriteTransaction)
       throw new Error('비용 원장 쓰기는 쓰기 트랜잭션에서만 사용할 수 있습니다.')
@@ -76,8 +78,10 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
   private unsupportedLine(value: CostLineRevision, writing: boolean) {
     if (
       value.scope.kind === 'shared_pool' ||
-      value.origin === 'engine_projection' ||
-      (value.origin !== 'manual_assumption' && value.evidence.length === 0)
+      (value.origin === 'engine_projection' && value.sourceProjection === undefined) ||
+      (value.origin !== 'manual_assumption' &&
+        value.evidence.length === 0 &&
+        value.sourceProjection === undefined)
     )
       throw new PlatformError(
         writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',
@@ -133,6 +137,48 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
     writing: boolean,
     at = value.createdAt,
   ) {
+    if (value.sourceProjection !== undefined) {
+      const repository = (this.projectionProofs ??= new DrizzleLegacyPlanProjectionRepository(
+        this.database,
+      ))
+      const projection = await repository.getById(value, value.sourceProjection.projectionId)
+      const row = projection?.rows.find((r) => r.rowKey === value.sourceProjection!.rowKey)
+      const fail = () => new PlatformError(writing ? 'VALIDATION_FAILED' : 'INTEGRITY_VIOLATION')
+      const boundaryWorkloads =
+        boundary.target.type === 'project' ? boundary.target.workloadIds : []
+      if (
+        !projection ||
+        !row ||
+        boundary.target.type !== 'project' ||
+        !same(boundary.target.projectId, projection.projectId) ||
+        row.projectWorkloadIds.some((id) => !boundaryWorkloads.some((w) => same(w, id))) ||
+        value.economicEventId !== row.economicEventId ||
+        value.sourceLineKey !== 'legacy:' + row.rowKey ||
+        value.categoryId !== row.categoryId ||
+        value.legacyComponent !== row.legacyComponent ||
+        canonicalJson(toTcaRevisionPayload(value).originalAmount) !==
+          canonicalJson(JSON.parse(JSON.stringify(row.calculation.cost))) ||
+        canonicalJson(value.servicePeriod) !== canonicalJson(row.servicePeriod) ||
+        value.cashDate !== row.cashDate ||
+        value.quantity !== null ||
+        value.rate !== null ||
+        value.rateUnitQuantity !== null ||
+        value.recurrence !== row.recurrence ||
+        value.recognitionPolicy !== 'as_reported' ||
+        value.inclusion !== 'separate' ||
+        Date.parse(projection.createdAt) > Date.parse(value.createdAt)
+      )
+        throw fail()
+      if (
+        row.source.part === 'direct'
+          ? value.scope.kind !== 'direct_workload' ||
+            row.projectWorkloadIds.length !== 1 ||
+            !same(value.scope.projectWorkloadId, row.projectWorkloadIds[0]!)
+          : value.scope.kind !== 'unallocated'
+      )
+        throw fail()
+      if (writing) await repository.requireCurrentProcessing(projection, value.createdBy)
+    }
     const evidence = new DrizzleEnterpriseEvidenceRepository(this.database, this.inWriteTransaction)
     const bindings = await readTcaEvidenceBindings(evidence, boundary, [value])
     if (value.origin === 'public_rate_estimate') {
@@ -387,7 +433,7 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
     }
     const known = knownLineAmount(value.originalAmount)
     await this.database.execute(
-      sql`insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency) values(${value.id},${value.organizationId},${value.dataMode},${value.entityId},${value.revisionNo},${value.parentRevisionId},1,${value.payloadHash},${JSON.stringify(toTcaRevisionPayload(value))}::jsonb,${value.createdBy},${new Date(value.createdAt)},${value.boundaryRevisionId},${value.economicEventId},${value.sourceLineKey},${value.categoryId},${value.inclusion},${value.includedInLineId},${value.originalAmount.status},${known?.amount.toString() ?? null},${known?.currency ?? null})`,
+      sql`insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values(${value.id},${value.organizationId},${value.dataMode},${value.entityId},${value.revisionNo},${value.parentRevisionId},1,${value.payloadHash},${JSON.stringify(toTcaRevisionPayload(value))}::jsonb,${value.createdBy},${new Date(value.createdAt)},${value.boundaryRevisionId},${value.economicEventId},${value.sourceLineKey},${value.categoryId},${value.inclusion},${value.includedInLineId},${value.originalAmount.status},${known?.amount.toString() ?? null},${known?.currency ?? null},${value.sourceProjection?.projectionId ?? null},${value.sourceProjection?.rowKey ?? null})`,
     )
     if (value.scope.kind === 'direct_workload')
       await this.database.execute(
@@ -411,6 +457,8 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
       row.amount_state !== value.originalAmount.status ||
       row.original_amount !== (known?.amount.toString() ?? null) ||
       row.original_currency !== (known?.currency ?? null) ||
+      !nullable(row.projection_id, value.sourceProjection?.projectionId ?? null) ||
+      row.projection_row_key !== (value.sourceProjection?.rowKey ?? null) ||
       !nullable(
         row.link_workload_id,
         value.scope.kind === 'direct_workload' ? value.scope.projectWorkloadId : null,

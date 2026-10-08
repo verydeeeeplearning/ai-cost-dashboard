@@ -75,6 +75,7 @@ export interface CostLineRevision extends EnterpriseScope, EnterpriseRevision {
       }
   readonly ownerRole: string
   readonly taxRecoverable: boolean | null
+  readonly sourceProjection?: { readonly projectionId: string; readonly rowKey: string }
   readonly evidence: readonly EnterpriseEvidenceRef[]
   readonly assumptions: readonly string[]
 }
@@ -100,7 +101,12 @@ export function assertCostLineRevision(line: CostLineRevision): void {
   )
     throw new InvalidInputError('sourceLineKey', '원천 비용 행 식별자가 필요하다.')
   const components: readonly string[] | undefined = TCA_LEGACY_COMPONENTS[line.categoryId]
-  if (!components?.includes(line.legacyComponent))
+  const projectedSeatCompute =
+    line.origin === 'engine_projection' &&
+    line.sourceProjection !== undefined &&
+    line.categoryId === 'ai_seats' &&
+    line.legacyComponent === 'compute'
+  if (!components?.includes(line.legacyComponent) && !projectedSeatCompute)
     throw new InvalidInputError(
       'legacyComponent',
       '관리 분류에 대응하는 기존 집계 요소 하나를 지정해야 한다.',
@@ -183,7 +189,25 @@ export function assertCostLineRevision(line: CostLineRevision): void {
   line.evidence.forEach((ref) => assertEnterpriseEvidenceRef(ref, line))
   if (line.origin === 'manual_assumption' && line.assumptions.length === 0)
     throw new InvalidInputError('assumptions', '수동 가정의 설명이 필요하다.')
-  if (line.origin !== 'manual_assumption' && line.evidence.length === 0)
+  if (line.sourceProjection !== undefined) {
+    assertEnterpriseUuid(line.sourceProjection.projectionId, 'sourceProjection.projectionId')
+    if (
+      line.origin !== 'engine_projection' ||
+      !/^[a-f0-9]{64}$/.test(line.sourceProjection.rowKey) ||
+      line.evidence.length !== 0 ||
+      line.provenance.syntheticDependency !== true ||
+      line.evidenceLevel !== 'assumed'
+    )
+      throw new InvalidInputError(
+        'sourceProjection',
+        '고정 계획 투영은 등록 proof와 합성 가정 분류가 필요하다.',
+      )
+  }
+  if (
+    line.origin !== 'manual_assumption' &&
+    line.evidence.length === 0 &&
+    line.sourceProjection === undefined
+  )
     throw new InvalidInputError('evidence', '계산·공시·조직 비용에는 고정 근거가 필요하다.')
   if (
     ['observed', 'reported'].includes(line.evidenceLevel) &&

@@ -516,6 +516,7 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
     a: Dependencies,
   ) {
     const evidence: EnterpriseEvidenceRef[] = [],
+      projectionIds = new Set<string>(),
       visited = new WeakSet<object>()
     const walk = (v: unknown): void => {
       if (!v || typeof v !== 'object' || visited.has(v)) return
@@ -529,6 +530,11 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
       ) {
         evidence.push(obj as unknown as EnterpriseEvidenceRef)
         return
+      }
+      if (typeof obj.sourceProjection === 'object' && obj.sourceProjection !== null) {
+        const projectionId = (obj.sourceProjection as Record<string, unknown>).projectionId
+        if (typeof projectionId !== 'string') throw new PlatformError('INTEGRITY_VIOLATION')
+        projectionIds.add(projectionId)
       }
       if (typeof obj.sourceKind === 'string') {
         const dataKind =
@@ -549,6 +555,14 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
       Object.values(obj).forEach(walk)
     }
     values.forEach(walk)
+    for (const id of projectionIds) {
+      if (!this.common.legacyPlanProjections) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+      const projection = present(await this.common.legacyPlanProjections.getById(scope, id))
+      a.references.push(
+        ...(await this.common.legacyPlanProjections.requiredAccessReferences(projection)),
+      )
+      a.syntheticDependency ||= projection.syntheticDependency
+    }
     for (const ref of [...new Map(evidence.map((r) => [canonicalJson(r), r])).values()]) {
       // 기존 demo 저장의 선언 가정 참조는 실제 public capture로 가장하지 않는다.
       if (

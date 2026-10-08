@@ -1,3 +1,5 @@
+import { readTcaProjectionBindings } from '@/application/tca/fixed-projections'
+import { DrizzleLegacyPlanProjectionRepository } from './legacy-plan-projection-repository'
 import 'server-only'
 import { TCA_ENGINE_ARTIFACT_HASH } from '@/application/tca/engine-artifact'
 import { createHash } from 'node:crypto'
@@ -81,9 +83,20 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
         throw new PlatformError('INTEGRITY_VIOLATION')
       evidenceBindings.push({ ...fixed, processingRights })
     }
+    const projectionBindings = await readTcaProjectionBindings(
+      new DrizzleLegacyPlanProjectionRepository(this.database),
+      ledger.lines,
+    )
     let reproduced = await reproduceTcaForArtifact(
       document,
-      { input: document.scenario, boundary, ledger, definition, evidenceBindings },
+      {
+        input: document.scenario,
+        boundary,
+        ledger,
+        definition,
+        evidenceBindings,
+        projectionBindings,
+      },
       hasher,
     )
     if (document.engineArtifactHash === undefined) {
@@ -112,6 +125,13 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
     if (document.engineArtifactHash !== TCA_ENGINE_ARTIFACT_HASH)
       throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
     const m = document.inputManifest
+    const projectionRepository = new DrizzleLegacyPlanProjectionRepository(this.database)
+    for (const pin of m.projectionBindings ?? []) {
+      const p = await projectionRepository.getById(record, pin.projection.id)
+      if (!p || p.payloadHash !== pin.projection.hash)
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      await projectionRepository.requireCurrentProcessing(p, record.createdBy)
+    }
     const evidence = new DrizzleEnterpriseEvidenceRepository(this.database, true)
     for (const entry of m.evidenceBindings) {
       const context =

@@ -8,6 +8,7 @@ import {
 } from '@/domain/platform/access/required-permission'
 
 export type EnterpriseDataKind =
+  | 'project'
   | 'billing'
   | 'measurement'
   | 'value'
@@ -25,6 +26,7 @@ export type EnterpriseDataReference =
     }
 
 const DATA_READ_PERMISSIONS = {
+  project: 'project.read',
   billing: 'billing.read',
   measurement: 'measurement.read',
   value: 'value.read',

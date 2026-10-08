@@ -31,6 +31,7 @@ export interface TcaInputManifest {
   readonly ledgerHash: string
   readonly costLineRevisions: readonly { readonly id: string; readonly hash: string }[]
   readonly evidenceBindings: readonly TcaEvidenceBindingManifest[]
+  readonly projectionBindings?: readonly TcaProjectionBindingManifest[]
   readonly outcomeDefinition: { readonly id: string; readonly hash: string } | null
   readonly policyVersion: typeof TCA_POLICY_VERSION
 }
@@ -75,4 +76,20 @@ export interface ResultDocument3 {
   readonly resultHash: string
   readonly fingerprint: string
   readonly result: TcaPlanResult
+}
+
+export interface TcaProjectionBindingManifest {
+  readonly lineRevisionId: string
+  readonly projection: { readonly id: string; readonly hash: string; readonly artifactHash: string }
+  readonly rowKey: string
+  readonly economicEventId: string
+  readonly source: {
+    readonly runId: string
+    readonly scenarioRevisionId: string
+    readonly inputHash: string
+    readonly resultHash: string
+    readonly documentHash: string
+    readonly manifestHash: string
+  }
+  readonly classifications: readonly { readonly id: string; readonly hash: string }[]
 }

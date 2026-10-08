@@ -1,3 +1,4 @@
+import type { LegacyPlanProjectionRepository } from '@/application/tca/ports/legacy-plan-projection-repository'
 import type { TransactionalPorts, UnitOfWork } from '@/application/platform/ports/unit-of-work'
 import type {
   EnterpriseCurrentReadAccessReader,
@@ -20,6 +21,10 @@ import type { DecisionTargetReader } from './decision-target-reader'
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly legacyPlanProjections?: Pick<
+    LegacyPlanProjectionRepository,
+    'getById' | 'requireCurrentProcessing' | 'requiredAccessReferences'
+  >
   readonly decisionTargets?: DecisionTargetReader
   readonly tcaEvaluations: Pick<TcaEvaluationRepository, 'getById' | 'findByInputHash'>
   readonly evidence: Pick<
@@ -82,6 +87,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly legacyPlanProjections?: LegacyPlanProjectionRepository
   readonly decisionTargets?: DecisionTargetReader
   readonly tcaEvaluations: TcaEvaluationRepository
   readonly costLedgers: CostLedgerRepository
