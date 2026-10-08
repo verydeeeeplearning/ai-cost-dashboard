@@ -14,6 +14,15 @@ import type {
 import type { EnterpriseWire } from '@/infrastructure/api-client/enterprise-wire'
 import type { WorkloadServerSource } from '@/infrastructure/api-client/enterprise-workload-mapping-api-client'
 export interface ServerWorkspaceBootstrap extends SyntheticServerBootstrap {
+  readonly customerMaterials?: {
+    readonly serviceId: string
+    readonly period: import('@/domain/enterprise/context').EnterprisePeriod
+    readonly candidates: readonly {
+      readonly label: string
+      readonly reference: import('@/domain/enterprise/customer-review-materials').CustomerReviewMaterialReference
+    }[]
+  }
+
   readonly billing?: Omit<
     import('@/domain/enterprise/billing-scope-mapping').BillingMappingFields,
     'admissionIds' | 'rowRules'

@@ -73,8 +73,8 @@ export function ServerCustomerReviewInitialPanel({
     <ScreenPanel title="서버 초기 고객 입력서 저장">
       <ScreenNotice title="초기 입력서 · 고객 연결 보류">
         합성 구조의 필요한 자료와 역할만 새 서버 공간에 저장합니다. 내부 금액·관측·승인·mock 초안을
-        복사하지 않습니다. 고객 연결과 평가·부분자료 교체·재계산은 보류 상태입니다. 서버 writer가
-        비활성이면 저장을 거부합니다.
+        복사하지 않습니다. 실제 고객 연결은 보류하며, 고정 typed 자료 교체·새 평가는 아래에서 별도로
+        확인합니다. 서버 writer가 비활성이면 저장을 거부합니다.
       </ScreenNotice>
       {command.error && <p role="alert">{command.error}</p>}
       <p>

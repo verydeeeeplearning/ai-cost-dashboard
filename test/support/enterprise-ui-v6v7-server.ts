@@ -1,3 +1,4 @@
+import { seedJ08Materials } from './enterprise-ui-j08-materials'
 import { seedJ07Billing } from './enterprise-ui-j07-billing'
 import { seedJ01PublicCandidates, J01_RELEASE_ID } from './enterprise-ui-j01-public-candidates'
 import { fixedEvidenceRevision } from './enterprise-evidence'
@@ -255,9 +256,22 @@ async function main() {
         condition: { kind: 'evidence_event', event: 'corrected' },
       },
     })
+  const j08 =
+    process.env.ENTERPRISE_UI_J08_MATERIALS === 'true'
+      ? await seedJ08Materials(fixture.database, crossContext, crossScope.organizationId)
+      : null
   const j01Rights = new Map(j01?.bindings.map((b) => [b.source.id, b.rights]) ?? [])
   const bootstrap: ServerWorkspaceBootstrap = {
     ...finalSeed,
+    ...(j08
+      ? {
+          customerMaterials: {
+            serviceId: j08.serviceId,
+            period: j08.period,
+            candidates: j08.candidates,
+          },
+        }
+      : {}),
     ...(j07 ? { billing: j07.fields } : {}),
     ...(j01
       ? {
@@ -476,7 +490,7 @@ async function main() {
   const stats = async () =>
     (
       await fixture.database.client.query(
-        `select (select count(*)::int from billing_dataset_heads) billing_heads,(select count(*)::int from billing_imports) billing_imports,(select count(*)::int from enterprise_billing_admissions) billing_admissions,(select count(*)::int from enterprise_billing_mapping_revisions) billing_mapping_revisions,(select count(*)::int from observation_revisions where record_kind='review_signal') review_signals,(select count(*)::int from enterprise_customer_review_creations) customer_reviews,(select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from observation_revenue_imports) revenue_imports,(select count(*)::int from observation_revisions where record_kind='revenue_dataset') revenue_datasets,(select count(*)::int from budget_baselines) baselines,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
+        `select (select count(*)::int from billing_dataset_heads) billing_heads,(select count(*)::int from billing_imports) billing_imports,(select count(*)::int from enterprise_billing_admissions) billing_admissions,(select count(*)::int from enterprise_billing_mapping_revisions) billing_mapping_revisions,(select count(*)::int from observation_revisions where record_kind='review_signal') review_signals,(select count(*)::int from customer_review_material_revisions) customer_materials,(select count(*)::int from customer_review_evaluation_links) customer_evaluations,(select count(*)::int from customer_review_material_commands) customer_material_commands,(select count(*)::int from enterprise_customer_review_creations) customer_reviews,(select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from observation_revenue_imports) revenue_imports,(select count(*)::int from observation_revisions where record_kind='revenue_dataset') revenue_datasets,(select count(*)::int from budget_baselines) baselines,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
       )
     ).rows[0]
   const server = createServer(async (req, res) => {
@@ -605,6 +619,48 @@ async function main() {
               }))
             )
               throw new Error('합성 청구 권리 CAS 충돌')
+            return next.id
+          })
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ syntheticRights: true, rightsRevisionId: updated }))
+          return
+        }
+        if (url.pathname === '/__ui-fixture/customer-material-control' && j08) {
+          if (
+            !['allowed', 'denied'].includes(input.permission) ||
+            typeof input.sourceId !== 'string'
+          )
+            throw new Error('합성 source/processing 값 필요')
+          const context = {
+            ...crossScope,
+            dataMode: 'customer' as const,
+            scope: 'organization' as const,
+          }
+          const updated = await unitOfWork.writeSnapshot(async (tx) => {
+            const control = await tx.evidence.getSourceControl(context, input.sourceId)
+            const rights = control?.currentRightsRevisionId
+              ? await tx.evidence.getRightsRevision(context, control.currentRightsRevisionId)
+              : null
+            if (!rights) throw new Error('합성 고정 권리 필요')
+            const next = fixedEvidenceRevision({
+              ...rights,
+              id: randomUUID(),
+              parentRevisionId: rights.id,
+              revisionNo: rights.revisionNo + 1,
+              createdAt: new Date().toISOString(),
+              permissions: {
+                ...rights.permissions,
+                [input.purpose === 'read' ? 'read' : 'process']: input.permission,
+              },
+            })
+            if (
+              !(await tx.evidence.saveRightsRevision(context, {
+                revision: next,
+                expectedRevisionId: rights.id,
+                expectedGeneration: rights.revisionNo,
+              }))
+            )
+              throw new Error('합성 고객 자료 권리 CAS 충돌')
             return next.id
           })
           res.setHeader('Content-Type', 'application/json')

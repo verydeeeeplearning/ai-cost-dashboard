@@ -1,4 +1,5 @@
 'use client'
+import { ServerCustomerReviewMaterialsPanel } from './server-customer-review-materials-panel'
 import { ServerCustomerReviewInitialPanel } from './server-customer-review-initial-panel'
 import { useState } from 'react'
 import { CreateEnterpriseCustomerReview } from '@/application/enterprise/use-cases/create-customer-review'
@@ -47,7 +48,8 @@ export function CustomerReviewPreparationClient() {
       <ScreenNotice title="입력서 준비 · 고객 연결 보류">
         기존 application prepare 계약으로 새 식별자와 미입수 목록을 준비합니다. 아래 기록은 이
         브라우저의 합성 준비서이며 서버 고객 공간·실적·승인·지급이 아닙니다. 서버 초기 입력서는 별도
-        확인 버튼으로 저장하며 고객 연결·평가는 보류합니다.
+        확인 버튼으로 저장합니다. 고정 typed 합성 자료의 교체·평가는 아래에서 확인하며 실제 고객
+        연결은 보류합니다.
       </ScreenNotice>
       <ScreenLink href="/enterprise/synthetic-server/screens/overview">
         서버 업무 요약으로 돌아가기
@@ -57,6 +59,7 @@ export function CustomerReviewPreparationClient() {
         <label>
           합성 구조 선택
           <select
+            aria-label="합성 구조 선택"
             disabled={command.busy}
             value={fixture}
             onChange={(e) => setFixture(e.target.value as EnterpriseEvidenceFixtureId)}
@@ -176,6 +179,7 @@ export function CustomerReviewPreparationClient() {
         </ScreenDialog>
       </ScreenPanel>
       <ServerCustomerReviewInitialPanel fixtureId={fixture} />
+      <ServerCustomerReviewMaterialsPanel />
     </main>
   )
 }
