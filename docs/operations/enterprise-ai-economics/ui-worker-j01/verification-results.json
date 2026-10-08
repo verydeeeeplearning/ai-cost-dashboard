@@ -1,0 +1,61 @@
+{
+  "implementation": {
+    "sha": "c487d8bb4cea8307dab458ac5cabdc829a4565bb",
+    "files": [
+      "src/app/enterprise/server/server-ledger-tca-panel.tsx",
+      "src/app/enterprise/server/server-service-panel.tsx",
+      "src/app/enterprise/server/server-workspace-session.ts",
+      "src/app/enterprise/server/server-workspace-types.ts",
+      "src/infrastructure/api-client/enterprise-tca-ledger-api-client.ts",
+      "test/support/enterprise-ui-next-http-entry.ts",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "src/app/enterprise/server/server-public-api-candidates-panel.tsx",
+      "src/infrastructure/api-client/enterprise-public-price-api-client.ts",
+      "test/e2e/enterprise-ui-v6v7/public-api-candidates.spec.ts",
+      "test/support/enterprise-ui-j01-playwright.config.ts",
+      "test/support/enterprise-ui-j01-public-candidates.ts",
+      "test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts"
+    ]
+  },
+  "owning": {
+    "files": 28,
+    "pass": 121,
+    "fail": 0
+  },
+  "chromiumJ01": {
+    "pass": 1,
+    "fail": 0
+  },
+  "actualNextHttpRegression": {
+    "pass": 3,
+    "fail": 0
+  },
+  "quality": {
+    "scopedLint": "PASS13",
+    "scopedFormat": "PASS13",
+    "arch": "PASS1636modules8417dependencies",
+    "generatedNextTypecheck": "PASS",
+    "productionBuild": "PASS",
+    "afterBuildTypecheck": "PASS",
+    "buildEnvironment": "process-only DB/Clerk env empty; no actual authentication/operatingDB/customer"
+  },
+  "criterionCounts": {
+    "UNRUN": 6,
+    "PASS": 14,
+    "FAIL": 12
+  },
+  "journeyCounts": {
+    "PASS": 8,
+    "FAIL": 1,
+    "UNRUN": 1
+  },
+  "port3192": "normal shutdown exit0; listener0; DB/cache/output preserved",
+  "rawFiles": 59,
+  "rawBytes": 12529315,
+  "priorGitExact": 3046,
+  "remaining": [
+    "J07 billing comparison HTTP pending",
+    "J08 whole clone/mixing/recalculation UNRUN; new2f795292 received after J01 checkpoint",
+    "actual customer integration/authentication deferred"
+  ]
+}

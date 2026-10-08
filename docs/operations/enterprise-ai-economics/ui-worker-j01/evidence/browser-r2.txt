@@ -1,0 +1,49 @@
+
+Running 1 test using 1 worker
+
+(node:78480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:22:5 ??J01 臾몄쓽2留뙿룸몢 怨듦컻 媛寃??꾨낫??遺遺꾨퉬??怨듭닔 ?꾨씫쨌?쒕쾭 怨좎젙쨌?뺤젙쨌?꾩옱沅뚮━? 紐⑤컮??(37.4s)
+
+
+  1) test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:22:5 ??J01 臾몄쓽2留뙿룸몢 怨듦컻 媛寃??꾨낫??遺遺꾨퉬??怨듭닔 ?꾨씫쨌?쒕쾭 怨좎젙쨌?뺤젙쨌?꾩옱沅뚮━? 紐⑤컮??
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5')
+    Expected substring: "誘명솗??
+    Received string:    "誘몃━蹂닿린 쨌 ?꾩껜 TCA 誘몄궛??쨌 PRICE_EFFECTIVE_DATE_UNCONFIRMED 쨌 ?뺤씤 遺遺?21 USD?꾨씫 category.personnel 쨌 price.3c4de606-6029-4410-8d0e-addb4e7c1400.applicability 쨌 public_price:3c4de606-6029-4410-8d0e-addb4e7c1400 쨌 price.c7e0eb10-8df8-4ff0-beaf-1775f0da248d.applicability 쨌 public_price:c7e0eb10-8df8-4ff0-beaf-1775f0da248d 쨌 human-review 쨌 retry-usage怨듦컻 ?꾨낫 TC 怨좎젙 쨌 perceptron/perceptron-mk1.5"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5') with timeout 30000ms
+      - waiting for getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5')
+        50 횞 locator resolved to <div data-testid="public-preview-perceptron/perceptron-mk1.5">??/div>
+           - unexpected value "誘몃━蹂닿린 쨌 ?꾩껜 TCA 誘몄궛??쨌 PRICE_EFFECTIVE_DATE_UNCONFIRMED 쨌 ?뺤씤 遺遺?21 USD?꾨씫 category.personnel 쨌 price.3c4de606-6029-4410-8d0e-addb4e7c1400.applicability 쨌 public_price:3c4de606-6029-4410-8d0e-addb4e7c1400 쨌 price.c7e0eb10-8df8-4ff0-beaf-1775f0da248d.applicability 쨌 public_price:c7e0eb10-8df8-4ff0-beaf-1775f0da248d 쨌 human-review 쨌 retry-usage怨듦컻 ?꾨낫 TC 怨좎젙 쨌 perceptron/perceptron-mk1.5"
+
+
+      75 |   for (const [index, name] of names.entries()) {
+      76 |     await button(page, `怨듦컻 ?꾨낫 TC 誘몃━蹂닿린 쨌 ${name}`).click()
+    > 77 |     await expect(panel(page, name).getByTestId(`public-preview-${name}`)).toContainText('誘명솗??)
+         |                                                                           ^
+      78 |     await expect(panel(page, name).getByTestId(`public-preview-${name}`)).toContainText(
+      79 |       'human-review',
+      80 |     )
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:77:75
+
+    attachment #1: screenshot (image/png) ??????????????????????????????????????????????????????????
+    output\enterprise-ui-v6v7\j01-followup\browser-r2\browser\public-api-candidates-J01--a4153-鍮꾩슜-怨듭닔-?꾨씫쨌?쒕쾭-怨좎젙쨌?뺤젙쨌?꾩옱沅뚮━?-紐⑤컮??test-failed-1.png
+    ????????????????????????????????????????????????????????????????????????????????????????????????
+
+    Error Context: output\enterprise-ui-v6v7\j01-followup\browser-r2\browser\public-api-candidates-J01--a4153-鍮꾩슜-怨듭닔-?꾨씫쨌?쒕쾭-怨좎젙쨌?뺤젙쨌?꾩옱沅뚮━?-紐⑤컮??error-context.md
+
+    attachment #3: trace (application/zip) ?????????????????????????????????????????????????????????
+    output\enterprise-ui-v6v7\j01-followup\browser-r2\browser\public-api-candidates-J01--a4153-鍮꾩슜-怨듭닔-?꾨씫쨌?쒕쾭-怨좎젙쨌?뺤젙쨌?꾩옱沅뚮━?-紐⑤컮??trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\j01-followup\browser-r2\browser\public-api-candidates-J01--a4153-鍮꾩슜-怨듭닔-?꾨씫쨌?쒕쾭-怨좎젙쨌?뺤젙쨌?꾩옱沅뚮━?-紐⑤컮??trace.zip
+
+    ????????????????????????????????????????????????????????????????????????????????????????????????
+
+  1 failed
+    test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:22:5 ??J01 臾몄쓽2留뙿룸몢 怨듦컻 媛寃??꾨낫??遺遺꾨퉬??怨듭닔 ?꾨씫쨌?쒕쾭 怨좎젙쨌?뺤젙쨌?꾩옱沅뚮━? 紐⑤컮??

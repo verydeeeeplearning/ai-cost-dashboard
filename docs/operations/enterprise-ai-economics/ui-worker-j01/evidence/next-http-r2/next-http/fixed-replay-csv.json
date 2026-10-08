@@ -1,0 +1,434 @@
+{
+  "scope": "actual Next custom server/router/proxy/webpack-compiled route.ts + production composition/factory/UoW + migrated PGlite; test-only DB resolver/synthetic actor; customer/auth deferred; no durable file replay claim",
+  "witness": {
+    "enabled": true,
+    "injection": "test-only DB resolver and synthetic actor; production route/composition/factory unchanged",
+    "containerReads": 33,
+    "databaseReads": 28,
+    "actualNextRequests": 78
+  },
+  "details": {
+    "before": {
+      "receipts": 0,
+      "artifacts": 0,
+      "shares": 0,
+      "share_events": 0,
+      "tca": 4,
+      "imports": 0,
+      "datasets": 0,
+      "economic": 0,
+      "revenue_imports": 0,
+      "revenue_datasets": 0,
+      "baselines": 0,
+      "audit": 39,
+      "completed_keys": 11
+    },
+    "after": {
+      "receipts": 0,
+      "artifacts": 0,
+      "shares": 0,
+      "share_events": 0,
+      "tca": 5,
+      "imports": 0,
+      "datasets": 0,
+      "economic": 0,
+      "revenue_imports": 0,
+      "revenue_datasets": 0,
+      "baselines": 0,
+      "audit": 41,
+      "completed_keys": 12
+    },
+    "fixed": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "5a75e865-8160-4801-b410-b979cf7f2a1f",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-08T18:07:00.868Z",
+      "document": {
+        "format": "ai-cost-dashboard/result",
+        "version": 3,
+        "engineVersion": "tca-1.0.0",
+        "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+        "policyVersion": "tca-recognition/1",
+        "scenario": {
+          "schemaVersion": 7,
+          "releaseId": "synthetic-release",
+          "pricingCondition": "reserved_1_year",
+          "periods": [
+            {
+              "periodId": "Y1",
+              "employees": "1000"
+            },
+            {
+              "periodId": "Y2",
+              "employees": "2000"
+            }
+          ],
+          "selection": {
+            "chat": "api-basic",
+            "analysis": "gpu-rental",
+            "agent": "api-flagship"
+          },
+          "baselineSelection": {
+            "chat": "api-basic",
+            "analysis": "api-balanced",
+            "agent": "api-flagship"
+          },
+          "workloadSetId": "synthetic-set",
+          "workloads": [
+            {
+              "workloadId": "chat",
+              "requiredTier": "basic",
+              "dataRequirement": "any",
+              "participationRates": {
+                "Y1": "0.5",
+                "Y2": "0.5"
+              }
+            },
+            {
+              "workloadId": "analysis",
+              "requiredTier": "balanced",
+              "dataRequirement": "any",
+              "participationRates": {
+                "Y1": "0.2",
+                "Y2": "0.2"
+              }
+            },
+            {
+              "workloadId": "agent",
+              "requiredTier": "flagship",
+              "dataRequirement": "any",
+              "participationRates": {
+                "Y1": "0.1",
+                "Y2": "0.1"
+              }
+            }
+          ],
+          "tca": {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+            "boundaryHash": "a00edfde45712dbc2aeea2339b5f725ba57487335c7a450d079ffe6a9b05cb6a",
+            "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
+            "ledgerHash": "a76d63013d1b705b0551916dc9a98f08a52815a84510264dbdf7a370a2ca6188",
+            "policyVersion": "tca-recognition/1",
+            "outcomeDefinitionRevisionId": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "SYNTHETIC_PLANNING"
+            }
+          }
+        },
+        "inputManifest": {
+          "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+          "scenarioHash": "e5072be3546dc0c3ce480fcadfe1986a4ea8b4ce917b065b91b60a4ff2fd8755",
+          "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+          "boundaryHash": "a00edfde45712dbc2aeea2339b5f725ba57487335c7a450d079ffe6a9b05cb6a",
+          "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
+          "ledgerHash": "a76d63013d1b705b0551916dc9a98f08a52815a84510264dbdf7a370a2ca6188",
+          "costLineRevisions": [
+            {
+              "id": "00000000-0000-4000-8000-000000000020",
+              "hash": "08f6cbb2bd4f493ef9ce0f60b19081e8092dfe40c99d9e9c118b574d8783c508"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "hash": "7e8d5a651497a8ca6d80240fd6ffbf9c55a6f151cdf8131d6171bc137c4b416f"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000022",
+              "hash": "0dd2e97722d30098162e99b5ce66dfb57c692390a46c186ca64c2606eadf8e8f"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000023",
+              "hash": "053c226b1b4e91657a19b7c36b1db084e4f17773caf16cae2f82de360a996515"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000024",
+              "hash": "a17f1c9e1d2aee7d40a769dc748b3a04da39a17b6509ac7fc05da362bb0f475d"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000025",
+              "hash": "9c1f1eea2b3dcb331d701f864a214e67170f11ceb44e05d1d2c8a334e316962d"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000026",
+              "hash": "e2d540e91017209c559c32d69e2b2de6f5c9c4b148713e4b02b7f7d799f88954"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000027",
+              "hash": "2d627dddc08091f9f738511508e27254e3983bb6de95adf50f418b7f88a03390"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000028",
+              "hash": "b31d6ddcf1dab49fe49b32477516e2196998fcf5b8c430f8d97220ca7f2332ed"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000029",
+              "hash": "b9b56e9187e958efee1272bd9f02cc3959c2b809e06f873d70b35642b42ea80f"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000040",
+              "hash": "d04a5b8123b944ceb9a032b9fe30011fdd78423372fe1afd6a5af51ca8bc3eba"
+            }
+          ],
+          "evidenceBindings": [
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000020",
+              "ref": {
+                "scope": "organization",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "dataMode": "demo",
+                "dataType": "telemetry",
+                "revisionId": "00000000-0000-4000-8000-000000002107",
+                "applicabilityRevisionId": "24187536-b867-4357-84c2-74a9e6ac1640"
+              },
+              "source": {
+                "id": "00000000-0000-4000-8000-000000002102",
+                "hash": "4adba8255a932ba85afefcaf50ad4b44e28301744d4ad0863358ed88abd200a0",
+                "schemaVersion": "fixture/1"
+              },
+              "capture": {
+                "id": "00000000-0000-4000-8000-000000002105",
+                "hash": "633a2d8a427cfc31d7eaf0d6484e7ea80d093ea51c3a8b3ce23985c95e98276f",
+                "mode": "stored",
+                "rawBytesHash": "36634e3871b4e1e02c435538dc99da79ea228f412ada88ba9649f27c54a1ea58",
+                "capturedAt": "2026-10-07T00:00:00.000Z"
+              },
+              "evidence": {
+                "id": "00000000-0000-4000-8000-000000002107",
+                "hash": "a82792a467b6de00f3fd3b60a28b2524a729b559361ec8d20cf1d026da3a7dde",
+                "referenceRevisionId": null
+              },
+              "captureRights": {
+                "id": "00000000-0000-4000-8000-000000002103",
+                "hash": "1b39d5c5a52c055bf4da45ac22a626ec2a17f53dc09bc97f6f86346185f49909"
+              },
+              "processingRights": {
+                "id": "3029df8c-5de1-49e9-943f-2d6c0f7c55c1",
+                "hash": "af2e2fc408faf1fb0305655c96c2cdf1a9d21a7d4650f020f9593236b6140be7"
+              },
+              "applicability": {
+                "id": "24187536-b867-4357-84c2-74a9e6ac1640",
+                "hash": "d780ced18d9eea13b5e4b5c7bc3f07f1f994aec1099befcf448e5a243b2e031f"
+              }
+            }
+          ],
+          "outcomeDefinition": null,
+          "policyVersion": "tca-recognition/1"
+        },
+        "inputHash": "12af887457d0e690aaa998fd81d8254d93c895f1a4eeda16a455c4766c931b8c",
+        "resultHash": "6a5880ffce0d6a55f1c6a2314cf05f406fcd85ab42f7c34f4b313fead81053bb",
+        "fingerprint": "36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c",
+        "result": {
+          "total": {
+            "status": "calculated",
+            "value": {
+              "amount": "54500000",
+              "currency": "KRW"
+            }
+          },
+          "recognitionBasis": "period_cost",
+          "rows": [
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000020",
+              "sourceLineKey": "api",
+              "economicEventId": "00000000-0000-4000-8000-000000000200",
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "12000000",
+                  "currency": "KRW"
+                }
+              },
+              "includedInTotal": true
+            },
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000021",
+              "sourceLineKey": "seats",
+              "economicEventId": "00000000-0000-4000-8000-000000000201",
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "4000000",
+                  "currency": "KRW"
+                }
+              },
+              "includedInTotal": true
+            },
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000022",
+              "sourceLineKey": "gpu",
+              "economicEventId": "00000000-0000-4000-8000-000000000202",
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "20000000",
+                  "currency": "KRW"
+                }
+              },
+              "includedInTotal": true
+            },
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000023",
+              "sourceLineKey": "storage",
+              "economicEventId": "00000000-0000-4000-8000-000000000203",
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "3000000",
+                  "currency": "KRW"
+                }
+              },
+              "includedInTotal": true
+            },
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000024",
+              "sourceLineKey": "network",
+              "economicEventId": "00000000-0000-4000-8000-000000000204",
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "1000000",
+                  "currency": "KRW"
+                }
+              },
+              "includedInTotal": true
+            },
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000025",
+              "sourceLineKey": "platform",
+              "economicEventId": "00000000-0000-4000-8000-000000000205",
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "2000000",
+                  "currency": "KRW"
+                }
+              },
+              "includedInTotal": true
+            },
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000026",
+              "sourceLineKey": "labor",
+              "economicEventId": "00000000-0000-4000-8000-000000000206",
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "9000000",
+                  "currency": "KRW"
+                }
+              },
+              "includedInTotal": true
+            },
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000027",
+              "sourceLineKey": "security",
+              "economicEventId": "00000000-0000-4000-8000-000000000207",
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "1000000",
+                  "currency": "KRW"
+                }
+              },
+              "includedInTotal": true
+            },
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000028",
+              "sourceLineKey": "development",
+              "economicEventId": "00000000-0000-4000-8000-000000000208",
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "2000000",
+                  "currency": "KRW"
+                }
+              },
+              "includedInTotal": true
+            },
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000029",
+              "sourceLineKey": "training",
+              "economicEventId": "00000000-0000-4000-8000-000000000209",
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "500000",
+                  "currency": "KRW"
+                }
+              },
+              "includedInTotal": true
+            },
+            {
+              "lineRevisionId": "00000000-0000-4000-8000-000000000040",
+              "sourceLineKey": "facility-included",
+              "economicEventId": "00000000-0000-4000-8000-000000000202",
+              "cost": {
+                "status": "not_applicable",
+                "reasonCode": "INCLUDED_IN_OTHER"
+              },
+              "includedInTotal": false
+            }
+          ],
+          "completeness": {
+            "status": "complete",
+            "requiredCount": 11,
+            "resolvedCount": 11,
+            "missingFields": []
+          },
+          "syntheticDependency": true,
+          "evidenceLevels": [
+            "assumed"
+          ],
+          "excludedCategories": [],
+          "unallocated": {
+            "status": "calculated",
+            "value": {
+              "amount": "54500000",
+              "currency": "KRW"
+            }
+          },
+          "claimEligibility": {
+            "boundaryTotal": true,
+            "realizedSavings": false
+          },
+          "unitCost": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_NOT_MEASURED",
+            "missingFields": [
+              "outcome"
+            ]
+          },
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "SYNTHETIC_PLANNING"
+          }
+        }
+      }
+    },
+    "replayedSame": true,
+    "successfulReplayAfterCurrentProcessRevoke": 403,
+    "fixedReadAfterCurrentProcessRevoke": 200,
+    "csvHeaders": {
+      "x-ui-test-transport": "actual-next-http-webpack",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "content-security-policy": "frame-ancestors 'none'",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "x-robots-tag": "noindex, nofollow",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+      "cache-control": "private, no-store",
+      "content-disposition": "attachment; filename=\"tca-5a75e865-8160-4801-b410-b979cf7f2a1f.csv\"",
+      "content-type": "text/csv; charset=utf-8",
+      "x-request-id": "bd52f401-f1f7-4e8d-b39c-f3cd3bbd8e6f",
+      "date": "Thu, 08 Oct 2026 18:07:05 GMT",
+      "connection": "keep-alive",
+      "keep-alive": "timeout=60",
+      "transfer-encoding": "chunked"
+    },
+    "csv": "﻿\"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"projection\",\"dataMode\",\"syntheticDependency\",\"recognitionBasis\",\"lineRevisionId\",\"status\",\"amount\",\"currency\",\"reasonCode\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000020\",\"calculated\",\"12000000\",\"KRW\",\"\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000021\",\"calculated\",\"4000000\",\"KRW\",\"\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000022\",\"calculated\",\"20000000\",\"KRW\",\"\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000023\",\"calculated\",\"3000000\",\"KRW\",\"\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000024\",\"calculated\",\"1000000\",\"KRW\",\"\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000025\",\"calculated\",\"2000000\",\"KRW\",\"\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000026\",\"calculated\",\"9000000\",\"KRW\",\"\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000027\",\"calculated\",\"1000000\",\"KRW\",\"\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000028\",\"calculated\",\"2000000\",\"KRW\",\"\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000029\",\"calculated\",\"500000\",\"KRW\",\"\"\r\n\"5a75e865-8160-4801-b410-b979cf7f2a1f\",\"36147763bd744135f567e3cd7e80ae4b8d7c9f11ca22bd3974712abd8cc5a11c\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"period_cost\",\"00000000-0000-4000-8000-000000000040\",\"not_applicable\",\"\",\"\",\"INCLUDED_IN_OTHER\"\r\n",
+    "wrongFingerprintStatus": 409,
+    "exportDurableReplay": "UNRUN: export idempotencyExempt"
+  }
+}

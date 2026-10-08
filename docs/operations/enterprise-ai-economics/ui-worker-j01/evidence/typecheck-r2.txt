@@ -1,0 +1,21 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7
+> tsc --noEmit
+
+src/infrastructure/api-client/enterprise-public-price-api-client.ts(118,7): error TS2353: Object literal may only specify known properties, and 'name' does not exist in type '{ readonly target: { readonly type: "service"; readonly serviceId: string; readonly serviceRevisionId: string; } | { readonly type: "project"; readonly projectId: string; readonly workloadIds: readonly string[]; }; ... 8 more ...; readonly expectedInputs: readonly { ...; }[]; }'.
+test/e2e/enterprise-ui-v6v7/public-api-candidates.spec.ts(156,63): error TS2532: Object is possibly 'undefined'.
+test/support/enterprise-ui-v6v7-server.ts(235,11): error TS2322: Type 'TestDatabase' is not assignable to type '{ client: PGlite; db: PgliteDatabase<Record<string, never>> & { $client: PGlite; }; close: () => Promise<void>; }'.
+  Types of property 'db' are incompatible.
+    Type 'PgliteDatabase<Record<string, never>>' is not assignable to type 'PgliteDatabase<Record<string, never>> & { $client: PGlite; }'.
+      Property '$client' is missing in type 'PgliteDatabase<Record<string, never>>' but required in type '{ $client: PGlite; }'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(83,12): error TS18048: 'c' is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(84,12): error TS18048: 'c' is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(85,12): error TS18048: 'c' is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(100,7): error TS2532: Object is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(105,40): error TS2345: Argument of type 'PublicApiCandidate | undefined' is not assignable to parameter of type 'PublicApiCandidate'.
+  Type 'undefined' is not assignable to type 'PublicApiCandidate'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(112,12): error TS2532: Object is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(112,53): error TS2532: Object is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(121,28): error TS2345: Argument of type 'PublicApiCandidate | undefined' is not assignable to parameter of type 'PublicApiCandidate'.
+  Type 'undefined' is not assignable to type 'PublicApiCandidate'.
+?덭LIFECYCLE??Command failed with exit code 2.

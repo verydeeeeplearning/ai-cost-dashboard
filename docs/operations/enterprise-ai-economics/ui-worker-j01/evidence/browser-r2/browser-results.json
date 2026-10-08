@@ -1,0 +1,162 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config=test/support/enterprise-ui-j01-playwright.config.ts",
+      "public-api-candidates.spec.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-j01-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/j01-followup/browser-r2/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "public-api-candidates.spec.ts",
+          "next-http.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j01-followup\\browser-r2\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "public-api-candidates.spec.ts",
+      "file": "public-api-candidates.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·서버 고정·정정·현재권리와 모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 37428,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5')\nExpected substring: \u001b[32m\"미\u001b[7m확인\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"미\u001b[7m리보기 · 전체 TCA 미산정 · PRICE_EFFECTIVE_DATE_UNCONFIRMED · 확인 부분 21 USD누락 category.personnel · price.3c4de606-6029-4410-8d0e-addb4e7c1400.applicability · public_price:3c4de606-6029-4410-8d0e-addb4e7c1400 · price.c7e0eb10-8df8-4ff0-beaf-1775f0da248d.applicability · public_price:c7e0eb10-8df8-4ff0-beaf-1775f0da248d · human-review · retry-usage공개 후보 TC 고정 · perceptron/perceptron-mk1.5\u001b[27m\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5')\u001b[22m\n\u001b[2m    50 × locator resolved to <div data-testid=\"public-preview-perceptron/perceptron-mk1.5\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"미리보기 · 전체 TCA 미산정 · PRICE_EFFECTIVE_DATE_UNCONFIRMED · 확인 부분 21 USD누락 category.personnel · price.3c4de606-6029-4410-8d0e-addb4e7c1400.applicability · public_price:3c4de606-6029-4410-8d0e-addb4e7c1400 · price.c7e0eb10-8df8-4ff0-beaf-1775f0da248d.applicability · public_price:c7e0eb10-8df8-4ff0-beaf-1775f0da248d · human-review · retry-usage공개 후보 TC 고정 · perceptron/perceptron-mk1.5\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5')\nExpected substring: \u001b[32m\"미\u001b[7m확인\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"미\u001b[7m리보기 · 전체 TCA 미산정 · PRICE_EFFECTIVE_DATE_UNCONFIRMED · 확인 부분 21 USD누락 category.personnel · price.3c4de606-6029-4410-8d0e-addb4e7c1400.applicability · public_price:3c4de606-6029-4410-8d0e-addb4e7c1400 · price.c7e0eb10-8df8-4ff0-beaf-1775f0da248d.applicability · public_price:c7e0eb10-8df8-4ff0-beaf-1775f0da248d · human-review · retry-usage공개 후보 TC 고정 · perceptron/perceptron-mk1.5\u001b[27m\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5')\u001b[22m\n\u001b[2m    50 × locator resolved to <div data-testid=\"public-preview-perceptron/perceptron-mk1.5\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"미리보기 · 전체 TCA 미산정 · PRICE_EFFECTIVE_DATE_UNCONFIRMED · 확인 부분 21 USD누락 category.personnel · price.3c4de606-6029-4410-8d0e-addb4e7c1400.applicability · public_price:3c4de606-6029-4410-8d0e-addb4e7c1400 · price.c7e0eb10-8df8-4ff0-beaf-1775f0da248d.applicability · public_price:c7e0eb10-8df8-4ff0-beaf-1775f0da248d · human-review · retry-usage공개 후보 TC 고정 · perceptron/perceptron-mk1.5\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\public-api-candidates.spec.ts:77:75",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\public-api-candidates.spec.ts",
+                      "column": 75,
+                      "line": 77
+                    },
+                    "snippet": "  75 |   for (const [index, name] of names.entries()) {\n  76 |     await button(page, `공개 후보 TC 미리보기 · ${name}`).click()\n> 77 |     await expect(panel(page, name).getByTestId(`public-preview-${name}`)).toContainText('미확인')\n     |                                                                           ^\n  78 |     await expect(panel(page, name).getByTestId(`public-preview-${name}`)).toContainText(\n  79 |       'human-review',\n  80 |     )"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\public-api-candidates.spec.ts",
+                        "column": 75,
+                        "line": 77
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5')\nExpected substring: \u001b[32m\"미\u001b[7m확인\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"미\u001b[7m리보기 · 전체 TCA 미산정 · PRICE_EFFECTIVE_DATE_UNCONFIRMED · 확인 부분 21 USD누락 category.personnel · price.3c4de606-6029-4410-8d0e-addb4e7c1400.applicability · public_price:3c4de606-6029-4410-8d0e-addb4e7c1400 · price.c7e0eb10-8df8-4ff0-beaf-1775f0da248d.applicability · public_price:c7e0eb10-8df8-4ff0-beaf-1775f0da248d · human-review · retry-usage공개 후보 TC 고정 · perceptron/perceptron-mk1.5\u001b[27m\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-preview-perceptron/perceptron-mk1.5')\u001b[22m\n\u001b[2m    50 × locator resolved to <div data-testid=\"public-preview-perceptron/perceptron-mk1.5\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"미리보기 · 전체 TCA 미산정 · PRICE_EFFECTIVE_DATE_UNCONFIRMED · 확인 부분 21 USD누락 category.personnel · price.3c4de606-6029-4410-8d0e-addb4e7c1400.applicability · public_price:3c4de606-6029-4410-8d0e-addb4e7c1400 · price.c7e0eb10-8df8-4ff0-beaf-1775f0da248d.applicability · public_price:c7e0eb10-8df8-4ff0-beaf-1775f0da248d · human-review · retry-usage공개 후보 TC 고정 · perceptron/perceptron-mk1.5\"\u001b[22m\n\n\n  75 |   for (const [index, name] of names.entries()) {\n  76 |     await button(page, `공개 후보 TC 미리보기 · ${name}`).click()\n> 77 |     await expect(panel(page, name).getByTestId(`public-preview-${name}`)).toContainText('미확인')\n     |                                                                           ^\n  78 |     await expect(panel(page, name).getByTestId(`public-preview-${name}`)).toContainText(\n  79 |       'human-review',\n  80 |     )\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\public-api-candidates.spec.ts:77:75"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T18:01:50.144Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j01-followup\\browser-r2\\browser\\public-api-candidates-J01--a4153-비용-공수-누락·서버-고정·정정·현재권리와-모바일\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j01-followup\\browser-r2\\browser\\public-api-candidates-J01--a4153-비용-공수-누락·서버-고정·정정·현재권리와-모바일\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j01-followup\\browser-r2\\browser\\public-api-candidates-J01--a4153-비용-공수-누락·서버-고정·정정·현재권리와-모바일\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\public-api-candidates.spec.ts",
+                    "column": 75,
+                    "line": 77
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e05634cb575cea4818be-2e9df4b312357333bdf2",
+          "file": "public-api-candidates.spec.ts",
+          "line": 22,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T18:01:49.569Z",
+    "duration": 39144.701,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "60f354b36c990b7c90ce9eaa5022221876a2efbc",
+  "receivingCommit": "999a778d2392947dab5a685d97817dd68b8b9b50",
+  "paths": [
+    "src/app/api/catalog/current/route.ts",
+    "src/app/api/catalog/models/route.ts",
+    "src/app/api/catalog/releases/[releaseId]/route.ts",
+    "src/app/api/health/route.ts",
+    "src/app/api/webhooks/clerk/route.ts",
+    "src/infrastructure/http/route.ts",
+    "src/infrastructure/http/routes/enterprise-composition.ts",
+    "src/infrastructure/http/routes/platform-composition.ts"
+  ],
+  "compositionResolution": "기존 조립 내용 보존, 승인된 RouteHandler→NextRouteHandler 타입 변경만 적용",
+  "typeOccurrences": 18
+}

@@ -1,0 +1,54 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7
+> tsc --noEmit
+
+src/infrastructure/api-client/enterprise-public-price-api-client.ts(54,366): error TS2322: Type '{ key: string; categoryId: string; required: boolean; }' is not assignable to type '{ readonly key: string; readonly categoryId: "model_api" | "ai_seats" | "compute" | "facility_energy" | "data_search" | "platform" | "personnel" | "security_controls" | "model_development" | "change_management" | "maintenance_support"; readonly required: boolean; }'.
+  Types of property 'categoryId' are incompatible.
+    Type 'string' is not assignable to type '"model_api" | "ai_seats" | "compute" | "facility_energy" | "data_search" | "platform" | "personnel" | "security_controls" | "model_development" | "change_management" | "maintenance_support"'.
+src/infrastructure/api-client/enterprise-public-price-api-client.ts(54,507): error TS2322: Type 'string' is not assignable to type '"model_api" | "ai_seats" | "compute" | "facility_energy" | "data_search" | "platform" | "personnel" | "security_controls" | "model_development" | "change_management" | "maintenance_support"'.
+src/infrastructure/api-client/enterprise-public-price-api-client.ts(54,572): error TS2322: Type 'string' is not assignable to type '"model_api" | "ai_seats" | "compute" | "facility_energy" | "data_search" | "platform" | "personnel" | "security_controls" | "model_development" | "change_management" | "maintenance_support"'.
+test/integration/http/enterprise-next-route-entry.test.ts(89,5): error TS2322: Type 'NextRouteHandler' is not assignable to type 'RouteHandler'.
+  Types of parameters 'context' and 'context' are incompatible.
+    Type '{ readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }' is not assignable to type '{ readonly params: Promise<Readonly<Record<string, string | string[]>>>; }'.
+      Types of property 'params' are incompatible.
+        Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<Readonly<Record<string, string | string[]>>>'.
+          Type 'undefined' is not assignable to type 'Promise<Readonly<Record<string, string | string[]>>>'.
+test/integration/http/enterprise-next-route-entry.test.ts(90,5): error TS2322: Type 'NextRouteHandler' is not assignable to type 'RouteHandler'.
+  Types of parameters 'context' and 'context' are incompatible.
+    Type '{ readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }' is not assignable to type '{ readonly params: Promise<Readonly<Record<string, string | string[]>>>; }'.
+      Types of property 'params' are incompatible.
+        Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<Readonly<Record<string, string | string[]>>>'.
+          Type 'undefined' is not assignable to type 'Promise<Readonly<Record<string, string | string[]>>>'.
+test/integration/http/enterprise-next-route-entry.test.ts(91,5): error TS2322: Type 'NextRouteHandler' is not assignable to type 'RouteHandler'.
+  Types of parameters 'context' and 'context' are incompatible.
+    Type '{ readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }' is not assignable to type '{ readonly params: Promise<Readonly<Record<string, string | string[]>>>; }'.
+      Types of property 'params' are incompatible.
+        Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<Readonly<Record<string, string | string[]>>>'.
+          Type 'undefined' is not assignable to type 'Promise<Readonly<Record<string, string | string[]>>>'.
+test/integration/http/enterprise-next-route-entry.test.ts(92,5): error TS2322: Type 'NextRouteHandler' is not assignable to type 'RouteHandler'.
+  Types of parameters 'context' and 'context' are incompatible.
+    Type '{ readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }' is not assignable to type '{ readonly params: Promise<Readonly<Record<string, string | string[]>>>; }'.
+      Types of property 'params' are incompatible.
+        Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<Readonly<Record<string, string | string[]>>>'.
+          Type 'undefined' is not assignable to type 'Promise<Readonly<Record<string, string | string[]>>>'.
+test/integration/http/enterprise-next-route-entry.test.ts(93,5): error TS2322: Type 'NextRouteHandler' is not assignable to type 'RouteHandler'.
+  Types of parameters 'context' and 'context' are incompatible.
+    Type '{ readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }' is not assignable to type '{ readonly params: Promise<Readonly<Record<string, string | string[]>>>; }'.
+      Types of property 'params' are incompatible.
+        Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<Readonly<Record<string, string | string[]>>>'.
+          Type 'undefined' is not assignable to type 'Promise<Readonly<Record<string, string | string[]>>>'.
+test/support/enterprise-ui-v6v7-server.ts(232,90): error TS2322: Type 'TestDatabase' is not assignable to type '{ client: PGlite; db: PgliteDatabase<Record<string, never>> & { $client: PGlite; }; close: () => Promise<void>; }'.
+  Types of property 'db' are incompatible.
+    Type 'PgliteDatabase<Record<string, never>>' is not assignable to type 'PgliteDatabase<Record<string, never>> & { $client: PGlite; }'.
+      Property '$client' is missing in type 'PgliteDatabase<Record<string, never>>' but required in type '{ $client: PGlite; }'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(12,12): error TS18048: 'c' is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(13,12): error TS18048: 'c' is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(14,12): error TS18048: 'c' is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(23,12): error TS2532: Object is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(27,40): error TS2345: Argument of type 'PublicApiCandidate | undefined' is not assignable to parameter of type 'PublicApiCandidate'.
+  Type 'undefined' is not assignable to type 'PublicApiCandidate'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(30,12): error TS2532: Object is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(30,53): error TS2532: Object is possibly 'undefined'.
+test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts(33,39): error TS2345: Argument of type 'PublicApiCandidate | undefined' is not assignable to parameter of type 'PublicApiCandidate'.
+  Type 'undefined' is not assignable to type 'PublicApiCandidate'.
+?덭LIFECYCLE??Command failed with exit code 2.
