@@ -7,17 +7,26 @@ import {
   replayArchivedLegacyPlan,
   buildArchivedLegacyPlanProjection,
 } from './archives/legacy-projection-92e21d.mjs'
+import {
+  replayArchivedLegacyPlan as replayAaaLegacyPlan,
+  buildArchivedLegacyPlanProjection as buildAaaLegacyProjection,
+} from './archives/legacy-projection-aaa49a.mjs'
+export const ARCHIVED_LEGACY_PROJECTION_AAA_HASH =
+  'aaa49ae40373e5fb3599083a2cf3a3ce1d86ff1457198ecc298cc76c3a63f788'
 export const ARCHIVED_LEGACY_PROJECTION_92_HASH =
   '92e21d7b0987ae19ac216565af5f1fde6e41b646c482c413b28400c56d2d5f0e'
 export const KNOWN_LEGACY_PROJECTION_ARTIFACT_HASHES = [
   ARCHIVED_LEGACY_PROJECTION_92_HASH,
   LEGACY_PLAN_PROJECTION_ARTIFACT_HASH,
+  ARCHIVED_LEGACY_PROJECTION_AAA_HASH,
 ] as const
 function engine(artifactHash: string) {
   if (artifactHash === ARCHIVED_LEGACY_PROJECTION_92_HASH)
     return { replay: replayArchivedLegacyPlan, build: buildArchivedLegacyPlanProjection }
   if (artifactHash === LEGACY_PLAN_PROJECTION_ARTIFACT_HASH)
     return { replay: replayFixedLegacyPlan, build: buildLegacyPlanProjection }
+  if (artifactHash === ARCHIVED_LEGACY_PROJECTION_AAA_HASH)
+    return { replay: replayAaaLegacyPlan, build: buildAaaLegacyProjection }
   throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
 }
 /** 고정 identity만 선택하며 최신 코드로 묵시적으로 바꾸지 않는다. */

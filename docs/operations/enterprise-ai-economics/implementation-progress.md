@@ -349,3 +349,8 @@ nullable 기준안과 후보0/1 작성 중 초안 저장·조회, BASELINE_MISSI
 
 - UI3commit7419e477/1f907a5c/c7761a26를d67e1fb0/17b1311a/e6449469로반영했다. native575/source15/이전911보고 GitbytesSHA 모두일치. 일회성core.longpaths로지정evidence디렉터리만복원했으며전역설정변경없음. shell2파일은부모배정UI소유유지.
 - GETtca-ledger-revisions/:revisionId?dataMode&expectedLedgerHash로strict고정identity/detail을조회하고기존read도plan/support transitive readguard를소비한다. 원래부재RED3FAIL→owning4PASS, 관련기존12PASS, type/lint0/format/archPASS. GET무쓰기/과거head변경/권리회수/fresh회수/간접원천403/고정원장보존을실제PGlite검증했다. fixed-ledger-detail-read/README.md·api-contract.md참조. UI/NextTCP/livePG/고객/최신whole미실행. 최신180은95PASS3FAIL82PARTIAL상태를유지하고UI후속자료/잔여gap을갱신했다.
+
+
+### 2026-10-08 지원료953·계획aaa 후속변경 전 보존
+
+지원료고정원천/모수/정책/출력의독립TC전체문서재현과계획selected/baseline proof를별도보관했다. 원문57/105개·독립bundlepin·finite dispatcher·정적verifier 연결. 원래RED10PASS3FAIL→7파일39PASS, type/lint0/format/artifact/arch1624·8308PASS. 기존archive/golden수정없음. engine-preservation-953-aaa/README.md참조. T08/billing/G04소비·권리native경합수리·최신whole/전체180은후속이며공식95/3/82유지.
