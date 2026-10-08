@@ -1,0 +1,21 @@
+UI_NEXT_CONFIG_INJECTED
+??Running next.config took 40ms
+UI_NEXT_WEBPACK true nodejs
+UI_NEXT_WEBPACK true edge
+UI_NEXT_WEBPACK false undefined
+UI_NEXT_CONFIG_INJECTED
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3192
+??Compiling /enterprise/synthetic-server/screens/[screenId] ...
+ GET /enterprise/synthetic-server/screens/actuals 200 in 8.5s (next.js: 8.0s, application-code: 472ms)
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+??Compiling /api/organizations/[organizationId]/enterprise/billing-demo-fixtures ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo 200 in 6.2s (next.js: 5.4s, proxy.ts: 264ms, application-code: 514ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports 422 in 2.7s (next.js: 2.4s, proxy.ts: 18ms, application-code: 354ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports"}
+ GET /enterprise/synthetic-server/screens/actuals 200 in 615ms (next.js: 181ms, application-code: 434ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo 200 in 131ms (next.js: 92ms, proxy.ts: 17ms, application-code: 23ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports 422 in 48ms (next.js: 16ms, proxy.ts: 9ms, application-code: 23ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports"}

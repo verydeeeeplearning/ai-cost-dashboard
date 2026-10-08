@@ -1,0 +1,9 @@
+[codex/windows-enterprise-ui-v6v7 bdab44b1] feat: 합성 청구 정정과 제한범위 비교 서버 연결(E07 후속)
+ 11 files changed, 1235 insertions(+), 7 deletions(-)
+ create mode 100644 src/app/enterprise/server/server-billing-scope-panel.tsx
+ create mode 100644 src/infrastructure/api-client/enterprise-billing-scope-api-client.ts
+ create mode 100644 test/e2e/enterprise-ui-v6v7/billing-measurement-regression.spec.ts
+ create mode 100644 test/e2e/enterprise-ui-v6v7/billing-scope.spec.ts
+ create mode 100644 test/support/enterprise-ui-j07-billing.ts
+ create mode 100644 test/support/enterprise-ui-j07-playwright.config.ts
+ create mode 100644 test/unit/infrastructure/api-client/enterprise-ui-billing-scope-api-client.test.ts

@@ -1,0 +1,109 @@
+{
+  "implementation": {
+    "sha": "bdab44b12f4a2f93f598ec7614c01f0649185afb",
+    "files": [
+      "src/app/enterprise/server-demo-client.tsx",
+      "src/app/enterprise/server/server-billing-scope-panel.tsx",
+      "src/app/enterprise/server/server-workspace-types.ts",
+      "src/infrastructure/api-client/enterprise-billing-scope-api-client.ts",
+      "src/presentation/enterprise/server-measurement-panel.tsx",
+      "test/e2e/enterprise-ui-v6v7/billing-measurement-regression.spec.ts",
+      "test/e2e/enterprise-ui-v6v7/billing-scope.spec.ts",
+      "test/support/enterprise-ui-j07-billing.ts",
+      "test/support/enterprise-ui-j07-playwright.config.ts",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "test/unit/infrastructure/api-client/enterprise-ui-billing-scope-api-client.test.ts"
+    ],
+    "parentContract": "88094b0c3a0f5547d7f944b8a7c295257c9a9fac",
+    "receivingOnlyDoNotPick": "39f2a00127c576af66dbd7476458f3a2b5d17bfa"
+  },
+  "parentBillingContract": "88094b0c3a0f5547d7f944b8a7c295257c9a9fac",
+  "receivingOnlyDoNotPick": "39f2a00127c576af66dbd7476458f3a2b5d17bfa",
+  "receivedFiles": {
+    "source": "88094b0c3a0f5547d7f944b8a7c295257c9a9fac",
+    "receivingOnlyDoNotCherryPick": "39f2a00127c576af66dbd7476458f3a2b5d17bfa",
+    "paths": [
+      "src/app/api/organizations/[organizationId]/enterprise/billing-demo-fixtures/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/billing-demo-imports/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/billing-scope-comparisons/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/billing-scope-mappings/[mappingId]/revisions/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/billing-scope-mappings/[mappingId]/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/billing-scope-mappings/route.ts",
+      "src/application/enterprise/dtos/billing-scope-comparison.ts",
+      "src/application/enterprise/ports/billing-correction-impact-reader.ts",
+      "src/application/enterprise/ports/billing-demo-fixture-reader.ts",
+      "src/application/enterprise/ports/billing-production-unit-of-work.ts",
+      "src/application/enterprise/ports/billing-scope-mapping-repository.ts",
+      "src/application/enterprise/ports/billing-scope-reader.ts",
+      "src/application/enterprise/use-cases/billing-production.ts",
+      "src/application/enterprise/use-cases/compare-billing-scope.ts",
+      "src/application/enterprise/use-cases/record-billing-correction-signals.ts",
+      "src/domain/enterprise/billing-scope-comparison.ts",
+      "src/domain/enterprise/billing-scope-mapping.ts",
+      "src/infrastructure/db/billing-confirmation-signals.ts",
+      "src/infrastructure/db/billing-production-unit-of-work.ts",
+      "src/infrastructure/db/repositories/billing-correction-impact-reader.ts",
+      "src/infrastructure/db/repositories/billing-scope-mapping-repository.ts",
+      "src/infrastructure/db/repositories/billing-scope-projection-reader.ts",
+      "src/infrastructure/db/schema/enterprise-billing-scope-mappings.ts",
+      "src/infrastructure/enterprise/billing-demo-fixtures.ts",
+      "src/infrastructure/http/routes/enterprise-billing-scope-api.ts",
+      "src/infrastructure/import/archives/billing-csv-1/.gitattributes",
+      "src/infrastructure/import/archives/billing-csv-1/billing-csv-parser.ts",
+      "src/infrastructure/import/archives/billing-csv-1/billing-file-parser.ts",
+      "src/infrastructure/import/archives/billing-csv-1/csv-tokenizer.ts",
+      "src/infrastructure/import/archives/billing-csv-1/manifest.json",
+      "src/infrastructure/persistence/billing-scope-mapping-schema.ts",
+      "src/application/enterprise/capabilities.ts",
+      "src/domain/platform/audit/audit-action.ts",
+      "src/presentation/copy.ts",
+      "src/infrastructure/config/server-container.ts",
+      "src/infrastructure/db/unit-of-work.ts",
+      "src/infrastructure/http/routes/platform-composition.ts",
+      "drizzle/0045_enterprise_billing_scope.sql",
+      "drizzle/meta/0045_snapshot.json",
+      "drizzle/meta/_journal.json",
+      "src/infrastructure/db/schema/index.ts",
+      "src/infrastructure/http/routes/enterprise-composition.ts"
+    ],
+    "commonComposition": "Parent billing imports/dependency/route block only; previous common wiring preserved",
+    "schemaIndex": "Only parent billing export added",
+    "migrations": "Exact parent0045 and originaljournal/snapshot; no renumbering/rewriting"
+  },
+  "parser": {
+    "parent": "88094b0c3a0f5547d7f944b8a7c295257c9a9fac",
+    "exact": true,
+    "files": [
+      {
+        "path": "src/infrastructure/import/archives/billing-csv-1/.gitattributes",
+        "bytes": 36,
+        "sha256": "fc1f021b2d0d270b0254ca3eae87a5d5c847242f59bb39aa48aba18a1a32fb42"
+      },
+      {
+        "path": "src/infrastructure/import/archives/billing-csv-1/billing-csv-parser.ts",
+        "bytes": 5852,
+        "sha256": "30d8b8dfaf15b931d9755374d5697979d3a7fde7efab0840f780ea3cf0bf3818"
+      },
+      {
+        "path": "src/infrastructure/import/archives/billing-csv-1/billing-file-parser.ts",
+        "bytes": 2114,
+        "sha256": "28dfbc693ae76fb979e9bfaba7cddaa3ee8da7cf74034f4b224674f83e3c32a2"
+      },
+      {
+        "path": "src/infrastructure/import/archives/billing-csv-1/csv-tokenizer.ts",
+        "bytes": 2490,
+        "sha256": "14edd40690a19752a01102149d8cbc0be0ad77a56daa6d1f9559c7e19f0eb575"
+      },
+      {
+        "path": "src/infrastructure/import/archives/billing-csv-1/manifest.json",
+        "bytes": 537,
+        "sha256": "8f6ba68c157d51b61f6dff39a5892db3c8f3ff99c67f649d04df4e9e1fb8a0bd"
+      }
+    ],
+    "artifactHash": "93bfcbfc41f810e6acf10f27ae073d8a7bce6fb8a1c375d402e13996a82a4003"
+  },
+  "uiAddedProductApiOrSql": false,
+  "receivedParentFormalMigration": "0045",
+  "newJ08Pending": "e2b0bbe76b0c42b283ffd7c682f5fb2514f8a9a7",
+  "sourceOwnership": "own client/forms/testfixture only; parent UoW/SQL/API/auth/root/shell unchanged"
+}

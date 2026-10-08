@@ -1,0 +1,32 @@
+{
+  "mode": "synthetic actor/data; actual compiled Next HTTP+production UoW+migrated isolated PGlite",
+  "url": "http://localhost:3192/enterprise/synthetic-server/screens/actuals?reviewView=%EC%8B%A4%EC%A0%81%C2%B7%EA%B2%BD%EC%A0%9C%EC%84%B1&measurementKind=quality&labor-importId=33c28aaf-cfe7-4a58-a230-6633b8363364&labor-datasetRevision=b795708c-b085-4ec7-ad91-0ac3266c71a6&importId=673bac6b-8305-435b-acc0-459bfcd6f2e3&quality-importId=673bac6b-8305-435b-acc0-459bfcd6f2e3&datasetRevision=73cf9835-9c3a-4ef0-8e25-e9175c19c89b&quality-datasetRevision=73cf9835-9c3a-4ef0-8e25-e9175c19c89b",
+  "body": "전용 로컬 서버 저장\n\n합성 자료를 실제 typed HTTP handler·격리 DB에 저장합니다. 고객 연동·실인증·운영 인수는 별도입니다.\n\n업무·검토 요약\n대안 비교\n업무 정의·요구 조건\n비용·경제성\n운영 공수·수요·재투입\n공유 자원\n계약 조건\n투자 조합\n고정 검토·선택\n실적 정정\n상품 조건\n전용 로컬 HTTP·격리 DB\n\n기존 typed handler와 현재 DB 권한을 사용하는 합성 시험입니다. 실제 고객 연동·Clerk 로그인·운영 DB 검증은 포함하지 않습니다.\n\n11개 합성 시연 화면 열기\nTC 고정\n실적·경제성\n합성 청구 · 제한범위 비교\n선택한 API 비용 · 전체 절감액 미산정\n\n서버 고정 합성 CSV를 미리보기·확정하고 명시한 원장 행과 비교합니다. 내부 공수·품질 실적은 아래의 별도 입력 흐름이며, 같은 범위의 성과·편익 참조가 연결되기 전에는 미확인입니다. 고객 파일과 공급업체 계정은 연결하지 않습니다.\n\n고정 합성 청구 원문\nB-CASH-BASE\nB-CASH-CORRECTED\nB-CASH-PARTIAL\nB-CASH-TAX-CREDIT\n\nopenai · enterprise-demo-account · 2026-10-01T00:00:00.000Z~2026-11-01T00:00:00.000Z UTC · invoiced_cost · 합성 원문 SHA a38d8875f10182282a54ebbe513dc1a7e9ae1c24493d6656dc13b26f623145a9 · parser billing-csv/1 / 93bfcbfc41f810e6acf10f27ae073d8a7bce6fb8a1c375d402e13996a82a4003\n\n청구 미리보기 저장 확인현재 권한으로 청구 다시 조회\n내부 자료 없는 합성 측정 계획\n브라우저 시연 계획\n\n내부 실적이 없어도 담당·첫 확인일·확인 임계값을 기록합니다. 서버 관측·승인·실현 ROI가 아닙니다.\n\n첫 확인일\n자료 담당 역할\n필수 품질 확인 임계값\n유효 결과당 최대 비용 임계값\n합성 측정 계획 저장\n서버 실적 확인·정정\n합성 실적 · 서버 고정 개정\n\n미리보기·검증·확정은 각각 저장 단계입니다. 정정은 새 import와 같은 dataset의 현재 개정·generation으로 저장합니다.\n\n실적 종류\n결과 완료\n품질 · 공동 판정\n공수 · 원단위 시간\n청구 · 위의 고정 합성 CSV 경로 이용\n같은 종류의 합성 실적 예시 불러오기\n실적 JSON 입력\n실적 코호트 ID\n\n같은 업무·정의·기간·코호트의 확정 실적은 기존 dataset을 조회한 뒤 정정합니다.\n\n합성 실적 파일\n\n선택 파일: 합성 실적 기본 파일 · 합성 JSON 실적 원천 · CSV parser 연결은 별도 검증 범위\n\n서버 실적 미리보기 저장\n서버 실적 검증\n서버 실적 정정 확인\n서버 import 반려\n\n서버 import 673bac6b-8305-435b-acc0-459bfcd6f2e3 · confirmed · generation 2 · 결과 확정 예\n\n원천 해시 4b1e3f6ffb1fbb9d25665fdac0a555f0fd292e55c5fdcc926e82b89ef52a949e · parser enterprise-measurement-json/1\n\n검증 오류 0건 · validation hash e9a6b29624f42566ee4c5bf8734f7b9986be8920c0c199579c17b83f5abf1a1a\n\n자료 종류 quality · 고정 dataset 9008ea3c-807c-46ae-bef5-3c8214f1d514 · 개정 73cf9835-9c3a-4ef0-8e25-e9175c19c89b · revision 2 · generation 2 · 합성 true\n\n원천 행\t종류\t결과 ID\nsynthetic-quality\tquality\t해당 없음\n현재 권한으로 실적 다시 조회\nROI 투자 가정 (KRW)\n서버 경제성 고정 평가",
+  "detail": {
+    "oldRevision": "8dfe84fa-966d-461a-8f0b-3d250fe579f6",
+    "oldRows": [
+      {
+        "sourceRecordKey": "synthetic-quality",
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "populationId": "cohort-1",
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "occurredAt": "2026-10-01T00:00:00.000Z",
+        "kind": "quality",
+        "evaluationStage": "joint_quality_slo",
+        "populationCount": "100",
+        "eligibleCount": "100",
+        "missingCount": "0",
+        "qualityPassedCount": "90",
+        "sloPassedCount": "90",
+        "jointPassedCount": "80",
+        "jointBasis": "assumed_joint",
+        "sampleMethod": "synthetic_sample"
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config=test/support/enterprise-ui-j07-playwright.config.ts",
+      "--grep=writer 비활성"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-j07-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/j07-followup/browser-disabled/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "billing-scope.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-followup\\browser-disabled\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "billing-scope.spec.ts",
+      "file": "billing-scope.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J07 writer 비활성 actual Next422는 청구 저장을 만들지 않는다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21770,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,11 +4,11 @@\u001b[39m\n\u001b[2m    \"baselines\": 0,\u001b[22m\n\u001b[2m    \"billing_admissions\": 0,\u001b[22m\n\u001b[2m    \"billing_heads\": 0,\u001b[22m\n\u001b[2m    \"billing_imports\": 0,\u001b[22m\n\u001b[2m    \"billing_mapping_revisions\": 0,\u001b[22m\n\u001b[32m-   \"completed_keys\": 2,\u001b[39m\n\u001b[31m+   \"completed_keys\": 3,\u001b[39m\n\u001b[2m    \"customer_reviews\": 0,\u001b[22m\n\u001b[2m    \"datasets\": 0,\u001b[22m\n\u001b[2m    \"economic\": 0,\u001b[22m\n\u001b[2m    \"imports\": 0,\u001b[22m\n\u001b[2m    \"receipts\": 0,\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,11 +4,11 @@\u001b[39m\n\u001b[2m    \"baselines\": 0,\u001b[22m\n\u001b[2m    \"billing_admissions\": 0,\u001b[22m\n\u001b[2m    \"billing_heads\": 0,\u001b[22m\n\u001b[2m    \"billing_imports\": 0,\u001b[22m\n\u001b[2m    \"billing_mapping_revisions\": 0,\u001b[22m\n\u001b[32m-   \"completed_keys\": 2,\u001b[39m\n\u001b[31m+   \"completed_keys\": 3,\u001b[39m\n\u001b[2m    \"customer_reviews\": 0,\u001b[22m\n\u001b[2m    \"datasets\": 0,\u001b[22m\n\u001b[2m    \"economic\": 0,\u001b[22m\n\u001b[2m    \"imports\": 0,\u001b[22m\n\u001b[2m    \"receipts\": 0,\u001b[22m\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts:26:41",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts",
+                      "column": 41,
+                      "line": 26
+                    },
+                    "snippet": "  24 |   await page.getByRole('button', { name: '청구 단계 저장', exact: true }).click()\n  25 |   await expect(panel.getByRole('alert')).toContainText('HTTP 422')\n> 26 |   expect((await stats(request)).counts).toEqual(before.counts)\n     |                                         ^\n  27 |   await writeFile(\n  28 |     resolve(output, 'disabled-proof.json'),\n  29 |     JSON.stringify("
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts",
+                        "column": 41,
+                        "line": 26
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,11 +4,11 @@\u001b[39m\n\u001b[2m    \"baselines\": 0,\u001b[22m\n\u001b[2m    \"billing_admissions\": 0,\u001b[22m\n\u001b[2m    \"billing_heads\": 0,\u001b[22m\n\u001b[2m    \"billing_imports\": 0,\u001b[22m\n\u001b[2m    \"billing_mapping_revisions\": 0,\u001b[22m\n\u001b[32m-   \"completed_keys\": 2,\u001b[39m\n\u001b[31m+   \"completed_keys\": 3,\u001b[39m\n\u001b[2m    \"customer_reviews\": 0,\u001b[22m\n\u001b[2m    \"datasets\": 0,\u001b[22m\n\u001b[2m    \"economic\": 0,\u001b[22m\n\u001b[2m    \"imports\": 0,\u001b[22m\n\u001b[2m    \"receipts\": 0,\u001b[22m\n\n  24 |   await page.getByRole('button', { name: '청구 단계 저장', exact: true }).click()\n  25 |   await expect(panel.getByRole('alert')).toContainText('HTTP 422')\n> 26 |   expect((await stats(request)).counts).toEqual(before.counts)\n     |                                         ^\n  27 |   await writeFile(\n  28 |     resolve(output, 'disabled-proof.json'),\n  29 |     JSON.stringify(\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts:26:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T21:01:24.964Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-followup\\browser-disabled\\browser\\billing-scope-J07-writer-비활성-actual-Next422는-청구-저장을-만들지-않는다\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-followup\\browser-disabled\\browser\\billing-scope-J07-writer-비활성-actual-Next422는-청구-저장을-만들지-않는다\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-followup\\browser-disabled\\browser\\billing-scope-J07-writer-비활성-actual-Next422는-청구-저장을-만들지-않는다\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts",
+                    "column": 41,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "018fadfe75f49782ac37-4d24c3bf6ba20b0b130a",
+          "file": "billing-scope.spec.ts",
+          "line": 14,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T21:01:24.484Z",
+    "duration": 23365.66,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

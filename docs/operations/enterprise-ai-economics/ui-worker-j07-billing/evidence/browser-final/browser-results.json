@@ -1,0 +1,162 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config=test/support/enterprise-ui-j07-playwright.config.ts",
+      "--grep=청구 서버 import"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-j07-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/j07-followup/browser-final/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "billing-scope.spec.ts",
+          "billing-measurement-regression.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-followup\\browser-final\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "billing-scope.spec.ts",
+      "file": "billing-scope.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 94535,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert')\nExpected substring: \u001b[32m\"HTTP 403\"\u001b[39m\nReceived string:    \u001b[31m\"VALIDATION_BLOCKED · HTTP 422 · 요청 467be58c-28f6-4ecb-825d-873e2c0c826e · 입력 보존\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert')\u001b[22m\n\u001b[2m    58 × locator resolved to <p role=\"alert\">VALIDATION_BLOCKED · HTTP 422 · 요청 467be58c-28f6-…</p>\u001b[22m\n\u001b[2m       - unexpected value \"VALIDATION_BLOCKED · HTTP 422 · 요청 467be58c-28f6-4ecb-825d-873e2c0c826e · 입력 보존\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert')\nExpected substring: \u001b[32m\"HTTP 403\"\u001b[39m\nReceived string:    \u001b[31m\"VALIDATION_BLOCKED · HTTP 422 · 요청 467be58c-28f6-4ecb-825d-873e2c0c826e · 입력 보존\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert')\u001b[22m\n\u001b[2m    58 × locator resolved to <p role=\"alert\">VALIDATION_BLOCKED · HTTP 422 · 요청 467be58c-28f6-…</p>\u001b[22m\n\u001b[2m       - unexpected value \"VALIDATION_BLOCKED · HTTP 422 · 요청 467be58c-28f6-4ecb-825d-873e2c0c826e · 입력 보존\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts:226:42",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts",
+                      "column": 42,
+                      "line": 226
+                    },
+                    "snippet": "  224 |   ).toBe(200)\n  225 |   await panel.getByRole('button', { name: '선택 범위 청구 비교 새 조회', exact: true }).click()\n> 226 |   await expect(panel.getByRole('alert')).toContainText('HTTP 403')\n      |                                          ^\n  227 |   await expect(panel.getByTestId('billing-comparison')).toHaveCount(0)\n  228 |   await panel.getByRole('button', { name: '이전 고정 청구 범위 조회', exact: true }).click()\n  229 |   await expect(panel.getByTestId('billing-historical')).toContainText(originalRevision!)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts",
+                        "column": 42,
+                        "line": 226
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert')\nExpected substring: \u001b[32m\"HTTP 403\"\u001b[39m\nReceived string:    \u001b[31m\"VALIDATION_BLOCKED · HTTP 422 · 요청 467be58c-28f6-4ecb-825d-873e2c0c826e · 입력 보존\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert')\u001b[22m\n\u001b[2m    58 × locator resolved to <p role=\"alert\">VALIDATION_BLOCKED · HTTP 422 · 요청 467be58c-28f6-…</p>\u001b[22m\n\u001b[2m       - unexpected value \"VALIDATION_BLOCKED · HTTP 422 · 요청 467be58c-28f6-4ecb-825d-873e2c0c826e · 입력 보존\"\u001b[22m\n\n\n  224 |   ).toBe(200)\n  225 |   await panel.getByRole('button', { name: '선택 범위 청구 비교 새 조회', exact: true }).click()\n> 226 |   await expect(panel.getByRole('alert')).toContainText('HTTP 403')\n      |                                          ^\n  227 |   await expect(panel.getByTestId('billing-comparison')).toHaveCount(0)\n  228 |   await panel.getByRole('button', { name: '이전 고정 청구 범위 조회', exact: true }).click()\n  229 |   await expect(panel.getByTestId('billing-historical')).toContainText(originalRevision!)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts:226:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T21:21:59.535Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-followup\\browser-final\\browser\\billing-scope-J07-청구-서버-im-0ce3e--CAS·현재head-비교·과거보존·재방문·모바일\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-followup\\browser-final\\browser\\billing-scope-J07-청구-서버-im-0ce3e--CAS·현재head-비교·과거보존·재방문·모바일\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-followup\\browser-final\\browser\\billing-scope-J07-청구-서버-im-0ce3e--CAS·현재head-비교·과거보존·재방문·모바일\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts",
+                    "column": 42,
+                    "line": 226
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "018fadfe75f49782ac37-0cda22a92c01ce4918ca",
+          "file": "billing-scope.spec.ts",
+          "line": 49,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T21:21:59.026Z",
+    "duration": 96036.283,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,17 @@
+src/app/enterprise/server-demo-client.tsx 146ms (unchanged)
+src/app/enterprise/server/server-workspace-types.ts 14ms (unchanged)
+src/presentation/enterprise/server-measurement-panel.tsx 61ms (unchanged)
+test/support/enterprise-ui-v6v7-server.ts 81ms (unchanged)
+src/app/enterprise/server/server-billing-scope-panel.tsx 44ms
+src/infrastructure/api-client/enterprise-billing-scope-api-client.ts 9ms (unchanged)
+[error] test/e2e/enterprise-ui-v6v7/billing-scope.spec.ts: SyntaxError: Unterminated string literal. (7:900)
+[error]    5 | async function stats(request:APIRequestContext){return(await request.get('/__ui-fixture/stats',{headers})).json()}
+[error]    6 | test('J07 writer 비활성 actual Next422는 청구 저장을 만들지 않는다',async({page,request})=>{
+[error] >  7 |  test.skip(!disabled,'writer 비활성 격리 process');await mkdir(output,{recursive:true});const before=await stats(request);await page.goto('/enterprise/synthetic-server/screens/actuals');const panel=page.getByRole('region',{name:'합성 청구 · 제한범위 비교',exact:true});await expect(panel.getByRole('button',{name:'청구 미리보기 저장 확인',exact:true})).toBeEnabled();await panel.getByRole('button',{name:'청구 미리보기 저장 확인',exact:true}).click();await page.getByRole('button',{name:'청구 단계 저장',exact:true}).click();await expect(panel.getByRole('alert')).toContainText('HTTP 422');expect((await stats(request)).counts).toEqual(before.counts);await writeFile(resolve(output,'disabled-proof.json'),JSON.stringify({before:before.counts,after:(await stats(request)).counts,status:422,transport:(await stats(request)).journal.filter((x:{path:string})=>x.path.includes('/billing-')),writer:'defaultfalse; isolatedprocess only'},null,2)+'
+[error]      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^
+[error]    8 | ')
+[error]    9 | })
+[error]   10 | test('J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일',async({page,request})=>{
+test/support/enterprise-ui-j07-billing.ts 8ms (unchanged)
+test/support/enterprise-ui-j07-playwright.config.ts 1ms
+test/unit/infrastructure/api-client/enterprise-ui-billing-scope-api-client.test.ts 5ms (unchanged)

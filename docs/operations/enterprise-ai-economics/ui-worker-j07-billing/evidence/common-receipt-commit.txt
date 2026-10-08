@@ -1,0 +1,31 @@
+[codex/windows-enterprise-ui-v6v7 39f2a001] chore: 승인된 J07 billing 저장 leaf와 atomic hook 수신(UI 전용)
+ 42 files changed, 32586 insertions(+), 48 deletions(-)
+ create mode 100644 drizzle/0045_enterprise_billing_scope.sql
+ create mode 100644 drizzle/meta/0045_snapshot.json
+ create mode 100644 src/app/api/organizations/[organizationId]/enterprise/billing-demo-fixtures/route.ts
+ create mode 100644 src/app/api/organizations/[organizationId]/enterprise/billing-demo-imports/route.ts
+ create mode 100644 src/app/api/organizations/[organizationId]/enterprise/billing-scope-comparisons/route.ts
+ create mode 100644 src/app/api/organizations/[organizationId]/enterprise/billing-scope-mappings/[mappingId]/revisions/route.ts
+ create mode 100644 src/app/api/organizations/[organizationId]/enterprise/billing-scope-mappings/[mappingId]/route.ts
+ create mode 100644 src/app/api/organizations/[organizationId]/enterprise/billing-scope-mappings/route.ts
+ create mode 100644 src/application/enterprise/ports/billing-correction-impact-reader.ts
+ create mode 100644 src/application/enterprise/ports/billing-demo-fixture-reader.ts
+ create mode 100644 src/application/enterprise/ports/billing-production-unit-of-work.ts
+ create mode 100644 src/application/enterprise/ports/billing-scope-mapping-repository.ts
+ create mode 100644 src/application/enterprise/use-cases/billing-production.ts
+ create mode 100644 src/application/enterprise/use-cases/record-billing-correction-signals.ts
+ create mode 100644 src/domain/enterprise/billing-scope-mapping.ts
+ create mode 100644 src/infrastructure/db/billing-confirmation-signals.ts
+ create mode 100644 src/infrastructure/db/billing-production-unit-of-work.ts
+ create mode 100644 src/infrastructure/db/repositories/billing-correction-impact-reader.ts
+ create mode 100644 src/infrastructure/db/repositories/billing-scope-mapping-repository.ts
+ create mode 100644 src/infrastructure/db/repositories/billing-scope-projection-reader.ts
+ create mode 100644 src/infrastructure/db/schema/enterprise-billing-scope-mappings.ts
+ create mode 100644 src/infrastructure/enterprise/billing-demo-fixtures.ts
+ create mode 100644 src/infrastructure/http/routes/enterprise-billing-scope-api.ts
+ create mode 100644 src/infrastructure/import/archives/billing-csv-1/.gitattributes
+ create mode 100644 src/infrastructure/import/archives/billing-csv-1/billing-csv-parser.ts
+ create mode 100644 src/infrastructure/import/archives/billing-csv-1/billing-file-parser.ts
+ create mode 100644 src/infrastructure/import/archives/billing-csv-1/csv-tokenizer.ts
+ create mode 100644 src/infrastructure/import/archives/billing-csv-1/manifest.json
+ create mode 100644 src/infrastructure/persistence/billing-scope-mapping-schema.ts

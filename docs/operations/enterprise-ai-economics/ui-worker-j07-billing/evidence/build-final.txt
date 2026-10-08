@@ -1,0 +1,312 @@
+
+> ai-cost-dashboard@0.1.0 build C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7
+> next build
+
+??Next.js 16.3.6 (Turbopack)
+??Running next.config.ts took 80ms
+
+  Creating an optimized production build ...
+??Compiled successfully in 15.1s
+  Running TypeScript ...
+  Finished TypeScript in 55s ...
+  Collecting page data using 21 workers ...
+  Generating static pages using 21 workers (0/30) ...
+  Generating static pages using 21 workers (7/30) 
+  Generating static pages using 21 workers (14/30) 
+  Generating static pages using 21 workers (22/30) 
+??Generating static pages using 21 workers (30/30) in 829ms
+  Finalizing page optimization ...
+
+Route (app)
+????/
+????/_not-found
+????/account
+??? /api/benchmarks
+??? /api/benchmarks/[revisionId]
+??? /api/benchmarks/selections
+??? /api/benchmarks/snapshots/[snapshotId]
+??? /api/billing/connections/[connectionId]
+??? /api/billing/connections/[connectionId]/sync
+??? /api/billing/imports/[importId]
+??? /api/billing/imports/[importId]/confirm
+??? /api/billing/imports/[importId]/reject
+??? /api/budget-baselines/[baselineId]/comparison
+??? /api/budget-baselines/[baselineId]/withdraw
+??? /api/calculations
+??? /api/calculations/[runId]
+??? /api/calculations/[runId]/export
+??? /api/calculations/[runId]/report
+??? /api/catalog/audit
+??? /api/catalog/change-sets
+??? /api/catalog/change-sets/[changeSetId]
+??? /api/catalog/change-sets/[changeSetId]/approve
+??? /api/catalog/change-sets/[changeSetId]/publish
+??? /api/catalog/change-sets/[changeSetId]/reject
+??? /api/catalog/change-sets/[changeSetId]/revisions
+??? /api/catalog/change-sets/[changeSetId]/submit
+??? /api/catalog/change-sets/[changeSetId]/validate
+??? /api/catalog/current
+??? /api/catalog/evidence/[evidenceId]/file
+??? /api/catalog/evidence/[evidenceId]/summary
+??? /api/catalog/model-performance/publications/[publicationId]
+??? /api/catalog/model-performance/sources/[sourceId]/mappings
+??? /api/catalog/model-performance/sources/[sourceId]/publications/[publicationId]/withdraw
+??? /api/catalog/model-performance/sources/[sourceId]/runs/[runId]/publish
+??? /api/catalog/model-performance/sources/[sourceId]/runs/[runId]/validate
+??? /api/catalog/models
+??? /api/catalog/releases
+??? /api/catalog/releases/[releaseId]
+??? /api/catalog/releases/[releaseId]/data
+??? /api/catalog/releases/[releaseId]/prices
+??? /api/catalog/releases/[releaseId]/withdraw
+??? /api/catalog/sources/[sourceId]/health
+??? /api/comparisons
+??? /api/comparisons/[comparisonId]
+??? /api/enterprise/evidence/applicability
+??? /api/enterprise/evidence/public-observations
+??? /api/enterprise/evidence/public-references
+??? /api/enterprise/evidence/revisions
+??? /api/enterprise/evidence/sources
+??? /api/enterprise/evidence/sources/[sourceRevisionId]/rights
+??? /api/enterprise/evidence/sources/[sourceRevisionId]/state
+??? /api/exchange-rates
+??? /api/gpu-prices/[catalogId]
+??? /api/health
+??? /api/ingestion/checks
+??? /api/ingestion/imports
+??? /api/ingestion/runs
+??? /api/ingestion/runs/[runId]
+??? /api/ingestion/runs/[runId]/resume
+??? /api/ingestion/sources
+??? /api/internal/ingestion/daily
+??? /api/invitations/[invitationId]/accept
+??? /api/invitations/[invitationId]/decline
+??? /api/invitations/[invitationId]/revoke
+??? /api/me
+??? /api/me/invitations
+??? /api/model-performance/current
+??? /api/model-performance/snapshots/[snapshotId]
+??? /api/model-performance/snapshots/[snapshotId]/status
+??? /api/optimization-experiments
+??? /api/organizations
+??? /api/organizations/[organizationId]
+??? /api/organizations/[organizationId]/audit-events
+??? /api/organizations/[organizationId]/billing/connections
+??? /api/organizations/[organizationId]/billing/imports
+??? /api/organizations/[organizationId]/billing/mappings
+??? /api/organizations/[organizationId]/calculation-failures
+??? /api/organizations/[organizationId]/catalog/current
+??? /api/organizations/[organizationId]/contracts
+??? /api/organizations/[organizationId]/contracts/[releaseId]/data
+??? /api/organizations/[organizationId]/contracts/[releaseId]/prices
+??? /api/organizations/[organizationId]/enterprise/baseline-mapping-revisions/[revisionId]
+??? /api/organizations/[organizationId]/enterprise/baseline-mappings
+??? /api/organizations/[organizationId]/enterprise/baseline-mappings/[mappingId]/revisions
+??? /api/organizations/[organizationId]/enterprise/billing-demo-fixtures
+??? /api/organizations/[organizationId]/enterprise/billing-demo-imports
+??? /api/organizations/[organizationId]/enterprise/billing-scope-comparisons
+??? /api/organizations/[organizationId]/enterprise/billing-scope-mappings
+??? /api/organizations/[organizationId]/enterprise/billing-scope-mappings/[mappingId]
+??? /api/organizations/[organizationId]/enterprise/billing-scope-mappings/[mappingId]/revisions
+??? /api/organizations/[organizationId]/enterprise/capital-plans
+??? /api/organizations/[organizationId]/enterprise/capital-plans/[capitalPlanId]
+??? /api/organizations/[organizationId]/enterprise/capital-plans/[capitalPlanId]/revisions
+??? /api/organizations/[organizationId]/enterprise/commercial-contracts
+??? /api/organizations/[organizationId]/enterprise/commercial-contracts/[contractId]
+??? /api/organizations/[organizationId]/enterprise/commercial-contracts/[contractId]/consumptions
+??? /api/organizations/[organizationId]/enterprise/commercial-contracts/[contractId]/consumptions/[consumptionId]/revisions
+??? /api/organizations/[organizationId]/enterprise/commercial-contracts/[contractId]/revisions
+??? /api/organizations/[organizationId]/enterprise/commercial-plans/[revisionId]/preview
+??? /api/organizations/[organizationId]/enterprise/contract-consumptions/[consumptionId]
+??? /api/organizations/[organizationId]/enterprise/contract-transition-previews
+??? /api/organizations/[organizationId]/enterprise/customer-reviews
+??? /api/organizations/[organizationId]/enterprise/customer-reviews/[reviewId]
+??? /api/organizations/[organizationId]/enterprise/decision-cases
+??? /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]
+??? /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/decisions
+??? /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/decisions/[recordId]
+??? /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations
+??? /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/[evaluationRunId]
+??? /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/preview
+??? /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/revisions
+??? /api/organizations/[organizationId]/enterprise/demand-policies
+??? /api/organizations/[organizationId]/enterprise/demand-policies/[recordId]
+??? /api/organizations/[organizationId]/enterprise/demand-policies/[recordId]/revisions
+??? /api/organizations/[organizationId]/enterprise/economic-evaluations
+??? /api/organizations/[organizationId]/enterprise/economic-evaluations/[runId]
+??? /api/organizations/[organizationId]/enterprise/evidence-needs
+??? /api/organizations/[organizationId]/enterprise/evidence/[evidenceRevisionId]
+??? /api/organizations/[organizationId]/enterprise/investment-cash-flow-previews
+??? /api/organizations/[organizationId]/enterprise/legacy-plan-ledgers
+??? /api/organizations/[organizationId]/enterprise/legacy-plan-ledgers/preview
+??? /api/organizations/[organizationId]/enterprise/legacy-plan-projections/[projectionId]
+??? /api/organizations/[organizationId]/enterprise/measurement-datasets/[revisionId]
+??? /api/organizations/[organizationId]/enterprise/measurement-imports
+??? /api/organizations/[organizationId]/enterprise/measurement-imports/[importId]
+??? /api/organizations/[organizationId]/enterprise/measurement-imports/[importId]/confirm
+??? /api/organizations/[organizationId]/enterprise/measurement-imports/[importId]/reject
+??? /api/organizations/[organizationId]/enterprise/measurement-imports/[importId]/validate
+??? /api/organizations/[organizationId]/enterprise/observations
+??? /api/organizations/[organizationId]/enterprise/observations/[recordKind]/[entityId]
+??? /api/organizations/[organizationId]/enterprise/operating-models
+??? /api/organizations/[organizationId]/enterprise/operating-models/[recordId]
+??? /api/organizations/[organizationId]/enterprise/operating-models/[recordId]/revisions
+??? /api/organizations/[organizationId]/enterprise/operating-models/sensitivity
+??? /api/organizations/[organizationId]/enterprise/portfolio-evaluations
+??? /api/organizations/[organizationId]/enterprise/portfolios
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-splits
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/current-decision
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/decisions
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/dependency-inclusions
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/dependency-previews
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/evaluations
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/evaluations/[evaluationRunId]
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/evaluations/[evaluationRunId]/export
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/previews
+??? /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/revisions
+??? /api/organizations/[organizationId]/enterprise/project-workloads
+??? /api/organizations/[organizationId]/enterprise/project-workloads/[projectWorkloadId]
+??? /api/organizations/[organizationId]/enterprise/project-workloads/[projectWorkloadId]/workload-bindings
+??? /api/organizations/[organizationId]/enterprise/projects/[projectId]/scenario-revisions/[scenarioRevisionId]/workload-source
+??? /api/organizations/[organizationId]/enterprise/redeployment-plans
+??? /api/organizations/[organizationId]/enterprise/redeployment-plans/[recordId]
+??? /api/organizations/[organizationId]/enterprise/redeployment-plans/[recordId]/events
+??? /api/organizations/[organizationId]/enterprise/resource-allocation-revisions/[revisionId]
+??? /api/organizations/[organizationId]/enterprise/resource-allocations
+??? /api/organizations/[organizationId]/enterprise/resource-allocations/[allocationId]/revisions
+??? /api/organizations/[organizationId]/enterprise/resource-change-previews
+??? /api/organizations/[organizationId]/enterprise/resource-pools
+??? /api/organizations/[organizationId]/enterprise/resource-pools/[resourceId]
+??? /api/organizations/[organizationId]/enterprise/resource-pools/[resourceId]/revisions
+??? /api/organizations/[organizationId]/enterprise/resource-usage-revisions/[revisionId]
+??? /api/organizations/[organizationId]/enterprise/resource-usage-sources
+??? /api/organizations/[organizationId]/enterprise/resource-usages
+??? /api/organizations/[organizationId]/enterprise/resource-usages/[usageId]/revisions
+??? /api/organizations/[organizationId]/enterprise/revenue-imports
+??? /api/organizations/[organizationId]/enterprise/revenue-imports/[importId]
+??? /api/organizations/[organizationId]/enterprise/revenue-imports/[importId]/confirm
+??? /api/organizations/[organizationId]/enterprise/revenue-imports/[importId]/reject
+??? /api/organizations/[organizationId]/enterprise/revenue-imports/[importId]/validate
+??? /api/organizations/[organizationId]/enterprise/review-exports
+??? /api/organizations/[organizationId]/enterprise/review-exports/[exportId]
+??? /api/organizations/[organizationId]/enterprise/review-exports/[exportId]/download
+??? /api/organizations/[organizationId]/enterprise/review-shares
+??? /api/organizations/[organizationId]/enterprise/review-shares/[shareId]
+??? /api/organizations/[organizationId]/enterprise/review-shares/[shareId]/download
+??? /api/organizations/[organizationId]/enterprise/review-shares/[shareId]/revoke
+??? /api/organizations/[organizationId]/enterprise/reviews
+??? /api/organizations/[organizationId]/enterprise/reviews/[reportKind]/[runId]
+??? /api/organizations/[organizationId]/enterprise/reviews/[reportKind]/[runId]/csv
+??? /api/organizations/[organizationId]/enterprise/reviews/[reportKind]/[runId]/pdf
+??? /api/organizations/[organizationId]/enterprise/reviews/[reportKind]/[runId]/print
+??? /api/organizations/[organizationId]/enterprise/services
+??? /api/organizations/[organizationId]/enterprise/services/[serviceId]
+??? /api/organizations/[organizationId]/enterprise/services/[serviceId]/operations
+??? /api/organizations/[organizationId]/enterprise/services/[serviceId]/outcomes
+??? /api/organizations/[organizationId]/enterprise/services/[serviceId]/outcomes/[revisionId]
+??? /api/organizations/[organizationId]/enterprise/services/[serviceId]/revisions
+??? /api/organizations/[organizationId]/enterprise/support-charges
+??? /api/organizations/[organizationId]/enterprise/support-charges/[calculationId]
+??? /api/organizations/[organizationId]/enterprise/support-charges/preview
+??? /api/organizations/[organizationId]/enterprise/support-policies
+??? /api/organizations/[organizationId]/enterprise/support-policies/[policyId]
+??? /api/organizations/[organizationId]/enterprise/support-policies/[policyId]/revisions
+??? /api/organizations/[organizationId]/enterprise/tca-evaluations
+??? /api/organizations/[organizationId]/enterprise/tca-evaluations/[runId]
+??? /api/organizations/[organizationId]/enterprise/tca-evaluations/[runId]/export
+??? /api/organizations/[organizationId]/enterprise/tca-evaluations/preview
+??? /api/organizations/[organizationId]/enterprise/tca-ledger-revisions/[revisionId]
+??? /api/organizations/[organizationId]/enterprise/tca-ledgers
+??? /api/organizations/[organizationId]/enterprise/tca-ledgers/[ledgerId]
+??? /api/organizations/[organizationId]/enterprise/tca-ledgers/[ledgerId]/revisions
+??? /api/organizations/[organizationId]/enterprise/workload-bindings
+??? /api/organizations/[organizationId]/enterprise/workload-bindings/[recordId]
+??? /api/organizations/[organizationId]/enterprise/workload-bindings/[recordId]/revisions
+??? /api/organizations/[organizationId]/enterprise/workload-split-policies
+??? /api/organizations/[organizationId]/enterprise/workload-split-policies/[recordId]
+??? /api/organizations/[organizationId]/enterprise/workload-split-policies/[recordId]/revisions
+??? /api/organizations/[organizationId]/exchange-rate-policy
+??? /api/organizations/[organizationId]/exchange-rates
+??? /api/organizations/[organizationId]/invitations
+??? /api/organizations/[organizationId]/members
+??? /api/organizations/[organizationId]/members/[userId]
+??? /api/organizations/[organizationId]/model-performance/current
+??? /api/organizations/[organizationId]/public-links
+??? /api/platform/roles
+??? /api/platform/roles/[userId]/grant
+??? /api/platform/roles/[userId]/revoke
+??? /api/projects
+??? /api/projects/[projectId]
+??? /api/projects/[projectId]/actual-periods
+??? /api/projects/[projectId]/actuals
+??? /api/projects/[projectId]/archive
+??? /api/projects/[projectId]/budget-baselines
+??? /api/projects/[projectId]/comparisons
+??? /api/projects/[projectId]/imports
+??? /api/projects/[projectId]/price-updates
+??? /api/projects/[projectId]/restore
+??? /api/projects/[projectId]/scenarios
+??? /api/public-links/[linkId]/revoke
+??? /api/scenario-revisions/[revisionId]
+??? /api/scenario-revisions/[revisionId]/public-links
+??? /api/scenarios/[scenarioId]
+??? /api/scenarios/[scenarioId]/archive
+??? /api/scenarios/[scenarioId]/fork
+??? /api/scenarios/[scenarioId]/restore
+??? /api/scenarios/[scenarioId]/revisions
+??? /api/scenarios/[scenarioId]/revisions/[revisionId]
+??? /api/shared-revision
+??? /api/shared-revision/export
+??? /api/webhooks/clerk
+??? /calculations/[runId]/report
+????/catalog
+??? /comparisons/[comparisonId]
+????/crossover
+??? /enterprise/[organizationId]
+??? /enterprise/[organizationId]/commercial-contracts/[contractId]
+??? /enterprise/[organizationId]/decision-cases/[caseId]
+??? /enterprise/[organizationId]/decision-cases/[caseId]/economics
+??? /enterprise/[organizationId]/portfolios/[portfolioId]
+??? /enterprise/[organizationId]/portfolios/[portfolioId]/review
+??? /enterprise/[organizationId]/resources/[resourceId]
+??? /enterprise/[organizationId]/services/[serviceId]
+??? /enterprise/[organizationId]/services/[serviceId]/actuals
+??? /enterprise/[organizationId]/services/[serviceId]/commercial
+??? /enterprise/[organizationId]/services/[serviceId]/operations
+????/enterprise/synthetic-server
+????/enterprise/synthetic-server/prepare-customer-review
+????/enterprise/synthetic-server/review-output
+????/enterprise/synthetic-server/review-share
+??? /enterprise/synthetic-server/screens/[screenId]
+????/experiments
+????/hardware
+????/icon.svg
+????/mix
+????/models
+????/privacy
+????/projects
+??? /projects/[projectId]
+??? /projects/[projectId]/actuals
+??? /projects/[projectId]/budget
+??? /projects/[projectId]/comparisons
+??? /projects/[projectId]/scenarios/[scenarioId]
+????/report
+????/report/brief
+????/settings/audit
+????/settings/data
+??? /settings/data/change-sets/[changeSetId]
+????/settings/organization
+????/settings/platform
+????/shared
+????/sign-in
+????/workloads
+
+
+? Proxy (Middleware)
+
+?? (Static)   prerendered as static content
+?  (Dynamic)  server-rendered on demand
+

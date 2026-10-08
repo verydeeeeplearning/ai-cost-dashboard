@@ -1,0 +1,985 @@
+{
+  "scope": "synthetic actor/org/CSV/writer; actual compiled Next HTTP production UoW/migrated isolatedDB",
+  "first": {
+    "dataFingerprint": "ab56a5b560b5226b3e8f9c7a8df3d04d05b64daed2e73c2861df89a949e5067b",
+    "lineage": {
+      "mapping": {
+        "id": "0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+        "payloadHash": "92e61491e2f0978fee2dd3abe2c700c683dbb72f2326eb377ff530fabc9fec1d"
+      },
+      "service": {
+        "id": "75d94bb9-7015-416d-9a74-11ec03c39287",
+        "payloadHash": "f9eb4c9aa2d4dcfe386fbbdfb8753da39a48e190a15161f07848c337c6b794c9"
+      },
+      "ledger": {
+        "id": "b1d43c80-d1ea-4f25-87f1-a61ef740e640",
+        "payloadHash": "0cc54222a93f0f827a74a7e671628cc4717a8bb27cb297ef3afe79258ed95639"
+      },
+      "boundary": {
+        "id": "d27bbd38-0621-472a-9c04-100800f5b218",
+        "payloadHash": "2473714625676e5daa17cd25c54b970e7a5537cfa5da6cfec2c252ad4685e233"
+      },
+      "definition": {
+        "id": "1e1c97b7-a27d-4a11-821d-20748c8cd4bb",
+        "payloadHash": "9487985cd483f362fa6511fb492527ef008ee6bacec4f6b998d58cdf1f4c04b7"
+      },
+      "costLines": [
+        {
+          "id": "74495143-14a0-45c2-b3aa-4942d026e1c1",
+          "payloadHash": "694d7bc88df555e1d72836e79f0987b964a7adb92ee4e751c74bc2b7dda1a632"
+        }
+      ],
+      "sources": [
+        {
+          "admission": {
+            "id": "936814bc-953d-421c-808b-cd25c56bcee6",
+            "payloadHash": "7ead550508350da56b9fbc733189ec68222dad4e7d3b261818a6488ebff2d832"
+          },
+          "importId": "6e51b410-27d7-49ab-a885-6dcd18bcf38b",
+          "rawBytesHash": "a38d8875f10182282a54ebbe513dc1a7e9ae1c24493d6656dc13b26f623145a9",
+          "source": {
+            "id": "bbe880e1-294e-4b3b-845e-1889cd9c7490",
+            "payloadHash": "49db2be5525633d101df54dfb3324662ab7843e7c4dd74923e7f546ad642f90f"
+          },
+          "capture": {
+            "id": "d5507ff2-1efa-4fe2-b3d9-140ef1a3fe07",
+            "payloadHash": "066aa18706c1f2ae76e4892833ffe660ea492561cde12f31ee5f30bc27410b70"
+          },
+          "rights": {
+            "id": "077ede6d-d932-4fe9-b0c2-93901ec31b5b",
+            "payloadHash": "68f9463914ea44dad6b42a4e22a01243e17689ba4ebdd2b013d870f9648e7665"
+          },
+          "evidence": {
+            "id": "f70312eb-cbc7-4575-b62b-64ae25b8dd67",
+            "payloadHash": "ae8009f8374f4c93f9fe8f0f0e3a01785ed66884c8c9a4d19443087ac22accec"
+          },
+          "parser": {
+            "version": "billing-csv/1",
+            "artifactHash": "93bfcbfc41f810e6acf10f27ae073d8a7bce6fb8a1c375d402e13996a82a4003",
+            "fieldMappingHash": "21c5f51244b42249f032541853b6aae9c45722e59c6bf5ae623cc72d1d670f25",
+            "normalizedHash": "217f5d81c4ac284c491214e02593453c6197d6020ebde10a772e0c1d659c8f06"
+          },
+          "applicability": {
+            "id": "d85c78b1-06ec-4d71-9013-45f843daebf7",
+            "payloadHash": "dad3d9d54598a5a6eee40d9249fa4b6c5da4de0bcb18d8ca2eacb941dc62058c"
+          }
+        }
+      ]
+    },
+    "sourceMode": "synthetic",
+    "records": [
+      {
+        "recordId": "5357ac4d-d877-47e4-8cff-183533692f07",
+        "importId": "6e51b410-27d7-49ab-a885-6dcd18bcf38b",
+        "sourceHash": "a38d8875f10182282a54ebbe513dc1a7e9ae1c24493d6656dc13b26f623145a9",
+        "parserVersion": "billing-csv/1",
+        "original": {
+          "recordKind": "cost",
+          "periodStart": "2026-10-01",
+          "periodEnd": "2026-11-01",
+          "costKind": "invoiced_cost",
+          "component": "charge",
+          "amount": "25",
+          "currency": "USD",
+          "quantity": "",
+          "unit": "",
+          "sourceRecordId": "synthetic-invoice-1",
+          "externalProjectId": "synthetic-project",
+          "workspaceId": "synthetic-workspace",
+          "modelId": "synthetic-model",
+          "dimension": null,
+          "taxIncluded": false,
+          "creditsIncluded": false,
+          "finalized": true,
+          "note": "SERVER BUNDLED SYNTHETIC DEMO"
+        },
+        "mapping": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "serviceId": "2472bd57-1ea9-4273-bddd-fd33e8a2d52e",
+          "recognitionBasis": "period_cost",
+          "scopeKey": "billing:a5efa452-93e3-40b1-a834-eb62769f01de",
+          "boundaryRevisionId": "d27bbd38-0621-472a-9c04-100800f5b218",
+          "definitionRevisionId": "1e1c97b7-a27d-4a11-821d-20748c8cd4bb",
+          "mappingRevisionId": "0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+          "economicEventId": "j07-invoice-event-1",
+          "complete": true
+        }
+      }
+    ],
+    "headImportIds": [
+      "6e51b410-27d7-49ab-a885-6dcd18bcf38b"
+    ],
+    "costComparison": {
+      "status": "calculated",
+      "planned": "25",
+      "actual": "25",
+      "delta": "0",
+      "scopeKey": "billing:a5efa452-93e3-40b1-a834-eb62769f01de",
+      "currency": "USD",
+      "wholeTca": false
+    },
+    "joinedScope": {
+      "status": "unknown",
+      "reasonCode": "OUTCOME_VALUE_NOT_SELECTED"
+    },
+    "variance": {
+      "status": "unknown",
+      "reasonCode": "COUNTERFACTUAL_MISSING"
+    },
+    "realizedRoi": {
+      "status": "unknown",
+      "reasonCode": "OUTCOME_VALUE_NOT_SELECTED",
+      "ratio": null
+    },
+    "saving": null
+  },
+  "second": {
+    "dataFingerprint": "0d16e376dac6c7c2d570cddcbc899d1eddc810104ea06499c724e8627cc545a2",
+    "lineage": {
+      "mapping": {
+        "id": "c1d9388d-8ca7-49e8-bb5b-215acb780ae5",
+        "payloadHash": "e3149f2e8bcfc0b7752a80a692f5259414dec1031ade840ac6fa5fc047fd4cee"
+      },
+      "service": {
+        "id": "75d94bb9-7015-416d-9a74-11ec03c39287",
+        "payloadHash": "f9eb4c9aa2d4dcfe386fbbdfb8753da39a48e190a15161f07848c337c6b794c9"
+      },
+      "ledger": {
+        "id": "b1d43c80-d1ea-4f25-87f1-a61ef740e640",
+        "payloadHash": "0cc54222a93f0f827a74a7e671628cc4717a8bb27cb297ef3afe79258ed95639"
+      },
+      "boundary": {
+        "id": "d27bbd38-0621-472a-9c04-100800f5b218",
+        "payloadHash": "2473714625676e5daa17cd25c54b970e7a5537cfa5da6cfec2c252ad4685e233"
+      },
+      "definition": {
+        "id": "1e1c97b7-a27d-4a11-821d-20748c8cd4bb",
+        "payloadHash": "9487985cd483f362fa6511fb492527ef008ee6bacec4f6b998d58cdf1f4c04b7"
+      },
+      "costLines": [
+        {
+          "id": "74495143-14a0-45c2-b3aa-4942d026e1c1",
+          "payloadHash": "694d7bc88df555e1d72836e79f0987b964a7adb92ee4e751c74bc2b7dda1a632"
+        }
+      ],
+      "sources": [
+        {
+          "admission": {
+            "id": "d9a4f229-64e0-445a-b9d8-ef3837dc45fb",
+            "payloadHash": "b55df8bc7fb401d280254c6497b202a6e74ee111571ac17163d0382b95758ad3"
+          },
+          "importId": "0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+          "rawBytesHash": "64a38c5bb5aaca978cab9a8d8dcd15f3d51f2f8ce3febc34c595474dc053e57b",
+          "source": {
+            "id": "be8160ae-f5f3-4958-a7c5-e0b1f474ce56",
+            "payloadHash": "16fb0efcf3aeac65ee3ffbb0ed30fae3725eb9a7467ea9cc75da9a1ef7d909c1"
+          },
+          "capture": {
+            "id": "cf265cbd-03d5-4dde-b048-836e93622633",
+            "payloadHash": "38ea22f94b2217a2300344f72adfcc8c74f4a39d280941431cb84d0690a97eeb"
+          },
+          "rights": {
+            "id": "d2a07b50-20c7-4531-a068-f32efef10ec8",
+            "payloadHash": "8627b3d687352209cfba85c500dd16f994b4ea60b99233ee1a66d4dbf654939c"
+          },
+          "evidence": {
+            "id": "6c44b506-e9bb-45e6-bd20-e8857083a6ed",
+            "payloadHash": "bf5eeaa1bc393cd36fd1bc008946b2c8e7cbf7d1180e812484fce44095a097c9"
+          },
+          "parser": {
+            "version": "billing-csv/1",
+            "artifactHash": "93bfcbfc41f810e6acf10f27ae073d8a7bce6fb8a1c375d402e13996a82a4003",
+            "fieldMappingHash": "21c5f51244b42249f032541853b6aae9c45722e59c6bf5ae623cc72d1d670f25",
+            "normalizedHash": "dbb8da201a2db78f83eb4622c33cfdacd5e084d0cb74f6c7c8537d09df97dc85"
+          },
+          "applicability": {
+            "id": "8c1b59b7-3a1c-4c4b-88bc-e59bac51c599",
+            "payloadHash": "258da95c21a1d7acaf772a8b0c9f126f77ffb19bde0c3eb2b89ca63f69d180c3"
+          }
+        }
+      ]
+    },
+    "sourceMode": "synthetic",
+    "records": [
+      {
+        "recordId": "0f649e4d-c797-4990-963c-2d20fbcf906e",
+        "importId": "0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+        "sourceHash": "64a38c5bb5aaca978cab9a8d8dcd15f3d51f2f8ce3febc34c595474dc053e57b",
+        "parserVersion": "billing-csv/1",
+        "original": {
+          "recordKind": "cost",
+          "periodStart": "2026-10-01",
+          "periodEnd": "2026-11-01",
+          "costKind": "invoiced_cost",
+          "component": "charge",
+          "amount": "30",
+          "currency": "USD",
+          "quantity": "",
+          "unit": "",
+          "sourceRecordId": "synthetic-invoice-1",
+          "externalProjectId": "synthetic-project",
+          "workspaceId": "synthetic-workspace",
+          "modelId": "synthetic-model",
+          "dimension": null,
+          "taxIncluded": false,
+          "creditsIncluded": false,
+          "finalized": true,
+          "note": "SERVER BUNDLED SYNTHETIC DEMO"
+        },
+        "mapping": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "serviceId": "2472bd57-1ea9-4273-bddd-fd33e8a2d52e",
+          "recognitionBasis": "period_cost",
+          "scopeKey": "billing:a5efa452-93e3-40b1-a834-eb62769f01de",
+          "boundaryRevisionId": "d27bbd38-0621-472a-9c04-100800f5b218",
+          "definitionRevisionId": "1e1c97b7-a27d-4a11-821d-20748c8cd4bb",
+          "mappingRevisionId": "c1d9388d-8ca7-49e8-bb5b-215acb780ae5",
+          "economicEventId": "j07-invoice-event-1",
+          "complete": true
+        }
+      }
+    ],
+    "headImportIds": [
+      "0ad67b25-70d7-4d0e-9a1a-c52d180c7633"
+    ],
+    "costComparison": {
+      "status": "calculated",
+      "planned": "25",
+      "actual": "30",
+      "delta": "5",
+      "scopeKey": "billing:a5efa452-93e3-40b1-a834-eb62769f01de",
+      "currency": "USD",
+      "wholeTca": false
+    },
+    "joinedScope": {
+      "status": "unknown",
+      "reasonCode": "OUTCOME_VALUE_NOT_SELECTED"
+    },
+    "variance": {
+      "status": "unknown",
+      "reasonCode": "COUNTERFACTUAL_MISSING"
+    },
+    "realizedRoi": {
+      "status": "unknown",
+      "reasonCode": "OUTCOME_VALUE_NOT_SELECTED",
+      "ratio": null
+    },
+    "saving": null
+  },
+  "originalMapping": {
+    "mappingId": "a5efa452-93e3-40b1-a834-eb62769f01de",
+    "revision": {
+      "id": "0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+      "entityId": "a5efa452-93e3-40b1-a834-eb62769f01de",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "92e61491e2f0978fee2dd3abe2c700c683dbb72f2326eb377ff530fabc9fec1d",
+      "createdAt": "2026-10-08T21:13:12.752Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "serviceId": "2472bd57-1ea9-4273-bddd-fd33e8a2d52e",
+      "service": {
+        "id": "75d94bb9-7015-416d-9a74-11ec03c39287",
+        "payloadHash": "f9eb4c9aa2d4dcfe386fbbdfb8753da39a48e190a15161f07848c337c6b794c9"
+      },
+      "ledger": {
+        "id": "b1d43c80-d1ea-4f25-87f1-a61ef740e640",
+        "payloadHash": "0cc54222a93f0f827a74a7e671628cc4717a8bb27cb297ef3afe79258ed95639"
+      },
+      "boundary": {
+        "id": "d27bbd38-0621-472a-9c04-100800f5b218",
+        "payloadHash": "2473714625676e5daa17cd25c54b970e7a5537cfa5da6cfec2c252ad4685e233"
+      },
+      "definition": {
+        "id": "1e1c97b7-a27d-4a11-821d-20748c8cd4bb",
+        "payloadHash": "9487985cd483f362fa6511fb492527ef008ee6bacec4f6b998d58cdf1f4c04b7"
+      },
+      "costLines": [
+        {
+          "id": "74495143-14a0-45c2-b3aa-4942d026e1c1",
+          "payloadHash": "694d7bc88df555e1d72836e79f0987b964a7adb92ee4e751c74bc2b7dda1a632"
+        }
+      ],
+      "admissions": [
+        {
+          "id": "936814bc-953d-421c-808b-cd25c56bcee6",
+          "payloadHash": "7ead550508350da56b9fbc733189ec68222dad4e7d3b261818a6488ebff2d832"
+        }
+      ],
+      "applicability": [
+        {
+          "id": "d85c78b1-06ec-4d71-9013-45f843daebf7",
+          "payloadHash": "dad3d9d54598a5a6eee40d9249fa4b6c5da4de0bcb18d8ca2eacb941dc62058c"
+        }
+      ],
+      "provider": "openai",
+      "externalAccountId": "enterprise-demo-account",
+      "costKind": "invoiced_cost",
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "currency": "USD",
+      "recognitionBasis": "period_cost",
+      "components": [
+        "charge"
+      ],
+      "rowRules": [
+        {
+          "sourceRecordId": "synthetic-invoice-1",
+          "economicEventId": "j07-invoice-event-1"
+        }
+      ],
+      "outcome": null,
+      "values": [],
+      "economicEvaluation": null,
+      "syntheticDependency": true
+    },
+    "generation": 1,
+    "sourceMode": "synthetic"
+  },
+  "network": [
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "key": "dd81218f-e77c-40f8-9798-77f8189d187f",
+      "body": {
+        "fixtureId": "B-CASH-BASE"
+      }
+    },
+    {
+      "path": "/api/billing/imports/6e51b410-27d7-49ab-a885-6dcd18bcf38b/confirm",
+      "key": "3dc6f3df-c30f-484d-b1c6-e90c17eb55a6",
+      "body": {
+        "fileHash": "a38d8875f10182282a54ebbe513dc1a7e9ae1c24493d6656dc13b26f623145a9",
+        "expectedCurrentImportIds": [],
+        "replace": false
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings",
+      "key": "5323a153-41c2-4435-abc3-26436bba54ea",
+      "body": {
+        "dataMode": "demo",
+        "serviceId": "2472bd57-1ea9-4273-bddd-fd33e8a2d52e",
+        "serviceRevisionId": "75d94bb9-7015-416d-9a74-11ec03c39287",
+        "planLedgerRevisionId": "b1d43c80-d1ea-4f25-87f1-a61ef740e640",
+        "boundaryRevisionId": "d27bbd38-0621-472a-9c04-100800f5b218",
+        "definitionRevisionId": "1e1c97b7-a27d-4a11-821d-20748c8cd4bb",
+        "selectedCostLineRevisionIds": [
+          "74495143-14a0-45c2-b3aa-4942d026e1c1"
+        ],
+        "components": [
+          "charge"
+        ],
+        "outcomeDatasetRevisionId": null,
+        "valueRevisionIds": [],
+        "economicEvaluationRevisionId": null,
+        "admissionIds": [
+          "936814bc-953d-421c-808b-cd25c56bcee6"
+        ],
+        "rowRules": [
+          {
+            "sourceRecordId": "synthetic-invoice-1",
+            "economicEventId": "j07-invoice-event-1"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "key": "1b0aee7e-599d-4e3d-9de6-90704c65765f",
+      "body": {
+        "fixtureId": "B-CASH-CORRECTED"
+      }
+    },
+    {
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633/confirm",
+      "key": "cc90efde-e9aa-4394-810f-981a452cc24a",
+      "body": {
+        "fileHash": "64a38c5bb5aaca978cab9a8d8dcd15f3d51f2f8ce3febc34c595474dc053e57b",
+        "expectedCurrentImportIds": [
+          "6e51b410-27d7-49ab-a885-6dcd18bcf38b"
+        ],
+        "replace": false
+      }
+    },
+    {
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633/confirm",
+      "key": "e8550b95-e136-48ab-9eb9-461b7c515836",
+      "body": {
+        "fileHash": "64a38c5bb5aaca978cab9a8d8dcd15f3d51f2f8ce3febc34c595474dc053e57b",
+        "expectedCurrentImportIds": [
+          "6e51b410-27d7-49ab-a885-6dcd18bcf38b"
+        ],
+        "replace": true
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "key": "1b0aee7e-599d-4e3d-9de6-90704c65765f",
+      "body": {
+        "fixtureId": "B-CASH-CORRECTED"
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de/revisions",
+      "key": "15db1ad4-f78c-4d9b-82ee-8ffd2ea35f04",
+      "body": {
+        "dataMode": "demo",
+        "serviceId": "2472bd57-1ea9-4273-bddd-fd33e8a2d52e",
+        "serviceRevisionId": "75d94bb9-7015-416d-9a74-11ec03c39287",
+        "planLedgerRevisionId": "b1d43c80-d1ea-4f25-87f1-a61ef740e640",
+        "boundaryRevisionId": "d27bbd38-0621-472a-9c04-100800f5b218",
+        "definitionRevisionId": "1e1c97b7-a27d-4a11-821d-20748c8cd4bb",
+        "selectedCostLineRevisionIds": [
+          "74495143-14a0-45c2-b3aa-4942d026e1c1"
+        ],
+        "components": [
+          "charge"
+        ],
+        "outcomeDatasetRevisionId": null,
+        "valueRevisionIds": [],
+        "economicEvaluationRevisionId": null,
+        "admissionIds": [
+          "d9a4f229-64e0-445a-b9d8-ef3837dc45fb"
+        ],
+        "rowRules": [
+          {
+            "sourceRecordId": "synthetic-invoice-1",
+            "economicEventId": "j07-invoice-event-1"
+          }
+        ],
+        "expected": {
+          "revisionId": "0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+          "generation": 1
+        }
+      }
+    }
+  ],
+  "before": {
+    "billing_heads": 0,
+    "billing_imports": 0,
+    "billing_admissions": 0,
+    "billing_mapping_revisions": 0,
+    "review_signals": 0,
+    "customer_reviews": 0,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 33,
+    "completed_keys": 2
+  },
+  "after": {
+    "billing_heads": 1,
+    "billing_imports": 2,
+    "billing_admissions": 2,
+    "billing_mapping_revisions": 2,
+    "review_signals": 1,
+    "customer_reviews": 0,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 50,
+    "completed_keys": 9
+  },
+  "transport": [
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 3143
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "query": "",
+      "status": 201,
+      "durationMs": 2674
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/6e51b410-27d7-49ab-a885-6dcd18bcf38b",
+      "method": "GET",
+      "path": "/api/billing/imports/6e51b410-27d7-49ab-a885-6dcd18bcf38b",
+      "query": "",
+      "status": 200,
+      "durationMs": 4968
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/6e51b410-27d7-49ab-a885-6dcd18bcf38b",
+      "method": "GET",
+      "path": "/api/billing/imports/6e51b410-27d7-49ab-a885-6dcd18bcf38b",
+      "query": "",
+      "status": 200,
+      "durationMs": 45
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/6e51b410-27d7-49ab-a885-6dcd18bcf38b/confirm",
+      "method": "POST",
+      "path": "/api/billing/imports/6e51b410-27d7-49ab-a885-6dcd18bcf38b/confirm",
+      "query": "",
+      "status": 200,
+      "durationMs": 3663
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings",
+      "query": "",
+      "status": 201,
+      "durationMs": 5577
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8&join=cost_only",
+      "status": 200,
+      "durationMs": 3081
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de?dataMode=demo&revisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de",
+      "query": "?dataMode=demo&revisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+      "status": 200,
+      "durationMs": 2775
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8&join=cost_only",
+      "status": 200,
+      "durationMs": 462
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 127
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/6e51b410-27d7-49ab-a885-6dcd18bcf38b",
+      "method": "GET",
+      "path": "/api/billing/imports/6e51b410-27d7-49ab-a885-6dcd18bcf38b",
+      "query": "",
+      "status": 200,
+      "durationMs": 297
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 159
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8&join=cost_only",
+      "status": 200,
+      "durationMs": 528
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "query": "",
+      "status": 201,
+      "durationMs": 534
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "method": "GET",
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "query": "",
+      "status": 200,
+      "durationMs": 58
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633/confirm",
+      "method": "POST",
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633/confirm",
+      "query": "",
+      "status": 409,
+      "durationMs": 175
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 58
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "method": "GET",
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "query": "",
+      "status": 200,
+      "durationMs": 39
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 228
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8&join=cost_only",
+      "status": 200,
+      "durationMs": 609
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633/confirm",
+      "method": "POST",
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633/confirm",
+      "query": "",
+      "status": 200,
+      "durationMs": 192
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8&join=cost_only",
+      "status": 200,
+      "durationMs": 398
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de?dataMode=demo&revisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de",
+      "query": "?dataMode=demo&revisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+      "status": 200,
+      "durationMs": 167
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "query": "",
+      "status": 201,
+      "durationMs": 104
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "method": "GET",
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "query": "",
+      "status": 200,
+      "durationMs": 39
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de/revisions",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de/revisions",
+      "query": "",
+      "status": 201,
+      "durationMs": 3725
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_only",
+      "status": 200,
+      "durationMs": 432
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_only",
+      "status": 200,
+      "durationMs": 344
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_only&expectedFingerprint=ab56a5b560b5226b3e8f9c7a8df3d04d05b64daed2e73c2861df89a949e5067b",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_only&expectedFingerprint=ab56a5b560b5226b3e8f9c7a8df3d04d05b64daed2e73c2861df89a949e5067b",
+      "status": 409,
+      "durationMs": 234
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de?dataMode=demo&revisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de",
+      "query": "?dataMode=demo&revisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+      "status": 200,
+      "durationMs": 314
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de?dataMode=demo&revisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de",
+      "query": "?dataMode=demo&revisionId=0f8d7447-73a1-4a3d-83d2-4afc5d755de8",
+      "status": 200,
+      "durationMs": 177
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_outcome_value",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_outcome_value",
+      "status": 200,
+      "durationMs": 486
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633/confirm",
+      "method": "POST",
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633/confirm",
+      "query": "",
+      "status": 200,
+      "durationMs": 367
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 404,
+      "durationMs": 124
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 37
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "method": "GET",
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "query": "",
+      "status": 200,
+      "durationMs": 177
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 215
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_outcome_value",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_outcome_value",
+      "status": 200,
+      "durationMs": 572
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 38
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "method": "GET",
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "query": "",
+      "status": 200,
+      "durationMs": 40
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 205
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_only",
+      "status": 200,
+      "durationMs": 511
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 44
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "method": "GET",
+      "path": "/api/billing/imports/0ad67b25-70d7-4d0e-9a1a-c52d180c7633",
+      "query": "",
+      "status": 200,
+      "durationMs": 40
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/a5efa452-93e3-40b1-a834-eb62769f01de",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 205
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=c1d9388d-8ca7-49e8-bb5b-215acb780ae5&join=cost_only",
+      "status": 200,
+      "durationMs": 491
+    }
+  ],
+  "checks": {
+    "cancelNoWrite": true,
+    "repeatedClickOnePreview": true,
+    "explicitReplacement409": true,
+    "correctionSignalOnce": true,
+    "oldMappingRevisionUnchanged": true,
+    "oldFixedTcaUnchanged": true,
+    "newComparisonFingerprint": true,
+    "wholeTcaFalseSavingNull": true,
+    "missingOutcomeAndCounterfactualUnknown": true,
+    "sameKeyConfirmReplay": true,
+    "currentMembership404": true,
+    "revisit": true,
+    "back": true,
+    "mobile390": true
+  },
+  "remaining": "same-scope quality/value facade and TC/downstream billing lineage not yet integrated; original whole J07 adjudication separate"
+}
