@@ -1,6 +1,8 @@
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import { assertEnterpriseTimestamp } from './context'
+import type { BenchmarkTailLatencyRow } from '@/domain/platform/benchmarks/benchmark-group'
 export interface EnterprisePublicBenchmarkObservation {
+  readonly tailLatency?: BenchmarkTailLatencyRow
   readonly id: string
   readonly model: string
   readonly hardware: string

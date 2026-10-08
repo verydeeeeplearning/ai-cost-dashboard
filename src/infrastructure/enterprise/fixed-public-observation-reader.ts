@@ -7,6 +7,8 @@ import type {
   EnterprisePublicObservationReader,
 } from '@/application/enterprise/ports/public-evidence-observation-reader'
 import { PlatformError } from '@/application/platform/platform-errors'
+import { benchmarkRowsSchema } from '@/infrastructure/ingestion/inferencex/inferencex-schema'
+import { inferenceXTailLatencyRowOf } from '@/infrastructure/ingestion/inferencex/benchmark-rows'
 const rowsSchema = z.array(
   z.object({
     id: z.string(),
@@ -54,6 +56,11 @@ export class FixedEnterprisePublicObservationReader implements EnterprisePublicO
     const metadata = z
       .object({ generated: z.string(), maxAgeDays: z.number().int().nonnegative() })
       .parse(audit.metadata)
+    const parsedTailRows = benchmarkRowsSchema.parse(raw)
+    const rows = rowsSchema.parse(raw).map((row, index) => ({
+      ...row,
+      tailLatency: inferenceXTailLatencyRowOf(parsedTailRows[index]!),
+    }))
     return {
       revisionId,
       sourceKind: 'public_benchmark',
@@ -63,7 +70,7 @@ export class FixedEnterprisePublicObservationReader implements EnterprisePublicO
       normalizedHash: createHash('sha256').update(canonicalJson(raw)).digest('hex'),
       retrievedAt: sourceMetadata.retrievedAt,
       sourceLocation: sourceMetadata.url,
-      rows: rowsSchema.parse(raw),
+      rows,
       reliabilitySample: sample,
       auditReference: {
         sourceLocation: auditSource.url,

@@ -2,7 +2,8 @@ import type { EnterprisePublicBenchmarkObservation } from '@/domain/enterprise/p
 export interface EnterpriseFixedPublicObservations {
   readonly revisionId: string
   readonly sourceKind: 'public_benchmark'
-  readonly syntheticDependency: false
+  /** 실제 번들 reader는 false다. 별도 합성 adapter는 의존을 true로 표시해야 한다. */
+  readonly syntheticDependency: boolean
   readonly rights: 'unconfirmed'
   readonly normalizedHash: string
   readonly rawBytesHash: null
