@@ -1,0 +1,90 @@
+{
+  "criterion": "EE-SYS-08",
+  "dataMode": "demo",
+  "syntheticDependency": true,
+  "customerPayment": false,
+  "actualAdapters": [
+    "HTTP portfolio select/authorize/reserve/link",
+    "Drizzle UoW contract revision/payment append/read",
+    "PGlite persisted refs"
+  ],
+  "allocationInputs": [
+    {
+      "allocationId": "7ea9abe9-dbdf-45c2-bd58-6deffb287d5c",
+      "baselineId": "eb569914-5ac1-4c34-9cd7-8617e2707036",
+      "amount": "72836.064",
+      "linkId": "4ca26612-e3ed-432a-bb69-4eefb0edeca8"
+    },
+    {
+      "allocationId": "9215b90b-b48a-407f-936e-24a14b8635bc",
+      "baselineId": "590c2050-4c77-4e05-b04e-e29237d46b48",
+      "amount": "72836.064",
+      "linkId": "6ddc13bb-5df9-4fd6-85e8-874048aa4824"
+    }
+  ],
+  "contractRevisions": [
+    "696294f7-cc4c-43a9-bfa4-4bab68c22520",
+    "2ea9f103-7294-405e-8745-6c93770150f4",
+    "8702affc-66ca-459d-b5e0-8b5b77c79670"
+  ],
+  "refs": [
+    {
+      "allocation_id": "7ea9abe9-dbdf-45c2-bd58-6deffb287d5c",
+      "contract_revision_id": "696294f7-cc4c-43a9-bfa4-4bab68c22520",
+      "cash_event_id": "synthetic-paid"
+    }
+  ],
+  "payments": [
+    {
+      "allocationId": "7ea9abe9-dbdf-45c2-bd58-6deffb287d5c",
+      "amount": "-25",
+      "confidence": "hypothesis",
+      "originRevision": {
+        "entityId": "16c66468-47bc-4eeb-8be5-4c60bd03f17a",
+        "revisionId": "696294f7-cc4c-43a9-bfa4-4bab68c22520"
+      }
+    }
+  ],
+  "expected": {
+    "limitUsed": "145672.128",
+    "remaining": "999854327.872",
+    "cashPaid": "25",
+    "refCount": 1
+  },
+  "actual": {
+    "limitUsed": "145672.128",
+    "remaining": "999854327.872",
+    "cashPaid": "25",
+    "refCount": 1
+  },
+  "outcomes": {
+    "sameAllocationReplay": "no-op",
+    "sameEventNewRevision": "no-op",
+    "otherAllocation": "VALIDATION_FAILED",
+    "changedAmount": "VALIDATION_FAILED"
+  },
+  "baselinesBefore": [
+    {
+      "id": "590c2050-4c77-4e05-b04e-e29237d46b48",
+      "status": "approved",
+      "snapshot": "{\"display\": {\"periods\": [{\"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"currency\": \"USD\", \"userInput\": false, \"cumulative\": \"1744731.744\", \"exchangeRate\": null, \"exchangeRateAsOf\": null}, \"periods\": [{\"label\": \"1년차\", \"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"label\": \"2년차\", \"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"label\": \"3년차\", \"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"cumulative\": \"1744731.744\", \"resultHash\": \"790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7\", \"engineVersion\": \"1.3.0\", \"calculationKey\": \"run-4eba08f4b9039d80\", \"catalogReleaseId\": \"2026-06-workbook\", \"calculationCurrency\": \"USD\"}"
+    },
+    {
+      "id": "eb569914-5ac1-4c34-9cd7-8617e2707036",
+      "status": "approved",
+      "snapshot": "{\"display\": {\"periods\": [{\"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"currency\": \"USD\", \"userInput\": false, \"cumulative\": \"1744731.744\", \"exchangeRate\": null, \"exchangeRateAsOf\": null}, \"periods\": [{\"label\": \"1년차\", \"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"label\": \"2년차\", \"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"label\": \"3년차\", \"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"cumulative\": \"1744731.744\", \"resultHash\": \"790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7\", \"engineVersion\": \"1.3.0\", \"calculationKey\": \"run-4eba08f4b9039d80\", \"catalogReleaseId\": \"2026-06-workbook\", \"calculationCurrency\": \"USD\"}"
+    }
+  ],
+  "baselinesAfter": [
+    {
+      "id": "590c2050-4c77-4e05-b04e-e29237d46b48",
+      "status": "approved",
+      "snapshot": "{\"display\": {\"periods\": [{\"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"currency\": \"USD\", \"userInput\": false, \"cumulative\": \"1744731.744\", \"exchangeRate\": null, \"exchangeRateAsOf\": null}, \"periods\": [{\"label\": \"1년차\", \"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"label\": \"2년차\", \"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"label\": \"3년차\", \"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"cumulative\": \"1744731.744\", \"resultHash\": \"790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7\", \"engineVersion\": \"1.3.0\", \"calculationKey\": \"run-4eba08f4b9039d80\", \"catalogReleaseId\": \"2026-06-workbook\", \"calculationCurrency\": \"USD\"}"
+    },
+    {
+      "id": "eb569914-5ac1-4c34-9cd7-8617e2707036",
+      "status": "approved",
+      "snapshot": "{\"display\": {\"periods\": [{\"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"currency\": \"USD\", \"userInput\": false, \"cumulative\": \"1744731.744\", \"exchangeRate\": null, \"exchangeRateAsOf\": null}, \"periods\": [{\"label\": \"1년차\", \"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"label\": \"2년차\", \"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"label\": \"3년차\", \"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"cumulative\": \"1744731.744\", \"resultHash\": \"790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7\", \"engineVersion\": \"1.3.0\", \"calculationKey\": \"run-4eba08f4b9039d80\", \"catalogReleaseId\": \"2026-06-workbook\", \"calculationCurrency\": \"USD\"}"
+    }
+  ]
+}

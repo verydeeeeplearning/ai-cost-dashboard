@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "check": "owning-tests",
+      "status": "PASS",
+      "tests": 16,
+      "files": 7,
+      "native": "evidence/green-owning-tests.json"
+    },
+    {
+      "check": "related-regressions",
+      "status": "PASS",
+      "tests": 15,
+      "files": 3,
+      "native": "evidence/related-regressions.json"
+    },
+    {
+      "check": "typecheck",
+      "status": "PASS",
+      "native": "evidence/green-typecheck.log"
+    },
+    {
+      "check": "scoped-lint-max-warnings0",
+      "status": "PASS",
+      "native": "evidence/green-lint.log"
+    },
+    {
+      "check": "scoped-source-format",
+      "status": "PASS",
+      "native": "evidence/green-format-source.log"
+    },
+    {
+      "check": "lint:arch",
+      "status": "PASS",
+      "modules": 1544,
+      "dependencies": 7777,
+      "native": "evidence/arch.log"
+    },
+    {
+      "check": "graft:map",
+      "status": "PASS",
+      "native": "evidence/graft-map.log"
+    },
+    {
+      "check": "customer/real-model/production-deployment",
+      "status": "UNRUN",
+      "reason": "explicitly deferred/out of scope"
+    }
+  ],
+  "scope": "only new owned tests/fixtures/report; existing 52 files byte-identical"
+}

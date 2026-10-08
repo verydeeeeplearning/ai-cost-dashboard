@@ -1,0 +1,98 @@
+[
+  {
+    "file": "test/integration/db/enterprise/acceptance-legacy-golden.test.ts",
+    "name": "V3 후속: 독립 직렬화와 보존된 구형 golden [T01] 전사 기본의 실제 DB 공개 기준정보 계산은 구형 금액·근거 hash를 보존한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/db/enterprise/acceptance-legacy-golden.test.ts",
+    "name": "V3 후속: 독립 직렬화와 보존된 구형 golden [T01] 업무 단위 기본의 실제 DB 공개 기준정보 계산은 구형 금액·근거 hash를 보존한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/db/enterprise/acceptance-legacy-golden.test.ts",
+    "name": "V3 후속: 독립 직렬화와 보존된 구형 golden [T01] 원화 표시와 기간별 예산의 실제 DB 공개 기준정보 계산은 구형 금액·근거 hash를 보존한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/db/enterprise/acceptance-legacy-golden.test.ts",
+    "name": "V3 후속: 독립 직렬화와 보존된 구형 golden [T01] 미산정 단가의 실제 DB 공개 기준정보 계산은 구형 금액·근거 hash를 보존한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/db/enterprise/acceptance-legacy-golden.test.ts",
+    "name": "V3 후속: 독립 직렬화와 보존된 구형 golden [T01] 좌석형 선택의 실제 DB 공개 기준정보 계산은 구형 금액·근거 hash를 보존한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/db/enterprise/acceptance-legacy-golden.test.ts",
+    "name": "V3 후속: 독립 직렬화와 보존된 구형 golden [T01] GPU 공유 비용 배분의 실제 DB 공개 기준정보 계산은 구형 금액·근거 hash를 보존한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/db/enterprise/acceptance-legacy-golden.test.ts",
+    "name": "V3 후속: 독립 직렬화와 보존된 구형 golden [T01] 실험 설정의 실제 DB 공개 기준정보 계산은 구형 금액·근거 hash를 보존한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/db/enterprise/acceptance-legacy-golden.test.ts",
+    "name": "V3 후속: 독립 직렬화와 보존된 구형 golden [T01] 구형 compute·software·personnel·facility·maintenance 합계는 독립 정수 18000USD다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/db/enterprise/acceptance-legacy-golden.test.ts",
+    "name": "V3 후속: 독립 직렬화와 보존된 구형 golden [T06] 동일 0가중치에서 구형 50/50은 보존하고 신규 weighted는 100 전액 미배부다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/db/enterprise/acceptance-payment-dedup.test.ts",
+    "name": "V4 후속: 동일 지급 원천의 배정·개정 중복 [EE-SYS-08] 재전송과 계약 개정은 한 번만 집계하고 다른 배정 및 변경 금액은 거부한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/http/enterprise/acceptance-billing-correction.test.ts",
+    "name": "V14 후속: 실제 합성 청구 교체와 명시적 검토 신호 [V14 C05 EE-FLOW-04] 새 청구 head와 원인 신호는 과거 승인·기준선·고정 평가 bytes를 변경하지 않는다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/http/enterprise/acceptance-csv-lineage.test.ts",
+    "name": "EE-DATA-07 후속: 실제 CSV 원량·결합 미입수 lineage [EE-DATA-07] CSV 공수160000/154800분과 주변품질20000건을 확정해도 결합량과 실현 가치를 만들지 않는다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/integration/http/enterprise/acceptance-residual-contracts.test.ts",
+    "name": "V4 잔여 계약의 실제 HTTP 재현과 수정 제안 [EE-FLOW-02 EE-FLOW-04 EE-MODEL-13] 기준안 누락422와 고정 evaluation target404를 저장 bytes 보존과 함께 기록한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/unit/domain/enterprise/acceptance-tail-unit-contracts.test.ts",
+    "name": "V3 잔여 p99·차원 계약의 경계 증거 [G04] 평균만 있는 행은 p99 원문으로 취급하지 않으며 tail metadata 유실을 별도 기록한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/unit/domain/enterprise/acceptance-tail-unit-contracts.test.ts",
+    "name": "V3 잔여 p99·차원 계약의 경계 증거 [T08] GB·GiB 변환 기대값을 독립 산식으로 남기고 rate 차원 부재를 실제 strict schema로 확인한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  },
+  {
+    "file": "test/unit/domain/enterprise/acceptance-variable-cost.test.ts",
+    "name": "G16 독립 금전 C(q) 대사 [G16] 통과율·검수·재시도·공통 수요마다 비용과 기준안 차이를 다시 계산한다",
+    "status": "passed",
+    "report": "evidence/green-owning-tests.json"
+  }
+]

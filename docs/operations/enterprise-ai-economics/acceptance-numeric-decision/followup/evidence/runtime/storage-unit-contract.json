@@ -1,0 +1,156 @@
+{
+  "criterion": "T08",
+  "fullCriterionStatus": "PARTIAL",
+  "contractProbeStatus": "PASS",
+  "dataMode": "synthetic_contract_probe",
+  "unitConversionEvidencePresent": false,
+  "independentExpected": {
+    "GBbytes": "1000000000",
+    "GiBbytes": "1073741824",
+    "quantity": "1 GB",
+    "rate": "1 KRW/GiB",
+    "convertedAmount": "0.931322574615",
+    "absentConversion": "restrict amount as unconfirmed"
+  },
+  "acceptedCurrentPayload": {
+    "organizationId": "00000000-0000-4000-8000-000000000001",
+    "dataMode": "demo",
+    "id": "00000000-0000-4000-8000-000000000023",
+    "entityId": "00000000-0000-4000-8000-000000001023",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "payloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "createdAt": "2026-10-07T00:00:00Z",
+    "createdBy": "00000000-0000-4000-8000-000000000002",
+    "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+    "economicEventId": "00000000-0000-4000-8000-000000000203",
+    "sourceLineKey": "storage",
+    "categoryId": "data_search",
+    "legacyComponent": "software",
+    "tags": [],
+    "origin": "manual_assumption",
+    "provenance": {
+      "sourceKind": "synthetic_fixture",
+      "syntheticDependency": true
+    },
+    "evidenceLevel": "assumed",
+    "chargeType": "charge",
+    "originalAmount": {
+      "status": "calculated",
+      "value": {
+        "amount": "1",
+        "currency": "KRW"
+      }
+    },
+    "fx": null,
+    "quantity": {
+      "value": "1",
+      "unit": "GB"
+    },
+    "rate": {
+      "amount": "1",
+      "currency": "KRW"
+    },
+    "rateUnitQuantity": "1",
+    "servicePeriod": {
+      "start": "2026-10-01T00:00:00Z",
+      "end": "2026-11-01T00:00:00Z",
+      "timeZone": "UTC"
+    },
+    "cashDate": "2026-10-01T00:00:00Z",
+    "recognitionPolicy": "as_reported",
+    "recurrence": "recurring",
+    "inclusion": "separate",
+    "includedInLineId": null,
+    "scope": {
+      "kind": "unallocated"
+    },
+    "ownerRole": "검토 담당",
+    "taxRecoverable": null,
+    "evidence": [],
+    "assumptions": [
+      "합성 시연 값"
+    ]
+  },
+  "attemptedDimensionPayload": {
+    "organizationId": "00000000-0000-4000-8000-000000000001",
+    "dataMode": "demo",
+    "id": "00000000-0000-4000-8000-000000000023",
+    "entityId": "00000000-0000-4000-8000-000000001023",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "payloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "createdAt": "2026-10-07T00:00:00Z",
+    "createdBy": "00000000-0000-4000-8000-000000000002",
+    "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+    "economicEventId": "00000000-0000-4000-8000-000000000203",
+    "sourceLineKey": "storage",
+    "categoryId": "data_search",
+    "legacyComponent": "software",
+    "tags": [],
+    "origin": "manual_assumption",
+    "provenance": {
+      "sourceKind": "synthetic_fixture",
+      "syntheticDependency": true
+    },
+    "evidenceLevel": "assumed",
+    "chargeType": "charge",
+    "originalAmount": {
+      "status": "calculated",
+      "value": {
+        "amount": "1",
+        "currency": "KRW"
+      }
+    },
+    "fx": null,
+    "quantity": {
+      "value": "1",
+      "unit": "GB"
+    },
+    "rate": {
+      "amount": "1",
+      "currency": "KRW"
+    },
+    "rateUnitQuantity": "1",
+    "servicePeriod": {
+      "start": "2026-10-01T00:00:00Z",
+      "end": "2026-11-01T00:00:00Z",
+      "timeZone": "UTC"
+    },
+    "cashDate": "2026-10-01T00:00:00Z",
+    "recognitionPolicy": "as_reported",
+    "recurrence": "recurring",
+    "inclusion": "separate",
+    "includedInLineId": null,
+    "scope": {
+      "kind": "unallocated"
+    },
+    "ownerRole": "검토 담당",
+    "taxRecoverable": null,
+    "evidence": [],
+    "assumptions": [
+      "합성 시연 값"
+    ],
+    "rateUnit": "GiB"
+  },
+  "strictError": [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "rateUnit"
+      ],
+      "path": [],
+      "message": "Unrecognized key: \"rateUnit\""
+    }
+  ],
+  "actualUndimensionedAmount": "1",
+  "currency": "KRW",
+  "limitation": "rate is Money plus numeric denominator; explicit rate dimension and conversion policy cannot be represented",
+  "proposedOwnerFiles": [
+    "src/domain/tca/cost-line.ts",
+    "src/domain/tca/cost-ledger.ts",
+    "src/infrastructure/persistence/tca-ledger-schema.ts"
+  ]
+}

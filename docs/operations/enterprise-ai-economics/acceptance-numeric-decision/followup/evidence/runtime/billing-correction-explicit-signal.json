@@ -1,0 +1,714 @@
+{
+  "criterion": "V14",
+  "supportingCriterion": "C05",
+  "portfolioHeadChanged": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "identity": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "2da76299-db77-4a40-b94a-f8caa0dbb1d9",
+        "currentRevisionId": "3f798706-bd65-4e12-869b-18c4a916ec02",
+        "generation": 2,
+        "createdAt": "2026-10-07T00:00:00.000Z",
+        "updatedAt": "2026-10-07T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null
+      },
+      "revision": {
+        "name": "합성 정상 조합 최신 입력 개정",
+        "purpose": "선택과 승인 분리",
+        "period": {
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2027-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "currency": "USD",
+        "baselineRevisionId": null,
+        "choices": [
+          {
+            "id": "9f67ffa3-aced-4388-ac6e-e01d1b10a947",
+            "caseRevisionId": "a1d8276f-6723-8980-819d-3cd6a175faf0",
+            "alternativeRevisionId": "01ad375e-925f-86b9-86bf-f365a55494a8",
+            "evaluationRunId": "f218411c-a5ab-852f-8bba-ea033fc6b9aa",
+            "evaluationFingerprint": "246c43bcbd9ffe14b388d0dcb4fb29195040a4799efd98f511497631c7c45aa6",
+            "startsAt": "2026-10-01T00:00:00Z",
+            "readyAt": "2026-10-01T00:00:00Z",
+            "scale": "1",
+            "laborRoleId": "operator",
+            "required": false,
+            "dependsOnChoiceIds": [],
+            "exclusiveGroupId": null,
+            "resourceUsageRevisionIds": []
+          }
+        ],
+        "selectedChoiceIds": [
+          "9f67ffa3-aced-4388-ac6e-e01d1b10a947"
+        ],
+        "resourcePoolRevisionIds": [],
+        "constraints": [],
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "3f798706-bd65-4e12-869b-18c4a916ec02",
+        "entityId": "2da76299-db77-4a40-b94a-f8caa0dbb1d9",
+        "revisionNo": 2,
+        "parentRevisionId": "ddaf9c95-84fe-43e9-979a-425d867b96a8",
+        "schemaVersion": 1,
+        "payloadHash": "7dca57cda1b5401d77986a1ec8b22b26b70836383bb71d5efbde57743a3a27dd",
+        "createdAt": "2026-10-07T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101"
+      }
+    }
+  },
+  "fullCriterionStatus": "PARTIAL",
+  "dataMode": "synthetic_organization_fixture",
+  "customerConnection": false,
+  "billingLeafContractRead": "8bfac33105790d86eb80a0c14391ae15c344615a",
+  "billing": {
+    "first": {
+      "content": "external_account_id,period_start,period_end,record_kind,source_record_id,cost_kind,amount,currency,component\nsynthetic-acct,2026-10-01,2026-11-01,cost,synthetic-row,reported_cost,20,USD,charge",
+      "response": {
+        "status": 201,
+        "headers": {},
+        "body": {
+          "import": {
+            "id": "bd28c617-8f51-4020-8894-2c87a1d45739",
+            "provider": "openai",
+            "externalAccountId": "synthetic-acct",
+            "sourceKind": "csv",
+            "recordKind": "cost",
+            "costKind": "reported_cost",
+            "grain": "month",
+            "periodStart": "2026-10-01",
+            "periodEnd": "2026-11-01",
+            "fileName": "synthetic-correction.csv",
+            "fileHash": "f172dbaa14c1c55ac3c375fce110111dd8a8504a6570f6b68a335d66e584699b",
+            "status": "previewed",
+            "completeness": "complete",
+            "rowCount": 1,
+            "errorCount": 0,
+            "validRowCount": 1,
+            "totals": {
+              "costs": [
+                {
+                  "amount": "20",
+                  "currency": "USD",
+                  "component": "charge"
+                }
+              ],
+              "usage": []
+            },
+            "createdAt": "2026-09-28T00:00:00.000Z",
+            "confirmedAt": null,
+            "rejectedAt": null,
+            "rejectReason": null
+          },
+          "duplicate": false,
+          "records": [
+            {
+              "rowNumber": 2,
+              "sourceRecordId": "synthetic-row",
+              "periodStart": "2026-10-01",
+              "periodEnd": "2026-11-01",
+              "component": "charge",
+              "amount": "20",
+              "currency": "USD",
+              "quantity": null,
+              "unit": null,
+              "externalProjectId": null,
+              "workspaceId": null,
+              "modelId": null,
+              "dimension": null,
+              "issues": [],
+              "included": true
+            }
+          ],
+          "nextCursor": null,
+          "overlap": {
+            "currentImportIds": [],
+            "includesComplete": false
+          },
+          "confirmable": {
+            "complete": true,
+            "partial": true
+          }
+        }
+      },
+      "detail": {
+        "import": {
+          "id": "bd28c617-8f51-4020-8894-2c87a1d45739",
+          "provider": "openai",
+          "externalAccountId": "synthetic-acct",
+          "sourceKind": "csv",
+          "recordKind": "cost",
+          "costKind": "reported_cost",
+          "grain": "month",
+          "periodStart": "2026-10-01",
+          "periodEnd": "2026-11-01",
+          "fileName": "synthetic-correction.csv",
+          "fileHash": "f172dbaa14c1c55ac3c375fce110111dd8a8504a6570f6b68a335d66e584699b",
+          "status": "previewed",
+          "completeness": "complete",
+          "rowCount": 1,
+          "errorCount": 0,
+          "validRowCount": 1,
+          "totals": {
+            "costs": [
+              {
+                "amount": "20",
+                "currency": "USD",
+                "component": "charge"
+              }
+            ],
+            "usage": []
+          },
+          "createdAt": "2026-09-28T00:00:00.000Z",
+          "confirmedAt": null,
+          "rejectedAt": null,
+          "rejectReason": null
+        },
+        "duplicate": false,
+        "records": [
+          {
+            "rowNumber": 2,
+            "sourceRecordId": "synthetic-row",
+            "periodStart": "2026-10-01",
+            "periodEnd": "2026-11-01",
+            "component": "charge",
+            "amount": "20",
+            "currency": "USD",
+            "quantity": null,
+            "unit": null,
+            "externalProjectId": null,
+            "workspaceId": null,
+            "modelId": null,
+            "dimension": null,
+            "issues": [],
+            "included": true
+          }
+        ],
+        "nextCursor": null,
+        "overlap": {
+          "currentImportIds": [],
+          "includesComplete": false
+        },
+        "confirmable": {
+          "complete": true,
+          "partial": true
+        }
+      }
+    },
+    "confirmed": {
+      "status": 200,
+      "headers": {},
+      "body": {
+        "import": {
+          "id": "bd28c617-8f51-4020-8894-2c87a1d45739",
+          "provider": "openai",
+          "externalAccountId": "synthetic-acct",
+          "sourceKind": "csv",
+          "recordKind": "cost",
+          "costKind": "reported_cost",
+          "grain": "month",
+          "periodStart": "2026-10-01",
+          "periodEnd": "2026-11-01",
+          "fileName": "synthetic-correction.csv",
+          "fileHash": "f172dbaa14c1c55ac3c375fce110111dd8a8504a6570f6b68a335d66e584699b",
+          "status": "confirmed",
+          "completeness": "complete",
+          "rowCount": 1,
+          "errorCount": 0,
+          "validRowCount": 1,
+          "totals": {
+            "costs": [
+              {
+                "amount": "20",
+                "currency": "USD",
+                "component": "charge"
+              }
+            ],
+            "usage": []
+          },
+          "createdAt": "2026-09-28T00:00:00.000Z",
+          "confirmedAt": "2026-09-28T00:00:00.000Z",
+          "rejectedAt": null,
+          "rejectReason": null
+        },
+        "duplicate": false,
+        "records": [
+          {
+            "rowNumber": 2,
+            "sourceRecordId": "synthetic-row",
+            "periodStart": "2026-10-01",
+            "periodEnd": "2026-11-01",
+            "component": "charge",
+            "amount": "20",
+            "currency": "USD",
+            "quantity": null,
+            "unit": null,
+            "externalProjectId": null,
+            "workspaceId": null,
+            "modelId": null,
+            "dimension": null,
+            "issues": [],
+            "included": true
+          }
+        ],
+        "nextCursor": null,
+        "overlap": {
+          "currentImportIds": [],
+          "includesComplete": false
+        },
+        "confirmable": {
+          "complete": false,
+          "partial": false
+        }
+      }
+    },
+    "corrected": {
+      "content": "external_account_id,period_start,period_end,record_kind,source_record_id,cost_kind,amount,currency,component\nsynthetic-acct,2026-10-01,2026-11-01,cost,synthetic-row,reported_cost,22,USD,charge",
+      "response": {
+        "status": 201,
+        "headers": {},
+        "body": {
+          "import": {
+            "id": "eb6cc098-24b6-4b2b-9349-881543e1810a",
+            "provider": "openai",
+            "externalAccountId": "synthetic-acct",
+            "sourceKind": "csv",
+            "recordKind": "cost",
+            "costKind": "reported_cost",
+            "grain": "month",
+            "periodStart": "2026-10-01",
+            "periodEnd": "2026-11-01",
+            "fileName": "synthetic-correction.csv",
+            "fileHash": "f1d277fbfd403fe2e5d6887160d3253ebb0540fb5453ae73b5d3c7e6cf8923f2",
+            "status": "previewed",
+            "completeness": "complete",
+            "rowCount": 1,
+            "errorCount": 0,
+            "validRowCount": 1,
+            "totals": {
+              "costs": [
+                {
+                  "amount": "22",
+                  "currency": "USD",
+                  "component": "charge"
+                }
+              ],
+              "usage": []
+            },
+            "createdAt": "2026-09-28T00:00:00.000Z",
+            "confirmedAt": null,
+            "rejectedAt": null,
+            "rejectReason": null
+          },
+          "duplicate": false,
+          "records": [
+            {
+              "rowNumber": 2,
+              "sourceRecordId": "synthetic-row",
+              "periodStart": "2026-10-01",
+              "periodEnd": "2026-11-01",
+              "component": "charge",
+              "amount": "22",
+              "currency": "USD",
+              "quantity": null,
+              "unit": null,
+              "externalProjectId": null,
+              "workspaceId": null,
+              "modelId": null,
+              "dimension": null,
+              "issues": [],
+              "included": true
+            }
+          ],
+          "nextCursor": null,
+          "overlap": {
+            "currentImportIds": [
+              "bd28c617-8f51-4020-8894-2c87a1d45739"
+            ],
+            "includesComplete": true
+          },
+          "confirmable": {
+            "complete": true,
+            "partial": true
+          }
+        }
+      },
+      "detail": {
+        "import": {
+          "id": "eb6cc098-24b6-4b2b-9349-881543e1810a",
+          "provider": "openai",
+          "externalAccountId": "synthetic-acct",
+          "sourceKind": "csv",
+          "recordKind": "cost",
+          "costKind": "reported_cost",
+          "grain": "month",
+          "periodStart": "2026-10-01",
+          "periodEnd": "2026-11-01",
+          "fileName": "synthetic-correction.csv",
+          "fileHash": "f1d277fbfd403fe2e5d6887160d3253ebb0540fb5453ae73b5d3c7e6cf8923f2",
+          "status": "previewed",
+          "completeness": "complete",
+          "rowCount": 1,
+          "errorCount": 0,
+          "validRowCount": 1,
+          "totals": {
+            "costs": [
+              {
+                "amount": "22",
+                "currency": "USD",
+                "component": "charge"
+              }
+            ],
+            "usage": []
+          },
+          "createdAt": "2026-09-28T00:00:00.000Z",
+          "confirmedAt": null,
+          "rejectedAt": null,
+          "rejectReason": null
+        },
+        "duplicate": false,
+        "records": [
+          {
+            "rowNumber": 2,
+            "sourceRecordId": "synthetic-row",
+            "periodStart": "2026-10-01",
+            "periodEnd": "2026-11-01",
+            "component": "charge",
+            "amount": "22",
+            "currency": "USD",
+            "quantity": null,
+            "unit": null,
+            "externalProjectId": null,
+            "workspaceId": null,
+            "modelId": null,
+            "dimension": null,
+            "issues": [],
+            "included": true
+          }
+        ],
+        "nextCursor": null,
+        "overlap": {
+          "currentImportIds": [
+            "bd28c617-8f51-4020-8894-2c87a1d45739"
+          ],
+          "includesComplete": true
+        },
+        "confirmable": {
+          "complete": true,
+          "partial": true
+        }
+      }
+    },
+    "replacement": {
+      "status": 200,
+      "headers": {},
+      "body": {
+        "import": {
+          "id": "eb6cc098-24b6-4b2b-9349-881543e1810a",
+          "provider": "openai",
+          "externalAccountId": "synthetic-acct",
+          "sourceKind": "csv",
+          "recordKind": "cost",
+          "costKind": "reported_cost",
+          "grain": "month",
+          "periodStart": "2026-10-01",
+          "periodEnd": "2026-11-01",
+          "fileName": "synthetic-correction.csv",
+          "fileHash": "f1d277fbfd403fe2e5d6887160d3253ebb0540fb5453ae73b5d3c7e6cf8923f2",
+          "status": "confirmed",
+          "completeness": "complete",
+          "rowCount": 1,
+          "errorCount": 0,
+          "validRowCount": 1,
+          "totals": {
+            "costs": [
+              {
+                "amount": "22",
+                "currency": "USD",
+                "component": "charge"
+              }
+            ],
+            "usage": []
+          },
+          "createdAt": "2026-09-28T00:00:00.000Z",
+          "confirmedAt": "2026-09-28T00:00:00.000Z",
+          "rejectedAt": null,
+          "rejectReason": null
+        },
+        "duplicate": false,
+        "records": [
+          {
+            "rowNumber": 2,
+            "sourceRecordId": "synthetic-row",
+            "periodStart": "2026-10-01",
+            "periodEnd": "2026-11-01",
+            "component": "charge",
+            "amount": "22",
+            "currency": "USD",
+            "quantity": null,
+            "unit": null,
+            "externalProjectId": null,
+            "workspaceId": null,
+            "modelId": null,
+            "dimension": null,
+            "issues": [],
+            "included": true
+          }
+        ],
+        "nextCursor": null,
+        "overlap": {
+          "currentImportIds": [],
+          "includesComplete": false
+        },
+        "confirmable": {
+          "complete": false,
+          "partial": false
+        }
+      }
+    },
+    "heads": [
+      {
+        "current_import_id": "eb6cc098-24b6-4b2b-9349-881543e1810a"
+      }
+    ],
+    "imports": [
+      {
+        "id": "bd28c617-8f51-4020-8894-2c87a1d45739",
+        "status": "confirmed",
+        "file_hash": "f172dbaa14c1c55ac3c375fce110111dd8a8504a6570f6b68a335d66e584699b"
+      },
+      {
+        "id": "eb6cc098-24b6-4b2b-9349-881543e1810a",
+        "status": "confirmed",
+        "file_hash": "f1d277fbfd403fe2e5d6887160d3253ebb0540fb5453ae73b5d3c7e6cf8923f2"
+      }
+    ]
+  },
+  "signal": {
+    "condition": {
+      "recordKind": "review_condition",
+      "revision": {
+        "recordKind": "review_condition",
+        "serviceId": "887425e9-3648-464b-a60c-661a9a21eabd",
+        "targetRevisionId": "a1d8276f-6723-8980-819d-3cd6a175faf0",
+        "condition": {
+          "kind": "evidence_event",
+          "event": "corrected"
+        },
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "bf2a4f08-c4ec-41f6-990b-8ef1193229df",
+        "entityId": "65b260f2-d6cd-42b8-a57f-2903c988498c",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "738c4148be37cc287c08eb2858ee4f86edea7fadb28bde8339fcc229f759721e",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-10-07T00:00:00.000Z"
+      },
+      "generation": 1,
+      "sourceMode": "synthetic"
+    },
+    "fields": {
+      "recordKind": "review_signal",
+      "serviceId": "887425e9-3648-464b-a60c-661a9a21eabd",
+      "conditionRevisionId": "bf2a4f08-c4ec-41f6-990b-8ef1193229df",
+      "targetRevisionId": "a1d8276f-6723-8980-819d-3cd6a175faf0",
+      "causeKey": "billing-corrected:bd28c617-8f51-4020-8894-2c87a1d45739:eb6cc098-24b6-4b2b-9349-881543e1810a",
+      "state": "open",
+      "newEvaluationRunId": null,
+      "syntheticDependency": true
+    },
+    "signal": {
+      "recordKind": "review_signal",
+      "revision": {
+        "recordKind": "review_signal",
+        "serviceId": "887425e9-3648-464b-a60c-661a9a21eabd",
+        "conditionRevisionId": "bf2a4f08-c4ec-41f6-990b-8ef1193229df",
+        "targetRevisionId": "a1d8276f-6723-8980-819d-3cd6a175faf0",
+        "causeKey": "billing-corrected:bd28c617-8f51-4020-8894-2c87a1d45739:eb6cc098-24b6-4b2b-9349-881543e1810a",
+        "state": "open",
+        "newEvaluationRunId": null,
+        "syntheticDependency": true,
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "be320b86-233f-45fc-ade9-259075d5d3cc",
+        "entityId": "ab5783c4-940b-498f-bafd-d4065d2377a6",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "db0e131fc247424f42f94f9c415a6de2d92253195528d27eaa70773c71f5a19d",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-10-07T00:00:00.000Z"
+      },
+      "generation": 1,
+      "sourceMode": "synthetic"
+    },
+    "repeat": {
+      "recordKind": "review_signal",
+      "revision": {
+        "recordKind": "review_signal",
+        "serviceId": "887425e9-3648-464b-a60c-661a9a21eabd",
+        "conditionRevisionId": "bf2a4f08-c4ec-41f6-990b-8ef1193229df",
+        "targetRevisionId": "a1d8276f-6723-8980-819d-3cd6a175faf0",
+        "causeKey": "billing-corrected:bd28c617-8f51-4020-8894-2c87a1d45739:eb6cc098-24b6-4b2b-9349-881543e1810a",
+        "state": "open",
+        "newEvaluationRunId": null,
+        "syntheticDependency": true,
+        "id": "be320b86-233f-45fc-ade9-259075d5d3cc",
+        "entityId": "ab5783c4-940b-498f-bafd-d4065d2377a6",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "db0e131fc247424f42f94f9c415a6de2d92253195528d27eaa70773c71f5a19d",
+        "createdAt": "2026-10-07T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "generation": 1,
+      "sourceMode": "synthetic"
+    },
+    "signals": [
+      {
+        "id": "be320b86-233f-45fc-ade9-259075d5d3cc",
+        "payload_hash": "db0e131fc247424f42f94f9c415a6de2d92253195528d27eaa70773c71f5a19d",
+        "payload": "{\"id\": \"be320b86-233f-45fc-ade9-259075d5d3cc\", \"state\": \"open\", \"causeKey\": \"billing-corrected:bd28c617-8f51-4020-8894-2c87a1d45739:eb6cc098-24b6-4b2b-9349-881543e1810a\", \"dataMode\": \"demo\", \"entityId\": \"ab5783c4-940b-498f-bafd-d4065d2377a6\", \"createdAt\": \"2026-10-07T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"serviceId\": \"887425e9-3648-464b-a60c-661a9a21eabd\", \"recordKind\": \"review_signal\", \"revisionNo\": 1, \"payloadHash\": \"db0e131fc247424f42f94f9c415a6de2d92253195528d27eaa70773c71f5a19d\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"parentRevisionId\": null, \"targetRevisionId\": \"a1d8276f-6723-8980-819d-3cd6a175faf0\", \"newEvaluationRunId\": null, \"conditionRevisionId\": \"bf2a4f08-c4ec-41f6-990b-8ef1193229df\", \"syntheticDependency\": true}"
+      }
+    ],
+    "audits": [
+      {
+        "id": 27,
+        "action": "enterprise.observation.revised",
+        "details": {
+          "generation": 1,
+          "recordKind": "review_signal",
+          "revisionId": "be320b86-233f-45fc-ade9-259075d5d3cc",
+          "sourceHash": null
+        }
+      }
+    ]
+  },
+  "immutableBefore": {
+    "runs": [
+      {
+        "id": "63925338-0bcf-4780-9f33-7948efd3986c",
+        "revision_id": "e1398411-d907-42ef-b210-2a9923484604",
+        "input_hash": "4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f",
+        "result_hash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+        "manifest": "{\"inputHash\": \"4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f\", \"engineVersion\": \"1.3.0\", \"valuationDate\": \"2026-06\", \"publicReleaseId\": \"2026-06-workbook\", \"catalogReleaseId\": \"2026-06-workbook\", \"projectionPolicy\": \"constant_at_valuation\", \"contractReleaseId\": null, \"engineArtifactHash\": \"development\", \"scenarioRevisionId\": \"e1398411-d907-42ef-b210-2a9923484604\", \"exchangeRateRevisionId\": null, \"resolvedReferenceRevisionIds\": [\"release:2026-06-workbook@160fe2268ada95add0d961b9fcf052e9c2567d617e1a8b9ccc684dc7fcea32cc\"]}",
+        "result_document": "{\"budget\": null, \"format\": \"ai-cost-dashboard/result\", \"record\": {\"runId\": \"run-4eba08f4b9039d80\", \"inputHash\": \"4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f\", \"priceAsOf\": \"2026-06\", \"releaseId\": \"2026-06-workbook\", \"releaseTitle\": \"워크북 가격 기준 2026년 6월\", \"verification\": \"unverified\", \"engineVersion\": \"1.3.0\"}, \"periods\": [{\"label\": \"1년차\", \"months\": \"12\", \"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"label\": \"2년차\", \"months\": \"12\", \"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"label\": \"3년차\", \"months\": \"12\", \"periodId\": \"Y3\", \"employees\": \"90000\"}], \"version\": 1, \"baseline\": {\"options\": [{\"name\": \"Closed API · Basic\", \"optionId\": \"closed-api-basic\", \"cumulative\": {\"amount\": \"1990517.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"productivity\"]}, {\"name\": \"Closed API · Balanced\", \"optionId\": \"closed-api-balanced\", \"cumulative\": {\"amount\": \"9540115.2\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"data-analysis\", \"research\"]}, {\"name\": \"Closed API · Flagship\", \"optionId\": \"closed-api-flagship\", \"cumulative\": {\"amount\": \"2356992\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"agentic\"]}], \"periods\": [{\"total\": {\"amount\": \"625109.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\", \"cumulative\": {\"amount\": \"625109.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"3315628.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\", \"cumulative\": {\"amount\": \"3940738.56\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"9946886.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\", \"cumulative\": {\"amount\": \"13887624.96\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"cumulative\": {\"amount\": \"13887624.96\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"currency\": {\"display\": \"USD\", \"calculation\": \"USD\", \"exchangeRate\": null}, \"scenario\": {\"periods\": [{\"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"periodId\": \"Y3\", \"employees\": \"90000\"}], \"releaseId\": \"2026-06-workbook\", \"selection\": {\"agentic\": \"open-api-flagship\", \"research\": \"neocloud-a100\", \"productivity\": \"open-api-basic\", \"data-analysis\": \"open-api-balanced\"}, \"workloads\": [{\"workloadId\": \"agentic\", \"requiredTier\": \"flagship\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.02\", \"Y2\": \"0.03\", \"Y3\": \"0.03\"}}, {\"workloadId\": \"data-analysis\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.5\", \"Y2\": \"0.5\", \"Y3\": \"0.5\"}}, {\"workloadId\": \"productivity\", \"requiredTier\": \"basic\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.8\", \"Y2\": \"0.8\", \"Y3\": \"0.8\"}}, {\"workloadId\": \"research\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.3\", \"Y2\": \"0.3\", \"Y3\": \"0.3\"}}], \"schemaVersion\": 3, \"workloadSetId\": \"enterprise\", \"pricingCondition\": \"reserved_1_year\", \"baselineSelection\": {\"agentic\": \"closed-api-flagship\", \"research\": \"closed-api-balanced\", \"productivity\": \"closed-api-basic\", \"data-analysis\": \"closed-api-balanced\"}}, \"selected\": {\"options\": [{\"name\": \"Open API · Basic\", \"optionId\": \"open-api-basic\", \"cumulative\": {\"amount\": \"93671.424\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"productivity\"]}, {\"name\": \"Open API · Balanced\", \"optionId\": \"open-api-balanced\", \"cumulative\": {\"amount\": \"230519.52\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"data-analysis\"]}, {\"name\": \"Open API · Flagship\", \"optionId\": \"open-api-flagship\", \"cumulative\": {\"amount\": \"736560\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"agentic\"]}, {\"name\": \"NeoCloud GPU · A100\", \"optionId\": \"neocloud-a100\", \"cumulative\": {\"amount\": \"683980.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"research\"]}], \"periods\": [{\"total\": {\"amount\": \"72836.064\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\", \"cumulative\": {\"amount\": \"72836.064\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"423580.32\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\", \"cumulative\": {\"amount\": \"496416.384\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"1248315.36\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\", \"cumulative\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"cumulative\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"decisions\": [{\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}, {\"code\": \"ESTIMATED_THROUGHPUT\", \"subjects\": [\"neocloud-a100\"]}], \"conditions\": [], \"questionType\": \"budget\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": null, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}, {\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}], \"conditions\": [], \"questionType\": \"deployment_mix\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": {\"changeRate\": \"-0.874367881547\", \"difference\": {\"amount\": \"-12142893.216\", \"currency\": \"USD\", \"original\": null}}, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}, {\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}], \"conditions\": [], \"questionType\": \"savings\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": {\"changeRate\": \"-0.874367881547\", \"difference\": {\"amount\": \"-12142893.216\", \"currency\": \"USD\", \"original\": null}}, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}], \"unitCosts\": {\"periods\": [{\"periodId\": \"Y1\", \"costPerRequest\": {\"amount\": \"0.003252395221\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.011612\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"periodId\": \"Y2\", \"costPerRequest\": {\"amount\": \"0.003776469682\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.176612\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"periodId\": \"Y3\", \"costPerRequest\": {\"amount\": \"0.003709823842\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.155847555556\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"costPerRequest\": {\"amount\": \"0.003703946024\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.153923111111\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"workloads\": [{\"name\": \"생산성·운영\", \"periods\": [{\"cost\": {\"amount\": \"4460.544\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"22302.72\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"66908.16\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-basic\", \"cumulative\": {\"amount\": \"93671.424\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Basic\", \"workloadId\": \"productivity\", \"baselineOptionId\": \"closed-api-basic\", \"baselineOptionName\": \"Closed API · Basic\"}, {\"name\": \"데이터 분석\", \"periods\": [{\"cost\": {\"amount\": \"10977.12\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"54885.6\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"164656.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-balanced\", \"cumulative\": {\"amount\": \"230519.52\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Balanced\", \"workloadId\": \"data-analysis\", \"baselineOptionId\": \"closed-api-balanced\", \"baselineOptionName\": \"Closed API · Balanced\"}, {\"name\": \"리서치·의사결정\", \"periods\": [{\"cost\": {\"amount\": \"33638.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"168192\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"482150.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"neocloud-a100\", \"cumulative\": {\"amount\": \"683980.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"NeoCloud GPU · A100\", \"workloadId\": \"research\", \"baselineOptionId\": \"closed-api-balanced\", \"baselineOptionName\": \"Closed API · Balanced\"}, {\"name\": \"에이전트 자동화\", \"periods\": [{\"cost\": {\"amount\": \"23760\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"178200\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"534600\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-flagship\", \"cumulative\": {\"amount\": \"736560\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Flagship\", \"workloadId\": \"agentic\", \"baselineOptionId\": \"closed-api-flagship\", \"baselineOptionName\": \"Closed API · Flagship\"}], \"comparison\": {\"issues\": [], \"changeRate\": {\"value\": \"-0.874367881547\", \"status\": \"calculated\", \"reasonCode\": null}, \"comparable\": true, \"difference\": {\"amount\": \"-12142893.216\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"assumptions\": [{\"low\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"8373771.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"요청당 토큰이 Calculation - AI Tokenomics Sum 시트(F9)는 100,000이고 Calculation - AI Source Model 시트(F13)는 1,000,000으로 10배 다르다.\", \"label\": \"에이전트 업무의 요청당 토큰\", \"swing\": {\"amount\": \"6629040\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Calculation - AI Source Model!D13:E13\", \"assumptionId\": \"agentic-tokens\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"889185.072\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"2622704.016\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"직원 수는 3년 동안 6,000명에서 90,000명으로 15배 증가하는 가정이다. 절반과 1.5배를 확인한다.\", \"label\": \"직원 수\", \"swing\": {\"amount\": \"1733518.944\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Tokenomics Summary!C6:C8\", \"assumptionId\": \"employee-growth\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"2417499.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"1419560.544\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"워크북 가정 2.0B(A100, 가동률 75%)는 측정 근거가 없다. 절반과 두 배를 확인한다.\", \"label\": \"GPU당 월 처리량\", \"swing\": {\"amount\": \"997939.2\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Infra TCO!AD49\", \"assumptionId\": \"gpu-throughput\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"1409240.7552\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"2102648.3328\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"참여율은 근거가 없는 워크북 가정이다. 20% 낮거나 높은 경우를 확인하며, 참여율은 100%를 넘지 않는다.\", \"label\": \"업무별 참여율\", \"swing\": {\"amount\": \"693407.5776\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Calculation - AI Tokenomics Sum!H47:H66\", \"assumptionId\": \"participation\", \"changesDecision\": false}], \"knownIssues\": [{\"id\": \"open-api-price-conflict\", \"refs\": [\"Infra TCO!H37:I39\", \"Calculation - AI Tokenomics Sum!L34:M36\"], \"title\": \"Open API 단가가 시트마다 다르다\", \"detail\": \"Infra TCO 시트는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고 Calculation - AI Tokenomics Sum 시트는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 이 릴리스는 Infra TCO 시트의 값을 사용한다.\"}, {\"id\": \"agentic-tokens-conflict\", \"refs\": [\"Calculation - AI Tokenomics Sum!F9\", \"Calculation - AI Source Model!F13\"], \"title\": \"에이전트 업무의 요청당 토큰이 시트마다 다르다\", \"detail\": \"Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 전사 도입 계획은 100,000을, 업무 단위 견적은 워크북 Cost Analysis 시트와 같은 1,000,000을 기본값으로 사용하고, 각각 민감도 분석에서 다른 값을 확인한다.\"}, {\"id\": \"hyperscaler-reserved-price-missing\", \"refs\": [\"Infra TCO!Y36\"], \"title\": \"하이퍼스케일러의 예약 단가가 없다\", \"detail\": \"워크북에는 AWS p4de.24xlarge의 온디맨드 단가만 있다. 예약 단가 조건을 선택하면 하이퍼스케일러 GPU 비용은 미산정이다.\"}, {\"id\": \"rental-other-costs-excluded\", \"refs\": [\"Infra TCO!Z36\", \"Infra TCO!AB51\", \"Infra TCO!R54\"], \"title\": \"GPU 임대의 기타 비용을 제외했다\", \"detail\": \"Infra TCO 시트의 'Other Cost Per Month'(AWS 인스턴스당 $80, CoreWeave $1)는 항목 구성이 없고, NeoCloud 계산식이 월 단가에 연간 시간 수를 곱한다. 이 릴리스는 기타 비용을 포함하지 않는다.\"}, {\"id\": \"on-premise-yearly-costs-simplified\", \"refs\": [\"Infra TCO!V70:X73\"], \"title\": \"On-premise 반복 비용을 연간 고정값으로 단순화했다\", \"detail\": \"워크북의 인력비는 연 240,000·250,000·260,000, 공간·전력비는 79,000·64,000·64,000, 유지보수비는 1년차 없음·15,000·20,000이다. 계산 엔진은 기간마다 같은 금액을 적용하므로 이 릴리스는 인력비·소프트웨어비·공간·전력비에 1년차 값을, 유지보수비에 2년차 값을 사용한다.\"}, {\"id\": \"workload-tier-mapping\", \"refs\": [\"Calculation - AI Tokenomics Sum!C6:C9\", \"Calculation - AI Source Model!B6:B13\"], \"title\": \"업무별 필요 등급 표기를 품질 등급으로 옮겼다\", \"detail\": \"워크북 표기 'All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship으로 옮겼다.\"}, {\"id\": \"task-multiplier-excluded\", \"refs\": [\"Cost Analysis!B18\"], \"title\": \"업무 단위 견적은 배수를 반영하지 않는다\", \"detail\": \"워크북 Cost Analysis 시트의 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다. 업무 단위 견적의 배수는 1이며, 조합 화면의 계산 조건에서 바꿀 수 있다.\"}, {\"id\": \"seat-subscription-scope\", \"refs\": [\"AI Models Competitive Research!N7\", \"AI Models Competitive Research!N9\", \"AI Models Competitive Research!N12\"], \"title\": \"좌석형 구독 단가는 서술형 요금제 설명에서 옮겼다\", \"detail\": \"AI Models Competitive Research 시트 N열의 요금제 설명에서 좌석당 월 단가와 최소 좌석 수를 옮겼다. ChatGPT Business의 월 결제 단가는 '$20–$25 per seat' 범위의 상한이고, Grok Business는 연 결제 단가와 최소 좌석 수가 없다. 좌석형 요금은 요금제의 사용량 한도 안에서만 사용할 수 있으므로, 한도를 넘는 사용량의 추가 비용은 산정하지 않는다. 또한 워크북에는 업무의 사용 방식 구분이 없으므로 업무 설명으로 사람 사용과 자동 실행을 분류했고, 좌석형 대안은 사람 사용 업무에만 적용한다.\"}, {\"id\": \"open-api-cache-batch-missing\", \"refs\": [\"Infra TCO!H37:I39\"], \"title\": \"Open API 대안의 캐시 단가와 배치 할인율 없음\", \"detail\": \"Open API 대안 3개는 공개 모델 여러 개의 평균 단가이고, 공급업체마다 캐시와 배치 처리 조건이 다르다. 따라서 캐시 단가와 배치 할인율을 기록하지 않았으며, 비용 절감 실험의 캐시 사용과 배치 처리는 이 대안을 선택한 업무에 적용하지 않는다.\"}], \"workloadSet\": {\"id\": \"enterprise\", \"name\": \"전사 도입 계획\"}, \"tippingPoint\": {\"result\": {\"status\": \"found\", \"apiCost\": {\"amount\": \"61383.959999974909\", \"currency\": \"USD\", \"original\": null}, \"reasonCode\": null, \"selfHostCost\": {\"amount\": \"60810.4\", \"currency\": \"USD\", \"original\": null}, \"missingFields\": [], \"tokensPerGpuPerMonth\": \"4200000000\"}, \"periodId\": \"Y3\", \"throughput\": {\"source\": \"estimated\", \"sourceRef\": \"Infra TCO!AD49\", \"measuredAt\": null, \"tokensPerGpuPerMonth\": \"2000000000\"}, \"apiOptionId\": \"open-api-balanced\", \"monthlyTokens\": \"142718400000\", \"selfHostOptionId\": \"neocloud-a100\", \"operatingCostPerMonth\": {\"amount\": \"22500\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}}"
+      },
+      {
+        "id": "fc14d14b-46cb-4e24-9b33-ad203a418d0b",
+        "revision_id": "4c264fe1-2595-4a04-9973-62ad6a17d6c1",
+        "input_hash": "4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f",
+        "result_hash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+        "manifest": "{\"inputHash\": \"4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f\", \"engineVersion\": \"1.3.0\", \"valuationDate\": \"2026-06\", \"publicReleaseId\": \"2026-06-workbook\", \"catalogReleaseId\": \"2026-06-workbook\", \"projectionPolicy\": \"constant_at_valuation\", \"contractReleaseId\": null, \"engineArtifactHash\": \"development\", \"scenarioRevisionId\": \"4c264fe1-2595-4a04-9973-62ad6a17d6c1\", \"exchangeRateRevisionId\": null, \"resolvedReferenceRevisionIds\": [\"release:2026-06-workbook@160fe2268ada95add0d961b9fcf052e9c2567d617e1a8b9ccc684dc7fcea32cc\"]}",
+        "result_document": "{\"budget\": null, \"format\": \"ai-cost-dashboard/result\", \"record\": {\"runId\": \"run-4eba08f4b9039d80\", \"inputHash\": \"4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f\", \"priceAsOf\": \"2026-06\", \"releaseId\": \"2026-06-workbook\", \"releaseTitle\": \"워크북 가격 기준 2026년 6월\", \"verification\": \"unverified\", \"engineVersion\": \"1.3.0\"}, \"periods\": [{\"label\": \"1년차\", \"months\": \"12\", \"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"label\": \"2년차\", \"months\": \"12\", \"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"label\": \"3년차\", \"months\": \"12\", \"periodId\": \"Y3\", \"employees\": \"90000\"}], \"version\": 1, \"baseline\": {\"options\": [{\"name\": \"Closed API · Basic\", \"optionId\": \"closed-api-basic\", \"cumulative\": {\"amount\": \"1990517.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"productivity\"]}, {\"name\": \"Closed API · Balanced\", \"optionId\": \"closed-api-balanced\", \"cumulative\": {\"amount\": \"9540115.2\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"data-analysis\", \"research\"]}, {\"name\": \"Closed API · Flagship\", \"optionId\": \"closed-api-flagship\", \"cumulative\": {\"amount\": \"2356992\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"agentic\"]}], \"periods\": [{\"total\": {\"amount\": \"625109.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\", \"cumulative\": {\"amount\": \"625109.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"3315628.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\", \"cumulative\": {\"amount\": \"3940738.56\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"9946886.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\", \"cumulative\": {\"amount\": \"13887624.96\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"cumulative\": {\"amount\": \"13887624.96\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"currency\": {\"display\": \"USD\", \"calculation\": \"USD\", \"exchangeRate\": null}, \"scenario\": {\"periods\": [{\"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"periodId\": \"Y3\", \"employees\": \"90000\"}], \"releaseId\": \"2026-06-workbook\", \"selection\": {\"agentic\": \"open-api-flagship\", \"research\": \"neocloud-a100\", \"productivity\": \"open-api-basic\", \"data-analysis\": \"open-api-balanced\"}, \"workloads\": [{\"workloadId\": \"agentic\", \"requiredTier\": \"flagship\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.02\", \"Y2\": \"0.03\", \"Y3\": \"0.03\"}}, {\"workloadId\": \"data-analysis\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.5\", \"Y2\": \"0.5\", \"Y3\": \"0.5\"}}, {\"workloadId\": \"productivity\", \"requiredTier\": \"basic\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.8\", \"Y2\": \"0.8\", \"Y3\": \"0.8\"}}, {\"workloadId\": \"research\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.3\", \"Y2\": \"0.3\", \"Y3\": \"0.3\"}}], \"schemaVersion\": 3, \"workloadSetId\": \"enterprise\", \"pricingCondition\": \"reserved_1_year\", \"baselineSelection\": {\"agentic\": \"closed-api-flagship\", \"research\": \"closed-api-balanced\", \"productivity\": \"closed-api-basic\", \"data-analysis\": \"closed-api-balanced\"}}, \"selected\": {\"options\": [{\"name\": \"Open API · Basic\", \"optionId\": \"open-api-basic\", \"cumulative\": {\"amount\": \"93671.424\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"productivity\"]}, {\"name\": \"Open API · Balanced\", \"optionId\": \"open-api-balanced\", \"cumulative\": {\"amount\": \"230519.52\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"data-analysis\"]}, {\"name\": \"Open API · Flagship\", \"optionId\": \"open-api-flagship\", \"cumulative\": {\"amount\": \"736560\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"agentic\"]}, {\"name\": \"NeoCloud GPU · A100\", \"optionId\": \"neocloud-a100\", \"cumulative\": {\"amount\": \"683980.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"research\"]}], \"periods\": [{\"total\": {\"amount\": \"72836.064\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\", \"cumulative\": {\"amount\": \"72836.064\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"423580.32\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\", \"cumulative\": {\"amount\": \"496416.384\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"1248315.36\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\", \"cumulative\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"cumulative\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"decisions\": [{\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}, {\"code\": \"ESTIMATED_THROUGHPUT\", \"subjects\": [\"neocloud-a100\"]}], \"conditions\": [], \"questionType\": \"budget\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": null, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}, {\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}], \"conditions\": [], \"questionType\": \"deployment_mix\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": {\"changeRate\": \"-0.874367881547\", \"difference\": {\"amount\": \"-12142893.216\", \"currency\": \"USD\", \"original\": null}}, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}, {\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}], \"conditions\": [], \"questionType\": \"savings\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": {\"changeRate\": \"-0.874367881547\", \"difference\": {\"amount\": \"-12142893.216\", \"currency\": \"USD\", \"original\": null}}, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}], \"unitCosts\": {\"periods\": [{\"periodId\": \"Y1\", \"costPerRequest\": {\"amount\": \"0.003252395221\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.011612\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"periodId\": \"Y2\", \"costPerRequest\": {\"amount\": \"0.003776469682\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.176612\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"periodId\": \"Y3\", \"costPerRequest\": {\"amount\": \"0.003709823842\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.155847555556\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"costPerRequest\": {\"amount\": \"0.003703946024\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.153923111111\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"workloads\": [{\"name\": \"생산성·운영\", \"periods\": [{\"cost\": {\"amount\": \"4460.544\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"22302.72\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"66908.16\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-basic\", \"cumulative\": {\"amount\": \"93671.424\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Basic\", \"workloadId\": \"productivity\", \"baselineOptionId\": \"closed-api-basic\", \"baselineOptionName\": \"Closed API · Basic\"}, {\"name\": \"데이터 분석\", \"periods\": [{\"cost\": {\"amount\": \"10977.12\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"54885.6\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"164656.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-balanced\", \"cumulative\": {\"amount\": \"230519.52\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Balanced\", \"workloadId\": \"data-analysis\", \"baselineOptionId\": \"closed-api-balanced\", \"baselineOptionName\": \"Closed API · Balanced\"}, {\"name\": \"리서치·의사결정\", \"periods\": [{\"cost\": {\"amount\": \"33638.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"168192\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"482150.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"neocloud-a100\", \"cumulative\": {\"amount\": \"683980.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"NeoCloud GPU · A100\", \"workloadId\": \"research\", \"baselineOptionId\": \"closed-api-balanced\", \"baselineOptionName\": \"Closed API · Balanced\"}, {\"name\": \"에이전트 자동화\", \"periods\": [{\"cost\": {\"amount\": \"23760\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"178200\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"534600\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-flagship\", \"cumulative\": {\"amount\": \"736560\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Flagship\", \"workloadId\": \"agentic\", \"baselineOptionId\": \"closed-api-flagship\", \"baselineOptionName\": \"Closed API · Flagship\"}], \"comparison\": {\"issues\": [], \"changeRate\": {\"value\": \"-0.874367881547\", \"status\": \"calculated\", \"reasonCode\": null}, \"comparable\": true, \"difference\": {\"amount\": \"-12142893.216\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"assumptions\": [{\"low\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"8373771.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"요청당 토큰이 Calculation - AI Tokenomics Sum 시트(F9)는 100,000이고 Calculation - AI Source Model 시트(F13)는 1,000,000으로 10배 다르다.\", \"label\": \"에이전트 업무의 요청당 토큰\", \"swing\": {\"amount\": \"6629040\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Calculation - AI Source Model!D13:E13\", \"assumptionId\": \"agentic-tokens\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"889185.072\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"2622704.016\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"직원 수는 3년 동안 6,000명에서 90,000명으로 15배 증가하는 가정이다. 절반과 1.5배를 확인한다.\", \"label\": \"직원 수\", \"swing\": {\"amount\": \"1733518.944\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Tokenomics Summary!C6:C8\", \"assumptionId\": \"employee-growth\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"2417499.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"1419560.544\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"워크북 가정 2.0B(A100, 가동률 75%)는 측정 근거가 없다. 절반과 두 배를 확인한다.\", \"label\": \"GPU당 월 처리량\", \"swing\": {\"amount\": \"997939.2\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Infra TCO!AD49\", \"assumptionId\": \"gpu-throughput\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"1409240.7552\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"2102648.3328\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"참여율은 근거가 없는 워크북 가정이다. 20% 낮거나 높은 경우를 확인하며, 참여율은 100%를 넘지 않는다.\", \"label\": \"업무별 참여율\", \"swing\": {\"amount\": \"693407.5776\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Calculation - AI Tokenomics Sum!H47:H66\", \"assumptionId\": \"participation\", \"changesDecision\": false}], \"knownIssues\": [{\"id\": \"open-api-price-conflict\", \"refs\": [\"Infra TCO!H37:I39\", \"Calculation - AI Tokenomics Sum!L34:M36\"], \"title\": \"Open API 단가가 시트마다 다르다\", \"detail\": \"Infra TCO 시트는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고 Calculation - AI Tokenomics Sum 시트는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 이 릴리스는 Infra TCO 시트의 값을 사용한다.\"}, {\"id\": \"agentic-tokens-conflict\", \"refs\": [\"Calculation - AI Tokenomics Sum!F9\", \"Calculation - AI Source Model!F13\"], \"title\": \"에이전트 업무의 요청당 토큰이 시트마다 다르다\", \"detail\": \"Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 전사 도입 계획은 100,000을, 업무 단위 견적은 워크북 Cost Analysis 시트와 같은 1,000,000을 기본값으로 사용하고, 각각 민감도 분석에서 다른 값을 확인한다.\"}, {\"id\": \"hyperscaler-reserved-price-missing\", \"refs\": [\"Infra TCO!Y36\"], \"title\": \"하이퍼스케일러의 예약 단가가 없다\", \"detail\": \"워크북에는 AWS p4de.24xlarge의 온디맨드 단가만 있다. 예약 단가 조건을 선택하면 하이퍼스케일러 GPU 비용은 미산정이다.\"}, {\"id\": \"rental-other-costs-excluded\", \"refs\": [\"Infra TCO!Z36\", \"Infra TCO!AB51\", \"Infra TCO!R54\"], \"title\": \"GPU 임대의 기타 비용을 제외했다\", \"detail\": \"Infra TCO 시트의 'Other Cost Per Month'(AWS 인스턴스당 $80, CoreWeave $1)는 항목 구성이 없고, NeoCloud 계산식이 월 단가에 연간 시간 수를 곱한다. 이 릴리스는 기타 비용을 포함하지 않는다.\"}, {\"id\": \"on-premise-yearly-costs-simplified\", \"refs\": [\"Infra TCO!V70:X73\"], \"title\": \"On-premise 반복 비용을 연간 고정값으로 단순화했다\", \"detail\": \"워크북의 인력비는 연 240,000·250,000·260,000, 공간·전력비는 79,000·64,000·64,000, 유지보수비는 1년차 없음·15,000·20,000이다. 계산 엔진은 기간마다 같은 금액을 적용하므로 이 릴리스는 인력비·소프트웨어비·공간·전력비에 1년차 값을, 유지보수비에 2년차 값을 사용한다.\"}, {\"id\": \"workload-tier-mapping\", \"refs\": [\"Calculation - AI Tokenomics Sum!C6:C9\", \"Calculation - AI Source Model!B6:B13\"], \"title\": \"업무별 필요 등급 표기를 품질 등급으로 옮겼다\", \"detail\": \"워크북 표기 'All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship으로 옮겼다.\"}, {\"id\": \"task-multiplier-excluded\", \"refs\": [\"Cost Analysis!B18\"], \"title\": \"업무 단위 견적은 배수를 반영하지 않는다\", \"detail\": \"워크북 Cost Analysis 시트의 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다. 업무 단위 견적의 배수는 1이며, 조합 화면의 계산 조건에서 바꿀 수 있다.\"}, {\"id\": \"seat-subscription-scope\", \"refs\": [\"AI Models Competitive Research!N7\", \"AI Models Competitive Research!N9\", \"AI Models Competitive Research!N12\"], \"title\": \"좌석형 구독 단가는 서술형 요금제 설명에서 옮겼다\", \"detail\": \"AI Models Competitive Research 시트 N열의 요금제 설명에서 좌석당 월 단가와 최소 좌석 수를 옮겼다. ChatGPT Business의 월 결제 단가는 '$20–$25 per seat' 범위의 상한이고, Grok Business는 연 결제 단가와 최소 좌석 수가 없다. 좌석형 요금은 요금제의 사용량 한도 안에서만 사용할 수 있으므로, 한도를 넘는 사용량의 추가 비용은 산정하지 않는다. 또한 워크북에는 업무의 사용 방식 구분이 없으므로 업무 설명으로 사람 사용과 자동 실행을 분류했고, 좌석형 대안은 사람 사용 업무에만 적용한다.\"}, {\"id\": \"open-api-cache-batch-missing\", \"refs\": [\"Infra TCO!H37:I39\"], \"title\": \"Open API 대안의 캐시 단가와 배치 할인율 없음\", \"detail\": \"Open API 대안 3개는 공개 모델 여러 개의 평균 단가이고, 공급업체마다 캐시와 배치 처리 조건이 다르다. 따라서 캐시 단가와 배치 할인율을 기록하지 않았으며, 비용 절감 실험의 캐시 사용과 배치 처리는 이 대안을 선택한 업무에 적용하지 않는다.\"}], \"workloadSet\": {\"id\": \"enterprise\", \"name\": \"전사 도입 계획\"}, \"tippingPoint\": {\"result\": {\"status\": \"found\", \"apiCost\": {\"amount\": \"61383.959999974909\", \"currency\": \"USD\", \"original\": null}, \"reasonCode\": null, \"selfHostCost\": {\"amount\": \"60810.4\", \"currency\": \"USD\", \"original\": null}, \"missingFields\": [], \"tokensPerGpuPerMonth\": \"4200000000\"}, \"periodId\": \"Y3\", \"throughput\": {\"source\": \"estimated\", \"sourceRef\": \"Infra TCO!AD49\", \"measuredAt\": null, \"tokensPerGpuPerMonth\": \"2000000000\"}, \"apiOptionId\": \"open-api-balanced\", \"monthlyTokens\": \"142718400000\", \"selfHostOptionId\": \"neocloud-a100\", \"operatingCostPerMonth\": {\"amount\": \"22500\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}}"
+      }
+    ],
+    "baselines": [
+      {
+        "id": "2d860e75-cac8-4bd4-b5e2-1ddfee0a4e82",
+        "status": "approved",
+        "snapshot": "{\"display\": {\"periods\": [{\"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"currency\": \"USD\", \"userInput\": false, \"cumulative\": \"1744731.744\", \"exchangeRate\": null, \"exchangeRateAsOf\": null}, \"periods\": [{\"label\": \"1년차\", \"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"label\": \"2년차\", \"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"label\": \"3년차\", \"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"cumulative\": \"1744731.744\", \"resultHash\": \"790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7\", \"engineVersion\": \"1.3.0\", \"calculationKey\": \"run-4eba08f4b9039d80\", \"catalogReleaseId\": \"2026-06-workbook\", \"calculationCurrency\": \"USD\"}"
+      },
+      {
+        "id": "c05c957f-bf4f-489b-b0f0-0a1d1dcff487",
+        "status": "approved",
+        "snapshot": "{\"display\": {\"periods\": [{\"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"currency\": \"USD\", \"userInput\": false, \"cumulative\": \"1744731.744\", \"exchangeRate\": null, \"exchangeRateAsOf\": null}, \"periods\": [{\"label\": \"1년차\", \"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"label\": \"2년차\", \"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"label\": \"3년차\", \"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"cumulative\": \"1744731.744\", \"resultHash\": \"790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7\", \"engineVersion\": \"1.3.0\", \"calculationKey\": \"run-4eba08f4b9039d80\", \"catalogReleaseId\": \"2026-06-workbook\", \"calculationCurrency\": \"USD\"}"
+      }
+    ],
+    "authorizations": [
+      {
+        "id": "206f45bf-794f-45ec-aa3d-c511697b04f1",
+        "payload_hash": "ac82bebb5519d22c2f8c0b170ceef89e26ee36128f598b836654afe290663e21",
+        "payload": "{\"id\": \"206f45bf-794f-45ec-aa3d-c511697b04f1\", \"limit\": {\"amount\": \"1000000000\", \"currency\": \"USD\"}, \"period\": {\"end\": \"2027-10-01T00:00:00Z\", \"start\": \"2026-10-01T00:00:00Z\", \"timeZone\": \"UTC\"}, \"reason\": \"합성 두 배정의 동일 지급 원천 검증\", \"dataMode\": \"demo\", \"approvedAt\": \"2026-10-07T00:00:00.000Z\", \"approvedBy\": \"00000000-0000-4000-8000-000000000101\", \"conditions\": [], \"budgetBasis\": \"period_cost\", \"fingerprint\": \"5411ba39e9d7def712676010a7959fda7644752ef168def92620e9e9b2273474\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"evaluationRunId\": \"e808ac2e-1064-4e74-8eff-06a1307ad22f\", \"portfolioRevisionId\": \"ddaf9c95-84fe-43e9-979a-425d867b96a8\", \"supersedesAuthorizationId\": null}"
+      }
+    ],
+    "evaluations": [
+      {
+        "id": "f218411c-a5ab-852f-8bba-ea033fc6b9aa",
+        "case_revision_id": "a1d8276f-6723-8980-819d-3cd6a175faf0",
+        "fingerprint": "246c43bcbd9ffe14b388d0dcb4fb29195040a4799efd98f511497631c7c45aa6",
+        "payload": "{\"format\": \"ai-cost-dashboard/decision-evaluation\", \"result\": {\"dataMode\": \"demo\", \"completeness\": \"complete\", \"inputManifest\": {\"engineVersion\": \"enterprise-decision-1.0.0\", \"caseRevisionId\": \"a1d8276f-6723-8980-819d-3cd6a175faf0\", \"casePayloadHash\": \"ce8638acaf5842b799241d5c26ec59770e97d50ba08c875baa3bb3ae50959ce5\", \"alternativeRevisions\": [{\"id\": \"31b27826-8dce-8a64-8cc4-e0829ca3fce8\", \"components\": [{\"id\": \"c20c03c0-062c-8a23-8ba1-c60ebbb947de\", \"target\": {\"type\": \"service\", \"dataMode\": \"demo\", \"serviceId\": \"887425e9-3648-464b-a60c-661a9a21eabd\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"serviceRevisionId\": \"03235674-1ca3-450a-9b45-d614e0c387ad\"}, \"execution\": null, \"economicEventIds\": [\"98dec473-178b-87d6-8be4-0de09da9cb5d\"]}], \"payloadHash\": \"52862b15df73845d66f21c03feac0eb31f27ae48e87a1b68d14c00298824a857\"}, {\"id\": \"01ad375e-925f-86b9-86bf-f365a55494a8\", \"components\": [{\"id\": \"7ae56a77-c330-8e30-8c1a-fca9a41c02df\", \"target\": {\"type\": \"service\", \"dataMode\": \"demo\", \"serviceId\": \"887425e9-3648-464b-a60c-661a9a21eabd\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"serviceRevisionId\": \"03235674-1ca3-450a-9b45-d614e0c387ad\"}, \"execution\": null, \"economicEventIds\": [\"69d331c3-bc28-88fa-8e85-aceeecad67e6\"]}], \"payloadHash\": \"3580c21264087984a620fa18ee0dd3b1feb00e077e54184daf913742dae16d33\"}], \"requirementRevisionId\": \"adeaa024-e91f-4036-be13-0844955c8232\", \"costBoundaryRevisionId\": \"79605425-738c-486b-9e3f-d85e877e9840\", \"reviewPolicyRevisionId\": null, \"outcomeDefinitionRevisionId\": \"537a81f4-24ea-4eae-8fb8-512434206a43\", \"baselineAlternativeRevisionId\": \"31b27826-8dce-8a64-8cc4-e0829ca3fce8\"}, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"alternativeResults\": [{\"costs\": {\"cash\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"cash\"]}, \"avoidable\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"avoidable\"]}, \"commitment\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"commitment\"]}, \"incremental\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"incremental\"]}, \"period_cost\": {\"value\": {\"amount\": \"2000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}}, \"unitCost\": {\"value\": {\"amount\": \"20\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"totalCost\": {\"value\": {\"amount\": \"2000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"completeness\": {\"status\": \"complete\", \"missingFields\": []}, \"humanMinutes\": \"40\", \"comparability\": {\"status\": \"assumed\", \"differences\": []}, \"totalCostScope\": \"full_tca\", \"claimEligibility\": {\"fullTca\": true, \"realizedRoi\": false, \"directCostComparison\": true}, \"constraintResults\": [], \"alternativeRevisionId\": \"31b27826-8dce-8a64-8cc4-e0829ca3fce8\", \"knownPartialHumanMinutes\": \"40\"}, {\"costs\": {\"cash\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"cash\"]}, \"avoidable\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"avoidable\"]}, \"commitment\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"commitment\"]}, \"incremental\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"incremental\"]}, \"period_cost\": {\"value\": {\"amount\": \"1000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}}, \"unitCost\": {\"value\": {\"amount\": \"10\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"totalCost\": {\"value\": {\"amount\": \"1000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"completeness\": {\"status\": \"complete\", \"missingFields\": []}, \"humanMinutes\": \"40\", \"comparability\": {\"status\": \"assumed\", \"differences\": []}, \"totalCostScope\": \"full_tca\", \"claimEligibility\": {\"fullTca\": true, \"realizedRoi\": false, \"directCostComparison\": true}, \"constraintResults\": [], \"alternativeRevisionId\": \"01ad375e-925f-86b9-86bf-f365a55494a8\", \"knownPartialHumanMinutes\": \"40\"}], \"syntheticDependency\": true}, \"version\": 1, \"resultHash\": \"5f4938c5387da262c850283cd7f0058339078b3fda32a3cc401ab187538a3546\", \"fingerprint\": \"246c43bcbd9ffe14b388d0dcb4fb29195040a4799efd98f511497631c7c45aa6\", \"engineVersion\": \"enterprise-decision-1.0.0\", \"inputManifestHash\": \"f23c08ce6a42a3d8a0cafd61fa102e6f80b439647846101594aeaebee91b38a5\"}"
+      }
+    ],
+    "portfolio": [
+      {
+        "id": "e808ac2e-1064-4e74-8eff-06a1307ad22f",
+        "fingerprint": "5411ba39e9d7def712676010a7959fda7644752ef168def92620e9e9b2273474",
+        "payload": "{\"format\": \"ai-cost-dashboard/portfolio-evaluation\", \"result\": {\"costs\": {\"cash\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"cash\"]}, \"avoidable\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"avoidable\"]}, \"commitment\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"commitment\"]}, \"incremental\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"incremental\"]}, \"period_cost\": {\"value\": {\"amount\": \"1000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}}, \"status\": \"feasible\", \"dataMode\": \"demo\", \"outcomes\": [{\"outcome\": {\"status\": \"calculated\", \"quantity\": {\"unit\": \"item\", \"value\": \"100\", \"period\": {\"end\": \"2027-10-01T00:00:00Z\", \"start\": \"2026-10-01T00:00:00Z\", \"timeZone\": \"UTC\"}, \"populationId\": \"cohort-1\"}, \"confidence\": \"assumed\", \"cohortComplete\": true, \"measurementKind\": \"joint_quality_slo\", \"definitionRevisionId\": \"537a81f4-24ea-4eae-8fb8-512434206a43\"}, \"choiceId\": \"9f67ffa3-aced-4388-ac6e-e01d1b10a947\"}], \"costScope\": \"full_tca\", \"constraints\": [], \"inputManifest\": {\"period\": {\"end\": \"2027-10-01T00:00:00Z\", \"start\": \"2026-10-01T00:00:00Z\", \"timeZone\": \"UTC\"}, \"choices\": [{\"id\": \"9f67ffa3-aced-4388-ac6e-e01d1b10a947\", \"scale\": \"1\", \"readyAt\": \"2026-10-01T00:00:00Z\", \"required\": false, \"startsAt\": \"2026-10-01T00:00:00Z\", \"laborRoleId\": \"operator\", \"caseRevisionId\": \"a1d8276f-6723-8980-819d-3cd6a175faf0\", \"evaluationRunId\": \"f218411c-a5ab-852f-8bba-ea033fc6b9aa\", \"exclusiveGroupId\": null, \"dependsOnChoiceIds\": [], \"alternativeRevisionId\": \"01ad375e-925f-86b9-86bf-f365a55494a8\", \"evaluationFingerprint\": \"246c43bcbd9ffe14b388d0dcb4fb29195040a4799efd98f511497631c7c45aa6\", \"alternativePayloadHash\": \"3580c21264087984a620fa18ee0dd3b1feb00e077e54184daf913742dae16d33\", \"resourceUsageRevisionIds\": []}], \"currency\": \"USD\", \"constraints\": [], \"engineVersion\": \"enterprise-portfolio-1.0.0\", \"usageRevisions\": [], \"resourceRevisions\": [], \"baselineRevisionId\": null, \"portfolioRevisionId\": \"ddaf9c95-84fe-43e9-979a-425d867b96a8\", \"portfolioPayloadHash\": \"a271f34c79e40630358f55c7928c62c22d8fccc5ff9808a2a27d888a2d931ce9\"}, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"claimEligibility\": {\"optimal\": false, \"realizedRoi\": false, \"organizationUnitCost\": false, \"technicalSloValidated\": false}, \"humanMinutesByRole\": {\"operator\": \"40\"}, \"syntheticDependency\": true, \"sourceEconomicEventIds\": [\"69d331c3-bc28-88fa-8e85-aceeecad67e6\"], \"missingDependencyChoiceIds\": []}, \"version\": 1, \"resultHash\": \"8a0d6b406d26cf5158ed2128be86071ef739fac144a32a57255ea91ff4049a65\", \"fingerprint\": \"5411ba39e9d7def712676010a7959fda7644752ef168def92620e9e9b2273474\", \"engineVersion\": \"enterprise-portfolio-1.0.0\", \"inputManifestHash\": \"cf6869452e7a84cb82dd68cc1d4c1b97850b1d4aec7472401fbb1486754b062b\"}"
+      }
+    ]
+  },
+  "immutableAfter": {
+    "runs": [
+      {
+        "id": "63925338-0bcf-4780-9f33-7948efd3986c",
+        "revision_id": "e1398411-d907-42ef-b210-2a9923484604",
+        "input_hash": "4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f",
+        "result_hash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+        "manifest": "{\"inputHash\": \"4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f\", \"engineVersion\": \"1.3.0\", \"valuationDate\": \"2026-06\", \"publicReleaseId\": \"2026-06-workbook\", \"catalogReleaseId\": \"2026-06-workbook\", \"projectionPolicy\": \"constant_at_valuation\", \"contractReleaseId\": null, \"engineArtifactHash\": \"development\", \"scenarioRevisionId\": \"e1398411-d907-42ef-b210-2a9923484604\", \"exchangeRateRevisionId\": null, \"resolvedReferenceRevisionIds\": [\"release:2026-06-workbook@160fe2268ada95add0d961b9fcf052e9c2567d617e1a8b9ccc684dc7fcea32cc\"]}",
+        "result_document": "{\"budget\": null, \"format\": \"ai-cost-dashboard/result\", \"record\": {\"runId\": \"run-4eba08f4b9039d80\", \"inputHash\": \"4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f\", \"priceAsOf\": \"2026-06\", \"releaseId\": \"2026-06-workbook\", \"releaseTitle\": \"워크북 가격 기준 2026년 6월\", \"verification\": \"unverified\", \"engineVersion\": \"1.3.0\"}, \"periods\": [{\"label\": \"1년차\", \"months\": \"12\", \"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"label\": \"2년차\", \"months\": \"12\", \"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"label\": \"3년차\", \"months\": \"12\", \"periodId\": \"Y3\", \"employees\": \"90000\"}], \"version\": 1, \"baseline\": {\"options\": [{\"name\": \"Closed API · Basic\", \"optionId\": \"closed-api-basic\", \"cumulative\": {\"amount\": \"1990517.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"productivity\"]}, {\"name\": \"Closed API · Balanced\", \"optionId\": \"closed-api-balanced\", \"cumulative\": {\"amount\": \"9540115.2\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"data-analysis\", \"research\"]}, {\"name\": \"Closed API · Flagship\", \"optionId\": \"closed-api-flagship\", \"cumulative\": {\"amount\": \"2356992\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"agentic\"]}], \"periods\": [{\"total\": {\"amount\": \"625109.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\", \"cumulative\": {\"amount\": \"625109.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"3315628.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\", \"cumulative\": {\"amount\": \"3940738.56\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"9946886.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\", \"cumulative\": {\"amount\": \"13887624.96\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"cumulative\": {\"amount\": \"13887624.96\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"currency\": {\"display\": \"USD\", \"calculation\": \"USD\", \"exchangeRate\": null}, \"scenario\": {\"periods\": [{\"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"periodId\": \"Y3\", \"employees\": \"90000\"}], \"releaseId\": \"2026-06-workbook\", \"selection\": {\"agentic\": \"open-api-flagship\", \"research\": \"neocloud-a100\", \"productivity\": \"open-api-basic\", \"data-analysis\": \"open-api-balanced\"}, \"workloads\": [{\"workloadId\": \"agentic\", \"requiredTier\": \"flagship\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.02\", \"Y2\": \"0.03\", \"Y3\": \"0.03\"}}, {\"workloadId\": \"data-analysis\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.5\", \"Y2\": \"0.5\", \"Y3\": \"0.5\"}}, {\"workloadId\": \"productivity\", \"requiredTier\": \"basic\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.8\", \"Y2\": \"0.8\", \"Y3\": \"0.8\"}}, {\"workloadId\": \"research\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.3\", \"Y2\": \"0.3\", \"Y3\": \"0.3\"}}], \"schemaVersion\": 3, \"workloadSetId\": \"enterprise\", \"pricingCondition\": \"reserved_1_year\", \"baselineSelection\": {\"agentic\": \"closed-api-flagship\", \"research\": \"closed-api-balanced\", \"productivity\": \"closed-api-basic\", \"data-analysis\": \"closed-api-balanced\"}}, \"selected\": {\"options\": [{\"name\": \"Open API · Basic\", \"optionId\": \"open-api-basic\", \"cumulative\": {\"amount\": \"93671.424\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"productivity\"]}, {\"name\": \"Open API · Balanced\", \"optionId\": \"open-api-balanced\", \"cumulative\": {\"amount\": \"230519.52\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"data-analysis\"]}, {\"name\": \"Open API · Flagship\", \"optionId\": \"open-api-flagship\", \"cumulative\": {\"amount\": \"736560\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"agentic\"]}, {\"name\": \"NeoCloud GPU · A100\", \"optionId\": \"neocloud-a100\", \"cumulative\": {\"amount\": \"683980.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"research\"]}], \"periods\": [{\"total\": {\"amount\": \"72836.064\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\", \"cumulative\": {\"amount\": \"72836.064\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"423580.32\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\", \"cumulative\": {\"amount\": \"496416.384\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"1248315.36\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\", \"cumulative\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"cumulative\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"decisions\": [{\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}, {\"code\": \"ESTIMATED_THROUGHPUT\", \"subjects\": [\"neocloud-a100\"]}], \"conditions\": [], \"questionType\": \"budget\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": null, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}, {\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}], \"conditions\": [], \"questionType\": \"deployment_mix\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": {\"changeRate\": \"-0.874367881547\", \"difference\": {\"amount\": \"-12142893.216\", \"currency\": \"USD\", \"original\": null}}, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}, {\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}], \"conditions\": [], \"questionType\": \"savings\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": {\"changeRate\": \"-0.874367881547\", \"difference\": {\"amount\": \"-12142893.216\", \"currency\": \"USD\", \"original\": null}}, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}], \"unitCosts\": {\"periods\": [{\"periodId\": \"Y1\", \"costPerRequest\": {\"amount\": \"0.003252395221\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.011612\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"periodId\": \"Y2\", \"costPerRequest\": {\"amount\": \"0.003776469682\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.176612\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"periodId\": \"Y3\", \"costPerRequest\": {\"amount\": \"0.003709823842\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.155847555556\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"costPerRequest\": {\"amount\": \"0.003703946024\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.153923111111\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"workloads\": [{\"name\": \"생산성·운영\", \"periods\": [{\"cost\": {\"amount\": \"4460.544\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"22302.72\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"66908.16\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-basic\", \"cumulative\": {\"amount\": \"93671.424\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Basic\", \"workloadId\": \"productivity\", \"baselineOptionId\": \"closed-api-basic\", \"baselineOptionName\": \"Closed API · Basic\"}, {\"name\": \"데이터 분석\", \"periods\": [{\"cost\": {\"amount\": \"10977.12\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"54885.6\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"164656.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-balanced\", \"cumulative\": {\"amount\": \"230519.52\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Balanced\", \"workloadId\": \"data-analysis\", \"baselineOptionId\": \"closed-api-balanced\", \"baselineOptionName\": \"Closed API · Balanced\"}, {\"name\": \"리서치·의사결정\", \"periods\": [{\"cost\": {\"amount\": \"33638.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"168192\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"482150.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"neocloud-a100\", \"cumulative\": {\"amount\": \"683980.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"NeoCloud GPU · A100\", \"workloadId\": \"research\", \"baselineOptionId\": \"closed-api-balanced\", \"baselineOptionName\": \"Closed API · Balanced\"}, {\"name\": \"에이전트 자동화\", \"periods\": [{\"cost\": {\"amount\": \"23760\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"178200\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"534600\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-flagship\", \"cumulative\": {\"amount\": \"736560\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Flagship\", \"workloadId\": \"agentic\", \"baselineOptionId\": \"closed-api-flagship\", \"baselineOptionName\": \"Closed API · Flagship\"}], \"comparison\": {\"issues\": [], \"changeRate\": {\"value\": \"-0.874367881547\", \"status\": \"calculated\", \"reasonCode\": null}, \"comparable\": true, \"difference\": {\"amount\": \"-12142893.216\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"assumptions\": [{\"low\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"8373771.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"요청당 토큰이 Calculation - AI Tokenomics Sum 시트(F9)는 100,000이고 Calculation - AI Source Model 시트(F13)는 1,000,000으로 10배 다르다.\", \"label\": \"에이전트 업무의 요청당 토큰\", \"swing\": {\"amount\": \"6629040\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Calculation - AI Source Model!D13:E13\", \"assumptionId\": \"agentic-tokens\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"889185.072\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"2622704.016\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"직원 수는 3년 동안 6,000명에서 90,000명으로 15배 증가하는 가정이다. 절반과 1.5배를 확인한다.\", \"label\": \"직원 수\", \"swing\": {\"amount\": \"1733518.944\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Tokenomics Summary!C6:C8\", \"assumptionId\": \"employee-growth\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"2417499.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"1419560.544\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"워크북 가정 2.0B(A100, 가동률 75%)는 측정 근거가 없다. 절반과 두 배를 확인한다.\", \"label\": \"GPU당 월 처리량\", \"swing\": {\"amount\": \"997939.2\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Infra TCO!AD49\", \"assumptionId\": \"gpu-throughput\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"1409240.7552\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"2102648.3328\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"참여율은 근거가 없는 워크북 가정이다. 20% 낮거나 높은 경우를 확인하며, 참여율은 100%를 넘지 않는다.\", \"label\": \"업무별 참여율\", \"swing\": {\"amount\": \"693407.5776\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Calculation - AI Tokenomics Sum!H47:H66\", \"assumptionId\": \"participation\", \"changesDecision\": false}], \"knownIssues\": [{\"id\": \"open-api-price-conflict\", \"refs\": [\"Infra TCO!H37:I39\", \"Calculation - AI Tokenomics Sum!L34:M36\"], \"title\": \"Open API 단가가 시트마다 다르다\", \"detail\": \"Infra TCO 시트는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고 Calculation - AI Tokenomics Sum 시트는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 이 릴리스는 Infra TCO 시트의 값을 사용한다.\"}, {\"id\": \"agentic-tokens-conflict\", \"refs\": [\"Calculation - AI Tokenomics Sum!F9\", \"Calculation - AI Source Model!F13\"], \"title\": \"에이전트 업무의 요청당 토큰이 시트마다 다르다\", \"detail\": \"Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 전사 도입 계획은 100,000을, 업무 단위 견적은 워크북 Cost Analysis 시트와 같은 1,000,000을 기본값으로 사용하고, 각각 민감도 분석에서 다른 값을 확인한다.\"}, {\"id\": \"hyperscaler-reserved-price-missing\", \"refs\": [\"Infra TCO!Y36\"], \"title\": \"하이퍼스케일러의 예약 단가가 없다\", \"detail\": \"워크북에는 AWS p4de.24xlarge의 온디맨드 단가만 있다. 예약 단가 조건을 선택하면 하이퍼스케일러 GPU 비용은 미산정이다.\"}, {\"id\": \"rental-other-costs-excluded\", \"refs\": [\"Infra TCO!Z36\", \"Infra TCO!AB51\", \"Infra TCO!R54\"], \"title\": \"GPU 임대의 기타 비용을 제외했다\", \"detail\": \"Infra TCO 시트의 'Other Cost Per Month'(AWS 인스턴스당 $80, CoreWeave $1)는 항목 구성이 없고, NeoCloud 계산식이 월 단가에 연간 시간 수를 곱한다. 이 릴리스는 기타 비용을 포함하지 않는다.\"}, {\"id\": \"on-premise-yearly-costs-simplified\", \"refs\": [\"Infra TCO!V70:X73\"], \"title\": \"On-premise 반복 비용을 연간 고정값으로 단순화했다\", \"detail\": \"워크북의 인력비는 연 240,000·250,000·260,000, 공간·전력비는 79,000·64,000·64,000, 유지보수비는 1년차 없음·15,000·20,000이다. 계산 엔진은 기간마다 같은 금액을 적용하므로 이 릴리스는 인력비·소프트웨어비·공간·전력비에 1년차 값을, 유지보수비에 2년차 값을 사용한다.\"}, {\"id\": \"workload-tier-mapping\", \"refs\": [\"Calculation - AI Tokenomics Sum!C6:C9\", \"Calculation - AI Source Model!B6:B13\"], \"title\": \"업무별 필요 등급 표기를 품질 등급으로 옮겼다\", \"detail\": \"워크북 표기 'All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship으로 옮겼다.\"}, {\"id\": \"task-multiplier-excluded\", \"refs\": [\"Cost Analysis!B18\"], \"title\": \"업무 단위 견적은 배수를 반영하지 않는다\", \"detail\": \"워크북 Cost Analysis 시트의 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다. 업무 단위 견적의 배수는 1이며, 조합 화면의 계산 조건에서 바꿀 수 있다.\"}, {\"id\": \"seat-subscription-scope\", \"refs\": [\"AI Models Competitive Research!N7\", \"AI Models Competitive Research!N9\", \"AI Models Competitive Research!N12\"], \"title\": \"좌석형 구독 단가는 서술형 요금제 설명에서 옮겼다\", \"detail\": \"AI Models Competitive Research 시트 N열의 요금제 설명에서 좌석당 월 단가와 최소 좌석 수를 옮겼다. ChatGPT Business의 월 결제 단가는 '$20–$25 per seat' 범위의 상한이고, Grok Business는 연 결제 단가와 최소 좌석 수가 없다. 좌석형 요금은 요금제의 사용량 한도 안에서만 사용할 수 있으므로, 한도를 넘는 사용량의 추가 비용은 산정하지 않는다. 또한 워크북에는 업무의 사용 방식 구분이 없으므로 업무 설명으로 사람 사용과 자동 실행을 분류했고, 좌석형 대안은 사람 사용 업무에만 적용한다.\"}, {\"id\": \"open-api-cache-batch-missing\", \"refs\": [\"Infra TCO!H37:I39\"], \"title\": \"Open API 대안의 캐시 단가와 배치 할인율 없음\", \"detail\": \"Open API 대안 3개는 공개 모델 여러 개의 평균 단가이고, 공급업체마다 캐시와 배치 처리 조건이 다르다. 따라서 캐시 단가와 배치 할인율을 기록하지 않았으며, 비용 절감 실험의 캐시 사용과 배치 처리는 이 대안을 선택한 업무에 적용하지 않는다.\"}], \"workloadSet\": {\"id\": \"enterprise\", \"name\": \"전사 도입 계획\"}, \"tippingPoint\": {\"result\": {\"status\": \"found\", \"apiCost\": {\"amount\": \"61383.959999974909\", \"currency\": \"USD\", \"original\": null}, \"reasonCode\": null, \"selfHostCost\": {\"amount\": \"60810.4\", \"currency\": \"USD\", \"original\": null}, \"missingFields\": [], \"tokensPerGpuPerMonth\": \"4200000000\"}, \"periodId\": \"Y3\", \"throughput\": {\"source\": \"estimated\", \"sourceRef\": \"Infra TCO!AD49\", \"measuredAt\": null, \"tokensPerGpuPerMonth\": \"2000000000\"}, \"apiOptionId\": \"open-api-balanced\", \"monthlyTokens\": \"142718400000\", \"selfHostOptionId\": \"neocloud-a100\", \"operatingCostPerMonth\": {\"amount\": \"22500\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}}"
+      },
+      {
+        "id": "fc14d14b-46cb-4e24-9b33-ad203a418d0b",
+        "revision_id": "4c264fe1-2595-4a04-9973-62ad6a17d6c1",
+        "input_hash": "4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f",
+        "result_hash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+        "manifest": "{\"inputHash\": \"4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f\", \"engineVersion\": \"1.3.0\", \"valuationDate\": \"2026-06\", \"publicReleaseId\": \"2026-06-workbook\", \"catalogReleaseId\": \"2026-06-workbook\", \"projectionPolicy\": \"constant_at_valuation\", \"contractReleaseId\": null, \"engineArtifactHash\": \"development\", \"scenarioRevisionId\": \"4c264fe1-2595-4a04-9973-62ad6a17d6c1\", \"exchangeRateRevisionId\": null, \"resolvedReferenceRevisionIds\": [\"release:2026-06-workbook@160fe2268ada95add0d961b9fcf052e9c2567d617e1a8b9ccc684dc7fcea32cc\"]}",
+        "result_document": "{\"budget\": null, \"format\": \"ai-cost-dashboard/result\", \"record\": {\"runId\": \"run-4eba08f4b9039d80\", \"inputHash\": \"4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f\", \"priceAsOf\": \"2026-06\", \"releaseId\": \"2026-06-workbook\", \"releaseTitle\": \"워크북 가격 기준 2026년 6월\", \"verification\": \"unverified\", \"engineVersion\": \"1.3.0\"}, \"periods\": [{\"label\": \"1년차\", \"months\": \"12\", \"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"label\": \"2년차\", \"months\": \"12\", \"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"label\": \"3년차\", \"months\": \"12\", \"periodId\": \"Y3\", \"employees\": \"90000\"}], \"version\": 1, \"baseline\": {\"options\": [{\"name\": \"Closed API · Basic\", \"optionId\": \"closed-api-basic\", \"cumulative\": {\"amount\": \"1990517.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"productivity\"]}, {\"name\": \"Closed API · Balanced\", \"optionId\": \"closed-api-balanced\", \"cumulative\": {\"amount\": \"9540115.2\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"data-analysis\", \"research\"]}, {\"name\": \"Closed API · Flagship\", \"optionId\": \"closed-api-flagship\", \"cumulative\": {\"amount\": \"2356992\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"agentic\"]}], \"periods\": [{\"total\": {\"amount\": \"625109.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\", \"cumulative\": {\"amount\": \"625109.76\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"3315628.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\", \"cumulative\": {\"amount\": \"3940738.56\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"9946886.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\", \"cumulative\": {\"amount\": \"13887624.96\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"cumulative\": {\"amount\": \"13887624.96\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"currency\": {\"display\": \"USD\", \"calculation\": \"USD\", \"exchangeRate\": null}, \"scenario\": {\"periods\": [{\"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"periodId\": \"Y3\", \"employees\": \"90000\"}], \"releaseId\": \"2026-06-workbook\", \"selection\": {\"agentic\": \"open-api-flagship\", \"research\": \"neocloud-a100\", \"productivity\": \"open-api-basic\", \"data-analysis\": \"open-api-balanced\"}, \"workloads\": [{\"workloadId\": \"agentic\", \"requiredTier\": \"flagship\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.02\", \"Y2\": \"0.03\", \"Y3\": \"0.03\"}}, {\"workloadId\": \"data-analysis\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.5\", \"Y2\": \"0.5\", \"Y3\": \"0.5\"}}, {\"workloadId\": \"productivity\", \"requiredTier\": \"basic\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.8\", \"Y2\": \"0.8\", \"Y3\": \"0.8\"}}, {\"workloadId\": \"research\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.3\", \"Y2\": \"0.3\", \"Y3\": \"0.3\"}}], \"schemaVersion\": 3, \"workloadSetId\": \"enterprise\", \"pricingCondition\": \"reserved_1_year\", \"baselineSelection\": {\"agentic\": \"closed-api-flagship\", \"research\": \"closed-api-balanced\", \"productivity\": \"closed-api-basic\", \"data-analysis\": \"closed-api-balanced\"}}, \"selected\": {\"options\": [{\"name\": \"Open API · Basic\", \"optionId\": \"open-api-basic\", \"cumulative\": {\"amount\": \"93671.424\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"productivity\"]}, {\"name\": \"Open API · Balanced\", \"optionId\": \"open-api-balanced\", \"cumulative\": {\"amount\": \"230519.52\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"data-analysis\"]}, {\"name\": \"Open API · Flagship\", \"optionId\": \"open-api-flagship\", \"cumulative\": {\"amount\": \"736560\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"agentic\"]}, {\"name\": \"NeoCloud GPU · A100\", \"optionId\": \"neocloud-a100\", \"cumulative\": {\"amount\": \"683980.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"workloadIds\": [\"research\"]}], \"periods\": [{\"total\": {\"amount\": \"72836.064\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\", \"cumulative\": {\"amount\": \"72836.064\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"423580.32\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\", \"cumulative\": {\"amount\": \"496416.384\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"total\": {\"amount\": \"1248315.36\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\", \"cumulative\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"cumulative\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"decisions\": [{\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}, {\"code\": \"ESTIMATED_THROUGHPUT\", \"subjects\": [\"neocloud-a100\"]}], \"conditions\": [], \"questionType\": \"budget\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": null, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}, {\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}], \"conditions\": [], \"questionType\": \"deployment_mix\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": {\"changeRate\": \"-0.874367881547\", \"difference\": {\"amount\": \"-12142893.216\", \"currency\": \"USD\", \"original\": null}}, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}, {\"status\": \"conditional\", \"reasons\": [{\"code\": \"PRICE_UNVERIFIED\", \"subjects\": [\"2026-06-workbook\"]}], \"conditions\": [], \"questionType\": \"savings\", \"recommendation\": {\"total\": {\"amount\": \"1744731.744\", \"currency\": \"USD\", \"original\": null}, \"baseline\": {\"changeRate\": \"-0.874367881547\", \"difference\": {\"amount\": \"-12142893.216\", \"currency\": \"USD\", \"original\": null}}, \"selection\": [{\"optionId\": \"open-api-basic\", \"workloadId\": \"productivity\"}, {\"optionId\": \"open-api-balanced\", \"workloadId\": \"data-analysis\"}, {\"optionId\": \"neocloud-a100\", \"workloadId\": \"research\"}, {\"optionId\": \"open-api-flagship\", \"workloadId\": \"agentic\"}]}}], \"unitCosts\": {\"periods\": [{\"periodId\": \"Y1\", \"costPerRequest\": {\"amount\": \"0.003252395221\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.011612\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"periodId\": \"Y2\", \"costPerRequest\": {\"amount\": \"0.003776469682\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.176612\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, {\"periodId\": \"Y3\", \"costPerRequest\": {\"amount\": \"0.003709823842\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.155847555556\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}], \"costPerRequest\": {\"amount\": \"0.003703946024\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"costPerUserPerMonth\": {\"amount\": \"1.153923111111\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"workloads\": [{\"name\": \"생산성·운영\", \"periods\": [{\"cost\": {\"amount\": \"4460.544\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"22302.72\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"66908.16\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-basic\", \"cumulative\": {\"amount\": \"93671.424\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Basic\", \"workloadId\": \"productivity\", \"baselineOptionId\": \"closed-api-basic\", \"baselineOptionName\": \"Closed API · Basic\"}, {\"name\": \"데이터 분석\", \"periods\": [{\"cost\": {\"amount\": \"10977.12\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"54885.6\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"164656.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-balanced\", \"cumulative\": {\"amount\": \"230519.52\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Balanced\", \"workloadId\": \"data-analysis\", \"baselineOptionId\": \"closed-api-balanced\", \"baselineOptionName\": \"Closed API · Balanced\"}, {\"name\": \"리서치·의사결정\", \"periods\": [{\"cost\": {\"amount\": \"33638.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"168192\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"482150.4\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"neocloud-a100\", \"cumulative\": {\"amount\": \"683980.8\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"NeoCloud GPU · A100\", \"workloadId\": \"research\", \"baselineOptionId\": \"closed-api-balanced\", \"baselineOptionName\": \"Closed API · Balanced\"}, {\"name\": \"에이전트 자동화\", \"periods\": [{\"cost\": {\"amount\": \"23760\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y1\"}, {\"cost\": {\"amount\": \"178200\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y2\"}, {\"cost\": {\"amount\": \"534600\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"periodId\": \"Y3\"}], \"optionId\": \"open-api-flagship\", \"cumulative\": {\"amount\": \"736560\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"optionName\": \"Open API · Flagship\", \"workloadId\": \"agentic\", \"baselineOptionId\": \"closed-api-flagship\", \"baselineOptionName\": \"Closed API · Flagship\"}], \"comparison\": {\"issues\": [], \"changeRate\": {\"value\": \"-0.874367881547\", \"status\": \"calculated\", \"reasonCode\": null}, \"comparable\": true, \"difference\": {\"amount\": \"-12142893.216\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}, \"assumptions\": [{\"low\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"8373771.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"요청당 토큰이 Calculation - AI Tokenomics Sum 시트(F9)는 100,000이고 Calculation - AI Source Model 시트(F13)는 1,000,000으로 10배 다르다.\", \"label\": \"에이전트 업무의 요청당 토큰\", \"swing\": {\"amount\": \"6629040\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Calculation - AI Source Model!D13:E13\", \"assumptionId\": \"agentic-tokens\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"889185.072\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"2622704.016\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"직원 수는 3년 동안 6,000명에서 90,000명으로 15배 증가하는 가정이다. 절반과 1.5배를 확인한다.\", \"label\": \"직원 수\", \"swing\": {\"amount\": \"1733518.944\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Tokenomics Summary!C6:C8\", \"assumptionId\": \"employee-growth\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"2417499.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"1419560.544\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"워크북 가정 2.0B(A100, 가동률 75%)는 측정 근거가 없다. 절반과 두 배를 확인한다.\", \"label\": \"GPU당 월 처리량\", \"swing\": {\"amount\": \"997939.2\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Infra TCO!AD49\", \"assumptionId\": \"gpu-throughput\", \"changesDecision\": false}, {\"low\": {\"total\": {\"amount\": \"1409240.7552\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"base\": {\"total\": {\"amount\": \"1744731.744\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"high\": {\"total\": {\"amount\": \"2102648.3328\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"preferred\": \"selection\"}, \"note\": \"참여율은 근거가 없는 워크북 가정이다. 20% 낮거나 높은 경우를 확인하며, 참여율은 100%를 넘지 않는다.\", \"label\": \"업무별 참여율\", \"swing\": {\"amount\": \"693407.5776\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}, \"sourceRef\": \"Calculation - AI Tokenomics Sum!H47:H66\", \"assumptionId\": \"participation\", \"changesDecision\": false}], \"knownIssues\": [{\"id\": \"open-api-price-conflict\", \"refs\": [\"Infra TCO!H37:I39\", \"Calculation - AI Tokenomics Sum!L34:M36\"], \"title\": \"Open API 단가가 시트마다 다르다\", \"detail\": \"Infra TCO 시트는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고 Calculation - AI Tokenomics Sum 시트는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 이 릴리스는 Infra TCO 시트의 값을 사용한다.\"}, {\"id\": \"agentic-tokens-conflict\", \"refs\": [\"Calculation - AI Tokenomics Sum!F9\", \"Calculation - AI Source Model!F13\"], \"title\": \"에이전트 업무의 요청당 토큰이 시트마다 다르다\", \"detail\": \"Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 전사 도입 계획은 100,000을, 업무 단위 견적은 워크북 Cost Analysis 시트와 같은 1,000,000을 기본값으로 사용하고, 각각 민감도 분석에서 다른 값을 확인한다.\"}, {\"id\": \"hyperscaler-reserved-price-missing\", \"refs\": [\"Infra TCO!Y36\"], \"title\": \"하이퍼스케일러의 예약 단가가 없다\", \"detail\": \"워크북에는 AWS p4de.24xlarge의 온디맨드 단가만 있다. 예약 단가 조건을 선택하면 하이퍼스케일러 GPU 비용은 미산정이다.\"}, {\"id\": \"rental-other-costs-excluded\", \"refs\": [\"Infra TCO!Z36\", \"Infra TCO!AB51\", \"Infra TCO!R54\"], \"title\": \"GPU 임대의 기타 비용을 제외했다\", \"detail\": \"Infra TCO 시트의 'Other Cost Per Month'(AWS 인스턴스당 $80, CoreWeave $1)는 항목 구성이 없고, NeoCloud 계산식이 월 단가에 연간 시간 수를 곱한다. 이 릴리스는 기타 비용을 포함하지 않는다.\"}, {\"id\": \"on-premise-yearly-costs-simplified\", \"refs\": [\"Infra TCO!V70:X73\"], \"title\": \"On-premise 반복 비용을 연간 고정값으로 단순화했다\", \"detail\": \"워크북의 인력비는 연 240,000·250,000·260,000, 공간·전력비는 79,000·64,000·64,000, 유지보수비는 1년차 없음·15,000·20,000이다. 계산 엔진은 기간마다 같은 금액을 적용하므로 이 릴리스는 인력비·소프트웨어비·공간·전력비에 1년차 값을, 유지보수비에 2년차 값을 사용한다.\"}, {\"id\": \"workload-tier-mapping\", \"refs\": [\"Calculation - AI Tokenomics Sum!C6:C9\", \"Calculation - AI Source Model!B6:B13\"], \"title\": \"업무별 필요 등급 표기를 품질 등급으로 옮겼다\", \"detail\": \"워크북 표기 'All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship으로 옮겼다.\"}, {\"id\": \"task-multiplier-excluded\", \"refs\": [\"Cost Analysis!B18\"], \"title\": \"업무 단위 견적은 배수를 반영하지 않는다\", \"detail\": \"워크북 Cost Analysis 시트의 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다. 업무 단위 견적의 배수는 1이며, 조합 화면의 계산 조건에서 바꿀 수 있다.\"}, {\"id\": \"seat-subscription-scope\", \"refs\": [\"AI Models Competitive Research!N7\", \"AI Models Competitive Research!N9\", \"AI Models Competitive Research!N12\"], \"title\": \"좌석형 구독 단가는 서술형 요금제 설명에서 옮겼다\", \"detail\": \"AI Models Competitive Research 시트 N열의 요금제 설명에서 좌석당 월 단가와 최소 좌석 수를 옮겼다. ChatGPT Business의 월 결제 단가는 '$20–$25 per seat' 범위의 상한이고, Grok Business는 연 결제 단가와 최소 좌석 수가 없다. 좌석형 요금은 요금제의 사용량 한도 안에서만 사용할 수 있으므로, 한도를 넘는 사용량의 추가 비용은 산정하지 않는다. 또한 워크북에는 업무의 사용 방식 구분이 없으므로 업무 설명으로 사람 사용과 자동 실행을 분류했고, 좌석형 대안은 사람 사용 업무에만 적용한다.\"}, {\"id\": \"open-api-cache-batch-missing\", \"refs\": [\"Infra TCO!H37:I39\"], \"title\": \"Open API 대안의 캐시 단가와 배치 할인율 없음\", \"detail\": \"Open API 대안 3개는 공개 모델 여러 개의 평균 단가이고, 공급업체마다 캐시와 배치 처리 조건이 다르다. 따라서 캐시 단가와 배치 할인율을 기록하지 않았으며, 비용 절감 실험의 캐시 사용과 배치 처리는 이 대안을 선택한 업무에 적용하지 않는다.\"}], \"workloadSet\": {\"id\": \"enterprise\", \"name\": \"전사 도입 계획\"}, \"tippingPoint\": {\"result\": {\"status\": \"found\", \"apiCost\": {\"amount\": \"61383.959999974909\", \"currency\": \"USD\", \"original\": null}, \"reasonCode\": null, \"selfHostCost\": {\"amount\": \"60810.4\", \"currency\": \"USD\", \"original\": null}, \"missingFields\": [], \"tokensPerGpuPerMonth\": \"4200000000\"}, \"periodId\": \"Y3\", \"throughput\": {\"source\": \"estimated\", \"sourceRef\": \"Infra TCO!AD49\", \"measuredAt\": null, \"tokensPerGpuPerMonth\": \"2000000000\"}, \"apiOptionId\": \"open-api-balanced\", \"monthlyTokens\": \"142718400000\", \"selfHostOptionId\": \"neocloud-a100\", \"operatingCostPerMonth\": {\"amount\": \"22500\", \"status\": \"calculated\", \"currency\": \"USD\", \"original\": null, \"reasonCode\": null, \"knownPartial\": null, \"missingFields\": []}}}"
+      }
+    ],
+    "baselines": [
+      {
+        "id": "2d860e75-cac8-4bd4-b5e2-1ddfee0a4e82",
+        "status": "approved",
+        "snapshot": "{\"display\": {\"periods\": [{\"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"currency\": \"USD\", \"userInput\": false, \"cumulative\": \"1744731.744\", \"exchangeRate\": null, \"exchangeRateAsOf\": null}, \"periods\": [{\"label\": \"1년차\", \"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"label\": \"2년차\", \"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"label\": \"3년차\", \"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"cumulative\": \"1744731.744\", \"resultHash\": \"790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7\", \"engineVersion\": \"1.3.0\", \"calculationKey\": \"run-4eba08f4b9039d80\", \"catalogReleaseId\": \"2026-06-workbook\", \"calculationCurrency\": \"USD\"}"
+      },
+      {
+        "id": "c05c957f-bf4f-489b-b0f0-0a1d1dcff487",
+        "status": "approved",
+        "snapshot": "{\"display\": {\"periods\": [{\"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"currency\": \"USD\", \"userInput\": false, \"cumulative\": \"1744731.744\", \"exchangeRate\": null, \"exchangeRateAsOf\": null}, \"periods\": [{\"label\": \"1년차\", \"amount\": \"72836.064\", \"periodId\": \"Y1\"}, {\"label\": \"2년차\", \"amount\": \"423580.32\", \"periodId\": \"Y2\"}, {\"label\": \"3년차\", \"amount\": \"1248315.36\", \"periodId\": \"Y3\"}], \"cumulative\": \"1744731.744\", \"resultHash\": \"790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7\", \"engineVersion\": \"1.3.0\", \"calculationKey\": \"run-4eba08f4b9039d80\", \"catalogReleaseId\": \"2026-06-workbook\", \"calculationCurrency\": \"USD\"}"
+      }
+    ],
+    "authorizations": [
+      {
+        "id": "206f45bf-794f-45ec-aa3d-c511697b04f1",
+        "payload_hash": "ac82bebb5519d22c2f8c0b170ceef89e26ee36128f598b836654afe290663e21",
+        "payload": "{\"id\": \"206f45bf-794f-45ec-aa3d-c511697b04f1\", \"limit\": {\"amount\": \"1000000000\", \"currency\": \"USD\"}, \"period\": {\"end\": \"2027-10-01T00:00:00Z\", \"start\": \"2026-10-01T00:00:00Z\", \"timeZone\": \"UTC\"}, \"reason\": \"합성 두 배정의 동일 지급 원천 검증\", \"dataMode\": \"demo\", \"approvedAt\": \"2026-10-07T00:00:00.000Z\", \"approvedBy\": \"00000000-0000-4000-8000-000000000101\", \"conditions\": [], \"budgetBasis\": \"period_cost\", \"fingerprint\": \"5411ba39e9d7def712676010a7959fda7644752ef168def92620e9e9b2273474\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"evaluationRunId\": \"e808ac2e-1064-4e74-8eff-06a1307ad22f\", \"portfolioRevisionId\": \"ddaf9c95-84fe-43e9-979a-425d867b96a8\", \"supersedesAuthorizationId\": null}"
+      }
+    ],
+    "evaluations": [
+      {
+        "id": "f218411c-a5ab-852f-8bba-ea033fc6b9aa",
+        "case_revision_id": "a1d8276f-6723-8980-819d-3cd6a175faf0",
+        "fingerprint": "246c43bcbd9ffe14b388d0dcb4fb29195040a4799efd98f511497631c7c45aa6",
+        "payload": "{\"format\": \"ai-cost-dashboard/decision-evaluation\", \"result\": {\"dataMode\": \"demo\", \"completeness\": \"complete\", \"inputManifest\": {\"engineVersion\": \"enterprise-decision-1.0.0\", \"caseRevisionId\": \"a1d8276f-6723-8980-819d-3cd6a175faf0\", \"casePayloadHash\": \"ce8638acaf5842b799241d5c26ec59770e97d50ba08c875baa3bb3ae50959ce5\", \"alternativeRevisions\": [{\"id\": \"31b27826-8dce-8a64-8cc4-e0829ca3fce8\", \"components\": [{\"id\": \"c20c03c0-062c-8a23-8ba1-c60ebbb947de\", \"target\": {\"type\": \"service\", \"dataMode\": \"demo\", \"serviceId\": \"887425e9-3648-464b-a60c-661a9a21eabd\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"serviceRevisionId\": \"03235674-1ca3-450a-9b45-d614e0c387ad\"}, \"execution\": null, \"economicEventIds\": [\"98dec473-178b-87d6-8be4-0de09da9cb5d\"]}], \"payloadHash\": \"52862b15df73845d66f21c03feac0eb31f27ae48e87a1b68d14c00298824a857\"}, {\"id\": \"01ad375e-925f-86b9-86bf-f365a55494a8\", \"components\": [{\"id\": \"7ae56a77-c330-8e30-8c1a-fca9a41c02df\", \"target\": {\"type\": \"service\", \"dataMode\": \"demo\", \"serviceId\": \"887425e9-3648-464b-a60c-661a9a21eabd\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"serviceRevisionId\": \"03235674-1ca3-450a-9b45-d614e0c387ad\"}, \"execution\": null, \"economicEventIds\": [\"69d331c3-bc28-88fa-8e85-aceeecad67e6\"]}], \"payloadHash\": \"3580c21264087984a620fa18ee0dd3b1feb00e077e54184daf913742dae16d33\"}], \"requirementRevisionId\": \"adeaa024-e91f-4036-be13-0844955c8232\", \"costBoundaryRevisionId\": \"79605425-738c-486b-9e3f-d85e877e9840\", \"reviewPolicyRevisionId\": null, \"outcomeDefinitionRevisionId\": \"537a81f4-24ea-4eae-8fb8-512434206a43\", \"baselineAlternativeRevisionId\": \"31b27826-8dce-8a64-8cc4-e0829ca3fce8\"}, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"alternativeResults\": [{\"costs\": {\"cash\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"cash\"]}, \"avoidable\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"avoidable\"]}, \"commitment\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"commitment\"]}, \"incremental\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"incremental\"]}, \"period_cost\": {\"value\": {\"amount\": \"2000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}}, \"unitCost\": {\"value\": {\"amount\": \"20\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"totalCost\": {\"value\": {\"amount\": \"2000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"completeness\": {\"status\": \"complete\", \"missingFields\": []}, \"humanMinutes\": \"40\", \"comparability\": {\"status\": \"assumed\", \"differences\": []}, \"totalCostScope\": \"full_tca\", \"claimEligibility\": {\"fullTca\": true, \"realizedRoi\": false, \"directCostComparison\": true}, \"constraintResults\": [], \"alternativeRevisionId\": \"31b27826-8dce-8a64-8cc4-e0829ca3fce8\", \"knownPartialHumanMinutes\": \"40\"}, {\"costs\": {\"cash\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"cash\"]}, \"avoidable\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"avoidable\"]}, \"commitment\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"commitment\"]}, \"incremental\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"incremental\"]}, \"period_cost\": {\"value\": {\"amount\": \"1000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}}, \"unitCost\": {\"value\": {\"amount\": \"10\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"totalCost\": {\"value\": {\"amount\": \"1000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"completeness\": {\"status\": \"complete\", \"missingFields\": []}, \"humanMinutes\": \"40\", \"comparability\": {\"status\": \"assumed\", \"differences\": []}, \"totalCostScope\": \"full_tca\", \"claimEligibility\": {\"fullTca\": true, \"realizedRoi\": false, \"directCostComparison\": true}, \"constraintResults\": [], \"alternativeRevisionId\": \"01ad375e-925f-86b9-86bf-f365a55494a8\", \"knownPartialHumanMinutes\": \"40\"}], \"syntheticDependency\": true}, \"version\": 1, \"resultHash\": \"5f4938c5387da262c850283cd7f0058339078b3fda32a3cc401ab187538a3546\", \"fingerprint\": \"246c43bcbd9ffe14b388d0dcb4fb29195040a4799efd98f511497631c7c45aa6\", \"engineVersion\": \"enterprise-decision-1.0.0\", \"inputManifestHash\": \"f23c08ce6a42a3d8a0cafd61fa102e6f80b439647846101594aeaebee91b38a5\"}"
+      }
+    ],
+    "portfolio": [
+      {
+        "id": "e808ac2e-1064-4e74-8eff-06a1307ad22f",
+        "fingerprint": "5411ba39e9d7def712676010a7959fda7644752ef168def92620e9e9b2273474",
+        "payload": "{\"format\": \"ai-cost-dashboard/portfolio-evaluation\", \"result\": {\"costs\": {\"cash\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"cash\"]}, \"avoidable\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"avoidable\"]}, \"commitment\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"commitment\"]}, \"incremental\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"incremental\"]}, \"period_cost\": {\"value\": {\"amount\": \"1000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}}, \"status\": \"feasible\", \"dataMode\": \"demo\", \"outcomes\": [{\"outcome\": {\"status\": \"calculated\", \"quantity\": {\"unit\": \"item\", \"value\": \"100\", \"period\": {\"end\": \"2027-10-01T00:00:00Z\", \"start\": \"2026-10-01T00:00:00Z\", \"timeZone\": \"UTC\"}, \"populationId\": \"cohort-1\"}, \"confidence\": \"assumed\", \"cohortComplete\": true, \"measurementKind\": \"joint_quality_slo\", \"definitionRevisionId\": \"537a81f4-24ea-4eae-8fb8-512434206a43\"}, \"choiceId\": \"9f67ffa3-aced-4388-ac6e-e01d1b10a947\"}], \"costScope\": \"full_tca\", \"constraints\": [], \"inputManifest\": {\"period\": {\"end\": \"2027-10-01T00:00:00Z\", \"start\": \"2026-10-01T00:00:00Z\", \"timeZone\": \"UTC\"}, \"choices\": [{\"id\": \"9f67ffa3-aced-4388-ac6e-e01d1b10a947\", \"scale\": \"1\", \"readyAt\": \"2026-10-01T00:00:00Z\", \"required\": false, \"startsAt\": \"2026-10-01T00:00:00Z\", \"laborRoleId\": \"operator\", \"caseRevisionId\": \"a1d8276f-6723-8980-819d-3cd6a175faf0\", \"evaluationRunId\": \"f218411c-a5ab-852f-8bba-ea033fc6b9aa\", \"exclusiveGroupId\": null, \"dependsOnChoiceIds\": [], \"alternativeRevisionId\": \"01ad375e-925f-86b9-86bf-f365a55494a8\", \"evaluationFingerprint\": \"246c43bcbd9ffe14b388d0dcb4fb29195040a4799efd98f511497631c7c45aa6\", \"alternativePayloadHash\": \"3580c21264087984a620fa18ee0dd3b1feb00e077e54184daf913742dae16d33\", \"resourceUsageRevisionIds\": []}], \"currency\": \"USD\", \"constraints\": [], \"engineVersion\": \"enterprise-portfolio-1.0.0\", \"usageRevisions\": [], \"resourceRevisions\": [], \"baselineRevisionId\": null, \"portfolioRevisionId\": \"ddaf9c95-84fe-43e9-979a-425d867b96a8\", \"portfolioPayloadHash\": \"a271f34c79e40630358f55c7928c62c22d8fccc5ff9808a2a27d888a2d931ce9\"}, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"claimEligibility\": {\"optimal\": false, \"realizedRoi\": false, \"organizationUnitCost\": false, \"technicalSloValidated\": false}, \"humanMinutesByRole\": {\"operator\": \"40\"}, \"syntheticDependency\": true, \"sourceEconomicEventIds\": [\"69d331c3-bc28-88fa-8e85-aceeecad67e6\"], \"missingDependencyChoiceIds\": []}, \"version\": 1, \"resultHash\": \"8a0d6b406d26cf5158ed2128be86071ef739fac144a32a57255ea91ff4049a65\", \"fingerprint\": \"5411ba39e9d7def712676010a7959fda7644752ef168def92620e9e9b2273474\", \"engineVersion\": \"enterprise-portfolio-1.0.0\", \"inputManifestHash\": \"cf6869452e7a84cb82dd68cc1d4c1b97850b1d4aec7472401fbb1486754b062b\"}"
+      }
+    ]
+  },
+  "beforeHash": "a7a9b8d3312aa21c2257c19a64e2debb44ab2eb609d5b2a0de28039c0cacf566",
+  "afterHash": "a7a9b8d3312aa21c2257c19a64e2debb44ab2eb609d5b2a0de28039c0cacf566",
+  "automaticSignals": [],
+  "limitations": [
+    "manual explicit observation HTTP call after billing confirmation",
+    "same-tx billing-to-signal facade pending",
+    "billing-to-service typed mapping facade pending",
+    "fixed evaluation target unsupported; supported fixed case revision used",
+    "V11 browser card unrun"
+  ]
+}

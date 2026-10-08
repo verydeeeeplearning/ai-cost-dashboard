@@ -1,0 +1,814 @@
+{
+  "criterion": "T01",
+  "name": "좌석형 선택",
+  "source": "existing engine-1.2.0 decision-free golden",
+  "dataMode": "bundled_public_reference_plus_synthetic_scenario",
+  "expectedHash": "09be1de73eb78799716e942dfcf6043195e678dd80a88eb60cbcdd18bc65467d",
+  "actualHash": "09be1de73eb78799716e942dfcf6043195e678dd80a88eb60cbcdd18bc65467d",
+  "engineVersion": "1.3.0",
+  "canonicalDocument": {
+    "format": "ai-cost-dashboard/result",
+    "version": 1,
+    "record": {
+      "runId": "",
+      "inputHash": "",
+      "engineVersion": "",
+      "releaseId": "2026-06-workbook",
+      "releaseTitle": "워크북 가격 기준 2026년 6월",
+      "priceAsOf": "2026-06",
+      "verification": "unverified"
+    },
+    "currency": {
+      "calculation": "USD",
+      "display": "USD",
+      "exchangeRate": null
+    },
+    "workloadSet": {
+      "id": "tasks",
+      "name": "업무 단위 견적"
+    },
+    "periods": [
+      {
+        "periodId": "annual",
+        "label": "연간",
+        "months": "12",
+        "employees": "20000"
+      }
+    ],
+    "workloads": [
+      {
+        "workloadId": "newsletter-draft",
+        "name": "뉴스레터 초안",
+        "optionId": "open-api-basic",
+        "optionName": "Open API · Basic",
+        "baselineOptionId": "closed-api-basic",
+        "baselineOptionName": "Closed API · Basic",
+        "periods": [
+          {
+            "periodId": "annual",
+            "cost": {
+              "status": "calculated",
+              "amount": "6600",
+              "currency": "USD",
+              "original": null,
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "6600",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      },
+      {
+        "workloadId": "internal-helpdesk",
+        "name": "사내 헬프데스크",
+        "optionId": "open-api-basic",
+        "optionName": "Open API · Basic",
+        "baselineOptionId": "closed-api-basic",
+        "baselineOptionName": "Closed API · Basic",
+        "periods": [
+          {
+            "periodId": "annual",
+            "cost": {
+              "status": "calculated",
+              "amount": "6336",
+              "currency": "USD",
+              "original": null,
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "6336",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      },
+      {
+        "workloadId": "email-draft",
+        "name": "이메일 초안(외부 발송)",
+        "optionId": "open-api-basic",
+        "optionName": "Open API · Basic",
+        "baselineOptionId": "closed-api-basic",
+        "baselineOptionName": "Closed API · Basic",
+        "periods": [
+          {
+            "periodId": "annual",
+            "cost": {
+              "status": "calculated",
+              "amount": "11088",
+              "currency": "USD",
+              "original": null,
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "11088",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      },
+      {
+        "workloadId": "social-post",
+        "name": "소셜 미디어 게시물(LinkedIn)",
+        "optionId": "open-api-basic",
+        "optionName": "Open API · Basic",
+        "baselineOptionId": "closed-api-basic",
+        "baselineOptionName": "Closed API · Basic",
+        "periods": [
+          {
+            "periodId": "annual",
+            "cost": {
+              "status": "calculated",
+              "amount": "6864",
+              "currency": "USD",
+              "original": null,
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "6864",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      },
+      {
+        "workloadId": "data-summary",
+        "name": "데이터 요약(표)",
+        "optionId": "open-api-balanced",
+        "optionName": "Open API · Balanced",
+        "baselineOptionId": "closed-api-balanced",
+        "baselineOptionName": "Closed API · Balanced",
+        "periods": [
+          {
+            "periodId": "annual",
+            "cost": {
+              "status": "calculated",
+              "amount": "55440",
+              "currency": "USD",
+              "original": null,
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "55440",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      },
+      {
+        "workloadId": "screenshot-analysis",
+        "name": "화면 캡처 분석(비전)",
+        "optionId": "open-api-balanced",
+        "optionName": "Open API · Balanced",
+        "baselineOptionId": "closed-api-balanced",
+        "baselineOptionName": "Closed API · Balanced",
+        "periods": [
+          {
+            "periodId": "annual",
+            "cost": {
+              "status": "calculated",
+              "amount": "13939.2",
+              "currency": "USD",
+              "original": null,
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "13939.2",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      },
+      {
+        "workloadId": "codebase-qa",
+        "name": "코드베이스 질의응답(긴 문맥)",
+        "optionId": "claude-team-standard",
+        "optionName": "Claude Team Standard",
+        "baselineOptionId": "closed-api-flagship",
+        "baselineOptionName": "Closed API · Flagship",
+        "periods": [
+          {
+            "periodId": "annual",
+            "cost": {
+              "status": "calculated",
+              "amount": "4800000",
+              "currency": "USD",
+              "original": null,
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "4800000",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      },
+      {
+        "workloadId": "agentic-coding",
+        "name": "에이전트 코딩(SWE-bench 수준)",
+        "optionId": "open-api-flagship",
+        "optionName": "Open API · Flagship",
+        "baselineOptionId": "closed-api-flagship",
+        "baselineOptionName": "Closed API · Flagship",
+        "periods": [
+          {
+            "periodId": "annual",
+            "cost": {
+              "status": "calculated",
+              "amount": "12375000",
+              "currency": "USD",
+              "original": null,
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "12375000",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      }
+    ],
+    "selected": {
+      "periods": [
+        {
+          "periodId": "annual",
+          "total": {
+            "status": "calculated",
+            "amount": "17275267.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "cumulative": {
+            "status": "calculated",
+            "amount": "17275267.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        }
+      ],
+      "options": [
+        {
+          "optionId": "open-api-basic",
+          "name": "Open API · Basic",
+          "workloadIds": [
+            "newsletter-draft",
+            "internal-helpdesk",
+            "email-draft",
+            "social-post"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "30888",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "optionId": "open-api-balanced",
+          "name": "Open API · Balanced",
+          "workloadIds": [
+            "data-summary",
+            "screenshot-analysis"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "69379.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "optionId": "open-api-flagship",
+          "name": "Open API · Flagship",
+          "workloadIds": [
+            "agentic-coding"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "12375000",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "optionId": "claude-team-standard",
+          "name": "Claude Team Standard",
+          "workloadIds": [
+            "codebase-qa"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "4800000",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        }
+      ],
+      "cumulative": {
+        "status": "calculated",
+        "amount": "17275267.2",
+        "currency": "USD",
+        "original": null,
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      }
+    },
+    "baseline": {
+      "periods": [
+        {
+          "periodId": "annual",
+          "total": {
+            "status": "calculated",
+            "amount": "45953952",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "cumulative": {
+            "status": "calculated",
+            "amount": "45953952",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        }
+      ],
+      "options": [
+        {
+          "optionId": "closed-api-basic",
+          "name": "Closed API · Basic",
+          "workloadIds": [
+            "newsletter-draft",
+            "internal-helpdesk",
+            "email-draft",
+            "social-post"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "633600",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "optionId": "closed-api-balanced",
+          "name": "Closed API · Balanced",
+          "workloadIds": [
+            "data-summary",
+            "screenshot-analysis"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "915552",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "optionId": "closed-api-flagship",
+          "name": "Closed API · Flagship",
+          "workloadIds": [
+            "codebase-qa",
+            "agentic-coding"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "44404800",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        }
+      ],
+      "cumulative": {
+        "status": "calculated",
+        "amount": "45953952",
+        "currency": "USD",
+        "original": null,
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      }
+    },
+    "comparison": {
+      "difference": {
+        "status": "calculated",
+        "amount": "-28678684.8",
+        "currency": "USD",
+        "original": null,
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      },
+      "changeRate": {
+        "status": "calculated",
+        "value": "-0.624074395168",
+        "reasonCode": null
+      },
+      "comparable": true,
+      "issues": []
+    },
+    "unitCosts": {
+      "costPerUserPerMonth": {
+        "status": "calculated",
+        "amount": "71.98028",
+        "currency": "USD",
+        "original": null,
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      },
+      "costPerRequest": {
+        "status": "calculated",
+        "amount": "0.069985687895",
+        "currency": "USD",
+        "original": null,
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      },
+      "periods": [
+        {
+          "periodId": "annual",
+          "costPerUserPerMonth": {
+            "status": "calculated",
+            "amount": "71.98028",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "costPerRequest": {
+            "status": "calculated",
+            "amount": "0.069985687895",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        }
+      ]
+    },
+    "budget": null,
+    "assumptions": [
+      {
+        "assumptionId": "task-users",
+        "label": "업무별 사용자 수",
+        "note": "업무별 사용자 수는 근거가 없는 워크북 가정이다. 절반과 1.5배를 확인하며, 사용자 수는 직원 수를 넘지 않는다. 따라서 직원 전원(20,000명)이 사용하는 업무 7개는 1.5배를 적용해도 사용자 수가 늘지 않고, 높음 값은 에이전트 코딩(5,000명)의 증가만 반영한다.",
+        "sourceRef": "Cost Analysis!H5:H12",
+        "low": {
+          "total": {
+            "status": "calculated",
+            "amount": "8637633.6",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "base": {
+          "total": {
+            "status": "calculated",
+            "amount": "17275267.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "high": {
+          "total": {
+            "status": "calculated",
+            "amount": "23462767.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "swing": {
+          "status": "calculated",
+          "amount": "14825133.6",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        },
+        "changesDecision": false
+      },
+      {
+        "assumptionId": "agentic-coding-tokens",
+        "label": "에이전트 코딩의 요청당 토큰",
+        "note": "요청당 토큰이 Calculation - AI Source Model 시트(F13)는 1,000,000이고 Calculation - AI Tokenomics Sum 시트(F9)는 100,000으로 10배 다르다.",
+        "sourceRef": "Calculation - AI Tokenomics Sum!D9:E9",
+        "low": {
+          "total": {
+            "status": "calculated",
+            "amount": "6137767.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "base": {
+          "total": {
+            "status": "calculated",
+            "amount": "17275267.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "high": {
+          "total": {
+            "status": "calculated",
+            "amount": "17275267.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "swing": {
+          "status": "calculated",
+          "amount": "11137500",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        },
+        "changesDecision": false
+      },
+      {
+        "assumptionId": "gpu-throughput",
+        "label": "GPU당 월 처리량",
+        "note": "워크북 가정 2.0B(A100, 가동률 75%)는 측정 근거가 없다. 절반과 두 배를 확인한다.",
+        "sourceRef": "Infra TCO!AD49",
+        "low": {
+          "total": {
+            "status": "calculated",
+            "amount": "17275267.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "base": {
+          "total": {
+            "status": "calculated",
+            "amount": "17275267.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "high": {
+          "total": {
+            "status": "calculated",
+            "amount": "17275267.2",
+            "currency": "USD",
+            "original": null,
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "swing": {
+          "status": "calculated",
+          "amount": "0",
+          "currency": "USD",
+          "original": null,
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        },
+        "changesDecision": false
+      }
+    ],
+    "tippingPoint": {
+      "selfHostOptionId": "neocloud-a100",
+      "apiOptionId": "open-api-balanced",
+      "periodId": "annual",
+      "monthlyTokens": "32296000000",
+      "throughput": {
+        "tokensPerGpuPerMonth": "2000000000",
+        "source": "estimated",
+        "sourceRef": "Infra TCO!AD49",
+        "measuredAt": null
+      },
+      "operatingCostPerMonth": {
+        "status": "calculated",
+        "amount": "22500",
+        "currency": "USD",
+        "original": null,
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      },
+      "result": {
+        "status": "not_found",
+        "tokensPerGpuPerMonth": null,
+        "selfHostCost": null,
+        "apiCost": null,
+        "reasonCode": "FIXED_COST_EXCEEDS",
+        "missingFields": []
+      }
+    },
+    "knownIssues": [
+      {
+        "id": "open-api-price-conflict",
+        "title": "Open API 단가가 시트마다 다르다",
+        "detail": "Infra TCO 시트는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고 Calculation - AI Tokenomics Sum 시트는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 이 릴리스는 Infra TCO 시트의 값을 사용한다.",
+        "refs": [
+          "Infra TCO!H37:I39",
+          "Calculation - AI Tokenomics Sum!L34:M36"
+        ]
+      },
+      {
+        "id": "agentic-tokens-conflict",
+        "title": "에이전트 업무의 요청당 토큰이 시트마다 다르다",
+        "detail": "Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 전사 도입 계획은 100,000을, 업무 단위 견적은 워크북 Cost Analysis 시트와 같은 1,000,000을 기본값으로 사용하고, 각각 민감도 분석에서 다른 값을 확인한다.",
+        "refs": [
+          "Calculation - AI Tokenomics Sum!F9",
+          "Calculation - AI Source Model!F13"
+        ]
+      },
+      {
+        "id": "hyperscaler-reserved-price-missing",
+        "title": "하이퍼스케일러의 예약 단가가 없다",
+        "detail": "워크북에는 AWS p4de.24xlarge의 온디맨드 단가만 있다. 예약 단가 조건을 선택하면 하이퍼스케일러 GPU 비용은 미산정이다.",
+        "refs": [
+          "Infra TCO!Y36"
+        ]
+      },
+      {
+        "id": "rental-other-costs-excluded",
+        "title": "GPU 임대의 기타 비용을 제외했다",
+        "detail": "Infra TCO 시트의 'Other Cost Per Month'(AWS 인스턴스당 $80, CoreWeave $1)는 항목 구성이 없고, NeoCloud 계산식이 월 단가에 연간 시간 수를 곱한다. 이 릴리스는 기타 비용을 포함하지 않는다.",
+        "refs": [
+          "Infra TCO!Z36",
+          "Infra TCO!AB51",
+          "Infra TCO!R54"
+        ]
+      },
+      {
+        "id": "on-premise-yearly-costs-simplified",
+        "title": "On-premise 반복 비용을 연간 고정값으로 단순화했다",
+        "detail": "워크북의 인력비는 연 240,000·250,000·260,000, 공간·전력비는 79,000·64,000·64,000, 유지보수비는 1년차 없음·15,000·20,000이다. 계산 엔진은 기간마다 같은 금액을 적용하므로 이 릴리스는 인력비·소프트웨어비·공간·전력비에 1년차 값을, 유지보수비에 2년차 값을 사용한다.",
+        "refs": [
+          "Infra TCO!V70:X73"
+        ]
+      },
+      {
+        "id": "workload-tier-mapping",
+        "title": "업무별 필요 등급 표기를 품질 등급으로 옮겼다",
+        "detail": "워크북 표기 'All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship으로 옮겼다.",
+        "refs": [
+          "Calculation - AI Tokenomics Sum!C6:C9",
+          "Calculation - AI Source Model!B6:B13"
+        ]
+      },
+      {
+        "id": "task-multiplier-excluded",
+        "title": "업무 단위 견적은 배수를 반영하지 않는다",
+        "detail": "워크북 Cost Analysis 시트의 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다. 업무 단위 견적의 배수는 1이며, 조합 화면의 계산 조건에서 바꿀 수 있다.",
+        "refs": [
+          "Cost Analysis!B18"
+        ]
+      },
+      {
+        "id": "seat-subscription-scope",
+        "title": "좌석형 구독 단가는 서술형 요금제 설명에서 옮겼다",
+        "detail": "AI Models Competitive Research 시트 N열의 요금제 설명에서 좌석당 월 단가와 최소 좌석 수를 옮겼다. ChatGPT Business의 월 결제 단가는 '$20–$25 per seat' 범위의 상한이고, Grok Business는 연 결제 단가와 최소 좌석 수가 없다. 좌석형 요금은 요금제의 사용량 한도 안에서만 사용할 수 있으므로, 한도를 넘는 사용량의 추가 비용은 산정하지 않는다. 또한 워크북에는 업무의 사용 방식 구분이 없으므로 업무 설명으로 사람 사용과 자동 실행을 분류했고, 좌석형 대안은 사람 사용 업무에만 적용한다.",
+        "refs": [
+          "AI Models Competitive Research!N7",
+          "AI Models Competitive Research!N9",
+          "AI Models Competitive Research!N12"
+        ]
+      },
+      {
+        "id": "open-api-cache-batch-missing",
+        "title": "Open API 대안의 캐시 단가와 배치 할인율 없음",
+        "detail": "Open API 대안 3개는 공개 모델 여러 개의 평균 단가이고, 공급업체마다 캐시와 배치 처리 조건이 다르다. 따라서 캐시 단가와 배치 할인율을 기록하지 않았으며, 비용 절감 실험의 캐시 사용과 배치 처리는 이 대안을 선택한 업무에 적용하지 않는다.",
+        "refs": [
+          "Infra TCO!H37:I39"
+        ]
+      }
+    ]
+  },
+  "storedCatalog": true,
+  "storedCalculationRun": false
+}

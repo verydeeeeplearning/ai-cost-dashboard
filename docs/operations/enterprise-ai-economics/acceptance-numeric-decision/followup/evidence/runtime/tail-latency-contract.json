@@ -1,0 +1,83 @@
+{
+  "criterion": "G04",
+  "fullCriterionStatus": "UNRUN",
+  "contractProbeStatus": "PASS",
+  "dataMode": "synthetic_contract_probe",
+  "publicMeasurement": false,
+  "raw": {
+    "id": "synthetic-tail-row",
+    "hardware": "b200",
+    "framework": "synthetic-framework",
+    "model": "synthetic-model",
+    "precision": "fp8",
+    "spec_method": "none",
+    "disagg": false,
+    "benchmark_type": "single_turn",
+    "isl": 1024,
+    "osl": 1024,
+    "conc": 8,
+    "date": "2026-10-01",
+    "metrics": {
+      "tput_per_gpu": 100,
+      "mean_intvty": 60,
+      "ttft_p99_ms": 900,
+      "itl_p99_ms": 80
+    }
+  },
+  "rawHash": "8b42d8fa6d641e79026450a82cbe05dd7d89d7c9dce420405fcc8a8f73fea391",
+  "limits": {
+    "ttftP99Ms": 800,
+    "itlP99Ms": 70
+  },
+  "independentExpected": {
+    "ttft": "not_met",
+    "itl": "not_met",
+    "meanOnly": "undetermined"
+  },
+  "actual": {
+    "parsed": {
+      "id": "synthetic-tail-row",
+      "hardware": "b200",
+      "framework": "synthetic-framework",
+      "model": "synthetic-model",
+      "precision": "fp8",
+      "spec_method": "none",
+      "disagg": false,
+      "benchmark_type": "single_turn",
+      "isl": 1024,
+      "osl": 1024,
+      "conc": 8,
+      "metrics": {
+        "tput_per_gpu": 100,
+        "mean_intvty": 60
+      },
+      "date": "2026-10-01"
+    },
+    "normalized": {
+      "model": "synthetic-model",
+      "hardware": "b200",
+      "framework": "synthetic-framework",
+      "precision": "fp8",
+      "specDecoding": "none",
+      "disaggregated": false,
+      "benchmarkType": "fixed",
+      "isl": 1024,
+      "osl": 1024,
+      "date": "2026-10-01",
+      "concurrency": 8,
+      "tputPerGpu": "100",
+      "meanInteractivity": "60"
+    },
+    "keptTail": {
+      "ttft": false,
+      "itl": false
+    }
+  },
+  "limitation": "typed path keeps mean only; no raw p99 evaluator contract",
+  "proposedOwnerFiles": [
+    "src/domain/platform/benchmarks/benchmark-group.ts",
+    "src/infrastructure/ingestion/inferencex/inferencex-schema.ts",
+    "src/infrastructure/ingestion/inferencex/benchmark-rows.ts",
+    "src/domain/goodput/"
+  ]
+}

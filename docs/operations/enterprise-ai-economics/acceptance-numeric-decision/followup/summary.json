@@ -1,0 +1,56 @@
+{
+  "baseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "prior_commit": "5f8f95550fecb72159d18a482d177a56468ccba8",
+  "branch": "codex/windows-enterprise-acceptance-numeric-decision",
+  "criteria": 36,
+  "groups": {
+    "V3": 22,
+    "V4": 14
+  },
+  "prior_status_counts": {
+    "UNRUN": 2,
+    "PARTIAL": 19,
+    "PASS": 15
+  },
+  "status_counts": {
+    "PASS": 20,
+    "PARTIAL": 15,
+    "UNRUN": 1
+  },
+  "newly_closed": ["T01", "T06", "G16", "C05", "EE-SYS-08"],
+  "new_tests": 16,
+  "new_test_files": 7,
+  "cumulative_owned_tests": 38,
+  "prior_tests_reexecuted_in_followup": false,
+  "related_regression_tests": 15,
+  "product_source_changes": 0,
+  "official_csv_changes": 0,
+  "customer_acceptance": "UNRUN",
+  "customer_connection": "deferred",
+  "external_calls": false,
+  "datasets": [
+    "bundled public workbook/catalog golden",
+    "explicit synthetic demo/organization fixtures"
+  ],
+  "actual_adapters": [
+    "production HTTP factories",
+    "same-tx Drizzle UoW",
+    "typed repositories",
+    "numbered-migration isolated PGlite",
+    "registered audit",
+    "idempotency"
+  ],
+  "repair_needed": [
+    "R1 generic baseline-missing422 body",
+    "R2 fixed evaluation review target",
+    "R3 raw p99 typed/evaluator contract",
+    "R4 rate unit/conversion contract"
+  ],
+  "integration_dependencies": [
+    "8bfac331 projection/read UoW/production facade",
+    "same-tx billing correction callback + service mapping",
+    "V11/T04 real browser",
+    "section7 complete contract/effect CSV coupling"
+  ],
+  "initial_failures": "owned fixture UUID/period/unit and query type errors; no product RED/GREEN change claimed"
+}

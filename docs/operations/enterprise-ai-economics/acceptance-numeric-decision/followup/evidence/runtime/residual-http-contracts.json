@@ -1,0 +1,205 @@
+{
+  "dataMode": "demo",
+  "syntheticDependency": true,
+  "customerAcceptance": false,
+  "generic422": {
+    "criterion": "EE-FLOW-02",
+    "request": {
+      "dataMode": "demo",
+      "name": "합성 기준안 누락 재현",
+      "purpose": "명시적 미입력 안내 계약 검증",
+      "decisionType": "operating_model",
+      "ownerRole": "운영",
+      "targets": [
+        {
+          "type": "service",
+          "serviceId": "fae45f12-0e4d-489e-81f9-f31a79d3acf1",
+          "serviceRevisionId": "0a2aacb9-c864-45c5-82b3-e3507164d778"
+        }
+      ],
+      "period": {
+        "start": "2026-10-01T00:00:00Z",
+        "end": "2027-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "currency": "USD",
+      "costBasis": "period_cost",
+      "outcomeDefinitionRevisionId": null,
+      "requirementRevisionId": null,
+      "costBoundaryRevisionId": null,
+      "deadline": null,
+      "reviewPolicyRevisionId": null,
+      "constraints": [],
+      "baselineKey": "missing",
+      "candidates": [
+        {
+          "key": "baseline",
+          "name": "baseline",
+          "changeType": "api",
+          "period": {
+            "start": "2026-10-01T00:00:00Z",
+            "end": "2027-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "costCoverage": "unknown",
+          "missingCostFields": [
+            "boundary"
+          ],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "components": [
+            {
+              "target": {
+                "type": "service",
+                "serviceId": "fae45f12-0e4d-489e-81f9-f31a79d3acf1",
+                "serviceRevisionId": "0a2aacb9-c864-45c5-82b3-e3507164d778"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-10-01T00:00:00Z",
+                "end": "2027-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "humanMinutes": null,
+              "costLines": []
+            }
+          ],
+          "assumptions": [],
+          "evidence": []
+        },
+        {
+          "key": "api",
+          "name": "api",
+          "changeType": "api",
+          "period": {
+            "start": "2026-10-01T00:00:00Z",
+            "end": "2027-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "costCoverage": "unknown",
+          "missingCostFields": [
+            "boundary"
+          ],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "components": [
+            {
+              "target": {
+                "type": "service",
+                "serviceId": "fae45f12-0e4d-489e-81f9-f31a79d3acf1",
+                "serviceRevisionId": "0a2aacb9-c864-45c5-82b3-e3507164d778"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-10-01T00:00:00Z",
+                "end": "2027-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "humanMinutes": null,
+              "costLines": []
+            }
+          ],
+          "assumptions": [],
+          "evidence": []
+        }
+      ]
+    },
+    "actual": {
+      "status": 422,
+      "headers": {},
+      "body": {
+        "code": "VALIDATION_FAILED",
+        "message": "입력 항목을 확인한다.",
+        "retryable": false,
+        "requestId": "project-http-4"
+      }
+    },
+    "originalExpected": "기준안 없음은 미결정·다음 입력으로 남고 새 기준안 자동대체 없음",
+    "evidenceScope": "HTTP rejection only; explicit missing-state/next-input missing"
+  },
+  "fixedDecisionTarget": {
+    "criteria": [
+      "EE-FLOW-04",
+      "EE-MODEL-13"
+    ],
+    "serviceId": "fae45f12-0e4d-489e-81f9-f31a79d3acf1",
+    "caseRevisionId": "705e504b-84a0-8a7a-8008-a81180da98be",
+    "evaluationRunId": "c821e1ae-9a59-8222-8c7e-8a8cf6cff72d",
+    "request": {
+      "recordKind": "review_condition",
+      "serviceId": "fae45f12-0e4d-489e-81f9-f31a79d3acf1",
+      "targetRevisionId": "c821e1ae-9a59-8222-8c7e-8a8cf6cff72d",
+      "condition": {
+        "kind": "manual"
+      }
+    },
+    "actual": {
+      "status": 404,
+      "headers": {},
+      "body": {
+        "code": "NOT_FOUND",
+        "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+        "retryable": false,
+        "requestId": "project-http-5"
+      }
+    },
+    "supportedCaseRevision": {
+      "status": 201,
+      "headers": {},
+      "body": {
+        "recordKind": "review_condition",
+        "revision": {
+          "recordKind": "review_condition",
+          "serviceId": "fae45f12-0e4d-489e-81f9-f31a79d3acf1",
+          "targetRevisionId": "705e504b-84a0-8a7a-8008-a81180da98be",
+          "condition": {
+            "kind": "manual"
+          },
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "2ddccdda-2e3a-458a-8c27-d89cc91f7f02",
+          "entityId": "b7b19d1a-2810-4ca7-939d-c862c002c572",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "a2d0b62a12e775da550d173fc52390cc667175455221ca164f019c8b86e077fd",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "createdAt": "2026-10-07T00:00:00.000Z"
+        },
+        "generation": 1,
+        "sourceMode": "synthetic"
+      }
+    },
+    "originalExpected": "고정 의사결정에 연결된 재검토 조건·신호 및 원인 멱등; 과거 결정 자동 변경 없음",
+    "evidenceScope": "same-service evaluation exists; target_revision lookup does not admit it"
+  },
+  "before": [
+    {
+      "id": "c821e1ae-9a59-8222-8c7e-8a8cf6cff72d",
+      "case_revision_id": "705e504b-84a0-8a7a-8008-a81180da98be",
+      "fingerprint": "55c3e34e43f35788cb2c848720e527762084aeb426632f1c0f6bb2f76395d556",
+      "payload": "{\"format\": \"ai-cost-dashboard/decision-evaluation\", \"result\": {\"dataMode\": \"demo\", \"completeness\": \"complete\", \"inputManifest\": {\"engineVersion\": \"enterprise-decision-1.0.0\", \"caseRevisionId\": \"705e504b-84a0-8a7a-8008-a81180da98be\", \"casePayloadHash\": \"2a1e2be6da958358d1d58c6846ce79f44b942ccd2a99613edc51167bd78a15bc\", \"alternativeRevisions\": [{\"id\": \"837abe13-0880-850a-8f9f-346b254ba978\", \"components\": [{\"id\": \"810442f7-e800-8875-8e78-d40f5e9e6d3a\", \"target\": {\"type\": \"service\", \"dataMode\": \"demo\", \"serviceId\": \"fae45f12-0e4d-489e-81f9-f31a79d3acf1\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"serviceRevisionId\": \"0a2aacb9-c864-45c5-82b3-e3507164d778\"}, \"execution\": null, \"economicEventIds\": [\"cc0e7ad6-c4f8-88b1-8f46-a7d32875b40e\"]}], \"payloadHash\": \"7b4b004e84d28fbdbd62af10f9c187b2830555902ace335534429fc74cac7bbe\"}, {\"id\": \"3319607b-2efa-8b07-84dd-037ef915c48d\", \"components\": [{\"id\": \"0494617c-127e-85bc-834f-3508f5965c15\", \"target\": {\"type\": \"service\", \"dataMode\": \"demo\", \"serviceId\": \"fae45f12-0e4d-489e-81f9-f31a79d3acf1\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"serviceRevisionId\": \"0a2aacb9-c864-45c5-82b3-e3507164d778\"}, \"execution\": null, \"economicEventIds\": [\"a2c54126-1fa9-8427-8355-8cff0c4a60a7\"]}], \"payloadHash\": \"62420b94661fa5ed8498e8f911254def02a52b7c1e26973ba4a5b83704ed8430\"}], \"requirementRevisionId\": \"c0c1d9e1-7f3e-46a0-b4de-89bb92c9fe62\", \"costBoundaryRevisionId\": \"dc66168a-0ef8-4480-8cbd-6a1dacccde46\", \"reviewPolicyRevisionId\": null, \"outcomeDefinitionRevisionId\": \"3e99c8f9-dd4b-434d-ae6c-fa761f8fa11e\", \"baselineAlternativeRevisionId\": \"837abe13-0880-850a-8f9f-346b254ba978\"}, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"alternativeResults\": [{\"costs\": {\"cash\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"cash\"]}, \"avoidable\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"avoidable\"]}, \"commitment\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"commitment\"]}, \"incremental\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"incremental\"]}, \"period_cost\": {\"value\": {\"amount\": \"2000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}}, \"unitCost\": {\"value\": {\"amount\": \"20\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"totalCost\": {\"value\": {\"amount\": \"2000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"completeness\": {\"status\": \"complete\", \"missingFields\": []}, \"humanMinutes\": \"40\", \"comparability\": {\"status\": \"assumed\", \"differences\": []}, \"totalCostScope\": \"full_tca\", \"claimEligibility\": {\"fullTca\": true, \"realizedRoi\": false, \"directCostComparison\": true}, \"constraintResults\": [], \"alternativeRevisionId\": \"837abe13-0880-850a-8f9f-346b254ba978\", \"knownPartialHumanMinutes\": \"40\"}, {\"costs\": {\"cash\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"cash\"]}, \"avoidable\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"avoidable\"]}, \"commitment\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"commitment\"]}, \"incremental\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"incremental\"]}, \"period_cost\": {\"value\": {\"amount\": \"1000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}}, \"unitCost\": {\"value\": {\"amount\": \"10\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"totalCost\": {\"value\": {\"amount\": \"1000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"completeness\": {\"status\": \"complete\", \"missingFields\": []}, \"humanMinutes\": \"40\", \"comparability\": {\"status\": \"assumed\", \"differences\": []}, \"totalCostScope\": \"full_tca\", \"claimEligibility\": {\"fullTca\": true, \"realizedRoi\": false, \"directCostComparison\": true}, \"constraintResults\": [], \"alternativeRevisionId\": \"3319607b-2efa-8b07-84dd-037ef915c48d\", \"knownPartialHumanMinutes\": \"40\"}], \"syntheticDependency\": true}, \"version\": 1, \"resultHash\": \"1fa2db001a61e4148ffb115621e224ccb232e093a602c3bd84b50718484cc403\", \"fingerprint\": \"55c3e34e43f35788cb2c848720e527762084aeb426632f1c0f6bb2f76395d556\", \"engineVersion\": \"enterprise-decision-1.0.0\", \"inputManifestHash\": \"d2d6b34e9b2a7bc8262675610d738cabebc9e4afd68f6130049fa521bd613a5b\"}"
+    }
+  ],
+  "after": [
+    {
+      "id": "c821e1ae-9a59-8222-8c7e-8a8cf6cff72d",
+      "case_revision_id": "705e504b-84a0-8a7a-8008-a81180da98be",
+      "fingerprint": "55c3e34e43f35788cb2c848720e527762084aeb426632f1c0f6bb2f76395d556",
+      "payload": "{\"format\": \"ai-cost-dashboard/decision-evaluation\", \"result\": {\"dataMode\": \"demo\", \"completeness\": \"complete\", \"inputManifest\": {\"engineVersion\": \"enterprise-decision-1.0.0\", \"caseRevisionId\": \"705e504b-84a0-8a7a-8008-a81180da98be\", \"casePayloadHash\": \"2a1e2be6da958358d1d58c6846ce79f44b942ccd2a99613edc51167bd78a15bc\", \"alternativeRevisions\": [{\"id\": \"837abe13-0880-850a-8f9f-346b254ba978\", \"components\": [{\"id\": \"810442f7-e800-8875-8e78-d40f5e9e6d3a\", \"target\": {\"type\": \"service\", \"dataMode\": \"demo\", \"serviceId\": \"fae45f12-0e4d-489e-81f9-f31a79d3acf1\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"serviceRevisionId\": \"0a2aacb9-c864-45c5-82b3-e3507164d778\"}, \"execution\": null, \"economicEventIds\": [\"cc0e7ad6-c4f8-88b1-8f46-a7d32875b40e\"]}], \"payloadHash\": \"7b4b004e84d28fbdbd62af10f9c187b2830555902ace335534429fc74cac7bbe\"}, {\"id\": \"3319607b-2efa-8b07-84dd-037ef915c48d\", \"components\": [{\"id\": \"0494617c-127e-85bc-834f-3508f5965c15\", \"target\": {\"type\": \"service\", \"dataMode\": \"demo\", \"serviceId\": \"fae45f12-0e4d-489e-81f9-f31a79d3acf1\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"serviceRevisionId\": \"0a2aacb9-c864-45c5-82b3-e3507164d778\"}, \"execution\": null, \"economicEventIds\": [\"a2c54126-1fa9-8427-8355-8cff0c4a60a7\"]}], \"payloadHash\": \"62420b94661fa5ed8498e8f911254def02a52b7c1e26973ba4a5b83704ed8430\"}], \"requirementRevisionId\": \"c0c1d9e1-7f3e-46a0-b4de-89bb92c9fe62\", \"costBoundaryRevisionId\": \"dc66168a-0ef8-4480-8cbd-6a1dacccde46\", \"reviewPolicyRevisionId\": null, \"outcomeDefinitionRevisionId\": \"3e99c8f9-dd4b-434d-ae6c-fa761f8fa11e\", \"baselineAlternativeRevisionId\": \"837abe13-0880-850a-8f9f-346b254ba978\"}, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"alternativeResults\": [{\"costs\": {\"cash\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"cash\"]}, \"avoidable\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"avoidable\"]}, \"commitment\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"commitment\"]}, \"incremental\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"incremental\"]}, \"period_cost\": {\"value\": {\"amount\": \"2000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}}, \"unitCost\": {\"value\": {\"amount\": \"20\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"totalCost\": {\"value\": {\"amount\": \"2000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"completeness\": {\"status\": \"complete\", \"missingFields\": []}, \"humanMinutes\": \"40\", \"comparability\": {\"status\": \"assumed\", \"differences\": []}, \"totalCostScope\": \"full_tca\", \"claimEligibility\": {\"fullTca\": true, \"realizedRoi\": false, \"directCostComparison\": true}, \"constraintResults\": [], \"alternativeRevisionId\": \"837abe13-0880-850a-8f9f-346b254ba978\", \"knownPartialHumanMinutes\": \"40\"}, {\"costs\": {\"cash\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"cash\"]}, \"avoidable\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"avoidable\"]}, \"commitment\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"commitment\"]}, \"incremental\": {\"status\": \"unknown\", \"reasonCode\": \"COST_SCOPE_UNCONFIRMED\", \"missingFields\": [\"incremental\"]}, \"period_cost\": {\"value\": {\"amount\": \"1000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}}, \"unitCost\": {\"value\": {\"amount\": \"10\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"totalCost\": {\"value\": {\"amount\": \"1000\", \"currency\": \"USD\"}, \"status\": \"calculated\"}, \"completeness\": {\"status\": \"complete\", \"missingFields\": []}, \"humanMinutes\": \"40\", \"comparability\": {\"status\": \"assumed\", \"differences\": []}, \"totalCostScope\": \"full_tca\", \"claimEligibility\": {\"fullTca\": true, \"realizedRoi\": false, \"directCostComparison\": true}, \"constraintResults\": [], \"alternativeRevisionId\": \"3319607b-2efa-8b07-84dd-037ef915c48d\", \"knownPartialHumanMinutes\": \"40\"}], \"syntheticDependency\": true}, \"version\": 1, \"resultHash\": \"1fa2db001a61e4148ffb115621e224ccb232e093a602c3bd84b50718484cc403\", \"fingerprint\": \"55c3e34e43f35788cb2c848720e527762084aeb426632f1c0f6bb2f76395d556\", \"engineVersion\": \"enterprise-decision-1.0.0\", \"inputManifestHash\": \"d2d6b34e9b2a7bc8262675610d738cabebc9e4afd68f6130049fa521bd613a5b\"}"
+    }
+  ],
+  "signalCount": 0,
+  "proposedOwnerFiles": [
+    "src/application/enterprise/dtos/decisions.ts",
+    "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+    "src/application/enterprise/use-cases/decisions.ts",
+    "src/infrastructure/db/enterprise-observation-unit-of-work.ts"
+  ]
+}

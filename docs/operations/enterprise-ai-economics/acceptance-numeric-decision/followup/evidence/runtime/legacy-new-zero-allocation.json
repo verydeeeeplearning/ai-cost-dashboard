@@ -1,0 +1,52 @@
+{
+  "criterion": "T06",
+  "dataMode": "synthetic",
+  "sourceCost": "100",
+  "currency": "USD",
+  "legacyAmounts": [
+    "50",
+    "50"
+  ],
+  "legacyRule": {
+    "formulaId": "shared.equal_workload_allocation",
+    "inputs": [
+      {
+        "name": "total",
+        "value": "100",
+        "unit": "USD"
+      },
+      {
+        "name": "tokens:a",
+        "value": "0",
+        "unit": "tokens"
+      },
+      {
+        "name": "tokens:b",
+        "value": "0",
+        "unit": "tokens"
+      }
+    ],
+    "assumptions": [
+      {
+        "code": "ALLOCATION_BASIS",
+        "value": "equal_workloads"
+      }
+    ]
+  },
+  "modernAmounts": [
+    "0",
+    "0"
+  ],
+  "modernUnallocated": "100",
+  "expected": {
+    "legacy": [
+      "50",
+      "50"
+    ],
+    "newWeighted": [
+      "0",
+      "0"
+    ],
+    "unallocated": "100"
+  }
+}

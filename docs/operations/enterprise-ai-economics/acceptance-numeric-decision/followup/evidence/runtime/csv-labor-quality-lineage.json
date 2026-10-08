@@ -1,0 +1,591 @@
+{
+  "criterion": "EE-DATA-07",
+  "fullCriterionStatus": "PARTIAL",
+  "dataMode": "demo",
+  "syntheticDependency": true,
+  "customerObservation": false,
+  "labor": {
+    "sourceText": "sourceRecordKey,serviceId,definitionRevisionId,populationId,periodStart,periodEnd,timeZone,occurredAt,phase,roleId,economicEventId,valueStatus,quantity,unit,reasonCode\r\ncsv-labor-0,00000000-0000-4000-8000-000000001001,00000000-0000-4000-8000-000000001002,cohort-1,2026-10-01T00:00:00.000Z,2026-11-01T00:00:00.000Z,UTC,2026-10-31T00:00:00.000Z,baseline,synthetic-operator,synthetic-labor-event-0,known,160000,person_minute,\r\ncsv-labor-1,00000000-0000-4000-8000-000000001001,00000000-0000-4000-8000-000000001002,cohort-1,2026-10-01T00:00:00.000Z,2026-11-01T00:00:00.000Z,UTC,2026-10-31T00:00:00.000Z,alternative,synthetic-operator,synthetic-labor-event-1,known,60000,person_minute,\r\ncsv-labor-2,00000000-0000-4000-8000-000000001001,00000000-0000-4000-8000-000000001002,cohort-1,2026-10-01T00:00:00.000Z,2026-11-01T00:00:00.000Z,UTC,2026-10-31T00:00:00.000Z,alternative,synthetic-operator,synthetic-labor-event-2,known,42000,person_minute,\r\ncsv-labor-3,00000000-0000-4000-8000-000000001001,00000000-0000-4000-8000-000000001002,cohort-1,2026-10-01T00:00:00.000Z,2026-11-01T00:00:00.000Z,UTC,2026-10-31T00:00:00.000Z,alternative,synthetic-operator,synthetic-labor-event-3,known,48000,person_minute,\r\ncsv-labor-4,00000000-0000-4000-8000-000000001001,00000000-0000-4000-8000-000000001002,cohort-1,2026-10-01T00:00:00.000Z,2026-11-01T00:00:00.000Z,UTC,2026-10-31T00:00:00.000Z,alternative,synthetic-operator,synthetic-labor-event-4,known,4800,person_minute,",
+    "hash": "1ccbde91c4e8b97403560ff70fa64a1f6515ce56667689f4e18cd324e1aafbb4",
+    "imported": {
+      "import": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "measurementKind": "labor",
+        "sourceHash": "1ccbde91c4e8b97403560ff70fa64a1f6515ce56667689f4e18cd324e1aafbb4",
+        "mappingRevisionId": "dd7dbe4a-b170-4f24-8aa4-21d3807e429a",
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "populationId": "cohort-1",
+        "unit": "person_minute",
+        "cohort": {
+          "cohortId": "cohort-1",
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-11-01T00:00:00.000Z",
+          "expectedPopulationCount": "20000"
+        },
+        "datumBasis": "assumed",
+        "provenance": {
+          "sourceKind": "synthetic_fixture",
+          "syntheticDependency": true
+        },
+        "completeness": {
+          "kind": "complete"
+        },
+        "records": [
+          {
+            "sourceRecordKey": "csv-labor-0",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "labor",
+            "phase": "baseline",
+            "roleId": "synthetic-operator",
+            "economicEventId": "synthetic-labor-event-0",
+            "value": {
+              "status": "known",
+              "quantity": "160000",
+              "unit": "person_minute"
+            }
+          },
+          {
+            "sourceRecordKey": "csv-labor-1",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "labor",
+            "phase": "alternative",
+            "roleId": "synthetic-operator",
+            "economicEventId": "synthetic-labor-event-1",
+            "value": {
+              "status": "known",
+              "quantity": "60000",
+              "unit": "person_minute"
+            }
+          },
+          {
+            "sourceRecordKey": "csv-labor-2",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "labor",
+            "phase": "alternative",
+            "roleId": "synthetic-operator",
+            "economicEventId": "synthetic-labor-event-2",
+            "value": {
+              "status": "known",
+              "quantity": "42000",
+              "unit": "person_minute"
+            }
+          },
+          {
+            "sourceRecordKey": "csv-labor-3",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "labor",
+            "phase": "alternative",
+            "roleId": "synthetic-operator",
+            "economicEventId": "synthetic-labor-event-3",
+            "value": {
+              "status": "known",
+              "quantity": "48000",
+              "unit": "person_minute"
+            }
+          },
+          {
+            "sourceRecordKey": "csv-labor-4",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "labor",
+            "phase": "alternative",
+            "roleId": "synthetic-operator",
+            "economicEventId": "synthetic-labor-event-4",
+            "value": {
+              "status": "known",
+              "quantity": "4800",
+              "unit": "person_minute"
+            }
+          }
+        ],
+        "id": "62ccd16e-b405-4687-9e20-02a5ce0ccb3a",
+        "sourceRevisionId": "00000000-0000-4000-8000-000000002102",
+        "parserVersion": "enterprise-measurement-csv/1",
+        "capture": {
+          "mode": "stored",
+          "sourceLocation": "upload:acceptance-labor.csv",
+          "storageLocation": "measurement-import:62ccd16e-b405-4687-9e20-02a5ce0ccb3a",
+          "bodyStored": true,
+          "rawBytesHash": "1ccbde91c4e8b97403560ff70fa64a1f6515ce56667689f4e18cd324e1aafbb4",
+          "capturedAt": "2026-11-01T00:00:00.000Z",
+          "mimeType": "text/csv",
+          "encoding": "utf-8",
+          "byteLength": 1449
+        },
+        "rights": {
+          "id": "00000000-0000-4000-8000-000000002103",
+          "entityId": "00000000-0000-4000-8000-000000002104",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "811575b13a7e24ac73012c1f0672d56dffd72704ea178ec6033922be77628ba5",
+          "createdAt": "2026-10-07T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "sourceKind": "synthetic_fixture",
+          "sourceRevisionId": "00000000-0000-4000-8000-000000002102",
+          "checkedAt": "2026-10-07T00:00:00.000Z",
+          "evidenceLocation": "document:synthetic-rights-fixture",
+          "permissions": {
+            "read": "allowed",
+            "store": "allowed",
+            "process": "allowed",
+            "internal_report": "allowed",
+            "external_report": "unconfirmed",
+            "redistribute": "unconfirmed"
+          },
+          "validFrom": null,
+          "validUntil": null,
+          "attribution": null,
+          "restrictions": [
+            "시험 fixture의 조건이며 실제 외부 이용권을 뜻하지 않습니다."
+          ]
+        },
+        "state": "preview",
+        "generation": 0,
+        "validationHash": null,
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "errors": []
+      },
+      "outcomeConfirmed": false,
+      "syntheticDependency": true
+    },
+    "validated": {
+      "status": 200,
+      "headers": {},
+      "body": {
+        "importId": "62ccd16e-b405-4687-9e20-02a5ce0ccb3a",
+        "generation": 1,
+        "validationHash": "4b68b86e96be6608d54967acf71ef1302c100561da80ce0f0dbce2ec026ec8b5"
+      }
+    },
+    "confirmed": {
+      "revision": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "372f903c-936a-42e0-99b0-4d576494f3c9",
+        "entityId": "93676439-e022-4cd6-bca0-889549c5986f",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "89eacc78323ff7afb2e2ce6700cf2549225d404293d1da67762cd2cbc18c3bc0",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "sourceImportId": "62ccd16e-b405-4687-9e20-02a5ce0ccb3a",
+        "sourceHash": "1ccbde91c4e8b97403560ff70fa64a1f6515ce56667689f4e18cd324e1aafbb4",
+        "mappingRevisionId": "dd7dbe4a-b170-4f24-8aa4-21d3807e429a",
+        "measurementKind": "labor",
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "populationId": "cohort-1",
+        "unit": "person_minute",
+        "cohort": {
+          "cohortId": "cohort-1",
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-11-01T00:00:00.000Z",
+          "expectedPopulationCount": "20000"
+        },
+        "datumBasis": "assumed",
+        "provenance": {
+          "sourceKind": "synthetic_fixture",
+          "syntheticDependency": true
+        },
+        "supersedesRevisionId": null,
+        "completeness": {
+          "kind": "complete"
+        },
+        "records": [
+          {
+            "sourceRecordKey": "csv-labor-0",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "labor",
+            "phase": "baseline",
+            "roleId": "synthetic-operator",
+            "economicEventId": "synthetic-labor-event-0",
+            "value": {
+              "status": "known",
+              "quantity": "160000",
+              "unit": "person_minute"
+            }
+          },
+          {
+            "sourceRecordKey": "csv-labor-1",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "labor",
+            "phase": "alternative",
+            "roleId": "synthetic-operator",
+            "economicEventId": "synthetic-labor-event-1",
+            "value": {
+              "status": "known",
+              "quantity": "60000",
+              "unit": "person_minute"
+            }
+          },
+          {
+            "sourceRecordKey": "csv-labor-2",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "labor",
+            "phase": "alternative",
+            "roleId": "synthetic-operator",
+            "economicEventId": "synthetic-labor-event-2",
+            "value": {
+              "status": "known",
+              "quantity": "42000",
+              "unit": "person_minute"
+            }
+          },
+          {
+            "sourceRecordKey": "csv-labor-3",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "labor",
+            "phase": "alternative",
+            "roleId": "synthetic-operator",
+            "economicEventId": "synthetic-labor-event-3",
+            "value": {
+              "status": "known",
+              "quantity": "48000",
+              "unit": "person_minute"
+            }
+          },
+          {
+            "sourceRecordKey": "csv-labor-4",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "labor",
+            "phase": "alternative",
+            "roleId": "synthetic-operator",
+            "economicEventId": "synthetic-labor-event-4",
+            "value": {
+              "status": "known",
+              "quantity": "4800",
+              "unit": "person_minute"
+            }
+          }
+        ]
+      },
+      "generation": 1,
+      "syntheticDependency": true
+    }
+  },
+  "quality": {
+    "sourceText": "sourceRecordKey,serviceId,definitionRevisionId,populationId,periodStart,periodEnd,timeZone,occurredAt,evaluationStage,populationCount,eligibleCount,missingCount,qualityPassedCount,sloPassedCount,jointPassedCount,jointBasis,sampleMethod\r\ncsv-quality,00000000-0000-4000-8000-000000001001,00000000-0000-4000-8000-000000001002,cohort-1,2026-10-01T00:00:00.000Z,2026-11-01T00:00:00.000Z,UTC,2026-10-31T00:00:00.000Z,joint_quality_slo,20000,20000,0,14000,19000,,marginal_only,full_population",
+    "hash": "cfefd0b9d7555d560b5b3fb4a4ab2ee8ba92e67cb3b29286eaf27626c9953b31",
+    "imported": {
+      "import": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "measurementKind": "quality",
+        "sourceHash": "cfefd0b9d7555d560b5b3fb4a4ab2ee8ba92e67cb3b29286eaf27626c9953b31",
+        "mappingRevisionId": "f7b92be7-20ef-4009-84b5-7ae41ff41103",
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "populationId": "cohort-1",
+        "unit": "item",
+        "cohort": {
+          "cohortId": "cohort-1",
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-11-01T00:00:00.000Z",
+          "expectedPopulationCount": "20000"
+        },
+        "datumBasis": "assumed",
+        "provenance": {
+          "sourceKind": "synthetic_fixture",
+          "syntheticDependency": true
+        },
+        "completeness": {
+          "kind": "complete"
+        },
+        "records": [
+          {
+            "sourceRecordKey": "csv-quality",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "quality",
+            "evaluationStage": "joint_quality_slo",
+            "populationCount": "20000",
+            "eligibleCount": "20000",
+            "missingCount": "0",
+            "qualityPassedCount": "14000",
+            "sloPassedCount": "19000",
+            "jointPassedCount": null,
+            "jointBasis": "marginal_only",
+            "sampleMethod": "full_population"
+          }
+        ],
+        "id": "aa88487a-fae2-4174-a62e-aeafeb0bbcff",
+        "sourceRevisionId": "00000000-0000-4000-8000-000000002102",
+        "parserVersion": "enterprise-measurement-csv/1",
+        "capture": {
+          "mode": "stored",
+          "sourceLocation": "upload:acceptance-quality.csv",
+          "storageLocation": "measurement-import:aa88487a-fae2-4174-a62e-aeafeb0bbcff",
+          "bodyStored": true,
+          "rawBytesHash": "cfefd0b9d7555d560b5b3fb4a4ab2ee8ba92e67cb3b29286eaf27626c9953b31",
+          "capturedAt": "2026-11-01T00:00:00.000Z",
+          "mimeType": "text/csv",
+          "encoding": "utf-8",
+          "byteLength": 485
+        },
+        "rights": {
+          "id": "00000000-0000-4000-8000-000000002103",
+          "entityId": "00000000-0000-4000-8000-000000002104",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "811575b13a7e24ac73012c1f0672d56dffd72704ea178ec6033922be77628ba5",
+          "createdAt": "2026-10-07T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "sourceKind": "synthetic_fixture",
+          "sourceRevisionId": "00000000-0000-4000-8000-000000002102",
+          "checkedAt": "2026-10-07T00:00:00.000Z",
+          "evidenceLocation": "document:synthetic-rights-fixture",
+          "permissions": {
+            "read": "allowed",
+            "store": "allowed",
+            "process": "allowed",
+            "internal_report": "allowed",
+            "external_report": "unconfirmed",
+            "redistribute": "unconfirmed"
+          },
+          "validFrom": null,
+          "validUntil": null,
+          "attribution": null,
+          "restrictions": [
+            "시험 fixture의 조건이며 실제 외부 이용권을 뜻하지 않습니다."
+          ]
+        },
+        "state": "preview",
+        "generation": 0,
+        "validationHash": null,
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "errors": []
+      },
+      "outcomeConfirmed": false,
+      "syntheticDependency": true
+    },
+    "validated": {
+      "status": 200,
+      "headers": {},
+      "body": {
+        "importId": "aa88487a-fae2-4174-a62e-aeafeb0bbcff",
+        "generation": 1,
+        "validationHash": "ee1c6233a5b11ba3ab3e04d4107fda99c40f219a3e21d96ad4e76a3a93635b59"
+      }
+    },
+    "confirmed": {
+      "revision": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "5a8d0eb3-d26e-4272-8fc5-5a31129490f2",
+        "entityId": "39d2635c-ba6a-4b6f-b2f1-4e9e1aae9065",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "1503f4104c2d95d7f2a3c96c46eafc912f54f8fa603b0aa6ab648be8bd717541",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "sourceImportId": "aa88487a-fae2-4174-a62e-aeafeb0bbcff",
+        "sourceHash": "cfefd0b9d7555d560b5b3fb4a4ab2ee8ba92e67cb3b29286eaf27626c9953b31",
+        "mappingRevisionId": "f7b92be7-20ef-4009-84b5-7ae41ff41103",
+        "measurementKind": "quality",
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "populationId": "cohort-1",
+        "unit": "item",
+        "cohort": {
+          "cohortId": "cohort-1",
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-11-01T00:00:00.000Z",
+          "expectedPopulationCount": "20000"
+        },
+        "datumBasis": "assumed",
+        "provenance": {
+          "sourceKind": "synthetic_fixture",
+          "syntheticDependency": true
+        },
+        "supersedesRevisionId": null,
+        "completeness": {
+          "kind": "complete"
+        },
+        "records": [
+          {
+            "sourceRecordKey": "csv-quality",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+            "populationId": "cohort-1",
+            "period": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "occurredAt": "2026-10-31T00:00:00.000Z",
+            "kind": "quality",
+            "evaluationStage": "joint_quality_slo",
+            "populationCount": "20000",
+            "eligibleCount": "20000",
+            "missingCount": "0",
+            "qualityPassedCount": "14000",
+            "sloPassedCount": "19000",
+            "jointPassedCount": null,
+            "jointBasis": "marginal_only",
+            "sampleMethod": "full_population"
+          }
+        ]
+      },
+      "generation": 1,
+      "syntheticDependency": true
+    }
+  },
+  "expected": {
+    "baselineMinutes": "160000",
+    "alternativeMinutes": "154800",
+    "deltaMinutes": "5200",
+    "joint": "unknown"
+  },
+  "actual": {
+    "baselineMinutes": "160000",
+    "alternativeMinutes": "154800",
+    "change": {
+      "saved": "5200",
+      "unit": "person_minute",
+      "estimatedValue": null,
+      "cashSaving": null,
+      "basis": "estimated"
+    },
+    "joint": {
+      "status": "unknown",
+      "reasonCode": "JOINT_NOT_OBSERVED"
+    }
+  },
+  "raw": [
+    {
+      "id": "372f903c-936a-42e0-99b0-4d576494f3c9",
+      "source_hash": "1ccbde91c4e8b97403560ff70fa64a1f6515ce56667689f4e18cd324e1aafbb4",
+      "payload_hash": "89eacc78323ff7afb2e2ce6700cf2549225d404293d1da67762cd2cbc18c3bc0",
+      "payload": "{\"id\": \"372f903c-936a-42e0-99b0-4d576494f3c9\", \"unit\": \"person_minute\", \"cohort\": {\"basis\": \"cohort_complete\", \"closed\": true, \"cohortId\": \"cohort-1\", \"observedUntil\": \"2026-11-01T00:00:00.000Z\", \"expectedPopulationCount\": \"20000\"}, \"period\": {\"end\": \"2026-11-01T00:00:00.000Z\", \"start\": \"2026-10-01T00:00:00.000Z\", \"timeZone\": \"UTC\"}, \"records\": [{\"kind\": \"labor\", \"phase\": \"baseline\", \"value\": {\"unit\": \"person_minute\", \"status\": \"known\", \"quantity\": \"160000\"}, \"period\": {\"end\": \"2026-11-01T00:00:00.000Z\", \"start\": \"2026-10-01T00:00:00.000Z\", \"timeZone\": \"UTC\"}, \"roleId\": \"synthetic-operator\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"occurredAt\": \"2026-10-31T00:00:00.000Z\", \"populationId\": \"cohort-1\", \"economicEventId\": \"synthetic-labor-event-0\", \"sourceRecordKey\": \"csv-labor-0\", \"definitionRevisionId\": \"00000000-0000-4000-8000-000000001002\"}, {\"kind\": \"labor\", \"phase\": \"alternative\", \"value\": {\"unit\": \"person_minute\", \"status\": \"known\", \"quantity\": \"60000\"}, \"period\": {\"end\": \"2026-11-01T00:00:00.000Z\", \"start\": \"2026-10-01T00:00:00.000Z\", \"timeZone\": \"UTC\"}, \"roleId\": \"synthetic-operator\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"occurredAt\": \"2026-10-31T00:00:00.000Z\", \"populationId\": \"cohort-1\", \"economicEventId\": \"synthetic-labor-event-1\", \"sourceRecordKey\": \"csv-labor-1\", \"definitionRevisionId\": \"00000000-0000-4000-8000-000000001002\"}, {\"kind\": \"labor\", \"phase\": \"alternative\", \"value\": {\"unit\": \"person_minute\", \"status\": \"known\", \"quantity\": \"42000\"}, \"period\": {\"end\": \"2026-11-01T00:00:00.000Z\", \"start\": \"2026-10-01T00:00:00.000Z\", \"timeZone\": \"UTC\"}, \"roleId\": \"synthetic-operator\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"occurredAt\": \"2026-10-31T00:00:00.000Z\", \"populationId\": \"cohort-1\", \"economicEventId\": \"synthetic-labor-event-2\", \"sourceRecordKey\": \"csv-labor-2\", \"definitionRevisionId\": \"00000000-0000-4000-8000-000000001002\"}, {\"kind\": \"labor\", \"phase\": \"alternative\", \"value\": {\"unit\": \"person_minute\", \"status\": \"known\", \"quantity\": \"48000\"}, \"period\": {\"end\": \"2026-11-01T00:00:00.000Z\", \"start\": \"2026-10-01T00:00:00.000Z\", \"timeZone\": \"UTC\"}, \"roleId\": \"synthetic-operator\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"occurredAt\": \"2026-10-31T00:00:00.000Z\", \"populationId\": \"cohort-1\", \"economicEventId\": \"synthetic-labor-event-3\", \"sourceRecordKey\": \"csv-labor-3\", \"definitionRevisionId\": \"00000000-0000-4000-8000-000000001002\"}, {\"kind\": \"labor\", \"phase\": \"alternative\", \"value\": {\"unit\": \"person_minute\", \"status\": \"known\", \"quantity\": \"4800\"}, \"period\": {\"end\": \"2026-11-01T00:00:00.000Z\", \"start\": \"2026-10-01T00:00:00.000Z\", \"timeZone\": \"UTC\"}, \"roleId\": \"synthetic-operator\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"occurredAt\": \"2026-10-31T00:00:00.000Z\", \"populationId\": \"cohort-1\", \"economicEventId\": \"synthetic-labor-event-4\", \"sourceRecordKey\": \"csv-labor-4\", \"definitionRevisionId\": \"00000000-0000-4000-8000-000000001002\"}], \"dataMode\": \"demo\", \"entityId\": \"93676439-e022-4cd6-bca0-889549c5986f\", \"createdAt\": \"2026-11-01T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"datumBasis\": \"assumed\", \"provenance\": {\"sourceKind\": \"synthetic_fixture\", \"syntheticDependency\": true}, \"revisionNo\": 1, \"sourceHash\": \"1ccbde91c4e8b97403560ff70fa64a1f6515ce56667689f4e18cd324e1aafbb4\", \"payloadHash\": \"89eacc78323ff7afb2e2ce6700cf2549225d404293d1da67762cd2cbc18c3bc0\", \"completeness\": {\"kind\": \"complete\"}, \"populationId\": \"cohort-1\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"sourceImportId\": \"62ccd16e-b405-4687-9e20-02a5ce0ccb3a\", \"measurementKind\": \"labor\", \"parentRevisionId\": null, \"mappingRevisionId\": \"dd7dbe4a-b170-4f24-8aa4-21d3807e429a\", \"definitionRevisionId\": \"00000000-0000-4000-8000-000000001002\", \"supersedesRevisionId\": null}"
+    },
+    {
+      "id": "5a8d0eb3-d26e-4272-8fc5-5a31129490f2",
+      "source_hash": "cfefd0b9d7555d560b5b3fb4a4ab2ee8ba92e67cb3b29286eaf27626c9953b31",
+      "payload_hash": "1503f4104c2d95d7f2a3c96c46eafc912f54f8fa603b0aa6ab648be8bd717541",
+      "payload": "{\"id\": \"5a8d0eb3-d26e-4272-8fc5-5a31129490f2\", \"unit\": \"item\", \"cohort\": {\"basis\": \"cohort_complete\", \"closed\": true, \"cohortId\": \"cohort-1\", \"observedUntil\": \"2026-11-01T00:00:00.000Z\", \"expectedPopulationCount\": \"20000\"}, \"period\": {\"end\": \"2026-11-01T00:00:00.000Z\", \"start\": \"2026-10-01T00:00:00.000Z\", \"timeZone\": \"UTC\"}, \"records\": [{\"kind\": \"quality\", \"period\": {\"end\": \"2026-11-01T00:00:00.000Z\", \"start\": \"2026-10-01T00:00:00.000Z\", \"timeZone\": \"UTC\"}, \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"jointBasis\": \"marginal_only\", \"occurredAt\": \"2026-10-31T00:00:00.000Z\", \"missingCount\": \"0\", \"populationId\": \"cohort-1\", \"sampleMethod\": \"full_population\", \"eligibleCount\": \"20000\", \"sloPassedCount\": \"19000\", \"evaluationStage\": \"joint_quality_slo\", \"populationCount\": \"20000\", \"sourceRecordKey\": \"csv-quality\", \"jointPassedCount\": null, \"qualityPassedCount\": \"14000\", \"definitionRevisionId\": \"00000000-0000-4000-8000-000000001002\"}], \"dataMode\": \"demo\", \"entityId\": \"39d2635c-ba6a-4b6f-b2f1-4e9e1aae9065\", \"createdAt\": \"2026-11-01T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"serviceId\": \"00000000-0000-4000-8000-000000001001\", \"datumBasis\": \"assumed\", \"provenance\": {\"sourceKind\": \"synthetic_fixture\", \"syntheticDependency\": true}, \"revisionNo\": 1, \"sourceHash\": \"cfefd0b9d7555d560b5b3fb4a4ab2ee8ba92e67cb3b29286eaf27626c9953b31\", \"payloadHash\": \"1503f4104c2d95d7f2a3c96c46eafc912f54f8fa603b0aa6ab648be8bd717541\", \"completeness\": {\"kind\": \"complete\"}, \"populationId\": \"cohort-1\", \"schemaVersion\": 1, \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"sourceImportId\": \"aa88487a-fae2-4174-a62e-aeafeb0bbcff\", \"measurementKind\": \"quality\", \"parentRevisionId\": null, \"mappingRevisionId\": \"f7b92be7-20ef-4009-84b5-7ae41ff41103\", \"definitionRevisionId\": \"00000000-0000-4000-8000-000000001002\", \"supersedesRevisionId\": null}"
+    }
+  ],
+  "limitations": [
+    "contract/effect CSV import from section7 not exercised as one coupled dataset",
+    "no inferred quality*SLO joint",
+    "no realized value created"
+  ]
+}

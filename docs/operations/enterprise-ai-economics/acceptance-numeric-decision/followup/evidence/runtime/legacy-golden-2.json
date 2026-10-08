@@ -1,0 +1,1341 @@
+{
+  "criterion": "T01",
+  "name": "원화 표시와 기간별 예산",
+  "source": "existing engine-1.2.0 decision-free golden",
+  "dataMode": "bundled_public_reference_plus_synthetic_scenario",
+  "expectedHash": "52caabd7aeb03d574098639de1cab9975d9c3a6dc4b8a7aa8f0efd32d12f3e3e",
+  "actualHash": "52caabd7aeb03d574098639de1cab9975d9c3a6dc4b8a7aa8f0efd32d12f3e3e",
+  "engineVersion": "1.3.0",
+  "canonicalDocument": {
+    "format": "ai-cost-dashboard/result",
+    "version": 1,
+    "record": {
+      "runId": "",
+      "inputHash": "",
+      "engineVersion": "",
+      "releaseId": "2026-06-workbook",
+      "releaseTitle": "워크북 가격 기준 2026년 6월",
+      "priceAsOf": "2026-06",
+      "verification": "unverified"
+    },
+    "currency": {
+      "calculation": "USD",
+      "display": "KRW",
+      "exchangeRate": {
+        "value": "1355.05",
+        "unit": "KRW/USD",
+        "userInput": false,
+        "reference": {
+          "value": "1355.05",
+          "asOf": "2026-09-25",
+          "sourceRef": "https://api.frankfurter.dev/v1/2026-09-25?base=USD&symbols=KRW"
+        }
+      }
+    },
+    "workloadSet": {
+      "id": "enterprise",
+      "name": "전사 도입 계획"
+    },
+    "periods": [
+      {
+        "periodId": "Y1",
+        "label": "1년차",
+        "months": "12",
+        "employees": "6000"
+      },
+      {
+        "periodId": "Y2",
+        "label": "2년차",
+        "months": "12",
+        "employees": "30000"
+      },
+      {
+        "periodId": "Y3",
+        "label": "3년차",
+        "months": "12",
+        "employees": "90000"
+      }
+    ],
+    "workloads": [
+      {
+        "workloadId": "productivity",
+        "name": "생산성·운영",
+        "optionId": "open-api-basic",
+        "optionName": "Open API · Basic",
+        "baselineOptionId": "closed-api-basic",
+        "baselineOptionName": "Closed API · Basic",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "cost": {
+              "status": "calculated",
+              "amount": "6044260.1472",
+              "currency": "KRW",
+              "original": {
+                "amount": "4460.544",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          },
+          {
+            "periodId": "Y2",
+            "cost": {
+              "status": "calculated",
+              "amount": "30221300.736",
+              "currency": "KRW",
+              "original": {
+                "amount": "22302.72",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          },
+          {
+            "periodId": "Y3",
+            "cost": {
+              "status": "calculated",
+              "amount": "90663902.208",
+              "currency": "KRW",
+              "original": {
+                "amount": "66908.16",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "126929463.0912",
+          "currency": "KRW",
+          "original": {
+            "amount": "93671.424",
+            "currency": "USD"
+          },
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      },
+      {
+        "workloadId": "data-analysis",
+        "name": "데이터 분석",
+        "optionId": "open-api-balanced",
+        "optionName": "Open API · Balanced",
+        "baselineOptionId": "closed-api-balanced",
+        "baselineOptionName": "Closed API · Balanced",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "cost": {
+              "status": "calculated",
+              "amount": "14874546.456",
+              "currency": "KRW",
+              "original": {
+                "amount": "10977.12",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          },
+          {
+            "periodId": "Y2",
+            "cost": {
+              "status": "calculated",
+              "amount": "74372732.28",
+              "currency": "KRW",
+              "original": {
+                "amount": "54885.6",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          },
+          {
+            "periodId": "Y3",
+            "cost": {
+              "status": "calculated",
+              "amount": "223118196.84",
+              "currency": "KRW",
+              "original": {
+                "amount": "164656.8",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "312365475.576",
+          "currency": "KRW",
+          "original": {
+            "amount": "230519.52",
+            "currency": "USD"
+          },
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      },
+      {
+        "workloadId": "research",
+        "name": "리서치·의사결정",
+        "optionId": "neocloud-a100",
+        "optionName": "NeoCloud GPU · A100",
+        "baselineOptionId": "closed-api-balanced",
+        "baselineOptionName": "Closed API · Balanced",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "cost": {
+              "status": "calculated",
+              "amount": "45581713.92",
+              "currency": "KRW",
+              "original": {
+                "amount": "33638.4",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          },
+          {
+            "periodId": "Y2",
+            "cost": {
+              "status": "calculated",
+              "amount": "227908569.6",
+              "currency": "KRW",
+              "original": {
+                "amount": "168192",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          },
+          {
+            "periodId": "Y3",
+            "cost": {
+              "status": "calculated",
+              "amount": "653337899.52",
+              "currency": "KRW",
+              "original": {
+                "amount": "482150.4",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "926828183.04",
+          "currency": "KRW",
+          "original": {
+            "amount": "683980.8",
+            "currency": "USD"
+          },
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      },
+      {
+        "workloadId": "agentic",
+        "name": "에이전트 자동화",
+        "optionId": "open-api-flagship",
+        "optionName": "Open API · Flagship",
+        "baselineOptionId": "closed-api-flagship",
+        "baselineOptionName": "Closed API · Flagship",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "cost": {
+              "status": "calculated",
+              "amount": "32195988",
+              "currency": "KRW",
+              "original": {
+                "amount": "23760",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          },
+          {
+            "periodId": "Y2",
+            "cost": {
+              "status": "calculated",
+              "amount": "241469910",
+              "currency": "KRW",
+              "original": {
+                "amount": "178200",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          },
+          {
+            "periodId": "Y3",
+            "cost": {
+              "status": "calculated",
+              "amount": "724409730",
+              "currency": "KRW",
+              "original": {
+                "amount": "534600",
+                "currency": "USD"
+              },
+              "reasonCode": null,
+              "missingFields": [],
+              "knownPartial": null
+            }
+          }
+        ],
+        "cumulative": {
+          "status": "calculated",
+          "amount": "998075628",
+          "currency": "KRW",
+          "original": {
+            "amount": "736560",
+            "currency": "USD"
+          },
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        }
+      }
+    ],
+    "selected": {
+      "periods": [
+        {
+          "periodId": "Y1",
+          "total": {
+            "status": "calculated",
+            "amount": "98696508.5232",
+            "currency": "KRW",
+            "original": {
+              "amount": "72836.064",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "cumulative": {
+            "status": "calculated",
+            "amount": "98696508.5232",
+            "currency": "KRW",
+            "original": {
+              "amount": "72836.064",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "periodId": "Y2",
+          "total": {
+            "status": "calculated",
+            "amount": "573972512.616",
+            "currency": "KRW",
+            "original": {
+              "amount": "423580.32",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "cumulative": {
+            "status": "calculated",
+            "amount": "672669021.1392",
+            "currency": "KRW",
+            "original": {
+              "amount": "496416.384",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "periodId": "Y3",
+          "total": {
+            "status": "calculated",
+            "amount": "1691529728.568",
+            "currency": "KRW",
+            "original": {
+              "amount": "1248315.36",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "cumulative": {
+            "status": "calculated",
+            "amount": "2364198749.7072",
+            "currency": "KRW",
+            "original": {
+              "amount": "1744731.744",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        }
+      ],
+      "options": [
+        {
+          "optionId": "open-api-basic",
+          "name": "Open API · Basic",
+          "workloadIds": [
+            "productivity"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "126929463.0912",
+            "currency": "KRW",
+            "original": {
+              "amount": "93671.424",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "optionId": "open-api-balanced",
+          "name": "Open API · Balanced",
+          "workloadIds": [
+            "data-analysis"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "312365475.576",
+            "currency": "KRW",
+            "original": {
+              "amount": "230519.52",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "optionId": "open-api-flagship",
+          "name": "Open API · Flagship",
+          "workloadIds": [
+            "agentic"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "998075628",
+            "currency": "KRW",
+            "original": {
+              "amount": "736560",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "optionId": "neocloud-a100",
+          "name": "NeoCloud GPU · A100",
+          "workloadIds": [
+            "research"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "926828183.04",
+            "currency": "KRW",
+            "original": {
+              "amount": "683980.8",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        }
+      ],
+      "cumulative": {
+        "status": "calculated",
+        "amount": "2364198749.7072",
+        "currency": "KRW",
+        "original": {
+          "amount": "1744731.744",
+          "currency": "USD"
+        },
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      }
+    },
+    "baseline": {
+      "periods": [
+        {
+          "periodId": "Y1",
+          "total": {
+            "status": "calculated",
+            "amount": "847054980.288",
+            "currency": "KRW",
+            "original": {
+              "amount": "625109.76",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "cumulative": {
+            "status": "calculated",
+            "amount": "847054980.288",
+            "currency": "KRW",
+            "original": {
+              "amount": "625109.76",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "periodId": "Y2",
+          "total": {
+            "status": "calculated",
+            "amount": "4492842805.44",
+            "currency": "KRW",
+            "original": {
+              "amount": "3315628.8",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "cumulative": {
+            "status": "calculated",
+            "amount": "5339897785.728",
+            "currency": "KRW",
+            "original": {
+              "amount": "3940738.56",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "periodId": "Y3",
+          "total": {
+            "status": "calculated",
+            "amount": "13478528416.32",
+            "currency": "KRW",
+            "original": {
+              "amount": "9946886.4",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "cumulative": {
+            "status": "calculated",
+            "amount": "18818426202.048",
+            "currency": "KRW",
+            "original": {
+              "amount": "13887624.96",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        }
+      ],
+      "options": [
+        {
+          "optionId": "closed-api-basic",
+          "name": "Closed API · Basic",
+          "workloadIds": [
+            "productivity"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "2697251090.688",
+            "currency": "KRW",
+            "original": {
+              "amount": "1990517.76",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "optionId": "closed-api-balanced",
+          "name": "Closed API · Balanced",
+          "workloadIds": [
+            "data-analysis",
+            "research"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "12927333101.76",
+            "currency": "KRW",
+            "original": {
+              "amount": "9540115.2",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "optionId": "closed-api-flagship",
+          "name": "Closed API · Flagship",
+          "workloadIds": [
+            "agentic"
+          ],
+          "cumulative": {
+            "status": "calculated",
+            "amount": "3193842009.6",
+            "currency": "KRW",
+            "original": {
+              "amount": "2356992",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        }
+      ],
+      "cumulative": {
+        "status": "calculated",
+        "amount": "18818426202.048",
+        "currency": "KRW",
+        "original": {
+          "amount": "13887624.96",
+          "currency": "USD"
+        },
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      }
+    },
+    "comparison": {
+      "difference": {
+        "status": "calculated",
+        "amount": "-16454227452.3408",
+        "currency": "KRW",
+        "original": {
+          "amount": "-12142893.216",
+          "currency": "USD"
+        },
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      },
+      "changeRate": {
+        "status": "calculated",
+        "value": "-0.874367881547",
+        "reasonCode": null
+      },
+      "comparable": true,
+      "issues": []
+    },
+    "unitCosts": {
+      "costPerUserPerMonth": {
+        "status": "calculated",
+        "amount": "1563.623511710961",
+        "currency": "KRW",
+        "original": {
+          "amount": "1.153923111111",
+          "currency": "USD"
+        },
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      },
+      "costPerRequest": {
+        "status": "calculated",
+        "amount": "5.019032059821",
+        "currency": "KRW",
+        "original": {
+          "amount": "0.003703946024",
+          "currency": "USD"
+        },
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      },
+      "periods": [
+        {
+          "periodId": "Y1",
+          "costPerUserPerMonth": {
+            "status": "calculated",
+            "amount": "1370.7848406",
+            "currency": "KRW",
+            "original": {
+              "amount": "1.011612",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "costPerRequest": {
+            "status": "calculated",
+            "amount": "4.407158144216",
+            "currency": "KRW",
+            "original": {
+              "amount": "0.003252395221",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "periodId": "Y2",
+          "costPerUserPerMonth": {
+            "status": "calculated",
+            "amount": "1594.3680906",
+            "currency": "KRW",
+            "original": {
+              "amount": "1.176612",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "costPerRequest": {
+            "status": "calculated",
+            "amount": "5.117305242594",
+            "currency": "KRW",
+            "original": {
+              "amount": "0.003776469682",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        },
+        {
+          "periodId": "Y3",
+          "costPerUserPerMonth": {
+            "status": "calculated",
+            "amount": "1566.231230156158",
+            "currency": "KRW",
+            "original": {
+              "amount": "1.155847555556",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "costPerRequest": {
+            "status": "calculated",
+            "amount": "5.026996797102",
+            "currency": "KRW",
+            "original": {
+              "amount": "0.003709823842",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          }
+        }
+      ]
+    },
+    "budget": {
+      "mode": "periods",
+      "budget": {
+        "amount": "1151792500",
+        "currency": "KRW",
+        "original": {
+          "amount": "850000",
+          "currency": "USD"
+        }
+      },
+      "forecast": {
+        "status": "calculated",
+        "amount": "2364198749.7072",
+        "currency": "KRW",
+        "original": {
+          "amount": "1744731.744",
+          "currency": "USD"
+        },
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      },
+      "variance": {
+        "status": "calculated",
+        "amount": "1212406249.7072",
+        "currency": "KRW",
+        "original": {
+          "amount": "894731.744",
+          "currency": "USD"
+        },
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      },
+      "varianceRate": {
+        "status": "calculated",
+        "value": "1.052625581176",
+        "reasonCode": null
+      },
+      "periods": [
+        {
+          "periodId": "Y1",
+          "budget": {
+            "amount": "135505000",
+            "currency": "KRW",
+            "original": {
+              "amount": "100000",
+              "currency": "USD"
+            }
+          },
+          "forecast": {
+            "status": "calculated",
+            "amount": "98696508.5232",
+            "currency": "KRW",
+            "original": {
+              "amount": "72836.064",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "variance": {
+            "status": "calculated",
+            "amount": "-36808491.4768",
+            "currency": "KRW",
+            "original": {
+              "amount": "-27163.936",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "varianceRate": {
+            "status": "calculated",
+            "value": "-0.27163936",
+            "reasonCode": null
+          }
+        },
+        {
+          "periodId": "Y2",
+          "budget": {
+            "amount": "338762500",
+            "currency": "KRW",
+            "original": {
+              "amount": "250000",
+              "currency": "USD"
+            }
+          },
+          "forecast": {
+            "status": "calculated",
+            "amount": "573972512.616",
+            "currency": "KRW",
+            "original": {
+              "amount": "423580.32",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "variance": {
+            "status": "calculated",
+            "amount": "235210012.616",
+            "currency": "KRW",
+            "original": {
+              "amount": "173580.32",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "varianceRate": {
+            "status": "calculated",
+            "value": "0.69432128",
+            "reasonCode": null
+          }
+        },
+        {
+          "periodId": "Y3",
+          "budget": {
+            "amount": "677525000",
+            "currency": "KRW",
+            "original": {
+              "amount": "500000",
+              "currency": "USD"
+            }
+          },
+          "forecast": {
+            "status": "calculated",
+            "amount": "1691529728.568",
+            "currency": "KRW",
+            "original": {
+              "amount": "1248315.36",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "variance": {
+            "status": "calculated",
+            "amount": "1014004728.568",
+            "currency": "KRW",
+            "original": {
+              "amount": "748315.36",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "varianceRate": {
+            "status": "calculated",
+            "value": "1.49663072",
+            "reasonCode": null
+          }
+        }
+      ]
+    },
+    "assumptions": [
+      {
+        "assumptionId": "agentic-tokens",
+        "label": "에이전트 업무의 요청당 토큰",
+        "note": "요청당 토큰이 Calculation - AI Tokenomics Sum 시트(F9)는 100,000이고 Calculation - AI Source Model 시트(F13)는 1,000,000으로 10배 다르다.",
+        "sourceRef": "Calculation - AI Source Model!D13:E13",
+        "low": {
+          "total": {
+            "status": "calculated",
+            "amount": "2364198749.7072",
+            "currency": "KRW",
+            "original": {
+              "amount": "1744731.744",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "base": {
+          "total": {
+            "status": "calculated",
+            "amount": "2364198749.7072",
+            "currency": "KRW",
+            "original": {
+              "amount": "1744731.744",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "high": {
+          "total": {
+            "status": "calculated",
+            "amount": "11346879401.7072",
+            "currency": "KRW",
+            "original": {
+              "amount": "8373771.744",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "swing": {
+          "status": "calculated",
+          "amount": "8982680652",
+          "currency": "KRW",
+          "original": {
+            "amount": "6629040",
+            "currency": "USD"
+          },
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        },
+        "changesDecision": false
+      },
+      {
+        "assumptionId": "employee-growth",
+        "label": "직원 수",
+        "note": "직원 수는 3년 동안 6,000명에서 90,000명으로 15배 증가하는 가정이다. 절반과 1.5배를 확인한다.",
+        "sourceRef": "Tokenomics Summary!C6:C8",
+        "low": {
+          "total": {
+            "status": "calculated",
+            "amount": "1204890231.8136",
+            "currency": "KRW",
+            "original": {
+              "amount": "889185.072",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "base": {
+          "total": {
+            "status": "calculated",
+            "amount": "2364198749.7072",
+            "currency": "KRW",
+            "original": {
+              "amount": "1744731.744",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "high": {
+          "total": {
+            "status": "calculated",
+            "amount": "3553895076.8808",
+            "currency": "KRW",
+            "original": {
+              "amount": "2622704.016",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "swing": {
+          "status": "calculated",
+          "amount": "2349004845.0672",
+          "currency": "KRW",
+          "original": {
+            "amount": "1733518.944",
+            "currency": "USD"
+          },
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        },
+        "changesDecision": false
+      },
+      {
+        "assumptionId": "gpu-throughput",
+        "label": "GPU당 월 처리량",
+        "note": "워크북 가정 2.0B(A100, 가동률 75%)는 측정 근거가 없다. 절반과 두 배를 확인한다.",
+        "sourceRef": "Infra TCO!AD49",
+        "low": {
+          "total": {
+            "status": "calculated",
+            "amount": "3275833028.1072",
+            "currency": "KRW",
+            "original": {
+              "amount": "2417499.744",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "base": {
+          "total": {
+            "status": "calculated",
+            "amount": "2364198749.7072",
+            "currency": "KRW",
+            "original": {
+              "amount": "1744731.744",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "high": {
+          "total": {
+            "status": "calculated",
+            "amount": "1923575515.1472",
+            "currency": "KRW",
+            "original": {
+              "amount": "1419560.544",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "swing": {
+          "status": "calculated",
+          "amount": "1352257512.96",
+          "currency": "KRW",
+          "original": {
+            "amount": "997939.2",
+            "currency": "USD"
+          },
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        },
+        "changesDecision": false
+      },
+      {
+        "assumptionId": "participation",
+        "label": "업무별 참여율",
+        "note": "참여율은 근거가 없는 워크북 가정이다. 20% 낮거나 높은 경우를 확인하며, 참여율은 100%를 넘지 않는다.",
+        "sourceRef": "Calculation - AI Tokenomics Sum!H47:H66",
+        "low": {
+          "total": {
+            "status": "calculated",
+            "amount": "1909591685.33376",
+            "currency": "KRW",
+            "original": {
+              "amount": "1409240.7552",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "base": {
+          "total": {
+            "status": "calculated",
+            "amount": "2364198749.7072",
+            "currency": "KRW",
+            "original": {
+              "amount": "1744731.744",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "high": {
+          "total": {
+            "status": "calculated",
+            "amount": "2849193623.36064",
+            "currency": "KRW",
+            "original": {
+              "amount": "2102648.3328",
+              "currency": "USD"
+            },
+            "reasonCode": null,
+            "missingFields": [],
+            "knownPartial": null
+          },
+          "preferred": "selection"
+        },
+        "swing": {
+          "status": "calculated",
+          "amount": "939601938.02688",
+          "currency": "KRW",
+          "original": {
+            "amount": "693407.5776",
+            "currency": "USD"
+          },
+          "reasonCode": null,
+          "missingFields": [],
+          "knownPartial": null
+        },
+        "changesDecision": false
+      }
+    ],
+    "tippingPoint": {
+      "selfHostOptionId": "neocloud-a100",
+      "apiOptionId": "open-api-balanced",
+      "periodId": "Y3",
+      "monthlyTokens": "142718400000",
+      "throughput": {
+        "tokensPerGpuPerMonth": "2000000000",
+        "source": "estimated",
+        "sourceRef": "Infra TCO!AD49",
+        "measuredAt": null
+      },
+      "operatingCostPerMonth": {
+        "status": "calculated",
+        "amount": "30488625",
+        "currency": "KRW",
+        "original": {
+          "amount": "22500",
+          "currency": "USD"
+        },
+        "reasonCode": null,
+        "missingFields": [],
+        "knownPartial": null
+      },
+      "result": {
+        "status": "found",
+        "tokensPerGpuPerMonth": "4200000000",
+        "selfHostCost": {
+          "amount": "82401132.52",
+          "currency": "KRW",
+          "original": {
+            "amount": "60810.4",
+            "currency": "USD"
+          }
+        },
+        "apiCost": {
+          "amount": "83178334.99796600044",
+          "currency": "KRW",
+          "original": {
+            "amount": "61383.959999974909",
+            "currency": "USD"
+          }
+        },
+        "reasonCode": null,
+        "missingFields": []
+      }
+    },
+    "knownIssues": [
+      {
+        "id": "open-api-price-conflict",
+        "title": "Open API 단가가 시트마다 다르다",
+        "detail": "Infra TCO 시트는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고 Calculation - AI Tokenomics Sum 시트는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 이 릴리스는 Infra TCO 시트의 값을 사용한다.",
+        "refs": [
+          "Infra TCO!H37:I39",
+          "Calculation - AI Tokenomics Sum!L34:M36"
+        ]
+      },
+      {
+        "id": "agentic-tokens-conflict",
+        "title": "에이전트 업무의 요청당 토큰이 시트마다 다르다",
+        "detail": "Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 전사 도입 계획은 100,000을, 업무 단위 견적은 워크북 Cost Analysis 시트와 같은 1,000,000을 기본값으로 사용하고, 각각 민감도 분석에서 다른 값을 확인한다.",
+        "refs": [
+          "Calculation - AI Tokenomics Sum!F9",
+          "Calculation - AI Source Model!F13"
+        ]
+      },
+      {
+        "id": "hyperscaler-reserved-price-missing",
+        "title": "하이퍼스케일러의 예약 단가가 없다",
+        "detail": "워크북에는 AWS p4de.24xlarge의 온디맨드 단가만 있다. 예약 단가 조건을 선택하면 하이퍼스케일러 GPU 비용은 미산정이다.",
+        "refs": [
+          "Infra TCO!Y36"
+        ]
+      },
+      {
+        "id": "rental-other-costs-excluded",
+        "title": "GPU 임대의 기타 비용을 제외했다",
+        "detail": "Infra TCO 시트의 'Other Cost Per Month'(AWS 인스턴스당 $80, CoreWeave $1)는 항목 구성이 없고, NeoCloud 계산식이 월 단가에 연간 시간 수를 곱한다. 이 릴리스는 기타 비용을 포함하지 않는다.",
+        "refs": [
+          "Infra TCO!Z36",
+          "Infra TCO!AB51",
+          "Infra TCO!R54"
+        ]
+      },
+      {
+        "id": "on-premise-yearly-costs-simplified",
+        "title": "On-premise 반복 비용을 연간 고정값으로 단순화했다",
+        "detail": "워크북의 인력비는 연 240,000·250,000·260,000, 공간·전력비는 79,000·64,000·64,000, 유지보수비는 1년차 없음·15,000·20,000이다. 계산 엔진은 기간마다 같은 금액을 적용하므로 이 릴리스는 인력비·소프트웨어비·공간·전력비에 1년차 값을, 유지보수비에 2년차 값을 사용한다.",
+        "refs": [
+          "Infra TCO!V70:X73"
+        ]
+      },
+      {
+        "id": "workload-tier-mapping",
+        "title": "업무별 필요 등급 표기를 품질 등급으로 옮겼다",
+        "detail": "워크북 표기 'All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship으로 옮겼다.",
+        "refs": [
+          "Calculation - AI Tokenomics Sum!C6:C9",
+          "Calculation - AI Source Model!B6:B13"
+        ]
+      },
+      {
+        "id": "task-multiplier-excluded",
+        "title": "업무 단위 견적은 배수를 반영하지 않는다",
+        "detail": "워크북 Cost Analysis 시트의 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다. 업무 단위 견적의 배수는 1이며, 조합 화면의 계산 조건에서 바꿀 수 있다.",
+        "refs": [
+          "Cost Analysis!B18"
+        ]
+      },
+      {
+        "id": "seat-subscription-scope",
+        "title": "좌석형 구독 단가는 서술형 요금제 설명에서 옮겼다",
+        "detail": "AI Models Competitive Research 시트 N열의 요금제 설명에서 좌석당 월 단가와 최소 좌석 수를 옮겼다. ChatGPT Business의 월 결제 단가는 '$20–$25 per seat' 범위의 상한이고, Grok Business는 연 결제 단가와 최소 좌석 수가 없다. 좌석형 요금은 요금제의 사용량 한도 안에서만 사용할 수 있으므로, 한도를 넘는 사용량의 추가 비용은 산정하지 않는다. 또한 워크북에는 업무의 사용 방식 구분이 없으므로 업무 설명으로 사람 사용과 자동 실행을 분류했고, 좌석형 대안은 사람 사용 업무에만 적용한다.",
+        "refs": [
+          "AI Models Competitive Research!N7",
+          "AI Models Competitive Research!N9",
+          "AI Models Competitive Research!N12"
+        ]
+      },
+      {
+        "id": "open-api-cache-batch-missing",
+        "title": "Open API 대안의 캐시 단가와 배치 할인율 없음",
+        "detail": "Open API 대안 3개는 공개 모델 여러 개의 평균 단가이고, 공급업체마다 캐시와 배치 처리 조건이 다르다. 따라서 캐시 단가와 배치 할인율을 기록하지 않았으며, 비용 절감 실험의 캐시 사용과 배치 처리는 이 대안을 선택한 업무에 적용하지 않는다.",
+        "refs": [
+          "Infra TCO!H37:I39"
+        ]
+      }
+    ]
+  },
+  "storedCatalog": true,
+  "storedCalculationRun": false
+}
