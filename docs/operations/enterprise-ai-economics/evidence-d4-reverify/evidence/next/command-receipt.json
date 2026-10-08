@@ -1,0 +1,51 @@
+{
+  "command": [
+    "node",
+    "C:/Users/aquap/AppData/Roaming/npm/node_modules/pnpm/bin/pnpm.cjs",
+    "exec",
+    "vitest",
+    "run",
+    "test/integration/http/enterprise/evidence-d4-next-tcp.test.ts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=.data/evidence-d4-reverify/next/vitest-results.json"
+  ],
+  "startedAt": "2026-10-08T07:20:09.158Z",
+  "env": {
+    "ENTERPRISE_EVIDENCE_D4_NEXT": "1",
+    "NEXT_TELEMETRY_DISABLED": "1"
+  },
+  "baseline": "d4b44b63c33f37fb3ab61cac283b50d81ad7423a",
+  "sourceProof": [
+    {
+      "path": "test/support/evidence-d4-next-server.ts",
+      "bytes": 10197,
+      "sha256": "ed64dce3a378d931af60838f21f7a7e9429569431d207f010f9406dd154b5f98"
+    },
+    {
+      "path": "test/integration/http/enterprise/evidence-d4-next-tcp.test.ts",
+      "bytes": 8530,
+      "sha256": "8ada02e4d145ab9963dd5f7db8560ec232c1b873d8f908477f93faecec062610"
+    },
+    {
+      "path": "test/support/enterprise-evidence-mutation-full-oracle.ts",
+      "bytes": 29098,
+      "sha256": "386b6b672291caea29c70d9f1bd82394a2ed2aa5dc22f1092914ab4fe99bd6ae"
+    },
+    {
+      "path": "src/application/enterprise/evidence-reference-access.ts",
+      "bytes": 5071,
+      "sha256": "959135b6e8e5e72d666e39e49454205f611d0a73e4d2f3dfe61a504c1206898d"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decisions.ts",
+      "bytes": 44471,
+      "sha256": "ab0666f7d071056fd982dfda4483aa2f0fbc025d47dd75b6a85bc628ed616efa"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/investments.ts",
+      "bytes": 64765,
+      "sha256": "c5737abfaab6262f1e1d2303c4cef8fc383e527921addc0b4c92a192d7d38e17"
+    }
+  ]
+}

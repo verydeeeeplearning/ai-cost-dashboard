@@ -1,0 +1,71 @@
+{
+  "productBase": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "appliedOwnerFix": "8b692ba9f76935ea76950640252714dd51396938",
+  "verificationHead": "b40be4c1063eae21d8d5757efe581bec4d72489e",
+  "data": "synthetic demo; canonical source/capture/captureRights/evidence/applicability",
+  "database": "actual PostgreSQL on this verifier localhost:5549/acdb_integration",
+  "connectionA": {
+    "pid": 77,
+    "version": "PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "database": "acdb_integration",
+    "server_version": "16.14 (Debian 16.14-1.pgdg13+1)"
+  },
+  "connectionB": {
+    "pid": 78,
+    "database": "acdb_integration"
+  },
+  "transport": "production Route Handler with Request; live race inside production writeSnapshot; no TCP HTTP",
+  "criterionOverallPass": false,
+  "revocationRevision": {
+    "id": "eb0b58db-a2ca-4374-9eb9-2287ce6ec7d7",
+    "hash": "d116b9bc659f5a1a6c3c231bc6bcaf957a2a47b71a6fb53d3d43887215e85ba8"
+  },
+  "result": "PASS same counterexample closed",
+  "liveRace": {
+    "expected": "FORBIDDEN; zero new receipt/artifact/export-audit/success key",
+    "error": "FORBIDDEN",
+    "attempts": 2,
+    "independentBCommits": 1,
+    "before": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "after": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "timeline": [
+      {
+        "event": "A repeatable-read snapshot established",
+        "attempt": 1,
+        "at": "2026-10-08T07:10:05.219Z"
+      },
+      {
+        "event": "B independent source rights commit",
+        "attempt": 1,
+        "at": "2026-10-08T07:10:05.279Z"
+      },
+      {
+        "event": "A repeatable-read snapshot established",
+        "attempt": 2,
+        "at": "2026-10-08T07:10:06.696Z"
+      }
+    ]
+  },
+  "freshAccess": {
+    "replay": 403,
+    "create": 403,
+    "download": 403
+  },
+  "historicalStorageAndFixedRunUnchanged": true,
+  "remaining": [
+    "native HTTP reservation race independently unrun",
+    "other mutation native races unrun",
+    "real customer data deferred",
+    "full EE-DATA-10 matrix incomplete"
+  ]
+}

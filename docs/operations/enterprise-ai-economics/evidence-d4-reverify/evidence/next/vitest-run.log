@@ -1,0 +1,66 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+stdout | test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다
+✓ Running next.config.mjs took 33ms
+
+ GET /__fixture/ready 200 in 1284ms (next.js: 1259ms, application-code: 26ms)
+ GET /__fixture/ready 401 in 24ms (next.js: 15ms, application-code: 9ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 201 in 303ms (next.js: 18ms, application-code: 285ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 201 in 426ms (next.js: 3ms, application-code: 423ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 201 in 410ms (next.js: 4ms, application-code: 406ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 409 in 30ms (next.js: 13ms, application-code: 17ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 403 in 208ms (next.js: 2ms, application-code: 205ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 403 in 195ms (next.js: 3ms, application-code: 193ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/9d8f6bbb-48dc-83e7-8aae-59c1f2c745c3/revisions 201 in 354ms (next.js: 12ms, application-code: 342ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/9d8f6bbb-48dc-83e7-8aae-59c1f2c745c3/revisions 201 in 227ms (next.js: 1.8ms, application-code: 225ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/9d8f6bbb-48dc-83e7-8aae-59c1f2c745c3/revisions 201 in 217ms (next.js: 3ms, application-code: 213ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/9d8f6bbb-48dc-83e7-8aae-59c1f2c745c3/revisions 409 in 26ms (next.js: 11ms, application-code: 15ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/9d8f6bbb-48dc-83e7-8aae-59c1f2c745c3/revisions 403 in 138ms (next.js: 3ms, application-code: 136ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/9d8f6bbb-48dc-83e7-8aae-59c1f2c745c3/revisions 403 in 129ms (next.js: 2ms, application-code: 127ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b1bcb454-0969-8651-8b6a-6d9807f95bb4/evaluations/preview 200 in 147ms (next.js: 13ms, application-code: 134ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b1bcb454-0969-8651-8b6a-6d9807f95bb4/evaluations/preview 200 in 274ms (next.js: 1.5ms, application-code: 272ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b1bcb454-0969-8651-8b6a-6d9807f95bb4/evaluations/preview 200 in 264ms (next.js: 2ms, application-code: 261ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b1bcb454-0969-8651-8b6a-6d9807f95bb4/evaluations/preview 409 in 16ms (next.js: 2ms, application-code: 14ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b1bcb454-0969-8651-8b6a-6d9807f95bb4/evaluations/preview 403 in 178ms (next.js: 12ms, application-code: 166ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b1bcb454-0969-8651-8b6a-6d9807f95bb4/evaluations/preview 403 in 156ms (next.js: 1.7ms, application-code: 155ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/3b99c6ae-b4a2-8689-8fe0-c8a6e14e54ca/evaluations 201 in 167ms (next.js: 11ms, application-code: 155ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/3b99c6ae-b4a2-8689-8fe0-c8a6e14e54ca/evaluations 201 in 289ms (next.js: 1.3ms, application-code: 288ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/3b99c6ae-b4a2-8689-8fe0-c8a6e14e54ca/evaluations 201 in 283ms (next.js: 1.3ms, application-code: 281ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/3b99c6ae-b4a2-8689-8fe0-c8a6e14e54ca/evaluations 409 in 33ms (next.js: 15ms, application-code: 18ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/3b99c6ae-b4a2-8689-8fe0-c8a6e14e54ca/evaluations 403 in 139ms (next.js: 1.3ms, application-code: 138ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/3b99c6ae-b4a2-8689-8fe0-c8a6e14e54ca/evaluations 403 in 132ms (next.js: 2ms, application-code: 130ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/28544fd0-0841-811d-8de7-57159af30055/decisions 201 in 290ms (next.js: 13ms, application-code: 277ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/28544fd0-0841-811d-8de7-57159af30055/decisions 201 in 223ms (next.js: 1.4ms, application-code: 221ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/28544fd0-0841-811d-8de7-57159af30055/decisions 201 in 213ms (next.js: 2ms, application-code: 211ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/28544fd0-0841-811d-8de7-57159af30055/decisions 409 in 22ms (next.js: 11ms, application-code: 11ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/28544fd0-0841-811d-8de7-57159af30055/decisions 403 in 127ms (next.js: 1.2ms, application-code: 126ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/28544fd0-0841-811d-8de7-57159af30055/decisions 403 in 121ms (next.js: 1.5ms, application-code: 119ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/31637f08-a90e-4e32-9200-a6f83211da46/decisions 201 in 428ms (next.js: 11ms, application-code: 416ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/31637f08-a90e-4e32-9200-a6f83211da46/decisions 201 in 931ms (next.js: 11ms, application-code: 920ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/31637f08-a90e-4e32-9200-a6f83211da46/decisions 201 in 915ms (next.js: 1.6ms, application-code: 913ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/31637f08-a90e-4e32-9200-a6f83211da46/decisions 409 in 23ms (next.js: 10ms, application-code: 13ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/31637f08-a90e-4e32-9200-a6f83211da46/decisions 403 in 388ms (next.js: 1.4ms, application-code: 386ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/31637f08-a90e-4e32-9200-a6f83211da46/decisions 403 in 379ms (next.js: 1.8ms, application-code: 378ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports 201 in 1303ms (next.js: 13ms, application-code: 1290ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports 201 in 3.1s (next.js: 14ms, application-code: 3.1s)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports 201 in 3.0s (next.js: 3ms, application-code: 3.0s)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports 409 in 278ms (next.js: 12ms, application-code: 266ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports 403 in 1639ms (next.js: 1.2ms, application-code: 1638ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports 403 in 1631ms (next.js: 1.8ms, application-code: 1629ms)
+ ✓ |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts (8 tests) 81667ms
+   ✓ d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 (8)
+     ✓ decision.create 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 16893ms
+     ✓ decision.revise 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 8940ms
+     ✓ decision.preview 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 7804ms
+     ✓ decision.freeze 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 7691ms
+     ✓ decision.record 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 6593ms
+     ✓ portfolio.decision 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 8513ms
+     ✓ review.export 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 12357ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  16:20:11
+   Duration  89.07s (tests 92%, transform 4%, import 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-d4-reverify/next/vitest-results.json

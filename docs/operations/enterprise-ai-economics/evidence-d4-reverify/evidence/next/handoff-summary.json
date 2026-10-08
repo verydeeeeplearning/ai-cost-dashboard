@@ -1,0 +1,170 @@
+{
+  "baseline": "d4b44b63c33f37fb3ab61cac283b50d81ad7423a",
+  "testCounts": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "pending": 0
+  },
+  "frameworkVersion": "16.3.6",
+  "workerProcessId": 69400,
+  "port": 3181,
+  "cases": [
+    {
+      "name": "decision.create",
+      "status": "PASS",
+      "positive": 201,
+      "repeats": [
+        201,
+        201
+      ],
+      "overlapPeak": 2,
+      "conflict": 409,
+      "replay": 403,
+      "fresh": 403,
+      "businessAuditUnchanged": true,
+      "canaryAbsent": true,
+      "captureRightsUnchanged": true
+    },
+    {
+      "name": "decision.revise",
+      "status": "PASS",
+      "positive": 201,
+      "repeats": [
+        201,
+        201
+      ],
+      "overlapPeak": 2,
+      "conflict": 409,
+      "replay": 403,
+      "fresh": 403,
+      "businessAuditUnchanged": true,
+      "canaryAbsent": true,
+      "captureRightsUnchanged": true
+    },
+    {
+      "name": "decision.preview",
+      "status": "PASS",
+      "positive": 200,
+      "repeats": [
+        200,
+        200
+      ],
+      "overlapPeak": 2,
+      "conflict": 409,
+      "replay": 403,
+      "fresh": 403,
+      "businessAuditUnchanged": true,
+      "canaryAbsent": true,
+      "captureRightsUnchanged": true
+    },
+    {
+      "name": "decision.freeze",
+      "status": "PASS",
+      "positive": 201,
+      "repeats": [
+        201,
+        201
+      ],
+      "overlapPeak": 2,
+      "conflict": 409,
+      "replay": 403,
+      "fresh": 403,
+      "businessAuditUnchanged": true,
+      "canaryAbsent": true,
+      "captureRightsUnchanged": true
+    },
+    {
+      "name": "decision.record",
+      "status": "PASS",
+      "positive": 201,
+      "repeats": [
+        201,
+        201
+      ],
+      "overlapPeak": 2,
+      "conflict": 409,
+      "replay": 403,
+      "fresh": 403,
+      "businessAuditUnchanged": true,
+      "canaryAbsent": true,
+      "captureRightsUnchanged": true
+    },
+    {
+      "name": "portfolio.decision",
+      "status": "PASS",
+      "positive": 201,
+      "repeats": [
+        201,
+        201
+      ],
+      "overlapPeak": 2,
+      "conflict": 409,
+      "replay": 403,
+      "fresh": 403,
+      "businessAuditUnchanged": true,
+      "canaryAbsent": true,
+      "captureRightsUnchanged": true
+    },
+    {
+      "name": "review.export",
+      "status": "PASS",
+      "positive": 201,
+      "repeats": [
+        201,
+        201
+      ],
+      "overlapPeak": 2,
+      "conflict": 409,
+      "replay": 403,
+      "fresh": 403,
+      "businessAuditUnchanged": true,
+      "canaryAbsent": true,
+      "captureRightsUnchanged": true
+    }
+  ],
+  "sourceProof": [
+    {
+      "path": "test/support/evidence-d4-next-server.ts",
+      "bytes": 10197,
+      "sha256": "ed64dce3a378d931af60838f21f7a7e9429569431d207f010f9406dd154b5f98",
+      "unchangedAfterRun": true
+    },
+    {
+      "path": "test/integration/http/enterprise/evidence-d4-next-tcp.test.ts",
+      "bytes": 8530,
+      "sha256": "8ada02e4d145ab9963dd5f7db8560ec232c1b873d8f908477f93faecec062610",
+      "unchangedAfterRun": true
+    },
+    {
+      "path": "test/support/enterprise-evidence-mutation-full-oracle.ts",
+      "bytes": 29098,
+      "sha256": "386b6b672291caea29c70d9f1bd82394a2ed2aa5dc22f1092914ab4fe99bd6ae",
+      "unchangedAfterRun": true
+    },
+    {
+      "path": "src/application/enterprise/evidence-reference-access.ts",
+      "bytes": 5071,
+      "sha256": "959135b6e8e5e72d666e39e49454205f611d0a73e4d2f3dfe61a504c1206898d",
+      "unchangedAfterRun": true
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decisions.ts",
+      "bytes": 44471,
+      "sha256": "ab0666f7d071056fd982dfda4483aa2f0fbc025d47dd75b6a85bc628ed616efa",
+      "unchangedAfterRun": true
+    },
+    {
+      "path": "src/application/enterprise/use-cases/investments.ts",
+      "bytes": 64765,
+      "sha256": "c5737abfaab6262f1e1d2303c4cef8fc383e527921addc0b4c92a192d7d38e17",
+      "unchangedAfterRun": true
+    }
+  ],
+  "unrun": [
+    "production AppRouter composition and Clerk authentication",
+    "native PostgreSQL two-connection races (separate owned suite)",
+    "real customer or operational integrations"
+  ],
+  "concurrency": "controlled two actual TCP request arrival barrier before typed factory; PGlite serializes SQL and does not prove native PostgreSQL races"
+}

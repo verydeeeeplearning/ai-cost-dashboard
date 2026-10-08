@@ -1,0 +1,63 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ✓ |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.create: 독립 B 회수 commit 뒤 replay와 새 요청을 거부합니다 3595ms
+ × |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.create: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다 2161ms
+   → expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }
+ ✓ |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.revise: 독립 B 회수 commit 뒤 replay와 새 요청을 거부합니다 3718ms
+ × |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.revise: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다 2563ms
+   → expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }
+ ✓ |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.preview: 독립 B 회수 commit 뒤 replay와 새 요청을 거부합니다 2573ms
+ × |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.preview: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다 2727ms
+   → expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }
+ ✓ |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.freeze: 독립 B 회수 commit 뒤 replay와 새 요청을 거부합니다 2811ms
+ × |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.freeze: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다 2288ms
+   → expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }
+ ✓ |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.record: 독립 B 회수 commit 뒤 replay와 새 요청을 거부합니다 3808ms
+ × |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.record: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다 3281ms
+   → expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }
+ ✓ |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > portfolio.decision: 독립 B 회수 commit 뒤 replay와 새 요청을 거부합니다 5231ms
+ × |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > portfolio.decision: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다 1873ms
+   → expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 6 passed (12)
+   Start at  16:05:53
+   Duration  65.66s (tests 87%, transform 7%, import 6%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-d4-reverify/native-six-path/vitest-results.json
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.create: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다
+ FAIL  |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.revise: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다
+ FAIL  |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.preview: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다
+ FAIL  |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.freeze: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다
+ FAIL  |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > decision.record: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다
+ FAIL  |db| test/integration/db/enterprise/evidence-d4-native-rights.test.ts > d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 > portfolio.decision: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다
+AssertionError: expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }
+
+- Expected
++ Received
+
+  {
+    "businessAndAuditUnchanged": true,
+    "canaryAbsent": true,
+    "currentRightsDenied": true,
+-   "denied": true,
++   "denied": false,
+    "historicalBindingUnchanged": true,
+    "independentBCommit": true,
+    "successKeysUnchanged": true,
+  }
+
+ ❯ test/integration/db/enterprise/evidence-d4-native-rights.test.ts:169:26
+    167|           })
+    168|           // 503 serialization failure는 권리 거부의 403/404 GREEN으로 바꾸지 않는다.
+    169|           expect(actual).toEqual(Object.fromEntries(Object.keys(actual…
+       |                          ^
+    170|         } catch (error) {
+    171|           finding.status = 'FAIL'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+

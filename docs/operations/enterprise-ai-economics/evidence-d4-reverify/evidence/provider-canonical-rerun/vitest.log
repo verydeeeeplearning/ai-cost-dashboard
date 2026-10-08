@@ -1,0 +1,15 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ✓ |db| test/integration/db/enterprise/evidence-d4-provider-public.test.ts (3 tests) 16917ms
+   ✓ d4 고정 공개 provider 근거의 별도 canonical 대조 (3)
+     ✓ P01 partial 고정 공개 원문·가격·catalogId와 org 업무의 UUID 사슬을 보존한다 9566ms
+     ✓ P03 partial canonical 공개 가격의 unknown 평가에는 0등급·자동순위를 만들지 않는다 3221ms
+     ✓ P06 partial 고정 실행·선택은 불변이며 처리권 회수 뒤 새 preview만 차단한다 4123ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:15:02
+   Duration  23.89s (tests 72%, transform 20%, import 8%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-d4-reverify/provider-canonical-rerun/vitest-results.json

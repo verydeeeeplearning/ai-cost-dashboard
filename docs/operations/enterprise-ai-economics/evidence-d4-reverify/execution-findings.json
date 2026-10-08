@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "executionHead": "d4b44b63c33f37fb3ab61cac283b50d81ad7423a",
+  "branch": "codex/windows-enterprise-evidence-reverify-d4",
+  "scope": "independent source-rights6 + export control, provider repair coexistence; 180 criteria not complete",
+  "uniqueTestCounts": {
+    "passed": 107,
+    "failed": 9,
+    "pending": 0,
+    "total": 116
+  },
+  "runs": [
+    {
+      "group": "original-rights",
+      "passed": 7,
+      "failed": 0,
+      "pending": 42,
+      "total": 49,
+      "evidence": "evidence/original-rights/vitest-results.json"
+    },
+    {
+      "group": "mutation-other42-and-evidence",
+      "passed": 58,
+      "failed": 0,
+      "pending": 7,
+      "total": 65,
+      "evidence": "evidence/mutation-other42-and-evidence/vitest-results.json"
+    },
+    {
+      "group": "provider-and-rights-regression",
+      "passed": 24,
+      "failed": 3,
+      "pending": 0,
+      "total": 27,
+      "evidence": "evidence/provider-and-rights-regression/vitest-results.json"
+    },
+    {
+      "group": "provider-canonical-rerun",
+      "passed": 3,
+      "failed": 0,
+      "pending": 0,
+      "total": 3,
+      "evidence": "evidence/provider-canonical-rerun/vitest-results.json"
+    },
+    {
+      "group": "native-six-path",
+      "passed": 6,
+      "failed": 6,
+      "pending": 0,
+      "total": 12,
+      "evidence": "evidence/native-six-path/vitest-results.json"
+    },
+    {
+      "group": "native-postfix",
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "total": 1,
+      "evidence": "evidence/native-postfix/vitest-results.json"
+    },
+    {
+      "group": "next",
+      "passed": 8,
+      "failed": 0,
+      "pending": 0,
+      "total": 8,
+      "evidence": "evidence/next/vitest-results.json"
+    }
+  ],
+  "failedCases": [
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "case": "P01~P06 현재05범위의 전체 oracle 독립 조사 P01 실제 가격3상품으로 다른 대안을 영속화하되 공급상품/독립가격 개정 GAP를 드러낸다",
+      "status": "failed",
+      "failure": "Error: Failed query: select * from \"enterprise_applicability_revisions\" where id=$1 and scope_key=$2\nparams: manual-fixed-catalog-reference,org:00000000-0000-4000-8000-000000000201:customer\n    at PglitePreparedQuery.queryWithCache (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/drizzle-orm/pg-core/session.js:41:15)\n    at DrizzleEnterpriseEvidenceRepository.get (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:100:20)\n    at DrizzleEnterpriseEvidenceRepository.readFixedEvidenceBinding (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:949:20)\n    at requireEvidenceReferenceAccess (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/evidence-reference-access.ts:80:23)\n    at EnterpriseDecisions.sources (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:119:7)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:435:21\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744"
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "case": "P01~P06 현재05범위의 전체 oracle 독립 조사 P03 평가없는 실제 저장 공급대안은 0등급/자동순위가 없으나 provider assessment unknown 모델도 없다",
+      "status": "failed",
+      "failure": "Error: Failed query: select * from \"enterprise_applicability_revisions\" where id=$1 and scope_key=$2\nparams: manual-fixed-catalog-reference,org:00000000-0000-4000-8000-000000000201:customer\n    at PglitePreparedQuery.queryWithCache (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/drizzle-orm/pg-core/session.js:41:15)\n    at DrizzleEnterpriseEvidenceRepository.get (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:100:20)\n    at DrizzleEnterpriseEvidenceRepository.readFixedEvidenceBinding (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:949:20)\n    at requireEvidenceReferenceAccess (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/evidence-reference-access.ts:80:23)\n    at EnterpriseDecisions.sources (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:119:7)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:435:21\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744"
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "case": "P01~P06 현재05범위의 전체 oracle 독립 조사 P06 GAP 실제 고정 실행/선택 manifest에는 공급업체 평가 개정 연결·가격개정·승인 기능이 없다",
+      "status": "failed",
+      "failure": "Error: Failed query: select * from \"enterprise_applicability_revisions\" where id=$1 and scope_key=$2\nparams: manual-fixed-catalog-reference,org:00000000-0000-4000-8000-000000000201:customer\n    at PglitePreparedQuery.queryWithCache (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/drizzle-orm/pg-core/session.js:41:15)\n    at DrizzleEnterpriseEvidenceRepository.get (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:100:20)\n    at DrizzleEnterpriseEvidenceRepository.readFixedEvidenceBinding (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/infrastructure/db/repositories/enterprise-evidence-repository.ts:949:20)\n    at requireEvidenceReferenceAccess (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/evidence-reference-access.ts:80:23)\n    at EnterpriseDecisions.sources (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:119:7)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/src/application/enterprise/use-cases/decisions.ts:435:21\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744"
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts",
+      "case": "d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 decision.create: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다",
+      "status": "failed",
+      "failure": "AssertionError: expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts:169:26\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts",
+      "case": "d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 decision.revise: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다",
+      "status": "failed",
+      "failure": "AssertionError: expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts:169:26\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts",
+      "case": "d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 decision.preview: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다",
+      "status": "failed",
+      "failure": "AssertionError: expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts:169:26\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts",
+      "case": "d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 decision.freeze: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다",
+      "status": "failed",
+      "failure": "AssertionError: expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts:169:26\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts",
+      "case": "d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 decision.record: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다",
+      "status": "failed",
+      "failure": "AssertionError: expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts:169:26\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts",
+      "case": "d4 권리 회수 여섯 경로의 독립 native PostgreSQL 검증 portfolio.decision: A snapshot 뒤 B 회수가 commit되면 같은 엄격 거부 기준을 만족합니다",
+      "status": "failed",
+      "failure": "AssertionError: expected { denied: false, …(6) } to deeply equal { denied: true, …(6) }\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/integration/db/enterprise/evidence-d4-native-rights.test.ts:169:26\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+    }
+  ],
+  "currentRights": {
+    "originalSeven": "7 PASS, all replay/fresh403; before/after business+audit hashes unchanged and canary absent",
+    "complementaryMutationRuns": "7 source-rights +42 other original cases =49 unique PASS; skipped selections are not counted as passed",
+    "nativeSequential": "6 PASS, replay/fresh403 after one B committed revocation",
+    "nativeRace": {
+      "status": "FAIL strict response contract; no unauthorized write or disclosure",
+      "postgres": "PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "pids": [57, 58],
+      "results": [
+        {
+          "path": "decision.create",
+          "status": "FAIL",
+          "response": 503,
+          "actual": {
+            "denied": false,
+            "businessAndAuditUnchanged": true,
+            "successKeysUnchanged": true,
+            "canaryAbsent": true,
+            "historicalBindingUnchanged": true,
+            "independentBCommit": true,
+            "currentRightsDenied": true
+          },
+          "observation": {
+            "timeline": [
+              {
+                "event": "A repeatable-read write snapshot established",
+                "at": "2026-10-08T07:06:27.852Z"
+              },
+              {
+                "event": "B independent current rights commit completed",
+                "at": "2026-10-08T07:06:27.883Z"
+              }
+            ],
+            "writeCallbacks": 1,
+            "bCommits": 1,
+            "errors": [
+              {
+                "name": "Error",
+                "code": null
+              },
+              {
+                "name": "error",
+                "code": "40001"
+              }
+            ]
+          }
+        },
+        {
+          "path": "decision.revise",
+          "status": "FAIL",
+          "response": 503,
+          "actual": {
+            "denied": false,
+            "businessAndAuditUnchanged": true,
+            "successKeysUnchanged": true,
+            "canaryAbsent": true,
+            "historicalBindingUnchanged": true,
+            "independentBCommit": true,
+            "currentRightsDenied": true
+          },
+          "observation": {
+            "timeline": [
+              {
+                "event": "A repeatable-read write snapshot established",
+                "at": "2026-10-08T07:06:34.145Z"
+              },
+              {
+                "event": "B independent current rights commit completed",
+                "at": "2026-10-08T07:06:34.174Z"
+              }
+            ],
+            "writeCallbacks": 1,
+            "bCommits": 1,
+            "errors": [
+              {
+                "name": "Error",
+                "code": null
+              },
+              {
+                "name": "error",
+                "code": "40001"
+              }
+            ]
+          }
+        },
+        {
+          "path": "decision.preview",
+          "status": "FAIL",
+          "response": 503,
+          "actual": {
+            "denied": false,
+            "businessAndAuditUnchanged": true,
+            "successKeysUnchanged": true,
+            "canaryAbsent": true,
+            "historicalBindingUnchanged": true,
+            "independentBCommit": true,
+            "currentRightsDenied": true
+          },
+          "observation": {
+            "timeline": [
+              {
+                "event": "A repeatable-read write snapshot established",
+                "at": "2026-10-08T07:06:39.389Z"
+              },
+              {
+                "event": "B independent current rights commit completed",
+                "at": "2026-10-08T07:06:39.433Z"
+              }
+            ],
+            "writeCallbacks": 1,
+            "bCommits": 1,
+            "errors": [
+              {
+                "name": "Error",
+                "code": null
+              },
+              {
+                "name": "error",
+                "code": "40001"
+              }
+            ]
+          }
+        },
+        {
+          "path": "decision.freeze",
+          "status": "FAIL",
+          "response": 503,
+          "actual": {
+            "denied": false,
+            "businessAndAuditUnchanged": true,
+            "successKeysUnchanged": true,
+            "canaryAbsent": true,
+            "historicalBindingUnchanged": true,
+            "independentBCommit": true,
+            "currentRightsDenied": true
+          },
+          "observation": {
+            "timeline": [
+              {
+                "event": "A repeatable-read write snapshot established",
+                "at": "2026-10-08T07:06:44.479Z"
+              },
+              {
+                "event": "B independent current rights commit completed",
+                "at": "2026-10-08T07:06:44.517Z"
+              }
+            ],
+            "writeCallbacks": 1,
+            "bCommits": 1,
+            "errors": [
+              {
+                "name": "Error",
+                "code": null
+              },
+              {
+                "name": "error",
+                "code": "40001"
+              }
+            ]
+          }
+        },
+        {
+          "path": "decision.record",
+          "status": "FAIL",
+          "response": 503,
+          "actual": {
+            "denied": false,
+            "businessAndAuditUnchanged": true,
+            "successKeysUnchanged": true,
+            "canaryAbsent": true,
+            "historicalBindingUnchanged": true,
+            "independentBCommit": true,
+            "currentRightsDenied": true
+          },
+          "observation": {
+            "timeline": [
+              {
+                "event": "A repeatable-read write snapshot established",
+                "at": "2026-10-08T07:06:50.908Z"
+              },
+              {
+                "event": "B independent current rights commit completed",
+                "at": "2026-10-08T07:06:50.963Z"
+              }
+            ],
+            "writeCallbacks": 1,
+            "bCommits": 1,
+            "errors": [
+              {
+                "name": "Error",
+                "code": null
+              },
+              {
+                "name": "error",
+                "code": "40001"
+              }
+            ]
+          }
+        },
+        {
+          "path": "portfolio.decision",
+          "status": "FAIL",
+          "response": 503,
+          "actual": {
+            "denied": false,
+            "businessAndAuditUnchanged": true,
+            "successKeysUnchanged": true,
+            "canaryAbsent": true,
+            "historicalBindingUnchanged": true,
+            "independentBCommit": true,
+            "currentRightsDenied": true
+          },
+          "observation": {
+            "timeline": [
+              {
+                "event": "A repeatable-read write snapshot established",
+                "at": "2026-10-08T07:06:58.541Z"
+              },
+              {
+                "event": "B independent current rights commit completed",
+                "at": "2026-10-08T07:06:58.568Z"
+              }
+            ],
+            "writeCallbacks": 1,
+            "bCommits": 1,
+            "errors": [
+              {
+                "name": "Error",
+                "code": null
+              },
+              {
+                "name": "error",
+                "code": "40001"
+              }
+            ]
+          }
+        }
+      ],
+      "patch": "evidence/native-six-path/common-uow-patch-proposal.md"
+    },
+    "priorNativeExportRepair": "1 PASS, fresh snapshot retry; callback2/Bcommit1",
+    "nextTcp": {
+      "passed": 8,
+      "version": "16.3.6",
+      "port": 3181,
+      "cases": [
+        {
+          "name": "decision.create",
+          "status": "PASS",
+          "positive": 201,
+          "repeats": [201, 201],
+          "overlapPeak": 2,
+          "conflict": 409,
+          "replay": 403,
+          "fresh": 403,
+          "businessAuditUnchanged": true,
+          "canaryAbsent": true,
+          "captureRightsUnchanged": true
+        },
+        {
+          "name": "decision.revise",
+          "status": "PASS",
+          "positive": 201,
+          "repeats": [201, 201],
+          "overlapPeak": 2,
+          "conflict": 409,
+          "replay": 403,
+          "fresh": 403,
+          "businessAuditUnchanged": true,
+          "canaryAbsent": true,
+          "captureRightsUnchanged": true
+        },
+        {
+          "name": "decision.preview",
+          "status": "PASS",
+          "positive": 200,
+          "repeats": [200, 200],
+          "overlapPeak": 2,
+          "conflict": 409,
+          "replay": 403,
+          "fresh": 403,
+          "businessAuditUnchanged": true,
+          "canaryAbsent": true,
+          "captureRightsUnchanged": true
+        },
+        {
+          "name": "decision.freeze",
+          "status": "PASS",
+          "positive": 201,
+          "repeats": [201, 201],
+          "overlapPeak": 2,
+          "conflict": 409,
+          "replay": 403,
+          "fresh": 403,
+          "businessAuditUnchanged": true,
+          "canaryAbsent": true,
+          "captureRightsUnchanged": true
+        },
+        {
+          "name": "decision.record",
+          "status": "PASS",
+          "positive": 201,
+          "repeats": [201, 201],
+          "overlapPeak": 2,
+          "conflict": 409,
+          "replay": 403,
+          "fresh": 403,
+          "businessAuditUnchanged": true,
+          "canaryAbsent": true,
+          "captureRightsUnchanged": true
+        },
+        {
+          "name": "portfolio.decision",
+          "status": "PASS",
+          "positive": 201,
+          "repeats": [201, 201],
+          "overlapPeak": 2,
+          "conflict": 409,
+          "replay": 403,
+          "fresh": 403,
+          "businessAuditUnchanged": true,
+          "canaryAbsent": true,
+          "captureRightsUnchanged": true
+        },
+        {
+          "name": "review.export",
+          "status": "PASS",
+          "positive": 201,
+          "repeats": [201, 201],
+          "overlapPeak": 2,
+          "conflict": 409,
+          "replay": 403,
+          "fresh": 403,
+          "businessAuditUnchanged": true,
+          "canaryAbsent": true,
+          "captureRightsUnchanged": true
+        }
+      ],
+      "concurrency": "controlled two actual TCP request arrival barrier before typed factory; PGlite serializes SQL and does not prove native PostgreSQL races"
+    }
+  },
+  "provider": {
+    "originalEight": "5 PASS/3 FAIL P01/P03/P06; unchanged opaque public catalog/applicability reference reaches UUID query and raises22P02",
+    "repairP04P05": "both former counterexamples and positive controls PASS",
+    "relatedControls": "normal canonical quote/current process revocation/legacy immutable read/source withdrawal/support scope PASS",
+    "newCanonicalThree": "3 PASS, migrated PGlite with actual fixed public JSON and explicit synthetic test-only current permissions",
+    "publicData": {
+      "file": "src/infrastructure/reference-data/gpu-prices/2026-10.json",
+      "bytes": 56129,
+      "sha256": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+      "prices": ["6.88", "8.6", "16.5915"],
+      "syntheticGpuHours": "46720"
+    },
+    "remaining": "legacy catalog-string vs canonical UUID contract decision and P01/P02/P03/P06 offering/price/assessment/approval model GAPs"
+  },
+  "quality": [
+    {
+      "name": "typecheck-post-next",
+      "startedAt": "2026-10-08T07:23:08.800Z",
+      "endedAt": "2026-10-08T07:23:25.545Z",
+      "status": 0,
+      "signal": null,
+      "evidence": "evidence/quality/typecheck-post-next/run.log"
+    },
+    {
+      "name": "lint-post-next",
+      "startedAt": "2026-10-08T07:23:06.972Z",
+      "endedAt": "2026-10-08T07:23:32.301Z",
+      "status": 0,
+      "signal": null,
+      "evidence": "evidence/quality/lint-post-next/run.log"
+    },
+    {
+      "name": "format-post-next",
+      "startedAt": "2026-10-08T07:23:06.978Z",
+      "endedAt": "2026-10-08T07:23:08.442Z",
+      "status": 0,
+      "signal": null,
+      "evidence": "evidence/quality/format-post-next/run.log"
+    },
+    {
+      "name": "lint-arch",
+      "startedAt": "2026-10-08T07:05:54.517Z",
+      "endedAt": "2026-10-08T07:06:21.043Z",
+      "status": 0,
+      "signal": null,
+      "evidence": "evidence/quality/lint-arch/run.log"
+    },
+    {
+      "name": "db-check",
+      "startedAt": "2026-10-08T07:05:52.573Z",
+      "endedAt": "2026-10-08T07:06:00.641Z",
+      "status": 0,
+      "signal": null,
+      "evidence": "evidence/quality/db-check/run.log"
+    }
+  ],
+  "actual": [
+    "fixed public JSON bytes and existing metadata",
+    "typed product route factories and UoW/repositories/migrations",
+    "native PostgreSQL16.14 independent two connections",
+    "Next16.3.6 compiled App Router/TCP on own3181",
+    "isolated migrated PGlite"
+  ],
+  "synthetic": [
+    "actor/bearer/organization",
+    "customer-shaped cost/workload/contracts/internal canary/raw source",
+    "test-only current permission policy; original bundled rights unconfirmed preserved",
+    "fixture logical timestamps, not external retrieval timestamps"
+  ],
+  "unrun": [
+    "production AppRouter composition/Clerk/customer acceptance",
+    "real customer APIs/raw import/credentials/operational DB/model calls",
+    "browser UI on d4, full coverage/build/full180",
+    "complete cache/target/role/retention/parser/mapping/approval matrices"
+  ],
+  "resources": {
+    "postgres": "exact own container stopped+auto-removed;5549 inactive;own DB retained",
+    "next": "own server closed;3181 new bind PASS"
+  },
+  "rawMetadataNote": "unchanged mutation afterAll still embeds prior6ce5a8d; actual execution d4 is bound by command/exit/preservation/source proof sidecars; raw bytes were not rewritten",
+  "protectedScope": "product/auth/SQL/common files, original assertions/reports, public JSON unchanged",
+  "integrationDependencies": [
+    "common UoW40001-only bounded fresh transaction retry and existing strict12 oracle rerun",
+    "declare or migrate legacy official_price catalog/applicability string refs without replacing real public data",
+    "common owner may add new raw evidence folder to .prettierignore"
+  ]
+}

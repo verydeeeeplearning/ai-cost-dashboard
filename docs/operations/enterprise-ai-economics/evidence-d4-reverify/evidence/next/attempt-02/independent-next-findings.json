@@ -1,0 +1,215 @@
+{
+  "baseline": "d4b44b63c33f37fb3ab61cac283b50d81ad7423a",
+  "mode": "actual Next compiled App Router → typed route factory → production UoW/repository → migrated disk PGlite",
+  "port": 3181,
+  "peakInFlight": 1,
+  "synthetic": [
+    "actor/bearer",
+    "organization",
+    "source raw bytes",
+    "invoice/decision/portfolio"
+  ],
+  "unrun": [
+    "production AppRouter composition and Clerk authentication",
+    "native PostgreSQL two-connection races (separate owned suite)",
+    "real customer or operational integrations"
+  ],
+  "nextReceipt": {
+    "processId": 33912,
+    "startedAt": "2026-10-08T07:09:21.622Z",
+    "hostname": "127.0.0.1",
+    "port": 3181,
+    "project": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\.data\\evidence-d4-reverify\\next\\app",
+    "nextVersion": "16.3.6",
+    "adapter": "Next custom server → compiled App Router catch-all → real typed factory",
+    "database": "actual migrated PGlite, dedicated synthetic disk",
+    "actor": "synthetic fixture bearer only; production Clerk/AppRouter composition UNRUN",
+    "guideProof": [
+      {
+        "path": "node_modules/next/dist/docs/01-app/02-guides/custom-server.md",
+        "bytes": 6208,
+        "sha256": "93072193193787746840503151132c9f87f84e1744b55e318bf14a5952fad8ce"
+      },
+      {
+        "path": "node_modules/next/dist/docs/01-app/01-getting-started/15-route-handlers.md",
+        "bytes": 8268,
+        "sha256": "765cccdd91d78ffc971e0f4964ad5aacfc49b8df77bc86159e8d6ab51f11c143"
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "compiled-next-app-router",
+      "status": "PASS",
+      "httpStatus": 200,
+      "headers": {
+        "connection": "keep-alive",
+        "content-type": "application/json",
+        "date": "Thu, 08 Oct 2026 07:09:27 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch"
+      },
+      "body": {
+        "framework": "Next App Router",
+        "nextVersion": "16.3.6",
+        "port": 3181
+      }
+    },
+    {
+      "name": "next-compiled-route-manifest",
+      "status": "PASS",
+      "manifest": {
+        "/[...fixture]/route": "app/[...fixture]/route.js"
+      },
+      "manifestSha256": "33337da2bba2992f2c172409014589dd11d8e90c274dffb8103db06775fdf40c",
+      "compiledPath": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\.data\\evidence-d4-reverify\\next\\app\\.next\\dev\\server\\app\\[...fixture]\\route.js",
+      "compiledBytes": 75323,
+      "compiledSha256": "837a06cd76b8520e0935b6839aa5757e10b7201cfb71c22e5c19d3eb8a7206ca"
+    },
+    {
+      "name": "synthetic-bearer-required",
+      "status": "PASS",
+      "httpStatus": 401,
+      "body": {
+        "code": "UNAUTHENTICATED"
+      }
+    },
+    {
+      "name": "decision.create",
+      "status": "FAIL",
+      "first": {
+        "status": 403,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Thu, 08 Oct 2026 07:09:45 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "x-request-id": "project-http-1"
+        },
+        "body": {
+          "code": "ORIGIN_MISMATCH",
+          "message": "다른 사이트에서 보낸 요청이라 처리하지 않았다.",
+          "retryable": false,
+          "requestId": "project-http-1"
+        },
+        "responseHash": "a65f12042166ebd75111dfcb1dc5030dfcaa9f59bb760adc9a1058771eab3b9c"
+      },
+      "error": {
+        "name": "AssertionError",
+        "message": "{\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"project-http-1\"}: expected 403 to be 201 // Object.is equality"
+      }
+    },
+    {
+      "name": "decision.revise",
+      "status": "FAIL",
+      "error": {
+        "name": "TypeError",
+        "message": "fetch failed"
+      }
+    },
+    {
+      "name": "decision.preview",
+      "status": "FAIL",
+      "first": {
+        "status": 403,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Thu, 08 Oct 2026 07:10:00 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "x-request-id": "project-http-1"
+        },
+        "body": {
+          "code": "ORIGIN_MISMATCH",
+          "message": "다른 사이트에서 보낸 요청이라 처리하지 않았다.",
+          "retryable": false,
+          "requestId": "project-http-1"
+        },
+        "responseHash": "a65f12042166ebd75111dfcb1dc5030dfcaa9f59bb760adc9a1058771eab3b9c"
+      },
+      "error": {
+        "name": "AssertionError",
+        "message": "{\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"project-http-1\"}: expected 403 to be 200 // Object.is equality"
+      }
+    },
+    {
+      "name": "decision.freeze",
+      "status": "FAIL",
+      "error": {
+        "name": "TypeError",
+        "message": "fetch failed"
+      }
+    },
+    {
+      "name": "decision.record",
+      "status": "FAIL",
+      "first": {
+        "status": 403,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Thu, 08 Oct 2026 07:10:13 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "x-request-id": "project-http-1"
+        },
+        "body": {
+          "code": "ORIGIN_MISMATCH",
+          "message": "다른 사이트에서 보낸 요청이라 처리하지 않았다.",
+          "retryable": false,
+          "requestId": "project-http-1"
+        },
+        "responseHash": "a65f12042166ebd75111dfcb1dc5030dfcaa9f59bb760adc9a1058771eab3b9c"
+      },
+      "error": {
+        "name": "AssertionError",
+        "message": "{\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"project-http-1\"}: expected 403 to be 201 // Object.is equality"
+      }
+    },
+    {
+      "name": "portfolio.decision",
+      "status": "FAIL",
+      "error": {
+        "name": "TypeError",
+        "message": "fetch failed"
+      }
+    },
+    {
+      "name": "review.export",
+      "status": "FAIL",
+      "first": {
+        "status": 403,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Thu, 08 Oct 2026 07:10:30 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "x-request-id": "project-http-1"
+        },
+        "body": {
+          "code": "ORIGIN_MISMATCH",
+          "message": "다른 사이트에서 보낸 요청이라 처리하지 않았다.",
+          "retryable": false,
+          "requestId": "project-http-1"
+        },
+        "responseHash": "a65f12042166ebd75111dfcb1dc5030dfcaa9f59bb760adc9a1058771eab3b9c"
+      },
+      "error": {
+        "name": "AssertionError",
+        "message": "{\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"project-http-1\"}: expected 403 to be 201 // Object.is equality"
+      }
+    }
+  ]
+}

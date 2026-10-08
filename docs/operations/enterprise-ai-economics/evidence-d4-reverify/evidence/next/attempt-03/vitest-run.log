@@ -1,0 +1,67 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+stdout | test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다
+✓ Running next.config.mjs took 32ms
+
+ GET /__fixture/ready 200 in 2.5s (next.js: 2.4s, application-code: 43ms)
+ GET /__fixture/ready 401 in 34ms (next.js: 20ms, application-code: 13ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 201 in 335ms (next.js: 38ms, application-code: 297ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 201 in 215ms (next.js: 3ms, application-code: 212ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 201 in 184ms (next.js: 2ms, application-code: 182ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/5a465a37-2ea2-899e-89de-20d5c344ab41/revisions 201 in 542ms (next.js: 21ms, application-code: 522ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/5a465a37-2ea2-899e-89de-20d5c344ab41/revisions 201 in 176ms (next.js: 4ms, application-code: 172ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/5a465a37-2ea2-899e-89de-20d5c344ab41/revisions 201 in 225ms (next.js: 3ms, application-code: 222ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/22f046de-3198-8872-84b9-c5c6bc7ae79f/evaluations/preview 200 in 234ms (next.js: 19ms, application-code: 215ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/22f046de-3198-8872-84b9-c5c6bc7ae79f/evaluations/preview 200 in 203ms (next.js: 3ms, application-code: 200ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/22f046de-3198-8872-84b9-c5c6bc7ae79f/evaluations/preview 200 in 186ms (next.js: 5ms, application-code: 182ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/32cb1eef-8742-88d4-8fe7-1189accb6afd/evaluations 201 in 364ms (next.js: 19ms, application-code: 344ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/32cb1eef-8742-88d4-8fe7-1189accb6afd/evaluations 201 in 221ms (next.js: 3ms, application-code: 218ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/32cb1eef-8742-88d4-8fe7-1189accb6afd/evaluations 201 in 177ms (next.js: 3ms, application-code: 175ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/1395c788-f819-8f4d-8c2e-3a87b3219c0a/decisions 201 in 444ms (next.js: 14ms, application-code: 429ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/1395c788-f819-8f4d-8c2e-3a87b3219c0a/decisions 201 in 174ms (next.js: 3ms, application-code: 171ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/1395c788-f819-8f4d-8c2e-3a87b3219c0a/decisions 201 in 163ms (next.js: 1.5ms, application-code: 161ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/6de5c061-fb8b-466d-b6d2-6ad69d6e8f0a/decisions 201 in 821ms (next.js: 14ms, application-code: 807ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/6de5c061-fb8b-466d-b6d2-6ad69d6e8f0a/decisions 201 in 863ms (next.js: 17ms, application-code: 846ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/6de5c061-fb8b-466d-b6d2-6ad69d6e8f0a/decisions 201 in 707ms (next.js: 4ms, application-code: 703ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports 201 in 1593ms (next.js: 17ms, application-code: 1576ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports 201 in 1795ms (next.js: 12ms, application-code: 1783ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports 201 in 2.5s (next.js: 2ms, application-code: 2.5s)
+ ❯ |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts (8 tests | 7 failed) 114144ms
+   ❯ d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 (8)
+     ✓ 실제 Next 요청에서 synthetic bearer가 없으면 fixture가 401을 반환한다 57ms
+     × decision.create 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 28505ms
+     × decision.revise 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 9842ms
+     × decision.preview 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 12243ms
+     × decision.freeze 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 9313ms
+     × decision.record 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 7878ms
+     × portfolio.decision 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 10718ms
+     × review.export 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 14571ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > decision.create 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > decision.revise 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > decision.preview 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > decision.freeze 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > decision.record 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > portfolio.decision 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > review.export 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+AssertionError: expected 1 to be greater than or equal to 2
+ ❯ test/integration/http/enterprise/evidence-d4-next-tcp.test.ts:149:61
+    147|             peakInFlight: server!.peakInFlight(),
+    148|           }
+    149|           expect(repeats.map((response) => response.status)).toEqual([…
+       |                                                             ^
+    150|           expect(repeats.every((response) => isDeepStrictEqual(respons…
+    151|             true,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 1 passed (8)
+   Start at  16:14:26
+   Duration  124.95s (tests 92%, import 4%, transform 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-d4-reverify/next/vitest-results.json

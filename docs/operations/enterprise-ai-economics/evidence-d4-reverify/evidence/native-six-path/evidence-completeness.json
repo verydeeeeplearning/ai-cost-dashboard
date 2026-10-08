@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "completeTwelve": true,
+    "committedSixPass": true,
+    "raceSixStrictFail": true,
+    "allRaceSafeRollback": true,
+    "allRace40001": true,
+    "allRaceOneCallbackOneB": true,
+    "allLineagePresent": true,
+    "postfixActualPass": true
+  },
+  "complete": true,
+  "newOwnedFiles": [
+    "test/support/evidence-d4-native-rights.ts",
+    "test/integration/db/enterprise/evidence-d4-native-rights.test.ts"
+  ],
+  "typecheckInitial": "TS2345 randomUUID default inference fixed by explicit key:string; parent final typecheck pending",
+  "runtimeAssertionsUnchangedAfterTypeAnnotation": true
+}

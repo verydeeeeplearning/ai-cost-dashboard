@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "C:/Users/aquap/AppData/Roaming/npm/node_modules/pnpm/bin/pnpm.cjs",
+    "exec",
+    "vitest",
+    "run",
+    "test/integration/http/enterprise/evidence-d4-next-tcp.test.ts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=.data/evidence-d4-reverify/next/vitest-results.json"
+  ],
+  "startedAt": "2026-10-08T07:14:23.416Z",
+  "env": {
+    "ENTERPRISE_EVIDENCE_D4_NEXT": "1",
+    "NEXT_TELEMETRY_DISABLED": "1"
+  },
+  "baseline": "d4b44b63c33f37fb3ab61cac283b50d81ad7423a"
+}

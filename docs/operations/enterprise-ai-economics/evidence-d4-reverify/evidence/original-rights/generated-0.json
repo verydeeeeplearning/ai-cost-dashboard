@@ -1,0 +1,277 @@
+{
+  "criteria": [
+    "C08",
+    "EE-MODEL-11",
+    "EE-SYS-05"
+  ],
+  "head": "6ce5a8d612d54b3ffd58130df6550f7328a1b3ac",
+  "status": "PARTIAL",
+  "mode": "scope05 synthetic demo; actual typed HTTP route factories + production UoW + migrated isolated disk PGlite; auth actor fixture only",
+  "dbRoot": ".data/evidence-mutation-full-oracle",
+  "customerConnection": "CUSTOMER-01..05 deferred; no customer observations",
+  "nativePostgres": "UNRUN; overlapping JS requests on PGlite do not prove native transaction races",
+  "knownSeparateDefect": "EE-DATA-10 native PostgreSQL repeatable-read output-rights race is integration owner scope; not repeated or repaired",
+  "responseHash": "626dbdcac6a42dffa4ea0f2cd3297194cf75f929ac3257f175213ec6ce3618cf",
+  "results": [
+    {
+      "name": "decision.create",
+      "check": "source-rights-revoked",
+      "expected": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "actual": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "status": "PASS",
+      "beforeHash": "d8eab2004d3f128a69b7a5c11d1128a8faf49e0cd4311ec6352c1707cf349ac3",
+      "afterHash": "d8eab2004d3f128a69b7a5c11d1128a8faf49e0cd4311ec6352c1707cf349ac3",
+      "atomicBefore": {
+        "enterprise_decision_cases": 3,
+        "enterprise_decision_case_revisions": 3,
+        "enterprise_decision_alternative_revisions": 6,
+        "audit_events": 8
+      },
+      "atomicAfter": {
+        "enterprise_decision_cases": 3,
+        "enterprise_decision_case_revisions": 3,
+        "enterprise_decision_alternative_revisions": 6,
+        "audit_events": 8
+      },
+      "responseHash": "6ec0ac47245c1725578109bd3d5ecb3f3adabe19272baad596b6683d91f7bb3a",
+      "http": {
+        "firstStatus": 201,
+        "replayStatus": 403,
+        "freshStatus": 403
+      },
+      "rawPointer": ".data/evidence-mutation-full-oracle/logs/mutation-findings-raw.json#/results/0"
+    },
+    {
+      "name": "decision.revise",
+      "check": "source-rights-revoked",
+      "expected": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "actual": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "status": "PASS",
+      "beforeHash": "e4fba500861bf7c328a5cdc87eba4b678467a47e8e433a215457c92697787327",
+      "afterHash": "e4fba500861bf7c328a5cdc87eba4b678467a47e8e433a215457c92697787327",
+      "atomicBefore": {
+        "enterprise_decision_cases": 2,
+        "enterprise_decision_case_revisions": 3,
+        "enterprise_decision_alternative_revisions": 6,
+        "audit_events": 8
+      },
+      "atomicAfter": {
+        "enterprise_decision_cases": 2,
+        "enterprise_decision_case_revisions": 3,
+        "enterprise_decision_alternative_revisions": 6,
+        "audit_events": 8
+      },
+      "responseHash": "8d8ebe645d84deb83ba1149a77104968f22e70ff431d0d2d67c26643f236ee54",
+      "http": {
+        "firstStatus": 201,
+        "replayStatus": 403,
+        "freshStatus": 403
+      },
+      "rawPointer": ".data/evidence-mutation-full-oracle/logs/mutation-findings-raw.json#/results/1"
+    },
+    {
+      "name": "decision.preview",
+      "check": "source-rights-revoked",
+      "expected": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "actual": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "status": "PASS",
+      "beforeHash": "f0072e4e44aa9e312aeb23f8cb13efcf6458183c9f58eba3bf2b0c37d4cfa5fb",
+      "afterHash": "f0072e4e44aa9e312aeb23f8cb13efcf6458183c9f58eba3bf2b0c37d4cfa5fb",
+      "atomicBefore": {
+        "enterprise_decision_evaluations": 2,
+        "enterprise_decision_records": 0,
+        "audit_events": 7
+      },
+      "atomicAfter": {
+        "enterprise_decision_evaluations": 2,
+        "enterprise_decision_records": 0,
+        "audit_events": 7
+      },
+      "responseHash": "7833139db39946be99a0c1e84a0bc73ff9a43b33783d2c40a26c7d1910ce08e6",
+      "http": {
+        "firstStatus": 200,
+        "replayStatus": 403,
+        "freshStatus": 403
+      },
+      "rawPointer": ".data/evidence-mutation-full-oracle/logs/mutation-findings-raw.json#/results/2"
+    },
+    {
+      "name": "decision.freeze",
+      "check": "source-rights-revoked",
+      "expected": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "actual": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "status": "PASS",
+      "beforeHash": "9f294941958793b94445b9f5ed9366fb9817f34d461c64660bbb04e7856b6de0",
+      "afterHash": "9f294941958793b94445b9f5ed9366fb9817f34d461c64660bbb04e7856b6de0",
+      "atomicBefore": {
+        "enterprise_decision_evaluations": 3,
+        "enterprise_decision_records": 0,
+        "audit_events": 8
+      },
+      "atomicAfter": {
+        "enterprise_decision_evaluations": 3,
+        "enterprise_decision_records": 0,
+        "audit_events": 8
+      },
+      "responseHash": "5ba58ae18cfa80371b2b36646ba3959f14610e8eda40768b21c898a4c7be7c41",
+      "http": {
+        "firstStatus": 201,
+        "replayStatus": 403,
+        "freshStatus": 403
+      },
+      "rawPointer": ".data/evidence-mutation-full-oracle/logs/mutation-findings-raw.json#/results/3"
+    },
+    {
+      "name": "decision.record",
+      "check": "source-rights-revoked",
+      "expected": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "actual": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "status": "PASS",
+      "beforeHash": "f402b90e3340f04ceb2f98b81c5db85f9b71f3527beec137e8229df752698157",
+      "afterHash": "f402b90e3340f04ceb2f98b81c5db85f9b71f3527beec137e8229df752698157",
+      "atomicBefore": {
+        "enterprise_decision_records": 1,
+        "enterprise_decision_cases": 2,
+        "audit_events": 8
+      },
+      "atomicAfter": {
+        "enterprise_decision_records": 1,
+        "enterprise_decision_cases": 2,
+        "audit_events": 8
+      },
+      "responseHash": "e327557671d199a1390babfa6c1cd61b2f48307b33a4c27b2dd148961d76e4e5",
+      "http": {
+        "firstStatus": 201,
+        "replayStatus": 403,
+        "freshStatus": 403
+      },
+      "rawPointer": ".data/evidence-mutation-full-oracle/logs/mutation-findings-raw.json#/results/4"
+    },
+    {
+      "name": "review.export",
+      "check": "source-rights-revoked",
+      "expected": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "actual": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "status": "PASS",
+      "beforeHash": "c5713630255181deb5fb4fcadfc9cc10dc9d295292aa6761c4f31e06f47d66bf",
+      "afterHash": "c5713630255181deb5fb4fcadfc9cc10dc9d295292aa6761c4f31e06f47d66bf",
+      "atomicBefore": {
+        "enterprise_review_export_receipts": 1,
+        "enterprise_review_export_artifacts": 1,
+        "audit_events": 8
+      },
+      "atomicAfter": {
+        "enterprise_review_export_receipts": 1,
+        "enterprise_review_export_artifacts": 1,
+        "audit_events": 8
+      },
+      "responseHash": "47cd063928b0cc1dd88c337214a9f64c23022284da39d2da34cd1d2d3c6d5a7a",
+      "http": {
+        "firstStatus": 201,
+        "replayStatus": 403,
+        "freshStatus": 403
+      },
+      "rawPointer": ".data/evidence-mutation-full-oracle/logs/mutation-findings-raw.json#/results/5"
+    },
+    {
+      "name": "portfolio.decision",
+      "check": "source-rights-revoked",
+      "expected": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "actual": {
+        "replayDenied": true,
+        "freshDenied": true,
+        "unchanged": true,
+        "canaryAbsent": true
+      },
+      "status": "PASS",
+      "beforeHash": "52fa649643d62c2820cc9de625b94d19ebc6f2d66c086aa86e50835d8a33fba2",
+      "afterHash": "52fa649643d62c2820cc9de625b94d19ebc6f2d66c086aa86e50835d8a33fba2",
+      "atomicBefore": {
+        "enterprise_portfolio_decisions": 1,
+        "enterprise_portfolios": 1,
+        "audit_events": 8
+      },
+      "atomicAfter": {
+        "enterprise_portfolio_decisions": 1,
+        "enterprise_portfolios": 1,
+        "audit_events": 8
+      },
+      "responseHash": "2870235a44ec5ef260f92cdb2d7338374d404bf0efed8e189da50f67fc756249",
+      "http": {
+        "firstStatus": 201,
+        "replayStatus": 403,
+        "freshStatus": 403
+      },
+      "rawPointer": ".data/evidence-mutation-full-oracle/logs/mutation-findings-raw.json#/results/6"
+    }
+  ],
+  "rawEvidence": {
+    "path": ".data/evidence-mutation-full-oracle/logs/mutation-findings-raw.json",
+    "sha256": "65f60eb4e4cce81bc6b4a33f364f655e7b813c4a6a19f80be362be40e72c5f29"
+  }
+}

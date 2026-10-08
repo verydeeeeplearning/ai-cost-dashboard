@@ -1,0 +1,69 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ✓ |node| test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts (3 tests) 14ms
+ ✓ |node| test/unit/application/enterprise/evidence-review.test.ts (3 tests) 9ms
+ ✓ |db| test/integration/db/enterprise/evidence-repository.test.ts (10 tests) 16384ms
+   ✓ 전사 출처·원문·권리의 고정 저장과 현재 제한 (10)
+     ✓ 기존 공개 원문을 복제하지 않고 실제 원문·정규화 고정 개정에 연결한다 5865ms
+     ✓ 정정은 새 source 개정과 후속 상태를 남기고 이전 근거를 덮어쓰지 않는다 1130ms
+     ✓ 새 출처는 미확인이며 실제 bytes hash·길이·합성 상태를 왕복한다 1137ms
+     ✓ 철회·만료는 새 이용만 막고 고정 원문·근거 hash를 바꾸지 않는다 1095ms
+     ✓ 권리 최신 head의 만료·denied를 과거 allowed 라벨로 우회하지 않는다 1046ms
+     ✓ 권리·source head CAS 실패는 새 개정 INSERT0이다 1190ms
+     ✓ 같은 scope의 원문은 한 번만 저장하고 다른 조직·mode 읽기를 숨긴다 1254ms
+     ✓ link_only는 미확인 권리로 참고를 남기며 원문 hash를 만들지 않는다 1405ms
+     ✓ 가짜 hash·과거 UPDATE·head generation 조작을 거부한다 1316ms
+     ✓ 오래된 actor의 관리자·발행자 라벨은 현재 권리 검토를 허용하지 않는다 941ms
+ ✓ |db| test/integration/http/enterprise/evidence-mutation-full-oracle.test.ts (49 tests | 7 skipped) 302449ms
+   ✓ C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조 (49)
+     ✓ evidence.source.create 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 21715ms
+     ✓ evidence.source.create 성공 재전송은 현재 role 회수를 다시 확인합니다 5120ms
+     ✓ evidence.source.create 성공 재전송은 현재 membership 회수를 다시 확인합니다 5540ms
+     ✓ evidence.state 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 6481ms
+     ✓ evidence.state 성공 재전송은 현재 role 회수를 다시 확인합니다 5762ms
+     ✓ evidence.state 성공 재전송은 현재 membership 회수를 다시 확인합니다 4834ms
+     ✓ evidence.rights 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 5006ms
+     ✓ evidence.rights 성공 재전송은 현재 role 회수를 다시 확인합니다 5469ms
+     ✓ evidence.rights 성공 재전송은 현재 membership 회수를 다시 확인합니다 5140ms
+     ✓ evidence.applicability 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 5987ms
+     ✓ evidence.applicability 성공 재전송은 현재 role 회수를 다시 확인합니다 5312ms
+     ✓ evidence.applicability 성공 재전송은 현재 membership 회수를 다시 확인합니다 5404ms
+     ✓ evidence.record 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 5171ms
+     ✓ evidence.record 성공 재전송은 현재 role 회수를 다시 확인합니다 4862ms
+     ✓ evidence.record 성공 재전송은 현재 membership 회수를 다시 확인합니다 5271ms
+     ✓ decision.create 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 8383ms
+     ✓ decision.create 성공 재전송은 현재 role 회수를 다시 확인합니다 7260ms
+     ✓ decision.create 성공 재전송은 현재 membership 회수를 다시 확인합니다 7237ms
+     ✓ decision.revise 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 7774ms
+     ✓ decision.revise 성공 재전송은 현재 role 회수를 다시 확인합니다 7853ms
+     ✓ decision.revise 성공 재전송은 현재 membership 회수를 다시 확인합니다 7735ms
+     ✓ decision.preview 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 8024ms
+     ✓ decision.preview 성공 재전송은 현재 role 회수를 다시 확인합니다 9509ms
+     ✓ decision.preview 성공 재전송은 현재 membership 회수를 다시 확인합니다 7372ms
+     ✓ decision.freeze 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 8771ms
+     ✓ decision.freeze 성공 재전송은 현재 role 회수를 다시 확인합니다 8068ms
+     ✓ decision.freeze 성공 재전송은 현재 membership 회수를 다시 확인합니다 7320ms
+     ✓ decision.record 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 9481ms
+     ✓ decision.record 성공 재전송은 현재 role 회수를 다시 확인합니다 7052ms
+     ✓ decision.record 성공 재전송은 현재 membership 회수를 다시 확인합니다 7499ms
+     ✓ review.export 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 11677ms
+     ✓ review.export 성공 재전송은 현재 role 회수를 다시 확인합니다 6723ms
+     ✓ review.export 성공 재전송은 현재 membership 회수를 다시 확인합니다 5078ms
+     ✓ portfolio.decision 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 4900ms
+     ✓ portfolio.decision 성공 재전송은 현재 role 회수를 다시 확인합니다 5147ms
+     ✓ portfolio.decision 성공 재전송은 현재 membership 회수를 다시 확인합니다 6013ms
+     ✓ portfolio.authorization 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 7869ms
+     ✓ portfolio.authorization 성공 재전송은 현재 role 회수를 다시 확인합니다 6479ms
+     ✓ portfolio.authorization 성공 재전송은 현재 membership 회수를 다시 확인합니다 6406ms
+     ✓ portfolio.budget 같은 key·같은 명령은 결과 1개이며 다른 본문은 저장 없이 거부합니다 9343ms
+     ✓ portfolio.budget 성공 재전송은 현재 role 회수를 다시 확인합니다 7901ms
+     ✓ portfolio.budget 성공 재전송은 현재 membership 회수를 다시 확인합니다 8432ms
+
+ Test Files  4 passed (4)
+      Tests  58 passed | 7 skipped (65)
+   Start at  16:03:22
+   Duration  310.44s (tests 97%, transform 2%, import 1%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-d4-reverify/mutation-other42-and-evidence/vitest-results.json
+

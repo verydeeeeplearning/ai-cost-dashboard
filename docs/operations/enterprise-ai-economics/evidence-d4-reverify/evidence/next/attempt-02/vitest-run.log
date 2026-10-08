@@ -1,0 +1,93 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+stdout | test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다
+✓ Running next.config.mjs took 26ms
+
+stdout | test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다
+○ Compiling /[...fixture] ...
+
+ GET /__fixture/ready 200 in 5.4s (next.js: 5.4s, application-code: 56ms)
+ GET /__fixture/ready 401 in 34ms (next.js: 20ms, application-code: 14ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases 403 in 57ms (next.js: 26ms, application-code: 31ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/81e26e7f-9353-8173-87b5-ce3579370b3c/evaluations/preview 403 in 54ms (next.js: 24ms, application-code: 30ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/a2312788-4350-8946-84ce-86da016774bd/decisions 403 in 50ms (next.js: 20ms, application-code: 29ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports 403 in 84ms (next.js: 29ms, application-code: 55ms)
+ ❯ |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts (8 tests | 7 failed) 85077ms
+   ❯ d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 (8)
+     ✓ 실제 Next 요청에서 synthetic bearer가 없으면 fixture가 401을 반환한다 53ms
+     × decision.create 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 18543ms
+     × decision.revise 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 7068ms
+     × decision.preview 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 7372ms
+     × decision.freeze 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 6150ms
+     × decision.record 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 7290ms
+     × portfolio.decision 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 10029ms
+     × review.export 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다 7000ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > decision.create 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > decision.record 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > review.export 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+AssertionError: {"code":"ORIGIN_MISMATCH","message":"다른 사이트에서 보낸 요청이라 처리하지 않았다.","retryable":false,"requestId":"project-http-1"}: expected 403 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 403
+
+ ❯ test/integration/http/enterprise/evidence-d4-next-tcp.test.ts:128:80
+    127|           server!.select(spec)
+    128|           const key = randomUUID()
+    129|           const first = await post(spec, key)
+       |                                             ^
+    130|           finding.first = first
+    131|           expect(first.status, JSON.stringify(first.body)).toBe(spec.s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > decision.revise 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > decision.freeze 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > portfolio.decision 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+TypeError: fetch failed
+ ❯ post test/integration/http/enterprise/evidence-d4-next-tcp.test.ts:29:19
+     27|   'decision.freeze',
+     28|   'decision.record',
+     29|   'portfolio.decision',
+       |                   ^
+     30|   'review.export',
+     31| ]
+ ❯ test/integration/http/enterprise/evidence-d4-next-tcp.test.ts:126:19
+
+Caused by: Error: read ECONNRESET
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4077, code: 'ECONNRESET', syscall: 'read' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 > decision.preview 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+AssertionError: {"code":"ORIGIN_MISMATCH","message":"다른 사이트에서 보낸 요청이라 처리하지 않았다.","retryable":false,"requestId":"project-http-1"}: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ test/integration/http/enterprise/evidence-d4-next-tcp.test.ts:128:80
+    127|           server!.select(spec)
+    128|           const key = randomUUID()
+    129|           const first = await post(spec, key)
+       |                                             ^
+    130|           finding.first = first
+    131|           expect(first.status, JSON.stringify(first.body)).toBe(spec.s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 1 passed (8)
+   Start at  16:08:54
+   Duration  95.94s (tests 89%, import 6%, transform 5%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-d4-reverify/next/vitest-results.json

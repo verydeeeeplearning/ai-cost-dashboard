@@ -1,0 +1,49 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+stdout | test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다
+✓ Running next.config.ts took 458ms
+
+stdout | test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다
+○ Compiling /[...fixture] ...
+
+ GET /__fixture/ready 200 in 6.5s (next.js: 6.4s, application-code: 54ms)
+ ❯ |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts (8 tests | 8 skipped) 27985ms
+   ❯ d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다 (8)
+     ↓ 실제 Next 요청에서 synthetic bearer가 없으면 fixture가 401을 반환한다
+     ↓ decision.create 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+     ↓ decision.revise 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+     ↓ decision.preview 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+     ↓ decision.freeze 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+     ↓ decision.record 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+     ↓ portfolio.decision 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+     ↓ review.export 성공 key의 TCP 중첩 재시도와 권리 회수 뒤 replay/fresh 거부를 보존한다
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/evidence-d4-next-tcp.test.ts > d4 실제 Next App Router TCP에서 현재 source rights를 재확인한다
+AssertionError: expected null to be 'Next.js' // Object.is equality
+
+- Expected:
+"Next.js"
+
++ Received:
+null
+
+ ❯ test/integration/http/enterprise/evidence-d4-next-tcp.test.ts:68:71
+     69|       body,
+     70|     })
+     71|     expect(ready.status, JSON.stringify(body)).toBe(200)
+       |  ^
+     72|     expect(body).toMatchObject({ framework: 'Next App Router', port: 3…
+     73|     expect(ready.headers.get('x-powered-by')).toBe('Next.js')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 skipped (8)
+   Start at  16:05:30
+   Duration  39.64s (tests 72%, transform 15%, import 14%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-d4-reverify/next/vitest-results.json
