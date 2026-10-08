@@ -1,0 +1,136 @@
+[
+  {
+    "name": "owning",
+    "command": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "test/integration/http/enterprise/portfolio-state-read.test.ts",
+      "--reporter=json",
+      "--outputFile=docs/operations/enterprise-ai-economics/portfolio-state-read/owning.json"
+    ],
+    "startedAt": "2026-10-08T13:06:46.283Z",
+    "finishedAt": "2026-10-08T13:07:39.953Z",
+    "exitCode": 1,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/portfolio-state-read/owning.log.raw",
+    "bytes": 170,
+    "sha256": "d149b6f03a3b957bdb7813714da4c777cf5779c416a79564fd03db04f135e9c3"
+  },
+  {
+    "name": "regression",
+    "command": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "test/integration/http/enterprise/investment-baseline-mapping-api.test.ts",
+      "test/integration/http/enterprise/investment-authorization-api.test.ts",
+      "test/integration/http/enterprise/portfolio-current-decision.test.ts",
+      "test/integration/db/enterprise/investment-budget-links.test.ts",
+      "test/integration/http/budgets.test.ts",
+      "test/integration/http/enterprise/investment-portfolios-api.test.ts",
+      "--reporter=json",
+      "--outputFile=docs/operations/enterprise-ai-economics/portfolio-state-read/regression.json"
+    ],
+    "startedAt": "2026-10-08T13:07:39.957Z",
+    "finishedAt": "2026-10-08T13:08:25.461Z",
+    "exitCode": 1,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/portfolio-state-read/regression.log.raw",
+    "bytes": 174,
+    "sha256": "b8e6a8ff9d7ac9cd33dd1a60f8da358920e6900a22d39d922a0eba51af1675a7"
+  },
+  {
+    "name": "typecheck",
+    "command": [
+      "pnpm",
+      "typecheck"
+    ],
+    "startedAt": "2026-10-08T13:08:25.463Z",
+    "finishedAt": "2026-10-08T13:08:42.488Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/portfolio-state-read/typecheck.log.raw",
+    "bytes": 127,
+    "sha256": "165daf108562895da70f539259b26ed123841475859afe7be8ed80e05e35b7a3"
+  },
+  {
+    "name": "architecture",
+    "command": [
+      "pnpm",
+      "lint:arch"
+    ],
+    "startedAt": "2026-10-08T13:08:42.492Z",
+    "finishedAt": "2026-10-08T13:08:54.120Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/portfolio-state-read/architecture.log.raw",
+    "bytes": 243,
+    "sha256": "a77dd888e1d654fd73752b499d2f959b4c8250b202f401a0ff2212973f910b53"
+  },
+  {
+    "name": "eslint",
+    "command": [
+      "pnpm",
+      "exec",
+      "eslint",
+      "src/application/enterprise/ports/portfolio-budget-link-repository.ts",
+      "src/application/enterprise/use-cases/read-portfolio-budget-state.ts",
+      "src/infrastructure/db/repositories/enterprise-budget-link-repository.ts",
+      "src/infrastructure/http/routes/enterprise-investment-state-api.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts",
+      "test/support/portfolio-state-read.ts",
+      "test/integration/http/enterprise/portfolio-state-read.test.ts"
+    ],
+    "startedAt": "2026-10-08T13:08:54.122Z",
+    "finishedAt": "2026-10-08T13:09:00.420Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/portfolio-state-read/eslint.log.raw",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "prettier",
+    "command": [
+      "pnpm",
+      "exec",
+      "prettier",
+      "--check",
+      "src/application/enterprise/ports/portfolio-budget-link-repository.ts",
+      "src/application/enterprise/use-cases/read-portfolio-budget-state.ts",
+      "src/infrastructure/db/repositories/enterprise-budget-link-repository.ts",
+      "src/infrastructure/http/routes/enterprise-investment-state-api.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts",
+      "test/support/portfolio-state-read.ts",
+      "test/integration/http/enterprise/portfolio-state-read.test.ts",
+      "docs/operations/enterprise-ai-economics/portfolio-state-read/verify.mjs",
+      "docs/operations/enterprise-ai-economics/portfolio-state-read/README.md"
+    ],
+    "startedAt": "2026-10-08T13:09:00.420Z",
+    "finishedAt": "2026-10-08T13:09:01.428Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/portfolio-state-read/prettier.log.raw",
+    "bytes": 66,
+    "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+  },
+  {
+    "name": "database-drift",
+    "command": [
+      "pnpm",
+      "db:check"
+    ],
+    "startedAt": "2026-10-08T13:09:01.431Z",
+    "finishedAt": "2026-10-08T13:09:04.570Z",
+    "exitCode": 0,
+    "signal": null,
+    "log": "docs/operations/enterprise-ai-economics/portfolio-state-read/database-drift.log.raw",
+    "bytes": 8571,
+    "sha256": "12991b7e0e7563229b629d7dc62ac62d4451afbc235dbd0c540b0b6fdd93d26c"
+  }
+]

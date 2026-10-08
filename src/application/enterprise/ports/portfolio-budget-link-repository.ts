@@ -1,3 +1,4 @@
+import type { EnterpriseApplicabilityTarget } from '@/domain/enterprise/evidence-source'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type {
   BudgetCommitmentLink,
@@ -5,6 +6,16 @@ import type {
   AllocationCashPayment,
 } from '@/domain/enterprise/budget-commitment-link'
 import type { PortfolioAuthorizationRecord } from '@/domain/enterprise/portfolio-authorization'
+
+/** 저장 payload를 확장하지 않는 조회 projection이다. ID는 링크 행의 고정 FK에서 읽는다. */
+export interface PortfolioBudgetLinkReadRow extends BudgetCommitmentLink {
+  readonly baselineMappingRevisionId: string | null
+  readonly baselineMappingEvidenceTargets: readonly {
+    readonly evidenceRevisionId: string
+    readonly applicabilityRevisionId: string
+    readonly target: EnterpriseApplicabilityTarget
+  }[]
+}
 
 /** 두 잠금과 링크 CAS·감사·멱등 완료를 같은 write transaction에서 실행해야 합니다. */
 export interface PortfolioBudgetLinkRepository {
@@ -41,7 +52,7 @@ export interface PortfolioBudgetLinkRepository {
   listAuthorizationLinks(
     scope: EnterpriseScope,
     authorizationId: string,
-  ): Promise<readonly BudgetCommitmentLink[]>
+  ): Promise<readonly PortfolioBudgetLinkReadRow[]>
   /** 현재 승인/링크와 한도 합계를 잠금 상태에서 재검사하며 실패하면 어떤 링크도 저장하지 않습니다. */
   replaceCurrentLink(
     scope: EnterpriseScope,

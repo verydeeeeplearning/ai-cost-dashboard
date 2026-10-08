@@ -1,9 +1,14 @@
+import { enterpriseApplicabilityRevisionSchema } from '@/infrastructure/persistence/enterprise-evidence-schema'
+import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repository'
 import 'server-only'
 import { sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
-import type { PortfolioBudgetLinkRepository } from '@/application/enterprise/ports/portfolio-budget-link-repository'
+import type {
+  PortfolioBudgetLinkRepository,
+  PortfolioBudgetLinkReadRow,
+} from '@/application/enterprise/ports/portfolio-budget-link-repository'
 import type { ProjectBaselineMappingRepository } from '@/application/enterprise/ports/project-baseline-mapping-repository'
 import type { EnterpriseEvidenceRepository } from '@/application/enterprise/ports/evidence-repository'
 import type { BusinessService } from '@/domain/enterprise/business-service'
@@ -303,19 +308,53 @@ export class DrizzleEnterpriseBudgetLinkRepository
     ).rows[0]
     return row?.current_link_id ? this.readLink(scope, String(row.current_link_id)) : null
   }
-  async listAuthorizationLinks(scope: EnterpriseScope, authorizationId: string) {
+  async listAuthorizationLinks(
+    scope: EnterpriseScope,
+    authorizationId: string,
+  ): Promise<readonly PortfolioBudgetLinkReadRow[]> {
     const rows = await this.database.execute(
-      sql`select l.id,a.current_link_id from enterprise_budget_links l join enterprise_budget_allocations a on a.id=l.allocation_id and a.organization_id=l.organization_id and a.data_mode=l.data_mode where l.organization_id=${scope.organizationId} and l.data_mode=${scope.dataMode} and l.authorization_id=${authorizationId} order by l.id`,
+      sql`select l.id,l.baseline_mapping_revision_id,a.current_link_id from enterprise_budget_links l join enterprise_budget_allocations a on a.id=l.allocation_id and a.organization_id=l.organization_id and a.data_mode=l.data_mode where l.organization_id=${scope.organizationId} and l.data_mode=${scope.dataMode} and l.authorization_id=${authorizationId} order by l.id`,
     )
     const links = []
     for (const row of rows.rows) {
       const link = await this.readLink(scope, String(row.id))
       if (!link) throw new PlatformError('INTEGRITY_VIOLATION')
-      links.push(
-        sameInvestmentId(row.current_link_id, link.id)
-          ? link
-          : { ...link, status: 'superseded' as const },
-      )
+      const mappingId =
+        row.baseline_mapping_revision_id === null ? null : String(row.baseline_mapping_revision_id)
+      const targets: PortfolioBudgetLinkReadRow['baselineMappingEvidenceTargets'][number][] = []
+      if (mappingId !== null) {
+        const mapping = await this.getMappingRevision(scope, mappingId)
+        if (!mapping) throw new PlatformError('INTEGRITY_VIOLATION')
+        for (const ref of mapping.evidence) {
+          const found = await this.database.execute(
+            sql`select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower(${ref.applicabilityRevisionId})`,
+          )
+          if (found.rows.length === 0) continue
+          const application = enterpriseApplicabilityRevisionSchema.parse(found.rows[0]!.payload)
+          const binding = await (
+            this.evidence ?? new DrizzleEnterpriseEvidenceRepository(this.database, false)
+          ).readFixedEvidenceBinding(
+            { scope: 'public' },
+            ref.revisionId,
+            ref.applicabilityRevisionId,
+            application.target.revisionId,
+          )
+          if (!binding) throw new PlatformError('INTEGRITY_VIOLATION')
+          targets.push({
+            evidenceRevisionId: ref.revisionId,
+            applicabilityRevisionId: ref.applicabilityRevisionId,
+            target: binding.applicability.target,
+          })
+        }
+      }
+      links.push({
+        ...link,
+        status: sameInvestmentId(row.current_link_id, link.id)
+          ? link.status
+          : ('superseded' as const),
+        baselineMappingRevisionId: mappingId,
+        baselineMappingEvidenceTargets: targets,
+      })
     }
     return links
   }
