@@ -13,7 +13,7 @@ import { callRoute } from '../../../support/http'
 import { ORG_ID } from '../../../support/platform-db'
 
 describe('V4 잔여 계약의 실제 HTTP 재현과 수정 제안', () => {
-  it('[EE-FLOW-02 EE-FLOW-04 EE-MODEL-13] 기준안 누락422와 고정 evaluation target404를 저장 bytes 보존과 함께 기록한다', async () => {
+  it('[EE-FLOW-02 EE-FLOW-04 EE-MODEL-13] 기준안 누락422와 고정 evaluation target201를 저장 bytes 보존과 함께 기록한다', async () => {
     const { f, caseView } = await createAcceptanceAuthorizationFixture()
     try {
       const decisionRoutes = createEnterpriseDecisionRoutes({
@@ -108,7 +108,7 @@ describe('V4 잔여 계약의 실제 HTTP 재현과 수정 제안', () => {
         )
       const fixedEvaluationId = String(before[0]!.id)
       const actual = await condition(fixedEvaluationId)
-      expect(actual).toMatchObject({ status: 404, body: { code: 'NOT_FOUND' } })
+      expect(actual.status).toBe(201)
       const supported = await condition(caseView.revision.id)
       expect(supported.status).toBe(201)
       expect(await evaluationRows()).toEqual(before)
@@ -144,7 +144,8 @@ describe('V4 잔여 계약의 실제 HTTP 재현과 수정 제안', () => {
           supportedCaseRevision: supported,
           originalExpected:
             '고정 의사결정에 연결된 재검토 조건·신호 및 원인 멱등; 과거 결정 자동 변경 없음',
-          evidenceScope: 'same-service evaluation exists; target_revision lookup does not admit it',
+          evidenceScope:
+            'same-service evaluation exists; target_revision now admits the same-service fixed evaluation; full signal journey is separate',
         },
         before,
         after: await evaluationRows(),

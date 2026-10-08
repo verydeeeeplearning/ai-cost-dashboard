@@ -18,3 +18,6 @@ V3/V4 followup 7ead62b→b98d7dc 통합, native artifact_sha256 57개 Git bytes 
 
 ## 남은 기능
 지원 요금 typed 정책 저장/소비; billing 실제 fixed projection/counterfactual와 확인→후속 signal; tail/readiness 소비; raw parser/mapping/보존 만료 기능; UI/Next 실 사용자 흐름·180개 정확 판정; 이후 고정 HEAD whole gate. 실제 고객/운영 DB/외부 발송 보류는 유지한다.
+
+
+G04 판정 대사: acceptance-task-map.csv의 concrete_oracle는 같은 측정 행 p99 검사와 평균-only의 p99 충족 미확인이며 dataset_mode=synthetic_or_legacy_golden이다. 실제 공개 p99 양성이 필수라는 문장은 해당 원래 수용 기준에 없다. 합성 양성·위반/실제 공개 결측을 분리하고 source parser/consumer/UI를 연결한 뒤 판정한다. 현재 UI/consumer 완료를 선언하지 않는다.

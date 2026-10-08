@@ -1,3 +1,12 @@
+import {
+  evidenceTargets,
+  requireEvidenceReferenceAccess,
+} from '@/application/enterprise/evidence-reference-access'
+import {
+  decisionEvidenceDataKind,
+  resolveDecisionTargetReferences,
+} from '@/application/enterprise/decision-target-access'
+import { DrizzleEnterpriseReviewReader } from './repositories/enterprise-review-reader'
 import 'server-only'
 import { sql } from 'drizzle-orm'
 import type {
@@ -106,6 +115,94 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
       String(row.target_revision_id),
     )
   }
+  private async caseAccess(
+    context: RequestContext,
+    scope: EnterpriseScope,
+    caseRevisionId: string,
+    purpose: 'read' | 'process',
+  ) {
+    const owner = await this.ports.cases.getRevision(scope, caseRevisionId)
+    if (!owner) throw new PlatformError('NOT_FOUND')
+    const references = [
+      ...(await resolveDecisionTargetReferences(this.ports, scope, owner.targets, {
+        context,
+        purpose,
+      })),
+    ]
+    for (const alternative of await this.ports.cases.listAlternativeRevisions(scope, owner.id)) {
+      await requireEvidenceReferenceAccess(
+        this.ports,
+        context,
+        scope,
+        alternative.evidence,
+        evidenceTargets([
+          ...owner.targets,
+          ...alternative.components.flatMap((component) =>
+            component.target ? [component.target] : [],
+          ),
+        ]),
+        purpose,
+      )
+      references.push(
+        ...alternative.evidence.map((ref): EnterpriseDataReference =>
+          ref.scope === 'public'
+            ? { kind: 'public' }
+            : {
+                kind: 'organization',
+                organizationId: ref.organizationId,
+                dataKind: decisionEvidenceDataKind(ref.dataType),
+              },
+        ),
+      )
+    }
+    for (const ref of references) this.references.set(JSON.stringify(ref), ref)
+    await this.ports.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: scope.organizationId,
+      action: 'enterprise.read',
+      references,
+    })
+  }
+  private async evaluationAccess(
+    context: RequestContext,
+    scope: EnterpriseScope,
+    kind: 'tca' | 'economic' | 'decision',
+    id: string,
+    purpose: 'read' | 'process',
+  ) {
+    const reader = new DrizzleEnterpriseReviewReader(this.database, this.ports, this.observations)
+    const packet = await reader.getFixed(scope, kind, id)
+    if (!packet) throw new PlatformError('INTEGRITY_VIOLATION')
+    for (const ref of packet.references) this.references.set(JSON.stringify(ref), ref)
+    await this.ports.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: scope.organizationId,
+      action: 'enterprise.read',
+      references: packet.references,
+    })
+    if (purpose === 'process')
+      await reader.requireSourceUses(
+        packet,
+        ['read', 'process', 'internal_report'],
+        context.now.toISOString(),
+      )
+    else
+      for (const source of packet.sources) {
+        const control = await this.evidence.getSourceControl(
+          source.context,
+          source.sourceRevisionId,
+        )
+        const rights = control?.currentRightsRevisionId
+          ? await this.evidence.getRightsRevision(source.context, control.currentRightsRevisionId)
+          : null
+        if (
+          !rights ||
+          control?.state === 'access_restricted' ||
+          !decideEnterpriseSourceUse(rights, 'read', context.now.toISOString()).allowed
+        )
+          throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+      }
+  }
   async require(
     scope: EnterpriseScope,
     serviceId: string,
@@ -118,7 +215,7 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
     assertEnterpriseUuid(id)
     await this.access(context, scope)
     if (!(await this.ports.services.getById(scope, serviceId))) throw new PlatformError('NOT_FOUND')
-    if (kind === 'evaluation_run') {
+    if (kind === 'evaluation_run' || kind === 'target_revision') {
       const tca = await this.ports.tcaEvaluations.getById(scope, id)
       if (tca) {
         const boundary = await this.ports.costLedgers.getBoundaryRevision(
@@ -128,6 +225,7 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
         if (boundary?.target.type !== 'service' || boundary.target.serviceId !== serviceId)
           throw new PlatformError('NOT_FOUND')
         await this.access(context, scope, 'billing')
+        await this.evaluationAccess(context, scope, 'tca', id, purpose)
         return
       }
       const economic = await this.observations.getRevision(scope, 'economic_evaluation', id)
@@ -135,6 +233,7 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
         if (economic.serviceId !== serviceId) throw new PlatformError('NOT_FOUND')
         for (const data of ['billing', 'measurement', 'value'] as const)
           await this.access(context, scope, data)
+        await this.evaluationAccess(context, scope, 'economic', id, purpose)
         return
       }
       const decision = await this.ports.evaluations.getById(scope, id)
@@ -150,9 +249,10 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
           throw new PlatformError('NOT_FOUND')
         await this.access(context, scope, 'billing')
         await this.access(context, scope, 'measurement')
+        await this.evaluationAccess(context, scope, 'decision', id, purpose)
         return
       }
-      throw new PlatformError('NOT_FOUND')
+      if (kind === 'evaluation_run') throw new PlatformError('NOT_FOUND')
     }
     if (kind === 'target_revision') {
       const service = await this.ports.services.getRevision(scope, id)
@@ -169,6 +269,7 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
           )
         )
           throw new PlatformError('NOT_FOUND')
+        await this.caseAccess(context, scope, fixed.id, purpose)
         return
       }
       const alternative = await this.ports.cases.getAlternativeRevision(scope, id)
@@ -180,6 +281,7 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
           !c.targets.every((target) => target.type === 'service' && target.serviceId === serviceId)
         )
           throw new PlatformError('NOT_FOUND')
+        await this.caseAccess(context, scope, c.id, purpose)
         return
       }
     }

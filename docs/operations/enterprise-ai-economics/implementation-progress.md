@@ -320,3 +320,8 @@ parser/mapping고정개정사슬과raw보존만료실행이현재누락임을확
 ## 2026-10-08 버전 소비 전 고정 엔진 보존
 
 TCA979(51source)와 계획projection92(105source)를 별도 archive/finite dispatcher로 보존. 고정 source DB/HTTP23 + archive/golden29 PASS, type/lint/format/artifact/architecture PASS. 기존95fe/a57 보존. 엔진 보존 자체를 T08/G04 소비 완료로 환산하지 않음. 증거 engine-preservation-979-92/README.md.
+
+
+## 2026-10-08 R2 고정 평가의 재검토 target
+
+실제 평가 ID target201 연결과 org/mode/service 격리, source 현재 read/process 경계, past bytes·GET무쓰기를 연결. 영향5파일39시험/type/lint/format/architecture PASS. 증거 fixed-review-evaluation-target/README.md. 기존 R1 generic422 및 UI/새평가/billing정정신호/livePG는 후속.
