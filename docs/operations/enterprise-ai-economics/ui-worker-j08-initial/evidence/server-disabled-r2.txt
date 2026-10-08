@@ -1,0 +1,34 @@
+node:internal/modules/cjs/loader:1383
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module '@/infrastructure/persistence/evidence-retention-schema'
+Require stack:
+- C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\src\infrastructure\db\repositories\evidence-retention-repository.ts
+- C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\src\infrastructure\db\repositories\enterprise-evidence-repository.ts
+- C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\src\infrastructure\db\enterprise-observation-unit-of-work.ts
+- C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\support\enterprise-ui-v6v7-fixture.ts
+- C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\support\enterprise-ui-journey-seed.ts
+- C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\support\enterprise-ui-v6v7-server.ts
+    at node:internal/modules/cjs/loader:1383:15
+    at nextResolveSimple (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+    at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+    at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+    at resolveTsPaths (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+    at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+    at j._resolveFilename (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:18825)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+    at Function._load (node:internal/modules/cjs/loader:1192:37) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\src\\infrastructure\\db\\repositories\\evidence-retention-repository.ts',
+    'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\src\\infrastructure\\db\\repositories\\enterprise-evidence-repository.ts',
+    'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\src\\infrastructure\\db\\enterprise-observation-unit-of-work.ts',
+    'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-fixture.ts',
+    'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-journey-seed.ts',
+    'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-server.ts'
+  ]
+}
+
+Node.js v22.20.0

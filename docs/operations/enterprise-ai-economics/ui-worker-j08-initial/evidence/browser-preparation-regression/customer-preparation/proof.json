@@ -1,0 +1,131 @@
+{
+  "scope": "actual browser + application prepare + browser-only immutable mock drafts; no server clone, customer data, observations, approval or payment",
+  "originalOracle": "J08 server clone remains UNRUN/blocked",
+  "before": {
+    "customer_reviews": 1,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 32,
+    "completed_keys": 2
+  },
+  "after": {
+    "customer_reviews": 1,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 32,
+    "completed_keys": 2
+  },
+  "saved": {
+    "format": "browser-customer-review-preparation",
+    "generation": 2,
+    "records": [
+      {
+        "id": "dba74716-91ec-4ab1-a5df-379c69d5e66c",
+        "preparation": {
+          "id": "4e0143e1-8aea-438f-8515-ba8ce047e4fc",
+          "revisionId": "f3c0bd54-cfd7-4941-8d5d-0f8dac22d456",
+          "dataMode": "customer",
+          "status": "connection_deferred",
+          "customerConnection": "CUSTOMER-01~03",
+          "derivedFrom": {
+            "fixtureRevisionId": "DEMO-OPS-MONTH-r1",
+            "relationship": "audit_only"
+          },
+          "internalValues": {},
+          "observations": [],
+          "publicReferences": [],
+          "requirements": [
+            {
+              "key": "quality",
+              "question": "같은 모집단에서 품질과 사람 공수를 확인했나요?",
+              "ownerRole": "업무 책임자",
+              "requiredFields": [
+                "qualityPopulation",
+                "acceptedOutcomes",
+                "reviewMinutes"
+              ],
+              "disposition": "required",
+              "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+              "fixed": null,
+              "status": "missing"
+            }
+          ],
+          "syntheticDependency": false
+        },
+        "mockInputs": [],
+        "syntheticDependency": false,
+        "execution": "browser_preparation_only",
+        "commandKey": "fb36f5a1-8462-4055-870e-1115879d454c"
+      },
+      {
+        "id": "55c22ee0-4c12-4b09-b1bd-b90f5af22300",
+        "preparation": {
+          "id": "4e0143e1-8aea-438f-8515-ba8ce047e4fc",
+          "revisionId": "f3c0bd54-cfd7-4941-8d5d-0f8dac22d456",
+          "dataMode": "customer",
+          "status": "connection_deferred",
+          "customerConnection": "CUSTOMER-01~03",
+          "derivedFrom": {
+            "fixtureRevisionId": "DEMO-OPS-MONTH-r1",
+            "relationship": "audit_only"
+          },
+          "internalValues": {},
+          "observations": [],
+          "publicReferences": [],
+          "requirements": [
+            {
+              "key": "quality",
+              "question": "같은 모집단에서 품질과 사람 공수를 확인했나요?",
+              "ownerRole": "업무 책임자",
+              "requiredFields": [
+                "qualityPopulation",
+                "acceptedOutcomes",
+                "reviewMinutes"
+              ],
+              "disposition": "required",
+              "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+              "fixed": null,
+              "status": "missing"
+            }
+          ],
+          "syntheticDependency": false
+        },
+        "mockInputs": [
+          {
+            "field": "acceptedOutcomes",
+            "value": "12000",
+            "sourceKind": "synthetic_fixture",
+            "status": "mock_draft"
+          }
+        ],
+        "syntheticDependency": true,
+        "execution": "browser_preparation_only",
+        "commandKey": "15a81590-4678-48a4-be4b-ad491f5ff28c"
+      }
+    ]
+  },
+  "apiWrites": [],
+  "cancelNoWrite": true,
+  "repeatedClickSingleRecord": true,
+  "mobileReloadBackRestored": true,
+  "serverClone": "UNRUN: no persisted clone API at received common checkpoint",
+  "customer": "connection_deferred"
+}

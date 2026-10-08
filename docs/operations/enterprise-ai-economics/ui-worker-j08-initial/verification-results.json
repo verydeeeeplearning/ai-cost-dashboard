@@ -1,0 +1,106 @@
+{
+  "implementation": {
+    "sha": "d88cfaa391a5577f5bf34da54a47da43f5b1b09b",
+    "files": [
+      "src/app/enterprise/server/customer-review-preparation-client.tsx",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "src/app/enterprise/server/server-customer-review-initial-panel.tsx",
+      "src/infrastructure/api-client/enterprise-customer-review-api-client.ts",
+      "test/e2e/enterprise-ui-v6v7/customer-review-server.spec.ts",
+      "test/support/enterprise-ui-j08-playwright.config.ts",
+      "test/unit/infrastructure/api-client/enterprise-ui-customer-review-api-client.test.ts"
+    ],
+    "preparationFixtureFix": "8430d9cba34cd1877e4024b76470da60998cf14e"
+  },
+  "preparationFixtureFix": {
+    "sha": "8430d9cba34cd1877e4024b76470da60998cf14e",
+    "files": 1,
+    "runtimeRed": {
+      "fail": 3,
+      "pass": 0
+    },
+    "green": {
+      "pass": 3,
+      "fail": 0
+    },
+    "negativeOracle": "Untrusted JSON with nonempty internalValues still rejected. randomUUID valid fixture IDs. No production type weakening."
+  },
+  "apiClient": {
+    "initialRed": "Missing new API module; suite failed before test execution (numTotalTests0)",
+    "green": {
+      "pass": 2,
+      "fail": 0
+    }
+  },
+  "owning": {
+    "files": 29,
+    "pass": 123,
+    "fail": 0,
+    "pending": 0
+  },
+  "chromium": {
+    "writerDisabled": {
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "status": 422
+    },
+    "initialServerWriterEnabled": {
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    "existingBrowserPreparationRegression": {
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    "transport": "actual Next HTTP webpack routes/composition/factory/UoW/migrated isolated PGlite; marker bypasses fixture TCP interception",
+    "proofs": [
+      "evidence/browser-disabled-r2/customer-review-server/disabled-proof.json",
+      "evidence/browser-enabled/customer-review-server/initial-proof.json",
+      "evidence/browser-preparation-regression/customer-preparation/proof.json"
+    ]
+  },
+  "quality": {
+    "scopedLint": "PASS8 files",
+    "scopedFormat": "PASS8 files with existing prettier",
+    "arch": "PASS1654modules8535dependencies",
+    "generatedNextTypecheck": "PASS",
+    "productionBuild": "PASS",
+    "afterBuildTypecheck": "PASS",
+    "buildEnvironment": "DB/Clerk env empty onlybuild process; no operatingDB/auth/customer"
+  },
+  "journeyCounts": {
+    "PASS": 8,
+    "FAIL": 1,
+    "UNRUN": 1
+  },
+  "criterionCounts": {
+    "UNRUN": 6,
+    "PASS": 14,
+    "FAIL": 12
+  },
+  "J08Initial": "PASS",
+  "J08Whole": "UNRUN",
+  "port3192": "normal shutdown200; ownserver exit0; listener0; DB/cache/output preserved",
+  "rawFiles": 57,
+  "rawBytes": 1419864,
+  "priorGitExact": 3117,
+  "priorGitBytes": 491458941,
+  "retainedFailures": [
+    "Preparation nonUUID fixture runtime3FAIL and typed negative input mismatch",
+    "New API module missing suite failure before test execution",
+    "Initial startup42P10 old evidence ON CONFLICT versus parent0042 rawblob index",
+    "Missing approved retention schema module after dependency receipt",
+    "First disabled browser connection failure before fixture ready",
+    "Initial typecheck missing receivedcommondependencies",
+    "Wrong absent biome formatter command (not installed); corrected existingprettier PASS"
+  ],
+  "remaining": [
+    "J07 billing limited-scope comparison HTTP absent; wholeFAIL retained",
+    "J08 partial replacement/mixing/recalculation server contract absent; wholeUNRUN retained",
+    "UI publicReferences[] only; pointerpositive/current-rights cases not claimed by this browser proof",
+    "Actual customer/authentication/observed data/production PostgreSQL concurrency deferred"
+  ]
+}

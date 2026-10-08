@@ -1,0 +1,59 @@
+DrizzleQueryError: Failed query: insert into enterprise_evidence_raw_blobs(scope_key,organization_id,data_mode,id,raw_bytes_hash,byte_length,raw_bytes,created_at) values($1,$2,$3,$4,$5,$6,$7,$8) on conflict(scope_key,raw_bytes_hash) do nothing returning id
+params: org:00000000-0000-4000-8000-000000000201:demo,00000000-0000-4000-8000-000000000201,demo,00000000-0000-4000-8000-000000002105,36634e3871b4e1e02c435538dc99da79ea228f412ada88ba9649f27c54a1ea58,84,?쒗뿕???먮Ц?낅땲?? ?ㅼ젣 ?몃? 怨꾩빟?대굹 ?댁슜 議곌굔???꾨떃?덈떎.,Wed Oct 07 2026 09:00:00 GMT+0900 (??쒕?援??쒖???
+    at PglitePreparedQuery.queryWithCache (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc\node_modules\src\pg-core\session.ts:73:11)
+    at async DrizzleEnterpriseEvidenceRepository.insertCapture (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\src\infrastructure\db\repositories\enterprise-evidence-repository.ts:553:26)
+    at async <anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\support\enterprise-ui-v6v7-fixture.ts:196:7)
+    at async <anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:11:1761) {
+  query: 'insert into enterprise_evidence_raw_blobs(scope_key,organization_id,data_mode,id,raw_bytes_hash,byte_length,raw_bytes,created_at) values($1,$2,$3,$4,$5,$6,$7,$8) on conflict(scope_key,raw_bytes_hash) do nothing returning id',
+  params: [
+    'org:00000000-0000-4000-8000-000000000201:demo',
+    '00000000-0000-4000-8000-000000000201',
+    'demo',
+    '00000000-0000-4000-8000-000000002105',
+    '36634e3871b4e1e02c435538dc99da79ea228f412ada88ba9649f27c54a1ea58',
+    84,
+    <Buffer ec 8b 9c ed 97 98 ec 9a a9 20 ec 9b 90 eb ac b8 ec 9e 85 eb 8b 88 eb 8b a4 2e 20 ec 8b a4 ec a0 9c 20 ec 99 b8 eb b6 80 20 ea b3 84 ec 95 bd ec 9d b4 ... 34 more bytes>,
+    2026-10-07T00:00:00.000Z
+  ],
+  cause: error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+      at Ie.la (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
+      at Ie.Qa (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
+      at Ie.parse (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:18520)
+      at _e.Ia (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:15:1788)
+      at <anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:15:1161)
+      at wasm://wasm/0267bb86:wasm-function[10930]:0x5a5ccf
+      at wasm://wasm/0267bb86:wasm-function[3585]:0x27eaeb
+      at wasm://wasm/0267bb86:wasm-function[3627]:0x2869d1
+      at wasm://wasm/0267bb86:wasm-function[3637]:0x286c2d
+      at wasm://wasm/0267bb86:wasm-function[9914]:0x54fd4d {
+    length: 148,
+    severity: 'ERROR',
+    code: '42P10',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'plancat.c',
+    line: '960',
+    routine: 'infer_arbiter_indexes',
+    query: 'insert into enterprise_evidence_raw_blobs(scope_key,organization_id,data_mode,id,raw_bytes_hash,byte_length,raw_bytes,created_at) values($1,$2,$3,$4,$5,$6,$7,$8) on conflict(scope_key,raw_bytes_hash) do nothing returning id',
+    params: [
+      'org:00000000-0000-4000-8000-000000000201:demo',
+      '00000000-0000-4000-8000-000000000201',
+      'demo',
+      '00000000-0000-4000-8000-000000002105',
+      '36634e3871b4e1e02c435538dc99da79ea228f412ada88ba9649f27c54a1ea58',
+      84,
+      <Buffer ec 8b 9c ed 97 98 ec 9a a9 20 ec 9b 90 eb ac b8 ec 9e 85 eb 8b 88 eb 8b a4 2e 20 ec 8b a4 ec a0 9c 20 ec 99 b8 eb b6 80 20 ea b3 84 ec 95 bd ec 9d b4 ... 34 more bytes>,
+      2026-10-07T00:00:00.000Z
+    ],
+    queryOptions: { rowMode: 'object', parsers: [Object] }
+  }
+}

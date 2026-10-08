@@ -1,0 +1,46 @@
+{
+  "implementation": {
+    "sha": "d88cfaa391a5577f5bf34da54a47da43f5b1b09b",
+    "files": [
+      "src/app/enterprise/server/customer-review-preparation-client.tsx",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "src/app/enterprise/server/server-customer-review-initial-panel.tsx",
+      "src/infrastructure/api-client/enterprise-customer-review-api-client.ts",
+      "test/e2e/enterprise-ui-v6v7/customer-review-server.spec.ts",
+      "test/support/enterprise-ui-j08-playwright.config.ts",
+      "test/unit/infrastructure/api-client/enterprise-ui-customer-review-api-client.test.ts"
+    ],
+    "preparationFixtureFix": "8430d9cba34cd1877e4024b76470da60998cf14e"
+  },
+  "parentContractSource": "2f79529243005171a883ac27aaf1bcbb42c272ff",
+  "parentContractDocument": "customer-review-production/api-contract.md",
+  "typedImports": [
+    "src/domain/enterprise/customer-review.ts EnterpriseCustomerReview",
+    "src/application/enterprise/use-cases/create-customer-review.ts CreateEnterpriseCustomerReviewInput (Pick fixtureId/publicReferences)",
+    "src/application/enterprise/dtos/context.ts EnterpriseScopeDto"
+  ],
+  "httpContract": {
+    "POST": "/api/organizations/:organizationId/enterprise/customer-reviews",
+    "body": "{fixtureId,publicReferences?}; fixture PF-Q4|B-CASH|OPS-MONTH|P-PRODUCT; no internalValues/observations/rights/approvals",
+    "idempotencyKey": "UUID",
+    "GET": "/api/organizations/:organizationId/enterprise/customer-reviews/:reviewId?dataMode=customer",
+    "writerDisabled": "422 defaultfalse",
+    "response": "EnterpriseCustomerReview; internalValues{} observations[] connection_deferred not_evaluated"
+  },
+  "receivingOnlyDoNotCherryPick": [
+    "19c27276677730fb0390ed48c3f7c9a3be5fc20b",
+    "803b59901216ea39aba005ac1e37333ab0508a4e",
+    "193744a5572a75d41743727c68f1c486eac18ab5",
+    "b244988ba85adc12e7a464cd02c33fbc6cf7ff0d"
+  ],
+  "commonReceipt": "evidence/common-leaf-receipt.json",
+  "migrations": "Parent-owned exact0042/0043/0044 plus originaljournal/snapshots received in approved owncheckout. DB evidence dependencies received unchanged after startup failure. No SQL/schema reauthoring. Parent already owns source2f795292.",
+  "newProductEndpointsAuthoredByUI": 0,
+  "fixtureOnly": "Dedicated port3192, isolated .data/ui-v6v7; enabled writer onlyownserver process. Existing authentication token/actor/org synthetic. Production settings unchanged.",
+  "uiPublicReferences": "empty[] in current browser; no publicpointer positive-rights acceptance claimed",
+  "previousJ01": {
+    "implementation": "c487d8bb4cea8307dab458ac5cabdc829a4565bb",
+    "report": "787ebf1a28c391ddc76b863f430a2884a241074f",
+    "status": "PASS; preserved; not rerun in J08 stage"
+  }
+}

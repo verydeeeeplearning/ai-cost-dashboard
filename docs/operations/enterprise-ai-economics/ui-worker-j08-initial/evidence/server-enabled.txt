@@ -1,0 +1,43 @@
+UI_NEXT_CONFIG_INJECTED
+??Running next.config took 24ms
+UI_NEXT_WEBPACK true nodejs
+UI_NEXT_WEBPACK true edge
+UI_NEXT_WEBPACK false undefined
+UI_NEXT_CONFIG_INJECTED
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3192
+??Compiling /enterprise/synthetic-server/prepare-customer-review ...
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 5.0s (next.js: 4.6s, application-code: 453ms)
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+??Compiling /api/organizations/[organizationId]/enterprise/customer-reviews ...
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews 201 in 6.6s (next.js: 5.7s, proxy.ts: 330ms, application-code: 554ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews"}
+ GET /enterprise/synthetic-server/prepare-customer-review?customerReviewCommand=f3569918-cae4-44af-b68c-c1df4c1c414f&customerReviewCommandFixture=OPS-MONTH&customerReviewCommandOrganization=00000000-0000-4000-8000-000000000201 200 in 500ms (next.js: 148ms, application-code: 352ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews 201 in 65ms (next.js: 28ms, proxy.ts: 14ms, application-code: 22ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer 200 in 3.7s (next.js: 3.3s, proxy.ts: 7ms, application-code: 347ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer 200 in 39ms (next.js: 15ms, proxy.ts: 7ms, application-code: 17ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews 409 in 124ms (next.js: 98ms, proxy.ts: 8ms, application-code: 19ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer 200 in 36ms (next.js: 9ms, proxy.ts: 8ms, application-code: 18ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer 404 in 23ms (next.js: 7ms, proxy.ts: 7ms, application-code: 9ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer 404 in 29ms (next.js: 10ms, proxy.ts: 8ms, application-code: 11ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer 200 in 35ms (next.js: 9ms, proxy.ts: 8ms, application-code: 17ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer"}
+ GET /enterprise/synthetic-server/prepare-customer-review?customerReviewCommand=f3569918-cae4-44af-b68c-c1df4c1c414f&customerReviewCommandFixture=OPS-MONTH&customerReviewCommandOrganization=00000000-0000-4000-8000-000000000201&customerReview=c63082e7-1df9-4807-99b4-09b4efcb3cae 200 in 431ms (next.js: 110ms, application-code: 322ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer 200 in 65ms (next.js: 26ms, proxy.ts: 16ms, application-code: 24ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer"}
+ GET /enterprise/synthetic-server/screens/overview 200 in 4.2s (next.js: 4.0s, application-code: 125ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer 200 in 770ms (next.js: 113ms, proxy.ts: 170ms, application-code: 488ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer"}
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20"}
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 573ms (next.js: 140ms, application-code: 434ms)
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 50ms (next.js: 4ms, application-code: 46ms)
+ GET /enterprise/synthetic-server/screens/overview 200 in 125ms (next.js: 97ms, application-code: 28ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20 200 in 63ms (next.js: 19ms, proxy.ts: 7ms, application-code: 37ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20"}

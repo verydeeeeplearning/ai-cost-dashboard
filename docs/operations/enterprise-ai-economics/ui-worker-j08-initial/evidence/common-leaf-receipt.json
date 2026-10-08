@@ -1,0 +1,27 @@
+{
+  "source": "2f79529243005171a883ac27aaf1bcbb42c272ff",
+  "receivingCommit": "803b59901216ea39aba005ac1e37333ab0508a4e",
+  "paths": [
+    "src/infrastructure/persistence/customer-review-schema.ts",
+    "src/infrastructure/db/repositories/customer-review-repository.ts",
+    "src/infrastructure/db/repositories/customer-review-public-access.ts",
+    "src/infrastructure/db/customer-review-unit-of-work.ts",
+    "src/infrastructure/db/schema/enterprise-customer-reviews.ts",
+    "src/infrastructure/http/routes/enterprise-customer-reviews-api.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/customer-reviews/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/customer-reviews/[reviewId]/route.ts",
+    "src/domain/platform/audit/audit-action.ts",
+    "drizzle/meta/_journal.json",
+    "drizzle/0042_enterprise_evidence_retention.sql",
+    "drizzle/meta/0042_snapshot.json",
+    "drizzle/0043_tca_unit_charge_lines.sql",
+    "drizzle/meta/0043_snapshot.json",
+    "drizzle/0044_enterprise_customer_reviews.sql",
+    "drizzle/meta/0044_snapshot.json",
+    "src/infrastructure/http/routes/enterprise-composition.ts",
+    "src/infrastructure/db/schema/index.ts"
+  ],
+  "composition": "기존 조립에 parent J08 leaf block만 수신",
+  "schemaIndex": "parent 고객 입력서 export만 수신",
+  "numberedMigrations": "정식0042/0043/0044 및 원본journal/snapshot 수신; 재작성 없음"
+}

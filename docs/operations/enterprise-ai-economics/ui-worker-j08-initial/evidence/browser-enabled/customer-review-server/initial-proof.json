@@ -1,0 +1,228 @@
+{
+  "scope": "initial server customer review only; synthetic actor/organization/writer; actual Next HTTP/UoW/migrated isolatedDB; customer integration deferred",
+  "view": {
+    "id": "c63082e7-1df9-4807-99b4-09b4efcb3cae",
+    "status": "connection_deferred",
+    "dataMode": "customer",
+    "createdAt": "2026-10-08T18:57:00.578Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "revisionId": "df306da4-cd47-479e-97ea-cd1004edbb9f",
+    "revisionNo": 1,
+    "derivedFrom": {
+      "relationship": "audit_only",
+      "fixtureRevisionId": "DEMO-OPS-MONTH-r1"
+    },
+    "payloadHash": "9be495f73fb836bad1a6bc4b55aca0191ab01fa5580873b5ff1e61219172e9eb",
+    "resultState": "not_evaluated",
+    "observations": [],
+    "requirements": [
+      {
+        "key": "quality",
+        "fixed": null,
+        "status": "missing",
+        "question": "같은 모집단에서 품질과 사람 공수를 확인했나요?",
+        "ownerRole": "업무 책임자",
+        "disposition": "required",
+        "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+        "requiredFields": [
+          "qualityPopulation",
+          "acceptedOutcomes",
+          "reviewMinutes"
+        ]
+      }
+    ],
+    "schemaVersion": 1,
+    "internalValues": {},
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "parentRevisionId": null,
+    "publicReferences": [],
+    "customerConnection": "CUSTOMER-01~03",
+    "syntheticDependency": false
+  },
+  "network": [
+    {
+      "key": "f3569918-cae4-44af-b68c-c1df4c1c414f",
+      "body": {
+        "fixtureId": "OPS-MONTH"
+      }
+    },
+    {
+      "key": "f3569918-cae4-44af-b68c-c1df4c1c414f",
+      "body": {
+        "fixtureId": "OPS-MONTH"
+      }
+    }
+  ],
+  "before": {
+    "customer_reviews": 0,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 31,
+    "completed_keys": 2
+  },
+  "afterLostAck": {
+    "customer_reviews": 1,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 32,
+    "completed_keys": 2
+  },
+  "final": {
+    "customer_reviews": 1,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 32,
+    "completed_keys": 2
+  },
+  "transport": [
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews",
+      "query": "",
+      "status": 201,
+      "durationMs": 8474
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews",
+      "query": "",
+      "status": 201,
+      "durationMs": 74
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 3681
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 48
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews",
+      "query": "",
+      "status": 409,
+      "durationMs": 133
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 44
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae",
+      "query": "?dataMode=customer",
+      "status": 404,
+      "durationMs": 34
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae",
+      "query": "?dataMode=customer",
+      "status": 404,
+      "durationMs": 41
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 42
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 76
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/c63082e7-1df9-4807-99b4-09b4efcb3cae",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 1738
+    }
+  ],
+  "checks": {
+    "cancelNoWrite": true,
+    "repeatedClickOneCreate": true,
+    "lostAckSameKeyAfterReload": true,
+    "conflict409": true,
+    "revisit": true,
+    "mockDraftNotSent": true,
+    "currentMembership404": true,
+    "back": true,
+    "mobile390": true
+  },
+  "wholeJ08": "UNRUN: partial replacement/mixing/recalculation has no server contract"
+}
