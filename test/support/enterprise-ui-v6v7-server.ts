@@ -314,6 +314,11 @@ async function main() {
     ['POST', 'observations', 'observationRevise', []],
     ['GET', 'observations/([^/]+)/([^/]+)', 'observationRead', ['recordKind', 'entityId']],
     ['GET', 'commercial-plans/([^/]+)/preview', 'commercialPreview', ['revisionId']],
+    ['POST', 'revenue-imports', 'revenuePreview', []],
+    ['GET', 'revenue-imports/([^/]+)', 'revenueRead', ['importId']],
+    ['POST', 'revenue-imports/([^/]+)/validate', 'revenueValidate', ['importId']],
+    ['POST', 'revenue-imports/([^/]+)/confirm', 'revenueConfirm', ['importId']],
+    ['POST', 'revenue-imports/([^/]+)/reject', 'revenueReject', ['importId']],
     ['POST', 'measurement-imports', 'measurementPreview', []],
     ['GET', 'measurement-imports/([^/]+)', 'measurementRead', ['importId']],
     ['POST', 'measurement-imports/([^/]+)/validate', 'measurementValidate', ['importId']],
@@ -368,7 +373,7 @@ async function main() {
   const stats = async () =>
     (
       await fixture.database.client.query(
-        `select (select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
+        `select (select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from observation_revenue_imports) revenue_imports,(select count(*)::int from observation_revisions where record_kind='revenue_dataset') revenue_datasets,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
       )
     ).rows[0]
   const server = createServer(async (req, res) => {

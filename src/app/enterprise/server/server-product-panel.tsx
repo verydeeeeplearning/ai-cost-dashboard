@@ -1,4 +1,5 @@
 'use client'
+import { ServerProductRevenuePanel } from './server-product-revenue-panel'
 import { useRef, useState } from 'react'
 import {
   editorNonNegative,
@@ -145,204 +146,221 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
   }
   useServerInitialLoad(load, command.run)
   return (
-    <ScreenPanel title="서버 상품 조건">
-      <ScreenNotice title="사용자 가격 가정 · 합성 수요">
-        청구 단위·포함량·초과 차단과 원가 확인 범위를 기록합니다. 합성 미리보기는 실제 매출이
-        아닙니다.
-      </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
-      {fieldError && (
-        <p role="alert" id="commercial-field-error">
-          {fieldError} 값을 확인해 주세요.{' '}
-          {fieldError === '품질 비율'
-            ? '0~1 범위가 필요합니다.'
-            : '필수 값과 0 이상 소수 입력을 확인해 주세요.'}{' '}
-          마지막 유효 입력을 복원했습니다.
+    <>
+      <ScreenPanel title="서버 상품 조건">
+        <ScreenNotice title="사용자 가격 가정 · 합성 수요">
+          청구 단위·포함량·초과 차단과 원가 확인 범위를 기록합니다. 합성 미리보기는 실제 매출이
+          아닙니다.
+        </ScreenNotice>
+        {command.error && <p role="alert">{command.error}</p>}
+        {fieldError && (
+          <p role="alert" id="commercial-field-error">
+            {fieldError} 값을 확인해 주세요.{' '}
+            {fieldError === '품질 비율'
+              ? '0~1 범위가 필요합니다.'
+              : '필수 값과 0 이상 소수 입력을 확인해 주세요.'}{' '}
+            마지막 유효 입력을 복원했습니다.
+          </p>
+        )}
+        {fields.map(([label, value, set]) => (
+          <label className={styles.form} key={label}>
+            {label}
+            <input
+              value={value}
+              inputMode="decimal"
+              disabled={command.busy}
+              ref={(element) => {
+                inputs.current[label] = element
+              }}
+              aria-invalid={fieldError === label}
+              aria-describedby={fieldError === label ? 'commercial-field-error' : undefined}
+              onChange={(event) => {
+                if (valid(label, event.target.value))
+                  validValues.current[label] = event.target.value
+                set(event.target.value)
+                setFieldError('')
+                setPreview(null)
+              }}
+            />
+          </label>
+        ))}
+        <p>
+          지원·증분 비용·품질을 비우면 미확인으로 저장합니다. 실제 관측 매출과 실제 고객 지불 의사는
+          생성하지 않습니다.
         </p>
-      )}
-      {fields.map(([label, value, set]) => (
-        <label className={styles.form} key={label}>
-          {label}
-          <input
-            value={value}
-            inputMode="decimal"
+        <label className={styles.form}>
+          초과 처리 방식
+          <select
             disabled={command.busy}
-            ref={(element) => {
-              inputs.current[label] = element
-            }}
-            aria-invalid={fieldError === label}
-            aria-describedby={fieldError === label ? 'commercial-field-error' : undefined}
+            value={overage}
             onChange={(event) => {
-              if (valid(label, event.target.value)) validValues.current[label] = event.target.value
-              set(event.target.value)
-              setFieldError('')
+              setOverage(event.target.value as typeof overage)
+              setPreview(null)
+            }}
+          >
+            <option value="block">처리 한도 차단</option>
+            <option value="charge">초과 사용 과금 가정</option>
+          </select>
+        </label>
+        <label className={workspaceStyles.checkboxLabel}>
+          <input
+            disabled={command.busy}
+            type="checkbox"
+            checked={supportIncluded}
+            onChange={(event) => {
+              setSupportIncluded(event.target.checked)
+              setPreview(null)
+            }}
+          />{' '}
+          지원 비용은 입력 원가에 이미 포함
+        </label>
+        <label className={workspaceStyles.checkboxLabel}>
+          <input
+            disabled={command.busy}
+            type="checkbox"
+            checked={costComplete}
+            onChange={(e) => {
+              setCostComplete(e.target.checked)
               setPreview(null)
             }}
           />
+          합성 범위의 완전 원가 가정 확인
         </label>
-      ))}
-      <p>
-        지원·증분 비용·품질을 비우면 미확인으로 저장합니다. 실제 관측 매출과 실제 고객 지불 의사는
-        생성하지 않습니다.
-      </p>
-      <label className={styles.form}>
-        초과 처리 방식
-        <select
-          disabled={command.busy}
-          value={overage}
-          onChange={(event) => {
-            setOverage(event.target.value as typeof overage)
-            setPreview(null)
-          }}
-        >
-          <option value="block">처리 한도 차단</option>
-          <option value="charge">초과 사용 과금 가정</option>
-        </select>
-      </label>
-      <label className={workspaceStyles.checkboxLabel}>
-        <input
-          disabled={command.busy}
-          type="checkbox"
-          checked={supportIncluded}
-          onChange={(event) => {
-            setSupportIncluded(event.target.checked)
-            setPreview(null)
-          }}
-        />{' '}
-        지원 비용은 입력 원가에 이미 포함
-      </label>
-      <label className={workspaceStyles.checkboxLabel}>
-        <input
-          disabled={command.busy}
-          type="checkbox"
-          checked={costComplete}
-          onChange={(e) => {
-            setCostComplete(e.target.checked)
-            setPreview(null)
-          }}
-        />
-        합성 범위의 완전 원가 가정 확인
-      </label>
-      <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
-        unavailable={command.busy || !!command.error}
-        onClick={() => {
-          if (!validate()) return
-          void command.run(async (signal) => {
-            let segmentId = serverRef('segmentRevision')
-            if (!segmentId) {
-              const fields = {
-                recordKind: 'customer_segment' as const,
-                serviceId: b.serviceId,
-                name: '합성 문의 고객군',
-                description: '개인정보 없는 시연 수요 가정',
-                syntheticDependency: true,
+        <ScreenAction
+          unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+          unavailable={command.busy || !!command.error}
+          onClick={() => {
+            if (!validate()) return
+            void command.run(async (signal) => {
+              let segmentId = serverRef('segmentRevision')
+              if (!segmentId) {
+                const fields = {
+                  recordKind: 'customer_segment' as const,
+                  serviceId: b.serviceId,
+                  name: '합성 문의 고객군',
+                  description: '개인정보 없는 시연 수요 가정',
+                  syntheticDependency: true,
+                }
+                const s = await api.revise(
+                  scope,
+                  { fields, expectedRevisionId: null, expectedGeneration: 0 },
+                  command.key('segment', fields),
+                  signal,
+                )
+                segmentId = s.revision.id
+                rememberServerRef('segmentRevision', segmentId)
               }
-              const s = await api.revise(
+              const fields: Extract<ObservationFields, { recordKind: 'commercial_plan' }> = {
+                recordKind: 'commercial_plan',
+                serviceId: b.serviceId,
+                segmentRevisionId: segmentId,
+                definitionRevisionId: b.measurement.fields.definitionRevisionId,
+                syntheticDependency: true,
+                fields: {
+                  period: b.measurement.fields.period,
+                  unit: 'effective_completion',
+                  currency: 'KRW',
+                  demand: demand.trim() || null,
+                  price: price.trim() || null,
+                  priceBasis: 'user_assumption',
+                  qualityRate: qualityRate.trim() || null,
+                  includedUnits,
+                  overagePolicy: overage,
+                  unitLimit: limit.trim() || null,
+                  baseFee,
+                  discount,
+                  refund,
+                  supportCost: supportCost.trim() || null,
+                  cost: { amount: cost, complete: costComplete, supportIncluded },
+                  incrementalCost: incrementalCost.trim() || null,
+                },
+              }
+              const input = {
+                fields,
+                ...(view ? { entityId: view.revision.entityId } : {}),
+                expectedRevisionId: view?.revision.id ?? null,
+                expectedGeneration: view?.generation ?? 0,
+              }
+              const v = await api.revise(
                 scope,
-                { fields, expectedRevisionId: null, expectedGeneration: 0 },
-                command.key('segment', fields),
+                input,
+                command.key('commercial-plan', input),
                 signal,
               )
-              segmentId = s.revision.id
-              rememberServerRef('segmentRevision', segmentId)
-            }
-            const fields: Extract<ObservationFields, { recordKind: 'commercial_plan' }> = {
-              recordKind: 'commercial_plan',
-              serviceId: b.serviceId,
-              segmentRevisionId: segmentId,
-              definitionRevisionId: b.measurement.fields.definitionRevisionId,
-              syntheticDependency: true,
-              fields: {
-                period: b.measurement.fields.period,
-                unit: 'effective_completion',
-                currency: 'KRW',
-                demand: demand.trim() || null,
-                price: price.trim() || null,
-                priceBasis: 'user_assumption',
-                qualityRate: qualityRate.trim() || null,
-                includedUnits,
-                overagePolicy: overage,
-                unitLimit: limit.trim() || null,
-                baseFee,
-                discount,
-                refund,
-                supportCost: supportCost.trim() || null,
-                cost: { amount: cost, complete: costComplete, supportIncluded },
-                incrementalCost: incrementalCost.trim() || null,
-              },
-            }
-            const input = {
-              fields,
-              ...(view ? { entityId: view.revision.entityId } : {}),
-              expectedRevisionId: view?.revision.id ?? null,
-              expectedGeneration: view?.generation ?? 0,
-            }
-            const v = await api.revise(scope, input, command.key('commercial-plan', input), signal)
-            signal.throwIfAborted()
-            setView(v)
-            setPreview(null)
-            rememberServerRef('commercialPlan', v.revision.entityId)
-          })
-        }}
-      >
-        상품 조건 개정 저장
-      </ScreenAction>
-      <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
-        unavailable={command.busy || !view}
-        onClick={() =>
-          void command.run(async (signal) => {
-            if (!view) return
-            const p = await api.commercialPreview(scope, view.revision.id, signal)
-            signal.throwIfAborted()
-            setPreview(p)
-          })
-        }
-      >
-        서버 상품 조건 미리보기
-      </ScreenAction>
-      {view && (
-        <p data-testid="commercial-plan-revision">
-          상품 고정 개정 {view.revision.id} · 세대 {view.generation} · 합성 의존
-        </p>
-      )}
-      {preview &&
-        view?.revision.recordKind === 'commercial_plan' &&
-        preview.planRevisionId === view.revision.id && (
-          <div data-testid="commercial-preview">
-            <p>상품 고정 조건 {preview.planRevisionId} · 저장 개정으로 계산 · 실제 매출 아님</p>
-            <p>
-              지원 비용 가정 {view.revision.fields.supportCost ?? '미확인'} · 원가 포함{' '}
-              {view.revision.fields.cost.supportIncluded ? '예' : '아니오'} · 증분 비용{' '}
-              {view.revision.fields.incrementalCost ?? '미확인'} · 품질{' '}
-              {view.revision.fields.qualityRate ?? '미확인'} · 실제 관측 매출 없음
-            </p>
-            {preview.result.status === 'unknown' ? (
-              <p>미산정 · {preview.result.reasonCode}</p>
-            ) : (
-              <>
-                <p>
-                  제공 {preview.result.deliveredUnits} {preview.result.unit} · 예상 매출{' '}
-                  {preview.result.expectedRevenue} {preview.result.currency}
-                </p>
-                <p>
-                  범위 차익 {preview.result.scopeMargin} · 단위 원가{' '}
-                  {preview.result.unitCost ?? '분모 없음'} · 지원 비용{' '}
-                  {preview.result.supportStatus}
-                </p>
-              </>
-            )}
-          </div>
+              signal.throwIfAborted()
+              setView(v)
+              setPreview(null)
+              rememberServerRef('commercialPlan', v.revision.entityId)
+            })
+          }}
+        >
+          상품 조건 개정 저장
+        </ScreenAction>
+        <ScreenAction
+          unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+          unavailable={command.busy || !view}
+          onClick={() =>
+            void command.run(async (signal) => {
+              if (!view) return
+              const p = await api.commercialPreview(scope, view.revision.id, signal)
+              signal.throwIfAborted()
+              setPreview(p)
+            })
+          }
+        >
+          서버 상품 조건 미리보기
+        </ScreenAction>
+        {view && (
+          <p data-testid="commercial-plan-revision">
+            상품 고정 개정 {view.revision.id} · 세대 {view.generation} · 합성 의존
+          </p>
         )}
+        {preview &&
+          view?.revision.recordKind === 'commercial_plan' &&
+          preview.planRevisionId === view.revision.id && (
+            <div data-testid="commercial-preview">
+              <p>상품 고정 조건 {preview.planRevisionId} · 저장 개정으로 계산 · 실제 매출 아님</p>
+              <p>
+                지원 비용 가정 {view.revision.fields.supportCost ?? '미확인'} · 원가 포함{' '}
+                {view.revision.fields.cost.supportIncluded ? '예' : '아니오'} · 증분 비용{' '}
+                {view.revision.fields.incrementalCost ?? '미확인'} · 품질{' '}
+                {view.revision.fields.qualityRate ?? '미확인'} · 실제 관측 매출 없음
+              </p>
+              {preview.result.status === 'unknown' ? (
+                <p>미산정 · {preview.result.reasonCode}</p>
+              ) : (
+                <>
+                  <p>
+                    제공 {preview.result.deliveredUnits} {preview.result.unit} · 예상 매출{' '}
+                    {preview.result.expectedRevenue} {preview.result.currency}
+                  </p>
+                  <p>
+                    범위 차익 {preview.result.scopeMargin} · 단위 원가{' '}
+                    {preview.result.unitCost ?? '분모 없음'} · 지원 비용{' '}
+                    {preview.result.supportStatus}
+                  </p>
+                </>
+              )}
+            </div>
+          )}
 
-      <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
-        unavailable={command.busy}
-        onClick={() => void command.run(load)}
-      >
-        현재 권한으로 상품 다시 조회
-      </ScreenAction>
-    </ScreenPanel>
+        <ScreenAction
+          unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+          unavailable={command.busy}
+          onClick={() => void command.run(load)}
+        >
+          현재 권한으로 상품 다시 조회
+        </ScreenAction>
+      </ScreenPanel>
+      {view?.revision.recordKind === 'commercial_plan' && (
+        <ServerProductRevenuePanel
+          key={view.revision.id}
+          scope={scope}
+          plan={view.revision}
+          initialSourceRevisionId={b.measurement.fields.sourceRevisionId}
+          mappingRevisionId={b.measurement.fields.mappingRevisionId}
+        />
+      )}
+    </>
   )
 }
