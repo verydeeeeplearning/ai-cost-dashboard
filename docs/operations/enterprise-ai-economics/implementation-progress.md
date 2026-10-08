@@ -325,3 +325,8 @@ TCA979(51source)와 계획projection92(105source)를 별도 archive/finite dispa
 ## 2026-10-08 R2 고정 평가의 재검토 target
 
 실제 평가 ID target201 연결과 org/mode/service 격리, source 현재 read/process 경계, past bytes·GET무쓰기를 연결. 영향5파일39시험/type/lint/format/architecture PASS. 증거 fixed-review-evaluation-target/README.md. 기존 R1 generic422 및 UI/새평가/billing정정신호/livePG는 후속.
+
+
+## 2026-10-08 R1 기준안 없는 초안의 저장·재방문
+
+nullable 기준안과 후보0/1 작성 중 초안 저장·조회, BASELINE_MISSING/다음 입력, 명시적 선택 후 새 개정 평가·고정 및 과거 초안 bytes 보존을 productionUoW/정식migration 실제 PGlite HTTP로 연결했다. 원래 RED3FAIL/1PASS 및 후보0/1 RED1FAIL/4PASS → 최종6파일52시험PASS. type/scopedlint0warning/format/arch PASS. 증거 decision-readiness-consumer/README.md. demo+합성 customer-mode 계약이며 실제고객/Clerk/Next TCP/브라우저/livePG는 미실행. EE-FLOW-02 서버 oracle PASS, 화면과 전체 여정 판정은 후속이므로 전역61/119는 자동 승격하지 않는다. 부모 예약R3 원시3파일과T08 domain/parser2파일은 integration 미수정.

@@ -1,3 +1,4 @@
+import { assessDecisionReadiness } from '@/domain/enterprise/decision-readiness'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -181,6 +182,7 @@ export class EnterpriseDecisions {
       alternatives: loaded.alternatives.map(alternativeToDto),
       currentDecisionRecordId:
         (await tx.evaluations.getCurrentDecisionRecord(scope, loaded.identity.id))?.id ?? null,
+      readiness: assessDecisionReadiness(loaded.revision),
     }
   }
   async read(
@@ -668,8 +670,18 @@ export class EnterpriseDecisions {
     const keys = input.fields.candidates.map((candidate) => candidate.key)
     if (
       new Set(keys).size !== keys.length ||
-      keys.length < 2 ||
-      !keys.includes(input.fields.baselineKey)
+      (keys.length === 0 && input.fields.baselineKey !== null)
+    )
+      throw new PlatformError('VALIDATION_FAILED')
+    const baselineIndex =
+      input.fields.baselineKey === null ? -1 : keys.indexOf(input.fields.baselineKey)
+    // 구형 클라이언트의 미해결 별칭도 누락 초안으로 보존한다. 명시적인 외부 고정 UUID는 거부한다.
+    if (
+      baselineIndex < 0 &&
+      input.fields.baselineKey !== null &&
+      /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(
+        input.fields.baselineKey,
+      )
     )
       throw new PlatformError('VALIDATION_FAILED')
     const action = previous === null ? 'case.create' : 'case.revise'
@@ -820,7 +832,8 @@ export class EnterpriseDecisions {
         ),
       })
     }
-    const { baselineKey, candidates: _candidates, ...fields } = input.fields
+    const { baselineKey: _baselineKey, candidates: _candidates, ...fields } = input.fields
+    void _baselineKey
     void _candidates
     const revision: DecisionCaseRevision = {
       ...input.scope,
@@ -834,8 +847,8 @@ export class EnterpriseDecisions {
       payloadHash: '0'.repeat(64),
       createdAt,
       createdBy,
-      state: 'reviewing',
-      baselineAlternativeRevisionId: alternatives[keys.indexOf(baselineKey)]!.id,
+      state: baselineIndex < 0 || alternatives.length < 2 ? 'draft' : 'reviewing',
+      baselineAlternativeRevisionId: baselineIndex < 0 ? null : alternatives[baselineIndex]!.id,
       alternativeRevisionIds: alternatives.map((alternative) => alternative.id),
     }
     assertDecisionCaseRevision(revision)
@@ -874,6 +887,28 @@ export class EnterpriseDecisions {
       action,
       references,
     })
+    const readiness = assessDecisionReadiness(loaded.revision)
+    if (readiness.status === 'undetermined')
+      throw new PlatformError(
+        'VALIDATION_REQUIRED',
+        '기준안을 명시적으로 선택해야 고정 평가할 수 있습니다.',
+        {
+          details: { caseRevisionId: loaded.revision.id, readiness },
+        },
+      )
+    if (loaded.alternatives.length < 2)
+      throw new PlatformError(
+        'VALIDATION_REQUIRED',
+        '비교할 대안을 추가해야 고정 평가할 수 있습니다.',
+        {
+          details: {
+            caseRevisionId: loaded.revision.id,
+            readiness,
+            reasonCode: 'ALTERNATIVES_INCOMPLETE',
+            nextInput: { field: 'candidates', action: 'add_comparison_alternative' },
+          },
+        },
+      )
     return {
       actor,
       references,

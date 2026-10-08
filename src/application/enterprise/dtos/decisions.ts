@@ -1,3 +1,4 @@
+import type { DecisionReadiness } from '@/domain/enterprise/decision-readiness'
 import type { EnterpriseCostValueDto } from './context'
 import type {
   DecisionCase,
@@ -74,7 +75,7 @@ export interface DecisionCaseFieldsDto {
   readonly deadline: string | null
   readonly reviewPolicyRevisionId: string | null
   readonly constraints: readonly DecisionConstraint[]
-  readonly baselineKey: string
+  readonly baselineKey: string | null
   readonly candidates: readonly DecisionCandidateInputDto[]
 }
 
@@ -91,6 +92,8 @@ export interface DecisionCaseViewDto {
   readonly revision: DecisionCaseRevision
   readonly alternatives: readonly AlternativeRevisionDto[]
   readonly currentDecisionRecordId: string | null
+  /** 기준안 준비 상태이며, 전체 평가·권한 충족을 뜻하지 않는다. */
+  readonly readiness?: DecisionReadiness
 }
 export interface DecisionPreviewDto {
   readonly caseRevisionId: string

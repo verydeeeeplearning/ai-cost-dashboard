@@ -391,7 +391,7 @@
     "followupIntegration": "b98d7dc",
     "followupNative": "worker36criteria20PASS15PARTIAL1UNRUN;57 artifact entries checked separately"
   },
-  "integrationHead": "3b74f812a54b847bb261129433e5376e04bac100",
+  "integrationHead": "341d17366cfcf4e6a0436bff646715165c5e677b",
   "nextWorkerContract": "docs/operations/enterprise-ai-economics/integration-next-worker-contract.md",
   "decisionSourceRightsRepair": {
     "state": "local_scope_pass",
@@ -411,5 +411,15 @@
     "files": 5,
     "tests": 39,
     "customerNextBrowserLivePg": "unrun"
+  },
+  "decisionBaselineReadiness": {
+    "state": "local_server_scope_pass",
+    "apiContract": "baselineKey nullable; create/read readiness; preview/freeze409 details.readiness",
+    "uiOwner": "parent-assigned UI worker",
+    "evidence": "decision-readiness-consumer/README.md",
+    "globalAcceptance": "pending original oracle and browser adjudication",
+    "files": 6,
+    "tests": 52,
+    "customerMode": "explicit synthetic_fixture contract; no real customer"
   }
 }

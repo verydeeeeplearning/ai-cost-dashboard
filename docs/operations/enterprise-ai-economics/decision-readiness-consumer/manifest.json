@@ -1,0 +1,95 @@
+{
+  "baseHead": "341d17366cfcf4e6a0436bff646715165c5e677b",
+  "createdUtc": "2026-10-08T05:34:36.272712+00:00",
+  "mode": "synthetic demo + customer-mode contract fixtures",
+  "customerAccepted": false,
+  "tests": {
+    "files": 6,
+    "passed": 52,
+    "failed": 0
+  },
+  "commands": [
+    {
+      "command": "pnpm exec vitest run test/integration/http/enterprise/decision-readiness-draft.test.ts test/integration/http/enterprise/decisions-api.test.ts test/integration/http/enterprise/acceptance-residual-contracts.test.ts test/integration/http/enterprise/decision-source-rights.test.ts test/unit/domain/enterprise/decision-readiness.test.ts test/unit/domain/enterprise/decision-readiness-fixed-contract.test.ts --maxWorkers=2 --reporter=json --outputFile=.data/decision-readiness-consumer/complete.json",
+      "exit": 0,
+      "native": "evidence/complete.json"
+    },
+    {
+      "command": "pnpm typecheck",
+      "exit": 0,
+      "native": "evidence/typecheck-last.log"
+    },
+    {
+      "command": "pnpm exec eslint src/application/enterprise/dtos/decisions.ts src/application/enterprise/use-cases/decisions.ts src/infrastructure/http/routes/enterprise-decisions-api.ts test/integration/http/enterprise/decision-readiness-draft.test.ts test/integration/http/enterprise/acceptance-residual-contracts.test.ts --max-warnings=0",
+      "exit": 0,
+      "native": "evidence/lint-last.log"
+    },
+    {
+      "command": "pnpm lint:arch",
+      "exit": 0,
+      "native": "evidence/arch.log"
+    },
+    {
+      "command": "pnpm exec prettier --check src/application/enterprise/dtos/decisions.ts src/application/enterprise/use-cases/decisions.ts src/infrastructure/http/routes/enterprise-decisions-api.ts test/integration/http/enterprise/decision-readiness-draft.test.ts test/integration/http/enterprise/acceptance-residual-contracts.test.ts",
+      "exit": 0,
+      "native": "evidence/format.log"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/red.json",
+      "bytes": 4501,
+      "sha256": "f68cf28a5ae88ebfa21190186a93b1d031797ad4011a01dd77bb9bd54e54101d"
+    },
+    {
+      "path": "evidence/red.log",
+      "bytes": 137,
+      "sha256": "9320a37558d39796201c653c0afea318f635e2c7739bdfa9a37e584431378df7"
+    },
+    {
+      "path": "evidence/red-empty-draft.json",
+      "bytes": 3852,
+      "sha256": "9ecbe13a4c832273dd6e98090ec72ebcb508d327e5060600ec794cfc909b52bd"
+    },
+    {
+      "path": "evidence/red-empty-draft.log",
+      "bytes": 149,
+      "sha256": "5fe711a494a355904e049ad20f8a5c85cbc4611c285ef3509c0d97e8de412302"
+    },
+    {
+      "path": "evidence/complete.json",
+      "bytes": 23411,
+      "sha256": "de6c17a9da8c5a52f3d4671484e573b0f20ea101efb53b3186031f83fe55f1dc"
+    },
+    {
+      "path": "evidence/complete.log",
+      "bytes": 142,
+      "sha256": "faedce47bacd79b593f053e1ceb226113d2839a716a0db96977280af1676de12"
+    },
+    {
+      "path": "evidence/fixed-flow.json",
+      "bytes": 23835,
+      "sha256": "bd1fd88e2e3b4714c28dd042d1e75b4cbeb2c1b16c3e2580a2a30399e7b396bf"
+    },
+    {
+      "path": "evidence/typecheck-last.log",
+      "bytes": 127,
+      "sha256": "fdff423b93f3b202faf6f1f5c881df6f476d4768d15a00b1b8100be9bdbbcfac"
+    },
+    {
+      "path": "evidence/lint-last.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/arch.log",
+      "bytes": 241,
+      "sha256": "817e64fd549f6ab0729b290858bce362c40591eae817f0fc14439dba3f2c835c"
+    },
+    {
+      "path": "evidence/format.log",
+      "bytes": 68,
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    }
+  ]
+}

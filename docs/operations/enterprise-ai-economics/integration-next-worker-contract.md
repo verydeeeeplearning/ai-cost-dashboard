@@ -21,3 +21,8 @@ V3/V4 followup 7ead62b→b98d7dc 통합, native artifact_sha256 57개 Git bytes 
 
 
 G04 판정 대사: acceptance-task-map.csv의 concrete_oracle는 같은 측정 행 p99 검사와 평균-only의 p99 충족 미확인이며 dataset_mode=synthetic_or_legacy_golden이다. 실제 공개 p99 양성이 필수라는 문장은 해당 원래 수용 기준에 없다. 합성 양성·위반/실제 공개 결측을 분리하고 source parser/consumer/UI를 연결한 뒤 판정한다. 현재 UI/consumer 완료를 선언하지 않는다.
+
+## R1 기준안 없는 초안 소비 — 통합 구현 중
+통합 소유 DTO/http/usecase 연결: baselineKey:string|null. 기존 미해결 opaque 별칭도 baselineAlternativeRevisionId:null/state:draft로 저장하며 외부 고정 UUID는 VALIDATION_FAILED로 거부한다. 저장/read/list 응답 readiness는 baseline_selection의 BASELINE_MISSING/nextInput/candidateAlternativeRevisionIds/blocked를 반환한다. 기존 positive DecisionPreviewDto 계약은 유지한다. 미리보기·고정 요청은 현 공통 오류 규칙의 409 VALIDATION_REQUIRED, details={caseRevisionId,readiness}로 안내하고 평가·선택을 저장하지 않는다. UI는 draft 저장 후 응답 고정 대안의 identity+revision을 유지하고 명시적인 candidate key를 선택하여 revise→새 preview→fingerprint freeze한다. 후보0/1개 초안도 저장하되 후보0개에는 baselineKey:null을 명시한다. 한 후보만 명시적 기준안으로 선택한 경우에도 state:draft이고 비교 평가에는 ALTERNATIVES_INCOMPLETE/nextInput:candidates/add_comparison_alternative가 필요하다. 통합의 draft HTTP RED 3fail/1pass를 보존하고 GREEN을 진행 중이다. UI 소유 server-decision-panel.tsx는 수정하지 않았다.
+
+R3 원시 연결 inferencex-schema.ts / benchmark-rows.ts / domain/platform/benchmarks/benchmark-group.ts는 부모 예약 worker 소유이며 integration 미수정.

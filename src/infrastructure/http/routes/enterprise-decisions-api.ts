@@ -133,8 +133,8 @@ const fields = {
   deadline: decisionCaseRevisionSchema.shape.deadline,
   reviewPolicyRevisionId: enterpriseUuidSchema.nullable(),
   constraints: decisionCaseRevisionSchema.shape.constraints,
-  baselineKey: key,
-  candidates: z.array(candidate).min(2).max(1000),
+  baselineKey: key.nullable(),
+  candidates: z.array(candidate).max(1000),
 }
 const createBody = z.strictObject({
   dataMode: enterpriseDataModeSchema,

@@ -13,7 +13,7 @@ import { callRoute } from '../../../support/http'
 import { ORG_ID } from '../../../support/platform-db'
 
 describe('V4 잔여 계약의 실제 HTTP 재현과 수정 제안', () => {
-  it('[EE-FLOW-02 EE-FLOW-04 EE-MODEL-13] 기준안 누락422와 고정 evaluation target201를 저장 bytes 보존과 함께 기록한다', async () => {
+  it('[EE-FLOW-02 EE-FLOW-04 EE-MODEL-13] 기준안 누락 초안201와 고정 evaluation target201를 저장 bytes 보존과 함께 기록한다', async () => {
     const { f, caseView } = await createAcceptanceAuthorizationFixture()
     try {
       const decisionRoutes = createEnterpriseDecisionRoutes({
@@ -78,7 +78,18 @@ describe('V4 잔여 계약의 실제 HTTP 재현과 수정 제안', () => {
         f.request(path + '/decision-cases', 'POST', { dataMode: 'demo', ...fields }),
         { organizationId: ORG_ID },
       )
-      expect(absent).toMatchObject({ status: 422, body: { code: 'VALIDATION_FAILED' } })
+      expect(absent).toMatchObject({
+        status: 201,
+        body: {
+          revision: { state: 'draft', baselineAlternativeRevisionId: null },
+          readiness: {
+            status: 'undetermined',
+            reasonCode: 'BASELINE_MISSING',
+            nextInput: { action: 'select_baseline_alternative' },
+            fixedEvaluation: { status: 'blocked' },
+          },
+        },
+      })
       const observationUnitOfWork = new DrizzleEnterpriseObservationUnitOfWork(f.database.db)
       const routes = createEnterpriseObservationRoutes({
         ...f.deps,
@@ -122,12 +133,13 @@ describe('V4 잔여 계약의 실제 HTTP 재현과 수정 제안', () => {
         dataMode: 'demo',
         syntheticDependency: true,
         customerAcceptance: false,
-        generic422: {
+        missingBaselineDraft: {
           criterion: 'EE-FLOW-02',
           request: { dataMode: 'demo', ...fields },
           actual: absent,
           originalExpected: '기준안 없음은 미결정·다음 입력으로 남고 새 기준안 자동대체 없음',
-          evidenceScope: 'HTTP rejection only; explicit missing-state/next-input missing',
+          evidenceScope:
+            'actual HTTP draft store with explicit missing-state/next-input; full browser journey remains separate',
         },
         fixedDecisionTarget: {
           criteria: ['EE-FLOW-04', 'EE-MODEL-13'],
