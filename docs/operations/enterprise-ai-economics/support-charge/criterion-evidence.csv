@@ -1,0 +1,12 @@
+criterion_id,oracle_id,status,evidence_mode,expected_and_observed,evidence_path
+T09,base_selection,PASS,synthetic_business_actual_local_execution,explicit selected line1000 ->100; selected1000+500 ->150; excluded unknown ignored,test/unit/domain/tca/support-charge.test.ts
+T09,tier_boundaries,PASS,synthetic_business_actual_local_execution,999.99/1000/1000.01 and4999.99/5000/5000.01; graduated vs volume;6000 ->320 vs120,test/unit/domain/tca/support-charge.test.ts
+T09,fixed_minimum_cap,PASS,synthetic_business_actual_local_execution,fixed49.95; floor125; cap80; min/max conflict rejected,test/unit/domain/tca/support-charge.test.ts
+T09,units_scope_period,PASS,synthetic_business_actual_local_execution,money unit/currency/Money currency/period/TZ/org/mode mismatch rejected,test/unit/domain/tca/support-charge.test.ts
+T09,self_reference,PASS,synthetic_business_actual_local_execution,direct/indirect root cycle and supporting line cycle rejected; shared DAG allowed;10000-depth allowed,test/unit/domain/tca/support-charge.test.ts
+T09,unknown_zero,PASS,synthetic_business_actual_local_execution,explicit0/unknown/not_applicable/missing refs distinct; no partial support charge,test/unit/domain/tca/support-charge.test.ts
+T09,precision_and_property,PASS,synthetic_business_actual_local_execution,half-even once after exact products;200 independently expected integer cases,test/unit/domain/tca/support-charge.test.ts
+T09,strict_policy,PASS,synthetic_business_actual_local_execution,v1 JSON normalization; extra fields/mixed policy/invalid tiers rejected,test/unit/infrastructure/persistence/support-charge-policy-schema.test.ts
+T09,legacy_hash,PASS,synthetic_business_actual_local_execution,126 related tests including canonical input/result/hash/budget and actual PGlite DB golden; existing sources unchanged,evidence/regression-vitest.json
+T09,production_connection,UNRUN,unrun,common owner must approve wrapper/ref/manifest and wire UoW/HTTP/UI; product T09 remainsPARTIAL_PASS,production-contract.md
+T09,customer_acceptance,UNRUN,unrun,CUSTOMER-01..05 deferred; synthetic policy not actual supplier/customer contract,README.md

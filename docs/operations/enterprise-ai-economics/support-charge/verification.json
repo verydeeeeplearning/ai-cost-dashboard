@@ -1,0 +1,385 @@
+{
+  "baseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "branch": "codex/windows-enterprise-support-charge",
+  "recordedUtc": "2026-10-08T02:10:08.884831+00:00",
+  "scope": {
+    "fixtureId": "SUPPORT-T09-2026-10",
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "currency": "USD",
+    "period": {
+      "start": "2026-10-01T00:00:00Z",
+      "end": "2026-11-01T00:00:00Z",
+      "timeZone": "UTC"
+    },
+    "data": "synthetic business policy",
+    "execution": "actual local domain/parser; actual isolated PGlite legacy DB golden",
+    "actor": "none for pure domain; existing synthetic actor in legacy application fixture",
+    "publicContractObserved": false,
+    "customerActual": false
+  },
+  "result": {
+    "owningPassed": 46,
+    "relatedRegressionPassed": 126,
+    "totalPassed": 172,
+    "failed": 0,
+    "skipped": 0,
+    "nativeFiles": [
+      {
+        "path": "test/integration/db/calculation-golden.test.ts",
+        "passed": 9,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "path": "test/integration/infrastructure/enterprise-legacy-baseline.test.ts",
+        "passed": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "path": "test/unit/domain/tca/ledger.test.ts",
+        "passed": 24,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "path": "test/unit/domain/tca/support-charge.test.ts",
+        "passed": 33,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "path": "test/unit/domain/value-objects/decimal.test.ts",
+        "passed": 69,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "path": "test/unit/domain/services/recurring-cost.test.ts",
+        "passed": 8,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "path": "test/unit/infrastructure/persistence/support-charge-policy-schema.test.ts",
+        "passed": 13,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "path": "test/unit/application/scenario/prepare-scenario-golden.test.ts",
+        "passed": 2,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "path": "test/unit/application/platform/calculation/decision-result-version.test.ts",
+        "passed": 4,
+        "failed": 0,
+        "pending": 0
+      }
+    ],
+    "fastCheckSamples": 200,
+    "fastCheckNativeCases": 1,
+    "leafOracle": "PASS",
+    "productionConnection": "UNRUN",
+    "wholeT09Product": "PARTIAL_PASS"
+  },
+  "redCommand": {
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "vitest",
+      "run",
+      "test/unit/domain/tca/support-charge.test.ts",
+      "--maxWorkers=1",
+      "--reporter=json",
+      "--outputFile=.data/support-charge/red-vitest.json"
+    ],
+    "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+    "startedUtc": "2026-10-08T01:54:44.489866+00:00",
+    "finishedUtc": "2026-10-08T01:54:47.826043+00:00",
+    "exitCode": 1
+  },
+  "initialGreenCommand": {
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "vitest",
+      "run",
+      "test/unit/domain/tca/support-charge.test.ts",
+      "--maxWorkers=1",
+      "--reporter=json",
+      "--outputFile=.data/support-charge/green-vitest.json"
+    ],
+    "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+    "startedUtc": "2026-10-08T01:57:54.710114+00:00",
+    "finishedUtc": "2026-10-08T01:57:56.542058+00:00",
+    "exitCode": 0
+  },
+  "regressionCommand": {
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "vitest",
+      "run",
+      "test/unit/domain/tca/support-charge.test.ts",
+      "test/unit/infrastructure/persistence/support-charge-policy-schema.test.ts",
+      "test/unit/domain/services/recurring-cost.test.ts",
+      "test/unit/domain/tca/ledger.test.ts",
+      "test/unit/domain/value-objects/decimal.test.ts",
+      "test/integration/infrastructure/enterprise-legacy-baseline.test.ts",
+      "test/unit/application/scenario/prepare-scenario-golden.test.ts",
+      "test/unit/application/platform/calculation/decision-result-version.test.ts",
+      "test/integration/db/calculation-golden.test.ts",
+      "--maxWorkers=1",
+      "--reporter=json",
+      "--outputFile=.data/support-charge/regression-vitest.json"
+    ],
+    "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+    "startedUtc": "2026-10-08T02:02:18.708750+00:00",
+    "finishedUtc": "2026-10-08T02:02:46.731673+00:00",
+    "exitCode": 0
+  },
+  "initialTypecheckCorrected": {
+    "command": ["pnpm.cmd", "typecheck"],
+    "startedUtc": "2026-10-08T01:58:33.388025+00:00",
+    "finishedUtc": "2026-10-08T01:59:40.420057+00:00",
+    "exitCode": 2,
+    "stdoutTail": " string; }' is not assignable to type 'SupportChargePolicy'.\n    Type '{ kind: \"volume\"; version: 1; currency: string; rateBasis: \"list\" | \"contract\" | \"declared_assumption\"; minimumAmount: string | null; maximumAmount: string | null; amount: string; }' is not assignable to type 'PolicyBase & { readonly kind: \"volume\" | \"graduated\"; readonly tiers: readonly SupportChargeTier[]; }'.\n      Property 'tiers' is missing in type '{ kind: \"volume\"; version: 1; currency: string; rateBasis: \"list\" | \"contract\" | \"declared_assumption\"; minimumAmount: string | null; maximumAmount: string | null; amount: string; }' but required in type '{ readonly kind: \"volume\" | \"graduated\"; readonly tiers: readonly SupportChargeTier[]; }'.\ntest/unit/domain/tca/support-charge.test.ts(267,31): error TS2322: Type '{ kind: \"volume\"; version: 1; currency: string; rateBasis: \"list\" | \"contract\" | \"declared_assumption\"; minimumAmount: string | null; maximumAmount: string | null; amount: string; } | { ...; } | { ...; }' is not assignable to type 'SupportChargePolicy'.\n  Type '{ kind: \"volume\"; version: 1; currency: string; rateBasis: \"list\" | \"contract\" | \"declared_assumption\"; minimumAmount: string | null; maximumAmount: string | null; amount: string; }' is not assignable to type 'SupportChargePolicy'.\n    Type '{ kind: \"volume\"; version: 1; currency: string; rateBasis: \"list\" | \"contract\" | \"declared_assumption\"; minimumAmount: string | null; maximumAmount: string | null; amount: string; }' is not assignable to type 'PolicyBase & { readonly kind: \"volume\" | \"graduated\"; readonly tiers: readonly SupportChargeTier[]; }'.\n      Property 'tiers' is missing in type '{ kind: \"volume\"; version: 1; currency: string; rateBasis: \"list\" | \"contract\" | \"declared_assumption\"; minimumAmount: string | null; maximumAmount: string | null; amount: string; }' but required in type '{ readonly kind: \"volume\" | \"graduated\"; readonly tiers: readonly SupportChargeTier[]; }'.\n ELIFECYCLE  Command failed with exit code 2.\n"
+  },
+  "qualityAttempts": [
+    {
+      "label": "typecheck",
+      "command": ["pnpm.cmd", "typecheck"],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+      "startedUtc": "2026-10-08T02:03:06.207269+00:00",
+      "finishedUtc": "2026-10-08T02:03:21.699290+00:00",
+      "exitCode": 0,
+      "logSha256": "391951f493969efc45804c00f2b52d567479ae3b22f97f0a00e397813309ed1a",
+      "stdoutTail": "\n> ai-cost-dashboard@0.1.0 typecheck C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge\n> tsc --noEmit\n\n"
+    },
+    {
+      "label": "lint",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "eslint",
+        "--max-warnings=0",
+        "src/domain/tca/support-charge.ts",
+        "src/infrastructure/persistence/support-charge-policy-schema.ts",
+        "test/support/tca/support-charge-fixture.ts",
+        "test/unit/domain/tca/support-charge.test.ts",
+        "test/unit/infrastructure/persistence/support-charge-policy-schema.test.ts"
+      ],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+      "startedUtc": "2026-10-08T02:03:21.707422+00:00",
+      "finishedUtc": "2026-10-08T02:04:19.510961+00:00",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": ""
+    },
+    {
+      "label": "format",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/tca/support-charge.ts",
+        "src/infrastructure/persistence/support-charge-policy-schema.ts",
+        "test/support/tca/support-charge-fixture.ts",
+        "test/unit/domain/tca/support-charge.test.ts",
+        "test/unit/infrastructure/persistence/support-charge-policy-schema.test.ts"
+      ],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+      "startedUtc": "2026-10-08T02:04:19.512299+00:00",
+      "finishedUtc": "2026-10-08T02:04:20.864003+00:00",
+      "exitCode": 1,
+      "logSha256": "f4a712b51f342eea340b6f4fd61318817855c420c5f319e3ef1435903ce5b953",
+      "stdoutTail": "Checking formatting...\n[warn] test/support/tca/support-charge-fixture.ts\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n"
+    },
+    {
+      "label": "architecture",
+      "command": ["pnpm.cmd", "lint:arch"],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+      "startedUtc": "2026-10-08T02:04:20.874504+00:00",
+      "finishedUtc": "2026-10-08T02:04:43.533729+00:00",
+      "exitCode": 0,
+      "logSha256": "624c81054fffcbc23adc606ea01822d918e46d3d597d4b587966632ed6125bd3",
+      "stdoutTail": "\n> ai-cost-dashboard@0.1.0 lint:arch C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge\n> depcruise src --config .dependency-cruiser.cjs\n\n\n✔ no dependency violations found (1546 modules, 7786 dependencies cruised)\n\n"
+    },
+    {
+      "label": "graft-map",
+      "command": ["pnpm.cmd", "graft:map"],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+      "startedUtc": "2026-10-08T02:04:43.542087+00:00",
+      "finishedUtc": "2026-10-08T02:04:55.668059+00:00",
+      "exitCode": 0,
+      "logSha256": "2dbc7fa199af9676092d84e744ec4a7e1bb4bad61813e1636f242fc24b58cd44",
+      "stdoutTail": "         16 files · 30 symbols   hubs: writeJsonFile (json-file.ts, 3←), files (check-client-bundle.mjs, 2←), hash (tca-engine-artifact.mjs, 2←)\napi/                1 files · 9 symbols   hubs: error (scraping.py, 5←), authorization_error (scraping.py, 2←), respond (scraping.py, 2←)\nnext.config.ts      1 files · 1 symbols\nsrc/proxy.ts        1 files · 1 symbols\ndrizzle.config.ts   1 files · 0 symbols\neslint.config.mjs   1 files · 0 symbols\nplaywright.config.ts1 files · 0 symbols\nplaywright.platform.config.ts1 files · 0 symbols\nvitest.config.mts   1 files · 0 symbols\n\nhotspots: syntheticScenario · function · test/support/application.ts:L497-L531 · 179←  d · function · test/support/values.ts:L4-L4 · 143←  callRoute · function · test/support/http.ts:L14-L26 · 126←  FakeReferenceDataRepository · class · test/support/application.ts:L350-L375 · 97←  createProjectHttpFixture · function · test/support/project-http.ts:L29-L141 · 83←  recordAuditEvent · function · src/application/platform/audit-recorder.ts:L25-L70 · 79←  createTestDatabase · function · test/support/db.ts:L29-L36 · 71←  syntheticRelease · function · test/support/application.ts:L86-L225 · 68←  platformScreenError · function · src/presentation/platform/platform-error.ts:L15-L40 · 66←  FakeHasher · class · test/support/application.ts:L378-L390 · 61←  request · method · src/infrastructure/api-client/platform-api-client.ts:L72-L77 · 58←  prepareScenario · function · src/application/scenario/prepare-scenario.ts:L82-L130 · 47←\n"
+    },
+    {
+      "label": "graft-check",
+      "command": ["pnpm.cmd", "graft:check"],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+      "startedUtc": "2026-10-08T02:04:55.670704+00:00",
+      "finishedUtc": "2026-10-08T02:05:43.849980+00:00",
+      "exitCode": 0,
+      "logSha256": "928d0acc9d73bc0f79889e90d4e333775d6bfe623e8593f8aee003b4bbeaf9b2",
+      "stdoutTail": "\n> ai-cost-dashboard@0.1.0 graft:check C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge\n> node scripts/graft.mjs check\n\ndeep layer: not built (run `graft build --deep` for concept nodes) — wiring graph is the source of truth\n\ngraph check: OK — the wiring graph is in sync with the code. (meaning tier 0% complete — 12153 of 12153 node(s) pending: api/internal/scraping.py, api/internal/scraping.py#authorization_error, api/internal/scraping.py#collect, api/internal/scraping.py#collect.receive, api/internal/scraping.py#error, api/internal/scraping.py#handler, api/internal/scraping.py#handler.do_GET, api/internal/scraping.py#handler.do_POST, … +12145 more. Run `graft build --deep` to summarize them; if a deep build already left these pending, that meaning pass failed — see that build's errors (re-running alone will not clear them))\n"
+    }
+  ],
+  "finalChecks": [
+    {
+      "label": "format-docs-write",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--write",
+        "--ignore-path",
+        ".data/support-charge/empty-ignore",
+        "docs/operations/enterprise-ai-economics/support-charge/README.md",
+        "docs/operations/enterprise-ai-economics/support-charge/production-contract.md"
+      ],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+      "startedUtc": "2026-10-08T02:08:13.632587+00:00",
+      "finishedUtc": "2026-10-08T02:08:14.658967+00:00",
+      "exitCode": 0,
+      "logSha256": "ce3259ee72d4ea40162c8280a53a23c7949b7dab6719ed3c26e0086ec53b2dbf",
+      "stdoutTail": "docs/operations/enterprise-ai-economics/support-charge/README.md 91ms (unchanged)\ndocs/operations/enterprise-ai-economics/support-charge/production-contract.md 48ms (unchanged)\n"
+    },
+    {
+      "label": "format-final",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--check",
+        "--ignore-path",
+        ".data/support-charge/empty-ignore",
+        "src/domain/tca/support-charge.ts",
+        "src/infrastructure/persistence/support-charge-policy-schema.ts",
+        "test/support/tca/support-charge-fixture.ts",
+        "test/unit/domain/tca/support-charge.test.ts",
+        "test/unit/infrastructure/persistence/support-charge-policy-schema.test.ts",
+        "docs/operations/enterprise-ai-economics/support-charge/README.md",
+        "docs/operations/enterprise-ai-economics/support-charge/production-contract.md"
+      ],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+      "startedUtc": "2026-10-08T02:08:14.664789+00:00",
+      "finishedUtc": "2026-10-08T02:08:15.965026+00:00",
+      "exitCode": 0,
+      "logSha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283",
+      "stdoutTail": "Checking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "label": "graft-map-final",
+      "command": ["pnpm.cmd", "graft:map"],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+      "startedUtc": "2026-10-08T02:08:15.965026+00:00",
+      "finishedUtc": "2026-10-08T02:08:27.397990+00:00",
+      "exitCode": 0,
+      "logSha256": "9f875a94f0370bd726b969538bbd5daa02617e7b7a1fb4039322113376987948",
+      "stdoutTail": "         16 files · 30 symbols   hubs: writeJsonFile (json-file.ts, 3←), files (check-client-bundle.mjs, 2←), hash (tca-engine-artifact.mjs, 2←)\napi/                1 files · 9 symbols   hubs: error (scraping.py, 5←), authorization_error (scraping.py, 2←), respond (scraping.py, 2←)\nnext.config.ts      1 files · 1 symbols\nsrc/proxy.ts        1 files · 1 symbols\ndrizzle.config.ts   1 files · 0 symbols\neslint.config.mjs   1 files · 0 symbols\nplaywright.config.ts1 files · 0 symbols\nplaywright.platform.config.ts1 files · 0 symbols\nvitest.config.mts   1 files · 0 symbols\n\nhotspots: syntheticScenario · function · test/support/application.ts:L497-L531 · 179←  d · function · test/support/values.ts:L4-L4 · 143←  callRoute · function · test/support/http.ts:L14-L26 · 126←  FakeReferenceDataRepository · class · test/support/application.ts:L350-L375 · 97←  createProjectHttpFixture · function · test/support/project-http.ts:L29-L141 · 83←  recordAuditEvent · function · src/application/platform/audit-recorder.ts:L25-L70 · 79←  createTestDatabase · function · test/support/db.ts:L29-L36 · 71←  syntheticRelease · function · test/support/application.ts:L86-L225 · 68←  platformScreenError · function · src/presentation/platform/platform-error.ts:L15-L40 · 66←  FakeHasher · class · test/support/application.ts:L378-L390 · 61←  request · method · src/infrastructure/api-client/platform-api-client.ts:L72-L77 · 58←  prepareScenario · function · src/application/scenario/prepare-scenario.ts:L82-L130 · 47←\n"
+    },
+    {
+      "label": "graft-check-final",
+      "command": ["pnpm.cmd", "graft:check"],
+      "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge",
+      "startedUtc": "2026-10-08T02:08:27.421170+00:00",
+      "finishedUtc": "2026-10-08T02:09:33.543969+00:00",
+      "exitCode": 0,
+      "logSha256": "928d0acc9d73bc0f79889e90d4e333775d6bfe623e8593f8aee003b4bbeaf9b2",
+      "stdoutTail": "\n> ai-cost-dashboard@0.1.0 graft:check C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-support-charge\n> node scripts/graft.mjs check\n\ndeep layer: not built (run `graft build --deep` for concept nodes) — wiring graph is the source of truth\n\ngraph check: OK — the wiring graph is in sync with the code. (meaning tier 0% complete — 12153 of 12153 node(s) pending: api/internal/scraping.py, api/internal/scraping.py#authorization_error, api/internal/scraping.py#collect, api/internal/scraping.py#collect.receive, api/internal/scraping.py#error, api/internal/scraping.py#handler, api/internal/scraping.py#handler.do_GET, api/internal/scraping.py#handler.do_POST, … +12145 more. Run `graft build --deep` to summarize them; if a deep build already left these pending, that meaning pass failed — see that build's errors (re-running alone will not clear them))\n"
+    }
+  ],
+  "nativeArtifacts": [
+    {
+      "path": "evidence/red-vitest.json",
+      "bytes": 893,
+      "sha256": "e96204ecfaa118b79e963c4d5f2737ac71b53e37999d6599923d60ba9331cb11"
+    },
+    {
+      "path": "evidence/green-vitest.json",
+      "bytes": 13553,
+      "sha256": "f27a401d4c572980edf1fc5887b9a9ce9726d75e2e0ab4162358c1fe0a5c1367"
+    },
+    {
+      "path": "evidence/regression-vitest.json",
+      "bytes": 66565,
+      "sha256": "b433945efb2027341292928b97dd6ed3e1d18f6a2aaa459e15aac6638035858f"
+    },
+    {
+      "path": "evidence/typecheck.log",
+      "bytes": 130,
+      "sha256": "391951f493969efc45804c00f2b52d567479ae3b22f97f0a00e397813309ed1a"
+    },
+    {
+      "path": "evidence/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/architecture.log",
+      "bytes": 246,
+      "sha256": "624c81054fffcbc23adc606ea01822d918e46d3d597d4b587966632ed6125bd3"
+    },
+    {
+      "path": "evidence/format-final.log",
+      "bytes": 68,
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "evidence/graft-check-final.log",
+      "bytes": 879,
+      "sha256": "928d0acc9d73bc0f79889e90d4e333775d6bfe623e8593f8aee003b4bbeaf9b2"
+    }
+  ],
+  "sourceArtifacts": [
+    {
+      "path": "src/domain/tca/support-charge.ts",
+      "sha256": "de6a059fa2f20a00c66b75a7c62da86219c525b8369ab19ddf82bdf1c341d992"
+    },
+    {
+      "path": "src/infrastructure/persistence/support-charge-policy-schema.ts",
+      "sha256": "7708827003a53658c009b8ac025c99ccba97b9e45b5c0f53164c73fc4df74d2d"
+    },
+    {
+      "path": "test/support/tca/support-charge-fixture.ts",
+      "sha256": "825f6de091f2997716c5dc45f865e428c5eb386b0d3d3411d1a4724c6bdf87dd"
+    },
+    {
+      "path": "test/unit/domain/tca/support-charge.test.ts",
+      "sha256": "4ce110e6ec4344f0a43b95b90c8cb3a4e13398a3efe78bfdf7b0d09a93954e80"
+    },
+    {
+      "path": "test/unit/infrastructure/persistence/support-charge-policy-schema.test.ts",
+      "sha256": "40bdc99bd6e341c6f4c5799f8b3e09dc0e858584b9dc7f54468a770fb2d40ab4"
+    }
+  ],
+  "unchangedBaselineFiles": [
+    "src/domain/services/recurring-cost.ts",
+    "src/domain/tca/cost-line.ts",
+    "src/domain/value-objects/decimal.ts",
+    "src/domain/value-objects/money.ts",
+    "test/support/enterprise/legacy-baselines.ts"
+  ],
+  "postRegressionChanges": "fixture formatting only; production source and assertion files unchanged",
+  "unrun": [
+    "production HTTP/UI/UoW registration",
+    "policy revision and manifest registry integration",
+    "new full coverage/build/global quality gate",
+    "actual customer CUSTOMER-01..05",
+    "operating DB/auth/deploy/push"
+  ],
+  "environment": {
+    "node": "v22.20.0",
+    "pnpm": "10.29.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "workers": 1,
+    "networkCalls": "none; offline locked package install; no actual customer or external model calls"
+  }
+}
