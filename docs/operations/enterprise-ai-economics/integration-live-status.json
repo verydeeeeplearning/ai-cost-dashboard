@@ -597,5 +597,18 @@
     "currentTcaArtifact": "11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b",
     "currentProjectionArtifact": "7bf63192abff77e9a6ebbe6c4c7a8c714c2c6e6e1a2ab9768dbd7f95b1279a8e",
     "wholeG04": "PARTIAL; P01/UI/browser/nativePG/customer UNRUN"
+  },
+  "unitChargeProduction": {
+    "basis": "70a40665 + root-owned append-only0043; checkpoint follows",
+    "owningTests": 83,
+    "relatedRegressionTests": 75,
+    "archiveAndTailTests": 28,
+    "typecheck": "PASS",
+    "scopedLint": "PASS (warning0)",
+    "architecture": "PASS (1654 modules/8523 dependencies)",
+    "databaseCheck": "PASS (152 tables/no drift)",
+    "scope": "actual disk PGlite/production HTTP UoW/registered audit; synthetic conversion source+actor; customer deferred",
+    "wholeCriterion": "PARTIAL until UI/revisit/nativePG/latestwhole",
+    "next": "J08 same-tx persistence/HTTP; billing mode admission/mapping/impact production reader"
   }
 }

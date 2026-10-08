@@ -1,0 +1,141 @@
+{
+  "basis": "staged Git blobs",
+  "baseHead": "70a40665484dd8e909e27d9566d63366bf45e11b",
+  "files": [
+    {
+      "path": ".prettierignore",
+      "bytes": 7904,
+      "sha256": "832db1f6cf84ea14345fb766e18b4d88281508e3c9e995e71fda8661a796b4ef"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "bytes": 6692,
+      "sha256": "6cbfdbc291a8bb79b0a3367d9839b27e65f5282bb7129c48a73b568f4e85c179"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "bytes": 4623,
+      "sha256": "90c9c401098a72a33a7c8ea5d09845592a70c4d5f0410364c116e046af9d1eda"
+    },
+    {
+      "path": "src/application/tca/engine-artifact.json",
+      "bytes": 11334,
+      "sha256": "e6d2b386565fea6452fa130a35b18613a604137d1ebd3c1e20cb29d5eda20df6"
+    },
+    {
+      "path": "src/application/tca/engine-artifact.ts",
+      "bytes": 192,
+      "sha256": "7163dec2f0576faa405d8305a0746ea72e5f2b8827a648f3006e090b766a8ecc"
+    },
+    {
+      "path": "src/application/tca/ledger-commands.ts",
+      "bytes": 16645,
+      "sha256": "b52f9616aee03fabe6f0771faaa08dfe6a066222e1622a3af6b5510a2ec27e5e"
+    },
+    {
+      "path": "src/application/tca/ledger-fields.ts",
+      "bytes": 793,
+      "sha256": "d85e53391f4d630e139c0018a37780fb19a0611ec554a5430daa1679148b66db"
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.json",
+      "bytes": 19516,
+      "sha256": "b06644de1767fa904c29c66ec969607186f07d69ef93edebefd898a06c5deb69"
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.ts",
+      "bytes": 216,
+      "sha256": "1d035220e6bf951bfbc6acfd23030c87c0a3b5413a9d5ef15db7e2ba97006aa6"
+    },
+    {
+      "path": "src/application/tca/ports/cost-ledger-repository.ts",
+      "bytes": 2347,
+      "sha256": "839c12ad79f2cbd8238032a0df967184fc53d1ed07f3b42e0bc49b4eb9322007"
+    },
+    {
+      "path": "src/application/tca/public-price-source.ts",
+      "bytes": 4798,
+      "sha256": "bcd350ce695e2e1aa216361027a7aa5b8459f55e151a82f9774cf26b08fd544d"
+    },
+    {
+      "path": "src/domain/tca/cost-line.ts",
+      "bytes": 11216,
+      "sha256": "95a9f05f207e0c8f7b55f5facda0ca5a484060afd41553071517a913755504b1"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "bytes": 12205,
+      "sha256": "fd746a9d8e31f53a55f08534778cd5a17c58c63479fc0f84842c34b894be6f51"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-ledger-store.ts",
+      "bytes": 31778,
+      "sha256": "b407c689f1a066580be79e75ee2f37903b7d8d09b86e64d890ab18f006623333"
+    },
+    {
+      "path": "src/infrastructure/db/schema/tca-ledger.ts",
+      "bytes": 14444,
+      "sha256": "54dfbd2d21b6abcedacbbd7f47caae8e25549a97d7cc239ef2ece392e267331c"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-tca-ledgers-api.ts",
+      "bytes": 7741,
+      "sha256": "e6ec57ade737fabe3d906176e2e114d3c96e4c2cd8c384ed2ca91ec107b9b39b"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-ledger-schema.ts",
+      "bytes": 8937,
+      "sha256": "6ee9ee7c3c3dd2e8af60a02b63ae6479c3fcb2e619df2ed671516152bb67d15c"
+    },
+    {
+      "path": "test/unit/application/tca/tca-public-tail-consumer.test.ts",
+      "bytes": 11853,
+      "sha256": "b4856956aced38fe333afb4c16ab952b3f7569da2701f85fcb69a7e9a85a61fe"
+    },
+    {
+      "path": "drizzle/0043_tca_unit_charge_lines.sql",
+      "bytes": 16590,
+      "sha256": "dbbee02bea2f277cceb46bb18c22951448d39872c50df930dcab955e9f8b1379"
+    },
+    {
+      "path": "drizzle/meta/0043_snapshot.json",
+      "bytes": 872254,
+      "sha256": "a582c61afe71632c0674afbed102af881798ce005851c7f9319dda7c77ac4eb7"
+    },
+    {
+      "path": "src/application/tca/ports/fixed-charge-conversion.ts",
+      "bytes": 260,
+      "sha256": "6c9c8176a298ac2b219b7c9bf8480bcc84fcfe2a4eb88ed469c12aa01d94ff72"
+    },
+    {
+      "path": "src/application/tca/unit-charge-source.ts",
+      "bytes": 3569,
+      "sha256": "330752eaa27f7de6753440c519d7cfe1ae4fcbf397b0662376b060cf458ef3c7"
+    },
+    {
+      "path": "src/domain/tca/unit-charge-line.ts",
+      "bytes": 4200,
+      "sha256": "768b4023f4db3be513fd6257dd7d665e6904f1df02c6abd9205beee72f21a4a8"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-unit-charge-binding.ts",
+      "bytes": 5696,
+      "sha256": "a313e47599a34f967a960478875e6dfc4aa8e87bd90853c7384f9c5768b8a0b1"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-unit-charge-schema.ts",
+      "bytes": 3606,
+      "sha256": "608d967978c7c691623770309f021b08e886be74666cdd8da10b79c699d0cbc9"
+    },
+    {
+      "path": "test/integration/http/tca-unit-charge-production.test.ts",
+      "bytes": 18172,
+      "sha256": "d58550dd5f29d34bacdf740b4816c47ca79bea8f2591a22aec40b2a478907a17"
+    },
+    {
+      "path": "test/unit/domain/tca/unit-charge-cost-line.test.ts",
+      "bytes": 3542,
+      "sha256": "3b4b6514c6df5f4d5e17523cf6dae327e24114cae170592bfb62993d5601e6e7"
+    }
+  ]
+}

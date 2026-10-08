@@ -1,0 +1,22 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/tca-unit-charge-production.test.ts(64,36): error TS2345: Argument of type '{ id: `${string}-${string}-${string}-${string}-${string}`; entityId: `${string}-${string}-${string}-${string}-${string}`; sourceRevisionId: `${string}-${string}-${string}-${string}-${string}`; rightsRevisionId: `${string}-${string}-${string}-${string}-${string}`; ... 8 more ...; createdBy: string; }' is not assignable to parameter of type 'EnterpriseEvidenceCaptureRevision'.
+  Types of property 'capture' are incompatible.
+    Type '{ sourceLocation: string; storageLocation: string; rawBytesHash: string; mimeType: string; encoding: string; byteLength: number; mode: "link_only"; bodyStored: false; capturedAt: string | null; } | { ...; }' is not assignable to type 'EnterpriseCaptureSpec'.
+      Type '{ sourceLocation: string; storageLocation: string; rawBytesHash: string; mimeType: string; encoding: string; byteLength: number; mode: "link_only"; bodyStored: false; capturedAt: string | null; }' is not assignable to type 'EnterpriseCaptureSpec'.
+        Type '{ sourceLocation: string; storageLocation: string; rawBytesHash: string; mimeType: string; encoding: string; byteLength: number; mode: "link_only"; bodyStored: false; capturedAt: string | null; }' is not assignable to type '{ readonly mode: "stored"; readonly sourceLocation: string; readonly storageLocation: string; readonly bodyStored: true; readonly rawBytesHash: string; readonly capturedAt: string; readonly mimeType: string; readonly encoding: string | null; readonly byteLength: number; }'.
+          Types of property 'mode' are incompatible.
+            Type '"link_only"' is not assignable to type '"stored"'.
+test/integration/http/tca-unit-charge-production.test.ts(75,18): error TS2339: Property 'response' does not exist on type 'RouteResponse'.
+test/integration/http/tca-unit-charge-production.test.ts(81,34): error TS2339: Property 'tcaEvaluationFreeze' does not exist on type '{ tcaPreview: RouteHandler; tcaFreeze: RouteHandler; tcaRead: RouteHandler; tcaExport: RouteHandler; }'.
+test/integration/http/tca-unit-charge-production.test.ts(82,20): error TS2339: Property 'response' does not exist on type 'RouteResponse'.
+test/integration/http/tca-unit-charge-production.test.ts(89,17): error TS2339: Property 'response' does not exist on type 'RouteResponse'.
+test/integration/http/tca-unit-charge-production.test.ts(98,16): error TS2339: Property 'response' does not exist on type 'RouteResponse'.
+test/integration/http/tca-unit-charge-production.test.ts(100,156): error TS2339: Property 'response' does not exist on type 'RouteResponse'.
+test/integration/http/tca-unit-charge-production.test.ts(102,77): error TS2339: Property 'response' does not exist on type 'RouteResponse'.
+test/integration/http/tca-unit-charge-production.test.ts(105,79): error TS2339: Property 'response' does not exist on type 'RouteResponse'.
+test/integration/http/tca-unit-charge-production.test.ts(116,23): error TS2345: Argument of type 'PGlite' is not assignable to parameter of type 'Buffer<ArrayBufferLike>'.
+  Type 'PGlite' is missing the following properties from type 'Buffer<ArrayBufferLike>': slice, subarray, write, toJSON, and 106 more.
+?덭LIFECYCLE??Command failed with exit code 2.

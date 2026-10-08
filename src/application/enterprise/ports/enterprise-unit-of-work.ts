@@ -55,6 +55,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
     | 'getLedgerRevision'
     | 'readFxReference'
     | 'readPriceReference'
+    | 'readChargeConversion'
   >
   readonly fixedReferences: EnterpriseFixedReferenceReader
   readonly measurements: Pick<

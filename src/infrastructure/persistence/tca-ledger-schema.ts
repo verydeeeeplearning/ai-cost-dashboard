@@ -19,6 +19,7 @@ import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
 import { calculatedCost, unknownCost, notApplicableCost } from '@/domain/value-objects/cost-value'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { Money, isCurrencyCode } from '@/domain/value-objects/money'
+import { unitChargeLineSchema } from './tca-unit-charge-schema'
 import {
   enterpriseScopeSchema,
   enterpriseRevisionSchema,
@@ -137,6 +138,8 @@ export const costBoundaryRevisionSchema = z
 export const costLineRevisionSchema = z
   .strictObject({
     ...metadata,
+    schemaVersion: z.union([z.literal(1), z.literal(2)]),
+    unitCharge: unitChargeLineSchema.optional(),
     boundaryRevisionId: enterpriseUuidSchema,
     economicEventId: enterpriseUuidSchema,
     sourceLineKey: z.string().min(1).max(200),

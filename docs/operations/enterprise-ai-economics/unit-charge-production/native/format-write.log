@@ -1,0 +1,18 @@
+src/domain/tca/unit-charge-line.ts 95ms
+src/domain/tca/cost-line.ts 45ms
+src/application/tca/ports/fixed-charge-conversion.ts 2ms (unchanged)
+src/application/tca/ports/cost-ledger-repository.ts 10ms
+src/application/tca/unit-charge-source.ts 14ms
+src/application/tca/ledger-commands.ts 57ms
+src/application/tca/ledger-fields.ts 2ms (unchanged)
+src/application/tca/public-price-source.ts 13ms (unchanged)
+src/application/enterprise/ports/enterprise-unit-of-work.ts 6ms (unchanged)
+src/infrastructure/persistence/tca-unit-charge-schema.ts 16ms
+src/infrastructure/persistence/tca-ledger-schema.ts 20ms
+src/infrastructure/db/repositories/tca-unit-charge-binding.ts 12ms
+src/infrastructure/db/repositories/tca-ledger-store.ts 58ms
+src/infrastructure/db/enterprise-unit-of-work.ts 13ms (unchanged)
+src/infrastructure/db/schema/tca-ledger.ts 23ms (unchanged)
+src/infrastructure/http/routes/enterprise-tca-ledgers-api.ts 21ms
+test/unit/domain/tca/unit-charge-cost-line.test.ts 5ms
+test/integration/http/tca-unit-charge-production.test.ts 24ms

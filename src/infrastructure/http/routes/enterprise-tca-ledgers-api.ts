@@ -14,6 +14,7 @@ import {
   enterpriseDecimalSchema,
 } from '@/infrastructure/persistence/enterprise-context-schema'
 import type { EnterpriseTcaApiDependencies } from './enterprise-tca-api'
+import { chargeAmountInputSchema } from '@/infrastructure/persistence/tca-unit-charge-schema'
 import { defineMutationRoute, defineRoute, type RouteParams } from '../route'
 
 const metadata = {
@@ -41,12 +42,22 @@ export const tcaAssumptionLineFieldsSchema = z
     provenance: true,
     evidenceLevel: true,
     includedInLineId: true,
+    unitCharge: true,
   })
   .extend({ includedInLineKey: z.string().min(1).max(200).nullable() })
+const unitChargeFields = tcaAssumptionLineFieldsSchema
+  .omit({ originalAmount: true, quantity: true, rate: true, rateUnitQuantity: true, fx: true })
+  .extend({
+    charge: chargeAmountInputSchema.omit({ unitConversion: true, fxConversion: true }).extend({
+      unitConversion: enterpriseEvidenceRefSchema.nullable(),
+      fxConversion: enterpriseEvidenceRefSchema.nullable(),
+    }),
+  })
 const body = z.strictObject({
   dataMode: mode,
   boundary: tcaBoundaryFieldsSchema,
   lines: z.array(tcaAssumptionLineFieldsSchema).max(1000),
+  unitCharges: z.array(unitChargeFields).max(1000).optional(),
   publicRates: z
     .array(
       z.strictObject({
@@ -92,6 +103,7 @@ export function createEnterpriseTcaLedgerRoutes(d: EnterpriseTcaApiDependencies)
     boundary: value.boundary,
     lines: value.lines,
     publicRates: value.publicRates ?? [],
+    unitCharges: value.unitCharges ?? [],
   })
   const reviseInput = (params: RouteParams, value: z.infer<typeof reviseBody>): TcaLedgerEdit => ({
     ...createInput(params, value),

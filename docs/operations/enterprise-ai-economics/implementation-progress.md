@@ -404,3 +404,7 @@ Worker 5e697df2/dc4c663d → integration5f6d0a13/4f5aed4c의 원본859 Git blob�
 ## G04 후속: 고정 공개 p99를 입력7·Result3·HTTP·DB에 연결
 
 [정확 계약과 증거](tca-public-tail-consumer/README.md)에 server reader→같은 공개행/hash/단위한도→manifest/Result3→동일tx 저장→actual Next GET/CSV→암호화 strict backup을 연결했다. 실제 단위 미기록은undetermined/jointnull이고 비용·업무분모는 그대로다. 서로 다른51시험과 type/lint/format/arch PASS, old953/aaa를 보존한 new11a/7bf archive 검증 PASS. P01·UI/browser/nativePG·고객 연결과 전체G04는 별도UNRUN이며 공식96/0/84를 유지한다. 부모가 J08application을 관측담당에게 맡겨 root중복편집하지 않으며 T08·billing 생산 저장/common 연결을 다음 우선 작업으로 유지한다.
+
+### 2026-10-08 T08 명시 단위 청구 production 저장 연결
+
+원장 v1과 불변11a/7bf를 보존한 v2, 서버 계산·고정 변환 capture/hash/업무 applicability·현재 처리 권리, 같은 transaction HTTP/감사/멱등/TC·strict backup을 연결했다. 정식0043은 check/trigger만 추가하며152table/no drift다. 국소83+기존75+archive/tail28시험 PASS, 타입/소유 lint/format/arch PASS. 합성 GB/GiB·FX이고 실제 고객 관측·운영은 아니다. UI/브라우저/nativePG/최신whole은 별도이므로180의96PASS/0FAIL/84PARTIAL 유지. J08 leaf1aea5d71→70a40665 수신, 고객 자료 부분교체·실제 DB/HTTP 및 billing mode admission/mapping/impact는 후속 공통 연결이다.

@@ -28,7 +28,7 @@ export interface TcaPublicRateInput {
   readonly taxRecoverable: boolean | null
 }
 export type TcaProjectedPublicRateLine = TcaAssumptionLineFields &
-  Pick<CostLineRevision, 'origin' | 'provenance' | 'evidenceLevel'>
+  Pick<CostLineRevision, 'origin' | 'provenance' | 'evidenceLevel' | 'unitCharge'>
 
 /** 공개 단가만 고정된 사실이다. 수량은 계획 가정이며 원천 구매·관측 사건을 만들지 않는다. */
 export function projectPublicPriceLine(

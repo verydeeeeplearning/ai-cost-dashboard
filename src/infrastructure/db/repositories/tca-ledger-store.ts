@@ -32,6 +32,7 @@ import { readFixedTcaPriceReference } from './tca-fixed-price-reference'
 import { projectPublicPriceLine } from '@/application/tca/public-price-source'
 import type { SupportChargeRepository } from '@/application/tca/ports/support-charge-repository'
 import { supportChargeSourceId } from '@/domain/tca/support-charge-revision'
+import { readFixedChargeConversion, validateFixedUnitCharge } from './tca-unit-charge-binding'
 
 type Row = Record<string, unknown>
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
@@ -114,6 +115,18 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
   }
   readPriceReference(scope: EnterpriseScope, revisionId: string) {
     return readFixedTcaPriceReference(this.database, scope, revisionId)
+  }
+  readChargeConversion(
+    boundary: CostBoundaryRevision,
+    ref: import('@/domain/enterprise/context').EnterpriseEvidenceRef,
+    at: string,
+  ) {
+    return readFixedChargeConversion(
+      new DrizzleEnterpriseEvidenceRepository(this.database, this.inWriteTransaction),
+      boundary,
+      ref,
+      at,
+    )
   }
   private async fxLineReference(
     value: CostLineRevision,
@@ -202,6 +215,7 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
     }
     const evidence = new DrizzleEnterpriseEvidenceRepository(this.database, this.inWriteTransaction)
     const bindings = await readTcaEvidenceBindings(evidence, boundary, [value])
+    validateFixedUnitCharge(value, bindings, writing)
     if (value.origin === 'public_rate_estimate') {
       const failure = () => new PlatformError(writing ? 'VALIDATION_FAILED' : 'INTEGRITY_VIOLATION')
       const binding = bindings.length === 1 ? bindings[0]!.binding : null
@@ -454,7 +468,7 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
     }
     const known = knownLineAmount(value.originalAmount)
     await this.database.execute(
-      sql`insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values(${value.id},${value.organizationId},${value.dataMode},${value.entityId},${value.revisionNo},${value.parentRevisionId},1,${value.payloadHash},${JSON.stringify(toTcaRevisionPayload(value))}::jsonb,${value.createdBy},${new Date(value.createdAt)},${value.boundaryRevisionId},${value.economicEventId},${value.sourceLineKey},${value.categoryId},${value.inclusion},${value.includedInLineId},${value.originalAmount.status},${known?.amount.toString() ?? null},${known?.currency ?? null},${value.sourceProjection?.projectionId ?? null},${value.sourceProjection?.rowKey ?? null})`,
+      sql`insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values(${value.id},${value.organizationId},${value.dataMode},${value.entityId},${value.revisionNo},${value.parentRevisionId},${value.schemaVersion},${value.payloadHash},${JSON.stringify(toTcaRevisionPayload(value))}::jsonb,${value.createdBy},${new Date(value.createdAt)},${value.boundaryRevisionId},${value.economicEventId},${value.sourceLineKey},${value.categoryId},${value.inclusion},${value.includedInLineId},${value.originalAmount.status},${known?.amount.toString() ?? null},${known?.currency ?? null},${value.sourceProjection?.projectionId ?? null},${value.sourceProjection?.rowKey ?? null})`,
     )
     if (value.scope.kind === 'direct_workload')
       await this.database.execute(

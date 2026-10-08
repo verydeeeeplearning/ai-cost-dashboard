@@ -31,6 +31,7 @@ import {
 } from './public-price-source'
 
 import type { TcaBoundaryFields, TcaAssumptionLineFields } from './ledger-fields'
+import { projectUnitChargeLine, type TcaUnitChargeFields } from './unit-charge-source'
 export type { TcaBoundaryFields, TcaAssumptionLineFields } from './ledger-fields'
 export interface TcaLedgerEdit {
   readonly scope: EnterpriseScope
@@ -40,6 +41,7 @@ export interface TcaLedgerEdit {
   readonly boundary: TcaBoundaryFields
   readonly lines: readonly TcaAssumptionLineFields[]
   readonly publicRates?: readonly TcaPublicRateInput[]
+  readonly unitCharges?: readonly TcaUnitChargeFields[]
 }
 export interface TcaLedgerView extends EnterpriseScope {
   readonly ledgerId: string
@@ -99,6 +101,8 @@ export class TcaLedgerCommands {
       evidenceLevel: 'assumed',
       provenance: { sourceKind: 'user_assumption', syntheticDependency: true },
     }))
+    for (const charge of input.unitCharges ?? [])
+      lines.push(await projectUnitChargeLine(tx.costLedgers, boundary, charge))
     for (const rate of input.publicRates ?? []) {
       if (
         boundary.target.type !== 'service' ||
@@ -249,6 +253,7 @@ export class TcaLedgerCommands {
         const line: CostLineRevision = {
           ...fields,
           ...this.metadata(c, input.scope, actor.userId, old),
+          schemaVersion: fields.unitCharge === undefined ? 1 : 2,
           boundaryRevisionId: boundary.id,
           economicEventId: old?.economicEventId ?? this.d.ids.next(),
           includedInLineId: null,

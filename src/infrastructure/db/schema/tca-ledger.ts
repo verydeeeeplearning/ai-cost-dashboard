@@ -223,7 +223,7 @@ export const tcaCostLineRevisions = pgTable(
     ),
     check(
       'ck_tca_line_version',
-      sql`${t.schemaVersion}=1 and ${t.revisionNo}>=1 and (${t.revisionNo}=1)=(${t.parentRevisionId} is null) and ${t.id}<>${t.entityId}`,
+      sql`${t.schemaVersion} in (1,2) and ${t.revisionNo}>=1 and (${t.revisionNo}=1)=(${t.parentRevisionId} is null) and ${t.id}<>${t.entityId}`,
     ),
     check(
       'ck_tca_line_hash',

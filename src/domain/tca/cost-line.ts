@@ -21,6 +21,7 @@ import { type CostComponent } from '@/domain/value-objects/cost-boundary'
 import type { CostValue } from '@/domain/value-objects/cost-value'
 import { Money } from '@/domain/value-objects/money'
 import { type TcaCategory } from './cost-boundary-revision'
+import { assertUnitChargeLine, type UnitChargeLine } from './unit-charge-line'
 
 export const TCA_LEGACY_COMPONENTS = {
   model_api: ['compute'],
@@ -37,6 +38,7 @@ export const TCA_LEGACY_COMPONENTS = {
 } as const satisfies Readonly<Record<TcaCategory, readonly CostComponent[]>>
 
 export interface CostLineRevision extends EnterpriseScope, EnterpriseRevision {
+  readonly unitCharge?: UnitChargeLine
   readonly boundaryRevisionId: string
   readonly economicEventId: string
   readonly sourceLineKey: string
@@ -90,8 +92,21 @@ export function assertCostLineRevision(line: CostLineRevision): void {
   assertEnterpriseScope(line)
   assertEnterpriseRevision(line)
   assertEnterpriseProvenance(line.provenance)
-  if (line.schemaVersion !== 1)
+  if (line.schemaVersion !== 1 && line.schemaVersion !== 2)
     throw new InvalidInputError('schemaVersion', '지원하지 않는 비용 행 형식이다.')
+  if ((line.schemaVersion === 2) !== (line.unitCharge !== undefined))
+    throw new InvalidInputError('unitCharge', 'v2에만 명시 단위 계산을 저장한다.')
+  if (line.unitCharge !== undefined) {
+    if (
+      line.quantity !== null ||
+      line.rate !== null ||
+      line.rateUnitQuantity !== null ||
+      line.fx !== null ||
+      line.sourceProjection !== undefined
+    )
+      throw new InvalidInputError('unitCharge', '명시 계산과 구형 계산·환산을 중복 적용할 수 없다.')
+    assertUnitChargeLine(line.unitCharge, line.originalAmount)
+  }
   assertEnterpriseUuid(line.boundaryRevisionId, 'boundaryRevisionId')
   assertEnterpriseUuid(line.economicEventId, 'economicEventId')
   if (

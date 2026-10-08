@@ -23,4 +23,5 @@ export type TcaAssumptionLineFields = Omit<
   | 'provenance'
   | 'evidenceLevel'
   | 'includedInLineId'
+  | 'unitCharge'
 > & { readonly includedInLineKey: string | null }

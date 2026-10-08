@@ -114,6 +114,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
     costLedgers: {
       readFxReference: costLedgers.readFxReference.bind(costLedgers),
       readPriceReference: costLedgers.readPriceReference.bind(costLedgers),
+      readChargeConversion: costLedgers.readChargeConversion.bind(costLedgers),
       getLedger: costLedgers.getLedger.bind(costLedgers),
       getBoundaryRevision: costLedgers.getBoundaryRevision.bind(costLedgers),
       getCostLineRevision: costLedgers.getCostLineRevision.bind(costLedgers),

@@ -14,6 +14,7 @@ import { benchmarkRowsSchema } from '@/infrastructure/ingestion/inferencex/infer
 import { inferenceXTailLatencyRowOf } from '@/infrastructure/ingestion/inferencex/benchmark-rows'
 import sample from '../../../../docs/design/tca-clustermax/evidence/benchmark-sample-observed.json'
 import { evaluateArchivedTca as evaluate11aArchive } from '@/infrastructure/tca/archives/tca-11a0b9.mjs'
+import { ARCHIVED_11A_TCA_ARTIFACT_HASH } from '@/infrastructure/tca/engine-artifact-registry'
 
 const hasher = new Sha256Hasher()
 const reader = new FixedEnterprisePublicObservationReader()
@@ -69,7 +70,30 @@ async function data() {
 describe('TC 고정 공개 p99 소비', () => {
   it('11a 보관 실행 묶음은 Money를 자기 클래스에 복원하고 실제 고정 p99 문서 전체를 재현한다', async () => {
     const d = await data()
-    expect(await evaluate11aArchive(d, hasher)).toEqual(await evaluateTca(d, hasher))
+    const current = await evaluateTca(d, hasher)
+    const inputManifest = {
+      ...current.inputManifest,
+      engineArtifactHash: ARCHIVED_11A_TCA_ARTIFACT_HASH,
+    }
+    const inputHash = await hasher.sha256Hex(canonicalJson(inputManifest))
+    const fingerprint = await hasher.sha256Hex(
+      canonicalJson({
+        engineVersion: current.engineVersion,
+        engineArtifactHash: ARCHIVED_11A_TCA_ARTIFACT_HASH,
+        policyVersion: current.policyVersion,
+        inputHash,
+        resultHash: current.resultHash,
+      }),
+    )
+    const expected = {
+      ...current,
+      inputManifest,
+      inputHash,
+      fingerprint,
+      engineArtifactHash: ARCHIVED_11A_TCA_ARTIFACT_HASH,
+    }
+    expect(await evaluate11aArchive(d, hasher)).toEqual(expected)
+    expect(parseTcaResultDocument(expected)).toEqual(expected)
   })
   it('공개 고정 표본의 같은 행·정규 해시·정확 단위 한도를 입력7에 보존한다', async () => {
     const fixed = await new FixedEnterprisePublicObservationReader().readFixed(

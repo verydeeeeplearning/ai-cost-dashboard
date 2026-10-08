@@ -1,0 +1,588 @@
+{
+  "dataDir": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\evidence-cross\\946018f0-aa01-456b-b1bd-75f547e216ec",
+  "kind": "actual isolated disk PGlite + production HTTP factory; synthetic source/actor; no customer integration",
+  "direct": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "ledgerId": "de41f928-51eb-4cc1-93e9-6ded971229f4",
+    "generation": 1,
+    "boundary": {
+      "target": {
+        "type": "service",
+        "serviceId": "00000000-0000-4000-8000-000000004302",
+        "serviceRevisionId": "00000000-0000-4000-8000-000000004301"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00Z",
+        "end": "2026-11-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "reportingCurrency": "KRW",
+      "recognitionBasis": "period_cost",
+      "taxonomyVersion": "tca-taxonomy/1",
+      "taxPolicy": "reported",
+      "fxPolicyRevisionId": null,
+      "allocationPolicyRevisionId": null,
+      "categoryScope": [
+        {
+          "categoryId": "model_api",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "ai_seats",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "compute",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "facility_energy",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "data_search",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "platform",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "personnel",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "security_controls",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "model_development",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "change_management",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "maintenance_support",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        }
+      ],
+      "expectedInputs": [
+        {
+          "key": "api",
+          "categoryId": "model_api",
+          "required": true
+        }
+      ],
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "7a46db99-3d1f-434c-acfc-e0e286fbea4c",
+      "entityId": "84c2829d-cf4f-4b08-a7cd-71ca2cbeba7d",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "ffbb5e92842f57ca8582355c958f2a7dfcda0a2ed99009579c7a8f57261e0211",
+      "createdAt": "2026-10-07T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101"
+    },
+    "revision": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "1b4595b6-8214-4fa8-ba74-dc0601ebb8da",
+      "entityId": "de41f928-51eb-4cc1-93e9-6ded971229f4",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "9b208bdfbd75ff8951165eff3441d6fdd579d97969d965303c4fe2574738ba4d",
+      "createdAt": "2026-10-07T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "boundaryRevisionId": "7a46db99-3d1f-434c-acfc-e0e286fbea4c",
+      "lines": [
+        {
+          "sourceLineKey": "api",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [],
+          "chargeType": "charge",
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00Z",
+            "end": "2026-11-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": "2026-10-01T00:00:00Z",
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "검토 담당",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "실제 고객 청구가 아닌 월간 500만 원의 합성 추정"
+          ],
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "2400",
+              "currency": "KRW"
+            }
+          },
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "fx": null,
+          "origin": "manual_assumption",
+          "evidenceLevel": "assumed",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "unitCharge": {
+            "format": "ai-cost-dashboard/unit-charge",
+            "version": 1,
+            "input": {
+              "quantity": {
+                "value": "2000000",
+                "unit": {
+                  "id": "token",
+                  "dimension": "tokens"
+                }
+              },
+              "rate": {
+                "price": {
+                  "amount": "1200",
+                  "currency": "KRW"
+                },
+                "per": {
+                  "quantity": "1000000",
+                  "unit": {
+                    "id": "token",
+                    "dimension": "tokens"
+                  }
+                }
+              },
+              "currency": "KRW",
+              "unitConversion": null,
+              "fxConversion": null
+            },
+            "calculation": {
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "2400",
+                  "currency": "KRW"
+                }
+              },
+              "exactAmount": {
+                "numerator": "2400",
+                "denominator": "1"
+              },
+              "rounding": {
+                "scale": 12,
+                "mode": "half_even"
+              },
+              "appliedConversionPins": []
+            },
+            "conversionFacts": []
+          },
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "a77c3216-0426-4883-b516-adcaa8984a2f",
+          "entityId": "71007c13-648e-4586-82fc-0e1c7dce71b2",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 2,
+          "payloadHash": "5fb3c40c342e7a7600adf8121499558df7feff2884ce2d2398d0d5489946798c",
+          "createdAt": "2026-10-07T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "boundaryRevisionId": "7a46db99-3d1f-434c-acfc-e0e286fbea4c",
+          "economicEventId": "3906d087-634b-4570-b520-ab58de16e055",
+          "includedInLineId": null
+        }
+      ]
+    }
+  },
+  "converted": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "ledgerId": "765d0873-566f-4b55-87fb-650cb82c9921",
+    "generation": 1,
+    "boundary": {
+      "target": {
+        "type": "service",
+        "serviceId": "00000000-0000-4000-8000-000000004302",
+        "serviceRevisionId": "00000000-0000-4000-8000-000000004301"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00Z",
+        "end": "2026-11-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "reportingCurrency": "KRW",
+      "recognitionBasis": "period_cost",
+      "taxonomyVersion": "tca-taxonomy/1",
+      "taxPolicy": "reported",
+      "fxPolicyRevisionId": null,
+      "allocationPolicyRevisionId": null,
+      "categoryScope": [
+        {
+          "categoryId": "model_api",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "ai_seats",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "compute",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "facility_energy",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "data_search",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "platform",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "personnel",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "security_controls",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "model_development",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "change_management",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        },
+        {
+          "categoryId": "maintenance_support",
+          "status": "not_applicable",
+          "reason": "이 합성 비용 범위에 해당 없음",
+          "ownerRole": "검토 담당"
+        }
+      ],
+      "expectedInputs": [
+        {
+          "key": "api",
+          "categoryId": "model_api",
+          "required": true
+        }
+      ],
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "0517fc91-6c39-4133-ad14-7edd78734bca",
+      "entityId": "44866efe-eb60-43f2-ae08-1325da341723",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "dac2f3dddab2289b4cff7949891214039bdd9560da17683632b9f856f9437ed6",
+      "createdAt": "2026-10-07T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101"
+    },
+    "revision": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "6de0380a-4f47-4f36-9463-43a70545f0d6",
+      "entityId": "765d0873-566f-4b55-87fb-650cb82c9921",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "c2113b957891662945035ba6f0a94482c5819989285660ee600322129b443517",
+      "createdAt": "2026-10-07T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "boundaryRevisionId": "0517fc91-6c39-4133-ad14-7edd78734bca",
+      "lines": [
+        {
+          "sourceLineKey": "api",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [],
+          "chargeType": "charge",
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00Z",
+            "end": "2026-11-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": "2026-10-01T00:00:00Z",
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "검토 담당",
+          "taxRecoverable": null,
+          "evidence": [
+            {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "dataType": "telemetry",
+              "revisionId": "d5782a05-b265-455c-a2d4-b62798e3c966",
+              "applicabilityRevisionId": "7f019481-23c6-4e03-b44c-3445af870dea"
+            },
+            {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "dataType": "telemetry",
+              "revisionId": "4d92c9bc-e75b-4aae-b3d6-ea42b1b70cc1",
+              "applicabilityRevisionId": "30fd67ba-96c4-4530-8eba-5dc990d91c40"
+            }
+          ],
+          "assumptions": [
+            "실제 고객 청구가 아닌 월간 500만 원의 합성 추정"
+          ],
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "26077.032089233398",
+              "currency": "KRW"
+            }
+          },
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "fx": null,
+          "origin": "manual_assumption",
+          "evidenceLevel": "assumed",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "unitCharge": {
+            "format": "ai-cost-dashboard/unit-charge",
+            "version": 1,
+            "input": {
+              "quantity": {
+                "value": "1",
+                "unit": {
+                  "id": "GB",
+                  "dimension": "storage"
+                }
+              },
+              "rate": {
+                "price": {
+                  "amount": "20",
+                  "currency": "USD"
+                },
+                "per": {
+                  "quantity": "1",
+                  "unit": {
+                    "id": "GiB",
+                    "dimension": "storage"
+                  }
+                }
+              },
+              "currency": "KRW",
+              "unitConversion": {
+                "fromUnit": {
+                  "id": "GB",
+                  "dimension": "storage"
+                },
+                "toUnit": {
+                  "id": "GiB",
+                  "dimension": "storage"
+                },
+                "factor": {
+                  "numerator": "1000000000",
+                  "denominator": "1073741824"
+                },
+                "evidence": {
+                  "revisionId": "d5782a05-b265-455c-a2d4-b62798e3c966",
+                  "payloadHash": "d7b45837f059d5e982ef077ed79448fd5b0f754027d7187a00e52772340f7bc4",
+                  "adopted": true
+                }
+              },
+              "fxConversion": {
+                "fromCurrency": "USD",
+                "toCurrency": "KRW",
+                "factor": {
+                  "numerator": "1400",
+                  "denominator": "1"
+                },
+                "evidence": {
+                  "revisionId": "4d92c9bc-e75b-4aae-b3d6-ea42b1b70cc1",
+                  "payloadHash": "a9c222e47d555b709274d1fc7dc88d2b2f24930826e35b4ee4d3562af9362bfe",
+                  "adopted": true
+                }
+              }
+            },
+            "calculation": {
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "26077.032089233398",
+                  "currency": "KRW"
+                }
+              },
+              "exactAmount": {
+                "numerator": "1708984375",
+                "denominator": "65536"
+              },
+              "rounding": {
+                "scale": 12,
+                "mode": "half_even"
+              },
+              "appliedConversionPins": [
+                {
+                  "revisionId": "d5782a05-b265-455c-a2d4-b62798e3c966",
+                  "payloadHash": "d7b45837f059d5e982ef077ed79448fd5b0f754027d7187a00e52772340f7bc4",
+                  "adopted": true
+                },
+                {
+                  "revisionId": "4d92c9bc-e75b-4aae-b3d6-ea42b1b70cc1",
+                  "payloadHash": "a9c222e47d555b709274d1fc7dc88d2b2f24930826e35b4ee4d3562af9362bfe",
+                  "adopted": true
+                }
+              ]
+            },
+            "conversionFacts": [
+              {
+                "evidence": {
+                  "scope": "organization",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "demo",
+                  "dataType": "telemetry",
+                  "revisionId": "d5782a05-b265-455c-a2d4-b62798e3c966",
+                  "applicabilityRevisionId": "7f019481-23c6-4e03-b44c-3445af870dea"
+                },
+                "captureRevisionId": "571b4e25-3c3f-496a-97f6-2df78ba5eced",
+                "rawBytesHash": "ca4a458828a468683e10f4dd9bb9ae009dcbb3245620377a8abcacbd8aef3cd6",
+                "document": {
+                  "format": "ai-cost-dashboard/charge-conversion",
+                  "version": 1,
+                  "kind": "unit",
+                  "fromUnit": {
+                    "id": "GB",
+                    "dimension": "storage"
+                  },
+                  "toUnit": {
+                    "id": "GiB",
+                    "dimension": "storage"
+                  },
+                  "factor": {
+                    "numerator": "1000000000",
+                    "denominator": "1073741824"
+                  }
+                }
+              },
+              {
+                "evidence": {
+                  "scope": "organization",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "demo",
+                  "dataType": "telemetry",
+                  "revisionId": "4d92c9bc-e75b-4aae-b3d6-ea42b1b70cc1",
+                  "applicabilityRevisionId": "30fd67ba-96c4-4530-8eba-5dc990d91c40"
+                },
+                "captureRevisionId": "2b1fbd98-ec25-4d9a-aa41-2a7588da0d3c",
+                "rawBytesHash": "8e3d82a05b320b98c4e5ed6249ce512040f54e3cb147e8e2738191ca0e19675f",
+                "document": {
+                  "format": "ai-cost-dashboard/charge-conversion",
+                  "version": 1,
+                  "kind": "fx",
+                  "fromCurrency": "USD",
+                  "toCurrency": "KRW",
+                  "factor": {
+                    "numerator": "1400",
+                    "denominator": "1"
+                  }
+                }
+              }
+            ]
+          },
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "9ee51c71-970e-41dc-b4c9-f50b40bda19b",
+          "entityId": "cb02ed70-dfd1-452c-8991-3ddf9dc6f773",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 2,
+          "payloadHash": "0e5b7dd77b131c145da69a26dbc36420913cc66f812eafbdc5d59024c3cd0b52",
+          "createdAt": "2026-10-07T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "boundaryRevisionId": "0517fc91-6c39-4133-ad14-7edd78734bca",
+          "economicEventId": "7abac5da-e439-44a5-8abe-16cd17c2e265",
+          "includedInLineId": null
+        }
+      ]
+    }
+  },
+  "stored": [
+    {
+      "id": "a77c3216-0426-4883-b516-adcaa8984a2f",
+      "schema_version": 2,
+      "payload": "{\"fx\": null, \"id\": \"a77c3216-0426-4883-b516-adcaa8984a2f\", \"rate\": null, \"tags\": [], \"scope\": {\"kind\": \"unallocated\"}, \"origin\": \"manual_assumption\", \"cashDate\": \"2026-10-01T00:00:00Z\", \"dataMode\": \"demo\", \"entityId\": \"71007c13-648e-4586-82fc-0e1c7dce71b2\", \"evidence\": [], \"quantity\": null, \"createdAt\": \"2026-10-07T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"inclusion\": \"separate\", \"ownerRole\": \"검토 담당\", \"categoryId\": \"model_api\", \"chargeType\": \"charge\", \"provenance\": {\"sourceKind\": \"user_assumption\", \"syntheticDependency\": true}, \"recurrence\": \"recurring\", \"revisionNo\": 1, \"unitCharge\": {\"input\": {\"rate\": {\"per\": {\"unit\": {\"id\": \"token\", \"dimension\": \"tokens\"}, \"quantity\": \"1000000\"}, \"price\": {\"amount\": \"1200\", \"currency\": \"KRW\"}}, \"currency\": \"KRW\", \"quantity\": {\"unit\": {\"id\": \"token\", \"dimension\": \"tokens\"}, \"value\": \"2000000\"}, \"fxConversion\": null, \"unitConversion\": null}, \"format\": \"ai-cost-dashboard/unit-charge\", \"version\": 1, \"calculation\": {\"cost\": {\"value\": {\"amount\": \"2400\", \"currency\": \"KRW\"}, \"status\": \"calculated\"}, \"rounding\": {\"mode\": \"half_even\", \"scale\": 12}, \"exactAmount\": {\"numerator\": \"2400\", \"denominator\": \"1\"}, \"appliedConversionPins\": []}, \"conversionFacts\": []}, \"assumptions\": [\"실제 고객 청구가 아닌 월간 500만 원의 합성 추정\"], \"payloadHash\": \"5fb3c40c342e7a7600adf8121499558df7feff2884ce2d2398d0d5489946798c\", \"evidenceLevel\": \"assumed\", \"schemaVersion\": 2, \"servicePeriod\": {\"end\": \"2026-11-01T00:00:00Z\", \"start\": \"2026-10-01T00:00:00Z\", \"timeZone\": \"UTC\"}, \"sourceLineKey\": \"api\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"originalAmount\": {\"value\": {\"amount\": \"2400\", \"currency\": \"KRW\"}, \"status\": \"calculated\"}, \"taxRecoverable\": null, \"economicEventId\": \"3906d087-634b-4570-b520-ab58de16e055\", \"legacyComponent\": \"compute\", \"includedInLineId\": null, \"parentRevisionId\": null, \"rateUnitQuantity\": null, \"recognitionPolicy\": \"as_reported\", \"boundaryRevisionId\": \"7a46db99-3d1f-434c-acfc-e0e286fbea4c\"}",
+      "payload_hash": "5fb3c40c342e7a7600adf8121499558df7feff2884ce2d2398d0d5489946798c",
+      "original_amount": "2400",
+      "original_currency": "KRW"
+    },
+    {
+      "id": "9ee51c71-970e-41dc-b4c9-f50b40bda19b",
+      "schema_version": 2,
+      "payload": "{\"fx\": null, \"id\": \"9ee51c71-970e-41dc-b4c9-f50b40bda19b\", \"rate\": null, \"tags\": [], \"scope\": {\"kind\": \"unallocated\"}, \"origin\": \"manual_assumption\", \"cashDate\": \"2026-10-01T00:00:00Z\", \"dataMode\": \"demo\", \"entityId\": \"cb02ed70-dfd1-452c-8991-3ddf9dc6f773\", \"evidence\": [{\"scope\": \"organization\", \"dataMode\": \"demo\", \"dataType\": \"telemetry\", \"revisionId\": \"d5782a05-b265-455c-a2d4-b62798e3c966\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"applicabilityRevisionId\": \"7f019481-23c6-4e03-b44c-3445af870dea\"}, {\"scope\": \"organization\", \"dataMode\": \"demo\", \"dataType\": \"telemetry\", \"revisionId\": \"4d92c9bc-e75b-4aae-b3d6-ea42b1b70cc1\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"applicabilityRevisionId\": \"30fd67ba-96c4-4530-8eba-5dc990d91c40\"}], \"quantity\": null, \"createdAt\": \"2026-10-07T00:00:00.000Z\", \"createdBy\": \"00000000-0000-4000-8000-000000000101\", \"inclusion\": \"separate\", \"ownerRole\": \"검토 담당\", \"categoryId\": \"model_api\", \"chargeType\": \"charge\", \"provenance\": {\"sourceKind\": \"user_assumption\", \"syntheticDependency\": true}, \"recurrence\": \"recurring\", \"revisionNo\": 1, \"unitCharge\": {\"input\": {\"rate\": {\"per\": {\"unit\": {\"id\": \"GiB\", \"dimension\": \"storage\"}, \"quantity\": \"1\"}, \"price\": {\"amount\": \"20\", \"currency\": \"USD\"}}, \"currency\": \"KRW\", \"quantity\": {\"unit\": {\"id\": \"GB\", \"dimension\": \"storage\"}, \"value\": \"1\"}, \"fxConversion\": {\"factor\": {\"numerator\": \"1400\", \"denominator\": \"1\"}, \"evidence\": {\"adopted\": true, \"revisionId\": \"4d92c9bc-e75b-4aae-b3d6-ea42b1b70cc1\", \"payloadHash\": \"a9c222e47d555b709274d1fc7dc88d2b2f24930826e35b4ee4d3562af9362bfe\"}, \"toCurrency\": \"KRW\", \"fromCurrency\": \"USD\"}, \"unitConversion\": {\"factor\": {\"numerator\": \"1000000000\", \"denominator\": \"1073741824\"}, \"toUnit\": {\"id\": \"GiB\", \"dimension\": \"storage\"}, \"evidence\": {\"adopted\": true, \"revisionId\": \"d5782a05-b265-455c-a2d4-b62798e3c966\", \"payloadHash\": \"d7b45837f059d5e982ef077ed79448fd5b0f754027d7187a00e52772340f7bc4\"}, \"fromUnit\": {\"id\": \"GB\", \"dimension\": \"storage\"}}}, \"format\": \"ai-cost-dashboard/unit-charge\", \"version\": 1, \"calculation\": {\"cost\": {\"value\": {\"amount\": \"26077.032089233398\", \"currency\": \"KRW\"}, \"status\": \"calculated\"}, \"rounding\": {\"mode\": \"half_even\", \"scale\": 12}, \"exactAmount\": {\"numerator\": \"1708984375\", \"denominator\": \"65536\"}, \"appliedConversionPins\": [{\"adopted\": true, \"revisionId\": \"d5782a05-b265-455c-a2d4-b62798e3c966\", \"payloadHash\": \"d7b45837f059d5e982ef077ed79448fd5b0f754027d7187a00e52772340f7bc4\"}, {\"adopted\": true, \"revisionId\": \"4d92c9bc-e75b-4aae-b3d6-ea42b1b70cc1\", \"payloadHash\": \"a9c222e47d555b709274d1fc7dc88d2b2f24930826e35b4ee4d3562af9362bfe\"}]}, \"conversionFacts\": [{\"document\": {\"kind\": \"unit\", \"factor\": {\"numerator\": \"1000000000\", \"denominator\": \"1073741824\"}, \"format\": \"ai-cost-dashboard/charge-conversion\", \"toUnit\": {\"id\": \"GiB\", \"dimension\": \"storage\"}, \"version\": 1, \"fromUnit\": {\"id\": \"GB\", \"dimension\": \"storage\"}}, \"evidence\": {\"scope\": \"organization\", \"dataMode\": \"demo\", \"dataType\": \"telemetry\", \"revisionId\": \"d5782a05-b265-455c-a2d4-b62798e3c966\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"applicabilityRevisionId\": \"7f019481-23c6-4e03-b44c-3445af870dea\"}, \"rawBytesHash\": \"ca4a458828a468683e10f4dd9bb9ae009dcbb3245620377a8abcacbd8aef3cd6\", \"captureRevisionId\": \"571b4e25-3c3f-496a-97f6-2df78ba5eced\"}, {\"document\": {\"kind\": \"fx\", \"factor\": {\"numerator\": \"1400\", \"denominator\": \"1\"}, \"format\": \"ai-cost-dashboard/charge-conversion\", \"version\": 1, \"toCurrency\": \"KRW\", \"fromCurrency\": \"USD\"}, \"evidence\": {\"scope\": \"organization\", \"dataMode\": \"demo\", \"dataType\": \"telemetry\", \"revisionId\": \"4d92c9bc-e75b-4aae-b3d6-ea42b1b70cc1\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"applicabilityRevisionId\": \"30fd67ba-96c4-4530-8eba-5dc990d91c40\"}, \"rawBytesHash\": \"8e3d82a05b320b98c4e5ed6249ce512040f54e3cb147e8e2738191ca0e19675f\", \"captureRevisionId\": \"2b1fbd98-ec25-4d9a-aa41-2a7588da0d3c\"}]}, \"assumptions\": [\"실제 고객 청구가 아닌 월간 500만 원의 합성 추정\"], \"payloadHash\": \"0e5b7dd77b131c145da69a26dbc36420913cc66f812eafbdc5d59024c3cd0b52\", \"evidenceLevel\": \"assumed\", \"schemaVersion\": 2, \"servicePeriod\": {\"end\": \"2026-11-01T00:00:00Z\", \"start\": \"2026-10-01T00:00:00Z\", \"timeZone\": \"UTC\"}, \"sourceLineKey\": \"api\", \"organizationId\": \"00000000-0000-4000-8000-000000000201\", \"originalAmount\": {\"value\": {\"amount\": \"26077.032089233398\", \"currency\": \"KRW\"}, \"status\": \"calculated\"}, \"taxRecoverable\": null, \"economicEventId\": \"7abac5da-e439-44a5-8abe-16cd17c2e265\", \"legacyComponent\": \"compute\", \"includedInLineId\": null, \"parentRevisionId\": null, \"rateUnitQuantity\": null, \"recognitionPolicy\": \"as_reported\", \"boundaryRevisionId\": \"0517fc91-6c39-4133-ad14-7edd78734bca\"}",
+      "payload_hash": "0e5b7dd77b131c145da69a26dbc36420913cc66f812eafbdc5d59024c3cd0b52",
+      "original_amount": "26077.032089233398",
+      "original_currency": "KRW"
+    }
+  ],
+  "oldTcaJsonUnchanged": true
+}
