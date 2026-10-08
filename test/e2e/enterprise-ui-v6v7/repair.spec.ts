@@ -263,7 +263,7 @@ test('수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 
   await expect(page.getByText('원천 합계', { exact: false })).toContainText('미배분 1200000')
 })
 
-test('수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인·예약·해제·재조회 보류', async ({
+test('수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인·예약·해제·현재 재조회·과거 승인 불변', async ({
   page,
   request,
 }) => {
@@ -296,16 +296,90 @@ test('수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인�
   })
   await click(page, '예산 예약 해제')
   await expect(page.getByTestId('investment-budget-link')).toContainText('released')
+  const portfolioId = seed.portfolio.identity.id,
+    authorizationUrl = `${base}/portfolios/${portfolioId}/authorizations?dataMode=demo`,
+    budgetUrl = `${base}/portfolios/${portfolioId}/budget-links?dataMode=demo`,
+    beforeReload = await (await request.get('/__ui-fixture/stats', { headers })).json()
   await page.reload()
   await expect(page.getByTestId('portfolio-selection')).toContainText('selected')
-  await expect(page.getByTestId('investment-authorization')).toHaveCount(0)
+  const authorizationRead = await request.get(authorizationUrl, { headers }),
+    budgetRead = await request.get(budgetUrl, { headers })
+  expect(authorizationRead.status()).toBe(200)
+  expect(budgetRead.status()).toBe(200)
+  expect(authorizationRead.headers()['cache-control']).toContain('no-store')
+  expect(budgetRead.headers()['cache-control']).toContain('no-store')
+  const head = await authorizationRead.json(),
+    state = await budgetRead.json()
+  expect(state.authorization).toEqual(head)
+  expect(head.limit).toEqual({ amount: '2000', currency: 'KRW' })
+  expect(state.summary.limitUsed.amount).toBe('0')
+  expect(state.summary.remaining.amount).toBe('2000')
+  expect(state.links.some((link: { status: string }) => link.status === 'superseded')).toBe(true)
+  expect(state.links.some((link: { status: string }) => link.status === 'released')).toBe(true)
+  await expect(page.getByTestId('investment-authorization')).toContainText(head.id)
+  await expect(page.getByTestId('investment-budget-link')).toContainText('released')
+  await expect(page.getByTestId('investment-budget-summary')).toContainText('남은 한도 2000 KRW')
+  expect((await (await request.get('/__ui-fixture/stats', { headers })).json()).counts).toEqual(
+    beforeReload.counts,
+  )
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.getByTestId('investment-authorization')).toContainText(head.id)
+  await evidence(page, 'repair-approval-revisit-current-read', {
+    head,
+    state,
+    noCachedFinancialApproval: true,
+    readNoWrite: true,
+    mobile: { width: 390, height: 844 },
+  })
+  await page.goto(`${root}/comparison`)
+  await page.goBack()
+  await expect(page.getByTestId('investment-authorization')).toContainText(head.id)
+  expect((await (await request.get('/__ui-fixture/stats', { headers })).json()).counts).toEqual(
+    beforeReload.counts,
+  )
+  // 새 편집 개정과 URL에 남은 과거 고정 평가를 승인 대상으로 혼동하지 않는다.
+  await page.getByLabel('조합 이름', { exact: true }).fill('새 편집 이름 · 과거 고정 승인 불변')
+  await click(page, '서버 조합 개정 저장')
+  await expect(page.getByTestId('investment-revision')).not.toContainText(head.portfolioRevisionId)
+  await page.reload()
+  await expect(page.getByTestId('investment-authorization')).toContainText(head.id)
+  await page.getByLabel('투자 승인 한도 가정').fill('2000')
+  await page
+    .getByLabel('투자 승인 이유')
+    .fill('새 편집 개정은 아직 고정 평가를 선택하지 않았습니다.')
   await expect(
     page.getByRole('button', { name: '독립 투자 승인 확인', exact: true }),
   ).toBeDisabled()
-  await expect(page.getByText(/현재 승인 상세 GET 계약 연결 전/)).toBeVisible()
-  await evidence(page, 'repair-approval-revisit-current-read-pending', {
-    currentAuthorizationRead: 'unrun: shared projection pending',
-    noCachedFinancialApproval: true,
+  expect(await (await request.get(authorizationUrl, { headers })).json()).toEqual(head)
+  await evidence(page, 'repair-current-edit-preserves-approval', {
+    head,
+    pastAuthorizationUnchanged: true,
+    staleEvaluationApprovalBlocked: true,
+  })
+  const removed = await request.post('/__ui-fixture/control', {
+    headers,
+    data: { memberStatus: 'removed' },
+  })
+  expect(removed.status()).toBe(200)
+  await click(page, '현재 권한으로 승인·예산 다시 조회')
+  await expect(page.getByTestId('investment-authorization')).toHaveCount(0)
+  await expect(page.getByTestId('investment-budget-summary')).toHaveCount(0)
+  await expect(
+    page.getByRole('region', { name: '현재 투자 승인·예산 상태', exact: true }),
+  ).toHaveCount(0)
+  expect((await request.get(authorizationUrl, { headers })).status()).toBe(404)
+  expect((await request.get(budgetUrl, { headers })).status()).toBe(404)
+  expect(
+    (
+      await request.post('/__ui-fixture/control', { headers, data: { memberStatus: 'active' } })
+    ).status(),
+  ).toBe(200)
+  await click(page, '현재 권한으로 승인·예산 다시 조회')
+  await expect(page.getByTestId('investment-authorization')).toContainText(head.id)
+  await evidence(page, 'repair-current-approval-access-restored', {
+    headId: head.id,
+    removedDetailsHidden: true,
+    currentReadRestored: true,
   })
 })
 

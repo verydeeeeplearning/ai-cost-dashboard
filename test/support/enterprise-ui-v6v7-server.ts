@@ -43,6 +43,7 @@ import { parsePlatformConfig } from '@/infrastructure/config/platform-config'
 import { createEnterpriseTcaRoutes } from '@/infrastructure/http/routes/enterprise-tca-api'
 import { createEnterpriseObservationRoutes } from '@/infrastructure/http/routes/enterprise-observations-api'
 import { createEnterpriseInvestmentRoutes } from '@/infrastructure/http/routes/enterprise-investments-api'
+import { createEnterpriseInvestmentStateRoutes } from '@/infrastructure/http/routes/enterprise-investment-state-api'
 import { createEnterpriseInvestmentComparisonRoutes } from '@/infrastructure/http/routes/enterprise-investment-comparisons-api'
 import { parseTcaScenarioInput } from '@/infrastructure/persistence/tca-scenario-schema'
 import type { RouteHandler } from '@/infrastructure/http/route'
@@ -165,6 +166,7 @@ async function main() {
     ...createEnterpriseTcaRoutes(deps),
     ...createEnterpriseTcaLedgerRoutes(deps),
     ...createEnterpriseInvestmentRoutes(deps),
+    ...createEnterpriseInvestmentStateRoutes(deps),
     ...createEnterpriseInvestmentComparisonRoutes(deps),
     ...createEnterpriseObservationRoutes({
       ...deps,
@@ -361,6 +363,8 @@ async function main() {
       ['portfolioId'],
     ],
     ['GET', 'portfolios/([^/]+)/current-decision', 'portfolioCurrentDecision', ['portfolioId']],
+    ['GET', 'portfolios/([^/]+)/authorizations', 'portfolioCurrentAuthorization', ['portfolioId']],
+    ['GET', 'portfolios/([^/]+)/budget-links', 'portfolioBudgetLinksRead', ['portfolioId']],
     ['POST', 'portfolios/([^/]+)/authorizations', 'portfolioAuthorize', ['portfolioId']],
     ['POST', 'portfolios/([^/]+)/budget-links', 'portfolioBudget', ['portfolioId']],
     ['POST', 'resource-pools', 'resourceCreate', []],

@@ -8,6 +8,7 @@ import {
   type InvestmentDependencyPreview,
   type InvestmentAuthorization,
   type InvestmentBudget,
+  type InvestmentBudgetState,
   type InvestmentBusinessServices,
 } from '@/infrastructure/api-client/enterprise-investment-workflows-api-client'
 import type {
@@ -62,7 +63,8 @@ export function ServerInvestmentWorkflowsPanel({
     [contractResult, setContractResult] = useState<InvestmentContractTransition | null>(null),
     [dependency, setDependency] = useState<InvestmentDependencyPreview | null>(null),
     [authorization, setAuthorization] = useState<InvestmentAuthorization | null>(null),
-    [budget, setBudget] = useState<InvestmentBudget | null>(null)
+    [budget, setBudget] = useState<InvestmentBudget | null>(null),
+    [budgetState, setBudgetState] = useState<InvestmentBudgetState | null>(null)
   const [recipientA, setRecipientA] = useState(b.operatingService.revision.id),
     [recipientB, setRecipientB] = useState(''),
     [services, setServices] = useState<InvestmentBusinessServices>([]),
@@ -99,9 +101,49 @@ export function ServerInvestmentWorkflowsPanel({
     setContractResult(null)
     setDependency(null)
     setAuthorization(null)
+    setPreviousAuthorization('')
+    setAllocationId('')
     setBudget(null)
+    setBudgetState(null)
     setMapping(null)
   })
+  const readPortfolioState = async (signal: AbortSignal, preferredAllocation?: string) => {
+    setAuthorization(null)
+    setBudget(null)
+    setBudgetState(null)
+    const [head, current] = await Promise.all([
+      api.currentAuthorization(scope, view.identity.id, signal),
+      api.budgetLinks(scope, view.identity.id, signal),
+    ])
+    signal.throwIfAborted()
+    if (
+      head?.id !== current.authorization?.id ||
+      head?.fingerprint !== current.authorization?.fingerprint ||
+      head?.portfolioRevisionId !== current.authorization?.portfolioRevisionId
+    )
+      throw new Error('승인 head가 조회 중 바뀌었습니다. 현재 승인·예산 상태를 다시 읽어 주세요.')
+    setAuthorization(head)
+    setPreviousAuthorization(head?.id ?? '')
+    setBudgetState(current)
+    const remembered = preferredAllocation ?? serverRef(`budgetAllocation-${view.identity.id}`),
+      heads = current.links.filter((link) => link.status !== 'superseded'),
+      selected =
+        remembered === 'new'
+          ? undefined
+          : (heads.find((link) => link.allocationId === remembered) ??
+            (heads.length === 1 ? heads[0] : undefined))
+    setAllocationId(selected?.allocationId ?? '')
+    if (selected) rememberServerRef(`budgetAllocation-${view.identity.id}`, selected.allocationId)
+    intendedAllocation.current = null
+    if (head) rememberServerRef(`authorization-${view.identity.id}`, head.id)
+    if (selected?.mappingRevision) {
+      const fixed = selected.mappingRevision
+      setMapping(fixed)
+      setMappingId(fixed.id)
+      setBaselineId(fixed.baselineId)
+      setProjectId(fixed.projectId)
+    }
+  }
   const read = async (signal: AbortSignal) => {
     if (kind === 'resource' && 'period' in revision) {
       const items = await api.services(scope, signal)
@@ -128,8 +170,7 @@ export function ServerInvestmentWorkflowsPanel({
         setWeightB(v.revision.recipients[1].weight)
       }
     }
-    const authorizationId = serverRef(`authorization-${view.identity.id}`)
-    if (authorizationId) setPreviousAuthorization(authorizationId)
+    if (kind === 'portfolio') await readPortfolioState(signal)
     const rememberedMapping = serverRef(`baselineMapping-${view.identity.id}`)
     if (kind === 'portfolio' && rememberedMapping) {
       const fixed = await api.readBaselineMapping(scope, rememberedMapping, signal)
@@ -142,7 +183,14 @@ export function ServerInvestmentWorkflowsPanel({
   }
   useServerInitialLoad(read, command.run)
   const blocked = parentBusy || command.busy
+  const selectedBudgetLink = budgetState
+      ? (budgetState.links.find(
+          (link) => link.allocationId === allocationId && link.status !== 'superseded',
+        ) ?? null)
+      : (budget?.link ?? null),
+    budgetSummary = budgetState?.summary ?? budget?.summary ?? null
   const eligible =
+    evaluation?.portfolioRevisionId === revision.id &&
     evaluation?.document.result.status === 'feasible' &&
     evaluation.document.result.costScope === 'full_tca' &&
     !!selection &&
@@ -585,6 +633,7 @@ export function ServerInvestmentWorkflowsPanel({
             unavailable={
               blocked ||
               !eligible ||
+              !budgetState ||
               !approvalLimit.trim() ||
               !approvalReason.trim() ||
               (!!previousAuthorization && !authorization)
@@ -602,8 +651,8 @@ export function ServerInvestmentWorkflowsPanel({
           )}
           {previousAuthorization && !authorization && (
             <p>
-              기존 승인 참조 {previousAuthorization} · 현재 승인 상세 GET 계약 연결 전 · 금액
-              표시·재승인 보류
+              기존 승인 참조 {previousAuthorization} · 현재 권한으로 승인·예산 조회가 필요합니다.
+              확인 전에는 금액 표시·재승인을 보류합니다.
             </p>
           )}
           <ScreenDialog
@@ -632,7 +681,7 @@ export function ServerInvestmentWorkflowsPanel({
                     conditions: approvalConditions.split('\n').filter((text) => text.trim()),
                     budgetBasis: approvalBasis,
                   }
-                  const v = await api.authorize(
+                  await api.authorize(
                     scope,
                     view.identity.id,
                     input,
@@ -640,9 +689,7 @@ export function ServerInvestmentWorkflowsPanel({
                     signal,
                   )
                   signal.throwIfAborted()
-                  setAuthorization(v)
-                  setPreviousAuthorization(v.id)
-                  rememberServerRef(`authorization-${view.identity.id}`, v.id)
+                  await readPortfolioState(signal)
                 })
               }}
             >
@@ -650,10 +697,95 @@ export function ServerInvestmentWorkflowsPanel({
             </ScreenAction>
           </ScreenDialog>
           {authorization && (
-            <p data-testid="investment-authorization">
-              합성 투자 승인 {authorization.id} · {authorization.budgetBasis} ·{' '}
-              {authorization.limit.amount} {authorization.limit.currency} · {authorization.reason}
-            </p>
+            <section aria-label="현재 고정 투자 승인">
+              <p data-testid="investment-authorization">
+                합성 투자 승인 {authorization.id} · {authorization.budgetBasis} ·{' '}
+                {authorization.limit.amount} {authorization.limit.currency} · {authorization.reason}
+              </p>
+              <p data-testid="investment-authorization-target">
+                승인 대상 조합 개정 {authorization.portfolioRevisionId} · 평가{' '}
+                {authorization.evaluationRunId} · 지문 {authorization.fingerprint}
+              </p>
+              <p>
+                승인 기간 {authorization.period.start} ~ {authorization.period.end} ·{' '}
+                {authorization.period.timeZone} · 후속 조건{' '}
+                {authorization.conditions.join(' · ') || '없음'}
+              </p>
+            </section>
+          )}
+          <ScreenAction
+            unavailable={blocked}
+            onClick={() => void command.run((signal) => readPortfolioState(signal))}
+          >
+            현재 권한으로 승인·예산 다시 조회
+          </ScreenAction>
+          {budgetState && (
+            <section aria-label="현재 투자 승인·예산 상태">
+              <p>현재 서버 조회 · 조직/모드와 고정 평가·근거의 현재 읽기 권리를 확인했습니다.</p>
+              {!authorization && (
+                <p>현재 투자 승인 없음 · 예산 배정과 한도 합계를 생성하지 않습니다.</p>
+              )}
+              {budgetSummary && (
+                <p data-testid="investment-budget-summary">
+                  승인 한도 {budgetSummary.limit.amount} {budgetSummary.limit.currency} · 한도 사용{' '}
+                  {budgetSummary.limitUsed.amount} {budgetSummary.limitUsed.currency} · 실제 지급
+                  기록 {budgetSummary.cashPaid.amount} {budgetSummary.cashPaid.currency} · 남은 한도{' '}
+                  {budgetSummary.remaining.amount} {budgetSummary.remaining.currency}
+                </p>
+              )}
+              <ScreenTable
+                label="고정 예산 사건과 현재 배정"
+                headings={['고정 사건', '배정', '상태', '금액', '원래 기준선', '고정 기간 매핑']}
+              >
+                {budgetState.links.map((link) => (
+                  <tr key={link.id}>
+                    {[
+                      link.id,
+                      link.allocationId,
+                      link.status,
+                      `${link.amount.amount} ${link.amount.currency}`,
+                      link.baseline?.id ?? '연결 없음',
+                      link.baselineMappingRevisionId ?? '매핑 없음',
+                    ].map((cell, index) => (
+                      <td key={index}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+                {budgetState.links.length === 0 && (
+                  <tr>
+                    <td colSpan={6}>현재 투자 승인에 저장된 예산 사건이 없습니다.</td>
+                  </tr>
+                )}
+              </ScreenTable>
+              <label className={styles.form}>
+                현재 예산 배정 선택
+                <select
+                  disabled={blocked}
+                  value={allocationId}
+                  onChange={(event) => {
+                    const id = event.target.value
+                    setAllocationId(id)
+                    setBudget(null)
+                    rememberServerRef(`budgetAllocation-${view.identity.id}`, id || 'new')
+                    intendedAllocation.current = null
+                  }}
+                >
+                  <option value="">새 배정 준비 · 기존 사건 변경 없음</option>
+                  {budgetState.links
+                    .filter((link) => link.status !== 'superseded')
+                    .map((link) => (
+                      <option key={link.id} value={link.allocationId}>
+                        {link.allocationId} · {link.status} · {link.amount.amount}{' '}
+                        {link.amount.currency}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <p>
+                superseded 사건은 이력으로 남습니다. 현재 reserved·linked만 한도 사용에 반영하며
+                지급은 별도로 표시합니다.
+              </p>
+            </section>
           )}
           <label className={styles.form}>
             예산 예약 가정 금액
@@ -663,7 +795,13 @@ export function ServerInvestmentWorkflowsPanel({
             />
           </label>
           <ScreenAction
-            unavailable={blocked || !authorization || !!budget || !reserveAmount.trim()}
+            unavailable={
+              blocked ||
+              !budgetState ||
+              !authorization ||
+              !!selectedBudgetLink ||
+              !reserveAmount.trim()
+            }
             onClick={() =>
               void command.run(async (signal) => {
                 if (!authorization) return
@@ -683,7 +821,8 @@ export function ServerInvestmentWorkflowsPanel({
                   signal,
                 )
                 signal.throwIfAborted()
-                setAllocationId(v.link.allocationId)
+                await readPortfolioState(signal, v.link.allocationId)
+                signal.throwIfAborted()
                 setBudget(v)
               })
             }
@@ -759,8 +898,8 @@ export function ServerInvestmentWorkflowsPanel({
             unavailable={
               blocked ||
               !authorization ||
-              !budget ||
-              budget.link.status !== 'reserved' ||
+              !selectedBudgetLink ||
+              selectedBudgetLink.status !== 'reserved' ||
               !baselineId ||
               !mapping ||
               mapping.id !== mappingId ||
@@ -769,11 +908,11 @@ export function ServerInvestmentWorkflowsPanel({
             }
             onClick={() =>
               void command.run(async (signal) => {
-                if (!authorization || !budget) return
+                if (!authorization || !selectedBudgetLink) return
                 const input = {
                   expectedAuthorizationId: authorization.id,
-                  allocationId: budget.link.allocationId,
-                  expectedCurrentLinkId: budget.link.id,
+                  allocationId: selectedBudgetLink.allocationId,
+                  expectedCurrentLinkId: selectedBudgetLink.id,
                   command: 'link' as const,
                   baselineId,
                   projectId,
@@ -787,6 +926,8 @@ export function ServerInvestmentWorkflowsPanel({
                   signal,
                 )
                 signal.throwIfAborted()
+                await readPortfolioState(signal, v.link.allocationId)
+                signal.throwIfAborted()
                 setBudget(v)
               })
             }
@@ -797,16 +938,16 @@ export function ServerInvestmentWorkflowsPanel({
             unavailable={
               blocked ||
               !authorization ||
-              !budget ||
-              !['reserved', 'linked'].includes(budget.link.status)
+              !selectedBudgetLink ||
+              !['reserved', 'linked'].includes(selectedBudgetLink.status)
             }
             onClick={() =>
               void command.run(async (signal) => {
-                if (!authorization || !budget) return
+                if (!authorization || !selectedBudgetLink) return
                 const input = {
                   expectedAuthorizationId: authorization.id,
-                  allocationId: budget.link.allocationId,
-                  expectedCurrentLinkId: budget.link.id,
+                  allocationId: selectedBudgetLink.allocationId,
+                  expectedCurrentLinkId: selectedBudgetLink.id,
                   command: 'release' as const,
                 }
                 const v = await api.budget(
@@ -817,16 +958,19 @@ export function ServerInvestmentWorkflowsPanel({
                   signal,
                 )
                 signal.throwIfAborted()
+                await readPortfolioState(signal, v.link.allocationId)
+                signal.throwIfAborted()
                 setBudget(v)
               })
             }
           >
             예산 예약 해제
           </ScreenAction>
-          {budget && (
+          {selectedBudgetLink && (
             <p data-testid="investment-budget-link">
-              예산 기록 {budget.link.id} · {budget.link.status} · baseline 재승인{' '}
-              {String(budget.baselineReapproved)} · 실제 지급 기록 별도
+              예산 기록 {selectedBudgetLink.id} · {selectedBudgetLink.status} · baseline 재승인{' '}
+              {budget ? String(budget.baselineReapproved) : '현재 조회는 승인하지 않음'} · 실제 지급
+              기록 별도
             </p>
           )}
         </>

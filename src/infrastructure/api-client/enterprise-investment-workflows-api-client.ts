@@ -1,6 +1,7 @@
 import type { BusinessServices } from '@/application/enterprise/use-cases/services'
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
 import type { EnterpriseInvestments } from '@/application/enterprise/use-cases/investments'
+import type { ReadPortfolioBudgetState } from '@/application/enterprise/use-cases/read-portfolio-budget-state'
 import type { EnterpriseInvestmentComparisons } from '@/application/enterprise/use-cases/investment-comparisons'
 import type { EnterpriseWire } from './enterprise-wire'
 import { enterpriseServerPath } from './enterprise-wire'
@@ -30,6 +31,9 @@ export type InvestmentAuthorization = EnterpriseWire<
   Awaited<ReturnType<EnterpriseInvestments['authorize']>>
 >
 export type InvestmentBudget = EnterpriseWire<Awaited<ReturnType<EnterpriseInvestments['budget']>>>
+export type InvestmentBudgetState = EnterpriseWire<
+  Awaited<ReturnType<ReadPortfolioBudgetState['budgetLinks']>>
+>
 export type InvestmentComparison = EnterpriseWire<
   Awaited<ReturnType<EnterpriseInvestmentComparisons['resourceChange']>>
 >
@@ -189,6 +193,28 @@ export class EnterpriseInvestmentWorkflowsApiClient {
       input,
       key,
       signal,
+    )
+  }
+  currentAuthorization(
+    scope: EnterpriseScopeDto,
+    portfolioId: string,
+    signal?: AbortSignal,
+  ): Promise<
+    EnterpriseWire<Awaited<ReturnType<ReadPortfolioBudgetState['currentAuthorization']>>>
+  > {
+    return this.api.request(
+      `${enterpriseServerPath(scope, `portfolios/${enterpriseId(portfolioId)}/authorizations`)}?${new URLSearchParams({ dataMode: scope.dataMode })}`,
+      { signal },
+    )
+  }
+  budgetLinks(
+    scope: EnterpriseScopeDto,
+    portfolioId: string,
+    signal?: AbortSignal,
+  ): Promise<InvestmentBudgetState> {
+    return this.api.request(
+      `${enterpriseServerPath(scope, `portfolios/${enterpriseId(portfolioId)}/budget-links`)}?${new URLSearchParams({ dataMode: scope.dataMode })}`,
+      { signal },
     )
   }
   readBaselineMapping(
