@@ -1,0 +1,15 @@
+{
+  "command": [
+    "pnpm.cmd",
+    "exec",
+    "playwright",
+    "test",
+    "--config",
+    "test/support/enterprise-ui-v6v7-playwright.config.ts",
+    "product-conditions.spec.ts",
+    "tca-lineage.spec.ts",
+    "source-adoption.spec.ts",
+    "native-zoom.spec.ts"
+  ],
+  "exitCode": 0
+}

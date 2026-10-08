@@ -1,0 +1,179 @@
+{
+  "scope": "synthetic actor / actual Next page,TCP production factory,UoW,PGlite",
+  "oracle": {
+    "expectedRevenue": "9025000",
+    "supportSeparateMargin": "6525000",
+    "supportIncludedMargin": "7025000",
+    "adverseMargin": "-3475000",
+    "observedRevenue": null
+  },
+  "original": {
+    "recordKind": "commercial_plan",
+    "revision": {
+      "recordKind": "commercial_plan",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "segmentRevisionId": "6a1da76e-187a-4095-8510-6230c36af375",
+      "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+      "fields": {
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "unit": "effective_completion",
+        "currency": "KRW",
+        "demand": "20000",
+        "price": "1000",
+        "priceBasis": "user_assumption",
+        "qualityRate": "0.5",
+        "includedUnits": "1000",
+        "overagePolicy": "block",
+        "unitLimit": "18000",
+        "baseFee": "100000",
+        "discount": "50000",
+        "refund": "25000",
+        "supportCost": "500000",
+        "cost": {
+          "amount": "2000000",
+          "complete": true,
+          "supportIncluded": false
+        },
+        "incrementalCost": "700000"
+      },
+      "syntheticDependency": true,
+      "id": "88e2dc72-230a-4edb-9348-7aff5e5a2d6d",
+      "entityId": "375e069d-d313-4b0c-8ece-0beb8a71cb29",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "aa5a0f06c4a344e075ec5414f3f805f664e88fb7f752359d2327715ff108dedf",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    },
+    "generation": 1,
+    "sourceMode": "synthetic"
+  },
+  "adverse": {
+    "recordKind": "commercial_plan",
+    "revision": {
+      "recordKind": "commercial_plan",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "segmentRevisionId": "6a1da76e-187a-4095-8510-6230c36af375",
+      "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+      "fields": {
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "unit": "effective_completion",
+        "currency": "KRW",
+        "demand": "20000",
+        "price": "1000",
+        "priceBasis": "user_assumption",
+        "qualityRate": "0.5",
+        "includedUnits": "1000",
+        "overagePolicy": "block",
+        "unitLimit": "18000",
+        "baseFee": "100000",
+        "discount": "50000",
+        "refund": "25000",
+        "supportCost": "500000",
+        "cost": {
+          "amount": "12000000",
+          "complete": true,
+          "supportIncluded": false
+        },
+        "incrementalCost": "700000"
+      },
+      "syntheticDependency": true,
+      "id": "000f6475-2328-4710-b5be-8b5bc0b53e77",
+      "entityId": "375e069d-d313-4b0c-8ece-0beb8a71cb29",
+      "revisionNo": 3,
+      "parentRevisionId": "31a0a6fc-39c4-433c-8080-6dbf4610c774",
+      "schemaVersion": 1,
+      "payloadHash": "0a4c926aed0cc76ab40e501b5067cd06f39170b2229b0ebb8b17e8267b00b8fa",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    },
+    "generation": 3,
+    "sourceMode": "synthetic"
+  },
+  "before": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "audit": 32,
+    "completed_keys": 6
+  },
+  "after": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "audit": 32,
+    "completed_keys": 6
+  },
+  "latest": {
+    "recordKind": "commercial_plan",
+    "revision": {
+      "recordKind": "commercial_plan",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "segmentRevisionId": "6a1da76e-187a-4095-8510-6230c36af375",
+      "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+      "fields": {
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "unit": "effective_completion",
+        "currency": "KRW",
+        "demand": null,
+        "price": "1000",
+        "priceBasis": "user_assumption",
+        "qualityRate": "0.5",
+        "includedUnits": "1000",
+        "overagePolicy": "block",
+        "unitLimit": "18000",
+        "baseFee": "100000",
+        "discount": "50000",
+        "refund": "25000",
+        "supportCost": "500000",
+        "cost": {
+          "amount": "12000000",
+          "complete": true,
+          "supportIncluded": false
+        },
+        "incrementalCost": "700000"
+      },
+      "syntheticDependency": true,
+      "id": "9f307611-2914-466e-8051-5c7a2eca6ad0",
+      "entityId": "375e069d-d313-4b0c-8ece-0beb8a71cb29",
+      "revisionNo": 5,
+      "parentRevisionId": "f06356bc-dce9-4e14-b240-4407328e5d26",
+      "schemaVersion": 1,
+      "payloadHash": "46ff30f3d6c8deb1e7d9069adeb9a13274d8674d87a7216b074f1334cbe42039",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    },
+    "generation": 5,
+    "sourceMode": "synthetic"
+  },
+  "body": "상품 고정 조건 9f307611-2914-466e-8051-5c7a2eca6ad0 · 저장 개정으로 계산 · 실제 매출 아님\n\n지원 비용 가정 500000 · 원가 포함 아니오 · 증분 비용 700000 · 품질 0.5 · 실제 관측 매출 없음\n\n미산정 · DEMAND_OR_PRICE_UNKNOWN"
+}

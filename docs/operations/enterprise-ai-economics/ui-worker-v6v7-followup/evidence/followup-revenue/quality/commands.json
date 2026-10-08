@@ -1,0 +1,48 @@
+[
+  {
+    "name": "typecheck",
+    "command": [
+      "pnpm.cmd",
+      "typecheck"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "lint-arch",
+    "command": [
+      "pnpm.cmd",
+      "lint:arch"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "lint-own",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "eslint",
+      "--max-warnings=0",
+      "src/infrastructure/api-client/enterprise-revenue-api-client.ts",
+      "src/app/enterprise/server/server-product-revenue-panel.tsx",
+      "src/app/enterprise/server/server-product-panel.tsx",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "test/e2e/enterprise-ui-v6v7/product-revenue.spec.ts"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "format-own",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "prettier",
+      "--check",
+      "src/infrastructure/api-client/enterprise-revenue-api-client.ts",
+      "src/app/enterprise/server/server-product-revenue-panel.tsx",
+      "src/app/enterprise/server/server-product-panel.tsx",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "test/e2e/enterprise-ui-v6v7/product-revenue.spec.ts"
+    ],
+    "exitCode": 0
+  }
+]

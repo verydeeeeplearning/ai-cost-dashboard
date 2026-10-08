@@ -1,0 +1,69 @@
+[
+  {
+    "name": "tc-projection-regression",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "vitest",
+      "run",
+      "test/unit/presentation/enterprise/server-tca-panel.test.tsx",
+      "test/unit/infrastructure/api-client/enterprise-tca-api-client.test.ts",
+      "--maxWorkers=2"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck",
+    "command": [
+      "pnpm.cmd",
+      "typecheck"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "lint-arch",
+    "command": [
+      "pnpm.cmd",
+      "lint:arch"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "lint-own",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "eslint",
+      "--max-warnings=0",
+      "src/app/enterprise/server/server-ledger-tca-panel.tsx",
+      "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx",
+      "src/app/enterprise/server/server-product-panel.tsx",
+      "src/application/enterprise/dtos/ui-editing.ts",
+      "src/presentation/enterprise/server-tca-panel.tsx",
+      "src/presentation/enterprise/tca-result-detail.tsx",
+      "test/e2e/enterprise-ui-v6v7/product-conditions.spec.ts",
+      "test/e2e/enterprise-ui-v6v7/tca-lineage.spec.ts",
+      "test/e2e/enterprise-ui-v6v7/source-adoption.spec.ts"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "format-own",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "prettier",
+      "--check",
+      "src/app/enterprise/server/server-ledger-tca-panel.tsx",
+      "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx",
+      "src/app/enterprise/server/server-product-panel.tsx",
+      "src/application/enterprise/dtos/ui-editing.ts",
+      "src/presentation/enterprise/server-tca-panel.tsx",
+      "src/presentation/enterprise/tca-result-detail.tsx",
+      "test/e2e/enterprise-ui-v6v7/product-conditions.spec.ts",
+      "test/e2e/enterprise-ui-v6v7/tca-lineage.spec.ts",
+      "test/e2e/enterprise-ui-v6v7/source-adoption.spec.ts"
+    ],
+    "exitCode": 0
+  }
+]

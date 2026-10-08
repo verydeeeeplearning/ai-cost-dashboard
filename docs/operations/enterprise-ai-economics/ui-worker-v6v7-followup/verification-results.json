@@ -1,0 +1,210 @@
+{
+  "worktree": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7",
+  "branch": "codex/windows-enterprise-ui-v6v7",
+  "codeHead": "1f907a5cf33a5e924c9359ee66d18f342348c2c8",
+  "codeCommits": [
+    "7419e4774e7ed430ffc33c9f8fa9a4d6632ff02f",
+    "1f907a5cf33a5e924c9359ee66d18f342348c2c8"
+  ],
+  "criteria": {
+    "UNRUN": 6,
+    "PASS": 13,
+    "FAIL": 13
+  },
+  "journeys": {
+    "FAIL": 3,
+    "PASS": 6,
+    "UNRUN": 1
+  },
+  "browser": {
+    "total": 26,
+    "PASS": 24,
+    "FAIL": 2,
+    "original13": {
+      "PASS": 11,
+      "FAIL": 2
+    },
+    "owningAdditions13": {
+      "PASS": 13,
+      "FAIL": 0
+    }
+  },
+  "owningRegression": {
+    "files": 23,
+    "PASS": 105,
+    "atCode": "7419e477",
+    "latestRevenue": "actual full browser26 and typed/lint/arch/format PASS"
+  },
+  "quality": [
+    {
+      "name": "owning-regression",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "vitest",
+        "run",
+        "test\\unit\\presentation\\enterprise\\customer-mutation.test.tsx",
+        "test\\unit\\presentation\\enterprise\\decision-baseline-notice.test.tsx",
+        "test\\unit\\presentation\\enterprise\\demo-flow.test.tsx",
+        "test\\unit\\presentation\\enterprise\\demo-review-storage.test.tsx",
+        "test\\unit\\presentation\\enterprise\\demo-screens.test.tsx",
+        "test\\unit\\presentation\\enterprise\\planning-panels.test.tsx",
+        "test\\unit\\presentation\\enterprise\\portfolio-screen.test.tsx",
+        "test\\unit\\presentation\\enterprise\\request-boundary.test.tsx",
+        "test\\unit\\presentation\\enterprise\\route-shell.test.tsx",
+        "test\\unit\\presentation\\enterprise\\server-tca-panel.test.tsx",
+        "test\\unit\\presentation\\enterprise\\ui-workspace.test.tsx",
+        "test\\unit\\application\\enterprise\\demo-economics.test.ts",
+        "test\\unit\\application\\enterprise\\demo-investment-panels.test.ts",
+        "test\\unit\\application\\enterprise\\demo-observations.test.ts",
+        "test\\unit\\application\\enterprise\\demo-planning.test.ts",
+        "test\\unit\\application\\enterprise\\demo-portfolio.test.ts",
+        "test\\unit\\application\\enterprise\\demo-tc-detail.test.ts",
+        "test\\unit\\infrastructure\\enterprise\\browser-demo-planning-repository.test.ts",
+        "test\\unit\\infrastructure\\enterprise\\browser-demo-review-repository.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-decision-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-tca-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-observation-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts",
+        "--maxWorkers=2"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm.cmd",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "lint-arch",
+      "command": [
+        "pnpm.cmd",
+        "lint:arch"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "lint-own",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "eslint",
+        "--max-warnings=0",
+        "src/app/enterprise/server/server-ledger-tca-panel.tsx",
+        "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx",
+        "src/app/enterprise/server/server-product-panel.tsx",
+        "src/application/enterprise/dtos/ui-editing.ts",
+        "src/presentation/enterprise/server-tca-panel.tsx",
+        "src/presentation/enterprise/tca-result-detail.tsx",
+        "src/presentation/enterprise/screen-primitives.tsx",
+        "test/e2e/enterprise-ui-v6v7/product-conditions.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/tca-lineage.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/source-adoption.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/keyboard-fields.spec.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "format-own",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--check",
+        "src/app/enterprise/server/server-ledger-tca-panel.tsx",
+        "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx",
+        "src/app/enterprise/server/server-product-panel.tsx",
+        "src/application/enterprise/dtos/ui-editing.ts",
+        "src/presentation/enterprise/server-tca-panel.tsx",
+        "src/presentation/enterprise/tca-result-detail.tsx",
+        "src/presentation/enterprise/screen-primitives.tsx",
+        "test/e2e/enterprise-ui-v6v7/product-conditions.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/tca-lineage.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/source-adoption.spec.ts",
+        "test/e2e/enterprise-ui-v6v7/keyboard-fields.spec.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm.cmd",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "lint-arch",
+      "command": [
+        "pnpm.cmd",
+        "lint:arch"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "lint-own",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "eslint",
+        "--max-warnings=0",
+        "src/infrastructure/api-client/enterprise-revenue-api-client.ts",
+        "src/app/enterprise/server/server-product-revenue-panel.tsx",
+        "src/app/enterprise/server/server-product-panel.tsx",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "test/e2e/enterprise-ui-v6v7/product-revenue.spec.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "format-own",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--check",
+        "src/infrastructure/api-client/enterprise-revenue-api-client.ts",
+        "src/app/enterprise/server/server-product-revenue-panel.tsx",
+        "src/app/enterprise/server/server-product-panel.tsx",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "test/e2e/enterprise-ui-v6v7/product-revenue.spec.ts"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "stableTypecheck": {
+    "command": [
+      "pnpm.cmd",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "state": "own fixture stopped; generated tsconfig restored"
+  },
+  "previousFullLint": {
+    "status": "PASS",
+    "exitCode": 0,
+    "warnings": 109,
+    "currentFullRun": "UNRUN"
+  },
+  "previousFullFormat": {
+    "status": "FAIL",
+    "exitCode": 1,
+    "formatIssueFiles": 1811,
+    "currentFullRun": "UNRUN"
+  },
+  "nativeZoom": "actual chrome tabs.setZoom/getZoom2;11screens PASS",
+  "viewports": "actual11screens x5viewports=55 PASS",
+  "nextApiComposition": "UNRUN - integration injection seam",
+  "customer": "UNRUN - explicit delivery scope hold",
+  "port": 3192,
+  "portAfterShutdown": "own fixture gracefully stopped; no listener",
+  "commonSourceMutations": 0,
+  "sharedProgressMutations": 0,
+  "priorReports": {
+    "files": 911,
+    "changed": 0
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "stats": {
+    "startTime": "2026-10-08T06:41:21.715Z",
+    "duration": 234503.724,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "scope": "synthetic actor / actual Next page,TCP production factory,UoW,PGlite; thin Next wrappers UNRUN",
+  "tests": [
+    {
+      "file": "boundaries.spec.ts",
+      "line": 117,
+      "title": "V6 U01: 11 실제 화면을 다섯 viewport로 읽고 본문 넘침을 계측한다",
+      "status": "passed",
+      "durationMs": 43170,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "boundaries.spec.ts",
+      "line": 146,
+      "title": "V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다",
+      "status": "passed",
+      "durationMs": 14645,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "boundaries.spec.ts",
+      "line": 218,
+      "title": "V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle",
+      "status": "failed",
+      "durationMs": 2134,
+      "errors": [
+        "Error: UX02: mobile-escape-return\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  105 |   )\n> 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n      |                                       ^\n  107 | }\n  108 | test.afterEach(async ({ request }) => {\n  109 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:106:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:231:3",
+        "Error: UX02: mobile-current-reselect\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  105 |   )\n> 106 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n      |                                       ^\n  107 | }\n  108 | test.afterEach(async ({ request }) => {\n  109 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:106:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:237:3"
+      ],
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\followup-revenue\\final-browser\\browser\\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\\test-failed-1.png"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\followup-revenue\\final-browser\\browser\\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\\error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\followup-revenue\\final-browser\\browser\\boundaries-V6-UX02-모바일-메뉴-Escape·현재-항목-재선택·초점-복귀-원래-oracle\\trace.zip"
+        }
+      ]
+    },
+    {
+      "file": "boundaries.spec.ts",
+      "line": 241,
+      "title": "V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle",
+      "status": "passed",
+      "durationMs": 8300,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "journeys.spec.ts",
+      "line": 84,
+      "title": "J02 정확 공수 260/3→−80시간과 J13 수요·J14 계획 저장의 actual HTTP 참조",
+      "status": "passed",
+      "durationMs": 3487,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "journeys.spec.ts",
+      "line": 155,
+      "title": "J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재현",
+      "status": "failed",
+      "durationMs": 10995,
+      "errors": [
+        "Error: EE-UX-01: organization-period-context\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:169:3",
+        "Error: EE-UX-04: cash-period-switch\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:180:3",
+        "Error: J06: independent-approval-controls\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  69 |   )\n> 70 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  71 | }\n  72 | test.afterEach(async ({ request }) => {\n  73 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:70:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:242:3"
+      ],
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\followup-revenue\\final-browser\\browser\\journeys-J01-J03-J04-J05-J06-원래-여정에-필요한-실제-조작-포트의-재현\\test-failed-1.png"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\followup-revenue\\final-browser\\browser\\journeys-J01-J03-J04-J05-J06-원래-여정에-필요한-실제-조작-포트의-재현\\error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\followup-revenue\\final-browser\\browser\\journeys-J01-J03-J04-J05-J06-원래-여정에-필요한-실제-조작-포트의-재현\\trace.zip"
+        }
+      ]
+    },
+    {
+      "file": "journeys.spec.ts",
+      "line": 252,
+      "title": "J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 과거 결과를 보존한다",
+      "status": "passed",
+      "durationMs": 6817,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "journeys.spec.ts",
+      "line": 338,
+      "title": "J09 상품 수요·요금·한도·미확인 비용과 예상 매출의 actual 고정 개정",
+      "status": "passed",
+      "durationMs": 2640,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "keyboard-fields.spec.ts",
+      "line": 6,
+      "title": "소유 키보드·오류 복원: Goodput 음수/자릿수·작은 양수/빈 값, 상세 보기 Arrow/Home/End·재방문",
+      "status": "passed",
+      "durationMs": 5560,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "native-zoom.spec.ts",
+      "line": 13,
+      "title": "native Chrome 200%: 전용 persistent profile에서 실제 탭 zoom과 11화면 reflow",
+      "status": "passed",
+      "durationMs": 11667,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "operations-policy.spec.ts",
+      "line": 5,
+      "title": "운영 수요: 대기·거절·대체와 변경 한도의 실제 고정 개정, 운영 적용 구분",
+      "status": "passed",
+      "durationMs": 2111,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "product-conditions.spec.ts",
+      "line": 10,
+      "title": "J09 상품 전체 조건: 지원·증분·품질·요금 실제 저장/복원·고정 preview·유리/불리/미확인·invalid 무쓰기",
+      "status": "passed",
+      "durationMs": 3994,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "product-revenue.spec.ts",
+      "line": 6,
+      "title": "상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리",
+      "status": "passed",
+      "durationMs": 4294,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "repair.spec.ts",
+      "line": 49,
+      "title": "수리 TC: 900만×6개월·미확인1·0.001·작은 양수·큰 금액·drawer·과거 고정 보존",
+      "status": "passed",
+      "durationMs": 9940,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "repair.spec.ts",
+      "line": 151,
+      "title": "수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 합성 계획",
+      "status": "passed",
+      "durationMs": 6975,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "repair.spec.ts",
+      "line": 206,
+      "title": "수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 비용",
+      "status": "passed",
+      "durationMs": 2813,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "repair.spec.ts",
+      "line": 266,
+      "title": "수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인·예약·해제·재조회 보류",
+      "status": "passed",
+      "durationMs": 12090,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "repair.spec.ts",
+      "line": 312,
+      "title": "수리 P01: A+C+S 1000만·130시간 → B+C+S 1100만·150시간과 선행 명시 포함",
+      "status": "passed",
+      "durationMs": 10198,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "repair.spec.ts",
+      "line": 371,
+      "title": "수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 의무·과거 고정 보존",
+      "status": "passed",
+      "durationMs": 3544,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "source-adoption.spec.ts",
+      "line": 5,
+      "title": "UX09 actual TCP producer: empty·explicit mapping·preview cancel·single adoption·separate TC freeze·revisit preserve original",
+      "status": "passed",
+      "durationMs": 23020,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "states.spec.ts",
+      "line": 55,
+      "title": "V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle",
+      "status": "passed",
+      "durationMs": 4864,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "states.spec.ts",
+      "line": 103,
+      "title": "EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 자동 주입하지 않는다",
+      "status": "passed",
+      "durationMs": 16033,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "states.spec.ts",
+      "line": 143,
+      "title": "V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle",
+      "status": "passed",
+      "durationMs": 3029,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "states.spec.ts",
+      "line": 222,
+      "title": "C10 지원 시연 계획 재방문과 EE-UX09 상품 favorable/adverse/unknown 같은 엔진",
+      "status": "passed",
+      "durationMs": 5554,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "tca-lineage.spec.ts",
+      "line": 6,
+      "title": "TC 고정 원장 상세: 동일revision/hash의 담당·가정·수량단가·기간·세금·포함·배부, 정정 후 과거 상세 불변",
+      "status": "passed",
+      "durationMs": 7790,
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "file": "zz-current-rights.spec.ts",
+      "line": 62,
+      "title": "J10 현재 권리·타 조직·실패·철회와 회색조 제한 상태를 실제 read로 확인한다",
+      "status": "passed",
+      "durationMs": 3350,
+      "errors": [],
+      "attachments": []
+    }
+  ]
+}

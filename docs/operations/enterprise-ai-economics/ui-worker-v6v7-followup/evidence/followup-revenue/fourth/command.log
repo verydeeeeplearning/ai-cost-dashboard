@@ -1,0 +1,41 @@
+
+Running 1 test using 1 worker
+
+  x  1 test\e2e\enterprise-ui-v6v7\product-revenue.spec.ts:6:5 › 상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리 (34.7s)
+
+
+  1) test\e2e\enterprise-ui-v6v7\product-revenue.spec.ts:6:5 › 상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리 
+
+    TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('region', { name: '상품 매출 모의 자료', exact: true }).getByLabel('매출 인식 기준', { exact: true })
+
+
+      137 |   await panel.getByRole('button', { name: '고정 상품·매출 함께 미리보기', exact: true }).click()
+      138 |   await expect(preview).toContainText('매출 가정 집계 75000 KRW · assumed')
+    > 139 |   await panel.getByLabel('매출 인식 기준', { exact: true }).selectOption('cash_received')
+          |                                                       ^
+      140 |   await panel.getByRole('button', { name: '고정 상품·매출 함께 미리보기', exact: true }).click()
+      141 |   await expect(preview).toContainText('REVENUE_BASIS_MISMATCH')
+      142 |   await panel.getByLabel('매출 인식 기준', { exact: true }).selectOption('service_period')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\product-revenue.spec.ts:139:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\followup-revenue\fourth\browser\product-revenue-상품-매출-mock-7931f-정·동일자료-정정-재방문·부분-미산정·실매출-분리\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\followup-revenue\fourth\browser\product-revenue-상품-매출-mock-7931f-정·동일자료-정정-재방문·부분-미산정·실매출-분리\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\followup-revenue\fourth\browser\product-revenue-상품-매출-mock-7931f-정·동일자료-정정-재방문·부분-미산정·실매출-분리\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\followup-revenue\fourth\browser\product-revenue-상품-매출-mock-7931f-정·동일자료-정정-재방문·부분-미산정·실매출-분리\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\e2e\enterprise-ui-v6v7\product-revenue.spec.ts:6:5 › 상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리 
+
+(node:70764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

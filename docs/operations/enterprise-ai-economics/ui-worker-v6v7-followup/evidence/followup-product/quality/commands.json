@@ -1,0 +1,88 @@
+[
+  {
+    "name": "owning-regression",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "vitest",
+      "run",
+      "test\\unit\\presentation\\enterprise\\customer-mutation.test.tsx",
+      "test\\unit\\presentation\\enterprise\\decision-baseline-notice.test.tsx",
+      "test\\unit\\presentation\\enterprise\\demo-flow.test.tsx",
+      "test\\unit\\presentation\\enterprise\\demo-review-storage.test.tsx",
+      "test\\unit\\presentation\\enterprise\\demo-screens.test.tsx",
+      "test\\unit\\presentation\\enterprise\\planning-panels.test.tsx",
+      "test\\unit\\presentation\\enterprise\\portfolio-screen.test.tsx",
+      "test\\unit\\presentation\\enterprise\\request-boundary.test.tsx",
+      "test\\unit\\presentation\\enterprise\\route-shell.test.tsx",
+      "test\\unit\\presentation\\enterprise\\server-tca-panel.test.tsx",
+      "test\\unit\\presentation\\enterprise\\ui-workspace.test.tsx",
+      "test\\unit\\application\\enterprise\\demo-economics.test.ts",
+      "test\\unit\\application\\enterprise\\demo-investment-panels.test.ts",
+      "test\\unit\\application\\enterprise\\demo-observations.test.ts",
+      "test\\unit\\application\\enterprise\\demo-planning.test.ts",
+      "test\\unit\\application\\enterprise\\demo-portfolio.test.ts",
+      "test\\unit\\application\\enterprise\\demo-tc-detail.test.ts",
+      "test\\unit\\infrastructure\\enterprise\\browser-demo-planning-repository.test.ts",
+      "test\\unit\\infrastructure\\enterprise\\browser-demo-review-repository.test.ts",
+      "test/unit/infrastructure/api-client/enterprise-decision-api-client.test.ts",
+      "test/unit/infrastructure/api-client/enterprise-tca-api-client.test.ts",
+      "test/unit/infrastructure/api-client/enterprise-observation-api-client.test.ts",
+      "test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts",
+      "--maxWorkers=2"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck",
+    "command": [
+      "pnpm.cmd",
+      "typecheck"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "lint-arch",
+    "command": [
+      "pnpm.cmd",
+      "lint:arch"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "lint-own",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "eslint",
+      "--max-warnings=0",
+      "src/app/enterprise/server/server-ledger-tca-panel.tsx",
+      "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx",
+      "src/app/enterprise/server/server-product-panel.tsx",
+      "src/application/enterprise/dtos/ui-editing.ts",
+      "src/presentation/enterprise/server-tca-panel.tsx",
+      "src/presentation/enterprise/tca-result-detail.tsx",
+      "test/e2e/enterprise-ui-v6v7/product-conditions.spec.ts",
+      "test/e2e/enterprise-ui-v6v7/tca-lineage.spec.ts"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "format-own",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "prettier",
+      "--check",
+      "src/app/enterprise/server/server-ledger-tca-panel.tsx",
+      "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx",
+      "src/app/enterprise/server/server-product-panel.tsx",
+      "src/application/enterprise/dtos/ui-editing.ts",
+      "src/presentation/enterprise/server-tca-panel.tsx",
+      "src/presentation/enterprise/tca-result-detail.tsx",
+      "test/e2e/enterprise-ui-v6v7/product-conditions.spec.ts",
+      "test/e2e/enterprise-ui-v6v7/tca-lineage.spec.ts"
+    ],
+    "exitCode": 0
+  }
+]

@@ -1,0 +1,178 @@
+{
+  "scope": "synthetic assumed revenue / actual Next page,TCP production factory,UoW,PGlite; Next API composition wrapper UNRUN",
+  "original": {
+    "recordKind": "revenue_dataset",
+    "revision": {
+      "recordKind": "revenue_dataset",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+      "segmentRevisionId": "88f4673b-80cc-422f-9961-3c25a1d9abf6",
+      "sourceImportId": "02cf5f9a-562e-42a9-964a-591f062b6f42",
+      "sourceHash": "ae671ced5bf4a0392313ac893e22dbd7d07a292d849cc06655fa780fcf6be714",
+      "mappingRevisionId": "e3ddc0f3-0f02-4fc3-8414-4d6311094169",
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "records": [
+        {
+          "transactionKey": "MOCK-ONE-e9c9b65c-89ab-4d2e-8823-046e1fee4345",
+          "transactionAt": "2026-10-01T00:00:00.000Z",
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "currency": "KRW",
+          "gross": "100000",
+          "discount": "10000",
+          "refund": "5000",
+          "recognized": "85000",
+          "recognitionPolicy": "service_period",
+          "unit": "effective_completion",
+          "quantity": "100"
+        }
+      ],
+      "completeness": "complete",
+      "missingScope": null,
+      "datumBasis": "assumed",
+      "syntheticDependency": true,
+      "id": "2519c71d-8e55-482c-8536-25f21d3a7854",
+      "entityId": "a93e9b61-d47c-40ea-a894-17fea62a2a19",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "e58069724b1114f685d5d61fa4b8a01816421b4598f4ac449efb6a8edaeb20ab",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    },
+    "generation": 1,
+    "sourceMode": "synthetic"
+  },
+  "corrected": {
+    "recordKind": "revenue_dataset",
+    "revision": {
+      "recordKind": "revenue_dataset",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+      "segmentRevisionId": "88f4673b-80cc-422f-9961-3c25a1d9abf6",
+      "sourceImportId": "ed715435-b127-4e7a-ab12-b1910fed245b",
+      "sourceHash": "c3cfbd39b3e3894780b63f1144ce86e905ddde39a388d2d9b93a2cfa445727ac",
+      "mappingRevisionId": "e3ddc0f3-0f02-4fc3-8414-4d6311094169",
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "records": [
+        {
+          "transactionKey": "MOCK-ONE-e9c9b65c-89ab-4d2e-8823-046e1fee4345",
+          "transactionAt": "2026-10-01T00:00:00.000Z",
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "currency": "KRW",
+          "gross": "100000",
+          "discount": "10000",
+          "refund": "15000",
+          "recognized": "75000",
+          "recognitionPolicy": "service_period",
+          "unit": "effective_completion",
+          "quantity": "100"
+        }
+      ],
+      "completeness": "complete",
+      "missingScope": null,
+      "datumBasis": "assumed",
+      "syntheticDependency": true,
+      "id": "884f1e64-872f-49a3-8020-8aadf02574cf",
+      "entityId": "a93e9b61-d47c-40ea-a894-17fea62a2a19",
+      "revisionNo": 2,
+      "parentRevisionId": "2519c71d-8e55-482c-8536-25f21d3a7854",
+      "schemaVersion": 1,
+      "payloadHash": "a1e47937d6202f59a2f44337e5a39a8856cae988be6598f7c4ac55961635c240",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    },
+    "generation": 2,
+    "sourceMode": "synthetic"
+  },
+  "before": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 3,
+    "revenue_datasets": 3,
+    "audit": 47,
+    "completed_keys": 22
+  },
+  "afterPreview": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 4,
+    "revenue_datasets": 3,
+    "audit": 48,
+    "completed_keys": 23
+  },
+  "afterConfirm": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 4,
+    "revenue_datasets": 4,
+    "audit": 50,
+    "completed_keys": 25
+  },
+  "serverPreview": {
+    "planRevisionId": "ad48ca9d-49d7-4756-b212-c3fc423e2550",
+    "result": {
+      "status": "calculated",
+      "unit": "effective_completion",
+      "deliveredUnits": "18000",
+      "effectiveCompletionUnits": "18000",
+      "costPerEffectiveCompletion": "111.111111111111",
+      "unitCost": "111.111111111111",
+      "expectedRevenue": "17000000",
+      "scopeMargin": "15000000",
+      "incrementalCost": null,
+      "observedRevenue": null,
+      "supportStatus": "unknown",
+      "currency": "KRW",
+      "conclusion": "assumed_scope_margin"
+    },
+    "syntheticDependency": true,
+    "revenue": {
+      "status": "calculated",
+      "revenue": "85000",
+      "currency": "KRW",
+      "basis": "assumed",
+      "syntheticDependency": true,
+      "datasetRevisionId": "2519c71d-8e55-482c-8536-25f21d3a7854",
+      "payloadHash": "e58069724b1114f685d5d61fa4b8a01816421b4598f4ac449efb6a8edaeb20ab"
+    }
+  },
+  "body": "상품 매출 모의 자료\n합성 가정 · 실제 고객 매출 아님\n\n공급자 가격과 예상 매출은 고객 지불의사·실매출이 아닙니다. 수집 미리보기는 서버 import 초안을 저장하며, 검증·확정·정정은 별도 행동입니다. 가정 자료를 실측으로 승격하지 않습니다. 재방문 편집값은 고정 행을 JSON으로 복원하며 원래 자료 hash와 개정을 보존합니다.\n\n연결 상품 고정 개정 ad48ca9d-49d7-4756-b212-c3fc423e2550 · 업무 00000000-0000-4000-8000-000000001001 · 고객군 88f4673b-80cc-422f-9961-3c25a1d9abf6\n\n매출 모의 원천 개정 ID\n매출 자료 형식\nJSON\nCSV\n매출 자료 범위\n합성 범위 전체\n부분 자료\n매출 누락 범위\n매출 모의 자료 입력\n매출 인식 기준\n서비스 기간\n현금 수취\n매출 수집 미리보기 · 서버 초안 저장매출 초안 검증검증 매출 자료 확정·정정매출 import 폐기 · 고정 자료 유지현재 권한으로 매출 자료 다시 조회\n\n매출 import 68eb8597-503e-4df0-b56c-da1c6e0bd62b · 상태 confirmed · 세대 2 · 원문 hash afedc61d3717963918e31687e3823900086ba522d11215e5e5def1f5ae505d62 · 가정 · 합성 의존\n\n검증 hash 01a709922637e205a334a1756cd770fd51cdf6bc0deddb5de8768db21bc1ccf7 · parser enterprise-revenue-json/1 · 범위 partial · 누락 MOCK-TWO 누락\n\n거래\t원매출\t할인\t환불\t인식액\t기준\nMOCK-PARTIAL-61b49f8b-6a08-4f1e-9644-8e7d14f5566e\n100000 KRW\n10000\n5000\n80000\nservice_period · 100 effective_completion\n\n매출 고정 개정 246ed706-ee10-4bb3-a095-0c68c944fe31 · 자료 a93e9b61-d47c-40ea-a894-17fea62a2a19 · 세대 3 · 기준 assumed · 합성 의존 · partial · 누락 MOCK-TWO 누락\n\n고정 상품·매출 함께 미리보기\n\n상품 고정 개정 ad48ca9d-49d7-4756-b212-c3fc423e2550 · 매출 고정 개정 246ed706-ee10-4bb3-a095-0c68c944fe31 · 인식 service_period · 합성 의존\n\n매출 가정 집계 미산정 · REVENUE_PARTIAL\n\n예상 매출 17000000 KRW · 실제 관측 매출 없음"
+}

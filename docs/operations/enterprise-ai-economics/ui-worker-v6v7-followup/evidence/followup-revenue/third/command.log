@@ -1,0 +1,48 @@
+
+Running 1 test using 1 worker
+
+  x  1 test\e2e\enterprise-ui-v6v7\product-revenue.spec.ts:5:5 › 상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리 (32.1s)
+
+
+  1) test\e2e\enterprise-ui-v6v7\product-revenue.spec.ts:5:5 › 상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: '상품 매출 모의 자료', exact: true }).getByTestId('product-revenue-import')
+    Expected substring: "상태 preview"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: '상품 매출 모의 자료', exact: true }).getByTestId('product-revenue-import') with timeout 30000ms
+      - waiting for getByRole('region', { name: '상품 매출 모의 자료', exact: true }).getByTestId('product-revenue-import')
+
+
+      47 |     .getByRole('button', { name: '매출 수집 미리보기 · 서버 초안 저장', exact: true })
+      48 |     .click()
+    > 49 |   await expect(panel.getByTestId('product-revenue-import')).toContainText('상태 preview')
+         |                                                             ^
+      50 |   const afterPreview = await counts()
+      51 |   expect(afterPreview.revenue_imports).toBe(before.revenue_imports + 1)
+      52 |   expect(afterPreview.revenue_datasets).toBe(before.revenue_datasets)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\product-revenue.spec.ts:49:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\followup-revenue\third\browser\product-revenue-상품-매출-mock-7931f-정·동일자료-정정-재방문·부분-미산정·실매출-분리\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\followup-revenue\third\browser\product-revenue-상품-매출-mock-7931f-정·동일자료-정정-재방문·부분-미산정·실매출-분리\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\followup-revenue\third\browser\product-revenue-상품-매출-mock-7931f-정·동일자료-정정-재방문·부분-미산정·실매출-분리\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\followup-revenue\third\browser\product-revenue-상품-매출-mock-7931f-정·동일자료-정정-재방문·부분-미산정·실매출-분리\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\e2e\enterprise-ui-v6v7\product-revenue.spec.ts:5:5 › 상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리 
+
+(node:66596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
