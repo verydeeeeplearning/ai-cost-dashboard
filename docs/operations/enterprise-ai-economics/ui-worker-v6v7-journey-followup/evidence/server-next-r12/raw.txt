@@ -1,0 +1,154 @@
+UI_NEXT_CONFIG_INJECTED
+??Running next.config took 20ms
+UI_NEXT_WEBPACK true nodejs
+UI_NEXT_WEBPACK true edge
+UI_NEXT_WEBPACK false undefined
+UI_NEXT_CONFIG_INJECTED
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3192
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+??Compiling /api/organizations/[organizationId]/enterprise/tca-evaluations/[runId] ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/bc06f64a-5099-49a2-ac2f-9ac4f50e0a46?dataMode=demo 200 in 6.5s (next.js: 5.4s, proxy.ts: 373ms, application-code: 731ms)
+Error [ZodError]: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "unconfirmed",
+      "available",
+      "withdrawn",
+      "access_restricted",
+      "superseded"
+    ],
+    "path": [
+      "state"
+    ],
+    "message": "Invalid option: expected one of \"unconfirmed\"|\"available\"|\"withdrawn\"|\"access_restricted\"|\"superseded\""
+  }
+]
+    at DrizzleEnterpriseEvidenceRepository.saveSourceState (src\infrastructure\db\repositories\enterprise-evidence-repository.ts:445:47)
+    at async (test\support\enterprise-ui-v6v7-fixture.ts:310:13)
+Error [ZodError]: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "unconfirmed",
+      "available",
+      "withdrawn",
+      "access_restricted",
+      "superseded"
+    ],
+    "path": [
+      "state"
+    ],
+    "message": "Invalid option: expected one of \"unconfirmed\"|\"available\"|\"withdrawn\"|\"access_restricted\"|\"superseded\""
+  }
+]
+    at DrizzleEnterpriseEvidenceRepository.saveSourceState (src\infrastructure\db\repositories\enterprise-evidence-repository.ts:445:47)
+    at async (test\support\enterprise-ui-v6v7-fixture.ts:310:13)
+Error [ZodError]: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "unconfirmed",
+      "available",
+      "withdrawn",
+      "access_restricted",
+      "superseded"
+    ],
+    "path": [
+      "state"
+    ],
+    "message": "Invalid option: expected one of \"unconfirmed\"|\"available\"|\"withdrawn\"|\"access_restricted\"|\"superseded\""
+  }
+]
+    at DrizzleEnterpriseEvidenceRepository.saveSourceState (src\infrastructure\db\repositories\enterprise-evidence-repository.ts:445:47)
+    at async (test\support\enterprise-ui-v6v7-fixture.ts:310:13)
+Error [ZodError]: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "unconfirmed",
+      "available",
+      "withdrawn",
+      "access_restricted",
+      "superseded"
+    ],
+    "path": [
+      "state"
+    ],
+    "message": "Invalid option: expected one of \"unconfirmed\"|\"available\"|\"withdrawn\"|\"access_restricted\"|\"superseded\""
+  }
+]
+    at DrizzleEnterpriseEvidenceRepository.saveSourceState (src\infrastructure\db\repositories\enterprise-evidence-repository.ts:445:47)
+    at async (test\support\enterprise-ui-v6v7-fixture.ts:310:13)
+Error [ZodError]: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "unconfirmed",
+      "available",
+      "withdrawn",
+      "access_restricted",
+      "superseded"
+    ],
+    "path": [
+      "state"
+    ],
+    "message": "Invalid option: expected one of \"unconfirmed\"|\"available\"|\"withdrawn\"|\"access_restricted\"|\"superseded\""
+  }
+]
+    at DrizzleEnterpriseEvidenceRepository.saveSourceState (src\infrastructure\db\repositories\enterprise-evidence-repository.ts:445:47)
+    at async (test\support\enterprise-ui-v6v7-fixture.ts:310:13)
+Error [ZodError]: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "unconfirmed",
+      "available",
+      "withdrawn",
+      "access_restricted",
+      "superseded"
+    ],
+    "path": [
+      "state"
+    ],
+    "message": "Invalid option: expected one of \"unconfirmed\"|\"available\"|\"withdrawn\"|\"access_restricted\"|\"superseded\""
+  }
+]
+    at DrizzleEnterpriseEvidenceRepository.saveSourceState (src\infrastructure\db\repositories\enterprise-evidence-repository.ts:445:47)
+    at async (test\support\enterprise-ui-v6v7-fixture.ts:310:13)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview 403 in 3.6s (next.js: 3.1s, proxy.ts: 23ms, application-code: 510ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/bc06f64a-5099-49a2-ac2f-9ac4f50e0a46?dataMode=demo 200 in 952ms (next.js: 356ms, proxy.ts: 10ms, application-code: 585ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview 403 in 177ms (next.js: 154ms, proxy.ts: 11ms, application-code: 13ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/bc06f64a-5099-49a2-ac2f-9ac4f50e0a46?dataMode=demo 200 in 235ms (next.js: 10ms, proxy.ts: 9ms, application-code: 216ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview 403 in 28ms (next.js: 9ms, proxy.ts: 9ms, application-code: 10ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/bc06f64a-5099-49a2-ac2f-9ac4f50e0a46?dataMode=demo 200 in 256ms (next.js: 9ms, proxy.ts: 10ms, application-code: 237ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/bc06f64a-5099-49a2-ac2f-9ac4f50e0a46/export 403 in 2.9s (next.js: 2.4s, proxy.ts: 10ms, application-code: 544ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/bc06f64a-5099-49a2-ac2f-9ac4f50e0a46/export 403 in 57ms (next.js: 27ms, proxy.ts: 15ms, application-code: 15ms)
+Error [PlatformError]: VALIDATION_FAILED
+    at DrizzleEnterpriseEvidenceRepository.saveSourceState (src\infrastructure\db\repositories\enterprise-evidence-repository.ts:453:13)
+    at async (test\support\enterprise-ui-v6v7-fixture.ts:310:13) {
+  code: 'VALIDATION_FAILED',
+  publicMessage: null,
+  fieldErrors: [],
+  details: null,
+  status: null
+}
+Error [PlatformError]: VALIDATION_FAILED
+    at DrizzleEnterpriseEvidenceRepository.saveSourceState (src\infrastructure\db\repositories\enterprise-evidence-repository.ts:453:13)
+    at async (test\support\enterprise-ui-v6v7-fixture.ts:310:13) {
+  code: 'VALIDATION_FAILED',
+  publicMessage: null,
+  fieldErrors: [],
+  details: null,
+  status: null
+}
+Error [PlatformError]: VALIDATION_FAILED
+    at DrizzleEnterpriseEvidenceRepository.saveSourceState (src\infrastructure\db\repositories\enterprise-evidence-repository.ts:453:13)
+    at async (test\support\enterprise-ui-v6v7-fixture.ts:310:13) {
+  code: 'VALIDATION_FAILED',
+  publicMessage: null,
+  fieldErrors: [],
+  details: null,
+  status: null
+}

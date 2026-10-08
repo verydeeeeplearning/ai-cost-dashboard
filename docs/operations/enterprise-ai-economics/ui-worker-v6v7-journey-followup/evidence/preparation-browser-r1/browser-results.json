@@ -1,0 +1,162 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "test/support/enterprise-ui-v6v7-playwright.config.ts",
+      "customer-preparation.spec.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/journey-followup/preparation-browser-r1/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\journey-followup\\preparation-browser-r1\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "customer-preparation.spec.ts",
+      "file": "customer-preparation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J08 준비 계약만 실행: 빈 식별자·미입수·부분 mock 브라우저 기록 · 취소/반복/모바일 재방문 · 서버 복제 미실행",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 774,
+                  "error": {
+                    "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/stats\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer synthetic-session\u001b[22m\n",
+                    "stack": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/stats\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer synthetic-session\u001b[22m\n\n    at stats (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts:10:27)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts:11:24",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts",
+                      "column": 27,
+                      "line": 10
+                    },
+                    "snippet": "   8 |   const headers = { Authorization: 'Bearer synthetic-session' }\n   9 |   const stats = async () =>\n> 10 |     (await (await request.get('/__ui-fixture/stats', { headers })).json()).counts\n     |                           ^\n  11 |   const before = await stats()\n  12 |   const apiWrites: string[] = []\n  13 |   page.on('request', (r) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts",
+                        "column": 27,
+                        "line": 10
+                      },
+                      "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/stats\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer synthetic-session\u001b[22m\n\n\n   8 |   const headers = { Authorization: 'Bearer synthetic-session' }\n   9 |   const stats = async () =>\n> 10 |     (await (await request.get('/__ui-fixture/stats', { headers })).json()).counts\n     |                           ^\n  11 |   const before = await stats()\n  12 |   const apiWrites: string[] = []\n  13 |   page.on('request', (r) => {\n    at stats (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts:10:27)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts:11:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T15:40:14.960Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\journey-followup\\preparation-browser-r1\\browser\\customer-preparation-J08-준-c81d4-·-취소-반복-모바일-재방문-·-서버-복제-미실행\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\journey-followup\\preparation-browser-r1\\browser\\customer-preparation-J08-준-c81d4-·-취소-반복-모바일-재방문-·-서버-복제-미실행\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\journey-followup\\preparation-browser-r1\\browser\\customer-preparation-J08-준-c81d4-·-취소-반복-모바일-재방문-·-서버-복제-미실행\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts",
+                    "column": 27,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79c3b152fb48b2ef6970-426a49fbfb26e5653ff4",
+          "file": "customer-preparation.spec.ts",
+          "line": 4,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T15:40:14.212Z",
+    "duration": 2703.755,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

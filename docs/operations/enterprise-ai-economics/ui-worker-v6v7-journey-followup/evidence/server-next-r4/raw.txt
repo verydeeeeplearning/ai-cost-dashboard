@@ -1,0 +1,12 @@
+??Running next.config.ts took 47ms
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next-platform/ui-next-http-journeys/types/**/*.ts'
+  	- include was updated to add '.next-platform/ui-next-http-journeys/dev/types/**/*.ts'
+
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3192
+??Compiling /api/organizations/[organizationId]/enterprise/tca-evaluations/[runId] ...
+{"requestId":"833a87fc-220c-4930-933f-37fd3b21cd02","method":"GET","route":"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId","status":503,"durationMs":1,"errorCode":"PLATFORM_NOT_CONFIGURED"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/f3fcc5b0-5977-46d1-bc5b-27fa266607fa?dataMode=demo 503 in 12.7s (next.js: 11.2s, proxy.ts: 778ms, application-code: 682ms)

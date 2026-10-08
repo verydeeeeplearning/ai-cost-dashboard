@@ -1,0 +1,260 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "test/support/enterprise-ui-v6v7-playwright.config.ts",
+      "next-http.spec.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/journey-followup/next-http-tests-r3/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\journey-followup\\next-http-tests-r3\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "next-http.spec.ts",
+      "file": "next-http.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "실제 Next HTTP: TC preview→freeze→성공 멱등 replay→고정 GET→full CSV·409",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3710,
+                  "error": {
+                    "message": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"ed475628-5062-4a97-a9da-81e3ec33be8f\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m403\u001b[39m",
+                    "stack": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"ed475628-5062-4a97-a9da-81e3ec33be8f\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n    at actual (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts:22:52)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts:70:5",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts",
+                      "column": 52,
+                      "line": 22
+                    },
+                    "snippet": "  20 | async function actual(response: APIResponse, status: number) {\n  21 |   expect(response.headers()['x-ui-test-transport']).toBe('actual-next-http-webpack')\n> 22 |   expect(response.status(), await response.text()).toBe(status)\n     |                                                    ^\n  23 |   expect(response.headers()['cache-control']).toContain('no-store')\n  24 |   return response\n  25 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts",
+                        "column": 52,
+                        "line": 22
+                      },
+                      "message": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"ed475628-5062-4a97-a9da-81e3ec33be8f\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n\n  20 | async function actual(response: APIResponse, status: number) {\n  21 |   expect(response.headers()['x-ui-test-transport']).toBe('actual-next-http-webpack')\n> 22 |   expect(response.status(), await response.text()).toBe(status)\n     |                                                    ^\n  23 |   expect(response.headers()['cache-control']).toContain('no-store')\n  24 |   return response\n  25 | }\n    at actual (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts:22:52)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts:70:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T16:05:10.979Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\journey-followup\\next-http-tests-r3\\browser\\next-http-실제-Next-HTTP-TC--91784--replay→고정-GET→full-CSV·409\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\journey-followup\\next-http-tests-r3\\browser\\next-http-실제-Next-HTTP-TC--91784--replay→고정-GET→full-CSV·409\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts",
+                    "column": 52,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "337b13dfc84336ca5c11-1a6750240c4520387085",
+          "file": "next-http.spec.ts",
+          "line": 63,
+          "column": 5
+        },
+        {
+          "title": "실제 Next HTTP: portfolio 현재 승인·예산 GET와 고정 ledger GET · no-store/current membership/무쓰기",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10360,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T16:05:15.166Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "337b13dfc84336ca5c11-c6f6d736348e508027b6",
+          "file": "next-http.spec.ts",
+          "line": 145,
+          "column": 5
+        },
+        {
+          "title": "실제 Next HTTP: withdrawal 고정값·현재 process/read 회수·restricted CSV·401·404·strict query",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6305,
+                  "error": {
+                    "message": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"ef99ed9c-37ff-4f5e-b968-26b8f6e9e715\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m403\u001b[39m",
+                    "stack": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"ef99ed9c-37ff-4f5e-b968-26b8f6e9e715\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n    at actual (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts:22:52)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts:247:16",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts",
+                      "column": 52,
+                      "line": 22
+                    },
+                    "snippet": "  20 | async function actual(response: APIResponse, status: number) {\n  21 |   expect(response.headers()['x-ui-test-transport']).toBe('actual-next-http-webpack')\n> 22 |   expect(response.status(), await response.text()).toBe(status)\n     |                                                    ^\n  23 |   expect(response.headers()['cache-control']).toContain('no-store')\n  24 |   return response\n  25 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts",
+                        "column": 52,
+                        "line": 22
+                      },
+                      "message": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"ef99ed9c-37ff-4f5e-b968-26b8f6e9e715\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n\n  20 | async function actual(response: APIResponse, status: number) {\n  21 |   expect(response.headers()['x-ui-test-transport']).toBe('actual-next-http-webpack')\n> 22 |   expect(response.status(), await response.text()).toBe(status)\n     |                                                    ^\n  23 |   expect(response.headers()['cache-control']).toContain('no-store')\n  24 |   return response\n  25 | }\n    at actual (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts:22:52)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts:247:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T16:05:25.564Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\journey-followup\\next-http-tests-r3\\browser\\next-http-실제-Next-HTTP-wit-bf8a9-ed-CSV·401·404·strict-query\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\journey-followup\\next-http-tests-r3\\browser\\next-http-실제-Next-HTTP-wit-bf8a9-ed-CSV·401·404·strict-query\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\next-http.spec.ts",
+                    "column": 52,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "337b13dfc84336ca5c11-b92b2e096cf39a8705e9",
+          "file": "next-http.spec.ts",
+          "line": 202,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T16:05:10.467Z",
+    "duration": 21490.317,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

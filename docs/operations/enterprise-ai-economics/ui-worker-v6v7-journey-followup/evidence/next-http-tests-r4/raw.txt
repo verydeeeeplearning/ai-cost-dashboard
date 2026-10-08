@@ -1,0 +1,74 @@
+
+Running 3 tests using 1 worker
+
+(node:80712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\enterprise-ui-v6v7\next-http.spec.ts:64:5 ???ㅼ젣 Next HTTP: TC preview?뭚reeze?믪꽦怨?硫깅벑 replay?믨퀬??GET?뭚ull CSV쨌409 (13.1s)
+(node:63460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 test\e2e\enterprise-ui-v6v7\next-http.spec.ts:146:5 ???ㅼ젣 Next HTTP: portfolio ?꾩옱 ?뱀씤쨌?덉궛 GET? 怨좎젙 ledger GET 쨌 no-store/current membership/臾댁벐湲?(8.5s)
+  x  3 test\e2e\enterprise-ui-v6v7\next-http.spec.ts:203:5 ???ㅼ젣 Next HTTP: withdrawal 怨좎젙媛뮻룻쁽??process/read ?뚯닔쨌restricted CSV쨌401쨌404쨌strict query (1.3s)
+
+
+  1) test\e2e\enterprise-ui-v6v7\next-http.spec.ts:64:5 ???ㅼ젣 Next HTTP: TC preview?뭚reeze?믪꽦怨?硫깅벑 replay?믨퀬??GET?뭚ull CSV쨌409 
+
+    Error: {"code":"MALFORMED_REQUEST","message":"?붿껌 ?뺤떇???щ컮瑜댁? ?딅떎. ?섏씠吏瑜??덈줈 怨좎튇 ???ㅼ떆 ?쒕룄?쒕떎.","retryable":false,"requestId":"576128d5-4dea-4bd6-bbc8-bce0c54464a8"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+      21 | async function actual(response: APIResponse, status: number) {
+      22 |   expect(response.headers()['x-ui-test-transport']).toBe('actual-next-http-webpack')
+    > 23 |   expect(response.status(), await response.text()).toBe(status)
+         |                                                    ^
+      24 |   expect(response.headers()['cache-control']).toContain('no-store')
+      25 |   return response
+      26 | }
+        at actual (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:23:52)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:91:5
+
+    Error Context: output\enterprise-ui-v6v7\journey-followup\next-http-tests-r4\browser\next-http-?ㅼ젣-Next-HTTP-TC--91784--replay?믨퀬??GET?뭚ull-CSV쨌409\error-context.md
+
+    attachment #2: trace (application/zip) ?????????????????????????????????????????????????????????
+    output\enterprise-ui-v6v7\journey-followup\next-http-tests-r4\browser\next-http-?ㅼ젣-Next-HTTP-TC--91784--replay?믨퀬??GET?뭚ull-CSV쨌409\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\journey-followup\next-http-tests-r4\browser\next-http-?ㅼ젣-Next-HTTP-TC--91784--replay?믨퀬??GET?뭚ull-CSV쨌409\trace.zip
+
+    ????????????????????????????????????????????????????????????????????????????????????????????????
+
+  2) test\e2e\enterprise-ui-v6v7\next-http.spec.ts:203:5 ???ㅼ젣 Next HTTP: withdrawal 怨좎젙媛뮻룻쁽??process/read ?뚯닔쨌restricted CSV쨌401쨌404쨌strict query 
+
+    Error: {"code":"VALIDATION_BLOCKED","message":"諛쒗뻾??留됰뒗 寃利?臾몄젣瑜?癒쇱? ?닿껐?댁빞 ?쒕떎.","retryable":false,"requestId":"00d0acc5-5408-438d-a73b-0de4706e450b"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 422
+
+      21 | async function actual(response: APIResponse, status: number) {
+      22 |   expect(response.headers()['x-ui-test-transport']).toBe('actual-next-http-webpack')
+    > 23 |   expect(response.status(), await response.text()).toBe(status)
+         |                                                    ^
+      24 |   expect(response.headers()['cache-control']).toContain('no-store')
+      25 |   return response
+      26 | }
+        at actual (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:23:52)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:228:3
+
+    Error Context: output\enterprise-ui-v6v7\journey-followup\next-http-tests-r4\browser\next-http-?ㅼ젣-Next-HTTP-wit-bf8a9-ed-CSV쨌401쨌404쨌strict-query\error-context.md
+
+    attachment #2: trace (application/zip) ?????????????????????????????????????????????????????????
+    output\enterprise-ui-v6v7\journey-followup\next-http-tests-r4\browser\next-http-?ㅼ젣-Next-HTTP-wit-bf8a9-ed-CSV쨌401쨌404쨌strict-query\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\journey-followup\next-http-tests-r4\browser\next-http-?ㅼ젣-Next-HTTP-wit-bf8a9-ed-CSV쨌401쨌404쨌strict-query\trace.zip
+
+    ????????????????????????????????????????????????????????????????????????????????????????????????
+
+  2 failed
+    test\e2e\enterprise-ui-v6v7\next-http.spec.ts:64:5 ???ㅼ젣 Next HTTP: TC preview?뭚reeze?믪꽦怨?硫깅벑 replay?믨퀬??GET?뭚ull CSV쨌409 
+    test\e2e\enterprise-ui-v6v7\next-http.spec.ts:203:5 ???ㅼ젣 Next HTTP: withdrawal 怨좎젙媛뮻룻쁽??process/read ?뚯닔쨌restricted CSV쨌401쨌404쨌strict query 
+  1 passed (24.1s)

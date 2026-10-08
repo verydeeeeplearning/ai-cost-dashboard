@@ -1,0 +1,42 @@
+{
+  "journal": [
+    {
+      "transport": "actual-next-http-webpack",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/0de3a4ca-3d16-4f88-bb79-2c923f389f56",
+      "query": "?dataMode=demo",
+      "status": 503,
+      "durationMs": 9725
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+      "query": "?dataMode=demo&limit=20",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "b191add54dca0b9445336752419f5ff6c8344dd0537f87da02429b0e5ea2a19e",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "18c3ccaf-1251-4a6e-a39f-0b44e3e0fd1f"
+      }
+    }
+  ],
+  "counts": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 31,
+    "completed_keys": 2
+  },
+  "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\.data\\ui-v6v7\\b739f3c7-d79a-4e8f-87d9-be0e6a85f92a"
+}

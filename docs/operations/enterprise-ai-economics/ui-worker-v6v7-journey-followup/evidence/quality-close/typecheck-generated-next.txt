@@ -1,0 +1,41 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7
+> tsc --noEmit
+
+.next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts(55,7): error TS2344: Type '{ __tag__: "GET"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+.next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts(172,7): error TS2344: Type '{ __tag__: "POST"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+.next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts(55,7): error TS2344: Type '{ __tag__: "GET"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+.next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts(172,7): error TS2344: Type '{ __tag__: "POST"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+.next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-evaluations/[runId]/export/route.ts(172,7): error TS2344: Type '{ __tag__: "POST"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+.next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-evaluations/[runId]/route.ts(55,7): error TS2344: Type '{ __tag__: "GET"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+.next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-evaluations/preview/route.ts(172,7): error TS2344: Type '{ __tag__: "POST"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+.next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-evaluations/route.ts(172,7): error TS2344: Type '{ __tag__: "POST"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+.next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-ledger-revisions/[revisionId]/route.ts(55,7): error TS2344: Type '{ __tag__: "GET"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+ ELIFECYCLE  Command failed with exit code 2.

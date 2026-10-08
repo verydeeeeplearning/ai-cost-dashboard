@@ -1,0 +1,27 @@
+{
+  "status": 503,
+  "headers": {
+    "X-UI-Test-Transport": "actual-next-http-webpack",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Content-Security-Policy": "frame-ancestors 'none'",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "X-Robots-Tag": "noindex, nofollow",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "x-request-id": "374d6186-b516-476d-afdd-adada6c2061b",
+    "Date": "Thu, 08 Oct 2026 15:45:43 GMT",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked"
+  },
+  "body": "{\"code\":\"PLATFORM_NOT_CONFIGURED\",\"message\":\"저장 기능을 사용할 수 없는 환경이다. 조회 화면은 계속 사용할 수 있다.\",\"retryable\":false,\"requestId\":\"374d6186-b516-476d-afdd-adada6c2061b\"}",
+  "duration": 9.73399999999674,
+  "runtimeWitness": {
+    "enabled": true,
+    "injection": "test-only DB resolver and synthetic actor; production route/composition/factory unchanged",
+    "containerReads": 0,
+    "databaseReads": 0,
+    "actualNextRequests": 1
+  }
+}

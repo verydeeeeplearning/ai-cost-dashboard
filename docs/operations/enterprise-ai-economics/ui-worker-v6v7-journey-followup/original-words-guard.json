@@ -1,0 +1,25 @@
+{
+  "criterionCount": 32,
+  "journeyCount": 10,
+  "acceptanceTextsExact": true,
+  "oracleTextsExact": true,
+  "criteriaStatusCounts": {
+    "UNRUN": 6,
+    "PASS": 14,
+    "FAIL": 12
+  },
+  "journeyStatusCounts": {
+    "FAIL": 2,
+    "PASS": 7,
+    "UNRUN": 1
+  },
+  "statusChanges": [
+    {
+      "id": "J06",
+      "from": "FAIL",
+      "to": "PASS",
+      "scope": "original synthetic oracle; full native linked browser proof plus preserved stale approval evidence"
+    }
+  ],
+  "compoundCriteriaNotPromoted": true
+}

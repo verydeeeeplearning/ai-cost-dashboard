@@ -1,0 +1,72 @@
+{
+  "status": "FAIL",
+  "errors": [
+    {
+      "file": ".next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts",
+      "line": 55,
+      "column": 7,
+      "code": "TS2344",
+      "message": "Type '{ __tag__: \"GET\"; __param_position__: \"second\"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'."
+    },
+    {
+      "file": ".next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts",
+      "line": 172,
+      "column": 7,
+      "code": "TS2344",
+      "message": "Type '{ __tag__: \"POST\"; __param_position__: \"second\"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'."
+    },
+    {
+      "file": ".next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts",
+      "line": 55,
+      "column": 7,
+      "code": "TS2344",
+      "message": "Type '{ __tag__: \"GET\"; __param_position__: \"second\"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'."
+    },
+    {
+      "file": ".next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts",
+      "line": 172,
+      "column": 7,
+      "code": "TS2344",
+      "message": "Type '{ __tag__: \"POST\"; __param_position__: \"second\"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'."
+    },
+    {
+      "file": ".next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-evaluations/[runId]/export/route.ts",
+      "line": 172,
+      "column": 7,
+      "code": "TS2344",
+      "message": "Type '{ __tag__: \"POST\"; __param_position__: \"second\"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'."
+    },
+    {
+      "file": ".next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-evaluations/[runId]/route.ts",
+      "line": 55,
+      "column": 7,
+      "code": "TS2344",
+      "message": "Type '{ __tag__: \"GET\"; __param_position__: \"second\"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'."
+    },
+    {
+      "file": ".next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-evaluations/preview/route.ts",
+      "line": 172,
+      "column": 7,
+      "code": "TS2344",
+      "message": "Type '{ __tag__: \"POST\"; __param_position__: \"second\"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'."
+    },
+    {
+      "file": ".next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-evaluations/route.ts",
+      "line": 172,
+      "column": 7,
+      "code": "TS2344",
+      "message": "Type '{ __tag__: \"POST\"; __param_position__: \"second\"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'."
+    },
+    {
+      "file": ".next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-ledger-revisions/[revisionId]/route.ts",
+      "line": 55,
+      "column": 7,
+      "code": "TS2344",
+      "message": "Type '{ __tag__: \"GET\"; __param_position__: \"second\"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'."
+    }
+  ],
+  "ownSourceErrors": [],
+  "cause": "src/infrastructure/http/route.ts RouteHandler context.params optional; Next generated ParamCheck requires params Promise",
+  "proposedCommonRepair": "Keep leaf DTO/behavior; narrow common exported Next dynamic handler second context to required params Promise. Integration owner selects exact shared adapter change. Do not copy/generated-file patch or relax tsconfig to call this PASS.",
+  "liveNextHttp": "PASS3 with test-only DB/actor injection; this does not pass production type/build gate"
+}

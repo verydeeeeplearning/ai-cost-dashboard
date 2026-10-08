@@ -1,0 +1,12 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7
+> tsc --noEmit
+
+.next-platform/ui-next-http-journeys/dev/types/app/api/organizations/[organizationId]/enterprise/tca-evaluations/[runId]/route.ts(55,7): error TS2344: Type '{ __tag__: "GET"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts(60,12): error TS2532: Object is possibly 'undefined'.
+test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts(61,12): error TS2532: Object is possibly 'undefined'.
+test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts(62,12): error TS2532: Object is possibly 'undefined'.
+ ELIFECYCLE  Command failed with exit code 2.

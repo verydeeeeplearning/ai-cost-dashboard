@@ -1,0 +1,144 @@
+
+Running 3 tests using 1 worker
+
+(node:75852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\enterprise-ui-v6v7\next-http.spec.ts:65:5 ???ㅼ젣 Next HTTP: TC preview?뭚reeze?믪꽦怨?硫깅벑 replay?믨퀬??GET?뭚ull CSV쨌409 (341ms)
+(node:62684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 test\e2e\enterprise-ui-v6v7\next-http.spec.ts:135:5 ???ㅼ젣 Next HTTP: withdrawal 怨좎젙媛뮻룻쁽??process/read ?뚯닔쨌restricted CSV쨌401쨌404쨌strict query (98ms)
+(node:74664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 test\e2e\enterprise-ui-v6v7\next-http.spec.ts:218:5 ???ㅼ젣 Next HTTP: portfolio ?꾩옱 ?뱀씤쨌?덉궛 GET? 怨좎젙 ledger GET 쨌 no-store/current membership/臾댁벐湲?(92ms)
+
+
+  1) test\e2e\enterprise-ui-v6v7\next-http.spec.ts:65:5 ???ㅼ젣 Next HTTP: TC preview?뭚reeze?믪꽦怨?硫깅벑 replay?믨퀬??GET?뭚ull CSV쨌409 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      13 | )
+      14 | async function control(request: APIRequestContext, data: unknown) {
+    > 15 |   expect((await request.post('/__ui-fixture/control', { headers: auth, data })).status()).toBe(200)
+         |                                                                                           ^
+      16 | }
+      17 | async function counts(request: APIRequestContext) {
+      18 |   return (await (await request.get('/__ui-fixture/stats', { headers: auth })).json()).counts
+        at control (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:15:91)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:50:3
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      13 | )
+      14 | async function control(request: APIRequestContext, data: unknown) {
+    > 15 |   expect((await request.post('/__ui-fixture/control', { headers: auth, data })).status()).toBe(200)
+         |                                                                                           ^
+      16 | }
+      17 | async function counts(request: APIRequestContext) {
+      18 |   return (await (await request.get('/__ui-fixture/stats', { headers: auth })).json()).counts
+        at control (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:15:91)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:58:3
+
+    Error Context: output\enterprise-ui-v6v7\journey-followup\next-http-tests-r1\browser\next-http-?ㅼ젣-Next-HTTP-TC--91784--replay?믨퀬??GET?뭚ull-CSV쨌409\error-context.md
+
+    attachment #2: trace (application/zip) ?????????????????????????????????????????????????????????
+    output\enterprise-ui-v6v7\journey-followup\next-http-tests-r1\browser\next-http-?ㅼ젣-Next-HTTP-TC--91784--replay?믨퀬??GET?뭚ull-CSV쨌409\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\journey-followup\next-http-tests-r1\browser\next-http-?ㅼ젣-Next-HTTP-TC--91784--replay?믨퀬??GET?뭚ull-CSV쨌409\trace.zip
+
+    ????????????????????????????????????????????????????????????????????????????????????????????????
+
+  2) test\e2e\enterprise-ui-v6v7\next-http.spec.ts:135:5 ???ㅼ젣 Next HTTP: withdrawal 怨좎젙媛뮻룻쁽??process/read ?뚯닔쨌restricted CSV쨌401쨌404쨌strict query 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      13 | )
+      14 | async function control(request: APIRequestContext, data: unknown) {
+    > 15 |   expect((await request.post('/__ui-fixture/control', { headers: auth, data })).status()).toBe(200)
+         |                                                                                           ^
+      16 | }
+      17 | async function counts(request: APIRequestContext) {
+      18 |   return (await (await request.get('/__ui-fixture/stats', { headers: auth })).json()).counts
+        at control (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:15:91)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:50:3
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      13 | )
+      14 | async function control(request: APIRequestContext, data: unknown) {
+    > 15 |   expect((await request.post('/__ui-fixture/control', { headers: auth, data })).status()).toBe(200)
+         |                                                                                           ^
+      16 | }
+      17 | async function counts(request: APIRequestContext) {
+      18 |   return (await (await request.get('/__ui-fixture/stats', { headers: auth })).json()).counts
+        at control (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:15:91)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:58:3
+
+    Error Context: output\enterprise-ui-v6v7\journey-followup\next-http-tests-r1\browser\next-http-?ㅼ젣-Next-HTTP-wit-bf8a9-ed-CSV쨌401쨌404쨌strict-query\error-context.md
+
+    attachment #2: trace (application/zip) ?????????????????????????????????????????????????????????
+    output\enterprise-ui-v6v7\journey-followup\next-http-tests-r1\browser\next-http-?ㅼ젣-Next-HTTP-wit-bf8a9-ed-CSV쨌401쨌404쨌strict-query\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\journey-followup\next-http-tests-r1\browser\next-http-?ㅼ젣-Next-HTTP-wit-bf8a9-ed-CSV쨌401쨌404쨌strict-query\trace.zip
+
+    ????????????????????????????????????????????????????????????????????????????????????????????????
+
+  3) test\e2e\enterprise-ui-v6v7\next-http.spec.ts:218:5 ???ㅼ젣 Next HTTP: portfolio ?꾩옱 ?뱀씤쨌?덉궛 GET? 怨좎젙 ledger GET 쨌 no-store/current membership/臾댁벐湲?
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      13 | )
+      14 | async function control(request: APIRequestContext, data: unknown) {
+    > 15 |   expect((await request.post('/__ui-fixture/control', { headers: auth, data })).status()).toBe(200)
+         |                                                                                           ^
+      16 | }
+      17 | async function counts(request: APIRequestContext) {
+      18 |   return (await (await request.get('/__ui-fixture/stats', { headers: auth })).json()).counts
+        at control (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:15:91)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:50:3
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      13 | )
+      14 | async function control(request: APIRequestContext, data: unknown) {
+    > 15 |   expect((await request.post('/__ui-fixture/control', { headers: auth, data })).status()).toBe(200)
+         |                                                                                           ^
+      16 | }
+      17 | async function counts(request: APIRequestContext) {
+      18 |   return (await (await request.get('/__ui-fixture/stats', { headers: auth })).json()).counts
+        at control (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:15:91)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\next-http.spec.ts:58:3
+
+    Error Context: output\enterprise-ui-v6v7\journey-followup\next-http-tests-r1\browser\next-http-?ㅼ젣-Next-HTTP-por-fbe1f-tore-current-membership-臾댁벐湲?error-context.md
+
+    attachment #2: trace (application/zip) ?????????????????????????????????????????????????????????
+    output\enterprise-ui-v6v7\journey-followup\next-http-tests-r1\browser\next-http-?ㅼ젣-Next-HTTP-por-fbe1f-tore-current-membership-臾댁벐湲?trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\journey-followup\next-http-tests-r1\browser\next-http-?ㅼ젣-Next-HTTP-por-fbe1f-tore-current-membership-臾댁벐湲?trace.zip
+
+    ????????????????????????????????????????????????????????????????????????????????????????????????
+
+  3 failed
+    test\e2e\enterprise-ui-v6v7\next-http.spec.ts:65:5 ???ㅼ젣 Next HTTP: TC preview?뭚reeze?믪꽦怨?硫깅벑 replay?믨퀬??GET?뭚ull CSV쨌409 
+    test\e2e\enterprise-ui-v6v7\next-http.spec.ts:135:5 ???ㅼ젣 Next HTTP: withdrawal 怨좎젙媛뮻룻쁽??process/read ?뚯닔쨌restricted CSV쨌401쨌404쨌strict query 
+    test\e2e\enterprise-ui-v6v7\next-http.spec.ts:218:5 ???ㅼ젣 Next HTTP: portfolio ?꾩옱 ?뱀씤쨌?덉궛 GET? 怨좎젙 ledger GET 쨌 no-store/current membership/臾댁벐湲?

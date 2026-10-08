@@ -1,0 +1,74 @@
+{
+  "scope": "synthetic actor; existing production mappingCreate/read plus actual Next UI; no new endpoint, no enterprise approval/link",
+  "mapping": {
+    "baselineId": "8eb5e303-ad94-4543-a612-76943f261c77",
+    "projectId": "93475e00-7bfd-4aa2-9e5e-30f9e76bb0a6",
+    "sourceSnapshotHash": "55540392914a9ba42e68b04bc5699e3e5ad2681ad2567448f2e6c1b556f5f4e0",
+    "selectedPeriodIds": [
+      "Y1"
+    ],
+    "period": {
+      "start": "2026-09-01T00:00:00Z",
+      "end": "2026-10-01T00:00:00Z",
+      "timeZone": "UTC"
+    },
+    "budgetBasis": "period_cost",
+    "interpretation": "합성 원래 선택 기간의 명시적 검토 해석 · 승인/예약/link 없음",
+    "evidence": [
+      {
+        "scope": "public",
+        "dataType": "user_assumption",
+        "revisionId": "mapping-policy-synthetic-v1",
+        "applicabilityRevisionId": "selected-periods-review-v1"
+      }
+    ],
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "b140b4cf-c205-4331-9ed0-a5a3a7dbe451",
+    "entityId": "b3d3daa3-ce2c-44d7-a812-d673a3ba4390",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "payloadHash": "8539844e4529f45c75bfa623c2d4e68b7d74f3fdb9c2108abcfb5206893647d0",
+    "createdAt": "2026-11-01T00:00:00.000Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101"
+  },
+  "restored": "고정 매핑 b140b4cf-c205-4331-9ed0-a5a3a7dbe451 · hash 8539844e4529f45c75bfa623c2d4e68b7d74f3fdb9c2108abcfb5206893647d0 · 개정 1\n\n기준선 8eb5e303-ad94-4543-a612-76943f261c77 · 프로젝트 93475e00-7bfd-4aa2-9e5e-30f9e76bb0a6 · 원래 snapshot hash 55540392914a9ba42e68b04bc5699e3e5ad2681ad2567448f2e6c1b556f5f4e0\n\n선택 기간 Y1 · 2026-09-01T00:00:00Z ~ 2026-10-01T00:00:00Z · UTC · period_cost\n\n합성 원래 선택 기간의 명시적 검토 해석 · 승인/예약/link 없음 · 고정 근거 mapping-policy-synthetic-v1\n\n조회한 매핑의 고정 기준선 참조 사용\n\n참조 적용은 승인·예약·예산 연결을 저장하지 않습니다. 같은 금액·기간·기준 및 현재 권리는 연결 시 서버가 다시 확인합니다.",
+  "countsBeforeRead": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 1,
+    "audit": 34,
+    "completed_keys": 5
+  },
+  "countsAfterRevisit": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 1,
+    "audit": 34,
+    "completed_keys": 5
+  },
+  "mobileViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "readNoWrite": true,
+  "linked": false,
+  "accessRemovedDetailsHidden": true
+}

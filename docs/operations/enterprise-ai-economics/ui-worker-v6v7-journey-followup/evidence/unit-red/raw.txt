@@ -1,0 +1,41 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7
+
+ ❯ |node| test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-create-api-client.test.ts (2 tests | 2 failed) 6ms
+   ❯ 기존 baseline-mappings 생성 계약 소비 (2)
+     × 명시한 고정 원본·기간·근거만 POST하고 서버 생성 ID와 독립 사건 flags를 보존한다 4ms
+     × 권리 거부를 로컬 성공·새 승인·새 endpoint로 대체하지 않는다 1ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  23:49:23
+   Duration  613ms (transform 43%, worker 28%, import 24%, tests 5%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/journey-followup/unit-red/results.json
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-create-api-client.test.ts > 기존 baseline-mappings 생성 계약 소비 > 명시한 고정 원본·기간·근거만 POST하고 서버 생성 ID와 독립 사건 flags를 보존한다
+TypeError: client.createBaselineMapping is not a function
+ ❯ test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-create-api-client.test.ts:22:25
+     20|     const client = new EnterpriseInvestmentWorkflowsApiClient(new Plat…
+     21|     const signal = new AbortController().signal
+     22|     expect(await client.createBaselineMapping(scope, fields, 'same-com…
+       |                         ^
+     23|     const [url, init] = fetcher.mock.calls[0]!
+     24|     expect(url).toBe(`/api/organizations/${scope.organizationId}/enter…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-create-api-client.test.ts > 기존 baseline-mappings 생성 계약 소비 > 권리 거부를 로컬 성공·새 승인·새 endpoint로 대체하지 않는다
+TypeError: client.createBaselineMapping is not a function
+ ❯ test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-create-api-client.test.ts:33:25
+     31|     const fetcher = vi.fn<typeof fetch>(async () => Response.json({ er…
+     32|     const client = new EnterpriseInvestmentWorkflowsApiClient(new Plat…
+     33|     await expect(client.createBaselineMapping(scope, {} as Parameters<…
+       |                         ^
+     34|     expect(fetcher).toHaveBeenCalledTimes(1)
+     35|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

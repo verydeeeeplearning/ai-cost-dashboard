@@ -1,0 +1,8 @@
+??Running next.config took 23ms
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3192
+??Compiling /api/organizations/[organizationId]/enterprise/tca-evaluations/[runId] ...
+{"requestId":"fe53f4cf-fadb-4999-8c1d-03acf310df5b","method":"GET","route":"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId","status":503,"durationMs":1,"errorCode":"PLATFORM_NOT_CONFIGURED"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/f4c5d8f7-f864-4ce5-a83a-aa3824ea68c9?dataMode=demo 503 in 11.6s (next.js: 10.3s, proxy.ts: 582ms, application-code: 699ms)
+??Compiling /enterprise/synthetic-server/prepare-customer-review ...
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 19.7s (next.js: 18.9s, application-code: 777ms)
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 79ms (next.js: 10ms, application-code: 69ms)

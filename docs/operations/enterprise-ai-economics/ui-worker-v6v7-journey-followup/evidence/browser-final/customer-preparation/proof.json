@@ -1,0 +1,129 @@
+{
+  "scope": "actual browser + application prepare + browser-only immutable mock drafts; no server clone, customer data, observations, approval or payment",
+  "originalOracle": "J08 server clone remains UNRUN/blocked",
+  "before": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 2,
+    "audit": 42,
+    "completed_keys": 13
+  },
+  "after": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 2,
+    "audit": 42,
+    "completed_keys": 13
+  },
+  "saved": {
+    "format": "browser-customer-review-preparation",
+    "generation": 2,
+    "records": [
+      {
+        "id": "a38017f4-a299-440b-a7d5-20430c2d7bd0",
+        "preparation": {
+          "id": "0bfb03ef-c5d5-4841-b5e8-5fcbaa917636",
+          "revisionId": "c144fe6c-a6fd-4a9f-a3a6-27bb7f0a0a8b",
+          "dataMode": "customer",
+          "status": "connection_deferred",
+          "customerConnection": "CUSTOMER-01~03",
+          "derivedFrom": {
+            "fixtureRevisionId": "DEMO-OPS-MONTH-r1",
+            "relationship": "audit_only"
+          },
+          "internalValues": {},
+          "observations": [],
+          "publicReferences": [],
+          "requirements": [
+            {
+              "key": "quality",
+              "question": "같은 모집단에서 품질과 사람 공수를 확인했나요?",
+              "ownerRole": "업무 책임자",
+              "requiredFields": [
+                "qualityPopulation",
+                "acceptedOutcomes",
+                "reviewMinutes"
+              ],
+              "missingReason": "실제 고객 자료는 미입수입니다. 현재 시연은 합성 가정에 의존합니다.",
+              "fixed": null,
+              "disposition": "required",
+              "status": "missing"
+            }
+          ],
+          "syntheticDependency": false
+        },
+        "mockInputs": [],
+        "syntheticDependency": false,
+        "execution": "browser_preparation_only",
+        "commandKey": "d5eaede6-0597-40b2-9af5-7fe595df6e31"
+      },
+      {
+        "id": "ff9dc2ae-e030-4021-832c-ae5976746254",
+        "preparation": {
+          "id": "0bfb03ef-c5d5-4841-b5e8-5fcbaa917636",
+          "revisionId": "c144fe6c-a6fd-4a9f-a3a6-27bb7f0a0a8b",
+          "dataMode": "customer",
+          "status": "connection_deferred",
+          "customerConnection": "CUSTOMER-01~03",
+          "derivedFrom": {
+            "fixtureRevisionId": "DEMO-OPS-MONTH-r1",
+            "relationship": "audit_only"
+          },
+          "internalValues": {},
+          "observations": [],
+          "publicReferences": [],
+          "requirements": [
+            {
+              "key": "quality",
+              "question": "같은 모집단에서 품질과 사람 공수를 확인했나요?",
+              "ownerRole": "업무 책임자",
+              "requiredFields": [
+                "qualityPopulation",
+                "acceptedOutcomes",
+                "reviewMinutes"
+              ],
+              "missingReason": "실제 고객 자료는 미입수입니다. 현재 시연은 합성 가정에 의존합니다.",
+              "fixed": null,
+              "disposition": "required",
+              "status": "missing"
+            }
+          ],
+          "syntheticDependency": false
+        },
+        "mockInputs": [
+          {
+            "field": "acceptedOutcomes",
+            "value": "12000",
+            "sourceKind": "synthetic_fixture",
+            "status": "mock_draft"
+          }
+        ],
+        "syntheticDependency": true,
+        "execution": "browser_preparation_only",
+        "commandKey": "62ec43f4-17a9-4fd8-abf8-7023480af385"
+      }
+    ]
+  },
+  "apiWrites": [],
+  "cancelNoWrite": true,
+  "repeatedClickSingleRecord": true,
+  "mobileReloadBackRestored": true,
+  "serverClone": "UNRUN: no persisted clone API at received common checkpoint",
+  "customer": "connection_deferred"
+}

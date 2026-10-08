@@ -1,0 +1,40 @@
+UI_NEXT_CONFIG_INJECTED
+??Running next.config took 21ms
+UI_NEXT_WEBPACK true nodejs
+UI_NEXT_WEBPACK true edge
+UI_NEXT_WEBPACK false undefined
+UI_NEXT_CONFIG_INJECTED
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3192
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+??Compiling /api/organizations/[organizationId]/enterprise/tca-evaluations/[runId] ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef?dataMode=demo 200 in 6.8s (next.js: 5.6s, proxy.ts: 435ms, application-code: 806ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview 403 in 3.5s (next.js: 2.9s, proxy.ts: 23ms, application-code: 588ms)
+{"uiNextOrigin":"http://127.0.0.1:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/10c55775-5e05-4adb-b744-b5fe22375d5e/authorizations?dataMode=demo 200 in 3.3s (next.js: 2.8s, proxy.ts: 18ms, application-code: 462ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/10c55775-5e05-4adb-b744-b5fe22375d5e/authorizations?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/10c55775-5e05-4adb-b744-b5fe22375d5e/budget-links?dataMode=demo 200 in 2.7s (next.js: 2.3s, proxy.ts: 10ms, application-code: 385ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/10c55775-5e05-4adb-b744-b5fe22375d5e/budget-links?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledger-revisions/00000000-0000-4000-8000-000000000004?dataMode=demo&expectedLedgerHash=cfd1a5f99a1b3570a73410d02df6cf1e620e99f247824e4d48edfa3ded682605 200 in 3.8s (next.js: 3.2s, proxy.ts: 7ms, application-code: 628ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledger-revisions/00000000-0000-4000-8000-000000000004?dataMode=demo&expectedLedgerHash=cfd1a5f99a1b3570a73410d02df6cf1e620e99f247824e4d48edfa3ded682605"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/10c55775-5e05-4adb-b744-b5fe22375d5e/authorizations?dataMode=demo 404 in 141ms (next.js: 116ms, proxy.ts: 9ms, application-code: 17ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/10c55775-5e05-4adb-b744-b5fe22375d5e/authorizations?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/10c55775-5e05-4adb-b744-b5fe22375d5e/budget-links?dataMode=demo 404 in 180ms (next.js: 156ms, proxy.ts: 10ms, application-code: 15ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/10c55775-5e05-4adb-b744-b5fe22375d5e/budget-links?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/10c55775-5e05-4adb-b744-b5fe22375d5e/budget-links?dataMode=demo 200 in 38ms (next.js: 10ms, proxy.ts: 9ms, application-code: 20ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/10c55775-5e05-4adb-b744-b5fe22375d5e/budget-links?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef?dataMode=demo 200 in 2.2s (next.js: 1407ms, proxy.ts: 10ms, application-code: 787ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview 403 in 226ms (next.js: 205ms, proxy.ts: 9ms, application-code: 12ms)
+{"uiNextOrigin":"http://127.0.0.1:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef?dataMode=demo 200 in 263ms (next.js: 11ms, proxy.ts: 11ms, application-code: 241ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview 403 in 30ms (next.js: 10ms, proxy.ts: 11ms, application-code: 9ms)
+{"uiNextOrigin":"http://127.0.0.1:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef?dataMode=demo 200 in 258ms (next.js: 11ms, proxy.ts: 11ms, application-code: 236ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef/export 403 in 2.9s (next.js: 2.6s, proxy.ts: 9ms, application-code: 382ms)
+{"uiNextOrigin":"http://127.0.0.1:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef/export"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef/export 403 in 52ms (next.js: 24ms, proxy.ts: 15ms, application-code: 13ms)
+{"uiNextOrigin":"http://127.0.0.1:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/59bdd9ed-c81a-4c9a-b79d-4907324a0bef/export"}
