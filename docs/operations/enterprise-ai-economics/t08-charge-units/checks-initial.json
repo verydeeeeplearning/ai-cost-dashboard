@@ -1,0 +1,91 @@
+[
+  {
+    "name": "owning",
+    "args": [
+      "exec",
+      "vitest",
+      "run",
+      "test/unit/domain/tca/charge-units.test.ts",
+      "--reporter=json",
+      "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-charge-units\\docs\\operations\\enterprise-ai-economics\\t08-charge-units\\owning.json"
+    ],
+    "startedAt": "2026-10-08T04:20:53.004Z",
+    "endedAt": "2026-10-08T04:20:56.089Z",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "name": "regression",
+    "args": [
+      "exec",
+      "vitest",
+      "run",
+      "test/unit/domain/tca/ledger.test.ts",
+      "test/unit/infrastructure/persistence/tca-ledger-schema.test.ts",
+      "test/unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts",
+      "test/unit/infrastructure/persistence/tca-archive-integrity.test.ts",
+      "test/unit/infrastructure/persistence/tca-95fe-archive-integrity.test.ts",
+      "test/unit/infrastructure/persistence/tca-95fe-engine-replay.test.ts",
+      "test/integration/infrastructure/enterprise-legacy-baseline.test.ts",
+      "test/integration/db/tca-evaluation-repository.test.ts",
+      "--reporter=json",
+      "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-charge-units\\docs\\operations\\enterprise-ai-economics\\t08-charge-units\\regression.json"
+    ],
+    "startedAt": "2026-10-08T04:20:56.093Z",
+    "endedAt": "2026-10-08T04:21:18.912Z",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "name": "typecheck",
+    "args": [
+      "typecheck"
+    ],
+    "startedAt": "2026-10-08T04:21:18.913Z",
+    "endedAt": "2026-10-08T04:22:08.076Z",
+    "exitCode": 2,
+    "error": null
+  },
+  {
+    "name": "lint-arch",
+    "args": [
+      "lint:arch"
+    ],
+    "startedAt": "2026-10-08T04:22:08.077Z",
+    "endedAt": "2026-10-08T04:22:17.718Z",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "name": "lint",
+    "args": [
+      "exec",
+      "eslint",
+      "src/domain/tca/charge-units.ts",
+      "test/support/tca/charge-units-fixture.ts",
+      "test/unit/domain/tca/charge-units.test.ts",
+      "--max-warnings=0"
+    ],
+    "startedAt": "2026-10-08T04:22:17.720Z",
+    "endedAt": "2026-10-08T04:22:24.658Z",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "name": "format",
+    "args": [
+      "exec",
+      "prettier",
+      "--check",
+      "src/domain/tca/charge-units.ts",
+      "test/support/tca/charge-units-fixture.ts",
+      "test/unit/domain/tca/charge-units.test.ts",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-charge-units\\docs\\operations\\enterprise-ai-economics\\t08-charge-units\\README.md",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-charge-units\\docs\\operations\\enterprise-ai-economics\\t08-charge-units\\verify.mjs"
+    ],
+    "startedAt": "2026-10-08T04:22:24.658Z",
+    "endedAt": "2026-10-08T04:22:25.411Z",
+    "exitCode": 0,
+    "error": null
+  }
+]

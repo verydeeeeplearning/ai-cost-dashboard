@@ -1,0 +1,16 @@
+criterion,status,evidence_mode,evidence,remaining_dependency
+T08-explicit-rate-unit,PASS,synthetic_mock,owning.json의 명시 단가 분모·단위 5개 고정 벡터,새 versioned 비용 행 소비 연결
+T08-GB-GiB-without-evidence,PASS,synthetic_mock,owning.json의 GB/GiB 미채택·방향·단위 누락·실제 0 구분,scoped 근거 reader 연결
+T08-GB-GiB-fixed-definition,PASS,actual_public_definition_with_mock_adoption,charge-units-fixture.ts NIST 고정 정의와 owning.json의 양방향 고정 값,원문 내용 해시·채택·적용 범위의 실제 reader 검증
+T08-denominator,PASS,synthetic_mock,owning.json의 0·음수·비소수·40자 경계·숫자 타입 제한,단가 분모의 새 schema·canonical hash 고정
+T08-currency,PASS,synthetic_mock,owning.json의 통화 누락·불일치·미채택·역방향·재적용 제한,통합 담당 FX fixed source adapter
+T08-single-rounding,PASS,synthetic_mock,owning.json의 유리수 상쇄·양수와 음수 half-even 경계,표시·내보내기 통화 최소 단위 정책 별도
+T08-rational-property,PASS,synthetic_mock,owning.json 128회 seed20261008 계수·역계수 상쇄 property,없음
+T08-large-integer,PASS,synthetic_mock,owning.json의 안전 정수 초과·40자리 계수·큰 내부 Money·78자리 곱,40자 초과 출력의 저장 지원 범위 처리
+T08-input-immutability,PASS,synthetic_mock,owning.json의 반복 산정·입력 불변·복제 근거 동결,없음
+T08-v1-golden-regression,PASS,legacy_golden_and_synthetic_db,regression.json 8파일 64개 PASS,새 versioned 경로와 기존 엔진 dispatcher의 공존
+T08-owning,PASS,synthetic_mock_and_actual_public_definition,owning.json 70개 PASS,제품 전체 통합 시험은 아래 UNRUN
+T08-type-lint-format-arch,PASS,actual_local_checks,checks.json의 typecheck·lint-arch·lint·format exit0,없음
+T08-versioned-parser-and-persistence,UNRUN,not_run,전용 신규 leaf만 구현하며 기존 parser·저장을 수정하지 않았다,통합 담당 소유
+T08-ledger-and-backup-reproduction,UNRUN,not_run,새 단위 계약 소비의 ledger·저장·정정·backup 연결 시험은 실행하지 않았다,통합 담당 소유
+T08-customer-acceptance,UNRUN,not_run,실제 고객 연동·실인증·운영 DB·모델 호출을 실행하지 않았다,사용자 재개 승인 후 별도 수행
