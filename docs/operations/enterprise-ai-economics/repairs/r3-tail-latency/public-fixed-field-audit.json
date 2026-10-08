@@ -1,0 +1,76 @@
+{
+  "material": "actual_repository_fixed_public_data",
+  "external_collection": "UNRUN",
+  "rawFixture": {
+    "path": "test/support/inferencex/benchmarks-minimax-m3.json",
+    "fileByteSha256": "1f29be5a1dd4c7430c3b7027528b2bb2cb56a05532465dd930bb3d631f473227",
+    "rows": 44,
+    "uniqueRowIds": 44,
+    "metrics": [
+      "input_tput_per_gpu",
+      "mean_intvty",
+      "mean_ttft",
+      "median_intvty",
+      "median_tpot",
+      "output_tput_per_gpu",
+      "tput_per_gpu"
+    ],
+    "p99Fields": [],
+    "firstRowId": "436945",
+    "firstRunUrl": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/30208026609/attempts/3",
+    "captureTimestamp": "UNCONFIRMED",
+    "expectedTailStatus": "undetermined"
+  },
+  "bundledSnapshot": {
+    "path": "src/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json",
+    "fileByteSha256": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492",
+    "snapshotId": "inferencex-2026-09-29",
+    "normalizedContentHash": "535bb8fe6c298a720dc8bfe0e40b77f73ed4fb078d3b888c7d95b1c21096c126",
+    "source": {
+      "name": "SemiAnalysis InferenceX™",
+      "apiBaseUrl": "https://inferencex.semianalysis.com/api/v1",
+      "apiVersion": "v1",
+      "retrievedAt": "2026-09-29",
+      "requests": [
+        {
+          "url": "https://inferencex.semianalysis.com/api/v1/views/options",
+          "bytes": 16178,
+          "retrievedAt": "2026-09-29T05:54:51.593Z"
+        },
+        {
+          "url": "https://inferencex.semianalysis.com/api/v1/views/gpu-specs",
+          "bytes": 6976,
+          "retrievedAt": "2026-09-29T05:54:52.381Z"
+        },
+        {
+          "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Qwen-3.5-397B-A17B",
+          "bytes": 2336246,
+          "retrievedAt": "2026-09-29T05:54:54.539Z",
+          "rows": 964
+        },
+        {
+          "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Kimi-K2.5",
+          "bytes": 705869,
+          "retrievedAt": "2026-09-29T05:54:55.558Z",
+          "rows": 372
+        },
+        {
+          "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4-Pro",
+          "bytes": 2006785,
+          "retrievedAt": "2026-09-29T05:54:55.694Z",
+          "rows": 910
+        },
+        {
+          "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=MiniMax-M3",
+          "bytes": 2632599,
+          "retrievedAt": "2026-09-29T05:54:57.918Z",
+          "rows": 1248
+        }
+      ]
+    },
+    "curves": 271,
+    "points": 2206,
+    "rawP99Lineage": "UNAVAILABLE_IN_BUNDLE"
+  },
+  "syntheticP99Positive": "test/support/goodput/tail-latency.ts only"
+}

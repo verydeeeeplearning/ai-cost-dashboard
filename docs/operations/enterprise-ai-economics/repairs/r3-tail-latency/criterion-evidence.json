@@ -1,0 +1,53 @@
+{
+  "overallG04": "PARTIAL",
+  "criteria": [
+    {
+      "id": "G04.same_row_p99",
+      "status": "PASS",
+      "material": "synthetic",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "G04.original_per_item_lineage",
+      "status": "PASS",
+      "material": "synthetic + actual fixed fixture",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "G04.reject_average_and_row_mixing",
+      "status": "PASS",
+      "material": "synthetic counterexamples",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "G04.units_and_exact_boundary",
+      "status": "PASS",
+      "material": "synthetic independent constants",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "G04.fixed_public_field_audit",
+      "status": "PASS",
+      "material": "actual stored public fixture; no new fetch",
+      "evidence": "public-fixed-field-audit.json"
+    },
+    {
+      "id": "G04.public_p99_satisfied_violated",
+      "status": "UNRUN",
+      "material": "actual public p99 fields absent",
+      "evidence": "consumer-contract.md"
+    },
+    {
+      "id": "G04.ingestion_common_wiring",
+      "status": "UNRUN",
+      "material": "integration owner",
+      "evidence": "consumer-contract.md"
+    },
+    {
+      "id": "G04.actual_customer",
+      "status": "UNRUN",
+      "material": "CUSTOMER-01~05 deferred",
+      "evidence": "README.md"
+    }
+  ]
+}
