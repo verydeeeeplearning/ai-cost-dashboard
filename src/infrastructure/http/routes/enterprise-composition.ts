@@ -1,3 +1,11 @@
+import { createBillingProductionRoutes } from './enterprise-billing-scope-api'
+import { DrizzleBillingProductionUnitOfWork } from '@/infrastructure/db/billing-production-unit-of-work'
+import {
+  billingDemoFixture,
+  BILLING_DEMO_FIXTURE_IDS,
+} from '@/infrastructure/enterprise/billing-demo-fixtures'
+import { ArchivedBillingCsvParser1 } from '@/infrastructure/import/archives/billing-csv-1/billing-csv-parser'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { createLegacyPlanLedgerRoutes } from './enterprise-legacy-plan-ledgers-api'
 import { createEnterpriseCustomerReviewRoutes } from './enterprise-customer-reviews-api'
 import { DrizzleCustomerReviewUnitOfWork } from '@/infrastructure/db/customer-review-unit-of-work'
@@ -432,5 +440,47 @@ export function enterpriseCustomerReviewRoute(
       enterpriseCustomerReviewDependencies(),
     )
     return customerReviewRoutes[id](request, context)
+  }
+}
+
+export function enterpriseBillingProductionDependencies() {
+  const common = enterpriseDependencies(),
+    database = getDatabase(getServerContainer().config),
+    hasher = new Sha256Hasher(),
+    unavailable = async (): Promise<never> => {
+      throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+    }
+  const unitOfWork = database.ok
+    ? new DrizzleBillingProductionUnitOfWork(database.db)
+    : { run: unavailable, readSnapshot: unavailable, revalidateReadAccess: unavailable }
+  return {
+    ...common,
+    unitOfWork,
+    hasher,
+    parser: new ArchivedBillingCsvParser1(),
+    fixtureReader: {
+      get: billingDemoFixture,
+      list: () =>
+        BILLING_DEMO_FIXTURE_IDS.map((id) => {
+          const { bytes, ...metadata } = billingDemoFixture(id)
+          if (bytes.length === 0) throw new Error('Empty bundled billing fixture')
+          return metadata
+        }),
+    },
+    idempotency: database.ok
+      ? { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher }
+      : undefined,
+  }
+}
+let enterpriseBillingProductionRoutes: ReturnType<typeof createBillingProductionRoutes> | null =
+  null
+export function enterpriseBillingProductionRoute(
+  id: keyof ReturnType<typeof createBillingProductionRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    enterpriseBillingProductionRoutes ??= createBillingProductionRoutes(
+      enterpriseBillingProductionDependencies(),
+    )
+    return enterpriseBillingProductionRoutes[id](request, context)
   }
 }

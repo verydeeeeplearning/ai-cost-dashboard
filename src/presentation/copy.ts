@@ -29,6 +29,8 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.billing_demo_admitted': '합성 청구 원문 등록',
+  'enterprise.billing_scope_mapping_revised': '청구 비교 범위 매핑 개정',
   'enterprise.project_workload_registered': '프로젝트 업무 등록',
   'enterprise.workload_binding_revised': '서비스 업무 매핑 개정',
   'enterprise.workload_split_policy_revised': '업무 분할 정책 개정',

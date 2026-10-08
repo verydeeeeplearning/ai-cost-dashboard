@@ -1,3 +1,4 @@
+import { DrizzleBillingScopeMappingRepository } from './repositories/billing-scope-mapping-repository'
 import { DrizzleLegacyPlanProjectionRepository } from './repositories/legacy-plan-projection-repository'
 import { DrizzleCustomerReviewRepository } from './repositories/customer-review-repository'
 import { DrizzleSupportChargeRepository } from './repositories/support-charge-repository'
@@ -350,7 +351,11 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   const legacyProjections = new DrizzleLegacyPlanProjectionRepository(db)
   const supportCharges = new DrizzleSupportChargeRepository(db)
   const customerReviews = new DrizzleCustomerReviewRepository(db)
+  const billingMappings = new DrizzleBillingScopeMappingRepository(db, false, common)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
+    ['enterprise_billing_admissions', (scope, id) => billingMappings.admission(scope, id)],
+    ['enterprise_billing_mappings', (scope, id) => billingMappings.current(scope, id)],
+    ['enterprise_billing_mapping_revisions', (scope, id) => billingMappings.revision(scope, id)],
     ['enterprise_customer_review_creations', (scope, id) => customerReviews.getById(scope, id)],
     ['tca_support_charge_policies', (scope, id) => supportCharges.getPolicy(scope, id)],
     [

@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T15:47:10.170510+00:00",
-  "head": "812226f1 + public-tail stored consumer verified (checkpoint follows)",
+  "updatedUtc": "2026-10-08T19:55:07.103912+00:00",
+  "head": "fbe9543d + billing production checkpoint follows",
   "lastCompletedCommand": {
     "command": "pnpm lint:arch",
     "state": "completed",
@@ -21,7 +21,7 @@
     "domainPass": true,
     "sourceHead": "999283eca01c348a1128c31aa399008a3f7a1b0b"
   },
-  "activeWork": "Stored public tail server/Input7/Result3/strict DB/actual Next/CSV/backup51 distinct tests verified; 11a/7bf archive preserved. Parent J08 leaf assigned; T08 and billing production common integration now priority; parser/mapping/P01/UI full tail pending; latest whole gate UNRUN.",
+  "activeWork": "Billing production native admission/mapping/impact/checkpoint verified15+187; J08 actual storage/native dispatcher/HTTP next; full ROI/counterfactual/TC downstream lineage and latest whole gate remain UNRUN.",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": true,
@@ -453,8 +453,16 @@
     "commonOwnership": "integration; parent assigns independent UI panel/client/tests"
   },
   "uiV6V7Followup": {
-    "sources": ["7419e477", "1f907a5c", "c7761a26"],
-    "integrations": ["d67e1fb0", "17b1311a", "e6449469"],
+    "sources": [
+      "7419e477",
+      "1f907a5c",
+      "c7761a26"
+    ],
+    "integrations": [
+      "d67e1fb0",
+      "17b1311a",
+      "e6449469"
+    ],
     "native575Verified": true,
     "source15Verified": true,
     "prior911Unchanged": true,
@@ -522,7 +530,10 @@
       "c118dd4935131534f826b89444708390a153ddb8",
       "e7e3f0fdd40e7b821374429ee16f7bf22a0a5d3c"
     ],
-    "integration": ["4cf3bff3", "93e765ef"],
+    "integration": [
+      "4cf3bff3",
+      "93e765ef"
+    ],
     "reportFilesGitBytesVerified": 47,
     "sourceFilesGitBytesVerified": 5,
     "workerCriteria": "32:14PASS12FAIL6UNRUN; unchanged pending latest root/state browser run"
@@ -570,8 +581,14 @@
     "parserMapping": "PENDING"
   },
   "uiPortfolioStateIntegration": {
-    "sourceCommits": ["5e697df2", "dc4c663d"],
-    "integrationCommits": ["5f6d0a13", "4f5aed4c"],
+    "sourceCommits": [
+      "5e697df2",
+      "dc4c663d"
+    ],
+    "integrationCommits": [
+      "5f6d0a13",
+      "4f5aed4c"
+    ],
     "originalGitBlobsVerified": 859,
     "nativeArtifactsVerified": 835,
     "nativeBytes": 116952988,
@@ -652,7 +669,10 @@
       "b0459377b0b0a1643d685c4ab0749028d0de341c",
       "519f25c7ac82ccd9ddeb0b2a4374481afc7a24ee"
     ],
-    "integration": ["67d88e6e", "f051e81b"],
+    "integration": [
+      "67d88e6e",
+      "f051e81b"
+    ],
     "nativeSourceBlobs": 190,
     "bytes": 9224614,
     "allHashesVerified": true,
@@ -671,7 +691,10 @@
   "commonTransactionRetry": {
     "state": "native_local_scope_pass",
     "uow": "DrizzleEnterpriseUnitOfWork.readSnapshot/writeSnapshot/run",
-    "sqlstates": ["40001", "40P01"],
+    "sqlstates": [
+      "40001",
+      "40P01"
+    ],
     "maxAttempts": 3,
     "native": "8PASS (baseline3PASS5FAIL)",
     "related": "7files35PASS",
@@ -685,8 +708,14 @@
     "commit": "15032ae92a81016569b03b2935305d4716b98455"
   },
   "uiJ01Receiving": {
-    "sources": ["c487d8bb4cea8307dab458ac5cabdc829a4565bb", "787ebf1a"],
-    "receiving": ["a878d07e", "043ad236"],
+    "sources": [
+      "c487d8bb4cea8307dab458ac5cabdc829a4565bb",
+      "787ebf1a"
+    ],
+    "receiving": [
+      "a878d07e",
+      "043ad236"
+    ],
     "blobsVerified": 84,
     "workerNativeVerified": 59,
     "owningReceiving": {
@@ -705,5 +734,12 @@
     "proof": "ui-j01-receiving/README.md",
     "workerBrowser": "compiled actual Next Chromium1PASS at worker baseline",
     "latestRootBrowser": "UNRUN"
+  },
+  "billingProduction": {
+    "ownPassed": 15,
+    "relatedPassed": 187,
+    "tables": 156,
+    "proof": "billing-scope/production/README.md",
+    "boundary": "synthetic bundled server CSV; actual PGlite DB/audit/rights; no live customer/auth; full outcome ROI/counterfactual facade and Next TCP UNRUN"
   }
 }

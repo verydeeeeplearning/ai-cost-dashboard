@@ -23,7 +23,27 @@ export interface BillingScopeSelection extends EnterpriseScope {
   readonly mappingRevisionId: string
   readonly join: 'cost_only' | 'cost_outcome_value'
 }
+export interface BillingScopeLineage {
+  readonly mapping: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+  readonly service: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+  readonly ledger: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+  readonly boundary: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+  readonly definition: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+  readonly costLines: readonly import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference[]
+  readonly sources: readonly {
+    readonly admission: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+    readonly importId: string
+    readonly rawBytesHash: string
+    readonly source: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+    readonly capture: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+    readonly rights: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+    readonly evidence: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+    readonly applicability: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
+    readonly parser: import('@/domain/enterprise/billing-scope-mapping').BillingDemoAdmission['parser']
+  }[]
+}
 export interface BillingScopeProjection {
+  readonly lineage?: BillingScopeLineage
   readonly syntheticDependency: boolean
   /** 소비 adapter는 고정 기준선의 참조·hash·이용권과 조직/mode/service를 검증한 뒤 반환한다. */
   readonly plan: BillingScopePlan

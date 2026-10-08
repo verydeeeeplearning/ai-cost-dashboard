@@ -26,7 +26,7 @@ export interface BillingComparisonBasis extends ActualCostBasis {
   readonly components: readonly ActualComponent[]
 }
 export interface BillingScopePlan extends BillingComparisonBasis {
-  readonly amount: string
+  readonly amount: string | null
   readonly complete: boolean
 }
 export interface BillingScopeMapping extends Omit<
@@ -119,12 +119,13 @@ export function compareBillingRecords(
   coverageComplete: boolean,
 ) {
   assertBasis(plan)
-  parseEnterpriseDecimal(plan.amount)
+  if (plan.amount !== null) parseEnterpriseDecimal(plan.amount)
   const unknown = (reasonCode: string) => ({
     status: 'unknown' as const,
     reasonCode,
     wholeTca: false as const,
   })
+  if (plan.amount === null) return unknown('PLAN_COST_UNKNOWN')
   if (plan.period.timeZone !== 'UTC') return unknown('BILLING_UTC_PERIOD_REQUIRED')
   if (!coverageComplete || !plan.complete || !records.length) return unknown('INCOMPLETE_SCOPE')
   const observations = []
@@ -161,7 +162,7 @@ export function compareBillingRecords(
     eventComponents.add(key)
     observations.push({ ...adapted, period: plan.period, economicEventId: key })
   }
-  return compareActualCost(plan, observations)
+  return compareActualCost({ ...plan, amount: plan.amount }, observations)
 }
 export function billingJoinedScope(
   plan: BillingScopePlan,
@@ -197,6 +198,8 @@ export function explainBillingVariance(
   counterfactual: BillingCounterfactual,
 ) {
   assertBasis(plan)
+  if (plan.amount === null)
+    throw new InvalidInputError('plan.amount', '미확인 계획 비용은 차이 분해에 사용할 수 없습니다.')
   const delta = parseEnterpriseDecimal(actual).minus(parseEnterpriseDecimal(plan.amount))
   const contributions: { factor: BillingVarianceFactor; amount: string }[] = []
   const unknownFactors: BillingVarianceFactor[] = []
@@ -204,9 +207,12 @@ export function explainBillingVariance(
     known = Decimal.ZERO
   let previous = counterfactual.reproduced
   let chainValid =
-    previous !== null && previous.complete && sameBillingComparisonBasis(plan, previous)
+    previous !== null &&
+    previous.amount !== null &&
+    previous.complete &&
+    sameBillingComparisonBasis(plan, previous)
   const baselineReproduced = chainValid
-  if (chainValid && previous) {
+  if (chainValid && previous && previous.amount !== null) {
     adjustment = parseEnterpriseDecimal(previous.amount).minus(parseEnterpriseDecimal(plan.amount))
     known = adjustment
   }
@@ -218,14 +224,16 @@ export function explainBillingVariance(
     lastIndex = index
     if (step.result) {
       assertBasis(step.result)
-      parseEnterpriseDecimal(step.result.amount)
+      if (step.result.amount !== null) parseEnterpriseDecimal(step.result.amount)
     }
     if (
       !chainValid ||
       !step.result ||
       !step.result.complete ||
+      step.result.amount === null ||
       !sameBillingComparisonBasis(plan, step.result) ||
-      !previous
+      !previous ||
+      previous.amount === null
     ) {
       unknownFactors.push(step.factor)
       chainValid = false

@@ -1,0 +1,3 @@
+import { enterpriseBillingProductionRoute } from '@/infrastructure/http/routes/enterprise-composition'
+export const runtime = 'nodejs'
+export const GET = enterpriseBillingProductionRoute('comparison')

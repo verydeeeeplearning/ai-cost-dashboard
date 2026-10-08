@@ -48,46 +48,52 @@ export class DrizzleUnitOfWork implements UnitOfWork<BillingTransactionalPorts> 
   run<T>(work: (tx: BillingTransactionalPorts) => Promise<T>): Promise<T> {
     return this.database.transaction(async (transaction) => {
       const db = transaction as unknown as PlatformDatabase
-      return work({
-        ...(this.confirmationSignals
-          ? { billingConfirmationSignals: this.confirmationSignals(db) }
-          : {}),
-        webhookEvents: new DrizzleWebhookEventStore(db),
-        users: new DrizzleUserRepository(db, true),
-        referenceData: new DbReferenceDataRepository(db),
-        catalogMetadata: new DbCatalogMetadata(db),
-        modelPerformanceSnapshots: new PublishedModelPerformanceRepository(
-          new DrizzleModelPerformancePublicationStore(db),
-          new DrizzleMembershipRepository(db),
-          new DrizzleUserRepository(db),
-        ),
-        releaseReferences: new DbReleaseReferences(db),
-        organizations: new DrizzleOrganizationRepository(db, true),
-        memberships: new DrizzleMembershipRepository(db),
-        invitations: new DrizzleInvitationRepository(db),
-        platformRoles: new DrizzlePlatformRoleRepository(db),
-        usage: new DrizzleOrganizationUsageRepository(db, true),
-        projects: new DrizzleProjectRepository(db, true),
-        scenarios: new DrizzleScenarioRepository(db, true),
-        revisions: new DrizzleRevisionRepository(db),
-        runs: new DrizzleRunRepository(db),
-        baselines: new DrizzleBudgetBaselineRepository(db),
-        comparisons: new DrizzleComparisonRepository(db),
-        publicLinks: new DrizzlePublicLinkRepository(db, true),
-        ingestion: new DrizzleIngestionRepository(db),
-        modelPerformance: new DrizzleModelPerformancePublicationStore(db),
-        modelSourceHealth: new DbModelSourceHealthReader(db),
-        fxRevisions: new DrizzleFxRevisionStore(db),
-        fxPolicies: new DrizzleFxPolicyStore(db),
-        billing: new DrizzleBillingRepository(db),
-        billingConnections: new DrizzleBillingConnectionRepository(db),
-        actuals: new DrizzleActualsRepository(db),
-        changeSets: new DrizzleChangeSetRepository(db),
-        publications: new DrizzleCatalogPublicationWriter(db),
-        audit: new DrizzleAuditLog(db),
-        activities: new DrizzleActivityReader(db),
-        idempotency: new DrizzleIdempotencyStore(db),
-      })
+      return work(createPlatformTransactionalPorts(db, this.confirmationSignals?.(db)))
     })
+  }
+}
+
+/** 부모 transaction에 결합한다. 별도 transaction을 열지 않는다. */
+export function createPlatformTransactionalPorts(
+  db: PlatformDatabase,
+  confirmationSignals?: BillingConfirmationSignals,
+): BillingTransactionalPorts {
+  return {
+    ...(confirmationSignals ? { billingConfirmationSignals: confirmationSignals } : {}),
+    webhookEvents: new DrizzleWebhookEventStore(db),
+    users: new DrizzleUserRepository(db, true),
+    referenceData: new DbReferenceDataRepository(db),
+    catalogMetadata: new DbCatalogMetadata(db),
+    modelPerformanceSnapshots: new PublishedModelPerformanceRepository(
+      new DrizzleModelPerformancePublicationStore(db),
+      new DrizzleMembershipRepository(db),
+      new DrizzleUserRepository(db),
+    ),
+    releaseReferences: new DbReleaseReferences(db),
+    organizations: new DrizzleOrganizationRepository(db, true),
+    memberships: new DrizzleMembershipRepository(db),
+    invitations: new DrizzleInvitationRepository(db),
+    platformRoles: new DrizzlePlatformRoleRepository(db),
+    usage: new DrizzleOrganizationUsageRepository(db, true),
+    projects: new DrizzleProjectRepository(db, true),
+    scenarios: new DrizzleScenarioRepository(db, true),
+    revisions: new DrizzleRevisionRepository(db),
+    runs: new DrizzleRunRepository(db),
+    baselines: new DrizzleBudgetBaselineRepository(db),
+    comparisons: new DrizzleComparisonRepository(db),
+    publicLinks: new DrizzlePublicLinkRepository(db, true),
+    ingestion: new DrizzleIngestionRepository(db),
+    modelPerformance: new DrizzleModelPerformancePublicationStore(db),
+    modelSourceHealth: new DbModelSourceHealthReader(db),
+    fxRevisions: new DrizzleFxRevisionStore(db),
+    fxPolicies: new DrizzleFxPolicyStore(db),
+    billing: new DrizzleBillingRepository(db),
+    billingConnections: new DrizzleBillingConnectionRepository(db),
+    actuals: new DrizzleActualsRepository(db),
+    changeSets: new DrizzleChangeSetRepository(db),
+    publications: new DrizzleCatalogPublicationWriter(db),
+    audit: new DrizzleAuditLog(db),
+    activities: new DrizzleActivityReader(db),
+    idempotency: new DrizzleIdempotencyStore(db),
   }
 }

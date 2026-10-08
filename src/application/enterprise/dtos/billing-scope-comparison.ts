@@ -5,6 +5,7 @@ import type {
   BillingScopeRecord,
 } from '@/domain/enterprise/billing-scope-comparison'
 export interface BillingScopeComparisonDto {
+  readonly lineage?: import('../ports/billing-scope-reader').BillingScopeLineage
   readonly dataFingerprint: string
   readonly sourceMode: 'synthetic' | 'customer_input'
   readonly records: readonly BillingScopeRecord[]

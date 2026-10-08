@@ -431,3 +431,8 @@ Worker 실제 생성 타입 TS2344 9개를 공통 NextRouteHandler 경계로 수
 ### 2026-10-08 J01 공개 두 후보 UI의 소유 leaf 수신
 
 c487d8bb/787ebf1a를a878d07e/043ad236으로반영했고 source/report84Gitbytes 및 worker70artifact/59native SHA를대사했다. compiledNext Chromium1PASS/owning28파일121PASS는workerbaseline증거로보존한다. 최신root새client6시험과기존TCclient회귀결과는ui-j01-receiving에별도기록했다. typecheck는동일UI소유preparationTS2345로BLOCKED이며parent가담당에게수정배정했다. 해당교정없는J01leaf로최신wholePASS를주장하지않는다. J08초기2f795292/공통native재시도15032ae9의증거유지, 전체55/180·J08부분교체·billingproduction·최신whole미완료와공식96/0/84유지.
+
+
+### 2026-10-08 billing production admission/mapping/impact checkpoint
+
+Fixed server synthetic CSV admission + native E02 capture/rights + strict mapping + private HTTP comparison and actual same-tx correction signals are integrated. Formal 0045 migration/schema/strict backup gives 156 tables/no drift. Native PGlite own15 and related187 pass; type/scopedlint0/format/arch/parser artifact pass. Evidence: billing-scope/production/README.md and native-manifest.json. Last RED was invalid test removed membership without removed_at and is retained; corrected actual removal hides the postcommit response. Customer sources/auth/live PG/Next TCP/full ROI-counterfactual/downstream manifest and latest whole gates are UNRUN. J08 leaf ccb1c90b and UI8430/d88/5051 preserved; actual storage/dispatcher/HTTP follows. Original180 remains96PASS0FAIL84PARTIAL.

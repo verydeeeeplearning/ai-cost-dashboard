@@ -1,3 +1,4 @@
+import { createBillingConfirmationSignals } from '@/infrastructure/db/billing-confirmation-signals'
 import 'server-only'
 import type {
   BillingTransactionalPorts,
@@ -140,7 +141,7 @@ function billingDependencies(): BillingApiDependencies {
   const registry = new EnvBillingConnectionRegistry(process.env)
   const database = getDatabase(container.config)
   const unitOfWork: UnitOfWork<BillingTransactionalPorts> = database.ok
-    ? new DrizzleUnitOfWork(database.db)
+    ? new DrizzleUnitOfWork(database.db, createBillingConfirmationSignals)
     : {
         run: async () => {
           throw new PlatformError('PLATFORM_NOT_CONFIGURED')

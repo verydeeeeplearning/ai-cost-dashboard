@@ -29,6 +29,13 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.billing_demo_admitted': spec(
+    'billing_import',
+    ['revisionId', 'dataMode', 'sourceHash'],
+    false,
+    true,
+  ),
+  'enterprise.billing_scope_mapping_revised': operatingSpec('billing_scope_mapping'),
   'enterprise.customer_review_created': spec(
     'enterprise_customer_review',
     ['fixtureRevisionId', 'relationship', 'dataMode', 'status', 'logicalCommandId'],
@@ -467,6 +474,12 @@ const observationDetails = {
 }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.billing_demo_admitted': {
+    revisionId: uuid,
+    dataMode: (v: unknown) => v === 'demo',
+    sourceHash: hash,
+  },
+  'enterprise.billing_scope_mapping_revised': { ...revisionDetails, serviceId: uuid },
   'enterprise.customer_review_created': {
     fixtureRevisionId: (value: unknown) =>
       typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/.test(value),

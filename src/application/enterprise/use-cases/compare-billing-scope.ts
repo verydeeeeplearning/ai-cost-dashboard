@@ -137,6 +137,7 @@ export class CompareBillingScope {
         throw new PlatformError('REVISION_CONFLICT')
       const dto: BillingScopeComparisonDto = {
         dataFingerprint,
+        ...(snapshot.lineage ? { lineage: snapshot.lineage } : {}),
         sourceMode:
           selection.dataMode === 'demo' || snapshot.syntheticDependency
             ? 'synthetic'
