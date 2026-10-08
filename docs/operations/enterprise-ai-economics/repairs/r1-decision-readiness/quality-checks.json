@@ -1,0 +1,29 @@
+{
+  "typecheck": {
+    "command": "pnpm typecheck",
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "scopedLint": {
+    "command": "pnpm exec eslint [4 owned TS files] --max-warnings 0",
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "scopedFormat": {
+    "command": "pnpm exec prettier --check [4 owned TS + report documentation/metadata]",
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "architecture": {
+    "command": "pnpm lint:arch",
+    "exitCode": 0,
+    "status": "PASS",
+    "modules": 1569,
+    "dependencies": 7955
+  },
+  "graft": {
+    "command": "pnpm graft:map",
+    "exitCode": 0,
+    "status": "PASS"
+  }
+}

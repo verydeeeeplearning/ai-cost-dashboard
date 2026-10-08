@@ -1,0 +1,60 @@
+{
+  "overallEE_FLOW_02": "PARTIAL",
+  "independentLeaf": "PASS",
+  "criteria": [
+    {
+      "id": "EE-FLOW-02.baseline_missing_reason_next_input",
+      "status": "PASS",
+      "material": "synthetic domain inputs",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "EE-FLOW-02.draft_preservation",
+      "status": "PASS",
+      "material": "actual domain validator + synthetic draft",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "EE-FLOW-02.fixed_evaluation_blocking",
+      "status": "PASS",
+      "material": "actual pure evaluator + synthetic fixture",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "EE-FLOW-02.no_auto_baseline",
+      "status": "PASS",
+      "material": "synthetic missing/reordered/single candidates",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "EE-FLOW-02.previous_fixed_bytes_preserved",
+      "status": "PASS",
+      "material": "actual pure evaluator + synthetic fixture",
+      "evidence": "evidence/green.json"
+    },
+    {
+      "id": "EE-FLOW-02.HTTP_DTO_prepare_response",
+      "status": "UNRUN",
+      "material": "integration owner; prior generic422 unchanged",
+      "evidence": "consumer-contract.md"
+    },
+    {
+      "id": "EE-FLOW-02.DB_and_same_transaction",
+      "status": "UNRUN",
+      "material": "integration owner",
+      "evidence": "consumer-contract.md"
+    },
+    {
+      "id": "EE-FLOW-02.browser_revisit_next_input",
+      "status": "UNRUN",
+      "material": "UI owner",
+      "evidence": "consumer-contract.md"
+    },
+    {
+      "id": "EE-FLOW-02.actual_customer",
+      "status": "UNRUN",
+      "material": "CUSTOMER-01~05 deferred",
+      "evidence": "README.md"
+    }
+  ]
+}
