@@ -45,6 +45,7 @@ import { createEnterpriseDecisionRoutes } from './enterprise-decisions-api'
 import { createEnterpriseEvidenceRoutes } from './enterprise-evidence-api'
 import { createEnterpriseObservationRoutes } from './enterprise-observations-api'
 import { createEnterpriseInvestmentRoutes } from './enterprise-investments-api'
+import { createEnterpriseInvestmentStateRoutes } from './enterprise-investment-state-api'
 import { createEnterpriseInvestmentPlanRoutes } from './enterprise-investment-plans-api'
 import { createEnterpriseInvestmentComparisonRoutes } from './enterprise-investment-comparisons-api'
 import { DrizzleEnterpriseObservationUnitOfWork } from '@/infrastructure/db/enterprise-observation-unit-of-work'
@@ -155,6 +156,15 @@ export function enterpriseObservationRoute(
   }
 }
 let investmentRoutes: ReturnType<typeof createEnterpriseInvestmentRoutes> | null = null
+let investmentStateRoutes: ReturnType<typeof createEnterpriseInvestmentStateRoutes> | null = null
+export function enterpriseInvestmentStateRoute(
+  id: keyof ReturnType<typeof createEnterpriseInvestmentStateRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    investmentStateRoutes ??= createEnterpriseInvestmentStateRoutes(enterpriseDependencies())
+    return investmentStateRoutes[id](request, context)
+  }
+}
 export function enterpriseInvestmentRoute(
   id: keyof ReturnType<typeof createEnterpriseInvestmentRoutes>,
 ): RouteHandler {

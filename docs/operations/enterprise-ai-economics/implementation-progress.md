@@ -379,3 +379,8 @@ e0ff115e→e19160b9의 source/native 96개 Gitbytes 대사 PASS. fixture Next TC
 ### 2026-10-08 청구 교체·후속 신호 같은 transaction hook
 
 ConfirmBillingImport의 저장된 배치·포함 행·서버 대체계획을 같은 transaction sink에 전달하고 부모 DB의 observation ports helper를 추가했다. 실제 registered 신호/청구 감사 commit, 신호 실패 rollback, 감사 실패 rollback의 owning3와 기존9시험 PASS. type/6TSlint0/finaltestlint/format/arch1628·8340/기존engineartifact PASS. 원래 hook 부재 RED와 included fixture 기대 교정·타입 중간 오류 보존. billing-confirmation-atomic-hook/README.md·api-contract.md 참조. production mapping/admission/영향 조건 reader와 구성 등록은 후속으로 전체 V14 완료가 아니다. UI c118/e7e3→4cf3/93e7 source5와 report47 Gitbytes 검증. 공식96/0/84·latest whole 미완료 유지.
+
+
+### 2026-10-08 승인·예약 중앙 GET 구성과 공개 tail application
+
+e810a4ae→ddbd48dd source/native53 Gitbytes 일치. 중앙 registry와 기존 wrapper GET 연결, 실제 Next export/production composition 새3+leaf26=29PASS. null 승인/1000·400·100·600만/고정mapping/권한·조직·query·GET무쓰기 대사. public tail 일반 application 새3+공개기존3=6PASS, 동일raw행/hash/조건/단위와actual154→64/90 미확인 p99를 유지. type/9TSlint0/format/arch/artifactsPASS. portfolio-state-composition·public-tail-latency-consumer README 참조. 실제 TCP/Clerk와 전체 UI/TC저장 tail은 후속이며 공식96/0/84 유지. T08 domain/parser/store narrow 소유 범위는 unit-charge-production-consumer-contract.md에 기록했고 root 미수정이다. billing production mapping/admission worker는 기존 독립 계약을 사용한다.
