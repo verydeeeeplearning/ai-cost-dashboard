@@ -1,0 +1,521 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore
+
+ ❯ |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts (3 tests | 3 failed) 18720ms
+   ❯ V5 신규 저장 가족 strict 복원 거부 회귀 (3)
+     × resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 4182ms
+     × contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 4113ms
+     × portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 3570ms
+ ❯ |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts (15 tests | 15 failed) 56404ms
+   ❯ V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 (15)
+     × resource:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 4290ms
+     × resource:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 4034ms
+     × resource:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3464ms
+     × resource:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3148ms
+     × resource:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3234ms
+     × contract:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3176ms
+     × contract:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3106ms
+     × contract:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3559ms
+     × contract:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3097ms
+     × contract:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3148ms
+     × portfolio:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3243ms
+     × portfolio:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3031ms
+     × portfolio:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2998ms
+     × portfolio:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3053ms
+     × portfolio:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3030ms
+
+ Test Files  2 failed (2)
+      Tests  18 failed (18)
+   Start at  12:23:22
+   Duration  63.86s (tests 84%, import 9%, transform 7%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore/docs/operations/enterprise-ai-economics/v5-restore-reader-fix/red-results.json.raw
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject resource:format: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject resource:version: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject resource:organization: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject resource:mode: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject resource:reference: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject contract:format: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject contract:version: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject contract:organization: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject contract:mode: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject contract:reference: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject portfolio:format: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject portfolio:version: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject portfolio:organization: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject portfolio:mode: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+AssertionError: restoreBackup must reject portfolio:reference: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-restore-reader-integrity.test.ts:182:80
+    180|             ) + '\n',
+    181|           )
+    182|           expect(accepted, 'restoreBackup must reject ' + family + ':'…
+       |                                                                                ^
+    183|         } finally {
+    184|           await set(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+AssertionError: 일반 strict reader가 거부한 enterprise_resource_pool_revisions payload를 실제 restoreBackup이 수용했다.: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts:106:13
+    104|             accepted,
+    105|             '일반 strict reader가 거부한 ' + table + ' payload를 실제 restoreBa…
+    106|           ).toBe(false)
+       |             ^
+    107|         } finally {
+    108|           await setPayload(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+AssertionError: 일반 strict reader가 거부한 enterprise_commercial_contract_revisions payload를 실제 restoreBackup이 수용했다.: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts:106:13
+    104|             accepted,
+    105|             '일반 strict reader가 거부한 ' + table + ' payload를 실제 restoreBa…
+    106|           ).toBe(false)
+       |             ^
+    107|         } finally {
+    108|           await setPayload(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+AssertionError: 일반 strict reader가 거부한 enterprise_portfolio_evaluations payload를 실제 restoreBackup이 수용했다.: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts:106:13
+    104|             accepted,
+    105|             '일반 strict reader가 거부한 ' + table + ' payload를 실제 restoreBa…
+    106|           ).toBe(false)
+       |             ^
+    107|         } finally {
+    108|           await setPayload(original)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+

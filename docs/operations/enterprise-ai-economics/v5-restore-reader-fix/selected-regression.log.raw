@@ -1,0 +1,152 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore
+
+ ✓ |node| test/unit/infrastructure/persistence/tca-archive-integrity.test.ts (4 tests) 9ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts (42 tests) 67ms
+ ✓ |node| test/unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts (7 tests) 86ms
+ ✓ |node| test/integration/infrastructure/enterprise-legacy-baseline.test.ts (10 tests) 198ms
+ ✓ |db| test/integration/http/enterprise/review-shares-api.test.ts (8 tests) 37492ms
+   ✓ 현재 인증만 사용한 로컬 출력 참조와 불변 취소 (8)
+     ✓ 정식 저장 출력만 참조하며 GET·반복 명령은 권한 grant나 새 사건을 만들지 않는다 8089ms
+     ✓ 취소는 단일 불변 사건이며 재전송 뒤에도 원래 receipt·파일·평가는 그대로다 2745ms
+     ✓ 원천 권리 회수와 역할 회수는 URL을 알아도 금액과 성공 replay를 차단한다 4015ms
+     ✓ 다른 조직·mode·중복 query·위조 hash·외부 수신처·추가 필드를 거부한다 3407ms
+     ✓ 다른 현재 사용자·익명·비활성 writer·취소된 생성 replay를 거부하며 미완료 명령은 사건0이다 3694ms
+     ✓ 같은 등록 감사의 실패는 생성과 취소를 원자 rollback하고 같은 key 재시도를 허용한다 3964ms
+     ✓ 참조와 취소 사건을 실제 암호화 restore로 대사한다 6205ms
+     ✓ 독립 fixture의 자기일치 미등록필드 손상을 strict restore가 거부한다 5371ms
+ ✓ |db| test/integration/db/enterprise/review-export-storage.test.ts (6 tests) 40056ms
+   ✓ 정식 영속 출력 저장과 원본 bytes 불변 (6)
+     ✓ receipt·artifact를 같은 production tx로 저장하고 두 조회에서 정확한 원본 bytes를 복원한다 5854ms
+     ✓ 원본 bytes 해시 위조·scope/ref 변조·readonly write·tx 실패는 receipt와 파일을 남기지 않는다 1834ms
+     ✓ 네 typed 고정 형식과 원본 CSV를 정식0037·production UoW·암호화 backup strict reader로 복원한다 18162ms
+     ✓ 전체행·payload·파일hash가 자기일치해도 extra_receipt_field 손상을 실제 strict backup reader가 거부한다 4819ms
+     ✓ 전체행·payload·파일hash가 자기일치해도 forged_projection 손상을 실제 strict backup reader가 거부한다 4852ms
+     ✓ 전체행·payload·파일hash가 자기일치해도 forged_csv 손상을 실제 strict backup reader가 거부한다 4533ms
+ ✓ |db| test/integration/application/platform/billing-actuals.test.ts (11 tests) 10850ms
+   ✓ 실적 배분·기간 대응·예산 대비 실적(2C 7-8, Test 7.22) (11)
+     ✓ 같은 행 ID라도 금액과 근거의 변경을 지문으로 구분하며 순서는 정규화한다: 배치 4013ms
+     ✓ 같은 행 ID라도 금액과 근거의 변경을 지문으로 구분하며 순서는 정규화한다: 금액 687ms
+     ✓ 같은 행 ID라도 금액과 근거의 변경을 지문으로 구분하며 순서는 정규화한다: 매핑 663ms
+     ✓ 같은 행 ID라도 금액과 근거의 변경을 지문으로 구분하며 순서는 정규화한다: 기간 695ms
+     ✓ 같은 행 ID라도 금액과 근거의 변경을 지문으로 구분하며 순서는 정규화한다: 환율 677ms
+     ✓ 같은 행 ID라도 금액과 근거의 변경을 지문으로 구분하며 순서는 정규화한다: 범위 662ms
+     ✓ 같은 행 ID라도 금액과 근거의 변경을 지문으로 구분하며 순서는 정규화한다: 예산 692ms
+     ✓ 같은 행 ID라도 금액과 근거의 변경을 지문으로 구분하며 순서는 정규화한다: 순서 707ms
+     ✓ 정확한 외부 차원만 조직 프로젝트에 매핑하고, 버전·기간 겹침·다른 조직 프로젝트를 거부하며, 미배분 차원을 금액과 함께 보여준다 711ms
+     ✓ 승인 예산의 모든 기간에 실제 날짜를 지정해야 기간 대응을 저장하고, 예산 승인과 실적 읽기 권한이 모두 필요하다 624ms
+     ✓ 고정한 기간 대응·예산·현재 배치로 프로젝트 실적을 비교하고, 미배분 금액·자료 ID·비교 불가 사유를 반환한다 717ms
+ ✓ |db| test/integration/db/enterprise/backup-restore.test.ts (4 tests) 18394ms
+   ✓ 전사 추가 스키마의 격리 백업 복원 (4)
+     ✓ 구형 계산과 새 업무 개정·head·감사·제약을 함께 복원한다 7406ms
+     ✓ 암호화와 행 해시가 맞아도 새 개정 본문의 내부 해시가 다르면 복원을 거부한다 3490ms
+     ✓ 결과 정의의 내부 변조 여부(false)를 확인해 복원한다 3776ms
+     ✓ 결과 정의의 내부 변조 여부(true)를 확인해 복원한다 3721ms
+ ✓ |db| test/integration/db/tca-evaluation-repository.test.ts (5 tests) 7260ms
+   ✓ TC 입력7·결과3의 고정 DB 실행 (5)
+     ✓ 보관 아티팩트의 기존 SQL 문서·해시·지문은 복원하고 신규 저장은 거부한다 4105ms
+     ✓ 기존 artifact 미기록 결과의 원래 입력해시·지문을 복원하고 새 저장에는 요구한다 903ms
+     ✓ 고정 run을 저장하고 readonly 메서드만 제공하며 조직·모드로 격리한다 782ms
+     ✓ 결과를 자체 일관된 해시로 위조해도 고정 원장 재현 대사에서 거부한다 743ms
+     ✓ 오류는 실행과 업무를 함께 되돌리고 저장 후 UPDATE·DELETE·TRUNCATE를 거부한다 725ms
+ ✓ |db| test/integration/db/enterprise/investment-portfolios.test.ts (2 tests) 5370ms
+   ✓ 조합 고정 평가·선택·승인 DB (2)
+     ✓ 고정 원본을 검증해 평가를 저장하고 선택·승인은 독립 append 사건으로 보존한다 4504ms
+     ✓ 해시를 고친 위조 평가도 실제 원본 재계산과 다르면 저장하지 않는다 864ms
+ ✓ |db| test/integration/db/enterprise/observation-economic-evaluation.test.ts (4 tests) 6666ms
+   ✓ 고정 원장·관측·가치에서 Economic1 실제 저장 (4)
+     ✓ V14 가치 반려·명시 신호·새 평가 연결 뒤에도 과거 고정 결과는 불변이다 4121ms
+     ✓ 독립 oracle 비용5450만·순편익550만·가정ROI0.55와 고정 manifest를 저장한다 880ms
+     ✓ 자료가 없는 가치는 미확인이고 다른 기간/업무 평가 결합을 차단한다 808ms
+     ✓ 중복 value revision 입력을 차단하고 감사 실패 시 실행 저장을 rollback한다 855ms
+ ✓ |db| test/integration/db/enterprise/unit-of-work-extensions.test.ts (2 tests) 4070ms
+   ✓ 전사 투자·근거의 공통 snapshot 연결 (2)
+     ✓ 읽기 snapshot은 투자·근거의 조회만 제공하고 변경·잠금 메서드를 노출하지 않는다 3473ms
+     ✓ 자원·투자·근거의 변경을 같은 transaction으로 저장하고 실패하면 함께 되돌린다 596ms
+
+ Test Files  12 passed (12)
+      Tests  105 passed (105)
+   Start at  12:27:23
+   Duration  74.05s (tests 90%, import 7%, transform 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore/docs/operations/enterprise-ai-economics/v5-restore-reader-fix/regression-results.json.raw
+stderr | test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 네 typed 고정 형식과 원본 CSV를 정식0037·production UoW·암호화 backup strict reader로 복원한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 전체행·payload·파일hash가 자기일치해도 extra_receipt_field 손상을 실제 strict backup reader가 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/http/enterprise/review-shares-api.test.ts > 현재 인증만 사용한 로컬 출력 참조와 불변 취소 > 참조와 취소 사건을 실제 암호화 restore로 대사한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 전체행·payload·파일hash가 자기일치해도 forged_projection 손상을 실제 strict backup reader가 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/http/enterprise/review-shares-api.test.ts > 현재 인증만 사용한 로컬 출력 참조와 불변 취소 > 독립 fixture의 자기일치 미등록필드 손상을 strict restore가 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 전체행·payload·파일hash가 자기일치해도 forged_csv 손상을 실제 strict backup reader가 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/backup-restore.test.ts > 전사 추가 스키마의 격리 백업 복원 > 구형 계산과 새 업무 개정·head·감사·제약을 함께 복원한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/backup-restore.test.ts > 전사 추가 스키마의 격리 백업 복원 > 암호화와 행 해시가 맞아도 새 개정 본문의 내부 해시가 다르면 복원을 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/backup-restore.test.ts > 전사 추가 스키마의 격리 백업 복원 > 결과 정의의 내부 변조 여부(false)를 확인해 복원한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/backup-restore.test.ts > 전사 추가 스키마의 격리 백업 복원 > 결과 정의의 내부 변조 여부(true)를 확인해 복원한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+

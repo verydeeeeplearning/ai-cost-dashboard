@@ -1,0 +1,152 @@
+{
+  "predecessor": "278a930ceb685f60ef4add69f8aa6a44c805f5f7",
+  "productChanged": ["src/infrastructure/db/backup.ts"],
+  "patch": "six added lines, three existing read port registrations",
+  "red": {
+    "passed": 0,
+    "failed": 18,
+    "skipped": 0
+  },
+  "green": {
+    "passed": 78,
+    "failed": 0,
+    "skipped": 0
+  },
+  "regression": {
+    "passed": 105,
+    "failed": 0,
+    "skipped": 0
+  },
+  "axes": [
+    {
+      "family": "resource",
+      "axis": "format",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "resource",
+      "axis": "version",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "resource",
+      "axis": "organization",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "resource",
+      "axis": "mode",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "resource",
+      "axis": "reference",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "contract",
+      "axis": "format",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "contract",
+      "axis": "version",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "contract",
+      "axis": "organization",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "contract",
+      "axis": "mode",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "contract",
+      "axis": "reference",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "portfolio",
+      "axis": "format",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "portfolio",
+      "axis": "version",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "portfolio",
+      "axis": "organization",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "portfolio",
+      "axis": "mode",
+      "status": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "family": "portfolio",
+      "axis": "reference",
+      "status": "PASS",
+      "sourceUnchanged": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "owning-green",
+      "exit": 0
+    },
+    {
+      "name": "selected-regression",
+      "exit": 0
+    },
+    {
+      "name": "typecheck",
+      "exit": 0
+    },
+    {
+      "name": "scoped-lint",
+      "exit": 0
+    },
+    {
+      "name": "format",
+      "exit": 0
+    },
+    {
+      "name": "architecture",
+      "exit": 0
+    }
+  ],
+  "fixed": ["RESTORE_STRICT_RESOURCE", "RESTORE_STRICT_CONTRACT", "RESTORE_STRICT_PORTFOLIO"],
+  "fullAcceptance": {
+    "EE-SYS-06": "PARTIAL_PASS",
+    "EE-SYS-09": "PARTIAL_PASS",
+    "EE-VERIFY-03": "PARTIAL_PASS",
+    "EE-VERIFY-05": "PARTIAL_PASS"
+  },
+  "fullStorageFamilies": "UNRUN",
+  "wholeGateForNewSource": "UNRUN",
+  "officialCsvChanged": false,
+  "sqlUowCompositionChanged": false,
+  "customer": "CUSTOMER-01~05 deferred",
+  "authentication": "mock actor; actual persisted DB rights",
+  "integration": "owner cherry-pick/conflict review and final source gate"
+}

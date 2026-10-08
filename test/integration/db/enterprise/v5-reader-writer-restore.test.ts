@@ -9,6 +9,7 @@ import { fixedEvidenceRevision } from '../../../support/enterprise-evidence'
 import { SECOND_ORG_ID, USER_ID } from '../../../support/platform-db'
 import {
   createV5FixedFixture,
+  V5_EVIDENCE_DIRECTORY,
   createV5Archive,
   restoreV5Retained,
   v5Hash,
@@ -87,7 +88,7 @@ describe('V5 실제 archive 복원·writer 차단·현재 권리', () => {
         contentHash: receipt.contentHash,
       })),
     }
-    const directory = 'docs/operations/enterprise-ai-economics/v5-format-restore'
+    const directory = V5_EVIDENCE_DIRECTORY
     await mkdir(directory, { recursive: true })
     await writeFile(
       directory + '/restored-family-inventory.json',
@@ -237,7 +238,7 @@ describe('V5 실제 archive 복원·writer 차단·현재 권리', () => {
           readonlyRevoked.read(f.context, f.scope, one.receipt.id),
         ).rejects.toMatchObject({ code: 'FORBIDDEN' })
       await writeFile(
-        'docs/operations/enterprise-ai-economics/v5-format-restore/revoked-restore-evidence.json',
+        V5_EVIDENCE_DIRECTORY + '/revoked-restore-evidence.json',
         JSON.stringify(
           {
             data: 'synthetic demo',

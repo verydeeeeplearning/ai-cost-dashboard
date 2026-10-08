@@ -8,6 +8,8 @@ import { DrizzleEnterpriseReviewExportUnitOfWork } from '@/infrastructure/db/ent
 import { createPgliteBackup, decryptBackup, restoreBackup } from '@/infrastructure/db/backup'
 import type { EnterpriseReviewReportKind } from '@/application/enterprise/dtos/enterprise-reviews'
 
+export const V5_EVIDENCE_DIRECTORY =
+  process.env.V5_EVIDENCE_DIRECTORY ?? 'docs/operations/enterprise-ai-economics/v5-format-restore'
 export const V5_BACKUP_PASSPHRASE = 'v5-isolated-synthetic-archive-only'
 export const v5Hash = (bytes: Uint8Array | string) =>
   createHash('sha256').update(bytes).digest('hex')

@@ -6,6 +6,7 @@ import { DrizzleEnterpriseCommercialContractRepository } from '@/infrastructure/
 import { DrizzleEnterprisePortfolioRepository } from '@/infrastructure/db/repositories/enterprise-portfolio-repository'
 import {
   createV5FixedFixture,
+  V5_EVIDENCE_DIRECTORY,
   createV5Archive,
   V5_BACKUP_PASSPHRASE,
   v5Hash,
@@ -77,7 +78,7 @@ describe('V5 신규 저장 가족 strict 복원 거부 회귀', () => {
           } catch (caught) {
             error = caught
           }
-          const directory = 'docs/operations/enterprise-ai-economics/v5-format-restore'
+          const directory = V5_EVIDENCE_DIRECTORY
           await mkdir(directory, { recursive: true })
           await writeFile(
             directory + '/restore-canary-' + family + '.json',

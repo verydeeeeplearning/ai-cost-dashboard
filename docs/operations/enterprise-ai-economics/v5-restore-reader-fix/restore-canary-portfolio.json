@@ -1,0 +1,18 @@
+{
+  "family": "portfolio",
+  "table": "enterprise_portfolio_evaluations",
+  "data": "synthetic demo",
+  "ordinaryReader": "reject",
+  "oracle": "restore must reject strict invalid payload",
+  "restoreAccepted": false,
+  "status": "PASS",
+  "error": "[\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"v5UnexpectedField\"\n    ],\n    \"path\": [],\n    \"message\": \"Unrecognized key: \\\"v5UnexpectedField\\\"\"\n  }\n]",
+  "outerSnapshot": {
+    "schema": "public",
+    "name": "enterprise_portfolio_evaluations",
+    "count": 1,
+    "contentHash": "ea459bf7a48bd0e689b4a30a4c5e06346bd76cb099bb90a84cd595362fac8f5b"
+  },
+  "archiveHash": "4ea248d731c665e03b99c02e2038827b316c7a28633818e13383c36a316e6a0f",
+  "boundary": "own in-memory PGlite; no product SQL or common backup code changes"
+}

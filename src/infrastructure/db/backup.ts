@@ -282,6 +282,12 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   )
   const reviewShares = new DrizzleEnterpriseReviewShareRepository(db)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
+    ['enterprise_resource_pool_revisions', (scope, id) => common.resources.getRevision(scope, id)],
+    [
+      'enterprise_commercial_contract_revisions',
+      (scope, id) => common.commercialContracts.getRevision(scope, id),
+    ],
+    ['enterprise_portfolio_evaluations', (scope, id) => common.portfolios.getEvaluation(scope, id)],
     ['enterprise_review_shares', (scope, id) => reviewShares.getById(scope, id)],
     ['enterprise_review_export_receipts', (scope, id) => reviewExports.getById(scope, id)],
     ['workload_split_policy_revisions', (scope, id) => splitPolicies.getRevision(scope, id)],
