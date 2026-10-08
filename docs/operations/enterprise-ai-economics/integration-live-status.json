@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T08:33:14.145731+00:00",
-  "head": "8c3207b1 (verified source baseline; this record is committed with the following proof checkpoint)",
+  "updatedUtc": "2026-10-08T12:51:56.304894+00:00",
+  "head": "e19160b9 (current public binding HTTP repair verified; proof checkpoint follows)",
   "lastCompletedCommand": {
     "command": "pnpm lint:arch",
     "state": "completed",
@@ -392,7 +392,7 @@
     "followupIntegration": "b98d7dc",
     "followupNative": "worker36criteria20PASS15PARTIAL1UNRUN;57 artifact entries checked separately"
   },
-  "integrationHead": "8c3207b1 (verified source baseline; this record is committed with the following proof checkpoint)",
+  "integrationHead": "e19160b9 (current public binding HTTP repair verified; proof checkpoint follows)",
   "nextWorkerContract": "docs/operations/enterprise-ai-economics/integration-next-worker-contract.md",
   "decisionSourceRightsRepair": {
     "state": "local_scope_pass",
@@ -480,7 +480,11 @@
     "proof": "public-evidence-reference-boundary/README.md",
     "testsPassed": 24,
     "binding": "public catalog strings allowed; actual fixed capture/rights/applicability UUID required before DB query",
-    "sqlOrUowChanged": false
+    "sqlOrUowChanged": false,
+    "finalHttpCode": "NOT_FOUND404 for unregistered fixed binding; no UUID SQL query",
+    "followupProof": "public-evidence-http-contract/README.md",
+    "currentTestsPassed": 26,
+    "independentNativeNextPgSameKey": "15PASS archived from e0ff115e, original production-source baseline retained"
   },
   "uiCommonContextCsv": {
     "proof": "ui-common-context-csv/README.md",
@@ -502,7 +506,7 @@
     "proof": "public-evidence-reference-boundary/README.md",
     "originalSixStrictFailures": "preserved; old snapshot 40001 -> retryable503 is valid rollback/non-disclosure contract",
     "securityRepairRequiredFromTheseFailures": false,
-    "boundedRetryAndSameKeyRetry": "UNRUN",
+    "boundedRetryAndSameKeyRetry": "Same-key caller retry PASS15 on fixture Next TCP/native PG; automatic bounded UoW retry remains separate implementation gap",
     "wholeCriteria": "EE-MODEL-11 and EE-SYS-05 PARTIAL"
   }
 }

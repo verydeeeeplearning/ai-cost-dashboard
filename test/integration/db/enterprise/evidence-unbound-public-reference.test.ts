@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createProviderFullOracleFixture } from '../../../support/enterprise-evidence-provider-full-oracle'
 
 describe('미채택 공개 카탈로그의 영속 변경 경계', () => {
-  it('권리 사슬 없는 manual catalog 참조는 구조화된 채택 필요이며 업무·감사를 남기지 않는다', async () => {
+  it('권리 사슬 없는 manual catalog 참조는 NOT_FOUND이며 업무·감사를 남기지 않는다', async () => {
     const f = await createProviderFullOracleFixture()
     const state = async () =>
       (
@@ -16,8 +16,7 @@ describe('미채택 공개 카탈로그의 영속 변경 경계', () => {
       const before = await state()
       expect(f.fields.candidates[0]!.evidence[0]!.revisionId).toBe('gpu-prices-2026-10')
       await expect(f.create()).rejects.toMatchObject({
-        code: 'VALIDATION_REQUIRED',
-        details: { reasonCode: 'FIXED_EVIDENCE_BINDING_REQUIRED' },
+        code: 'NOT_FOUND',
       })
       expect(await state()).toEqual(before)
     } finally {

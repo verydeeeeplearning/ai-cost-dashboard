@@ -24,7 +24,7 @@ function reader() {
 
 describe('공개 catalog ID와 저장된 근거 UUID 입력 경계', () => {
   it.each(['read', 'process'] as const)(
-    '%s: catalog ID를 UUID 저장소로 넘기지 않고 고정 근거 채택을 요구한다',
+    '%s: catalog ID를 UUID 저장소로 넘기지 않고 미등록 binding으로 거부한다',
     async (purpose) => {
       const ref: EnterpriseEvidenceRef = {
         scope: 'public',
@@ -37,8 +37,7 @@ describe('공개 catalog ID와 저장된 근거 UUID 입력 경계', () => {
       await expect(
         requireEvidenceReferenceAccess(r.tx, context, scope, [ref], targets, purpose),
       ).rejects.toMatchObject({
-        code: 'VALIDATION_REQUIRED',
-        details: { reasonCode: 'FIXED_EVIDENCE_BINDING_REQUIRED' },
+        code: 'NOT_FOUND',
       })
       expect(r.readFixedEvidenceBinding).not.toHaveBeenCalled()
     },
@@ -58,7 +57,7 @@ describe('공개 catalog ID와 저장된 근거 UUID 입력 경계', () => {
         targets,
         'process',
       ),
-    ).rejects.toMatchObject({ code: 'VALIDATION_REQUIRED' })
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' })
     expect(r.readFixedEvidenceBinding).not.toHaveBeenCalled()
   })
   it('정확한 두 UUID는 실제 고정 사슬 조회를 생략하지 않는다', async () => {

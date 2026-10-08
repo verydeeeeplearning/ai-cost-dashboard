@@ -369,3 +369,8 @@ UI406b6d95/8bc6e9e4 native466/source15 Gitbytes검증. commonroot typed문맥/ac
 ### 2026-10-08 실제 Next API 진입점과 공통 구성 검증
 
 실제 route.ts 다섯 경로의 export를 실제 composition/UoW/저장소에 연결해 정식 migration disk PGlite에서 세 흐름을 검증했다. TC 미리보기·고정·멱등·조회·기준 CSV, 고정 원장 조직/인증/query/무쓰기, 권리 회수 후 마스킹/CSV 거부/과거 bytes 불변이 PASS다. 첫 fixture 참조 오류의 RED를 보존했고 제품 코드 변경 없이 수정했다. type/scopedlint/format/architecture exit0. 증거는 next-route-entry-composition/README.md다. 합성 actor·시험 DB 주입이며 live Next compiler/TCP API·실제 인증은 미실행이다. 공식 180은 96PASS/0FAIL/84PARTIAL 유지, 최신 whole gate와 55 전체 완료는 미충족이다. 예산 상태 leaf는 부모 배정 worker 소유로 root의 composition 등록만 이어간다. T08/billing 원자 확인/parser·mapping·raw 보존 소비는 후속이다.
+
+
+### 2026-10-08 중단 전 동일 키 native 증거 수신과 공개 binding HTTP 계약
+
+e0ff115e→e19160b9의 source/native 96개 Gitbytes 대사 PASS. fixture Next TCP→native PG 15PASS의 503→403/201→같은 결과와 rollback·중복 저장 방지 증거를 보존했다. 현재 source의 공개 HTTP 경계는 기존 409 guard와 미등록 binding404 계약 차이 RED2PASS3FAIL→NOT_FOUND 최소 수리로 최종13PASS, 기존 provider/current권리13PASS. type/8TSlint0/format/arch1627·8336PASS. public-evidence-http-contract/README.md 참조. 원래 worker5FAIL 기대값과 보고서 변경 없음. 자동 UoW 제한 재시도와 whole gate/모델 전체는 후속이며 공식96/0/84 유지한다.
