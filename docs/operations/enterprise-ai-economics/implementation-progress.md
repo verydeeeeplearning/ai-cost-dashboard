@@ -394,3 +394,8 @@ e810a4ae→ddbd48dd source/native53 Gitbytes 일치. 중앙 registry와 기존 w
 ### 2026-10-08 로컬 합성 원문 보존·hold·만료 서버 소비
 
 0042 불변 정책/CAS head/만료event와 nullable blob tombstone, 전체 공유capture policy manifest, same-row generation 경합 guard를 연결했다. demo라도 비합성 근거가 있으면 SQL거부, 공개catalog·customer 쓰기는 제외한다. 등록event 없는null·삭제·부활을 금지하고 재수집은새blob이다. 같은tx 관리자/업무/감사/멱등, 실제Next3handler와중앙등록, 원문부재 strictreader/backup연결. owning3files13PASS+기존6files38PASS=9files51PASS, 실제disk PGlite TC의원장/Result3/binding JSON/hash/fingerprint불변·암호화복원PASS. 정책/eventhash를다시계산한unknownfield손상복원거부, currentrights회수·hold·CAS·감사실패rollback검증. type/20TSlint0/format/arch1640·8440/dbcheck152/artifactsPASS. evidence-retention-consumer README/API/native/source manifest 참조. 최초경로/생성SQL순서/기존오류기대값실패로그는원본보존하며제품완료근거로환산하지않는다. nativePG두connection·브라우저UI·실고객/운영·parser/mapping·전체55/180/latestwhole은후속이다. 공식96/0/84유지.
+
+
+## E07 후속: 현재 승인·예산 재조회 UI 통합
+
+Worker 5e697df2/dc4c663d → integration5f6d0a13/4f5aed4c의 원본859 Git blob과835 native SHA-256을 대사했다. 현재 client3+actual Next entry3, typecheck/owning5 lint warning0/format PASS. [증거](ui-portfolio-state-integration/README.md)에 원래 representative31PASS와 compound14PASS/12FAIL/6UNRUN의 경계를 보존했다. [J01/J06/J08 계약](ui-j01-j06-j08-server-contract.md)을 전달했고 J08 복제 저장 명령과 J07 production 청구 소비는 남아 있다. 공식180의96/0/84와 최신 전체UNRUN은 유지한다.
