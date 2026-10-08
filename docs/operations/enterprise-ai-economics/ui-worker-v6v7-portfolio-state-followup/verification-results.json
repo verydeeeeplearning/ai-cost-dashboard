@@ -1,0 +1,101 @@
+{
+  "owningTests": {
+    "files": 25,
+    "pass": 110,
+    "fail": 0,
+    "evidence": "evidence/quality-final/owning-regression.json"
+  },
+  "commonReadTests": {
+    "pass": 26,
+    "evidence": "evidence/common-read-route-entry-r1/results.json",
+    "ownership": "parent common immutable tests"
+  },
+  "actualNextRouteEntryTests": {
+    "pass": 3,
+    "evidence": "evidence/common-read-route-entry-r1/findings.json",
+    "scope": "actual exported Next route.ts, production composition/UoW, Web Request/Response; only DB+synthetic actor injection; liveNext compiler/TCP API UNRUN"
+  },
+  "browser": {
+    "pass": 31,
+    "fail": 0,
+    "evidence": "evidence/full-r3/browser-results.json"
+  },
+  "quality": [
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm.cmd",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "lint-arch",
+      "command": [
+        "pnpm.cmd",
+        "lint:arch"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "lint-own",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "eslint",
+        "--max-warnings=0",
+        "src/app/enterprise/server/server-investment-workflows-panel.tsx",
+        "src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts",
+        "test/e2e/enterprise-ui-v6v7/repair.spec.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "format-own",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--check",
+        "src/app/enterprise/server/server-investment-workflows-panel.tsx",
+        "src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts",
+        "test/e2e/enterprise-ui-v6v7/repair.spec.ts"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "globalLint": "UNRUN this phase",
+  "globalFormat": "UNRUN this phase; prior global formatting failure retained in older reports",
+  "warnings": [
+    "Existing nested <p> React warning from unchanged DecisionBaselineNotice retained in owning stderr; no zero-warning claim."
+  ],
+  "commonActuallyVerified": "ddbd48ddd41d9ed704928b517e9b42772d67308a",
+  "laterCommonCheckpoint": "c1b1925f parent notified; not received/revalidated during active final suite",
+  "runtimeShutdown": {
+    "sha": "5e697df2d2bc69f7f02e2ebc5e538f787ccf0e0d",
+    "files": [
+      "src/app/enterprise/server/server-investment-workflows-panel.tsx",
+      "src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts",
+      "test/e2e/enterprise-ui-v6v7/repair.spec.ts",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts"
+    ],
+    "commonCheckpoint": "ddbd48ddd41d9ed704928b517e9b42772d67308a",
+    "receivingCommitsNotForParentCherryPick": [
+      "24d37646b77db56f5ac97cb5894956aa5c605fbb",
+      "abcad5a55fcfdd6fa3c8c4eb189df2e1a7acebb9"
+    ],
+    "ownPortListenerCount": 0,
+    "normalServerExitCodes": [
+      0,
+      0,
+      0
+    ],
+    "databasesPreserved": true,
+    "trackedWorkingTreeClean": true
+  }
+}

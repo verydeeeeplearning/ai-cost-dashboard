@@ -1,0 +1,42 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7
+
+ ✓ |db| test/integration/http/enterprise/portfolio-state-read.test.ts (26 tests) 59111ms
+   ✓ 현재 투자 승인·예약 GET의 독립 저장·권한 oracle (26)
+     ✓ 승인 없음은 실제 0원 승인이나 예산으로 바꾸지 않는다 5120ms
+     ✓ 현재 승인의 원래 평가·fingerprint·기간·기준·한도를 재방문 조회한다 1936ms
+     ✓ 한도 1000만·사용 400만·지급 100만·잔여 600만을 별도 집계한다 4420ms
+     ✓ 취소 사건은 보존하고 현재 사용액에서 제외한다 2037ms
+     ✓ authorization의 조회 중 자격 회수를 반환 전에 다시 검사한다 1269ms
+     ✓ budget의 조회 중 자격 회수를 반환 전에 다시 검사한다 1194ms
+     ✓ authorization의 중복·미등록 query·잘못된 UUID와 조직·mode 혼합을 거부한다 1246ms
+     ✓ budget의 중복·미등록 query·잘못된 UUID와 조직·mode 혼합을 거부한다 955ms
+     ✓ 승인된 평가 개정은 portfolio head가 바뀌어도 원래 평가로 조회한다 1965ms
+     ✓ mapping head 교체 후에도 링크의 고정 mapping FK와 구형 승인 snapshot을 보존한다 2732ms
+     ✓ missing_mapping projection은 mapping head로 추정하거나 응답하지 않는다 2608ms
+     ✓ foreign_mapping projection은 mapping head로 추정하거나 응답하지 않는다 2925ms
+     ✓ missing_target projection은 mapping head로 추정하거나 응답하지 않는다 2748ms
+     ✓ foreign_row projection은 mapping head로 추정하거나 응답하지 않는다 2155ms
+     ✓ 조회 도중 고정 근거의 현재 denied 권리가 바뀌면 payload를 반환하지 않는다 2783ms
+     ✓ 조회 도중 고정 근거의 현재 expired 권리가 바뀌면 payload를 반환하지 않는다 3228ms
+     ✓ 조회 도중 고정 근거의 현재 restricted 권리가 바뀌면 payload를 반환하지 않는다 2740ms
+     ✓ authorization의 재방문은 write snapshot·감사·멱등 완료를 호출하지 않는다 2764ms
+     ✓ budget의 재방문은 write snapshot·감사·멱등 완료를 호출하지 않는다 3534ms
+     ✓ authorization는 승인 평가 fingerprint가 다르면 값을 반환하지 않는다 1337ms
+     ✓ budget는 승인 평가 fingerprint가 다르면 값을 반환하지 않는다 1041ms
+     ✓ 금액 변경은 새 배정으로 기록하고 해제·대체 이력과 현재 합계를 보존한다 1745ms
+     ✓ 예약 해제 후 승인 교체는 현재 승인을 조회하고 이전 사건은 저장된 채 보존한다 1790ms
+     ✓ 구형 불투명 근거 조회는 유지하되 고정 target 없는 새 GET은 검증 필요로 거부한다 2213ms
+     ✓ authorization는 기존 평가 reader의 재검사 이후 회수된 권한도 마지막 snapshot에서 거부한다 1135ms
+     ✓ budget는 기존 평가 reader의 재검사 이후 회수된 권한도 마지막 snapshot에서 거부한다 1489ms
+ ✓ |db| test/integration/http/enterprise-next-route-entry.test.ts (3 tests) 10320ms
+   ✓ 실제 Next route entry와 production composition의 격리 DB 연결 (3)
+     ✓ wrapper 미리보기→고정→같은키 재전송→고정 GET→기준 CSV를 실제 원장과 대사한다 872ms
+
+ Test Files  2 passed (2)
+      Tests  29 passed (29)
+   Start at  22:40:02
+   Duration  76.44s (tests 91%, transform 6%, import 3%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/portfolio-state-followup/common-read-route-entry-r1/results.json
+

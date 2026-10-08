@@ -1,0 +1,265 @@
+{
+  "scope": "synthetic actor; production legacy BudgetBaseline F1/F2; not enterprise full_tca approval",
+  "before": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 2,
+    "imports": 2,
+    "datasets": 2,
+    "economic": 2,
+    "revenue_imports": 3,
+    "revenue_datasets": 3,
+    "baselines": 1,
+    "audit": 77,
+    "completed_keys": 53
+  },
+  "after": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 2,
+    "imports": 2,
+    "datasets": 2,
+    "economic": 2,
+    "revenue_imports": 3,
+    "revenue_datasets": 3,
+    "baselines": 2,
+    "audit": 79,
+    "completed_keys": 54
+  },
+  "list": {
+    "current": {
+      "id": "440bc638-72da-4c79-8d09-3b5d94f0ea96",
+      "status": "approved",
+      "scenario": {
+        "id": "c13ce505-e878-4183-a360-1fc259b01deb",
+        "name": "공개 고정 기준의 합성 작업량"
+      },
+      "revision": {
+        "id": "90dae507-331c-4dca-a549-fa4141204018",
+        "number": 1
+      },
+      "run": {
+        "id": "2ec9e09a-1bdd-4970-aff2-f16d3dfeb573",
+        "calculationKey": "run-4eba08f4b9039d80"
+      },
+      "snapshot": {
+        "display": {
+          "periods": [
+            {
+              "amount": "72836.064",
+              "periodId": "Y1"
+            },
+            {
+              "amount": "423580.32",
+              "periodId": "Y2"
+            },
+            {
+              "amount": "1248315.36",
+              "periodId": "Y3"
+            }
+          ],
+          "currency": "USD",
+          "userInput": false,
+          "cumulative": "1744731.744",
+          "exchangeRate": null,
+          "exchangeRateAsOf": null
+        },
+        "periods": [
+          {
+            "label": "1년차",
+            "amount": "72836.064",
+            "periodId": "Y1"
+          },
+          {
+            "label": "2년차",
+            "amount": "423580.32",
+            "periodId": "Y2"
+          },
+          {
+            "label": "3년차",
+            "amount": "1248315.36",
+            "periodId": "Y3"
+          }
+        ],
+        "cumulative": "1744731.744",
+        "resultHash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+        "engineVersion": "1.3.0",
+        "calculationKey": "run-4eba08f4b9039d80",
+        "catalogReleaseId": "2026-06-workbook",
+        "calculationCurrency": "USD"
+      },
+      "previousBaselineId": "2ab47429-1969-4730-9a9a-9e33b0b31a92",
+      "approvedBy": {
+        "id": "00000000-0000-4000-8000-000000000101",
+        "displayName": "관리자",
+        "isDeleted": false
+      },
+      "approvedAt": "2026-11-01T00:00:00.000Z",
+      "approvalReason": "독립 합성 원래 계획 예산 검토",
+      "supersededBy": null,
+      "supersededAt": null,
+      "withdrawnBy": null,
+      "withdrawnAt": null,
+      "withdrawalReason": null
+    },
+    "history": [
+      {
+        "id": "440bc638-72da-4c79-8d09-3b5d94f0ea96",
+        "status": "approved",
+        "scenario": {
+          "id": "c13ce505-e878-4183-a360-1fc259b01deb",
+          "name": "공개 고정 기준의 합성 작업량"
+        },
+        "revision": {
+          "id": "90dae507-331c-4dca-a549-fa4141204018",
+          "number": 1
+        },
+        "run": {
+          "id": "2ec9e09a-1bdd-4970-aff2-f16d3dfeb573",
+          "calculationKey": "run-4eba08f4b9039d80"
+        },
+        "snapshot": {
+          "display": {
+            "periods": [
+              {
+                "amount": "72836.064",
+                "periodId": "Y1"
+              },
+              {
+                "amount": "423580.32",
+                "periodId": "Y2"
+              },
+              {
+                "amount": "1248315.36",
+                "periodId": "Y3"
+              }
+            ],
+            "currency": "USD",
+            "userInput": false,
+            "cumulative": "1744731.744",
+            "exchangeRate": null,
+            "exchangeRateAsOf": null
+          },
+          "periods": [
+            {
+              "label": "1년차",
+              "amount": "72836.064",
+              "periodId": "Y1"
+            },
+            {
+              "label": "2년차",
+              "amount": "423580.32",
+              "periodId": "Y2"
+            },
+            {
+              "label": "3년차",
+              "amount": "1248315.36",
+              "periodId": "Y3"
+            }
+          ],
+          "cumulative": "1744731.744",
+          "resultHash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+          "engineVersion": "1.3.0",
+          "calculationKey": "run-4eba08f4b9039d80",
+          "catalogReleaseId": "2026-06-workbook",
+          "calculationCurrency": "USD"
+        },
+        "previousBaselineId": "2ab47429-1969-4730-9a9a-9e33b0b31a92",
+        "approvedBy": {
+          "id": "00000000-0000-4000-8000-000000000101",
+          "displayName": "관리자",
+          "isDeleted": false
+        },
+        "approvedAt": "2026-11-01T00:00:00.000Z",
+        "approvalReason": "독립 합성 원래 계획 예산 검토",
+        "supersededBy": null,
+        "supersededAt": null,
+        "withdrawnBy": null,
+        "withdrawnAt": null,
+        "withdrawalReason": null
+      },
+      {
+        "id": "2ab47429-1969-4730-9a9a-9e33b0b31a92",
+        "status": "superseded",
+        "scenario": {
+          "id": "c13ce505-e878-4183-a360-1fc259b01deb",
+          "name": "공개 고정 기준의 합성 작업량"
+        },
+        "revision": {
+          "id": "90dae507-331c-4dca-a549-fa4141204018",
+          "number": 1
+        },
+        "run": {
+          "id": "2ec9e09a-1bdd-4970-aff2-f16d3dfeb573",
+          "calculationKey": "run-4eba08f4b9039d80"
+        },
+        "snapshot": {
+          "display": {
+            "periods": [
+              {
+                "amount": "72836.064",
+                "periodId": "Y1"
+              },
+              {
+                "amount": "423580.32",
+                "periodId": "Y2"
+              },
+              {
+                "amount": "1248315.36",
+                "periodId": "Y3"
+              }
+            ],
+            "currency": "USD",
+            "userInput": false,
+            "cumulative": "1744731.744",
+            "exchangeRate": null,
+            "exchangeRateAsOf": null
+          },
+          "periods": [
+            {
+              "label": "1년차",
+              "amount": "72836.064",
+              "periodId": "Y1"
+            },
+            {
+              "label": "2년차",
+              "amount": "423580.32",
+              "periodId": "Y2"
+            },
+            {
+              "label": "3년차",
+              "amount": "1248315.36",
+              "periodId": "Y3"
+            }
+          ],
+          "cumulative": "1744731.744",
+          "resultHash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+          "engineVersion": "1.3.0",
+          "calculationKey": "run-4eba08f4b9039d80",
+          "catalogReleaseId": "2026-06-workbook",
+          "calculationCurrency": "USD"
+        },
+        "previousBaselineId": null,
+        "approvedBy": {
+          "id": "00000000-0000-4000-8000-000000000101",
+          "displayName": "관리자",
+          "isDeleted": false
+        },
+        "approvedAt": "2026-11-01T00:00:00.000Z",
+        "approvalReason": "합성 mapping read fixture의 독립 원래 계획 기준선",
+        "supersededBy": "440bc638-72da-4c79-8d09-3b5d94f0ea96",
+        "supersededAt": "2026-11-01T00:00:00.000Z",
+        "withdrawnBy": null,
+        "withdrawnAt": null,
+        "withdrawalReason": null
+      }
+    ]
+  },
+  "staleStatus": 409,
+  "cancelNoWrite": true,
+  "doubleClickOneWrite": true
+}

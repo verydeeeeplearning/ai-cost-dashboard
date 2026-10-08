@@ -1,0 +1,16 @@
+{
+  "command": [
+    "pnpm.cmd",
+    "exec",
+    "vitest",
+    "run",
+    "test/integration/http/enterprise-next-route-entry.test.ts",
+    "test/integration/http/enterprise/portfolio-state-read.test.ts",
+    "--maxWorkers=1",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=output\\enterprise-ui-v6v7\\portfolio-state-followup\\common-read-route-entry-r1\\results.json"
+  ],
+  "exitCode": 0,
+  "scope": "actual Next route.ts exports/composition via WebRequest; no live Next HTTP; real PGlite + synthetic actor; parent-owned unchanged tests"
+}

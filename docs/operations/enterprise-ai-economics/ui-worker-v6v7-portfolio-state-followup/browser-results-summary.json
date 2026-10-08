@@ -1,0 +1,36 @@
+{
+  "runs": {
+    "full-r1": {
+      "startTime": "2026-10-08T13:42:15.124Z",
+      "duration": 250967.688,
+      "expected": 30,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "state-red-r2": {
+      "startTime": "2026-10-08T14:03:01.882Z",
+      "duration": 53791.207,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "full-r3": {
+      "startTime": "2026-10-08T14:13:43.823Z",
+      "duration": 208377.955,
+      "expected": 31,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "finalStatus": "PASS31/FAIL0/SKIPPED0/FLAKY0",
+  "fullR1Failure": "Obsolete pending GET-contract expectation asserted current authorization absent; server GET now correctly returns original approval. Original trace/error/screenshot preserved. Replace only this obsolete check with stronger current-read/immutable-old-approval/stale-control/access tests.",
+  "stateRedR2Failure": "Fixture constraints:[]; test attempted absent budget-constraint label. Preserve fail; use available portfolio name revision field without removing original immutable-approval/stale-evaluation assertions.",
+  "testCountBeforeAndAfter": 31,
+  "actualRuntime": "Chromium1243/Playwright1.63; Node22.20/pnpm10.29.2; synthetic actor, own migrated PGlite; APIs dispatched to production factories before Next API handlers",
+  "viewports": 55,
+  "nativeChrome200PercentScreens": 11,
+  "nextHttpCompilerApi": "UNRUN"
+}

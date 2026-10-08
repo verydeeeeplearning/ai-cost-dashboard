@@ -1,0 +1,24 @@
+[
+  {
+    "name": "typecheck",
+    "command": [
+      "pnpm.cmd",
+      "typecheck"
+    ],
+    "exitCode": 2
+  },
+  {
+    "name": "lint-own",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "eslint",
+      "--max-warnings=0",
+      "src/app/enterprise/server/server-investment-workflows-panel.tsx",
+      "src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts"
+    ],
+    "exitCode": 0
+  }
+]

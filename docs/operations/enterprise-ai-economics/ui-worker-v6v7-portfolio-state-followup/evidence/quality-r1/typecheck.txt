@@ -1,0 +1,8 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7
+> tsc --noEmit
+
+src/app/enterprise/server/server-investment-workflows-panel.tsx(721,17): error TS2322: Type '{ caption: string; headers: string[]; rows: string[][]; emptyMessage: string; }' is not assignable to type 'IntrinsicAttributes & { readonly label: string; readonly headings: readonly string[]; readonly children: ReactNode; }'.
+  Property 'caption' does not exist on type 'IntrinsicAttributes & { readonly label: string; readonly headings: readonly string[]; readonly children: ReactNode; }'.
+ ELIFECYCLE  Command failed with exit code 2.
+

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "pnpm.cmd",
+    "exec",
+    "vitest",
+    "run",
+    "test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts",
+    "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts",
+    "test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts",
+    "--maxWorkers=1",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=output\\enterprise-ui-v6v7\\portfolio-state-followup\\unit-green\\results.json"
+  ],
+  "exitCode": 0
+}

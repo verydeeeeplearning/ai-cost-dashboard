@@ -1,0 +1,872 @@
+{
+  "oldRun": "795227be-67e8-41a9-bc55-ff13cb1a155e",
+  "newRun": "499282b1-5855-4d3a-a9c8-21b2879ec092",
+  "oldView": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "runId": "795227be-67e8-41a9-bc55-ff13cb1a155e",
+    "createdAt": "2026-11-01T00:00:00.000Z",
+    "fingerprint": "f6651eb26815efdd8fe8995ea4442cc76d46abeedf6c937683c4ffcb60cdec60",
+    "schemaVersion": 3,
+    "projectionPolicyVersion": "enterprise-tca-1",
+    "access": "available",
+    "restrictionCodes": [],
+    "document": {
+      "format": "ai-cost-dashboard/result",
+      "version": 3,
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+      "policyVersion": "tca-recognition/1",
+      "scenario": {
+        "schemaVersion": 7,
+        "releaseId": "synthetic-release",
+        "pricingCondition": "reserved_1_year",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "employees": "1000"
+          },
+          {
+            "periodId": "Y2",
+            "employees": "2000"
+          }
+        ],
+        "selection": {
+          "chat": "api-basic",
+          "agent": "api-flagship",
+          "analysis": "gpu-rental"
+        },
+        "baselineSelection": {
+          "chat": "api-basic",
+          "agent": "api-flagship",
+          "analysis": "api-balanced"
+        },
+        "workloadSetId": "synthetic-set",
+        "workloads": [
+          {
+            "workloadId": "chat",
+            "requiredTier": "basic",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.5",
+              "Y2": "0.5"
+            }
+          },
+          {
+            "workloadId": "analysis",
+            "requiredTier": "balanced",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.2",
+              "Y2": "0.2"
+            }
+          },
+          {
+            "workloadId": "agent",
+            "requiredTier": "flagship",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.1",
+              "Y2": "0.1"
+            }
+          }
+        ],
+        "tca": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "9c384b2f-d1a9-47a7-9b4c-8039b8fc9b1f",
+          "boundaryHash": "fc0b073440a078a6fbcbfc0babab7fe2e6f4794e8e4009de258679cb7c04a8f5",
+          "ledgerRevisionId": "5304ce1f-0675-4a32-9bdb-a59e399db9dc",
+          "ledgerHash": "234a5c1aa7ea83f8376c885c5d0b10cf4fff52d260b0d282c8409df9c71391de",
+          "policyVersion": "tca-recognition/1",
+          "outcomeDefinitionRevisionId": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_NOT_MEASURED"
+          }
+        }
+      },
+      "inputManifest": {
+        "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+        "scenarioHash": "8e252a115f6f25b72e32d3c64fe804e80a7acf66ab23f36332239344397e9aaf",
+        "boundaryRevisionId": "9c384b2f-d1a9-47a7-9b4c-8039b8fc9b1f",
+        "boundaryHash": "fc0b073440a078a6fbcbfc0babab7fe2e6f4794e8e4009de258679cb7c04a8f5",
+        "ledgerRevisionId": "5304ce1f-0675-4a32-9bdb-a59e399db9dc",
+        "ledgerHash": "234a5c1aa7ea83f8376c885c5d0b10cf4fff52d260b0d282c8409df9c71391de",
+        "costLineRevisions": [
+          {
+            "id": "65362879-4058-4e6b-9ee4-39fa6c56ac9a",
+            "hash": "bbda718808df580c0581ba00c936590f78eab0029d74639865f046df6d152521"
+          },
+          {
+            "id": "04b3f6d2-1034-4fda-8d79-d58548ace287",
+            "hash": "ce2cd8826b7bdae5fa3fde35fc927dd9f90eab9162da969c710ed95fe0694991"
+          }
+        ],
+        "evidenceBindings": [],
+        "outcomeDefinition": null,
+        "policyVersion": "tca-recognition/1"
+      },
+      "inputHash": "e2f52f4272eb172bc9cae1ab1a2c7737f150b53ca3f11be20cd59161ec61e0dd",
+      "resultHash": "8e906f749c35aaa16f4749b5adb52c674903368adfb53b7213ff914af4b7fe92",
+      "fingerprint": "f6651eb26815efdd8fe8995ea4442cc76d46abeedf6c937683c4ffcb60cdec60",
+      "result": {
+        "total": {
+          "status": "unknown",
+          "reasonCode": "AMOUNT_UNCONFIRMED",
+          "missingFields": [
+            "amount"
+          ],
+          "knownPartial": {
+            "amount": "54000000",
+            "currency": "KRW"
+          }
+        },
+        "recognitionBasis": "period_cost",
+        "rows": [
+          {
+            "lineRevisionId": "65362879-4058-4e6b-9ee4-39fa6c56ac9a",
+            "sourceLineKey": "personnel-5daf9d60-6afb-4dff-a5db-fcd3a10bfdd9",
+            "economicEventId": "835f844d-56cd-4d89-8d10-0594bddf59b0",
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "54000000",
+                "currency": "KRW"
+              }
+            },
+            "includedInTotal": true
+          },
+          {
+            "lineRevisionId": "04b3f6d2-1034-4fda-8d79-d58548ace287",
+            "sourceLineKey": "change_management-63ced44a-fa63-46a5-b08d-58abdc08ac78",
+            "economicEventId": "3f25694e-e98e-4d5d-b0f0-3621182418c5",
+            "cost": {
+              "status": "unknown",
+              "reasonCode": "AMOUNT_UNCONFIRMED",
+              "missingFields": [
+                "amount"
+              ]
+            },
+            "includedInTotal": true
+          }
+        ],
+        "completeness": {
+          "status": "partial",
+          "requiredCount": 0,
+          "resolvedCount": 0,
+          "missingFields": [
+            "amount"
+          ]
+        },
+        "syntheticDependency": true,
+        "evidenceLevels": [
+          "assumed"
+        ],
+        "excludedCategories": [],
+        "unallocated": {
+          "status": "unknown",
+          "reasonCode": "AMOUNT_UNCONFIRMED",
+          "missingFields": [
+            "amount"
+          ],
+          "knownPartial": {
+            "amount": "54000000",
+            "currency": "KRW"
+          }
+        },
+        "claimEligibility": {
+          "boundaryTotal": false,
+          "realizedSavings": false
+        },
+        "unitCost": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED",
+          "missingFields": [
+            "outcome"
+          ]
+        },
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED"
+        }
+      }
+    },
+    "sourceWarnings": []
+  },
+  "newView": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "runId": "499282b1-5855-4d3a-a9c8-21b2879ec092",
+    "createdAt": "2026-11-01T00:00:00.000Z",
+    "fingerprint": "de44bae6e482d9437d711fb52576f58741d8a0f9dd8cf12bbde56e49fb5b9881",
+    "schemaVersion": 3,
+    "projectionPolicyVersion": "enterprise-tca-1",
+    "access": "available",
+    "restrictionCodes": [],
+    "document": {
+      "format": "ai-cost-dashboard/result",
+      "version": 3,
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+      "policyVersion": "tca-recognition/1",
+      "scenario": {
+        "schemaVersion": 7,
+        "releaseId": "synthetic-release",
+        "pricingCondition": "reserved_1_year",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "employees": "1000"
+          },
+          {
+            "periodId": "Y2",
+            "employees": "2000"
+          }
+        ],
+        "selection": {
+          "chat": "api-basic",
+          "agent": "api-flagship",
+          "analysis": "gpu-rental"
+        },
+        "baselineSelection": {
+          "chat": "api-basic",
+          "agent": "api-flagship",
+          "analysis": "api-balanced"
+        },
+        "workloadSetId": "synthetic-set",
+        "workloads": [
+          {
+            "workloadId": "chat",
+            "requiredTier": "basic",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.5",
+              "Y2": "0.5"
+            }
+          },
+          {
+            "workloadId": "analysis",
+            "requiredTier": "balanced",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.2",
+              "Y2": "0.2"
+            }
+          },
+          {
+            "workloadId": "agent",
+            "requiredTier": "flagship",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.1",
+              "Y2": "0.1"
+            }
+          }
+        ],
+        "tca": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "fdae5f5b-5a9d-4342-9760-13ae046090d3",
+          "boundaryHash": "fd81a0abb3485301138d9d906c40c3e3fafc87625632ef21fb675164533c56c0",
+          "ledgerRevisionId": "c159a393-5605-46de-892d-ec928a70f4bb",
+          "ledgerHash": "a811e4bff3f687e69e6b55db2ee1798a09cdf2078c515f428f221a60b24b3924",
+          "policyVersion": "tca-recognition/1",
+          "outcomeDefinitionRevisionId": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_NOT_MEASURED"
+          }
+        }
+      },
+      "inputManifest": {
+        "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+        "scenarioHash": "472c4f48f3c9204bba9e13f06a5144f4e543d1b5d39844c2687a697807f9f924",
+        "boundaryRevisionId": "fdae5f5b-5a9d-4342-9760-13ae046090d3",
+        "boundaryHash": "fd81a0abb3485301138d9d906c40c3e3fafc87625632ef21fb675164533c56c0",
+        "ledgerRevisionId": "c159a393-5605-46de-892d-ec928a70f4bb",
+        "ledgerHash": "a811e4bff3f687e69e6b55db2ee1798a09cdf2078c515f428f221a60b24b3924",
+        "costLineRevisions": [
+          {
+            "id": "293d33e2-8f18-4d0c-99d7-c23f29df4d80",
+            "hash": "795daeeabb6d76177ed3c2be24d1099c037fdd9b89b14cd855f139832745897c"
+          },
+          {
+            "id": "7639be63-ff59-4e15-88f5-e67c312b7e9e",
+            "hash": "11a50f104f75e98607f00c7de4e84f1a1052794d552389d6e3a709ad5f65968f"
+          }
+        ],
+        "evidenceBindings": [],
+        "outcomeDefinition": null,
+        "policyVersion": "tca-recognition/1"
+      },
+      "inputHash": "32db098735e81ddb6008cbf9fc58e54c9201460a6847edb19759a2f12f2fdf34",
+      "resultHash": "787b64b99159fdadeded8babf161e2e6b9a24af2262c5663d257e93498248c14",
+      "fingerprint": "de44bae6e482d9437d711fb52576f58741d8a0f9dd8cf12bbde56e49fb5b9881",
+      "result": {
+        "total": {
+          "status": "unknown",
+          "reasonCode": "CASH_DATE_UNCONFIRMED",
+          "missingFields": [
+            "personnel-5daf9d60-6afb-4dff-a5db-fcd3a10bfdd9",
+            "change_management-63ced44a-fa63-46a5-b08d-58abdc08ac78"
+          ]
+        },
+        "recognitionBasis": "nominal_cash",
+        "rows": [
+          {
+            "lineRevisionId": "293d33e2-8f18-4d0c-99d7-c23f29df4d80",
+            "sourceLineKey": "personnel-5daf9d60-6afb-4dff-a5db-fcd3a10bfdd9",
+            "economicEventId": "835f844d-56cd-4d89-8d10-0594bddf59b0",
+            "cost": {
+              "status": "unknown",
+              "reasonCode": "CASH_DATE_UNCONFIRMED",
+              "missingFields": [
+                "personnel-5daf9d60-6afb-4dff-a5db-fcd3a10bfdd9"
+              ]
+            },
+            "includedInTotal": true
+          },
+          {
+            "lineRevisionId": "7639be63-ff59-4e15-88f5-e67c312b7e9e",
+            "sourceLineKey": "change_management-63ced44a-fa63-46a5-b08d-58abdc08ac78",
+            "economicEventId": "3f25694e-e98e-4d5d-b0f0-3621182418c5",
+            "cost": {
+              "status": "unknown",
+              "reasonCode": "CASH_DATE_UNCONFIRMED",
+              "missingFields": [
+                "change_management-63ced44a-fa63-46a5-b08d-58abdc08ac78"
+              ]
+            },
+            "includedInTotal": true
+          }
+        ],
+        "completeness": {
+          "status": "partial",
+          "requiredCount": 0,
+          "resolvedCount": 0,
+          "missingFields": [
+            "personnel-5daf9d60-6afb-4dff-a5db-fcd3a10bfdd9",
+            "change_management-63ced44a-fa63-46a5-b08d-58abdc08ac78"
+          ]
+        },
+        "syntheticDependency": true,
+        "evidenceLevels": [
+          "assumed"
+        ],
+        "excludedCategories": [],
+        "unallocated": {
+          "status": "unknown",
+          "reasonCode": "CASH_DATE_UNCONFIRMED",
+          "missingFields": [
+            "personnel-5daf9d60-6afb-4dff-a5db-fcd3a10bfdd9",
+            "change_management-63ced44a-fa63-46a5-b08d-58abdc08ac78"
+          ]
+        },
+        "claimEligibility": {
+          "boundaryTotal": false,
+          "realizedSavings": false
+        },
+        "unitCost": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED",
+          "missingFields": [
+            "outcome"
+          ]
+        },
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED"
+        }
+      }
+    },
+    "sourceWarnings": []
+  },
+  "oldLedger": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "ledgerId": "85665399-74d3-4e92-a2a4-36ad716c5ed1",
+    "generation": 1,
+    "revision": {
+      "id": "5304ce1f-0675-4a32-9bdb-a59e399db9dc",
+      "entityId": "85665399-74d3-4e92-a2a4-36ad716c5ed1",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "234a5c1aa7ea83f8376c885c5d0b10cf4fff52d260b0d282c8409df9c71391de",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "boundaryRevisionId": "9c384b2f-d1a9-47a7-9b4c-8039b8fc9b1f",
+      "lines": [
+        {
+          "id": "65362879-4058-4e6b-9ee4-39fa6c56ac9a",
+          "entityId": "65262557-2e26-4d1b-a8ab-679bcfd149a2",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "bbda718808df580c0581ba00c936590f78eab0029d74639865f046df6d152521",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "9c384b2f-d1a9-47a7-9b4c-8039b8fc9b1f",
+          "economicEventId": "835f844d-56cd-4d89-8d10-0594bddf59b0",
+          "sourceLineKey": "personnel-5daf9d60-6afb-4dff-a5db-fcd3a10bfdd9",
+          "categoryId": "personnel",
+          "legacyComponent": "personnel",
+          "tags": [],
+          "origin": "manual_assumption",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "54000000",
+              "currency": "KRW"
+            }
+          },
+          "fx": null,
+          "quantity": {
+            "value": "6",
+            "unit": "month"
+          },
+          "rate": {
+            "amount": "9000000",
+            "currency": "KRW"
+          },
+          "rateUnitQuantity": "1",
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2027-04-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "finance",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "인력 비용 · 합성 사용자 가정"
+          ]
+        },
+        {
+          "id": "04b3f6d2-1034-4fda-8d79-d58548ace287",
+          "entityId": "64df970e-ab37-4982-85f8-52af1f7c3c32",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "ce2cd8826b7bdae5fa3fde35fc927dd9f90eab9162da969c710ed95fe0694991",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "9c384b2f-d1a9-47a7-9b4c-8039b8fc9b1f",
+          "economicEventId": "3f25694e-e98e-4d5d-b0f0-3621182418c5",
+          "sourceLineKey": "change_management-63ced44a-fa63-46a5-b08d-58abdc08ac78",
+          "categoryId": "change_management",
+          "legacyComponent": "personnel",
+          "tags": [],
+          "origin": "manual_assumption",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "unknown",
+            "reasonCode": "AMOUNT_UNCONFIRMED",
+            "missingFields": [
+              "amount"
+            ]
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "finance",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "교육비 비용 · 합성 사용자 가정"
+          ]
+        }
+      ]
+    },
+    "boundary": {
+      "id": "9c384b2f-d1a9-47a7-9b4c-8039b8fc9b1f",
+      "entityId": "b9ace13a-285e-41a0-98e3-d9d2a36c65d6",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "fc0b073440a078a6fbcbfc0babab7fe2e6f4794e8e4009de258679cb7c04a8f5",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "target": {
+        "type": "service",
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "serviceRevisionId": "9836405c-e6d1-4957-9e72-52d27870cf60"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2027-04-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "reportingCurrency": "KRW",
+      "recognitionBasis": "period_cost",
+      "taxonomyVersion": "tca-taxonomy/1",
+      "taxPolicy": "exclude",
+      "fxPolicyRevisionId": null,
+      "allocationPolicyRevisionId": null,
+      "categoryScope": [
+        {
+          "categoryId": "model_api",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "ai_seats",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "compute",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "facility_energy",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "data_search",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "platform",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "personnel",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "security_controls",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "model_development",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "change_management",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "maintenance_support",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        }
+      ],
+      "expectedInputs": []
+    }
+  },
+  "newLedger": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "ledgerId": "85665399-74d3-4e92-a2a4-36ad716c5ed1",
+    "generation": 2,
+    "revision": {
+      "id": "c159a393-5605-46de-892d-ec928a70f4bb",
+      "entityId": "85665399-74d3-4e92-a2a4-36ad716c5ed1",
+      "revisionNo": 2,
+      "parentRevisionId": "5304ce1f-0675-4a32-9bdb-a59e399db9dc",
+      "schemaVersion": 1,
+      "payloadHash": "a811e4bff3f687e69e6b55db2ee1798a09cdf2078c515f428f221a60b24b3924",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "boundaryRevisionId": "fdae5f5b-5a9d-4342-9760-13ae046090d3",
+      "lines": [
+        {
+          "id": "293d33e2-8f18-4d0c-99d7-c23f29df4d80",
+          "entityId": "65262557-2e26-4d1b-a8ab-679bcfd149a2",
+          "revisionNo": 2,
+          "parentRevisionId": "65362879-4058-4e6b-9ee4-39fa6c56ac9a",
+          "schemaVersion": 1,
+          "payloadHash": "795daeeabb6d76177ed3c2be24d1099c037fdd9b89b14cd855f139832745897c",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "fdae5f5b-5a9d-4342-9760-13ae046090d3",
+          "economicEventId": "835f844d-56cd-4d89-8d10-0594bddf59b0",
+          "sourceLineKey": "personnel-5daf9d60-6afb-4dff-a5db-fcd3a10bfdd9",
+          "categoryId": "personnel",
+          "legacyComponent": "personnel",
+          "tags": [],
+          "origin": "manual_assumption",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "54000000",
+              "currency": "KRW"
+            }
+          },
+          "fx": null,
+          "quantity": {
+            "value": "6",
+            "unit": "month"
+          },
+          "rate": {
+            "amount": "9000000",
+            "currency": "KRW"
+          },
+          "rateUnitQuantity": "1",
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2027-04-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "finance",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "인력 비용 · 합성 사용자 가정"
+          ]
+        },
+        {
+          "id": "7639be63-ff59-4e15-88f5-e67c312b7e9e",
+          "entityId": "64df970e-ab37-4982-85f8-52af1f7c3c32",
+          "revisionNo": 2,
+          "parentRevisionId": "04b3f6d2-1034-4fda-8d79-d58548ace287",
+          "schemaVersion": 1,
+          "payloadHash": "11a50f104f75e98607f00c7de4e84f1a1052794d552389d6e3a709ad5f65968f",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "fdae5f5b-5a9d-4342-9760-13ae046090d3",
+          "economicEventId": "3f25694e-e98e-4d5d-b0f0-3621182418c5",
+          "sourceLineKey": "change_management-63ced44a-fa63-46a5-b08d-58abdc08ac78",
+          "categoryId": "change_management",
+          "legacyComponent": "personnel",
+          "tags": [],
+          "origin": "manual_assumption",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "unknown",
+            "reasonCode": "AMOUNT_UNCONFIRMED",
+            "missingFields": [
+              "amount"
+            ]
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "finance",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "교육비 비용 · 합성 사용자 가정"
+          ]
+        }
+      ]
+    },
+    "boundary": {
+      "id": "fdae5f5b-5a9d-4342-9760-13ae046090d3",
+      "entityId": "b9ace13a-285e-41a0-98e3-d9d2a36c65d6",
+      "revisionNo": 2,
+      "parentRevisionId": "9c384b2f-d1a9-47a7-9b4c-8039b8fc9b1f",
+      "schemaVersion": 1,
+      "payloadHash": "fd81a0abb3485301138d9d906c40c3e3fafc87625632ef21fb675164533c56c0",
+      "createdAt": "2026-11-01T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "target": {
+        "type": "service",
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "serviceRevisionId": "9836405c-e6d1-4957-9e72-52d27870cf60"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2027-04-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "reportingCurrency": "KRW",
+      "recognitionBasis": "nominal_cash",
+      "taxonomyVersion": "tca-taxonomy/1",
+      "taxPolicy": "exclude",
+      "fxPolicyRevisionId": null,
+      "allocationPolicyRevisionId": null,
+      "categoryScope": [
+        {
+          "categoryId": "model_api",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "ai_seats",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "compute",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "facility_energy",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "data_search",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "platform",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "personnel",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "security_controls",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "model_development",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "change_management",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "maintenance_support",
+          "status": "not_applicable",
+          "reason": "이 합성 검토 범위에서 적용 불가를 명시적으로 확인",
+          "ownerRole": "finance"
+        }
+      ],
+      "expectedInputs": []
+    }
+  },
+  "beforeCounts": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 4,
+    "imports": 6,
+    "datasets": 6,
+    "economic": 2,
+    "revenue_imports": 3,
+    "revenue_datasets": 3,
+    "baselines": 2,
+    "audit": 116,
+    "completed_keys": 92
+  },
+  "missingCashDate": "unknown retained",
+  "csv": "\"runId\",\"fingerprint\",\"projectionPolicyVersion\",\"projection\",\"dataMode\",\"syntheticDependency\",\"recognitionBasis\",\"lineRevisionId\",\"status\",\"amount\",\"currency\",\"reasonCode\"\n\"499282b1-5855-4d3a-a9c8-21b2879ec092\",\"de44bae6e482d9437d711fb52576f58741d8a0f9dd8cf12bbde56e49fb5b9881\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"nominal_cash\",\"293d33e2-8f18-4d0c-99d7-c23f29df4d80\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\n\"499282b1-5855-4d3a-a9c8-21b2879ec092\",\"de44bae6e482d9437d711fb52576f58741d8a0f9dd8cf12bbde56e49fb5b9881\",\"enterprise-tca-1-full\",\"full\",\"demo\",\"true\",\"nominal_cash\",\"7639be63-ff59-4e15-88f5-e67c312b7e9e\",\"unknown\",\"\",\"\",\"CASH_DATE_UNCONFIRMED\"\n",
+  "basisColumnPresent": true,
+  "fixedResultAndCsvFingerprintSame": true
+}

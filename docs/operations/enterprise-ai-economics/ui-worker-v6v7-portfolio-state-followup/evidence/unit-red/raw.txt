@@ -1,0 +1,55 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7
+
+ ❯ |node| test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts (3 tests | 3 failed) 7ms
+   ❯ 기존 portfolio-state GET 소비 (3)
+     × 현재 승인 또는 null을 기존 authorizations GET에서 그대로 읽는다 4ms
+     × 현재 link·과거 superseded·고정 mapping projection과 지급 별도 summary를 바꾸지 않는다 1ms
+     × 현재 권리 거부를 승인 POST나 로컬 금액으로 대체하지 않는다 0ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  22:26:52
+   Duration  249ms (transform 63%, import 24%, tests 7%, worker 5%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/portfolio-state-followup/unit-red/results.json
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts > 기존 portfolio-state GET 소비 > 현재 승인 또는 null을 기존 authorizations GET에서 그대로 읽는다
+TypeError: empty.client.currentAuthorization is not a function
+ ❯ test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts:21:31
+     19|       fixed = create(head),
+     20|       signal = new AbortController().signal
+     21|     expect(await empty.client.currentAuthorization(scope, portfolioId,…
+       |                               ^
+     22|     expect(await fixed.client.currentAuthorization(scope, portfolioId,…
+     23|     expect(fixed.fetcher.mock.calls[0]).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts > 기존 portfolio-state GET 소비 > 현재 link·과거 superseded·고정 mapping projection과 지급 별도 summary를 바꾸지 않는다
+TypeError: client.budgetLinks is not a function
+ ❯ test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts:43:25
+     41|     },
+     42|       { client, fetcher } = create(state)
+     43|     expect(await client.budgetLinks(scope, portfolioId)).toEqual(state)
+       |                         ^
+     44|     expect(fetcher.mock.calls[0]?.[0]).toBe(`/api/organizations/${scop…
+     45|     expect(fetcher.mock.calls[0]?.[1]).toMatchObject({ method: 'GET' })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts > 기존 portfolio-state GET 소비 > 현재 권리 거부를 승인 POST나 로컬 금액으로 대체하지 않는다
+TypeError: client.budgetLinks is not a function
+ ❯ test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts:50:25
+     48|   it('현재 권리 거부를 승인 POST나 로컬 금액으로 대체하지 않는다', async () => {
+     49|     const { client, fetcher } = create({ error: { code: 'EVIDENCE_ACCE…
+     50|     await expect(client.budgetLinks(scope, portfolioId)).rejects.toThr…
+       |                         ^
+     51|     expect(fetcher).toHaveBeenCalledTimes(1)
+     52|     expect(fetcher.mock.calls[0]?.[1]).toMatchObject({ method: 'GET' })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

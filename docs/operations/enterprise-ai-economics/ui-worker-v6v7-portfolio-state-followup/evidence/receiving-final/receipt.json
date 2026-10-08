@@ -1,0 +1,555 @@
+{
+  "checkpoint": "ddbd48ddd41d9ed704928b517e9b42772d67308a",
+  "localReceivingCommit": "abcad5a55fcfdd6fa3c8c4eb189df2e1a7acebb9",
+  "parentShouldNotCherryPickReceivingCommit": true,
+  "commonPaths": [
+    {
+      "path": "drizzle/0041_tca_support_charges.sql",
+      "beforeSha256": null,
+      "checkpointSha256": "1719b428e582d6565ce63d5965924bccc05ba9438bfc8e1660324f7abda3348b",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "drizzle/meta/0041_snapshot.json",
+      "beforeSha256": null,
+      "checkpointSha256": "7838492c9e78bb4300935b579fb09ada2bdab7d36cdbfc301a34bf827f7898b1",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "beforeSha256": "9332b0b4365d8aaa20cc970b1608202647269ecec167d869ac36a395795a86f6",
+      "checkpointSha256": "a7f775830417d067c545fc3ea3e043df2d5a98875a759463be34077a1044dc41",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts",
+      "beforeSha256": "3d3b4cf28883584c2261085100c8765694b5bf966517242e691e1481bb26ab66",
+      "checkpointSha256": "7c844697d396d041601b23609b19b67a11a0d81290111d41534a588be269df5f",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts",
+      "beforeSha256": "247842f3e62b8dd92e760416fc22f312cf0bfb499294dfb6fccc9683e0cfbc5a",
+      "checkpointSha256": "71973bdc0d0682f0ef3e093213831b08c19137f6af578a15c20d469d14dfc578",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/support-charges/[calculationId]/route.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "8aad5b2417e8ce08daee5ca07a9bda7e98cc78e9590bb964000bbdbb7a69145f",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/support-charges/preview/route.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "48b233fb6e846df537956267cd3645effa28eb6dbf69cd7843f672a03fdb09b5",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/support-charges/route.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "39ac5e918c3daf130569f1d18df14d14b94cab65d4518afae4b452191af4bcb6",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/support-policies/[policyId]/revisions/route.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "cbd82bd0700460355bb7815d95ad76cf3014ef8470c516bd05ce324a2bbff7d6",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/support-policies/[policyId]/route.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "9d0c4523624d1abc6c2104bc79a94ac667f6cab1dd5e0689e2d8e803230627cc",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/support-policies/route.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "e655a7d49abe21fa4bfd5578cc985cc2a752817092439abe7a0532d7030979ad",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/tca-ledger-revisions/[revisionId]/route.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "0fef80a489d42214304fca7ed5db5c7a4e7febbb917efd703c9b91bc99efbc58",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/app/enterprise/server-workspace-client.tsx",
+      "beforeSha256": "11fbf70c3d90c93954b75fe22ce98b0b5afc3e36397b24640912953998fad44e",
+      "checkpointSha256": "020d1caeff0660e711309f62b12e7e16029920486518909414dd0463414e3e16",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/enterprise/decision-target-access.ts",
+      "beforeSha256": "dd5cb6f5fd7abda0681f8ae3d38ac3a8497248eb6d5c0cc96c8925b187d244e1",
+      "checkpointSha256": "96ab09a74b223454bd2907d47d53b95bbf48759e0927c4be811e4a9b6ce2ac15",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/enterprise/dtos/billing-scope-comparison.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "2908a8ded5b5b800f482476403fbfd9d7f17be55dd34ef2ab009d416ba41be6c",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/enterprise/dtos/decisions.ts",
+      "beforeSha256": "e1c1e8aee4b506bc0da64fcb1a07172835a57bb2b4c073f208267907de8252d9",
+      "checkpointSha256": "59f99d142eb4d59da72ee548aa86445cf5cbc594492611325edd91342a3b68c1",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/enterprise/evidence-reference-access.ts",
+      "beforeSha256": "959135b6e8e5e72d666e39e49454205f611d0a73e4d2f3dfe61a504c1206898d",
+      "checkpointSha256": "6a938f34ec6e557dac8dc3b686f1b3ffa8f35c3f4b8d3539b5938716066f0ea6",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/enterprise/ports/billing-scope-reader.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "be06ff280c2355e97e33b3c6981f4455faab05e010c4143b52dd7bd9b882623c",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "beforeSha256": "20f873454971a71bcde682045dbbc731a97f45572f2f13f9ce58c4eeb6bfd1e8",
+      "checkpointSha256": "dfd0757fc1745de06adca1d26da873361869277eb9cc5867b6eca2c018ba9077",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/enterprise/use-cases/compare-billing-scope.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "32c32efe750c205b0957ba850922774b198bc06b2176aae489a7656b92bf1612",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decisions.ts",
+      "beforeSha256": "f48b36061cc4a9ad3838988f8a674e9b3909bc0917a7724cc20e2bc9315b2370",
+      "checkpointSha256": "ab0666f7d071056fd982dfda4483aa2f0fbc025d47dd75b6a85bc628ed616efa",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/enterprise/use-cases/investments.ts",
+      "beforeSha256": "ea5a345b6a8a2e27e6ebbad2acb044de6b1f9a3274270926382f2d5eaf1b9b0d",
+      "checkpointSha256": "c5737abfaab6262f1e1d2303c4cef8fc383e527921addc0b4c92a192d7d38e17",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/platform/ports/billing-confirmation-signals.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "1641672053197bd3ab433cc08b824a5085664a3a018ec73046b14ef9f136c367",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/platform/ports/unit-of-work.ts",
+      "beforeSha256": "1b467cd5b25917a9e88f9bca50fd1885f1861479f6c7c88e9d2404f42014b890",
+      "checkpointSha256": "fbe658a7bf386cd1f2b422175c488bdb68fc176fbb52043a5d617c15387d4b6f",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/platform/use-cases/billing/confirm-billing-import.ts",
+      "beforeSha256": "d2a8fda0eabd03ba9576d1dd996b16a2609f98ee808497a70dec8e39a0130dc4",
+      "checkpointSha256": "fab74f8265533b4aac41442128bedead222a8aa74dd660118ea620dedc62cef1",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/documents.ts",
+      "beforeSha256": "ded2ed6544445015501df3183f55a43c11e8fb52716d2986a16edcee136416a0",
+      "checkpointSha256": "01eb3301c1c28b4115a79d61133a1b6176dad7069036f2f92686aec692764b32",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/engine-artifact.json",
+      "beforeSha256": "931c225efa4c307a93dc67ad5eec3fd068351005a79bc9c8112a1867f5309eea",
+      "checkpointSha256": "4ab98e6473fa9443faeab5eb3e08f2df4d1b63f0ff48c59ba348174b064f513a",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/engine-artifact.ts",
+      "beforeSha256": "f7b78f0999e2a69606190581800a78bed74ec93ebac3652dc7fff9dac88d99b6",
+      "checkpointSha256": "358de9f3427a31cbdf6424a9df1a62d6eb415247e1df5cafefb16f03ef491760",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/evaluate-tca.ts",
+      "beforeSha256": "c6e7299247fd9f4cd5b03bb0257b62a90d1565e9181145423c835257a0481c39",
+      "checkpointSha256": "3b6b0071f8e2e34936b75b3566e759f951537ddad2ab2cfa31ed3a0a7a435567",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/evaluations.ts",
+      "beforeSha256": "639e811808bddf1e803f2e372424a2892fec43bdb39b6ff5b3efc30eb022331d",
+      "checkpointSha256": "415e4c6131f8f441ce7e8e10ce7e5b11fd9664b3db382f68899d1ac305095280",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/evidence-manifest.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "27f904e5a4a80f4193a1a37647f50887ea681249bedc54b2696dd5d9d888102f",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/fixed-support-charges.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "4fa9f88cf7de225ad443eb71cd8d1b5eafcda0027b67e26f80808644413f3dec",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/ledger-commands.ts",
+      "beforeSha256": "87b37194d96100fd7859243b08b28ae8f0472d7ea7883a82992f3249545434f2",
+      "checkpointSha256": "ac8c7c8a1fe88cca6d565636abb49dfc560325b2e30e81540cccc283d7704c4d",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/ledger-read-access.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "6fcef89dcd132f39f84d489cdaf7f1d5eeace1a84b4eb8c8d0b1369b9b46825d",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.json",
+      "beforeSha256": "3f2404b2ba737ee1c28fa930a007536d242712cbd0f8e7d4f849f15e41fb13d4",
+      "checkpointSha256": "ffbf493e18379d4aeb70c561ec1cc2de03664533b187ebc0fc7a9019e49d2066",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.ts",
+      "beforeSha256": "100a56ee3701f74a86d5444baa81a4dd48a829da100fbd2c560b40953bb0a2b1",
+      "checkpointSha256": "ae9a8c95a76c45fbf985de1623b6c3812a44e37ed0298a1a505ddcb8e0c9f382",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/ports/support-charge-repository.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "415851fdf0f095a5ce3c76b92216a07babd7277710ee0e657a0f395dfd7b964f",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/project-support-charge.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "b8e2e0ddc1353f7f07378e6caa173ce4346a15edf3eb7f3551a5fe56618bba2a",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/support-charge-access.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "c65d23c7a87866dcbc4fcfa774d9ce0fdef6181e3ab00f82e6692faf788f7da3",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/application/tca/support-charge-commands.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "0c95e04b737a3b16f6f6c477295567f5c3c07e2087f2398906665a9780d49609",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/domain/enterprise/billing-scope-comparison.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "796feb677691c5efb2f1edcc9ecc3dd01ddc341de328c23d42efe5921beca678",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/domain/enterprise/decision-evaluation.ts",
+      "beforeSha256": "611d5f0eaa563df57311c1a279fa6d701cce9d607ba049c81611525d4b53c007",
+      "checkpointSha256": "b7294b0eeccd49055a7da4542bbc33fbf19bb6d1984fe0f058757340c530a2c6",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/domain/enterprise/decision-readiness.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "cefaee108e635b0232d53d7d1329fc8326eb3797434276e6c98d8453e890e7de",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/domain/goodput/tail-latency.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "1150b03754a6be3f1a43dfa26c45826282f4010c402fc1650e8a7594894765fe",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "beforeSha256": "9ad0b5dd1fd618dc8f57bdfb3b7f8e496286bd81496cf46d205757c98824941c",
+      "checkpointSha256": "504d2481747a61a6c37599a8869ef019651c7af139076d1a178c9076bd98b932",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/domain/platform/benchmarks/benchmark-group.ts",
+      "beforeSha256": "d7dc86292d1661605b197297d5a624e42a6c45b31e2bd9396e2eb46fe09b1256",
+      "checkpointSha256": "ef7cb2640fc6be0838848496209cf5f6d49f33c418ba5ffec99a26795771891c",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/domain/tca/charge-units.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "ee896be87e6662275c5295dbb129be175298b522804c979830004a817f36b41b",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/domain/tca/support-charge-revision.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "7c42358689b80e3b1ba799b2540d2655147f68189cf49eb20972134c0cea7045",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/domain/tca/support-charge.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "de6a059fa2f20a00c66b75a7c62da86219c525b8369ab19ddf82bdf1c341d992",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/backup.ts",
+      "beforeSha256": "1341e8ee59b2037e6af70dd0904d5b0e61952f9d9a5b688a74be6b91a9ee0625",
+      "checkpointSha256": "a483975070411d156835614f51dfb9e508f3959a876376d27360a5989e2e3acc",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-observation-unit-of-work.ts",
+      "beforeSha256": "9cf97f6bbe585b0989fca7599471c0020bef5ba335387171c85560dd92f3043c",
+      "checkpointSha256": "7b5273e1b8f225c3779960d88853c956a3abceefdf4a78357068d19290b54fc2",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-review-export-unit-of-work.ts",
+      "beforeSha256": "7f29b129a0b9e9c3d6a3f7f9cc9199a10ae816d5728e4bebdc451271f078f6ad",
+      "checkpointSha256": "c9efe70965e83b991e57ebd2197cd429190d072dd5e27530c526a3ca7116b29a",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "beforeSha256": "4447551812091282ae86cb158abfac9386fd324f919e0d2c7304499234bf07a7",
+      "checkpointSha256": "0f010ab87c63ef4b7ad0b1b790fbf97a3e34904b883650fe7add92384670e170",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-scope-reader.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "836c6d29afc3b75c31cfc2c0d9f984b6608941661cc80d3c0e2768a9d3924009",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+      "beforeSha256": "6e24dcaad26aa7a856bf65895be49f17bc8c43a5747a894e1ce5ed3daff5bcfa",
+      "checkpointSha256": "fa2241dd45e5c78b187f8d5a3570742eda01d842fff34c27ccc28160223ffd32",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "beforeSha256": "c110ed3486d7de4ec0fdfa21d29739dd28405fd0a33302e11ca5bde1ee88b11d",
+      "checkpointSha256": "619dc88d55b66bc4438e85e6f3ad55245225c6875a464fa1350265a28dc0be7e",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/repositories/legacy-plan-projection-repository.ts",
+      "beforeSha256": "b1e6ae4829b0e07fa1665501429638eeebbbc5a962a7455da087b3c57af7f03f",
+      "checkpointSha256": "920f5656ab5453970008bff8b4993c19487be2978f04d5019d8abeb3693131b7",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/repositories/support-charge-repository.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "52c40f1d01dfb228911fad73487dd64ee51fe76a8b1dd7ea7f969981f3a067bb",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+      "beforeSha256": "79ac12ad11ee530779ed43e3f25356e1aae7679a1c0f26d509072db360f644f1",
+      "checkpointSha256": "947fe693baeb4ba19e44410e6ae3181cbcca299a7a96ccf48b120d4e23587f1c",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-ledger-repository.ts",
+      "beforeSha256": "b1340ba464d5146cac148a3ab73d41b453dee9819780758d581bce05e21d19cf",
+      "checkpointSha256": "0dddb664b74e39cbcdcbcdc7a8fecb6413c8b1b02ba9038432d3dc73efc7efeb",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-ledger-store.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "cddbb8150c0a7ab1e9932092610c114f74bcccc29a03d0b77ebbc2216d31ede8",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "beforeSha256": "9734a4ed203c1a7a6c722c84b354e58bd8ce413cce6b46b3d23778491dc5f878",
+      "checkpointSha256": "f1793f41499fe7847fdae3306231502f69225570fa461284bd357139e92867c0",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/schema/tca-support-charges.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "936d7fa1a144a325baf40bd0db1f508cf4dd78fa5a8a08135c8ab71573da22b1",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/unit-of-work.ts",
+      "beforeSha256": "0a04994d880a455306e259a9e058719260f379ca86931355c079c7d71b5ae397",
+      "checkpointSha256": "618039f6c74a1b92dd57e979f9c8aad858d69d417e4423ddd8f163f4e23a4c56",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "beforeSha256": "a7051837da28cf7b481ab33eab303c238f340868638111b81b6b2fc060eb95fb",
+      "checkpointSha256": "6f0c551b5df2f5f18850a2e7ed5f40422155d2af9f5fedab2ad185030a1e1a99",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+      "beforeSha256": "20cf8b24667a38a142c69af9d5c90040c3761d1e8a31d4ab3c735dee86fa1c4e",
+      "checkpointSha256": "d14695ca23c7cf96404dac177a6492a939a57130fe70a10e01ae9d3b4139cf42",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-support-charges-api.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "98c451bb5341f7f23545121d2cd1b062bbf689b3ef700ffdf1bc21a17f0eeaa4",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-tca-ledgers-api.ts",
+      "beforeSha256": "02cca50c19a3977e2c7d0145bc7662e33dca5e8a9df37e438dd13d7ea06666d3",
+      "checkpointSha256": "c0a4d98cb11fb2946927303aba4f9b3072dcbf904a7a85fb26ae746c83d63e26",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/ingestion/inferencex/benchmark-rows.ts",
+      "beforeSha256": "9fd327f210dfe913995d4688b9f8855e9122997defabb2119efe75c4c1a60753",
+      "checkpointSha256": "c103e4c09b05892948c139414ff1eb9037012016a83f5832788e1934d28067b6",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/ingestion/inferencex/inferencex-schema.ts",
+      "beforeSha256": "82af714dfd67c9613ae12aac51bad2c5dc6247dc1de77f12aee81c50a846f7df",
+      "checkpointSha256": "f990db358be63c0aa0c0eeeadd0e1291792d4ba8f1a2273e1fe02da02eee7181",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/persistence/support-charge-policy-schema.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "7708827003a53658c009b8ac025c99ccba97b9e45b5c0f53164c73fc4df74d2d",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/persistence/support-charge-revision-schema.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "385d4166bf054305fbb10576e9d95eb591a792dcc7c6c726005b65161ea68311",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-result-schema.ts",
+      "beforeSha256": "160d29f6b2642b77489bda7e1f5b7b04df9f5a95d31d9c42d22924a6e64e150f",
+      "checkpointSha256": "80c52efb10172ede7278a124d06b469f870475bb2e13890361d5449407316734",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-92e21d.d.mts",
+      "beforeSha256": null,
+      "checkpointSha256": "71415307cc4571c5d302bfe00e4df189989df0f2852dfaff1f63dfdb73cb8a0c",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-92e21d.json",
+      "beforeSha256": null,
+      "checkpointSha256": "51185982967634afd926abd7523f3474ae86b53082c47ba5cefc07e58b9a1ef2",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-92e21d.mjs",
+      "beforeSha256": null,
+      "checkpointSha256": "91de9043d6ba4cf144df34bc21391a748469a0c46a64c4b1c841e26a433e0795",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-aaa49a.d.mts",
+      "beforeSha256": null,
+      "checkpointSha256": "71415307cc4571c5d302bfe00e4df189989df0f2852dfaff1f63dfdb73cb8a0c",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-aaa49a.json",
+      "beforeSha256": null,
+      "checkpointSha256": "67f0a4917672a038903d54d40ddcd3c2eaddbd1df859d9230c75a83c35816d3c",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-aaa49a.mjs",
+      "beforeSha256": null,
+      "checkpointSha256": "7308893b0a63dd9a135085e8146245c882b1ea91796340a290dbc7af97edc9c7",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-953320.d.mts",
+      "beforeSha256": null,
+      "checkpointSha256": "b2547d8c7196e98f590880cf9a07fa74608c6a31ff1fc8d24941780e97a8ca6b",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-953320.json",
+      "beforeSha256": null,
+      "checkpointSha256": "9ded50572d3dfa00c2785f940b72ab4dd73a5463afe85b2d54afa9136586bf58",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-953320.mjs",
+      "beforeSha256": null,
+      "checkpointSha256": "c67966521b5010f8ff4630b21413d8307f34405554266118a52daef639598c8c",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-979377.d.mts",
+      "beforeSha256": null,
+      "checkpointSha256": "b2547d8c7196e98f590880cf9a07fa74608c6a31ff1fc8d24941780e97a8ca6b",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-979377.json",
+      "beforeSha256": null,
+      "checkpointSha256": "f42b17c29af3b775899f268d0e25177878ef3853a241abf5a8ee16bf2a117383",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-979377.mjs",
+      "beforeSha256": null,
+      "checkpointSha256": "60e81a203c5db8358f17d21ad3fdaf00b2c6b45f3fc2fe866d94444a929fd497",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/engine-artifact-registry.ts",
+      "beforeSha256": "ab81059b977f39c938685dc36cd902583388cea58fb9a19849bd421f834a8e68",
+      "checkpointSha256": "6f1083193d358d21ceac6659fee1ff5ae31d40fcda0ee704a98f89fc276ee2fe",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/infrastructure/tca/legacy-projection-artifact-registry.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "6f8ee6b79d3e5969c1f4a3a7d89b8cf7e049bd7e1dde1e9a26128a411d1adef7",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "beforeSha256": "0f05945cfb9729bba8c4530c87fa7b5407ba0d4505894f90e9e2152d95b9f7b9",
+      "checkpointSha256": "71128b0d808c95c76246cd4249812970659bd7ac9c05c89991f72387b4f72ba2",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "test/integration/http/enterprise-next-route-entry.test.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "7c30fb9d2d95823e1fac367c7db5057494ca3baf4c4bd75c545f170f30799f02",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "test/integration/http/enterprise/portfolio-state-read.test.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "015119131c09dae19757805154db565889b8810a9b5996fc58a35034bb25d60a",
+      "exactCheckpointBytes": true
+    },
+    {
+      "path": "test/support/portfolio-state-read.ts",
+      "beforeSha256": null,
+      "checkpointSha256": "481569e8b7aca5d9984f41e2b78d06e3848147c58d5dd162f1e839ce46233d80",
+      "exactCheckpointBytes": true
+    }
+  ],
+  "ownUncommittedPatchPreserved": true,
+  "numberedMigration": "received immutable0041/journal; only fresh own fixture DB will migrate"
+}

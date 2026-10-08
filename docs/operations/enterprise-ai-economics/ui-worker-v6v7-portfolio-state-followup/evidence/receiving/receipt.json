@@ -1,0 +1,43 @@
+{
+  "localReceivingCommit": "24d37646b77db56f5ac97cb5894956aa5c605fbb",
+  "upstreamCheckpoint": "e810a4aea4c90bba5bacc1d6702ed3fa45f2728e",
+  "parentShouldNotCherryPickReceivingCommit": true,
+  "paths": [
+    {
+      "path": "src/application/enterprise/ports/portfolio-budget-link-repository.ts",
+      "oldSha256": "2b211c60fb1dac66a0f31f9826906da62b4594078aae84168565c5db70cebb0e",
+      "incomingSha256": "9d14e73edf2389502c6ed112cf56f181b4c3622f7bc8cf03af6434fcfca03a84",
+      "checkpoint": "e810a4aea4c90bba5bacc1d6702ed3fa45f2728e",
+      "exactIncomingBytes": true
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-budget-link-repository.ts",
+      "oldSha256": "3e05557e553df7b82c2aded494f76741b1366ef5b45735dee7078b38c6b3d706",
+      "incomingSha256": "2b5c64380203c16294b364d19bd67220bcdb8f15f3fb68e5f3c565e511595a46",
+      "checkpoint": "e810a4aea4c90bba5bacc1d6702ed3fa45f2728e",
+      "exactIncomingBytes": true
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-portfolio-budget-state.ts",
+      "oldSha256": null,
+      "incomingSha256": "0103dd8a8a3a44396f293ce5d9e0b37ebb5ccc4f4aa95bf4e276ada6223ad251",
+      "checkpoint": "e810a4aea4c90bba5bacc1d6702ed3fa45f2728e",
+      "exactIncomingBytes": true
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-investment-state-api.ts",
+      "oldSha256": null,
+      "incomingSha256": "9b7c57603f557f23114bd8d117a057e7416126c465eed4e9316b89b4c5eeaba8",
+      "checkpoint": "e810a4aea4c90bba5bacc1d6702ed3fa45f2728e",
+      "exactIncomingBytes": true
+    },
+    {
+      "path": "src/application/enterprise/evidence-reference-access.ts",
+      "oldSha256": null,
+      "incomingSha256": "959135b6e8e5e72d666e39e49454205f611d0a73e4d2f3dfe61a504c1206898d",
+      "checkpoint": "e810a4aea4c90bba5bacc1d6702ed3fa45f2728e",
+      "exactIncomingBytes": true
+    }
+  ],
+  "excluded": "root/composition/Next wrappers/UoW/SQL/auth untouched"
+}
