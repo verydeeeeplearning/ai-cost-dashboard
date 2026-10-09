@@ -1,0 +1,40 @@
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 23ms
+UI_NEXT_WEBPACK true nodejs
+UI_NEXT_WEBPACK true edge
+UI_NEXT_WEBPACK false undefined
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/71373cfb-4c43-4105-b639-037cc2ce11c4/next/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/71373cfb-4c43-4105-b639-037cc2ce11c4/next/dev/types/**/*.ts'
+
+UI_NEXT_CONFIG_INJECTED
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3192
+○ Compiling /enterprise/synthetic-server/screens/[screenId] ...
+ GET /enterprise/synthetic-server/screens/actuals 200 in 9.1s (next.js: 8.6s, application-code: 499ms)
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+○ Compiling /api/organizations/[organizationId]/enterprise/billing-demo-fixtures ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo 200 in 7.6s (next.js: 6.7s, proxy.ts: 291ms, application-code: 638ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports 201 in 3.2s (next.js: 2.5s, proxy.ts: 17ms, application-code: 638ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports"}
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+○ Compiling /api/billing/imports/[importId] ...
+ GET /api/billing/imports/7f0babd4-0e25-4f9b-a5ba-fd5acce27d4f 200 in 5.7s (next.js: 5.0s, proxy.ts: 8ms, application-code: 661ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/billing/imports/7f0babd4-0e25-4f9b-a5ba-fd5acce27d4f"}
+ POST /api/billing/imports/7f0babd4-0e25-4f9b-a5ba-fd5acce27d4f/confirm 200 in 3.0s (next.js: 2.5s, proxy.ts: 8ms, application-code: 515ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/billing/imports/7f0babd4-0e25-4f9b-a5ba-fd5acce27d4f/confirm"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/34d24ff1-3a49-4182-a55c-4a1f5d45bacb?dataMode=demo 200 in 4.3s (next.js: 3.5s, proxy.ts: 9ms, application-code: 756ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/34d24ff1-3a49-4182-a55c-4a1f5d45bacb?dataMode=demo"}
+○ Compiling /api/organizations/[organizationId]/enterprise/billing-scope-mappings ...
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings 500 in 6.2s (next.js: 5.4s, proxy.ts: 13ms, application-code: 791ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings"}
+ GET /enterprise/synthetic-server/screens/resources 200 in 691ms (next.js: 182ms, application-code: 509ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools 201 in 4.1s (next.js: 3.5s, proxy.ts: 12ms, application-code: 583ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99 200 in 3.4s (next.js: 2.9s, proxy.ts: 10ms, application-code: 446ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99"}

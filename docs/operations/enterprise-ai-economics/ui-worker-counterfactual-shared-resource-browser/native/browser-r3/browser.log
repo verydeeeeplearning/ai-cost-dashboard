@@ -1,0 +1,84 @@
+
+Running 2 tests using 1 worker
+
+(node:2260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\enterprise-ui-v6v7\counter-shared-native.spec.ts:31:5 › actuals: 실제 Next 고정 반사실 선택·CAS·정정·재방문·현재process 차단 (1.2m)
+(node:53932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 test\e2e\enterprise-ui-v6v7\counter-shared-native.spec.ts:165:5 › resources: 실제 Next 3M 공유 원천→.6/.3 배부→native TC·CSV·정정·모바일 (1.2m)
+
+
+  1) test\e2e\enterprise-ui-v6v7\counter-shared-native.spec.ts:31:5 › actuals: 실제 Next 고정 반사실 선택·CAS·정정·재방문·현재process 차단 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+    @@ -1,7 +1,7 @@
+      Object {
+    -   "generation": 1,
+    +   "generation": 2,
+        "mappingId": "198cf79e-75cb-47e5-a935-bd5df81cffbb",
+        "revision": Object {
+          "admissions": Array [
+            Object {
+              "id": "29da55a9-6163-4040-a623-ae9f160fc0c1",
+
+      118 |       `billing-scope-mappings/${mappingId}?dataMode=demo&revisionId=${revisionId}`,
+      119 |     ),
+    > 120 |   ).toEqual(original)
+          |     ^
+      121 |   await panel.getByRole('button', { name: '선택 범위 청구 비교 새 조회', exact: true }).click()
+      122 |   await expect(panel.getByTestId('billing-comparison')).toContainText('미산정')
+      123 |   await panel.getByLabel('범위 단계 고정 TC 실행 ID', { exact: true }).fill(seed.wrongRunId)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\counter-shared-native.spec.ts:120:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\counterfactual-shared-resource\browser-connection\browser-r3\browser\counter-shared-native-actu-99bd4--선택·CAS·정정·재방문·현재process-차단\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\counterfactual-shared-resource\browser-connection\browser-r3\browser\counter-shared-native-actu-99bd4--선택·CAS·정정·재방문·현재process-차단\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\counterfactual-shared-resource\browser-connection\browser-r3\browser\counter-shared-native-actu-99bd4--선택·CAS·정정·재방문·현재process-차단\trace.zip
+    Usage:
+
+        npx playwright show-trace output\enterprise-ui-v6v7\counterfactual-shared-resource\browser-connection\browser-r3\browser\counter-shared-native-actu-99bd4--선택·CAS·정정·재방문·현재process-차단\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) test\e2e\enterprise-ui-v6v7\counter-shared-native.spec.ts:165:5 › resources: 실제 Next 3M 공유 원천→.6/.3 배부→native TC·CSV·정정·모바일 
+
+    TimeoutError: page.waitForEvent: Timeout 30000ms exceeded while waiting for event "download"
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+      234 |   const tcId = await ref(page, prefix + ':tc'),
+      235 |     tc = await get<TcaEvaluationView>(request, `tca-evaluations/${tcId}?dataMode=demo`)
+    > 236 |   const downloaded = page.waitForEvent('download')
+          |                           ^
+      237 |   await native.getByRole('button', { name: '공유 고정 TC 서버 CSV 받기', exact: true }).click()
+      238 |   const download = await downloaded,
+      239 |     path = await download.path()
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\counter-shared-native.spec.ts:236:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\counterfactual-shared-resource\browser-connection\browser-r3\browser\counter-shared-native-reso-516a0-6-3-배부→native-TC·CSV·정정·모바일\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\counterfactual-shared-resource\browser-connection\browser-r3\browser\counter-shared-native-reso-516a0-6-3-배부→native-TC·CSV·정정·모바일\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\counterfactual-shared-resource\browser-connection\browser-r3\browser\counter-shared-native-reso-516a0-6-3-배부→native-TC·CSV·정정·모바일\trace.zip
+    Usage:
+
+        npx playwright show-trace output\enterprise-ui-v6v7\counterfactual-shared-resource\browser-connection\browser-r3\browser\counter-shared-native-reso-516a0-6-3-배부→native-TC·CSV·정정·모바일\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    test\e2e\enterprise-ui-v6v7\counter-shared-native.spec.ts:31:5 › actuals: 실제 Next 고정 반사실 선택·CAS·정정·재방문·현재process 차단 
+    test\e2e\enterprise-ui-v6v7\counter-shared-native.spec.ts:165:5 › resources: 실제 Next 3M 공유 원천→.6/.3 배부→native TC·CSV·정정·모바일 

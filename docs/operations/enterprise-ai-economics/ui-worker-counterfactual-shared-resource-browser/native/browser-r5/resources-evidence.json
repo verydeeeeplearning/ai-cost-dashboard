@@ -1,0 +1,2131 @@
+{
+  "boundary": {
+    "boundaryRevisionId": "15495081-e136-43e9-b36d-3283c8f92378",
+    "boundaryHash": "fc1beebe6eccf80b0ec161d4b5eada08e58b1ea56af1d4695ecbdf945ee2eec0",
+    "allocationRevisionId": "5a214092-1ad5-4cf9-a098-e783bfcb690e",
+    "sourceMode": "synthetic",
+    "scope": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    }
+  },
+  "original": {
+    "revision": {
+      "id": "49977cef-1475-4514-acee-445249ca61f5",
+      "entityId": "c8c5fd25-7bda-49c7-b82e-be42bf199eb9",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "4f08f4f897f19f4fc8d1f34b797d524817b0749dd304f86f820d5480a2ab873d",
+      "createdAt": "2026-10-09T06:19:44.479Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "boundaryRevisionId": "15495081-e136-43e9-b36d-3283c8f92378",
+      "lines": [
+        {
+          "id": "9b867630-6620-491a-a025-8b6cdc293ab9",
+          "entityId": "fe11ae92-a3d5-48ab-82d2-3a2b437ff3f9",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "42722e78561c2fa60c0193007a5f9eea08b970a68a4e3b8de1d95ef2ef355883",
+          "createdAt": "2026-10-09T06:19:44.479Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "15495081-e136-43e9-b36d-3283c8f92378",
+          "economicEventId": "85c9c5d0-e197-44d3-aa75-c95f0e352b60",
+          "sourceLineKey": "shared:5a214092-1ad5-4cf9-a098-e783bfcb690e:34a9cf90-7b74-4460-851c-49a69615e420",
+          "categoryId": "compute",
+          "legacyComponent": "compute",
+          "tags": [
+            "shared-resource-allocation/v1:5a214092-1ad5-4cf9-a098-e783bfcb690e:ccb57476-0202-4359-a892-495bd2e02d49:e5a0113e-9112-49eb-ac13-837d742f50f2:34a9cf90-7b74-4460-851c-49a69615e420",
+            "shared-resource-chain/v1:7d7a836ce274e0983d81eede59dc08ee901f437d68b226e70c8db8accb8b2be4:9d5ed97193879773664fff17b9baae3381f643236a3294a2865b93133977177a:cf129533f0b1ee3e27b8a30b35c7fa0dc7c0eeb6a553746f70e4a4e3899c117b"
+          ],
+          "origin": "manual_assumption",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "1800000",
+              "currency": "KRW"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "shared_pool",
+            "resourceId": "bc6eb6f2-5690-4354-bf95-c8cf68ad58b8",
+            "resourceRevisionId": "ccb57476-0202-4359-a892-495bd2e02d49"
+          },
+          "ownerRole": "synthetic-fixture",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "고정 공유 원천의 업무별 배부액이다. 원금과 미배분은 별도 대사로 보존하며 절감·실현 성과를 주장하지 않는다."
+          ]
+        }
+      ]
+    },
+    "boundary": {
+      "id": "15495081-e136-43e9-b36d-3283c8f92378",
+      "entityId": "93ba65a4-e2a7-4704-ba6f-b2294d8110f5",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "fc1beebe6eccf80b0ec161d4b5eada08e58b1ea56af1d4695ecbdf945ee2eec0",
+      "createdAt": "2026-10-09T06:19:35.830Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "target": {
+        "type": "service",
+        "serviceId": "050070e9-c572-4f8c-b5e4-2cb9568c7bc6",
+        "serviceRevisionId": "34a9cf90-7b74-4460-851c-49a69615e420"
+      },
+      "period": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "reportingCurrency": "KRW",
+      "recognitionBasis": "period_cost",
+      "taxonomyVersion": "tca-taxonomy/1",
+      "taxPolicy": "exclude",
+      "fxPolicyRevisionId": null,
+      "allocationPolicyRevisionId": "5a214092-1ad5-4cf9-a098-e783bfcb690e",
+      "categoryScope": [
+        {
+          "categoryId": "model_api",
+          "status": "not_applicable",
+          "reason": "공유 GPU 원천 비용만 선택한 합성 경계",
+          "ownerRole": "synthetic-fixture"
+        },
+        {
+          "categoryId": "ai_seats",
+          "status": "not_applicable",
+          "reason": "공유 GPU 원천 비용만 선택한 합성 경계",
+          "ownerRole": "synthetic-fixture"
+        },
+        {
+          "categoryId": "compute",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "synthetic-fixture"
+        },
+        {
+          "categoryId": "facility_energy",
+          "status": "not_applicable",
+          "reason": "공유 GPU 원천 비용만 선택한 합성 경계",
+          "ownerRole": "synthetic-fixture"
+        },
+        {
+          "categoryId": "data_search",
+          "status": "not_applicable",
+          "reason": "공유 GPU 원천 비용만 선택한 합성 경계",
+          "ownerRole": "synthetic-fixture"
+        },
+        {
+          "categoryId": "platform",
+          "status": "not_applicable",
+          "reason": "공유 GPU 원천 비용만 선택한 합성 경계",
+          "ownerRole": "synthetic-fixture"
+        },
+        {
+          "categoryId": "personnel",
+          "status": "not_applicable",
+          "reason": "공유 GPU 원천 비용만 선택한 합성 경계",
+          "ownerRole": "synthetic-fixture"
+        },
+        {
+          "categoryId": "security_controls",
+          "status": "not_applicable",
+          "reason": "공유 GPU 원천 비용만 선택한 합성 경계",
+          "ownerRole": "synthetic-fixture"
+        },
+        {
+          "categoryId": "model_development",
+          "status": "not_applicable",
+          "reason": "공유 GPU 원천 비용만 선택한 합성 경계",
+          "ownerRole": "synthetic-fixture"
+        },
+        {
+          "categoryId": "change_management",
+          "status": "not_applicable",
+          "reason": "공유 GPU 원천 비용만 선택한 합성 경계",
+          "ownerRole": "synthetic-fixture"
+        },
+        {
+          "categoryId": "maintenance_support",
+          "status": "not_applicable",
+          "reason": "공유 GPU 원천 비용만 선택한 합성 경계",
+          "ownerRole": "synthetic-fixture"
+        }
+      ],
+      "expectedInputs": []
+    },
+    "allocation": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "currency": "KRW",
+      "period": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "poolId": "bc6eb6f2-5690-4354-bf95-c8cf68ad58b8",
+      "poolRevisionId": "ccb57476-0202-4359-a892-495bd2e02d49",
+      "poolHash": "9d5ed97193879773664fff17b9baae3381f643236a3294a2865b93133977177a",
+      "allocationRevisionId": "5a214092-1ad5-4cf9-a098-e783bfcb690e",
+      "allocationHash": "7d7a836ce274e0983d81eede59dc08ee901f437d68b226e70c8db8accb8b2be4",
+      "sourceCostLineId": "e5a0113e-9112-49eb-ac13-837d742f50f2",
+      "economicEventId": "85c9c5d0-e197-44d3-aa75-c95f0e352b60",
+      "recognitionBasis": "period_cost",
+      "original": {
+        "status": "calculated",
+        "value": {
+          "amount": "3000000",
+          "currency": "KRW"
+        }
+      },
+      "allocations": [
+        {
+          "serviceId": "050070e9-c572-4f8c-b5e4-2cb9568c7bc6",
+          "serviceRevisionId": "34a9cf90-7b74-4460-851c-49a69615e420",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "1800000",
+              "currency": "KRW"
+            }
+          }
+        },
+        {
+          "serviceId": "dd722009-f2ea-435a-916b-e1fbd31c1d12",
+          "serviceRevisionId": "fd2aa675-c5cb-44dc-bdae-99cd447f5cb9",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "900000",
+              "currency": "KRW"
+            }
+          }
+        }
+      ],
+      "unallocated": {
+        "status": "calculated",
+        "value": {
+          "amount": "300000",
+          "currency": "KRW"
+        }
+      },
+      "capacityStatus": "unknown",
+      "technicalSloValidated": false,
+      "realizedSavings": false
+    },
+    "total": {
+      "total": {
+        "status": "calculated",
+        "value": {
+          "amount": "1800000",
+          "currency": "KRW"
+        }
+      },
+      "recognitionBasis": "period_cost",
+      "rows": [
+        {
+          "lineRevisionId": "9b867630-6620-491a-a025-8b6cdc293ab9",
+          "sourceLineKey": "shared:5a214092-1ad5-4cf9-a098-e783bfcb690e:34a9cf90-7b74-4460-851c-49a69615e420",
+          "economicEventId": "85c9c5d0-e197-44d3-aa75-c95f0e352b60",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "1800000",
+              "currency": "KRW"
+            }
+          },
+          "includedInTotal": true
+        }
+      ],
+      "completeness": {
+        "status": "complete",
+        "requiredCount": 0,
+        "resolvedCount": 0,
+        "missingFields": []
+      },
+      "syntheticDependency": true,
+      "evidenceLevels": [
+        "assumed"
+      ],
+      "excludedCategories": [],
+      "unallocated": {
+        "status": "not_applicable",
+        "reasonCode": "NO_COMPONENTS"
+      },
+      "claimEligibility": {
+        "boundaryTotal": true,
+        "realizedSavings": false
+      }
+    }
+  },
+  "tc": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "runId": "3f170748-6bfa-497d-ae58-48a11421dcc5",
+    "createdAt": "2026-10-09T06:19:56.290Z",
+    "fingerprint": "113c51070aafb03d67b0d2dfbfe3519bef71c2ef1a8b1c1c3bad52e96570f1eb",
+    "schemaVersion": 3,
+    "projectionPolicyVersion": "enterprise-tca-1",
+    "access": "available",
+    "restrictionCodes": [],
+    "document": {
+      "format": "ai-cost-dashboard/result",
+      "version": 3,
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "a9065b954d6d256d6a8f87edf749da0d70d6f1652f275ce8dc10c659c7050e9c",
+      "policyVersion": "tca-recognition/1",
+      "scenario": {
+        "schemaVersion": 7,
+        "releaseId": "synthetic-release",
+        "pricingCondition": "reserved_1_year",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "employees": "1000"
+          },
+          {
+            "periodId": "Y2",
+            "employees": "2000"
+          }
+        ],
+        "selection": {
+          "chat": "api-basic",
+          "agent": "api-flagship",
+          "analysis": "gpu-rental"
+        },
+        "baselineSelection": {
+          "chat": "api-basic",
+          "agent": "api-flagship",
+          "analysis": "api-balanced"
+        },
+        "workloadSetId": "synthetic-set",
+        "workloads": [
+          {
+            "workloadId": "chat",
+            "requiredTier": "basic",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.5",
+              "Y2": "0.5"
+            }
+          },
+          {
+            "workloadId": "analysis",
+            "requiredTier": "balanced",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.2",
+              "Y2": "0.2"
+            }
+          },
+          {
+            "workloadId": "agent",
+            "requiredTier": "flagship",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.1",
+              "Y2": "0.1"
+            }
+          }
+        ],
+        "tca": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "15495081-e136-43e9-b36d-3283c8f92378",
+          "boundaryHash": "fc1beebe6eccf80b0ec161d4b5eada08e58b1ea56af1d4695ecbdf945ee2eec0",
+          "ledgerRevisionId": "49977cef-1475-4514-acee-445249ca61f5",
+          "ledgerHash": "4f08f4f897f19f4fc8d1f34b797d524817b0749dd304f86f820d5480a2ab873d",
+          "policyVersion": "tca-recognition/1",
+          "outcomeDefinitionRevisionId": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_NOT_MEASURED"
+          }
+        }
+      },
+      "inputManifest": {
+        "engineArtifactHash": "a9065b954d6d256d6a8f87edf749da0d70d6f1652f275ce8dc10c659c7050e9c",
+        "scenarioHash": "13782f30c4aa0759f0ed4d0a19ca35eb9b32894390e096b7953dabf7d0e4ce09",
+        "boundaryRevisionId": "15495081-e136-43e9-b36d-3283c8f92378",
+        "boundaryHash": "fc1beebe6eccf80b0ec161d4b5eada08e58b1ea56af1d4695ecbdf945ee2eec0",
+        "ledgerRevisionId": "49977cef-1475-4514-acee-445249ca61f5",
+        "ledgerHash": "4f08f4f897f19f4fc8d1f34b797d524817b0749dd304f86f820d5480a2ab873d",
+        "costLineRevisions": [
+          {
+            "id": "9b867630-6620-491a-a025-8b6cdc293ab9",
+            "hash": "42722e78561c2fa60c0193007a5f9eea08b970a68a4e3b8de1d95ef2ef355883"
+          }
+        ],
+        "evidenceBindings": [],
+        "outcomeDefinition": null,
+        "policyVersion": "tca-recognition/1"
+      },
+      "inputHash": "f4d650ec829bb3dc70cc7dd1ab3989f6b65a85d2b3b7a01e0aced5de8e43282f",
+      "resultHash": "65afc0bf1d40a888d58f2fc383ca827c29e5f1b2b91b96048ebe00d78099f5d5",
+      "fingerprint": "113c51070aafb03d67b0d2dfbfe3519bef71c2ef1a8b1c1c3bad52e96570f1eb",
+      "result": {
+        "total": {
+          "status": "calculated",
+          "value": {
+            "amount": "1800000",
+            "currency": "KRW"
+          }
+        },
+        "recognitionBasis": "period_cost",
+        "rows": [
+          {
+            "lineRevisionId": "9b867630-6620-491a-a025-8b6cdc293ab9",
+            "sourceLineKey": "shared:5a214092-1ad5-4cf9-a098-e783bfcb690e:34a9cf90-7b74-4460-851c-49a69615e420",
+            "economicEventId": "85c9c5d0-e197-44d3-aa75-c95f0e352b60",
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "1800000",
+                "currency": "KRW"
+              }
+            },
+            "includedInTotal": true
+          }
+        ],
+        "completeness": {
+          "status": "complete",
+          "requiredCount": 0,
+          "resolvedCount": 0,
+          "missingFields": []
+        },
+        "syntheticDependency": true,
+        "evidenceLevels": [
+          "assumed"
+        ],
+        "excludedCategories": [],
+        "unallocated": {
+          "status": "not_applicable",
+          "reasonCode": "NO_COMPONENTS"
+        },
+        "claimEligibility": {
+          "boundaryTotal": true,
+          "realizedSavings": false
+        },
+        "unitCost": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED",
+          "missingFields": [
+            "outcome"
+          ]
+        },
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED"
+        }
+      }
+    },
+    "sourceWarnings": []
+  },
+  "csvHash": "711444a7599877fa6716ac626a030dc06bba785aa5bb683e3af80262cb03d8f7",
+  "csvFilename": "tca-3f170748-6bfa-497d-ae58-48a11421dcc5.csv",
+  "viewerRead": "available",
+  "processReplayStatus": 403,
+  "readDeniedStatus": 404,
+  "readDeniedBody": {
+    "code": "NOT_FOUND",
+    "message": "대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.",
+    "retryable": false,
+    "requestId": "76d23567-7e16-415e-999f-5e1e73bfa8ad"
+  },
+  "nativeWrites": [
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+      "key": "c3e175b6-2fbc-46bb-9b6e-74c056006483",
+      "body": {
+        "dataMode": "demo",
+        "allocationRevisionId": "5a214092-1ad5-4cf9-a098-e783bfcb690e",
+        "boundaryRevisionId": "15495081-e136-43e9-b36d-3283c8f92378",
+        "previewFingerprint": "eaccb1b46c95148a7803efcdb386d52ce49675f5f59dde09ba94f86c1a032b23"
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+      "key": "55020bfd-f61a-4786-82c8-7778f063e792",
+      "body": {
+        "dataMode": "demo",
+        "allocationRevisionId": "f2aa0741-4537-45f8-8e85-070d8488d3fc",
+        "boundaryRevisionId": "c6103c54-0231-4ce4-a9e3-4cffd7ff00ab",
+        "previewFingerprint": "444b52976c3526e58cfdcb307334d5824211be92bc0679a1613f306b35000abb"
+      }
+    }
+  ],
+  "correctedBoundary": {
+    "boundaryRevisionId": "c6103c54-0231-4ce4-a9e3-4cffd7ff00ab",
+    "boundaryHash": "ffba84aa1514da4b008c73d746ffc6f24fb68ab8657a0d4c85288cc55cb45117",
+    "allocationRevisionId": "f2aa0741-4537-45f8-8e85-070d8488d3fc",
+    "sourceMode": "synthetic",
+    "scope": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    }
+  },
+  "before": {
+    "billing_native_ledgers": 0,
+    "billing_heads": 1,
+    "billing_imports": 1,
+    "billing_admissions": 1,
+    "billing_mapping_revisions": 2,
+    "review_signals": 0,
+    "customer_materials": 0,
+    "customer_evaluations": 0,
+    "customer_material_commands": 0,
+    "customer_reviews": 0,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 2,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 47,
+    "completed_keys": 9
+  },
+  "after": {
+    "counts": {
+      "billing_native_ledgers": 0,
+      "billing_heads": 1,
+      "billing_imports": 1,
+      "billing_admissions": 1,
+      "billing_mapping_revisions": 2,
+      "review_signals": 0,
+      "customer_materials": 0,
+      "customer_evaluations": 0,
+      "customer_material_commands": 0,
+      "customer_reviews": 0,
+      "receipts": 0,
+      "artifacts": 0,
+      "shares": 0,
+      "share_events": 0,
+      "tca": 4,
+      "imports": 0,
+      "datasets": 0,
+      "economic": 0,
+      "revenue_imports": 0,
+      "revenue_datasets": 0,
+      "baselines": 0,
+      "audit": 53,
+      "completed_keys": 14
+    },
+    "rendererCalls": 0,
+    "reviewTarget": {
+      "scope": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "kind": "portfolio",
+      "runId": "8ac0ce60-24cd-4232-b657-0cdf12fbb36d",
+      "expectedFingerprint": "55e2b157bab0bce974fca9a8a5701b901dd2b9336956e308018e83a451223483",
+      "returnPath": "/enterprise/synthetic-server/screens/reviews",
+      "returnPeriod": {
+        "start": "2026-10-01T00:00:00Z",
+        "end": "2027-01-01T00:00:00Z",
+        "timeZone": "UTC"
+      }
+    },
+    "journal": [
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 13552
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+        "query": "",
+        "status": 201,
+        "durationMs": 4230
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/97c06466-0130-4426-97db-8318350b0df8",
+        "method": "GET",
+        "path": "/api/billing/imports/97c06466-0130-4426-97db-8318350b0df8",
+        "query": "",
+        "status": 200,
+        "durationMs": 7635
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/97c06466-0130-4426-97db-8318350b0df8/confirm",
+        "method": "POST",
+        "path": "/api/billing/imports/97c06466-0130-4426-97db-8318350b0df8/confirm",
+        "query": "",
+        "status": 200,
+        "durationMs": 4137
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/851c1b10-1d5a-497c-abd0-031e3f7f0040?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/851c1b10-1d5a-497c-abd0-031e3f7f0040",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 5983
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings",
+        "query": "",
+        "status": 201,
+        "durationMs": 6311
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb?dataMode=demo&revisionId=45f37b6d-d39c-4c69-b7f4-72cede743c49",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb",
+        "query": "?dataMode=demo&revisionId=45f37b6d-d39c-4c69-b7f4-72cede743c49",
+        "status": 200,
+        "durationMs": 6072
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=45f37b6d-d39c-4c69-b7f4-72cede743c49&join=cost_only",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+        "query": "?dataMode=demo&mappingRevisionId=45f37b6d-d39c-4c69-b7f4-72cede743c49&join=cost_only",
+        "status": 200,
+        "durationMs": 6081
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 232
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/97c06466-0130-4426-97db-8318350b0df8",
+        "method": "GET",
+        "path": "/api/billing/imports/97c06466-0130-4426-97db-8318350b0df8",
+        "query": "",
+        "status": 200,
+        "durationMs": 595
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 600
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=45f37b6d-d39c-4c69-b7f4-72cede743c49&join=cost_only",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+        "query": "?dataMode=demo&mappingRevisionId=45f37b6d-d39c-4c69-b7f4-72cede743c49&join=cost_only",
+        "status": 200,
+        "durationMs": 1098
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 68
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/97c06466-0130-4426-97db-8318350b0df8",
+        "method": "GET",
+        "path": "/api/billing/imports/97c06466-0130-4426-97db-8318350b0df8",
+        "query": "",
+        "status": 200,
+        "durationMs": 69
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 434
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=45f37b6d-d39c-4c69-b7f4-72cede743c49&join=cost_only",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+        "query": "?dataMode=demo&mappingRevisionId=45f37b6d-d39c-4c69-b7f4-72cede743c49&join=cost_only",
+        "status": 200,
+        "durationMs": 1158
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+        "query": "",
+        "status": 201,
+        "durationMs": 564
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/97c06466-0130-4426-97db-8318350b0df8",
+        "method": "GET",
+        "path": "/api/billing/imports/97c06466-0130-4426-97db-8318350b0df8",
+        "query": "",
+        "status": 200,
+        "durationMs": 67
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/851c1b10-1d5a-497c-abd0-031e3f7f0040?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/851c1b10-1d5a-497c-abd0-031e3f7f0040",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 344
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb/revisions",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb/revisions",
+        "query": "",
+        "status": 201,
+        "durationMs": 5898
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb?dataMode=demo&revisionId=45f37b6d-d39c-4c69-b7f4-72cede743c49",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb",
+        "query": "?dataMode=demo&revisionId=45f37b6d-d39c-4c69-b7f4-72cede743c49",
+        "status": 200,
+        "durationMs": 762
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=d6f04a1d-1410-4bc9-9f8f-4abfb690e7ee&join=cost_only",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+        "query": "?dataMode=demo&mappingRevisionId=d6f04a1d-1410-4bc9-9f8f-4abfb690e7ee&join=cost_only",
+        "status": 200,
+        "durationMs": 1164
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/851c1b10-1d5a-497c-abd0-031e3f7f0040?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/851c1b10-1d5a-497c-abd0-031e3f7f0040",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 285
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/c737a290-fc75-45c0-b895-ddd14d06bb06?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/c737a290-fc75-45c0-b895-ddd14d06bb06",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 302
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb/revisions",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/1846891e-2ea6-400a-8161-0a91bb4ed7cb/revisions",
+        "query": "",
+        "status": 422,
+        "durationMs": 455
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools",
+        "query": "",
+        "status": 201,
+        "durationMs": 4674
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+        "query": "?dataMode=demo&limit=99",
+        "status": 200,
+        "durationMs": 4186
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocations",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocations",
+        "query": "",
+        "status": 201,
+        "durationMs": 3474
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/preview",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/preview",
+        "query": "",
+        "status": 200,
+        "durationMs": 4846
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+        "query": "",
+        "status": 201,
+        "durationMs": 3505
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 3726
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 107
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview",
+        "query": "",
+        "status": 200,
+        "durationMs": 3764
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+        "query": "",
+        "status": 201,
+        "durationMs": 3557
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 1560
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 145
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5/export",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5/export",
+        "query": "",
+        "status": 200,
+        "durationMs": 4364
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools/bc6eb6f2-5690-4354-bf95-c8cf68ad58b8?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools/bc6eb6f2-5690-4354-bf95-c8cf68ad58b8",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 6106
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+        "query": "?dataMode=demo&limit=99",
+        "status": 200,
+        "durationMs": 293
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocation-revisions/5a214092-1ad5-4cf9-a098-e783bfcb690e?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocation-revisions/5a214092-1ad5-4cf9-a098-e783bfcb690e",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 4243
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 393
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 510
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocations/2451072c-8788-4879-a95e-3a787e3af975/revisions",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocations/2451072c-8788-4879-a95e-3a787e3af975/revisions",
+        "query": "",
+        "status": 201,
+        "durationMs": 5225
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 301
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 429
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 2650
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools/bc6eb6f2-5690-4354-bf95-c8cf68ad58b8?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools/bc6eb6f2-5690-4354-bf95-c8cf68ad58b8",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 242
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+        "query": "?dataMode=demo&limit=99",
+        "status": 200,
+        "durationMs": 251
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocation-revisions/f2aa0741-4537-45f8-8e85-070d8488d3fc?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocation-revisions/f2aa0741-4537-45f8-8e85-070d8488d3fc",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 248
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 347
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 539
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/preview",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/preview",
+        "query": "",
+        "status": 200,
+        "durationMs": 361
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+        "query": "",
+        "status": 201,
+        "durationMs": 505
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/808d13ae-e0df-4bff-97f1-1ea7caa3a39b?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/808d13ae-e0df-4bff-97f1-1ea7caa3a39b",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 174
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview",
+        "query": "",
+        "status": 200,
+        "durationMs": 519
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+        "query": "",
+        "status": 201,
+        "durationMs": 606
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/113d733c-87df-4b76-ab07-3173000e2351?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/113d733c-87df-4b76-ab07-3173000e2351",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 248
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/49977cef-1475-4514-acee-445249ca61f5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 151
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/3f170748-6bfa-497d-ae58-48a11421dcc5",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 230
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/113d733c-87df-4b76-ab07-3173000e2351?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/113d733c-87df-4b76-ab07-3173000e2351",
+        "query": "?dataMode=demo",
+        "status": 200,
+        "durationMs": 251
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": "http://localhost:3192",
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+        "method": "POST",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+        "query": "",
+        "status": 403,
+        "durationMs": 115
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/113d733c-87df-4b76-ab07-3173000e2351?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/113d733c-87df-4b76-ab07-3173000e2351",
+        "query": "?dataMode=demo",
+        "status": 404,
+        "durationMs": 47
+      },
+      {
+        "transport": "actual-next-http-webpack",
+        "requestOrigin": null,
+        "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/113d733c-87df-4b76-ab07-3173000e2351?dataMode=demo",
+        "method": "GET",
+        "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/113d733c-87df-4b76-ab07-3173000e2351",
+        "query": "?dataMode=demo",
+        "status": 404,
+        "durationMs": 47
+      }
+    ],
+    "logs": [
+      "{\"requestId\":\"1343517e-2597-43cf-9942-5b3e075f235a\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/portfolios\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+      "{\"requestId\":\"4a1ab8ac-1279-48dc-bc48-a60ea696a613\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/portfolios/:portfolioId/previews\",\"status\":200,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+      "{\"requestId\":\"e84cce76-8058-4c31-8629-11ab61f7b998\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/portfolios/:portfolioId/evaluations\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+      "{\"requestId\":\"b7100fc6-9411-4ac4-a656-994cc0dbee21\",\"method\":\"POST\",\"route\":\"/api/projects\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+      "{\"requestId\":\"6e06f09c-1244-4f31-8632-83ff97e181da\",\"method\":\"POST\",\"route\":\"/api/projects/:projectId/scenarios\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}"
+    ],
+    "initialRunId": "c737a290-fc75-45c0-b895-ddd14d06bb06",
+    "bootstrap": {
+      "ledgerDraft": {
+        "boundary": {
+          "target": {
+            "type": "service",
+            "serviceId": "00000000-0000-4000-8000-000000001001",
+            "serviceRevisionId": "8878bba9-f554-4303-8a5b-2da7574fa736"
+          },
+          "period": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "reportingCurrency": "KRW",
+          "recognitionBasis": "period_cost",
+          "taxonomyVersion": "tca-taxonomy/1",
+          "taxPolicy": "exclude",
+          "fxPolicyRevisionId": null,
+          "allocationPolicyRevisionId": null,
+          "categoryScope": [
+            {
+              "categoryId": "model_api",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            },
+            {
+              "categoryId": "ai_seats",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            },
+            {
+              "categoryId": "compute",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            },
+            {
+              "categoryId": "facility_energy",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            },
+            {
+              "categoryId": "data_search",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            },
+            {
+              "categoryId": "platform",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            },
+            {
+              "categoryId": "personnel",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            },
+            {
+              "categoryId": "security_controls",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            },
+            {
+              "categoryId": "model_development",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            },
+            {
+              "categoryId": "change_management",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            },
+            {
+              "categoryId": "maintenance_support",
+              "status": "included",
+              "reason": null,
+              "ownerRole": "finance"
+            }
+          ],
+          "expectedInputs": [
+            {
+              "key": "manual-api-assumption",
+              "categoryId": "model_api",
+              "required": true
+            }
+          ]
+        },
+        "lines": [
+          {
+            "sourceLineKey": "manual-api-assumption",
+            "categoryId": "model_api",
+            "legacyComponent": "compute",
+            "tags": [],
+            "chargeType": "charge",
+            "originalAmount": {
+              "status": "calculated",
+              "value": {
+                "amount": "5000000",
+                "currency": "KRW"
+              }
+            },
+            "fx": null,
+            "quantity": null,
+            "rate": null,
+            "rateUnitQuantity": null,
+            "servicePeriod": {
+              "start": "2026-10-01T00:00:00.000Z",
+              "end": "2026-11-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "cashDate": null,
+            "recognitionPolicy": "as_reported",
+            "recurrence": "recurring",
+            "inclusion": "separate",
+            "scope": {
+              "kind": "unallocated"
+            },
+            "ownerRole": "finance",
+            "taxRecoverable": null,
+            "evidence": [],
+            "assumptions": [
+              "합성 문의 API 월간 비용 가정"
+            ],
+            "includedInLineKey": null
+          }
+        ]
+      },
+      "operatingService": {
+        "service": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "d9ad1a81-7754-4d57-9c6f-8bb018031ed1",
+          "currentRevisionId": "851ed485-4143-4c7b-b11f-ad0108549e67",
+          "generation": 1,
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "updatedAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "archivedAt": null
+        },
+        "revision": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "name": "월간 합성 문의 업무",
+          "purpose": "운영·수요·재투입 가정 검토",
+          "ownerRole": "operator",
+          "consumerScope": "합성 조직",
+          "organizationalUnitId": null,
+          "effectivePeriod": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "id": "851ed485-4143-4c7b-b11f-ad0108549e67",
+          "entityId": "d9ad1a81-7754-4d57-9c6f-8bb018031ed1",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "b281641c1b6d3a9521fe02a45f9ea7698bfab7cd37928c0c4c69ff6b78a37338",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "lifecycleState": "proposed",
+          "outcomeDefinitionRevisionIds": [],
+          "operatingModelRevisionId": null,
+          "requirementRevisionId": null
+        }
+      },
+      "operatingFields": {
+        "kind": "operating_model",
+        "name": "합성 문의 운영",
+        "serviceId": "d9ad1a81-7754-4d57-9c6f-8bb018031ed1",
+        "serviceRevisionId": "851ed485-4143-4c7b-b11f-ad0108549e67",
+        "model": {
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "populationId": "monthly-inquiries",
+          "steps": [
+            {
+              "id": "review",
+              "executionMode": "assist",
+              "predecessorStepIds": [],
+              "inputUnit": "item",
+              "outputUnit": "item",
+              "humanMinutesPerItem": "3",
+              "processingMinutesPerItem": "0",
+              "waitingMinutesPerItem": "0",
+              "roleId": "operator",
+              "branch": null,
+              "retryPolicyId": "retry"
+            }
+          ],
+          "retryPolicies": [
+            {
+              "id": "retry",
+              "maxAdditionalAttempts": 1,
+              "retryFraction": "0.1"
+            }
+          ],
+          "branchGroups": [],
+          "capacities": [
+            {
+              "id": "operator-capacity",
+              "capacitySourceId": "monthly-operator",
+              "roleId": "operator",
+              "availableMinutes": "160000"
+            }
+          ],
+          "assignments": [
+            {
+              "stepId": "review",
+              "capacityId": "operator-capacity",
+              "minutes": "60000"
+            }
+          ]
+        },
+        "assisted": {
+          "demand": {
+            "value": "20000",
+            "unit": "item",
+            "period": {
+              "start": "2026-09-01T00:00:00Z",
+              "end": "2026-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "populationId": "monthly-inquiries"
+          },
+          "baselineMinutesPerItem": "8",
+          "reviewMinutesPerItem": "3",
+          "acceptedAdjustmentMinutesPerItem": "3",
+          "fallbackMinutesPerItem": "8",
+          "acceptedFraction": "0.7",
+          "retryPolicy": {
+            "id": "retry",
+            "maxAdditionalAttempts": 1,
+            "retryFraction": "0.1"
+          },
+          "inputTokensPerCall": "3000",
+          "outputTokensPerCall": "500",
+          "operationsMinutes": "4800",
+          "appliedEffectRefs": []
+        },
+        "pricing": {
+          "inputPricePerMillion": {
+            "amount": "1",
+            "currency": "USD"
+          },
+          "outputPricePerMillion": {
+            "amount": "5",
+            "currency": "USD"
+          },
+          "humanPricePerMinute": {
+            "amount": "0.4",
+            "currency": "USD"
+          },
+          "additionalCost": {
+            "amount": "10",
+            "currency": "USD"
+          }
+        },
+        "laborDatasetRevisionId": null,
+        "evidenceRefs": []
+      },
+      "operatingPriceReference": {
+        "releaseId": "2026-06-workbook",
+        "asOf": "2026-06",
+        "sourceRef": "Infra TCO!D37:E37",
+        "verification": "unverified"
+      },
+      "definitionFields": {
+        "status": "complete",
+        "outcomeKind": "completion",
+        "outcomeUnit": "처리완료",
+        "unit": "item",
+        "period": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "populationId": "monthly-inquiries",
+        "deduplicationRule": "outcome_id",
+        "completionRule": "완료 상태의 고유 문의",
+        "qualityRule": null,
+        "sloRule": null,
+        "maxAttempts": 2,
+        "reworkDeadline": "2026-10-01T00:00:00Z",
+        "humanReviewPolicy": "완료 검수",
+        "failurePolicy": "실패 제외"
+      },
+      "projectId": "81d2ffe0-cb94-4bac-9948-3b5fcb27697a",
+      "scenarioRevisionId": "540c3d88-017e-4293-bb3f-715210a6e145",
+      "workloadSource": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "projectId": "81d2ffe0-cb94-4bac-9948-3b5fcb27697a",
+        "scenarioId": "79d95ec5-1cb9-417f-a33c-9bd725e7e675",
+        "scenarioRevisionId": "540c3d88-017e-4293-bb3f-715210a6e145",
+        "scenarioHeadRevisionId": "540c3d88-017e-4293-bb3f-715210a6e145",
+        "scenarioGeneration": 1,
+        "inputHash": "aaa337b4f8d8d0d1dbb08fcf17a76ef2d1485d2727e2874cfb901eafdf5ef444",
+        "projectStatus": "active",
+        "scenarioStatus": "active",
+        "templateWorkloadIds": [
+          "agentic",
+          "data-analysis",
+          "productivity",
+          "research"
+        ],
+        "registeredWorkloads": []
+      },
+      "mappingEvidence": [
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "scope": "organization",
+          "dataType": "telemetry",
+          "revisionId": "00000000-0000-4000-8000-000000002107",
+          "applicabilityRevisionId": "280f46cb-9e88-4056-b776-6ffda932182a"
+        }
+      ],
+      "decisionFields": {
+        "name": "합성 운영 도입 검토",
+        "purpose": "완전 비용과 품질 확인 전 가정 비교",
+        "decisionType": "operating_model",
+        "ownerRole": "운영",
+        "targets": [
+          {
+            "type": "service",
+            "serviceId": "d9ad1a81-7754-4d57-9c6f-8bb018031ed1",
+            "serviceRevisionId": "851ed485-4143-4c7b-b11f-ad0108549e67"
+          }
+        ],
+        "period": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "currency": "KRW",
+        "costBasis": "period_cost",
+        "outcomeDefinitionRevisionId": null,
+        "requirementRevisionId": null,
+        "costBoundaryRevisionId": null,
+        "deadline": null,
+        "reviewPolicyRevisionId": null,
+        "constraints": [],
+        "baselineKey": "baseline",
+        "candidates": [
+          {
+            "key": "baseline",
+            "name": "기존 운영",
+            "changeType": "api",
+            "period": {
+              "start": "2026-09-01T00:00:00Z",
+              "end": "2026-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "costCoverage": "unknown",
+            "missingCostFields": [
+              "boundary"
+            ],
+            "qualityRatio": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "OUTCOME_UNCONFIRMED"
+            },
+            "components": [
+              {
+                "target": {
+                  "type": "service",
+                  "serviceId": "d9ad1a81-7754-4d57-9c6f-8bb018031ed1",
+                  "serviceRevisionId": "851ed485-4143-4c7b-b11f-ad0108549e67"
+                },
+                "execution": null,
+                "period": {
+                  "start": "2026-09-01T00:00:00Z",
+                  "end": "2026-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "humanMinutes": "40",
+                "costLines": []
+              }
+            ],
+            "assumptions": [],
+            "evidence": []
+          },
+          {
+            "key": "api",
+            "name": "보조 API",
+            "changeType": "api",
+            "period": {
+              "start": "2026-09-01T00:00:00Z",
+              "end": "2026-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "costCoverage": "unknown",
+            "missingCostFields": [
+              "boundary"
+            ],
+            "qualityRatio": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "OUTCOME_UNCONFIRMED"
+            },
+            "components": [
+              {
+                "target": {
+                  "type": "service",
+                  "serviceId": "d9ad1a81-7754-4d57-9c6f-8bb018031ed1",
+                  "serviceRevisionId": "851ed485-4143-4c7b-b11f-ad0108549e67"
+                },
+                "execution": null,
+                "period": {
+                  "start": "2026-09-01T00:00:00Z",
+                  "end": "2026-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "humanMinutes": "40",
+                "costLines": []
+              }
+            ],
+            "assumptions": [],
+            "evidence": []
+          }
+        ]
+      },
+      "decision": {
+        "decisionCase": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "0da47003-7993-8ec2-8a50-fbe2647a3962",
+          "currentRevisionId": "c714378c-95b4-8306-824b-164f030c3ed9",
+          "generation": 1,
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "updatedAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "archivedAt": null
+        },
+        "revision": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "name": "합성 운영 도입 검토",
+          "purpose": "완전 비용과 품질 확인 전 가정 비교",
+          "decisionType": "operating_model",
+          "ownerRole": "운영",
+          "targets": [
+            {
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "type": "service",
+              "serviceId": "d9ad1a81-7754-4d57-9c6f-8bb018031ed1",
+              "serviceRevisionId": "851ed485-4143-4c7b-b11f-ad0108549e67"
+            }
+          ],
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "currency": "KRW",
+          "costBasis": "period_cost",
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costBoundaryRevisionId": null,
+          "deadline": null,
+          "reviewPolicyRevisionId": null,
+          "constraints": [],
+          "id": "c714378c-95b4-8306-824b-164f030c3ed9",
+          "entityId": "0da47003-7993-8ec2-8a50-fbe2647a3962",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "e4afbeb06a8f8768bee4b3f7bce768d62602cc0df28961eecc3d6ff6409f5b3e",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "state": "reviewing",
+          "baselineAlternativeRevisionId": "a6558ad4-b31a-8c9d-8a5c-3fec32d1f1d2",
+          "alternativeRevisionIds": [
+            "a6558ad4-b31a-8c9d-8a5c-3fec32d1f1d2",
+            "88218ac1-1e2a-8964-8287-6d512611e39f"
+          ]
+        },
+        "alternatives": [
+          {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "id": "a6558ad4-b31a-8c9d-8a5c-3fec32d1f1d2",
+            "entityId": "e15b16c6-a975-8422-8a16-d07e4b34dcf4",
+            "revisionNo": 1,
+            "parentRevisionId": null,
+            "schemaVersion": 1,
+            "payloadHash": "1b66f21ac37206966e325f0e14ba9158296f4af0079ca2640448ec4fbd486043",
+            "createdAt": "2026-11-01T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "caseRevisionId": "c714378c-95b4-8306-824b-164f030c3ed9",
+            "name": "기존 운영",
+            "changeType": "api",
+            "period": {
+              "start": "2026-09-01T00:00:00Z",
+              "end": "2026-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "currency": "KRW",
+            "outcomeDefinitionRevisionId": null,
+            "requirementRevisionId": null,
+            "costCoverage": "unknown",
+            "missingCostFields": [
+              "boundary"
+            ],
+            "qualityRatio": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "OUTCOME_UNCONFIRMED"
+            },
+            "components": [
+              {
+                "id": "4fc13f0a-c668-8c8d-8cf9-c37b23f3324f",
+                "target": {
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "demo",
+                  "type": "service",
+                  "serviceId": "d9ad1a81-7754-4d57-9c6f-8bb018031ed1",
+                  "serviceRevisionId": "851ed485-4143-4c7b-b11f-ad0108549e67"
+                },
+                "execution": null,
+                "period": {
+                  "start": "2026-09-01T00:00:00Z",
+                  "end": "2026-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "humanMinutes": "40",
+                "appliedEffectRefs": [],
+                "costLines": []
+              }
+            ],
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              }
+            ],
+            "evidence": [],
+            "syntheticDependency": true
+          },
+          {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "id": "88218ac1-1e2a-8964-8287-6d512611e39f",
+            "entityId": "8fa2ceed-24a1-8b01-8d88-3c8eb088fc52",
+            "revisionNo": 1,
+            "parentRevisionId": null,
+            "schemaVersion": 1,
+            "payloadHash": "70dbe5bc61b05679f72cae23a9c8eb3d6ea8fd650e7777cb7ca00bd574eecf63",
+            "createdAt": "2026-11-01T00:00:00.000Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "caseRevisionId": "c714378c-95b4-8306-824b-164f030c3ed9",
+            "name": "보조 API",
+            "changeType": "api",
+            "period": {
+              "start": "2026-09-01T00:00:00Z",
+              "end": "2026-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "currency": "KRW",
+            "outcomeDefinitionRevisionId": null,
+            "requirementRevisionId": null,
+            "costCoverage": "unknown",
+            "missingCostFields": [
+              "boundary"
+            ],
+            "qualityRatio": null,
+            "outcome": {
+              "status": "unknown",
+              "reasonCode": "OUTCOME_UNCONFIRMED"
+            },
+            "components": [
+              {
+                "id": "992f29c7-e25f-8ccf-81a6-466ec6a1776b",
+                "target": {
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "dataMode": "demo",
+                  "type": "service",
+                  "serviceId": "d9ad1a81-7754-4d57-9c6f-8bb018031ed1",
+                  "serviceRevisionId": "851ed485-4143-4c7b-b11f-ad0108549e67"
+                },
+                "execution": null,
+                "period": {
+                  "start": "2026-09-01T00:00:00Z",
+                  "end": "2026-10-01T00:00:00Z",
+                  "timeZone": "UTC"
+                },
+                "humanMinutes": "40",
+                "appliedEffectRefs": [],
+                "costLines": []
+              }
+            ],
+            "assumptions": [
+              {
+                "field": "manual_inputs",
+                "statement": "사용자가 입력한 비용·공수 가정입니다."
+              }
+            ],
+            "evidence": [],
+            "syntheticDependency": true
+          }
+        ],
+        "currentDecisionRecordId": null,
+        "readiness": {
+          "scope": "baseline_selection",
+          "draftDisposition": "preserve",
+          "status": "ready",
+          "reasonCode": null,
+          "baselineAlternativeRevisionId": "a6558ad4-b31a-8c9d-8a5c-3fec32d1f1d2",
+          "nextInput": null,
+          "fixedEvaluation": {
+            "status": "baseline_ready",
+            "reasonCode": null
+          }
+        }
+      },
+      "resourceFields": {
+        "name": "합성 공유 GPU",
+        "lifecycle": "planned",
+        "kind": "gpu",
+        "period": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "unit": "gpu_hour",
+        "populationId": "synthetic-support",
+        "capacity": null,
+        "currency": "KRW",
+        "costLines": []
+      },
+      "contractFields": {
+        "name": "합성 공급 조건",
+        "counterparty": "합성 공급자",
+        "status": "hypothesis",
+        "currency": "KRW",
+        "effectivePeriod": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "publicPriceReleaseId": "2026-06-workbook",
+        "executedAt": null,
+        "renewalNoticeAt": null,
+        "renewalNoticeTimeZone": null,
+        "termination": "unknown",
+        "recognitionPolicyRevisionId": null,
+        "paymentEvents": [],
+        "evidence": [
+          {
+            "scope": "public",
+            "dataType": "official_price",
+            "revisionId": "2026-06-workbook",
+            "applicabilityRevisionId": "2026-06-workbook"
+          }
+        ]
+      },
+      "portfolioFields": {
+        "name": "PF-Q4 A/B+C+S 합성 조합",
+        "purpose": "P01 고정 현금 1천만원·130시간·품질 미확인·승인 전",
+        "period": {
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2027-01-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "currency": "KRW",
+        "baselineRevisionId": null,
+        "choices": [
+          {
+            "id": "9ae90ad5-94dc-4cca-96b7-cde67cc23991",
+            "caseRevisionId": "13afc699-69ef-83ab-8bd5-97430ac25255",
+            "alternativeRevisionId": "3a8cddd8-b1d9-8325-8876-6fad4f43a61b",
+            "evaluationRunId": "f4463493-fdd2-8b74-881b-b5d22f7a5d50",
+            "evaluationFingerprint": "d93fde0956de5be43efd5d85679dfac4f96f2083852a07eb32c34737107efa2d",
+            "startsAt": "2026-10-01T00:00:00Z",
+            "readyAt": "2026-10-01T00:00:00Z",
+            "scale": "1",
+            "laborRoleId": "engineer",
+            "required": false,
+            "dependsOnChoiceIds": [],
+            "exclusiveGroupId": null,
+            "resourceUsageRevisionIds": []
+          },
+          {
+            "id": "cb5146c4-07ca-447a-8075-208e11ee16c8",
+            "caseRevisionId": "c9e66c2e-2dd7-8fe7-8a41-aa9fdc1a5732",
+            "alternativeRevisionId": "aa00286e-badf-868c-8083-ee7c5acaf347",
+            "evaluationRunId": "94edf2c2-15c2-80d3-85b5-a56e73690cf4",
+            "evaluationFingerprint": "4e4e4842dfeaf3d178d3e16877eed8931666b6e4d715cac4e25b8e555e152991",
+            "startsAt": "2026-10-01T00:00:00Z",
+            "readyAt": "2026-10-01T00:00:00Z",
+            "scale": "1",
+            "laborRoleId": "engineer",
+            "required": false,
+            "dependsOnChoiceIds": [],
+            "exclusiveGroupId": null,
+            "resourceUsageRevisionIds": []
+          },
+          {
+            "id": "81573d41-bb17-459f-9951-654b5f419070",
+            "caseRevisionId": "44ebea5c-c903-88ad-897f-33da86fb9adf",
+            "alternativeRevisionId": "f1bdb18b-ecdf-80ac-8d14-a4bda7f6ae08",
+            "evaluationRunId": "cb5e9635-20af-8f2e-8a7e-1aeb6e2c0549",
+            "evaluationFingerprint": "4e82820a116340c27202b3d28ebd3ca68ee6a353bddd32bdfb95d6dd7eaa0cda",
+            "startsAt": "2026-10-01T00:00:00Z",
+            "readyAt": "2026-10-01T00:00:00Z",
+            "scale": "1",
+            "laborRoleId": "engineer",
+            "required": false,
+            "dependsOnChoiceIds": [
+              "3d35f49b-447f-4bfd-bec8-0afdd1d92235"
+            ],
+            "exclusiveGroupId": null,
+            "resourceUsageRevisionIds": []
+          },
+          {
+            "id": "3d35f49b-447f-4bfd-bec8-0afdd1d92235",
+            "caseRevisionId": "cf5f6b28-2797-86be-8d69-9fa93268ce24",
+            "alternativeRevisionId": "8c0425af-629c-8323-8c37-2daf7cfdd338",
+            "evaluationRunId": "9ef5812a-5899-8e2c-8183-689f3d05a538",
+            "evaluationFingerprint": "c7cefd5a7693bf04356aaba7707ad9ac0f8bb53ee5cbe2174c7c2b09ae1f9e5c",
+            "startsAt": "2026-10-01T00:00:00Z",
+            "readyAt": "2026-10-01T00:00:00Z",
+            "scale": "1",
+            "laborRoleId": "engineer",
+            "required": false,
+            "dependsOnChoiceIds": [],
+            "exclusiveGroupId": null,
+            "resourceUsageRevisionIds": []
+          }
+        ],
+        "selectedChoiceIds": [
+          "9ae90ad5-94dc-4cca-96b7-cde67cc23991",
+          "81573d41-bb17-459f-9951-654b5f419070",
+          "3d35f49b-447f-4bfd-bec8-0afdd1d92235"
+        ],
+        "resourcePoolRevisionIds": [],
+        "constraints": [
+          {
+            "id": "d15de4d0-b5fa-4149-b90f-495d87a6f121",
+            "kind": "cash",
+            "period": {
+              "start": "2026-10-01T00:00:00Z",
+              "end": "2027-01-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "limit": {
+              "amount": "10000000",
+              "currency": "KRW"
+            },
+            "costScope": "direct_only"
+          },
+          {
+            "id": "7a8be543-e1e5-4fa8-9df5-5df9713e0bee",
+            "kind": "human_minutes",
+            "period": {
+              "start": "2026-10-01T00:00:00Z",
+              "end": "2027-01-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "roleId": "engineer",
+            "limit": "9600"
+          },
+          {
+            "id": "f4cc4241-2221-4c55-a62e-eaf28f14d557",
+            "kind": "quality",
+            "choiceId": "9ae90ad5-94dc-4cca-96b7-cde67cc23991",
+            "minimumRatio": "0.9"
+          },
+          {
+            "id": "674b2bee-2bb1-4515-9ecb-c2cd0ac10d93",
+            "kind": "quality",
+            "choiceId": "81573d41-bb17-459f-9951-654b5f419070",
+            "minimumRatio": "0.9"
+          },
+          {
+            "id": "5bfaa0a5-230c-417e-81c5-100a62baee03",
+            "kind": "quality",
+            "choiceId": "3d35f49b-447f-4bfd-bec8-0afdd1d92235",
+            "minimumRatio": "0.9"
+          },
+          {
+            "id": "7004c68a-655e-4340-a3fc-aa3ca0fb5809",
+            "kind": "quality",
+            "choiceId": "cb5146c4-07ca-447a-8075-208e11ee16c8",
+            "minimumRatio": "0.9"
+          }
+        ]
+      },
+      "billing": {
+        "dataMode": "demo",
+        "serviceId": "e87c76a0-dcb3-41fa-bb62-493235fa6d13",
+        "serviceRevisionId": "381a315b-5603-4c7a-91cd-2620ee030104",
+        "planLedgerRevisionId": "f38b42cc-04fe-4eb5-81e5-b23d92340627",
+        "boundaryRevisionId": "62b99b26-fb9b-4de7-8c61-2a09de176fb4",
+        "definitionRevisionId": "e6c625c9-1c76-4489-b480-40aecd41e764",
+        "selectedCostLineRevisionIds": [
+          "9aaf95ae-47a9-4247-852a-2881e3e0c75f"
+        ],
+        "components": [
+          "charge"
+        ],
+        "outcomeDatasetRevisionId": null,
+        "valueRevisionIds": [],
+        "economicEvaluationRevisionId": null
+      },
+      "scenario": {
+        "schemaVersion": 7,
+        "releaseId": "synthetic-release",
+        "pricingCondition": "reserved_1_year",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "employees": "1000"
+          },
+          {
+            "periodId": "Y2",
+            "employees": "2000"
+          }
+        ],
+        "selection": {
+          "chat": "api-basic",
+          "analysis": "gpu-rental",
+          "agent": "api-flagship"
+        },
+        "baselineSelection": {
+          "chat": "api-basic",
+          "analysis": "api-balanced",
+          "agent": "api-flagship"
+        },
+        "workloadSetId": "synthetic-set",
+        "workloads": [
+          {
+            "workloadId": "chat",
+            "requiredTier": "basic",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.5",
+              "Y2": "0.5"
+            }
+          },
+          {
+            "workloadId": "analysis",
+            "requiredTier": "balanced",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.2",
+              "Y2": "0.2"
+            }
+          },
+          {
+            "workloadId": "agent",
+            "requiredTier": "flagship",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.1",
+              "Y2": "0.1"
+            }
+          }
+        ],
+        "tca": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+          "boundaryHash": "a3a21fb7a5acbb8d440a07947096253eacb51dbc90f437fd6c35778f2ede02e8",
+          "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
+          "ledgerHash": "2c6dc69e34d09f64bcc62a7863a87ddb2c9374bd1f4a56a42f325d712e3c19b0",
+          "policyVersion": "tca-recognition/1",
+          "outcomeDefinitionRevisionId": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "SYNTHETIC_PLANNING"
+          }
+        }
+      },
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "costLedgerRevisionId": "00000000-0000-4000-8000-000000000004",
+      "valueRevisionIds": [
+        "c3077801-0946-40d8-9ac2-6d5b88cdd1a9"
+      ],
+      "measurement": {
+        "fields": {
+          "serviceId": "00000000-0000-4000-8000-000000001001",
+          "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+          "measurementKind": "outcome",
+          "sourceRevisionId": "00000000-0000-4000-8000-000000002102",
+          "mappingRevisionId": "62efc2e9-cfe1-494f-8de5-f54f3dcd246e",
+          "parserVersion": "enterprise-measurement-json/1",
+          "period": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "populationId": "cohort-1",
+          "unit": "item",
+          "cohort": {
+            "cohortId": "cohort-1",
+            "basis": "cohort_complete",
+            "closed": true,
+            "observedUntil": "2026-11-01T00:00:00.000Z",
+            "expectedPopulationCount": "1"
+          },
+          "datumBasis": "assumed",
+          "provenance": {
+            "sourceKind": "telemetry",
+            "syntheticDependency": true
+          },
+          "completeness": {
+            "kind": "complete"
+          }
+        },
+        "sourceText": "[{\"kind\":\"outcome\",\"evaluationStage\":\"joint_quality_slo\",\"sourceRecordKey\":\"cross-0\",\"serviceId\":\"00000000-0000-4000-8000-000000001001\",\"definitionRevisionId\":\"00000000-0000-4000-8000-000000001002\",\"populationId\":\"cohort-1\",\"period\":{\"start\":\"2026-10-01T00:00:00.000Z\",\"end\":\"2026-11-01T00:00:00.000Z\",\"timeZone\":\"UTC\"},\"occurredAt\":\"2026-10-31T00:00:00.000Z\",\"outcomeId\":\"cross-0\",\"attemptNo\":1,\"status\":\"accepted\",\"qualityPassed\":true,\"sloPassed\":true,\"jointBasis\":\"direct_joint\",\"acceptedDraft\":false}]",
+        "sourceLocation": "upload:ui-server-synthetic"
+      }
+    },
+    "dataDirectory": null
+  }
+}

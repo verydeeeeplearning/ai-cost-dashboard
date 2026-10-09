@@ -1,0 +1,110 @@
+{
+  "journal": [
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 9283
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "query": "",
+      "status": 201,
+      "durationMs": 3210
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/7f0babd4-0e25-4f9b-a5ba-fd5acce27d4f",
+      "method": "GET",
+      "path": "/api/billing/imports/7f0babd4-0e25-4f9b-a5ba-fd5acce27d4f",
+      "query": "",
+      "status": 200,
+      "durationMs": 5718
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/7f0babd4-0e25-4f9b-a5ba-fd5acce27d4f/confirm",
+      "method": "POST",
+      "path": "/api/billing/imports/7f0babd4-0e25-4f9b-a5ba-fd5acce27d4f/confirm",
+      "query": "",
+      "status": 200,
+      "durationMs": 3028
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/34d24ff1-3a49-4182-a55c-4a1f5d45bacb?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/34d24ff1-3a49-4182-a55c-4a1f5d45bacb",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 4283
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings",
+      "query": "",
+      "status": 500,
+      "durationMs": 6208
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools",
+      "query": "",
+      "status": 201,
+      "durationMs": 4098
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+      "query": "?dataMode=demo&limit=99",
+      "status": 200,
+      "durationMs": 3378
+    }
+  ],
+  "counts": {
+    "billing_native_ledgers": 0,
+    "billing_heads": 1,
+    "billing_imports": 1,
+    "billing_admissions": 1,
+    "billing_mapping_revisions": 0,
+    "review_signals": 0,
+    "customer_materials": 0,
+    "customer_evaluations": 0,
+    "customer_material_commands": 0,
+    "customer_reviews": 0,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 2,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 43,
+    "completed_keys": 5
+  },
+  "dataDirectory": null
+}

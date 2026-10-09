@@ -1,0 +1,630 @@
+{
+  "journal": [
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 12303
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "query": "",
+      "status": 201,
+      "durationMs": 3114
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/3013ae09-59a2-4103-9b0b-787fa5ff152e",
+      "method": "GET",
+      "path": "/api/billing/imports/3013ae09-59a2-4103-9b0b-787fa5ff152e",
+      "query": "",
+      "status": 200,
+      "durationMs": 5721
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/3013ae09-59a2-4103-9b0b-787fa5ff152e/confirm",
+      "method": "POST",
+      "path": "/api/billing/imports/3013ae09-59a2-4103-9b0b-787fa5ff152e/confirm",
+      "query": "",
+      "status": 200,
+      "durationMs": 3328
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/a1ffcd53-a8b6-425a-b403-b8c11a26bbaa?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/a1ffcd53-a8b6-425a-b403-b8c11a26bbaa",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 4158
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings",
+      "query": "",
+      "status": 201,
+      "durationMs": 5924
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26?dataMode=demo&revisionId=ac338ae8-31e2-40c5-bcc8-0c56f8922390",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26",
+      "query": "?dataMode=demo&revisionId=ac338ae8-31e2-40c5-bcc8-0c56f8922390",
+      "status": 200,
+      "durationMs": 4526
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=ac338ae8-31e2-40c5-bcc8-0c56f8922390&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=ac338ae8-31e2-40c5-bcc8-0c56f8922390&join=cost_only",
+      "status": 200,
+      "durationMs": 4509
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 192
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/3013ae09-59a2-4103-9b0b-787fa5ff152e",
+      "method": "GET",
+      "path": "/api/billing/imports/3013ae09-59a2-4103-9b0b-787fa5ff152e",
+      "query": "",
+      "status": 200,
+      "durationMs": 587
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 546
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=ac338ae8-31e2-40c5-bcc8-0c56f8922390&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=ac338ae8-31e2-40c5-bcc8-0c56f8922390&join=cost_only",
+      "status": 200,
+      "durationMs": 908
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 57
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/3013ae09-59a2-4103-9b0b-787fa5ff152e",
+      "method": "GET",
+      "path": "/api/billing/imports/3013ae09-59a2-4103-9b0b-787fa5ff152e",
+      "query": "",
+      "status": 200,
+      "durationMs": 60
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 397
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=ac338ae8-31e2-40c5-bcc8-0c56f8922390&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=ac338ae8-31e2-40c5-bcc8-0c56f8922390&join=cost_only",
+      "status": 200,
+      "durationMs": 978
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports",
+      "query": "",
+      "status": 201,
+      "durationMs": 330
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/billing/imports/3013ae09-59a2-4103-9b0b-787fa5ff152e",
+      "method": "GET",
+      "path": "/api/billing/imports/3013ae09-59a2-4103-9b0b-787fa5ff152e",
+      "query": "",
+      "status": 200,
+      "durationMs": 58
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/a1ffcd53-a8b6-425a-b403-b8c11a26bbaa?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/a1ffcd53-a8b6-425a-b403-b8c11a26bbaa",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 362
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26/revisions",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26/revisions",
+      "query": "",
+      "status": 201,
+      "durationMs": 4746
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26?dataMode=demo&revisionId=ac338ae8-31e2-40c5-bcc8-0c56f8922390",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26",
+      "query": "?dataMode=demo&revisionId=ac338ae8-31e2-40c5-bcc8-0c56f8922390",
+      "status": 200,
+      "durationMs": 569
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=114ced50-9ae3-4470-a6f3-d06f6ad53c66&join=cost_only",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons",
+      "query": "?dataMode=demo&mappingRevisionId=114ced50-9ae3-4470-a6f3-d06f6ad53c66&join=cost_only",
+      "status": 200,
+      "durationMs": 1062
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/a1ffcd53-a8b6-425a-b403-b8c11a26bbaa?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/a1ffcd53-a8b6-425a-b403-b8c11a26bbaa",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 254
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/1023d21a-faf7-4f68-a290-1dfeded714df?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/1023d21a-faf7-4f68-a290-1dfeded714df",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 277
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26/revisions",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/9ecc87ed-96e4-4dd3-b017-5cf288770c26/revisions",
+      "query": "",
+      "status": 422,
+      "durationMs": 415
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools",
+      "query": "",
+      "status": 201,
+      "durationMs": 4071
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+      "query": "?dataMode=demo&limit=99",
+      "status": 200,
+      "durationMs": 3304
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocations",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocations",
+      "query": "",
+      "status": 201,
+      "durationMs": 3793
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/preview",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/preview",
+      "query": "",
+      "status": 200,
+      "durationMs": 5831
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+      "query": "",
+      "status": 201,
+      "durationMs": 4040
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 3594
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 116
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview",
+      "query": "",
+      "status": 200,
+      "durationMs": 4573
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+      "query": "",
+      "status": 201,
+      "durationMs": 4518
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 2107
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 149
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6/export",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6/export",
+      "query": "",
+      "status": 200,
+      "durationMs": 4231
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools/27314441-7a30-40f5-83f1-691e8d006396?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools/27314441-7a30-40f5-83f1-691e8d006396",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 3475
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+      "query": "?dataMode=demo&limit=99",
+      "status": 200,
+      "durationMs": 208
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocation-revisions/b8fd625d-3b00-4845-a0be-92e95bbfb824?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocation-revisions/b8fd625d-3b00-4845-a0be-92e95bbfb824",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 3419
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 266
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 329
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocations/dc7c48f3-a56d-47f3-9557-7d3d4c9093a5/revisions",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocations/dc7c48f3-a56d-47f3-9557-7d3d4c9093a5/revisions",
+      "query": "",
+      "status": 201,
+      "durationMs": 4271
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 235
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 340
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 2375
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools/27314441-7a30-40f5-83f1-691e8d006396?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools/27314441-7a30-40f5-83f1-691e8d006396",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 236
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+      "query": "?dataMode=demo&limit=99",
+      "status": 200,
+      "durationMs": 217
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocation-revisions/0e8acacc-2561-4d3b-9d03-08cc3a1be04b?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocation-revisions/0e8acacc-2561-4d3b-9d03-08cc3a1be04b",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 218
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 362
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 443
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/preview",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/preview",
+      "query": "",
+      "status": 200,
+      "durationMs": 402
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers",
+      "query": "",
+      "status": 201,
+      "durationMs": 496
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/be73db35-b7a4-4f93-a1c1-3ed3b68ba06c?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/be73db35-b7a4-4f93-a1c1-3ed3b68ba06c",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 156
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview",
+      "query": "",
+      "status": 200,
+      "durationMs": 510
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+      "query": "",
+      "status": 201,
+      "durationMs": 638
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/37c87316-7211-4b34-8c1d-5c23b9d71a0e?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/37c87316-7211-4b34-8c1d-5c23b9d71a0e",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 263
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/shared-resource-ledgers/3844df43-72d5-47fe-94a1-9975cf635299",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 142
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/efb1e89e-7c81-4287-ad36-2fcdc0989ae6",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 222
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/37c87316-7211-4b34-8c1d-5c23b9d71a0e?dataMode=demo",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/37c87316-7211-4b34-8c1d-5c23b9d71a0e",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "durationMs": 218
+    }
+  ],
+  "counts": {
+    "billing_native_ledgers": 0,
+    "billing_heads": 1,
+    "billing_imports": 1,
+    "billing_admissions": 1,
+    "billing_mapping_revisions": 2,
+    "review_signals": 0,
+    "customer_materials": 0,
+    "customer_evaluations": 0,
+    "customer_material_commands": 0,
+    "customer_reviews": 0,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 4,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 53,
+    "completed_keys": 14
+  },
+  "dataDirectory": null
+}

@@ -1,0 +1,234 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=test/support/enterprise-ui-counter-shared-playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-counter-shared-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection/browser-r1/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "counter-shared-native.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\counterfactual-shared-resource\\browser-connection\\browser-r1\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "counter-shared-native.spec.ts",
+      "file": "counter-shared-native.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "actuals: 실제 Next 고정 반사실 선택·CAS·정정·재방문·현재process 차단",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 63792,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-mapping')\nExpected substring: \u001b[32m\"generation 1\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-mapping') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-mapping')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-mapping')\nExpected substring: \u001b[32m\"generation 1\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-mapping') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-mapping')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\counter-shared-native.spec.ts:70:54",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\counter-shared-native.spec.ts",
+                      "column": 54,
+                      "line": 70
+                    },
+                    "snippet": "  68 |   await panel.getByRole('button', { name: '청구 비교 범위 고정 확인', exact: true }).click()\n  69 |   await page.getByRole('button', { name: '청구 단계 저장', exact: true }).click({ clickCount: 3 })\n> 70 |   await expect(panel.getByTestId('billing-mapping')).toContainText('generation 1')\n     |                                                      ^\n  71 |   expect(writes).toHaveLength(1)\n  72 |   const mappingId = await ref(page, 'billingMapping'),\n  73 |     revisionId = await ref(page, 'billingMappingRevision')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\counter-shared-native.spec.ts",
+                        "column": 54,
+                        "line": 70
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-mapping')\nExpected substring: \u001b[32m\"generation 1\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-mapping') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-mapping')\u001b[22m\n\n\n  68 |   await panel.getByRole('button', { name: '청구 비교 범위 고정 확인', exact: true }).click()\n  69 |   await page.getByRole('button', { name: '청구 단계 저장', exact: true }).click({ clickCount: 3 })\n> 70 |   await expect(panel.getByTestId('billing-mapping')).toContainText('generation 1')\n     |                                                      ^\n  71 |   expect(writes).toHaveLength(1)\n  72 |   const mappingId = await ref(page, 'billingMapping'),\n  73 |     revisionId = await ref(page, 'billingMappingRevision')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\counter-shared-native.spec.ts:70:54"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-09T05:48:00.463Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\counterfactual-shared-resource\\browser-connection\\browser-r1\\browser\\counter-shared-native-actu-99bd4--선택·CAS·정정·재방문·현재process-차단\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\counterfactual-shared-resource\\browser-connection\\browser-r1\\browser\\counter-shared-native-actu-99bd4--선택·CAS·정정·재방문·현재process-차단\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\counterfactual-shared-resource\\browser-connection\\browser-r1\\browser\\counter-shared-native-actu-99bd4--선택·CAS·정정·재방문·현재process-차단\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\counter-shared-native.spec.ts",
+                    "column": 54,
+                    "line": 70
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b50eb9014cffbc82917f-83891e43603ce165321f",
+          "file": "counter-shared-native.spec.ts",
+          "line": 31,
+          "column": 5
+        },
+        {
+          "title": "resources: 실제 Next 3M 공유 원천→.6/.3 배부→native TC·CSV·정정·모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 36897,
+                  "error": {
+                    "message": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: '서버 공유 자원', exact: true }).getByLabel('배부 업무 B 고정 개정', { exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: '서버 공유 자원', exact: true }).getByLabel('배부 업무 B 고정 개정', { exact: true })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\counter-shared-native.spec.ts:173:6",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\counter-shared-native.spec.ts",
+                      "column": 6,
+                      "line": 173
+                    },
+                    "snippet": "  171 |   await resource\n  172 |     .getByLabel('배부 업무 B 고정 개정', { exact: true })\n> 173 |     .selectOption(seed.secondServiceRevisionId)\n      |      ^\n  174 |   await resource.getByLabel('배부 비율 · 업무 B', { exact: true }).fill('0.3')\n  175 |   await resource.getByRole('button', { name: '공유 비용 배부 개정 저장', exact: true }).click()\n  176 |   await expect(resource.getByTestId('allocation-revision')).toContainText('세대 1')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\counter-shared-native.spec.ts",
+                        "column": 6,
+                        "line": 173
+                      },
+                      "message": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: '서버 공유 자원', exact: true }).getByLabel('배부 업무 B 고정 개정', { exact: true })\u001b[22m\n\n\n  171 |   await resource\n  172 |     .getByLabel('배부 업무 B 고정 개정', { exact: true })\n> 173 |     .selectOption(seed.secondServiceRevisionId)\n      |      ^\n  174 |   await resource.getByLabel('배부 비율 · 업무 B', { exact: true }).fill('0.3')\n  175 |   await resource.getByRole('button', { name: '공유 비용 배부 개정 저장', exact: true }).click()\n  176 |   await expect(resource.getByTestId('allocation-revision')).toContainText('세대 1')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\counter-shared-native.spec.ts:173:6"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-09T05:49:05.754Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\counterfactual-shared-resource\\browser-connection\\browser-r1\\browser\\counter-shared-native-reso-516a0-6-3-배부→native-TC·CSV·정정·모바일\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\counterfactual-shared-resource\\browser-connection\\browser-r1\\browser\\counter-shared-native-reso-516a0-6-3-배부→native-TC·CSV·정정·모바일\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\counterfactual-shared-resource\\browser-connection\\browser-r1\\browser\\counter-shared-native-reso-516a0-6-3-배부→native-TC·CSV·정정·모바일\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\counter-shared-native.spec.ts",
+                    "column": 6,
+                    "line": 173
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b50eb9014cffbc82917f-9d69d32324b09227e8fd",
+          "file": "counter-shared-native.spec.ts",
+          "line": 155,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-09T05:47:59.953Z",
+    "duration": 103379.701,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

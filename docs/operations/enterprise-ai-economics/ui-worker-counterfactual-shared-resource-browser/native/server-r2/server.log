@@ -1,0 +1,74 @@
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 16ms
+UI_NEXT_WEBPACK true nodejs
+UI_NEXT_WEBPACK true edge
+UI_NEXT_WEBPACK false undefined
+UI_NEXT_CONFIG_INJECTED
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3192
+○ Compiling /enterprise/synthetic-server/screens/[screenId] ...
+ GET /enterprise/synthetic-server/screens/actuals 200 in 12.0s (next.js: 11.5s, application-code: 521ms)
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+○ Compiling /api/organizations/[organizationId]/enterprise/billing-demo-fixtures ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo 200 in 10.4s (next.js: 9.2s, proxy.ts: 393ms, application-code: 814ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports 201 in 3.4s (next.js: 2.5s, proxy.ts: 16ms, application-code: 805ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports"}
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+○ Compiling /api/billing/imports/[importId] ...
+ GET /api/billing/imports/44e74e04-bcc2-4984-8033-2c95c6ae24bc 200 in 7.6s (next.js: 6.8s, proxy.ts: 7ms, application-code: 792ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/billing/imports/44e74e04-bcc2-4984-8033-2c95c6ae24bc"}
+ POST /api/billing/imports/44e74e04-bcc2-4984-8033-2c95c6ae24bc/confirm 200 in 3.6s (next.js: 2.9s, proxy.ts: 19ms, application-code: 714ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/billing/imports/44e74e04-bcc2-4984-8033-2c95c6ae24bc/confirm"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/5b6fc360-b885-4e92-92ab-131c9a59f516?dataMode=demo 200 in 5.1s (next.js: 4.5s, proxy.ts: 14ms, application-code: 612ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/5b6fc360-b885-4e92-92ab-131c9a59f516?dataMode=demo"}
+○ Compiling /api/organizations/[organizationId]/enterprise/billing-scope-mappings ...
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings 201 in 6.4s (next.js: 5.3s, proxy.ts: 9ms, application-code: 1040ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/98fe0706-6214-4817-81f4-3d14b3635472?dataMode=demo&revisionId=914104df-fa0e-4dbb-8663-1e92fb4d17a4 200 in 5.0s (next.js: 4.1s, proxy.ts: 13ms, application-code: 856ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/98fe0706-6214-4817-81f4-3d14b3635472?dataMode=demo&revisionId=914104df-fa0e-4dbb-8663-1e92fb4d17a4"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=914104df-fa0e-4dbb-8663-1e92fb4d17a4&join=cost_only 200 in 3.8s (next.js: 2.8s, proxy.ts: 10ms, application-code: 1019ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=914104df-fa0e-4dbb-8663-1e92fb4d17a4&join=cost_only"}
+ GET /enterprise/synthetic-server/screens/actuals?billingPreviewFixture=B-CASH-BASE&billingPreviewOrganization=00000000-0000-4000-8000-000000000201&billingPreviewCommand=9257810f-3f00-4bf7-aafc-c1e3a53f6aa5&billingImport=44e74e04-bcc2-4984-8033-2c95c6ae24bc&billingMapping=98fe0706-6214-4817-81f4-3d14b3635472&billingMappingRevision=914104df-fa0e-4dbb-8663-1e92fb4d17a4&billingOriginalRevision=914104df-fa0e-4dbb-8663-1e92fb4d17a4 200 in 650ms (next.js: 151ms, application-code: 499ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo 200 in 154ms (next.js: 132ms, proxy.ts: 9ms, application-code: 14ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo"}
+ GET /api/billing/imports/44e74e04-bcc2-4984-8033-2c95c6ae24bc 200 in 567ms (next.js: 272ms, proxy.ts: 10ms, application-code: 285ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/billing/imports/44e74e04-bcc2-4984-8033-2c95c6ae24bc"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/98fe0706-6214-4817-81f4-3d14b3635472?dataMode=demo 200 in 643ms (next.js: 217ms, proxy.ts: 17ms, application-code: 409ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/98fe0706-6214-4817-81f4-3d14b3635472?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=914104df-fa0e-4dbb-8663-1e92fb4d17a4&join=cost_only 200 in 954ms (next.js: 25ms, proxy.ts: 17ms, application-code: 912ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=914104df-fa0e-4dbb-8663-1e92fb4d17a4&join=cost_only"}
+ GET /enterprise/synthetic-server/screens/resources 200 in 108ms (next.js: 23ms, application-code: 84ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo 200 in 57ms (next.js: 28ms, proxy.ts: 11ms, application-code: 18ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo"}
+ GET /api/billing/imports/44e74e04-bcc2-4984-8033-2c95c6ae24bc 200 in 57ms (next.js: 23ms, proxy.ts: 12ms, application-code: 22ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/billing/imports/44e74e04-bcc2-4984-8033-2c95c6ae24bc"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/98fe0706-6214-4817-81f4-3d14b3635472?dataMode=demo 200 in 445ms (next.js: 26ms, proxy.ts: 11ms, application-code: 407ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-mappings/98fe0706-6214-4817-81f4-3d14b3635472?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=914104df-fa0e-4dbb-8663-1e92fb4d17a4&join=cost_only 200 in 1028ms (next.js: 26ms, proxy.ts: 10ms, application-code: 991ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-scope-comparisons?dataMode=demo&mappingRevisionId=914104df-fa0e-4dbb-8663-1e92fb4d17a4&join=cost_only"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports 201 in 373ms (next.js: 267ms, proxy.ts: 11ms, application-code: 95ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-imports"}
+ GET /api/billing/imports/44e74e04-bcc2-4984-8033-2c95c6ae24bc 200 in 48ms (next.js: 25ms, proxy.ts: 9ms, application-code: 15ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/billing/imports/44e74e04-bcc2-4984-8033-2c95c6ae24bc"}
+ GET /enterprise/synthetic-server/screens/resources 200 in 302ms (next.js: 35ms, application-code: 267ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools 201 in 6.0s (next.js: 5.1s, proxy.ts: 13ms, application-code: 805ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-pools"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99 200 in 3.9s (next.js: 3.4s, proxy.ts: 9ms, application-code: 529ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=99"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocations 201 in 4.0s (next.js: 3.6s, proxy.ts: 8ms, application-code: 447ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/resource-allocations"}
+Error [PlatformError]: VALIDATION_FAILED
+    at validateSharedResourceBoundary (src\application\tca\shared-resource-allocation-source.ts:119:11)
+    at DrizzleSharedResourceAllocationReader.validateBoundary (src\infrastructure\db\repositories\tca-shared-resource-allocation-reader.ts:35:5)
+    at async DrizzleCostLedgerRepository.sharedBoundary (src\infrastructure\db\repositories\tca-ledger-store.ts:98:7)
+    at async DrizzleCostLedgerRepository.boundaryReferences (src\infrastructure\db\repositories\tca-ledger-store.ts:349:5)
+    at async DrizzleCostLedgerRepository.insertBoundaryRevision (src\infrastructure\db\repositories\tca-ledger-store.ts:407:5)
+    at async (test\support\enterprise-ui-counter-shared-seed.ts:103:5) {
+  code: 'VALIDATION_FAILED',
+  publicMessage: null,
+  fieldErrors: [],
+  details: null,
+  status: null
+}

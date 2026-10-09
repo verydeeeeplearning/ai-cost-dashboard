@@ -1,0 +1,194 @@
+{
+  "referenceSha": "4702d2752352970eb35144749cf3c12b042d3b91",
+  "files": [
+    {
+      "path": "src/application/enterprise/ports/public-evidence-observation-reader.ts",
+      "bytes": 1064,
+      "sha256": "f5a6c6b3214fedeeaf69b6db3c26207df96d9ad7fd582e6f94c5721fab0e8a55"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-public-observations.ts",
+      "bytes": 3574,
+      "sha256": "70bbc101ea5275ad46429a97b45c64e59edf11c6d27d70bd67c6b3edf2988400"
+    },
+    {
+      "path": "src/application/tca/documents.ts",
+      "bytes": 5113,
+      "sha256": "706d411ca34bd8f5e55cb24519b2318bd61833722bf305b69f0b89acd77dad05"
+    },
+    {
+      "path": "src/application/tca/engine-artifact.json",
+      "bytes": 11334,
+      "sha256": "e6d2b386565fea6452fa130a35b18613a604137d1ebd3c1e20cb29d5eda20df6"
+    },
+    {
+      "path": "src/application/tca/engine-artifact.ts",
+      "bytes": 192,
+      "sha256": "7163dec2f0576faa405d8305a0746ea72e5f2b8827a648f3006e090b766a8ecc"
+    },
+    {
+      "path": "src/application/tca/evaluate-tca.ts",
+      "bytes": 9129,
+      "sha256": "cc6b6df8df37bed3a1ff0a715ae2551efc482c059a0beed648c452a3b840769d"
+    },
+    {
+      "path": "src/application/tca/ledger-fields.ts",
+      "bytes": 793,
+      "sha256": "d85e53391f4d630e139c0018a37780fb19a0611ec554a5430daa1679148b66db"
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.json",
+      "bytes": 19516,
+      "sha256": "b06644de1767fa904c29c66ec969607186f07d69ef93edebefd898a06c5deb69"
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.ts",
+      "bytes": 216,
+      "sha256": "1d035220e6bf951bfbc6acfd23030c87c0a3b5413a9d5ef15db7e2ba97006aa6"
+    },
+    {
+      "path": "src/application/tca/ports/cost-ledger-repository.ts",
+      "bytes": 2347,
+      "sha256": "839c12ad79f2cbd8238032a0df967184fc53d1ed07f3b42e0bc49b4eb9322007"
+    },
+    {
+      "path": "src/application/tca/ports/fixed-charge-conversion.ts",
+      "bytes": 260,
+      "sha256": "6c9c8176a298ac2b219b7c9bf8480bcc84fcfe2a4eb88ed469c12aa01d94ff72"
+    },
+    {
+      "path": "src/application/tca/public-price-source.ts",
+      "bytes": 4798,
+      "sha256": "bcd350ce695e2e1aa216361027a7aa5b8459f55e151a82f9774cf26b08fd544d"
+    },
+    {
+      "path": "src/application/tca/public-tail-latency.ts",
+      "bytes": 5908,
+      "sha256": "5677f81765fce6e7a55e24d7ce7af5068dcb861eab7c833b3c211fc488f70b8d"
+    },
+    {
+      "path": "src/application/tca/unit-charge-source.ts",
+      "bytes": 3569,
+      "sha256": "330752eaa27f7de6753440c519d7cfe1ae4fcbf397b0662376b060cf458ef3c7"
+    },
+    {
+      "path": "src/domain/enterprise/public-evidence-observation.ts",
+      "bytes": 4447,
+      "sha256": "4e8245200646665bd43e0850e9d508758da1d7e9b6bbddae8cd559f7606f11d7"
+    },
+    {
+      "path": "src/domain/tca/cost-line.ts",
+      "bytes": 11216,
+      "sha256": "95a9f05f207e0c8f7b55f5facda0ca5a484060afd41553071517a913755504b1"
+    },
+    {
+      "path": "src/domain/tca/unit-charge-line.ts",
+      "bytes": 4200,
+      "sha256": "768b4023f4db3be513fd6257dd7d665e6904f1df02c6abd9205beee72f21a4a8"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "bytes": 12874,
+      "sha256": "b21fe0d28f722dd3d7b38f8daa4949a9786dd329cb19ea3d5ff6eafbd10af0b5"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-shared-resource-allocation-reader.ts",
+      "bytes": 2055,
+      "sha256": "8b8be3b63f071dc8d378dc1173c355687918ce79b041778bf1e2a6a003bed85f"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-unit-charge-binding.ts",
+      "bytes": 5696,
+      "sha256": "a313e47599a34f967a960478875e6dfc4aa8e87bd90853c7384f9c5768b8a0b1"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-evidence.ts",
+      "bytes": 18752,
+      "sha256": "231ad19317f44f20254e50bb9736ffba8c8da24132b195d925c393d74c8e653c"
+    },
+    {
+      "path": "src/infrastructure/enterprise/fixed-public-observation-reader.ts",
+      "bytes": 3479,
+      "sha256": "eabcf67b9eb347961d0ac7c142984b12a6ffb6990675572e61dde06c134a0540"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-evidence-api.ts",
+      "bytes": 20506,
+      "sha256": "9a866a321bed4efa6aabc27eacdd3ec61ef8fe2701f2fb5c89736b0548048b67"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-tca-ledgers-api.ts",
+      "bytes": 7741,
+      "sha256": "e6ec57ade737fabe3d906176e2e114d3c96e4c2cd8c384ed2ca91ec107b9b39b"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-ledger-schema.ts",
+      "bytes": 8937,
+      "sha256": "6ee9ee7c3c3dd2e8af60a02b63ae6479c3fcb2e619df2ed671516152bb67d15c"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-public-tail-latency-schema.ts",
+      "bytes": 3760,
+      "sha256": "4e3f10cc59efb186bf140ce266d879c5c60666540adaa772bc4bbde1683c4b08"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-result-schema.ts",
+      "bytes": 9958,
+      "sha256": "da5617a726b1946d695b2ba1d753cd2cd7f47c1e8506cfada229b53f0016c7b7"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-scenario-schema.ts",
+      "bytes": 2624,
+      "sha256": "0b3f0da5d71215beea18847d85e57f87c26fd85096c38e624759f9600f4e6f2e"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-unit-charge-schema.ts",
+      "bytes": 3606,
+      "sha256": "608d967978c7c691623770309f021b08e886be74666cdd8da10b79c699d0cbc9"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-7bf631.d.mts",
+      "bytes": 509,
+      "sha256": "71415307cc4571c5d302bfe00e4df189989df0f2852dfaff1f63dfdb73cb8a0c"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-7bf631.json",
+      "bytes": 800800,
+      "sha256": "e7c2de7d6f743af03d89e9bffc08a5fc345887f654e5ac0be745cfdec5573caf"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-7bf631.mjs",
+      "bytes": 382634,
+      "sha256": "dfd39279180d6784b258f338b43f951086b6945718781a7fdba999b61311e3cf"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-11a0b9.d.mts",
+      "bytes": 212,
+      "sha256": "b2547d8c7196e98f590880cf9a07fa74608c6a31ff1fc8d24941780e97a8ca6b"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-11a0b9.json",
+      "bytes": 457678,
+      "sha256": "f3771f63f33e09adce92d1b74b226485cf86e5a80a2ec98a4d970c05a472105a"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-11a0b9.mjs",
+      "bytes": 123889,
+      "sha256": "88e1bd307282ab50ae5fea4d7701c8fe6c19876439e3480943d3e25b6974a74d"
+    },
+    {
+      "path": "src/infrastructure/tca/engine-artifact-registry.ts",
+      "bytes": 3896,
+      "sha256": "200a65bb5c42a379c0cf5bfd75fbce274b25500fa8cf91ada58642eb68299e7d"
+    },
+    {
+      "path": "src/infrastructure/tca/legacy-projection-artifact-registry.ts",
+      "bytes": 3328,
+      "sha256": "b5ebd5ce70364d1daa205b17108c99a837acbfd0afdbea4d1b4f5f807b48a734"
+    }
+  ],
+  "receivingOnlySha": "c8afb0ef5ec352c5cc0e6fb0bd8d7c246428c357",
+  "noUncommittedOverwrite": true,
+  "manualCommonEdits": false,
+  "parentMustNotRepick": true
+}

@@ -1,0 +1,303 @@
+src/application/enterprise/billing-counterfactual.ts(92,54): error TS2339: Property 'unitCharge' does not exist on type 'CostLineRevision'.
+src/application/enterprise/billing-counterfactual.ts(95,11): error TS2339: Property 'unitCharge' does not exist on type 'CostLineRevision'.
+src/application/enterprise/billing-counterfactual.ts(97,23): error TS2339: Property 'unitCharge' does not exist on type 'CostLineRevision'.
+src/application/enterprise/billing-counterfactual.ts(98,36): error TS2339: Property 'unitCharge' does not exist on type 'CostLineRevision'.
+src/application/enterprise/billing-counterfactual.ts(101,12): error TS2339: Property 'unitCharge' does not exist on type 'CostLineRevision'.
+src/application/enterprise/billing-counterfactual.ts(102,23): error TS2339: Property 'unitCharge' does not exist on type 'CostLineRevision'.
+src/application/enterprise/billing-counterfactual.ts(112,8): error TS7006: Parameter 'fact' implicitly has an 'any' type.
+src/application/enterprise/billing-counterfactual.ts(114,52): error TS7006: Parameter 'fact' implicitly has an 'any' type.
+src/application/enterprise/billing-counterfactual.ts(131,41): error TS2339: Property 'unitCharge' does not exist on type 'CostLineRevision'.
+src/application/enterprise/billing-counterfactual.ts(144,10): error TS2339: Property 'unitCharge' does not exist on type 'CostLineRevision'.
+src/application/enterprise/billing-counterfactual.ts(149,21): error TS2339: Property 'unitCharge' does not exist on type 'CostLineRevision'.
+src/application/enterprise/billing-counterfactual.ts(150,21): error TS7006: Parameter 'fact' implicitly has an 'any' type.
+src/application/enterprise/billing-counterfactual.ts(151,24): error TS7006: Parameter 'ref' implicitly has an 'any' type.
+src/application/enterprise/ports/enterprise-unit-of-work.ts(52,5): error TS2344: Type '"getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion"' does not satisfy the constraint 'keyof CostLedgerRepository'.
+  Type '"readChargeConversion"' is not assignable to type 'keyof CostLedgerRepository'.
+src/application/enterprise/use-cases/billing-production.ts(78,9): error TS2345: Argument of type 'BillingProductionTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/billing-production.ts(514,17): error TS2345: Argument of type 'BillingProductionTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(356,38): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(359,11): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(369,46): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(372,13): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(411,15): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(423,9): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(436,11): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(452,26): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(487,9): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(508,40): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(509,26): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(524,42): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(526,11): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(540,15): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(547,15): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(563,26): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(572,9): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(581,11): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(588,11): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(626,9): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(940,20): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(986,40): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(992,13): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(1001,45): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(1111,38): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(1112,26): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(1124,13): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(1138,13): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(1145,15): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(1181,11): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(1189,45): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/decisions.ts(1192,13): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/enterprise-operations.ts(222,73): error TS2345: Argument of type 'OperatingTransactionalPorts' is not assignable to parameter of type 'OperatingReadPorts'.
+  Type 'OperatingTransactionalPorts' is not assignable to type 'EnterpriseReadPorts'.
+    Types of property 'costLedgers' are incompatible.
+      Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/enterprise-operations.ts(255,79): error TS2345: Argument of type 'OperatingTransactionalPorts' is not assignable to parameter of type 'OperatingReadPorts'.
+  Type 'OperatingTransactionalPorts' is not assignable to type 'EnterpriseReadPorts'.
+    Types of property 'costLedgers' are incompatible.
+      Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/enterprise-operations.ts(303,9): error TS2345: Argument of type 'OperatingTransactionalPorts' is not assignable to parameter of type 'OperatingReadPorts'.
+  Type 'OperatingTransactionalPorts' is not assignable to type 'EnterpriseReadPorts'.
+    Types of property 'costLedgers' are incompatible.
+      Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/enterprise-operations.ts(516,9): error TS2345: Argument of type 'OperatingTransactionalPorts' is not assignable to parameter of type 'OperatingReadPorts'.
+  Type 'OperatingTransactionalPorts' is not assignable to type 'EnterpriseReadPorts'.
+    Types of property 'costLedgers' are incompatible.
+      Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/evaluate-economic-value.ts(82,36): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(302,11): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(594,56): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(599,53): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(670,38): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(734,38): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(815,9): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(1000,42): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(1022,9): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(1074,44): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(1075,51): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(1091,37): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(1322,9): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(1573,51): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/investments.ts(1688,39): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/observations.ts(160,26): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'ObservationReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/observations.ts(437,26): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'ObservationReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/observations.ts(884,26): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'ObservationReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/workload-mappings.ts(336,56): error TS2345: Argument of type 'WorkloadMappingTransactionalPorts' is not assignable to parameter of type 'WorkloadMappingReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/workload-mappings.ts(377,74): error TS2345: Argument of type 'WorkloadMappingTransactionalPorts' is not assignable to parameter of type 'WorkloadMappingReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/workload-mappings.ts(378,64): error TS2345: Argument of type 'WorkloadMappingTransactionalPorts' is not assignable to parameter of type 'WorkloadMappingReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/workload-mappings.ts(451,63): error TS2345: Argument of type 'WorkloadMappingTransactionalPorts' is not assignable to parameter of type 'WorkloadMappingReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/workload-mappings.ts(470,9): error TS2345: Argument of type 'WorkloadMappingTransactionalPorts' is not assignable to parameter of type 'WorkloadMappingReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/enterprise/use-cases/workload-mappings.ts(472,62): error TS2345: Argument of type 'WorkloadMappingTransactionalPorts' is not assignable to parameter of type 'WorkloadMappingReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/evaluations.ts(26,42): error TS2307: Cannot find module './public-tail-latency' or its corresponding type declarations.
+src/application/tca/evaluations.ts(70,15): error TS2339: Property 'publicTailLatency' does not exist on type 'EnterpriseScope & { readonly boundaryRevisionId: string; readonly boundaryHash: string; readonly ledgerRevisionId: string; readonly ledgerHash: string; readonly policyVersion: "tca-recognition/1"; readonly outcomeDefinitionRevisionId: string | null; readonly outcome: OutcomeDenominator; }'.
+src/application/tca/evaluations.ts(72,37): error TS2339: Property 'publicTailLatency' does not exist on type 'EnterpriseScope & { readonly boundaryRevisionId: string; readonly boundaryHash: string; readonly ledgerRevisionId: string; readonly ledgerHash: string; readonly policyVersion: "tca-recognition/1"; readonly outcomeDefinitionRevisionId: string | null; readonly outcome: OutcomeDenominator; }'.
+src/application/tca/evaluations.ts(75,17): error TS2339: Property 'publicTailLatency' does not exist on type 'EnterpriseScope & { readonly boundaryRevisionId: string; readonly boundaryHash: string; readonly ledgerRevisionId: string; readonly ledgerHash: string; readonly policyVersion: "tca-recognition/1"; readonly outcomeDefinitionRevisionId: string | null; readonly outcome: OutcomeDenominator; }'.
+src/application/tca/evaluations.ts(178,36): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/evaluations.ts(205,36): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/evaluations.ts(326,40): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/evaluations.ts(329,71): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/evaluations.ts(395,60): error TS2339: Property 'publicTailLatency' does not exist on type 'TcaPlanResult'.
+src/application/tca/ledger-commands.ts(34,65): error TS2307: Cannot find module './unit-charge-source' or its corresponding type declarations.
+src/application/tca/ledger-commands.ts(189,36): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/ledger-commands.ts(190,38): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/ledger-commands.ts(196,43): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/ledger-commands.ts(209,36): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/ledger-commands.ts(231,28): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/ledger-commands.ts(242,43): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/ledger-commands.ts(256,33): error TS2339: Property 'unitCharge' does not exist on type '{ rate: Money | null; scope: { readonly kind: "unallocated"; } | { readonly kind: "direct_workload"; readonly projectWorkloadId: string; } | { readonly kind: "shared_pool"; readonly resourceId: string; readonly resourceRevisionId: string; }; ... 21 more ...; provenance: EnterpriseProvenance; }'.
+src/application/tca/legacy-plan-ledger-commands.ts(191,48): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/legacy-plan-ledger-commands.ts(211,48): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/shared-resource-ledger-commands.ts(125,49): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/shared-resource-ledger-commands.ts(142,49): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/support-charge-commands.ts(128,61): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/support-charge-commands.ts(343,48): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/application/tca/support-charge-commands.ts(355,48): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/billing-confirmation-signals.ts(13,68): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/billing-production-unit-of-work.ts(54,77): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/billing-production-unit-of-work.ts(57,11): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/customer-review-material-unit-of-work.ts(62,15): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/customer-review-material-unit-of-work.ts(78,15): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/enterprise-observation-unit-of-work.ts(408,7): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/enterprise-review-export-unit-of-work.ts(59,15): error TS2345: Argument of type 'EnterpriseTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/enterprise-unit-of-work.ts(114,5): error TS2741: Property 'readChargeConversion' is missing in type '{ readFxReference: (scope: EnterpriseScope, revisionId: string) => Promise<FixedTcaFxReference | null>; ... 4 more ...; getLedgerRevision: (scope: EnterpriseScope, id: string) => Promise<...>; }' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/repositories/customer-review-native-dispatcher.ts(223,11): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/repositories/customer-review-native-dispatcher.ts(232,66): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/repositories/customer-review-native-dispatcher.ts(235,50): error TS2345: Argument of type 'ObservationTransactionalPorts' is not assignable to parameter of type 'EnterpriseReadPorts'.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.
+src/infrastructure/db/repositories/tca-evaluation-repository.ts(31,42): error TS2307: Cannot find module '@/application/tca/public-tail-latency' or its corresponding type declarations.
+src/infrastructure/db/repositories/tca-evaluation-repository.ts(33,55): error TS2307: Cannot find module './tca-shared-resource-allocation-reader' or its corresponding type declarations.
+src/infrastructure/db/repositories/tca-evaluation-repository.ts(149,35): error TS2339: Property 'publicTailLatency' does not exist on type 'EnterpriseScope & { readonly boundaryRevisionId: string; readonly boundaryHash: string; readonly ledgerRevisionId: string; readonly ledgerHash: string; readonly policyVersion: "tca-recognition/1"; readonly outcomeDefinitionRevisionId: string | null; readonly outcome: OutcomeDenominator; }'.
+src/infrastructure/db/repositories/tca-evaluation-repository.ts(154,39): error TS2339: Property 'publicTailLatency' does not exist on type 'EnterpriseScope & { readonly boundaryRevisionId: string; readonly boundaryHash: string; readonly ledgerRevisionId: string; readonly ledgerHash: string; readonly policyVersion: "tca-recognition/1"; readonly outcomeDefinitionRevisionId: string | null; readonly outcome: OutcomeDenominator; }'.
+src/infrastructure/db/repositories/tca-ledger-store.ts(35,68): error TS2307: Cannot find module './tca-unit-charge-binding' or its corresponding type declarations.
+src/infrastructure/db/repositories/tca-ledger-store.ts(36,55): error TS2307: Cannot find module './tca-shared-resource-allocation-reader' or its corresponding type declarations.
+test/support/enterprise-observations.ts(178,21): error TS2352: Conversion of type 'ObservationTransactionalPorts' to type 'ObservationReadPorts' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Types of property 'costLedgers' are incompatible.
+    Property 'readChargeConversion' is missing in type 'CostLedgerRepository' but required in type 'Pick<CostLedgerRepository, "getLedger" | "getBoundaryRevision" | "getCostLineRevision" | "getLedgerRevision" | "readFxReference" | "readPriceReference" | "readChargeConversion">'.

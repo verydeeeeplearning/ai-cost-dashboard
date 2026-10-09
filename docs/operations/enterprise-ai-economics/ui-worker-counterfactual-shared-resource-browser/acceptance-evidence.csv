@@ -1,0 +1,25 @@
+id,priorCriterionId,criterion,status,evidenceKind,evidence
+BCF01,CF04,취소 write0·반복 저장 요청1·v2 고정 CAS,PASS,actual Next HTTP/memory SQL/browser,native/browser-r7/actuals-evidence.json
+BCF02,CF02,7단계 고정 선택 복원·재방문·뒤로가기,PASS,actual browser/synthetic input,native/browser-r7/actuals-evidence.json
+BCF03,CF05,25USD 동일 범위 비교·suffix 미선택 미산정,PASS,actual Next/Result3 read; unchanged-stage zero case,native/browser-r7/actuals-evidence.json
+BCF04,CF06,매핑 generation2 정정·과거 고정 revision 동일·현재 head2,PASS,actual Next fixed GET,native/browser-r7/actuals-evidence.json
+BCF05,CF06,다른 비용 경계 TC pin 거절·입력 보존·표시 제거·재방문,PASS,actual Next COMPARISON_SCOPE_MISMATCH422,native/server-r7/server-journal.json
+BCF06,CF06,청구 source process 회수 성공 key replay 차단·write증가0,PASS,actual source rights CAS +VALIDATION_BLOCKED422,native/browser-r7/actuals-evidence.json
+BCF07,CF06,서로 다른 인자 변화의 불법 factor 전이 전수,UNRUN,no new actual claim,owner backend gate remains separate
+BSR01,SR05,공유 원천3M·배부1.8M/.9M·미배부.3M·capacityunknown,PASS,actual Next/SQL-derived synthetic assumption,native/browser-r7/resources-evidence.json
+BSR02,SR06,native 취소write0·반복click request1·고정 GET,PASS,actual Next/native ledger,native/browser-r7/resources-evidence.json
+BSR03,SR07,새 Result3/Input7 고정 TC 1.8M·scope/pin/fingerprint,PASS,actual production engine via Next,native/browser-r7/resources-evidence.json
+BSR04,SR10,실제 브라우저 CSV 저장·현재 fullprojection·지문/행/금액/합성 표식/해시,PASS,actual browser file bytes +server currentaccess,native/csv-byte-verification.json
+BSR05,SR12,재방문·뒤로가기·배부 .5/.3 정정·새native/TC1.5M,PASS,actual browser/SQL,native/browser-r7/resources-evidence.json
+BSR06,SR12,정정 후 원래 고정 원장과 TC document 동일,PASS,actual fixed GET equality,native/browser-r7/resources-evidence.json
+BSR07,SR11,viewer 현재process 성공key replay403,PASS,actual current membership/Next,native/browser-r7/resources-evidence.json
+BSR08,SR09,membership removed 현재read404·비용/TC/CSV 표시 제거,PASS,actual DB membership/currentread/browser,native/browser-r7/resources-evidence.json
+BSR09,SR09,합성 organization_reference의 viewer read 허용,PASS,actual available projection,native/browser-r7/resources-evidence.json
+BSR10,SR09,source read denied의 restricted200 projection,UNRUN,preserved mock unit PASS only,native/owning-final-tests.json
+BSR11,SR11,고객 원천/실인증/운영DB/실제실행 proof,UNRUN,synthetic inputs and actor only,outside this delivery
+BSR12,SR12,CSV durable file replay,UNRUN,server export idempotencyExempt,no durable retransmission claim
+BUI01,UI01,390px 두 화면·저장/재방문/정정/취소/반복/뒤로가기,PASS,actual Chromium1243/Next,native/browser-r7/browser-results.json
+BUI02,UI02,소유51files184 unique시험·생성타입·해당lint·arch·format,PASS,actual tooling; unit inputs mock,native/owning-final-tests.json
+BUI03,UI02,13px 최소글자 기준 기존 oracle2시험,PASS,actual style oracle,native/minimum-font-size-tests.json
+BUI04,SR01,86 frozen4702 blob SHA256 대사 및 receiving-only,PASS,actual file receipt,native/runtime-86-receipt.json
+BUI05,UI01,새 product build·동일build E2E·whole coverage,UNRUN,separate owner sequence,no new whole gate or180AC upgrade
