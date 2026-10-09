@@ -1,0 +1,76 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/provider-offerings-production.test.ts (6 tests | 3 failed) 8414ms
+   ❯ 공급상품 정식 저장·고정 권리 및 독립 채널 (6)
+     × 실제 HTTP 저장은 미평가 null을 보존하고 등록 감사·멱등 replay를 같은 DB에서 대사한다 46ms
+     × 현재 process 회수 후 과거 문서는 고정 유지하며 다른 키 신규 채택과 동일 키 replay를 거부한다 296ms
+     × 자기일치 hash를 다시 계산한 미등록 필드를 직접 SQL 쓰기에서 거부한다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/provider-offerings-production.test.ts > 공급상품 정식 저장·고정 권리 및 독립 채널 > 실제 HTTP 저장은 미평가 null을 보존하고 등록 감사·멱등 replay를 같은 DB에서 대사한다
+AssertionError: expected undefined to deeply equal { Object (status, score, ...) }
+
+- Expected:
+{
+  "grade": null,
+  "rank": null,
+  "score": null,
+  "status": "unknown",
+}
+
++ Received:
+undefined
+
+ ❯ test/integration/http/provider-offerings-production.test.ts:30:22
+     28|     expect(r.status,r.body as string).toBe(201)
+     29|     const v=r.body as ProviderOfferingView
+     30|     expect(v.rating).toEqual({status:'unknown',score:null,grade:null,r…
+       |                      ^
+     31|     expect(v.publicAssessment).toBeNull();expect(v.technicalMeasuremen…
+     32|     const replay=await callRoute(f.routes.create,request(),params())
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |db| test/integration/http/provider-offerings-production.test.ts > 공급상품 정식 저장·고정 권리 및 독립 채널 > 현재 process 회수 후 과거 문서는 고정 유지하며 다른 키 신규 채택과 동일 키 replay를 거부한다
+AssertionError: expected 422 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 422
+
+ ❯ test/integration/http/provider-offerings-production.test.ts:65:40
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |db| test/integration/http/provider-offerings-production.test.ts > 공급상품 정식 저장·고정 권리 및 독립 채널 > 자기일치 hash를 다시 계산한 미등록 필드를 직접 SQL 쓰기에서 거부한다
+AssertionError: expected undefined to match object { code: '23514' }
+
+- Expected:
+{
+  "code": "23514",
+}
+
++ Received:
+undefined
+
+ ❯ test/integration/http/provider-offerings-production.test.ts:80:21
+     78|       throw rollback
+     79|     })}catch(e){if(e!==rollback)throw e}
+     80|     expect(failure).toMatchObject({code:'23514'})
+       |                     ^
+     81|   })
+     82|   it('정식 169 table backup는 실제 엄격 reader로 복원하며 고정 공급상품을 포함한다',async()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  18:03:04
+   Duration  18.38s (tests 47%, import 29%, transform 24%)
+

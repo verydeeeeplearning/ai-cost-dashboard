@@ -855,9 +855,11 @@ export class DrizzleEnterpriseEvidenceRepository implements EnterpriseEvidenceRe
       const table =
           target.type === 'business_service'
             ? 'business_service_revisions'
-            : target.type === 'commercial_contract'
-              ? 'enterprise_commercial_contract_revisions'
-              : 'enterprise_resource_pool_revisions',
+            : target.type === 'provider_offering'
+              ? 'provider_offering_revisions'
+              : target.type === 'commercial_contract'
+                ? 'enterprise_commercial_contract_revisions'
+                : 'enterprise_resource_pool_revisions',
         entity = target.type === 'business_service' ? 'service_id' : 'entity_id'
       const found = await this.database.execute(
         sql`select id from ${sql.identifier(table)} where id=${target.revisionId} and ${sql.identifier(entity)}=${target.entityId} and organization_id=${context.organizationId} and data_mode=${context.dataMode}`,

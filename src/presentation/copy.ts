@@ -29,6 +29,11 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'provider.offering.created': '공급상품 등록',
+  'provider.offering.revised': '공급상품 개정',
+  'provider.price.recorded': '공급상품 가격 기록',
+  'provider.applicability.recorded': '공급상품 근거 적용성 기록',
+  'provider.input.frozen': '공급상품 입력 고정',
   'enterprise.customer_review_materials_revised': '고객 검토 자료 개정',
   'enterprise.customer_review_evaluated': '고객 검토 새 평가 생성',
   'enterprise.billing_demo_admitted': '합성 청구 원문 등록',

@@ -77,6 +77,39 @@ import { createEnterpriseSupportChargeRoutes } from './enterprise-support-charge
 import { createEvidenceRetentionRoutes } from './enterprise-evidence-retention-api'
 import { DrizzleEvidenceRetentionUnitOfWork } from '@/infrastructure/db/evidence-retention-unit-of-work'
 import type { EvidenceRetentionUnitOfWork } from '@/application/enterprise/ports/evidence-retention'
+import { createProviderOfferingRoutes } from './provider-offerings-api'
+import { DrizzleProviderOfferingUnitOfWork } from '@/infrastructure/db/provider-offering-unit-of-work'
+import type { ProviderOfferingUnitOfWork } from '@/application/providers/ports/provider-offering-repository'
+import { recordProviderAudit } from '@/application/providers/provider-audit-recorder'
+
+export function providerOfferingDependencies() {
+  const common = enterpriseDependencies()
+  const database = getDatabase(getServerContainer().config)
+  const unavailable = async (): Promise<never> => {
+    throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  }
+  const unitOfWork: ProviderOfferingUnitOfWork = database.ok
+    ? new DrizzleProviderOfferingUnitOfWork(database.db)
+    : { run: unavailable, readSnapshot: unavailable, writeSnapshot: unavailable }
+  return {
+    ...common,
+    unitOfWork,
+    writerEnabled: common.capabilities.provider_offerings,
+    recordProviderAudit,
+    idempotency: database.ok
+      ? { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher: common.hasher }
+      : undefined,
+  }
+}
+let providerRoutes: ReturnType<typeof createProviderOfferingRoutes> | null = null
+export function enterpriseProviderOfferingRoute(
+  id: keyof ReturnType<typeof createProviderOfferingRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    providerRoutes ??= createProviderOfferingRoutes(providerOfferingDependencies())
+    return providerRoutes[id](request, context)
+  }
+}
 
 export function enterpriseDependencies() {
   const container = getServerContainer()

@@ -287,6 +287,27 @@ export function createProviderOfferingRoutes(deps: ProviderOfferingApiDependenci
       },
       deps,
     ),
+    prices: defineRoute(
+      {
+        method: 'GET',
+        requires: ['database', 'auth'],
+        route: base + '/:offeringId/prices',
+        handle: async (c) => {
+          const q = query(c.request, z.strictObject({ dataMode: mode, offeringRevisionId: id }))
+          return {
+            status: 200,
+            headers,
+            body: await service.prices(
+              await requestContext(c),
+              scope(c.params, q.dataMode),
+              key(c.params, 'offeringId'),
+              q.offeringRevisionId,
+            ),
+          }
+        },
+      },
+      deps,
+    ),
     readFrozen: defineRoute(
       {
         method: 'GET',

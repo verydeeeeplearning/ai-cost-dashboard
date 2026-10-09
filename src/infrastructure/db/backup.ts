@@ -39,6 +39,7 @@ import { DrizzleEnterpriseReviewExportRepository } from './repositories/enterpri
 import { DrizzleEnterpriseReviewShareRepository } from './repositories/enterprise-review-share-repository'
 import { DrizzleEnterpriseEvidenceRepository } from './repositories/enterprise-evidence-repository'
 import { DrizzleEvidenceRetentionRepository } from './repositories/evidence-retention-repository'
+import { DrizzleProviderOfferingRepository } from './repositories/provider-offering-repository'
 
 const MAGIC = Buffer.from('ACDBBACK1')
 const MAX_SQL_BYTES = 512 * 1024 * 1024
@@ -339,6 +340,31 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   }
   const db = drizzle({ client: pg })
   const services = new DrizzleBusinessServiceRepository(db)
+  const providerOfferings = new DrizzleProviderOfferingRepository(db)
+  if (
+    snapshot.tables.some((t) => t.schema === 'public' && t.name === 'provider_application_heads')
+  ) {
+    const heads = await pg.query<{
+      organization_id: string
+      data_mode: 'demo' | 'customer'
+      offering_revision_id: string
+      channel: string
+    }>(
+      'select organization_id,data_mode,offering_revision_id,channel from provider_application_heads',
+    )
+    for (const head of heads.rows) {
+      if (head.channel !== 'public_assessment' && head.channel !== 'technical_measurement')
+        throw new Error('복원한 공급상품 채널이 유효하지 않다.')
+      if (
+        !(await providerOfferings.getApplicationHead(
+          { organizationId: head.organization_id, dataMode: head.data_mode },
+          head.offering_revision_id,
+          head.channel,
+        ))
+      )
+        throw new Error('복원한 공급상품 채널 head를 읽을 수 없다.')
+    }
+  }
   const cases = new DrizzleDecisionCaseRepository(db)
   const evaluations = new DrizzleEnterpriseEvaluationRepository(db)
   const measurements = new DrizzleEnterpriseMeasurementRepository(db)
@@ -365,6 +391,11 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   const reviewMaterials = new DrizzleCustomerReviewMaterialRepository(db, false, materialResolver)
   const customerNativeRuns = new DrizzleCustomerReviewNativeDispatcher(db, common, reviewMaterials)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
+    ['provider_offerings', (scope, id) => providerOfferings.getOffering(scope, id)],
+    ['provider_offering_revisions', (scope, id) => providerOfferings.getRevision(scope, id)],
+    ['provider_price_revisions', (scope, id) => providerOfferings.getPrice(scope, id)],
+    ['provider_application_revisions', (scope, id) => providerOfferings.getApplication(scope, id)],
+    ['provider_frozen_inputs', (scope, id) => providerOfferings.getFrozenInput(scope, id)],
     [
       'billing_ledger_materializations',
       (scope, id) => billingLedgerMaterializations.getById(scope, id),

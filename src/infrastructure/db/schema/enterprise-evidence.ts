@@ -1,4 +1,5 @@
 import { sql } from 'drizzle-orm'
+import { providerOfferingRevisions } from './provider-offerings'
 import {
   type AnyPgColumn,
   boolean,
@@ -360,6 +361,12 @@ export const enterpriseApplicabilityRevisions = pgTable(
     targetType: text('target_type').notNull(),
     targetEntityId: uuid('target_entity_id'),
     targetRevisionId: uuid('target_revision_id').notNull(),
+    providerOfferingEntityId: uuid('provider_offering_entity_id').generatedAlwaysAs(
+      sql`CASE WHEN target_type='provider_offering' THEN target_entity_id END`,
+    ),
+    providerOfferingRevisionId: uuid('provider_offering_revision_id').generatedAlwaysAs(
+      sql`CASE WHEN target_type='provider_offering' THEN target_revision_id END`,
+    ),
     status: text('status').notNull(),
     reviewedAs: text('reviewed_as').notNull(),
     reviewerId: uuid('reviewer_id').notNull(),
@@ -401,6 +408,21 @@ export const enterpriseApplicabilityRevisions = pgTable(
       columns: [t.catalogTargetRevisionId, t.catalogTargetScopeKey],
       foreignColumns: [referenceRevisions.id, referenceRevisions.scopeKey],
     }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_ee_app_provider',
+      columns: [
+        t.organizationId,
+        t.dataMode,
+        t.providerOfferingEntityId,
+        t.providerOfferingRevisionId,
+      ],
+      foreignColumns: [
+        providerOfferingRevisions.organizationId,
+        providerOfferingRevisions.dataMode,
+        providerOfferingRevisions.entityId,
+        providerOfferingRevisions.id,
+      ],
+    }).onDelete('restrict'),
     scopeCheck('ck_evidence_applicability_scope', t),
     check(
       'ck_evidence_applicability_source_scope',
@@ -412,7 +434,7 @@ export const enterpriseApplicabilityRevisions = pgTable(
     ),
     check(
       'ck_evidence_applicability_target',
-      sql`(${t.targetType}='catalog_reference' and ${t.scopeKey}='public' and ${t.targetEntityId} is null and ${t.catalogTargetRevisionId} is not null and ${t.catalogTargetScopeKey} is not null and ${t.catalogTargetRevisionId}=${t.targetRevisionId} and ${t.catalogTargetScopeKey}='public' and ${t.serviceEntityId} is null and ${t.serviceRevisionId} is null) or (${t.targetType}='business_service' and ${t.organizationId} is not null and ${t.targetEntityId} is not null and ${t.serviceEntityId} is not null and ${t.serviceRevisionId} is not null and ${t.serviceEntityId}=${t.targetEntityId} and ${t.serviceRevisionId}=${t.targetRevisionId} and ${t.catalogTargetRevisionId} is null and ${t.catalogTargetScopeKey} is null) or (${t.targetType} in ('commercial_contract','resource_pool') and ${t.organizationId} is not null and ${t.targetEntityId} is not null and ${t.serviceEntityId} is null and ${t.serviceRevisionId} is null and ${t.catalogTargetRevisionId} is null and ${t.catalogTargetScopeKey} is null)`,
+      sql`(${t.targetType}='catalog_reference' and ${t.scopeKey}='public' and ${t.targetEntityId} is null and ${t.catalogTargetRevisionId} is not null and ${t.catalogTargetScopeKey} is not null and ${t.catalogTargetRevisionId}=${t.targetRevisionId} and ${t.catalogTargetScopeKey}='public' and ${t.serviceEntityId} is null and ${t.serviceRevisionId} is null) or (${t.targetType}='business_service' and ${t.organizationId} is not null and ${t.targetEntityId} is not null and ${t.serviceEntityId} is not null and ${t.serviceRevisionId} is not null and ${t.serviceEntityId}=${t.targetEntityId} and ${t.serviceRevisionId}=${t.targetRevisionId} and ${t.catalogTargetRevisionId} is null and ${t.catalogTargetScopeKey} is null) or (${t.targetType} in ('commercial_contract','resource_pool','provider_offering') and ${t.organizationId} is not null and ${t.targetEntityId} is not null and ${t.serviceEntityId} is null and ${t.serviceRevisionId} is null and ${t.catalogTargetRevisionId} is null and ${t.catalogTargetScopeKey} is null)`,
     ),
   ],
 )

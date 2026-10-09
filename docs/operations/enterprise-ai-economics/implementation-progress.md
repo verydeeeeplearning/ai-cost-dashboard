@@ -533,3 +533,15 @@ UI 증거c33eba70는4cd35084로 수신했으며98개 원본/502331bytes를commit
 ### 2026-10-09 계약 인식 정책 storage/reader 통합
 
 정식0051·동일 transaction 정책/계약/감사·CAS/멱등·current role/read/process·strict backup·comparison composition을 연결했다. 합성 demo 6파일54시험 PASS, typecheck/scoped ESLint warning0/architecture/db:check163table PASS. 금액·시각·지급상태 보존과 과거 고정 정책 조회, 현재 역할 철회/replay, SQL 자기일치 위조 차단 및 시점별 네 projection을 검증했다. 증거: contract-recognition-storage/README.md, proof-manifest.json 및 raw native logs. EE-UX-08 전체는 S07 canonical browser 미실행으로 PARTIAL이며 고객/Clerk/livePG/whole build·coverage는 별도 미실행이다. 원본55ID/180oracle를 수정하거나 테스트수로 기능 완료를 환산하지 않았다. UI source/report 64cacf3/2a2c565 및5e6f0c16/5d955213의109+171 Git blobs exact hash PASS, CSV후속8654ceb/3f12544 수신. 공급상품98433b34는 source receipt만 완료했고 공통 저장/consumer 연결은 진행중이다. 기존 output/와 원본 RED 로그를 보존했다.
+
+
+### 2026-10-09 공급상품 공통 저장·권리·API checkpoint
+
+공급상품 leaf98433b34 위에 정식0052의6table·provider_offering 근거 target·same-tx UoW·capability 기본false·등록 감사5개·thin Next7파일/9handler·고정 가격 history GET·strict backup/head/parent reader를 연결했다. 합성 demo 실제 HTTP/DB10시험과 기존 provider/감사/기능허용6파일33회귀를 검증했고 SQL 자기일치 hash 위조/채널 교체·현재 process와DB역할 회수·감사 후rollback·암호화 복원 경계를 대사했다. 원본 RED·중간 SQL/시험계약/architecture 실패를 provider-offerings-common/native에 보존했다. 최종 품질/명령/바이트 hash는 provider-offerings-common 보고에 고정하며 정식 schema169table no drift이다.
+
+P02/P03/P06 전체는 TC/안건/승인 실제 consumer 및 canonical 화면/권리/CSV 여정이 남아 PARTIAL을 유지한다. public quote/가격의 추출·단위/상품조건 정책 검증은 합성 hypothesis 검증과 구분한다. 기존 실제 엔진project→service source bridge, S07/TC lineage canonical 조립, 최종 whole/build/180은 별도 남은 작업이다. 원본55·180 신규승격0이며 시험수로 기능완료를 환산하지 않았다. UI3192 PID14192 preview GET200을 제공했고 해당 source/cache/process는 변경하지 않았다. 기존 guard6root+새preview+자신 report에서4GiB/16GiB/320MiB예약을 유지했으며 삭제·운영·고객·Clerk·외부발송·main 변경을 하지 않았다.
+
+
+### 2026-10-09 canonical 계약 전환/TC·CSV 연결 고정
+
+`bed2d451fc84419bc81518e59e27304af14c9bb6`에서 S07 고정 계약 전환 패널과 TC `fixedResult` 슬롯/현재 권한 조회·CSV leaf를 조립했다. 부모 요청 시 pending leaf read/export abort, projection null에서 mount 보존, 이전 금액/CSV 중복 표시 제거를 DOM 4파일17시험과 타입/scoped lint/format으로 검증했다. exact committed runtime closure 842파일 해시는 작업 root `integration-canonical-runtime-contract-20261009.json`에 제공했다. supplied initial run ID는 leaf의 명시적 현재 권한 조회 흐름이며 새 canonical Chromium/서버 DB 브라우저는 아직 UNRUN이다. 공급자 변경과 이 작은 UI 커밋을 분리했다. 3192 사용자가 열 수 있는 기존 preview는 그대로 유지했다. 원래55/180 및 전체 PASS 승격0은 유지한다.

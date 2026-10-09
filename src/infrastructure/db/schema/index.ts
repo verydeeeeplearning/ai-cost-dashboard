@@ -182,3 +182,4 @@ export * from './customer-review-materials'
 export * from './billing-ledger-materializations'
 
 export * from './contract-recognition-policies'
+export * from './provider-offerings'

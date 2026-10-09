@@ -2,6 +2,7 @@ import { DrizzleContractRecognitionPolicyRepository } from './repositories/contr
 import { DrizzleLegacyPlanReplayReader } from './repositories/legacy-plan-replay-reader'
 import { DrizzleLegacyPlanProjectionRepository } from './repositories/legacy-plan-projection-repository'
 import 'server-only'
+import { DrizzleProviderOfferingRepository } from './repositories/provider-offering-repository'
 import { sql } from 'drizzle-orm'
 import type {
   EnterpriseReadPorts,
@@ -48,7 +49,18 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db, false, evidence)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
   const recognition = new DrizzleContractRecognitionPolicyRepository(db)
+  const providers = new DrizzleProviderOfferingRepository(db)
   return {
+    providerOfferings: {
+      listPrices: providers.listPrices.bind(providers),
+      list: providers.list.bind(providers),
+      getOffering: providers.getOffering.bind(providers),
+      getRevision: providers.getRevision.bind(providers),
+      getPrice: providers.getPrice.bind(providers),
+      getApplicationHead: providers.getApplicationHead.bind(providers),
+      getApplication: providers.getApplication.bind(providers),
+      getFrozenInput: providers.getFrozenInput.bind(providers),
+    },
     contractRecognitionPolicies: { getRevision: recognition.getRevision.bind(recognition) },
     supportCharges: {
       getPolicy: supportCharges.getPolicy.bind(supportCharges),
@@ -175,6 +187,7 @@ export function createEnterpriseTransactionalPorts(
     legacyPlanProjections: new DrizzleLegacyPlanProjectionRepository(db, true),
     decisionTargets: new DrizzleDecisionTargetReader(db),
     tcaEvaluations: new DrizzleTcaEvaluationRepository(db, true),
+    providerOfferings: new DrizzleProviderOfferingRepository(db, true),
     investmentPlans: new DrizzleEnterpriseInvestmentPlanRepository(db, true, evidence),
     resources,
     allocations: resources,

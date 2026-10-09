@@ -231,5 +231,6 @@ export function getEnterpriseCapabilities(): EnterpriseCapabilities {
     operations: process.env.ENTERPRISE_OPERATIONS_WRITES_ENABLED === 'true',
     workload_mappings: process.env.ENTERPRISE_WORKLOAD_MAPPING_WRITES_ENABLED === 'true',
     billing_scope: process.env.ENTERPRISE_BILLING_SCOPE_WRITES_ENABLED === 'true',
+    provider_offerings: process.env.ENTERPRISE_PROVIDER_OFFERING_WRITES_ENABLED === 'true',
   })
 }

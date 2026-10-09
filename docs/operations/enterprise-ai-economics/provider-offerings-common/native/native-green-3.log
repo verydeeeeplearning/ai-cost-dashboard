@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/provider-offerings-production.test.ts (10 tests | 1 failed) 10640ms
+   ❯ 공급상품 정식 저장·고정 권리 및 독립 채널 (10)
+     × 현재 DB 역할 회수는 캐시된 admin actor의 조회와 동일 키 replay를 차단한다 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/provider-offerings-production.test.ts > 공급상품 정식 저장·고정 권리 및 독립 채널 > 현재 DB 역할 회수는 캐시된 admin actor의 조회와 동일 키 replay를 차단한다
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ test/integration/http/provider-offerings-production.test.ts:119:27
+    117|       await f.database.client.query("update memberships set status='re…
+    118|       const read=await callRoute(f.routes.read,f.request(path(v.offeri…
+    119|       expect(read.status).toBe(403)
+       |                           ^
+    120|     } finally {await f.database.client.query("update memberships set r…
+    121|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  18:19:08
+   Duration  16.11s (tests 67%, transform 25%, import 8%)
+

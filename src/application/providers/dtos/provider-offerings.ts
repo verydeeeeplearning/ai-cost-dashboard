@@ -6,6 +6,7 @@ import type {
   ProviderPriceFields,
   ProviderFrozenInput,
   ProviderOfferingApprovalTarget,
+  ProviderPriceRevision,
 } from '@/domain/providers/provider-offering'
 import type {
   ProviderApplicationFields,
@@ -22,6 +23,15 @@ export interface ProviderOfferingView {
     readonly grade: string | null
     readonly rank: null
   }
+}
+export type ProviderOfferingRecord = Pick<ProviderOfferingView, 'offering' | 'revision'>
+export interface ProviderOfferingPriceHistory {
+  readonly offering: {
+    readonly entityId: string
+    readonly revisionId: string
+    readonly hash: string
+  }
+  readonly prices: readonly ProviderPriceRevision[]
 }
 export interface ProviderOfferingCreate {
   readonly scope: EnterpriseScope

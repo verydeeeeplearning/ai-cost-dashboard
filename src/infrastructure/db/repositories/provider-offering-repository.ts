@@ -145,13 +145,47 @@ export class DrizzleProviderOfferingRepository implements ProviderOfferingReposi
     const rows = await this.rows(
       sql`select * from provider_offerings where organization_id=${scope.organizationId}::uuid and data_mode=${scope.dataMode} and id=${id}::uuid ${this.inWriteTransaction ? sql`for update` : sql``}`,
     )
-    return rows[0] ? this.identity(rows[0]) : null
+    if (!rows[0]) return null
+    const owner = this.identity(rows[0])
+    const current = await this.getRevision(scope, owner.currentRevisionId)
+    if (!current || current.entityId !== owner.id || current.revisionNo !== owner.generation)
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return owner
   }
-  getRevision(scope: EnterpriseScope, id: string) {
-    return this.get('provider_offering_revisions', scope, id, providerOfferingRevisionSchema)
+  async getRevision(scope: EnterpriseScope, id: string) {
+    const value = await this.get(
+      'provider_offering_revisions',
+      scope,
+      id,
+      providerOfferingRevisionSchema,
+    )
+    if (!value) return null
+    await this.parent(value, (id) =>
+      this.get('provider_offering_revisions', scope, id, providerOfferingRevisionSchema),
+    )
+    return value
   }
-  getPrice(scope: EnterpriseScope, id: string) {
-    return this.get('provider_price_revisions', scope, id, providerPriceRevisionSchema)
+  async getPrice(scope: EnterpriseScope, id: string) {
+    const value = await this.get('provider_price_revisions', scope, id, providerPriceRevisionSchema)
+    if (!value) return null
+    await this.owner(scope, value.offeringId, value.offeringRevisionId)
+    await this.parent(value, (id) =>
+      this.get('provider_price_revisions', scope, id, providerPriceRevisionSchema),
+    )
+    await this.proof(scope, value.offeringId, value.offeringRevisionId, value.binding, false)
+    return value
+  }
+  async listPrices(scope: EnterpriseScope, offeringRevisionId: string) {
+    const rows = await this.rows(
+      sql`select * from provider_price_revisions where organization_id=${scope.organizationId}::uuid and data_mode=${scope.dataMode} and offering_revision_id=${offeringRevisionId}::uuid order by created_at,id`,
+    )
+    return Promise.all(
+      rows.map(async (row) => {
+        const value = await this.getPrice(scope, String(row.id))
+        if (!value) throw new PlatformError('INTEGRITY_VIOLATION')
+        return value
+      }),
+    )
   }
   async getApplicationHead(
     scope: EnterpriseScope,
@@ -181,10 +215,33 @@ export class DrizzleProviderOfferingRepository implements ProviderOfferingReposi
       v.data.channel !== channel
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
+    const current = await this.getApplication(scope, v.data.currentRevisionId)
+    if (
+      !current ||
+      current.entityId !== v.data.entityId ||
+      current.channel !== channel ||
+      current.offeringRevisionId !== revisionId ||
+      current.offeringId !== v.data.offeringId ||
+      current.revisionNo !== v.data.generation
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
     return v.data
   }
-  getApplication(scope: EnterpriseScope, id: string) {
-    return this.get('provider_application_revisions', scope, id, providerApplicationRevisionSchema)
+  async getApplication(scope: EnterpriseScope, id: string) {
+    const value = await this.get(
+      'provider_application_revisions',
+      scope,
+      id,
+      providerApplicationRevisionSchema,
+    )
+    if (!value) return null
+    await this.owner(scope, value.offeringId, value.offeringRevisionId)
+    await this.parent(value, (id) =>
+      this.get('provider_application_revisions', scope, id, providerApplicationRevisionSchema),
+    )
+    if (value.binding)
+      await this.proof(scope, value.offeringId, value.offeringRevisionId, value.binding, false)
+    return value
   }
   async getFrozenInput(scope: EnterpriseScope, id: string) {
     const v = await this.get('provider_frozen_inputs', scope, id, providerFrozenInputSchema)
@@ -209,7 +266,12 @@ export class DrizzleProviderOfferingRepository implements ProviderOfferingReposi
   ) {
     if (!value.parentRevisionId) return
     const old = await load(value.parentRevisionId)
-    if (!old || old.entityId !== value.entityId || old.revisionNo + 1 !== value.revisionNo)
+    if (
+      !old ||
+      old.entityId !== value.entityId ||
+      old.revisionNo + 1 !== value.revisionNo ||
+      new Date(old.createdAt).getTime() > new Date(value.createdAt).getTime()
+    )
       throw new PlatformError('INTEGRITY_VIOLATION')
   }
   private async insert(

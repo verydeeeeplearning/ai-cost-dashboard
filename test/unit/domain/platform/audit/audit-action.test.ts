@@ -2,6 +2,26 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'provider.offering.created': {
+    target: 'provider_offering',
+    details: ['dataMode', 'channel', 'syntheticDependency', 'reasonCode'],
+  },
+  'provider.offering.revised': {
+    target: 'provider_offering',
+    details: ['dataMode', 'channel', 'syntheticDependency', 'reasonCode'],
+  },
+  'provider.price.recorded': {
+    target: 'provider_offering',
+    details: ['dataMode', 'channel', 'syntheticDependency', 'reasonCode'],
+  },
+  'provider.applicability.recorded': {
+    target: 'provider_offering',
+    details: ['dataMode', 'channel', 'syntheticDependency', 'reasonCode'],
+  },
+  'provider.input.frozen': {
+    target: 'provider_offering',
+    details: ['dataMode', 'channel', 'syntheticDependency', 'reasonCode'],
+  },
   'enterprise.customer_review_materials_revised': {
     target: 'enterprise_customer_review',
     details: [
@@ -366,6 +386,11 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
 }
 
 const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
+  'provider.offering.created': [false, true],
+  'provider.offering.revised': [false, true],
+  'provider.price.recorded': [false, true],
+  'provider.applicability.recorded': [false, true],
+  'provider.input.frozen': [false, true],
   'enterprise.customer_review_materials_revised': [true, true],
   'enterprise.customer_review_evaluated': [false, true],
   'enterprise.customer_review_created': [false, true],

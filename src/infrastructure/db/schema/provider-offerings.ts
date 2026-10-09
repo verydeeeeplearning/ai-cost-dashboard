@@ -12,6 +12,46 @@ import {
   type AnyPgColumn,
 } from 'drizzle-orm/pg-core'
 import { organizations, users } from './identity'
+type ScopedRevisionColumns = [AnyPgColumn, AnyPgColumn, AnyPgColumn, AnyPgColumn]
+const offeringRevisionColumns = (): ScopedRevisionColumns => [
+  providerOfferingRevisions.organizationId,
+  providerOfferingRevisions.dataMode,
+  providerOfferingRevisions.entityId,
+  providerOfferingRevisions.id,
+]
+const priceRevisionColumns = (): ScopedRevisionColumns => [
+  providerPriceRevisions.organizationId,
+  providerPriceRevisions.dataMode,
+  providerPriceRevisions.entityId,
+  providerPriceRevisions.id,
+]
+const applicationRevisionColumns = (): ScopedRevisionColumns => [
+  providerApplicationRevisions.organizationId,
+  providerApplicationRevisions.dataMode,
+  providerApplicationRevisions.entityId,
+  providerApplicationRevisions.id,
+]
+const frozenRevisionColumns = (): ScopedRevisionColumns => [
+  providerFrozenInputs.organizationId,
+  providerFrozenInputs.dataMode,
+  providerFrozenInputs.entityId,
+  providerFrozenInputs.id,
+]
+const applicationBindingColumns = (): [
+  AnyPgColumn,
+  AnyPgColumn,
+  AnyPgColumn,
+  AnyPgColumn,
+  AnyPgColumn,
+  AnyPgColumn,
+] => [
+  providerApplicationRevisions.organizationId,
+  providerApplicationRevisions.dataMode,
+  providerApplicationRevisions.entityId,
+  providerApplicationRevisions.offeringRevisionId,
+  providerApplicationRevisions.channel,
+  providerApplicationRevisions.id,
+]
 const scope = () => ({
   organizationId: uuid('organization_id').notNull(),
   dataMode: text('data_mode').notNull(),
@@ -90,6 +130,11 @@ export const providerOfferings = pgTable(
     ...scoped('po', t),
     uniqueIndex('ux_po_scope').on(t.organizationId, t.dataMode, t.id),
     check('ck_po_generation', sql`${t.generation}>0`),
+    foreignKey({
+      name: 'fk_po_current',
+      columns: [t.organizationId, t.dataMode, t.id, t.currentRevisionId],
+      foreignColumns: offeringRevisionColumns(),
+    }).onDelete('restrict'),
   ],
 )
 export const providerOfferingRevisions = pgTable(
@@ -97,6 +142,11 @@ export const providerOfferingRevisions = pgTable(
   { ...meta() },
   (t) => [
     ...history('por', t),
+    foreignKey({
+      name: 'fk_por_parent',
+      columns: [t.organizationId, t.dataMode, t.entityId, t.parentRevisionId],
+      foreignColumns: offeringRevisionColumns(),
+    }).onDelete('restrict'),
     foreignKey({
       name: 'fk_por_owner',
       columns: [t.organizationId, t.dataMode, t.entityId],
@@ -134,7 +184,22 @@ const offeringFk = (
 export const providerPriceRevisions = pgTable(
   'provider_price_revisions',
   { ...meta(), ...offeringColumns() },
-  (t) => [...history('ppr', t), offeringFk('ppr', t)],
+  (t) => [
+    ...history('ppr', t),
+    offeringFk('ppr', t),
+    foreignKey({
+      name: 'fk_ppr_parent',
+      columns: [t.organizationId, t.dataMode, t.entityId, t.parentRevisionId],
+      foreignColumns: priceRevisionColumns(),
+    }).onDelete('restrict'),
+    uniqueIndex('ux_ppr_fixed').on(
+      t.organizationId,
+      t.dataMode,
+      t.offeringId,
+      t.offeringRevisionId,
+      t.id,
+    ),
+  ],
 )
 export const providerApplicationHeads = pgTable(
   'provider_application_heads',
@@ -158,6 +223,18 @@ export const providerApplicationHeads = pgTable(
       t.channel,
     ),
     offeringFk('pah', t),
+    foreignKey({
+      name: 'fk_pah_fixed_current',
+      columns: [
+        t.organizationId,
+        t.dataMode,
+        t.entityId,
+        t.offeringRevisionId,
+        t.channel,
+        t.currentRevisionId,
+      ],
+      foreignColumns: applicationBindingColumns(),
+    }).onDelete('restrict'),
     check(
       'ck_pah_channel',
       sql`${t.channel} in ('public_assessment','technical_measurement') and ${t.generation}>0`,
@@ -169,6 +246,30 @@ export const providerApplicationRevisions = pgTable(
   { ...meta(), ...offeringColumns(), channel: text('channel').notNull() },
   (t) => [
     ...history('par', t),
+    foreignKey({
+      name: 'fk_par_parent',
+      columns: [t.organizationId, t.dataMode, t.entityId, t.parentRevisionId],
+      foreignColumns: applicationRevisionColumns(),
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_par_fixed_head',
+      columns: [t.organizationId, t.dataMode, t.entityId, t.offeringRevisionId, t.channel],
+      foreignColumns: [
+        providerApplicationHeads.organizationId,
+        providerApplicationHeads.dataMode,
+        providerApplicationHeads.entityId,
+        providerApplicationHeads.offeringRevisionId,
+        providerApplicationHeads.channel,
+      ],
+    }).onDelete('restrict'),
+    uniqueIndex('ux_par_fixed_channel').on(
+      t.organizationId,
+      t.dataMode,
+      t.offeringId,
+      t.offeringRevisionId,
+      t.channel,
+      t.id,
+    ),
     uniqueIndex('ux_par_binding').on(
       t.organizationId,
       t.dataMode,
@@ -198,37 +299,76 @@ export const providerFrozenInputs = pgTable(
     priceRevisionId: uuid('price_revision_id').notNull(),
     publicAssessmentRevisionId: uuid('public_assessment_revision_id'),
     technicalMeasurementRevisionId: uuid('technical_measurement_revision_id'),
+    publicAssessmentChannel: text('public_assessment_channel').generatedAlwaysAs(
+      sql`'public_assessment'::text`,
+    ),
+    technicalMeasurementChannel: text('technical_measurement_channel').generatedAlwaysAs(
+      sql`'technical_measurement'::text`,
+    ),
   },
   (t) => [
     ...history('pfi', t),
+    foreignKey({
+      name: 'fk_pfi_parent',
+      columns: [t.organizationId, t.dataMode, t.entityId, t.parentRevisionId],
+      foreignColumns: frozenRevisionColumns(),
+    }).onDelete('restrict'),
     offeringFk('pfi', t),
     foreignKey({
       name: 'fk_pfi_price',
-      columns: [t.organizationId, t.dataMode, t.priceRevisionId],
+      columns: [
+        t.organizationId,
+        t.dataMode,
+        t.offeringId,
+        t.offeringRevisionId,
+        t.priceRevisionId,
+      ],
       foreignColumns: [
         providerPriceRevisions.organizationId,
         providerPriceRevisions.dataMode,
+        providerPriceRevisions.offeringId,
+        providerPriceRevisions.offeringRevisionId,
         providerPriceRevisions.id,
       ],
     }).onDelete('restrict'),
     foreignKey({
       name: 'fk_pfi_public',
-      columns: [t.organizationId, t.dataMode, t.publicAssessmentRevisionId],
+      columns: [
+        t.organizationId,
+        t.dataMode,
+        t.offeringId,
+        t.offeringRevisionId,
+        t.publicAssessmentChannel,
+        t.publicAssessmentRevisionId,
+      ],
       foreignColumns: [
         providerApplicationRevisions.organizationId,
         providerApplicationRevisions.dataMode,
+        providerApplicationRevisions.offeringId,
+        providerApplicationRevisions.offeringRevisionId,
+        providerApplicationRevisions.channel,
         providerApplicationRevisions.id,
       ],
     }).onDelete('restrict'),
     foreignKey({
       name: 'fk_pfi_technical',
-      columns: [t.organizationId, t.dataMode, t.technicalMeasurementRevisionId],
+      columns: [
+        t.organizationId,
+        t.dataMode,
+        t.offeringId,
+        t.offeringRevisionId,
+        t.technicalMeasurementChannel,
+        t.technicalMeasurementRevisionId,
+      ],
       foreignColumns: [
         providerApplicationRevisions.organizationId,
         providerApplicationRevisions.dataMode,
+        providerApplicationRevisions.offeringId,
+        providerApplicationRevisions.offeringRevisionId,
+        providerApplicationRevisions.channel,
         providerApplicationRevisions.id,
       ],
     }).onDelete('restrict'),
   ],
 )
-// Deferred head/parent foreign keys and immutable triggers are in the unnumbered integration SQL proposal.
+// 순환 head FK의 deferred 검사와 불변·권리 검증은 정식 append migration에서 등록한다.

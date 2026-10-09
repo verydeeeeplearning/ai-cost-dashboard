@@ -103,6 +103,7 @@ export interface EnterpriseEvidenceRevision extends EnterpriseRevision {
   readonly referenceRevisionId: string | null
 }
 export type EnterpriseApplicabilityTarget =
+  | { readonly type: 'provider_offering'; readonly entityId: string; readonly revisionId: string }
   | { readonly type: 'business_service'; readonly entityId: string; readonly revisionId: string }
   | { readonly type: 'commercial_contract'; readonly entityId: string; readonly revisionId: string }
   | { readonly type: 'resource_pool'; readonly entityId: string; readonly revisionId: string }

@@ -147,6 +147,11 @@ export const enterpriseApplicabilityRevisionSchema = z
     evidenceRevisionId: enterpriseUuidSchema,
     target: z.discriminatedUnion('type', [
       z.strictObject({
+        type: z.literal('provider_offering'),
+        entityId: enterpriseUuidSchema,
+        revisionId: enterpriseUuidSchema,
+      }),
+      z.strictObject({
         type: z.literal('business_service'),
         entityId: enterpriseUuidSchema,
         revisionId: enterpriseUuidSchema,

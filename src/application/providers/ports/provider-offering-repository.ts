@@ -10,14 +10,21 @@ import type {
   ProviderApplicationRevision,
   ProviderEvidenceChannel,
 } from '@/domain/providers/provider-evidence-applicability'
-import type { EnterpriseReadPorts } from '@/application/enterprise/ports/enterprise-unit-of-work'
-import type { EnterpriseCurrentWriteAccessReader } from '@/application/enterprise/ports/current-access-reader'
+import type { EnterpriseEvidenceRepository } from '@/application/enterprise/ports/evidence-repository'
+import type {
+  EnterpriseCurrentReadAccessReader,
+  EnterpriseCurrentWriteAccessReader,
+} from '@/application/enterprise/ports/current-access-reader'
 import type { TransactionalPorts } from '@/application/platform/ports/unit-of-work'
 export interface ProviderOfferingRepository {
   list(scope: EnterpriseScope, limit: number): Promise<readonly ProviderOffering[]>
   getOffering(scope: EnterpriseScope, id: string): Promise<ProviderOffering | null>
   getRevision(scope: EnterpriseScope, id: string): Promise<ProviderOfferingRevision | null>
   getPrice(scope: EnterpriseScope, id: string): Promise<ProviderPriceRevision | null>
+  listPrices(
+    scope: EnterpriseScope,
+    offeringRevisionId: string,
+  ): Promise<readonly ProviderPriceRevision[]>
   getApplicationHead(
     scope: EnterpriseScope,
     revisionId: string,
@@ -45,14 +52,18 @@ export type ProviderOfferingReader = Pick<
   | 'getOffering'
   | 'getRevision'
   | 'getPrice'
+  | 'listPrices'
   | 'getApplicationHead'
   | 'getApplication'
   | 'getFrozenInput'
 >
 export interface ProviderOfferingReadPorts {
   readonly providerOfferings: ProviderOfferingReader
-  readonly evidence: EnterpriseReadPorts['evidence']
-  readonly currentAccess: EnterpriseReadPorts['currentAccess']
+  readonly evidence: Pick<
+    EnterpriseEvidenceRepository,
+    'readFixedEvidenceBinding' | 'getSourceControl' | 'requireCurrentRights' | 'getRightsRevision'
+  >
+  readonly currentAccess: EnterpriseCurrentReadAccessReader
 }
 export interface ProviderOfferingWritePorts extends ProviderOfferingReadPorts, TransactionalPorts {
   readonly providerOfferings: ProviderOfferingRepository

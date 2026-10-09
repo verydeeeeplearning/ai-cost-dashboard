@@ -39,8 +39,10 @@ import type {
   ProviderFreezeInput,
   ProviderOfferingView,
   ProviderFrozenInputView,
+  ProviderOfferingPriceHistory,
 } from './dtos/provider-offerings'
 export interface ProviderAuditEvent {
+  readonly organizationId: string
   readonly action:
     | 'provider.offering.created'
     | 'provider.offering.revised'
@@ -274,6 +276,7 @@ export class ProviderOfferings {
     channel: ProviderAuditEvent['details']['channel'] = 'none',
   ) {
     return this.deps.recordProviderAudit(p, ctx, {
+      organizationId: scope.organizationId,
       action,
       offeringId,
       beforeRevisionId: before,
@@ -721,6 +724,52 @@ export class ProviderOfferings {
         technicalMeasurement: apps[1]!,
         rating: providerRating(apps[0]!),
       }
+    }
+    await this.deps.unitOfWork.readSnapshot(load)
+    return this.deps.unitOfWork.readSnapshot(load)
+  }
+  async prices(
+    ctx: RequestContext,
+    scope: EnterpriseScope,
+    id: string,
+    revisionId: string,
+  ): Promise<ProviderOfferingPriceHistory> {
+    const load = async (p: ProviderOfferingReadPorts) => {
+      await p.currentAccess.requireReadAccess({
+        actor: ctx.actor,
+        organizationId: scope.organizationId,
+        action: 'enterprise.read',
+      })
+      const value = await this.offering(p, scope, id, revisionId)
+      const prices = await p.providerOfferings.listPrices(scope, revisionId)
+      for (const price of prices) {
+        if (price.offeringId !== id || price.offeringRevisionId !== revisionId)
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        const proof = await readProviderBinding(
+          p,
+          ctx,
+          scope,
+          id,
+          revisionId,
+          price.evidence,
+          'price',
+          'read',
+        )
+        const core = (b: ProviderEvidenceBindingManifest) => {
+          const { processingRights: _rights, ...rest } = b
+          void _rights
+          return rest
+        }
+        if (canonicalJson(core(proof.manifest)) !== canonicalJson(core(price.binding)))
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        await p.currentAccess.requireReadAccess({
+          actor: ctx.actor,
+          organizationId: scope.organizationId,
+          action: 'enterprise.read',
+          references: [proof.dataReference],
+        })
+      }
+      return { offering: { entityId: id, revisionId, hash: value.revision.payloadHash }, prices }
     }
     await this.deps.unitOfWork.readSnapshot(load)
     return this.deps.unitOfWork.readSnapshot(load)

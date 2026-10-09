@@ -16,6 +16,13 @@ const revisionSpec = (target: string): AuditActionSpecification =>
   spec(target, ['revisionId', 'generation', 'dataMode'], false, true)
 const evidenceSpec = (): AuditActionSpecification =>
   spec('enterprise_evidence', ['revisionId', 'generation', 'dataMode', 'reasonCode'], false, true)
+const providerSpec = () =>
+  spec(
+    'provider_offering',
+    ['dataMode', 'channel', 'syntheticDependency', 'reasonCode'],
+    false,
+    true,
+  )
 const operatingSpec = (target: string): AuditActionSpecification =>
   spec(target, ['serviceId', 'revisionId', 'generation', 'dataMode'], false, true)
 
@@ -29,6 +36,11 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'provider.offering.created': providerSpec(),
+  'provider.offering.revised': providerSpec(),
+  'provider.price.recorded': providerSpec(),
+  'provider.applicability.recorded': providerSpec(),
+  'provider.input.frozen': providerSpec(),
   'enterprise.customer_review_materials_revised': spec(
     'enterprise_customer_review',
     [
@@ -467,6 +479,13 @@ const evidenceDetails = {
   dataMode: (value: unknown) => value === 'public' || value === 'demo' || value === 'customer',
   reasonCode,
 }
+const providerDetails = {
+  dataMode: revisionDetails.dataMode,
+  channel: (value: unknown) =>
+    ['none', 'public_assessment', 'technical_measurement'].includes(value as string),
+  syntheticDependency: (value: unknown) => typeof value === 'boolean',
+  reasonCode,
+}
 const evaluationDetails = {
   runId: uuid,
   inputHash: hash,
@@ -504,6 +523,11 @@ const observationDetails = {
 }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'provider.offering.created': providerDetails,
+  'provider.offering.revised': providerDetails,
+  'provider.price.recorded': providerDetails,
+  'provider.applicability.recorded': providerDetails,
+  'provider.input.frozen': providerDetails,
   'enterprise.customer_review_materials_revised': {
     logicalCommandId: uuid,
     reviewRevisionId: uuid,
@@ -698,7 +722,7 @@ const ENTERPRISE_AUDIT_DETAILS = {
   },
 } as const satisfies Readonly<
   Record<
-    Extract<AuditAction, `enterprise.${string}`>,
+    Extract<AuditAction, `enterprise.${string}` | `provider.${string}`>,
     Readonly<Record<string, (value: unknown) => boolean>>
   >
 >
@@ -713,7 +737,7 @@ export function isValidEnterpriseAuditReferences(
     readonly reason?: string | null
   },
 ): boolean {
-  if (!action.startsWith('enterprise.')) return true
+  if (!action.startsWith('enterprise.') && !action.startsWith('provider.')) return true
   const specification = AUDIT_ACTION_SPECS[action]
   const before = input.beforeRevisionId ?? null
   const after = input.afterRevisionId ?? null
@@ -729,7 +753,7 @@ export function isValidEnterpriseAuditReferences(
 
 /** 전사 감사의 서버 생성 ID·수치·열거형만 허용하며 객체와 임의 원문을 거부합니다. */
 export function isValidEnterpriseAuditDetails(action: AuditAction, details: unknown): boolean {
-  if (!action.startsWith('enterprise.')) return true
+  if (!action.startsWith('enterprise.') && !action.startsWith('provider.')) return true
   const validators = ENTERPRISE_AUDIT_DETAILS[action as keyof typeof ENTERPRISE_AUDIT_DETAILS]
   if (
     validators === undefined ||

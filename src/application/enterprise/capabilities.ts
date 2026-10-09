@@ -14,6 +14,7 @@ export const ENTERPRISE_FEATURES = [
   'operations',
   'workload_mappings',
   'billing_scope',
+  'provider_offerings',
 ] as const
 export type EnterpriseFeature = (typeof ENTERPRISE_FEATURES)[number]
 export type EnterpriseCapabilities = Readonly<Record<EnterpriseFeature, boolean>>

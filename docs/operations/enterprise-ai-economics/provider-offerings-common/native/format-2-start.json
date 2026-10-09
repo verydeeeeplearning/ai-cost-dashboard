@@ -1,0 +1,90 @@
+{
+  "name": "format-2",
+  "command": [
+    "node",
+    "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+    "exec",
+    "prettier",
+    "--write",
+    "src/app/api/organizations/[organizationId]/enterprise/provider-offerings/[offeringId]/applications/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/provider-offerings/[offeringId]/frozen-inputs/[inputId]/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/provider-offerings/[offeringId]/frozen-inputs/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/provider-offerings/[offeringId]/prices/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/provider-offerings/[offeringId]/revisions/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/provider-offerings/[offeringId]/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/provider-offerings/route.ts",
+    "src/application/enterprise/capabilities.ts",
+    "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+    "src/application/providers/dtos/provider-offerings.ts",
+    "src/application/providers/ports/provider-offering-repository.ts",
+    "src/application/providers/provider-audit-recorder.ts",
+    "src/application/providers/provider-offerings.ts",
+    "src/domain/enterprise/evidence-source.ts",
+    "src/domain/platform/audit/audit-action.ts",
+    "src/infrastructure/config/server-container.ts",
+    "src/infrastructure/db/backup.ts",
+    "src/infrastructure/db/enterprise-unit-of-work.ts",
+    "src/infrastructure/db/provider-offering-unit-of-work.ts",
+    "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+    "src/infrastructure/db/repositories/provider-offering-repository.ts",
+    "src/infrastructure/db/schema/enterprise-evidence.ts",
+    "src/infrastructure/db/schema/index.ts",
+    "src/infrastructure/db/schema/provider-offerings.ts",
+    "src/infrastructure/http/routes/enterprise-composition.ts",
+    "src/infrastructure/http/routes/provider-offerings-api.ts",
+    "src/infrastructure/persistence/enterprise-evidence-schema.ts",
+    "src/presentation/copy.ts",
+    "test/integration/http/provider-offerings-production.test.ts",
+    "test/support/provider-offering-production.ts",
+    "test/support/provider-offering.ts",
+    "test/unit/domain/platform/audit/audit-action.test.ts"
+  ],
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+  "utcStart": "2026-10-09T09:33:59Z",
+  "preflight": {
+    "utc": "2026-10-09T09:33:59Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487949558
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2045782692
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 19031653
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+        "bytes": 100068426
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+        "bytes": 6274112
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+        "bytes": 9269634
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+        "bytes": 668529
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+        "bytes": 67594
+      }
+    ],
+    "totalBytes": 2669112198,
+    "reservationBytes": 335544320,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 244895956992,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "reservationArithmeticalOnly": true,
+  "realCustomerAuthOrDB": false
+}

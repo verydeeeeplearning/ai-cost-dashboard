@@ -107,6 +107,10 @@ export function providerHarness() {
     getOffering: async (s, i) => scoped(s, state.offerings, i),
     getRevision: async (s, i) => scoped(s, state.revisions, i),
     getPrice: async (s, i) => scoped(s, state.prices, i),
+    listPrices: async (s, r) =>
+      [...state.prices.values()]
+        .filter((v) => same(s, v) && v.offeringRevisionId === r)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id)),
     getApplication: async (s, i) => scoped(s, state.apps, i),
     getFrozenInput: async (s, i) => scoped(s, state.frozen, i),
     getApplicationHead: async (s, r, c) => state.heads.get(key(s, r, c)) ?? null,
