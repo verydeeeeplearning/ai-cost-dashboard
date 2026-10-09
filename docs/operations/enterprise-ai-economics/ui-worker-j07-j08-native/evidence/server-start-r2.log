@@ -1,0 +1,32 @@
+error: insert or update on table "enterprise_applicability_revisions" violates foreign key constraint "fk_ee_app_contract"
+    at Ie.la (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
+    at Ie.Qa (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
+    at Ie.parse (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:18520)
+    at _e.Ia (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:15:1788)
+    at <anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:15:1161)
+    at wasm://wasm/0267bb86:wasm-function[10930]:0x5a5ccf
+    at wasm://wasm/0267bb86:wasm-function[3585]:0x27eaeb
+    at wasm://wasm/0267bb86:wasm-function[3627]:0x2869d1
+    at wasm://wasm/0267bb86:wasm-function[3637]:0x286c2d
+    at wasm://wasm/0267bb86:wasm-function[9914]:0x54fd4d {
+  length: 517,
+  severity: 'ERROR',
+  code: '23503',
+  detail: 'Key (organization_id, data_mode, contract_entity_id, contract_revision_id)=(00000000-0000-4000-8000-000000000201, customer, 780af77e-8769-4681-88a5-a880a2d51bee, 81a7ed3c-7270-4491-afb5-fbb57654ff6f) is not present in table "enterprise_commercial_contract_revisions".',
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: 'public',
+  table: 'enterprise_applicability_revisions',
+  column: undefined,
+  dataType: undefined,
+  constraint: 'fk_ee_app_contract',
+  file: 'ri_triggers.c',
+  line: '2783',
+  routine: 'ri_ReportViolation',
+  query: 'COMMIT',
+  params: undefined,
+  queryOptions: undefined
+}

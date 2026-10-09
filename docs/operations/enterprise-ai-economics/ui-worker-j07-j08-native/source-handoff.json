@@ -1,0 +1,49 @@
+{
+  "sourceSha": "94d483a1fe9833fb286193663f42bc90d6174213",
+  "sourceBase": "cac5897940eae6aedb9ffbf15e2bb4d65893af23",
+  "sourceFiles": [
+    "src/infrastructure/api-client/enterprise-billing-ledger-api-client.ts",
+    "src/app/enterprise/server/billing-native-ledger.ts",
+    "src/app/enterprise/server/server-persistent-command-key.ts",
+    "src/app/enterprise/server/server-billing-observation-panel.tsx",
+    "src/app/enterprise/server/server-billing-native-ledger-panel.tsx",
+    "src/app/enterprise/server/server-billing-scope-panel.tsx",
+    "src/app/enterprise/server/server-workspace-types.ts",
+    "test/support/enterprise-ui-v6v7-fixture.ts",
+    "test/support/enterprise-ui-j07-billing.ts",
+    "test/support/enterprise-ui-j07-observations.ts",
+    "test/support/enterprise-ui-v6v7-server.ts",
+    "test/support/enterprise-ui-export-portfolio.ts",
+    "test/support/enterprise-ui-final-seed.ts",
+    "test/support/enterprise-ui-j07-j08-native-playwright.config.ts",
+    "test/unit/presentation/enterprise/billing-native-ledger.test.ts",
+    "test/support/enterprise-ui-j08-materials.ts",
+    "test/e2e/enterprise-ui-v6v7/billing-native-full.spec.ts",
+    "test/unit/presentation/enterprise/server-persistent-command-key.test.ts",
+    "test/e2e/enterprise-ui-v6v7/customer-materials-full-followup.spec.ts",
+    "src/app/enterprise/server/server-review-output-navigation.ts",
+    "src/app/enterprise/server/server-review-output-client.tsx",
+    "test/unit/presentation/enterprise/server-review-output-navigation.test.ts",
+    "src/app/enterprise/server/server-customer-review-materials-panel.tsx"
+  ],
+  "fileCount": 23,
+  "branch": "codex/windows-enterprise-ui-v6v7",
+  "build": "FAIL common Next GET params typing; proposal separate, product common files untouched",
+  "receivingOnlyDoNotRepick": "cac5897940eae6aedb9ffbf15e2bb4d65893af23",
+  "parentThread": "01a11856-9de6-75b7-a70c-571e8d28803b",
+  "integrationThread": "01a115b8-b66b-71c7-89b6-02a1af47d0b4",
+  "buildBlocker": {
+    "classification": "common Next export handler optional params typing",
+    "file": "src/infrastructure/http/routes/enterprise-investment-state-api.ts",
+    "affectedExports": [
+      "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts GET",
+      "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts GET"
+    ],
+    "diagnostic": "TS2344 ParamCheck<RouteContext>: optional params undefined not assignable to Promise<any>",
+    "proposal": "evidence/integration-next-get-type-proposal.patch",
+    "proposalCheck": "git apply --check PASS; product file not changed; actual repair/rebuild UNRUN owner action",
+    "minimalFix": "bindEnterpriseInvestmentStateRoute return RouteHandler -> existing NextRouteHandler; import NextRouteHandler",
+    "ownership": "integration only"
+  },
+  "noCommonProductManualMutation": true
+}

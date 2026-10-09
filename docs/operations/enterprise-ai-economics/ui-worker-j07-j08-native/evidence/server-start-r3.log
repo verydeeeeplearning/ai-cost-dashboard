@@ -1,0 +1,59 @@
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 31ms
+UI_NEXT_WEBPACK true nodejs
+UI_NEXT_WEBPACK true edge
+UI_NEXT_WEBPACK false undefined
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/71373cfb-4c43-4105-b639-037cc2ce11c4/next/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/71373cfb-4c43-4105-b639-037cc2ce11c4/next/dev/types/**/*.ts'
+
+UI_NEXT_CONFIG_INJECTED
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3192
+○ Compiling /enterprise/synthetic-server/prepare-customer-review ...
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 13.4s (next.js: 12.9s, application-code: 444ms)
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+○ Compiling /api/organizations/[organizationId]/enterprise/customer-reviews ...
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews 201 in 7.6s (next.js: 6.7s, proxy.ts: 255ms, application-code: 599ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/4b604e4f-bc49-47a8-bfe4-e8fe44de0d02?dataMode=customer 200 in 2.6s (next.js: 2.2s, proxy.ts: 7ms, application-code: 369ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/4b604e4f-bc49-47a8-bfe4-e8fe44de0d02?dataMode=customer"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/4b604e4f-bc49-47a8-bfe4-e8fe44de0d02?dataMode=customer 200 in 38ms (next.js: 14ms, proxy.ts: 6ms, application-code: 18ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/4b604e4f-bc49-47a8-bfe4-e8fe44de0d02?dataMode=customer"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/4b604e4f-bc49-47a8-bfe4-e8fe44de0d02/material-revisions 422 in 3.2s (next.js: 2.3s, proxy.ts: 7ms, application-code: 825ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/4b604e4f-bc49-47a8-bfe4-e8fe44de0d02/material-revisions"}
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 494ms (next.js: 113ms, application-code: 381ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews 201 in 154ms (next.js: 116ms, proxy.ts: 11ms, application-code: 28ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/657aab90-3122-44b6-aa54-cff4698207ad?dataMode=customer 200 in 121ms (next.js: 97ms, proxy.ts: 7ms, application-code: 17ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/657aab90-3122-44b6-aa54-cff4698207ad?dataMode=customer"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/657aab90-3122-44b6-aa54-cff4698207ad?dataMode=customer 200 in 29ms (next.js: 7ms, proxy.ts: 10ms, application-code: 13ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/657aab90-3122-44b6-aa54-cff4698207ad?dataMode=customer"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/657aab90-3122-44b6-aa54-cff4698207ad/material-revisions 422 in 78ms (next.js: 17ms, proxy.ts: 8ms, application-code: 53ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/657aab90-3122-44b6-aa54-cff4698207ad/material-revisions"}
+⨯ unhandledRejection: error: relation "enterprise_billing_ledger_materializations" does not exist
+    at ignore-listed frames {
+  length: 141,
+  severity: 'ERROR',
+  code: '42P01',
+  detail: undefined,
+  hint: undefined,
+  position: '35',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '1469',
+  routine: 'parserOpenTable',
+  query: "select (select count(*)::int from enterprise_billing_ledger_materializations) billing_native_ledgers,(select count(*)::int from billing_dataset_heads) billing_heads,(select count(*)::int from billing_imports) billing_imports,(select count(*)::int from enterprise_billing_admissions) billing_admissions,(select count(*)::int from enterprise_billing_mapping_revisions) billing_mapping_revisions,(select count(*)::int from observation_revisions where record_kind='review_signal') review_signals,(select count(*)::int from customer_review_material_revisions) customer_materials,(select count(*)::int from customer_review_evaluation_links) customer_evaluations,(select count(*)::int from customer_review_material_commands) customer_material_commands,(select count(*)::int from enterprise_customer_review_creations) customer_reviews,(select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from observation_revenue_imports) revenue_imports,(select count(*)::int from observation_revisions where record_kind='revenue_dataset') revenue_datasets,(select count(*)::int from budget_baselines) baselines,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys",
+  params: [],
+  queryOptions: undefined
+}

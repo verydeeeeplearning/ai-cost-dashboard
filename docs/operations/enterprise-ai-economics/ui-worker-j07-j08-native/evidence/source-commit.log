@@ -1,0 +1,12 @@
+[codex/windows-enterprise-ui-v6v7 94d483a1] feat: 청구 native 원장·TC·경제성 복합 UI와 합성 자료 여정 연결(E07-2~8)
+ 23 files changed, 1756 insertions(+), 46 deletions(-)
+ create mode 100644 src/app/enterprise/server/billing-native-ledger.ts
+ create mode 100644 src/app/enterprise/server/server-billing-native-ledger-panel.tsx
+ create mode 100644 src/app/enterprise/server/server-billing-observation-panel.tsx
+ create mode 100644 src/app/enterprise/server/server-persistent-command-key.ts
+ create mode 100644 src/infrastructure/api-client/enterprise-billing-ledger-api-client.ts
+ create mode 100644 test/e2e/enterprise-ui-v6v7/billing-native-full.spec.ts
+ create mode 100644 test/support/enterprise-ui-j07-j08-native-playwright.config.ts
+ create mode 100644 test/support/enterprise-ui-j07-observations.ts
+ create mode 100644 test/unit/presentation/enterprise/billing-native-ledger.test.ts
+ create mode 100644 test/unit/presentation/enterprise/server-persistent-command-key.test.ts

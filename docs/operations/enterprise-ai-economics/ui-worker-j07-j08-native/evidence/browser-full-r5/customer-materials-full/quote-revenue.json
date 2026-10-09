@@ -1,0 +1,336 @@
+[
+  {
+    "fixture": "B-CASH",
+    "key": "contract",
+    "material": {
+      "id": "55d76f87-da43-44d1-9395-623d80c07d37",
+      "format": "ai-cost-dashboard/customer-review-materials",
+      "period": {
+        "end": "2026-10-09T02:29:59.440Z",
+        "start": "2026-10-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "dataMode": "customer",
+      "reviewId": "7e2a532a-6dcd-421b-9b63-d2bfeb352f10",
+      "createdAt": "2026-10-09T02:34:57.302Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "serviceId": "4722d8ee-66e3-469d-b5e8-13b4767506c1",
+      "generation": 1,
+      "derivedFrom": {
+        "relationship": "audit_only",
+        "fixtureRevisionId": "DEMO-B-CASH-r1"
+      },
+      "payloadHash": "886d15bd1504f7532e3c2374606cfa7949f8a42f2565127a8666dfa91b5b453e",
+      "completeness": "unknown",
+      "requirements": [
+        {
+          "key": "contract",
+          "status": "missing",
+          "materials": [
+            {
+              "period": {
+                "end": "2026-10-09T02:29:59.440Z",
+                "start": "2026-10-01T00:00:00.000Z",
+                "timeZone": "UTC"
+              },
+              "lineage": [
+                {
+                  "dataMode": "customer",
+                  "revisionId": "e0028e0c-00a0-4382-a1fa-439f04c62d54",
+                  "payloadHash": "1e2ab4972e046e2ee8483d1a8926a4f0408980ce080d9d55dbc5f2ca17abb78d",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "7b8eda4e-e070-4318-9929-9ed7700ffdd4",
+                  "payloadHash": "7aa3d2cb7a135f6d1f3c30c61a87de5b8a9285dc66e839d55218ad2977c40a74",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "00d59767-f4e2-4a1f-b2dc-3cb32d197000",
+                  "payloadHash": "51e1d4b668de820053d6d5a5546ceab97f77d1ea26fca327503411a2d9eb3a63",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "f28a1c79-357d-47c7-88cc-976824a66dbc",
+                  "payloadHash": "d6020cb4f2d4cea629aaa88309b80f33646ca31d5c3c7c380d767f622f80d2c0",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "e67d1462-34ea-46ad-b805-a69475282648",
+                  "payloadHash": "ffb247783f014f717dbb27fcb5cb77ccb09eefb5f210b6a4bde7ce59737aa765",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "e171db36-cd4a-4c29-ba71-72e86918012d",
+                  "payloadHash": "7b9f4802a7767ae461b44224893b7728f3637d49eef84b7c80ba376fb1721bed",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "33577b8b-7f11-4204-a0ea-6d86c1045efa",
+                  "payloadHash": "8293e4dff7e4a60800ad2d35df08835f6100d639945dc663aa0da6ce3bd0d8bf",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                }
+              ],
+              "dataMode": "customer",
+              "reference": {
+                "kind": "commercial_contract",
+                "revisionId": "33577b8b-7f11-4204-a0ea-6d86c1045efa",
+                "payloadHash": "8293e4dff7e4a60800ad2d35df08835f6100d639945dc663aa0da6ce3bd0d8bf"
+              },
+              "serviceId": "4722d8ee-66e3-469d-b5e8-13b4767506c1",
+              "fixedSources": [
+                {
+                  "reference": {
+                    "scope": "organization",
+                    "dataMode": "customer",
+                    "dataType": "commercial_contract",
+                    "revisionId": "f28a1c79-357d-47c7-88cc-976824a66dbc",
+                    "organizationId": "00000000-0000-4000-8000-000000000201",
+                    "applicabilityRevisionId": "e67d1462-34ea-46ad-b805-a69475282648"
+                  },
+                  "rightsRevisionId": "00d59767-f4e2-4a1f-b2dc-3cb32d197000"
+                },
+                {
+                  "reference": {
+                    "scope": "organization",
+                    "dataMode": "customer",
+                    "dataType": "commercial_contract",
+                    "revisionId": "f28a1c79-357d-47c7-88cc-976824a66dbc",
+                    "organizationId": "00000000-0000-4000-8000-000000000201",
+                    "applicabilityRevisionId": "e171db36-cd4a-4c29-ba71-72e86918012d"
+                  },
+                  "rightsRevisionId": "00d59767-f4e2-4a1f-b2dc-3cb32d197000"
+                }
+              ],
+              "schemaVersion": 1,
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "providedFields": [],
+              "unavailableReason": "PARTIAL_SOURCE",
+              "nativeSchemaVersion": 1,
+              "syntheticDependency": true
+            }
+          ],
+          "disposition": "required",
+          "missingFields": [
+            "paymentEvents",
+            "servicePeriod",
+            "terminationTerms"
+          ],
+          "providedFields": [],
+          "requiredFields": [
+            "paymentEvents",
+            "servicePeriod",
+            "terminationTerms"
+          ]
+        }
+      ],
+      "approvalState": "not_approved",
+      "missingFields": [
+        "contract.paymentEvents",
+        "contract.servicePeriod",
+        "contract.terminationTerms"
+      ],
+      "schemaVersion": 1,
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "parentRevisionId": null,
+      "publicReferences": [],
+      "reviewRevisionId": "2ea40749-67c9-4144-bbb5-54191f00ec64",
+      "customerConnection": "CUSTOMER-01~05",
+      "syntheticDependency": true,
+      "submittedRequirementKeys": [
+        "contract"
+      ],
+      "unsubmittedRequirementKeys": [],
+      "remainingSyntheticDependencies": [
+        "contract.paymentEvents",
+        "contract.servicePeriod",
+        "contract.terminationTerms"
+      ]
+    }
+  },
+  {
+    "fixture": "P-PRODUCT",
+    "key": "revenue",
+    "material": {
+      "id": "28c2bc26-f218-47e3-ad2b-11bfb67d86f4",
+      "format": "ai-cost-dashboard/customer-review-materials",
+      "period": {
+        "end": "2026-10-09T02:29:59.440Z",
+        "start": "2026-10-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "dataMode": "customer",
+      "reviewId": "bf5a99e7-0b8d-4355-b2c2-b26d41326f7c",
+      "createdAt": "2026-10-09T02:35:05.648Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "serviceId": "4722d8ee-66e3-469d-b5e8-13b4767506c1",
+      "generation": 1,
+      "derivedFrom": {
+        "relationship": "audit_only",
+        "fixtureRevisionId": "DEMO-P-PRODUCT-r1"
+      },
+      "payloadHash": "350328d13d28c590e46d3ca37a5db02ee0deb57cb9804b8ec5608fb40fa43ddc",
+      "completeness": "partial",
+      "requirements": [
+        {
+          "key": "revenue",
+          "status": "partial",
+          "materials": [
+            {
+              "period": {
+                "end": "2026-10-09T02:29:59.440Z",
+                "start": "2026-10-01T00:00:00.000Z",
+                "timeZone": "UTC"
+              },
+              "lineage": [
+                {
+                  "dataMode": "customer",
+                  "revisionId": "1827e0e0-58ef-424b-8418-ed11a36a97b4",
+                  "payloadHash": "0ea1bed6a9dece8cbd0a4192c056c1094ba1d407e7c2baa9e1b7c474cea2f1ea",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "c95c4f17-4d09-4c5a-9cf5-6a067df8bd9a",
+                  "payloadHash": "fda7111af41d021f1e0f49ed170a24cb620625f5da0c49a9f913dd04dbd9adc0",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "be7877e7-ac78-4124-bbc7-32ed508251e9",
+                  "payloadHash": "e0fee0089a615cce737f9b8b4c5ea31142adf1ffe1634bd6085e695ae32d0933",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "b84a9683-bea2-4a74-9cca-d4ffda565e54",
+                  "payloadHash": "e46b72b40d551437a7f2f66d1d88f9afcdc199e6b47e2cf64a0367c1769e158c",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "dfe6ecd6-77d8-4888-9c44-ef62b8df7259",
+                  "payloadHash": "b31877810feef099ec7d0dde917b51c57deaf1e94948792e03537296d2c8cb33",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                },
+                {
+                  "dataMode": "customer",
+                  "revisionId": "16d55efa-cdc4-4b28-abd0-77abce1e0ab4",
+                  "payloadHash": "681ad26c3523b706f98b3203e2c319131ffbd982a8a2a83bfaf7c54c927edfa8",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "syntheticDependency": true
+                }
+              ],
+              "dataMode": "customer",
+              "reference": {
+                "kind": "revenue_dataset",
+                "revisionId": "1827e0e0-58ef-424b-8418-ed11a36a97b4",
+                "payloadHash": "0ea1bed6a9dece8cbd0a4192c056c1094ba1d407e7c2baa9e1b7c474cea2f1ea"
+              },
+              "serviceId": "4722d8ee-66e3-469d-b5e8-13b4767506c1",
+              "fixedSources": [
+                {
+                  "reference": {
+                    "scope": "organization",
+                    "dataMode": "customer",
+                    "dataType": "synthetic_fixture",
+                    "revisionId": "dfe6ecd6-77d8-4888-9c44-ef62b8df7259",
+                    "organizationId": "00000000-0000-4000-8000-000000000201",
+                    "applicabilityRevisionId": "16d55efa-cdc4-4b28-abd0-77abce1e0ab4"
+                  },
+                  "rightsRevisionId": "b84a9683-bea2-4a74-9cca-d4ffda565e54"
+                }
+              ],
+              "schemaVersion": 1,
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "providedFields": [
+                {
+                  "path": "records.recognized",
+                  "field": "recognizedRevenue",
+                  "semantic": "same_period_recognized_revenue",
+                  "valueHash": "2aaa0d08e3a122ebeb3a8ad58d25d4f9633aef77be71e5c52780a74cef886d53",
+                  "lineageRevisionIds": [
+                    "1827e0e0-58ef-424b-8418-ed11a36a97b4",
+                    "c95c4f17-4d09-4c5a-9cf5-6a067df8bd9a",
+                    "be7877e7-ac78-4124-bbc7-32ed508251e9",
+                    "b84a9683-bea2-4a74-9cca-d4ffda565e54",
+                    "dfe6ecd6-77d8-4888-9c44-ef62b8df7259",
+                    "16d55efa-cdc4-4b28-abd0-77abce1e0ab4"
+                  ]
+                },
+                {
+                  "path": "records.refund",
+                  "field": "refunds",
+                  "semantic": "same_period_refunds",
+                  "valueHash": "68a90152c04505f5f2f397b31c13447056085e8176be9daa43b182b9d731b2e4",
+                  "lineageRevisionIds": [
+                    "1827e0e0-58ef-424b-8418-ed11a36a97b4",
+                    "c95c4f17-4d09-4c5a-9cf5-6a067df8bd9a",
+                    "be7877e7-ac78-4124-bbc7-32ed508251e9",
+                    "b84a9683-bea2-4a74-9cca-d4ffda565e54",
+                    "dfe6ecd6-77d8-4888-9c44-ef62b8df7259",
+                    "16d55efa-cdc4-4b28-abd0-77abce1e0ab4"
+                  ]
+                }
+              ],
+              "unavailableReason": null,
+              "nativeSchemaVersion": 1,
+              "syntheticDependency": true
+            }
+          ],
+          "disposition": "required",
+          "missingFields": [
+            "supportHours"
+          ],
+          "providedFields": [
+            "recognizedRevenue",
+            "refunds"
+          ],
+          "requiredFields": [
+            "recognizedRevenue",
+            "supportHours",
+            "refunds"
+          ]
+        }
+      ],
+      "approvalState": "not_approved",
+      "missingFields": [
+        "revenue.supportHours"
+      ],
+      "schemaVersion": 1,
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "parentRevisionId": null,
+      "publicReferences": [],
+      "reviewRevisionId": "ee9248cc-8bc5-4a8d-b933-b555e7e30c25",
+      "customerConnection": "CUSTOMER-01~05",
+      "syntheticDependency": true,
+      "submittedRequirementKeys": [
+        "revenue"
+      ],
+      "unsubmittedRequirementKeys": [],
+      "remainingSyntheticDependencies": [
+        "revenue.supportHours",
+        "revenue.recognizedRevenue",
+        "revenue.refunds"
+      ]
+    }
+  }
+]

@@ -1,0 +1,11 @@
+PlatformError: 견적은 같은 조직의 고정 계약 근거가 필요합니다.
+    at DrizzleEnterpriseCommercialContractRepository.evidence (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\src\infrastructure\db\repositories\enterprise-commercial-contract-repository.ts:61:13)
+    at DrizzleEnterpriseCommercialContractRepository.saveRevision (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\src\infrastructure\db\repositories\enterprise-commercial-contract-repository.ts:216:33)
+    at <anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\src\application\enterprise\use-cases\investments.ts:321:44)
+    at async <anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:11:1761) {
+  code: 'VALIDATION_FAILED',
+  publicMessage: '견적은 같은 조직의 고정 계약 근거가 필요합니다.',
+  fieldErrors: [],
+  details: null,
+  status: null
+}

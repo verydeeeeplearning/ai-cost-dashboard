@@ -1,0 +1,55 @@
+diff --git a/tsconfig.json b/tsconfig.json
+index 7ddf084d..3b369a36 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -1,7 +1,11 @@
+ {
+   "compilerOptions": {
+     "target": "ES2022",
+-    "lib": ["dom", "dom.iterable", "esnext"],
++    "lib": [
++      "dom",
++      "dom.iterable",
++      "esnext"
++    ],
+     "allowJs": false,
+     "skipLibCheck": true,
+     "strict": true,
+@@ -16,14 +20,18 @@
+     "isolatedModules": true,
+     "jsx": "react-jsx",
+     "incremental": true,
+-    "types": ["node"],
++    "types": [
++      "node"
++    ],
+     "plugins": [
+       {
+         "name": "next"
+       }
+     ],
+     "paths": {
+-      "@/*": ["./src/*"]
++      "@/*": [
++        "./src/*"
++      ]
+     }
+   },
+   "include": [
+@@ -38,7 +46,14 @@
+     ".next/types/**/*.ts",
+     ".next/dev/types/**/*.ts",
+     ".next-platform/types/**/*.ts",
+-    ".next-platform/dev/types/**/*.ts"
++    ".next-platform/dev/types/**/*.ts",
++    ".data/enterprise-test-runs/71373cfb-4c43-4105-b639-037cc2ce11c4/next/types/**/*.ts",
++    ".data/enterprise-test-runs/71373cfb-4c43-4105-b639-037cc2ce11c4/next/dev/types/**/*.ts"
+   ],
+-  "exclude": ["node_modules", ".next", "coverage", "**/.design-autopilot/**"]
++  "exclude": [
++    "node_modules",
++    ".next",
++    "coverage",
++    "**/.design-autopilot/**"
++  ]
+ }

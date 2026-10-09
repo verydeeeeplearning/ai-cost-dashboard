@@ -1,0 +1,668 @@
+{
+  "fixture": "synthetic_customer_mode",
+  "publicPointer": "actual_fixed_bundle",
+  "firstMaterial": {
+    "id": "a2e53147-a4f6-415b-a6fb-34ff921fe8df",
+    "format": "ai-cost-dashboard/customer-review-materials",
+    "period": {
+      "end": "2026-10-09T02:24:59.686Z",
+      "start": "2026-10-01T00:00:00.000Z",
+      "timeZone": "UTC"
+    },
+    "dataMode": "customer",
+    "reviewId": "713ffa68-f114-43c8-912b-6fe8f0399065",
+    "createdAt": "2026-10-09T02:27:30.740Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "serviceId": "7e2ddfd3-6914-4ca3-ab1e-d4eb6739d023",
+    "generation": 1,
+    "derivedFrom": {
+      "relationship": "audit_only",
+      "fixtureRevisionId": "DEMO-OPS-MONTH-r1"
+    },
+    "payloadHash": "a409228e0dceec495239b169784326bf1a57b49f25e672dae3a8229688659220",
+    "completeness": "partial",
+    "requirements": [
+      {
+        "key": "quality",
+        "status": "partial",
+        "materials": [
+          {
+            "period": {
+              "end": "2026-10-09T02:24:59.686Z",
+              "start": "2026-10-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "lineage": [
+              {
+                "dataMode": "customer",
+                "revisionId": "2c5fe4a0-0bf9-4595-8fd7-83ee09c54502",
+                "payloadHash": "99868cb63cd52e99f070af8dcb426e532e90ce66bbb8019f78b885901abb19b2",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "6b230ca7-d6cd-4190-864e-2bd181052870",
+                "payloadHash": "37059e88107c7375df65574fec1174ab9629144540c99fbe27abb395fbce2a67",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "23d73044-77f7-44b2-969c-17ab3f438b5d",
+                "payloadHash": "6e809b2a11537c9996298bc3079ed20374533f065ffb590fb9783541a7d33c87",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "b3280a4b-022e-44fb-9cb9-cf73965a6641",
+                "payloadHash": "70c6abdad4fd454d41012ecd0bc975fa475ae1a817a1bad0339d6b570004fe0a",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "65c48349-ec54-47fa-8fd2-353403ce4ffb",
+                "payloadHash": "5819bf2059a540805322ce1bd98db64a0c5c0ad6d187814576b1c869799ee4ee",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "b32ed39d-a255-4da9-9da2-7d1ed2049907",
+                "payloadHash": "f22effb5e26cadb3dc5e2efae7198c525deb740e4ee7be493b4d2dc663f374b1",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "577854fa-22dc-4559-b1a7-fe06666dd11e",
+                "payloadHash": "d3921f0ed003e31080cdbb7c231959f7f729f3c26f3983c4b1008d46d1d0150d",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              }
+            ],
+            "dataMode": "customer",
+            "reference": {
+              "kind": "measurement_dataset",
+              "revisionId": "2c5fe4a0-0bf9-4595-8fd7-83ee09c54502",
+              "payloadHash": "99868cb63cd52e99f070af8dcb426e532e90ce66bbb8019f78b885901abb19b2"
+            },
+            "serviceId": "7e2ddfd3-6914-4ca3-ab1e-d4eb6739d023",
+            "fixedSources": [
+              {
+                "reference": {
+                  "scope": "organization",
+                  "dataMode": "customer",
+                  "dataType": "synthetic_fixture",
+                  "revisionId": "b32ed39d-a255-4da9-9da2-7d1ed2049907",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "applicabilityRevisionId": "577854fa-22dc-4559-b1a7-fe06666dd11e"
+                },
+                "rightsRevisionId": "65c48349-ec54-47fa-8fd2-353403ce4ffb"
+              }
+            ],
+            "schemaVersion": 1,
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "providedFields": [
+              {
+                "path": "records.outcome.status",
+                "field": "acceptedOutcomes",
+                "semantic": "accepted_outcome_count",
+                "valueHash": "aa5212ed7330cb6a0ecd2b4816429aa85b37c32452766ff34833bfefcff6eaba",
+                "lineageRevisionIds": [
+                  "2c5fe4a0-0bf9-4595-8fd7-83ee09c54502",
+                  "6b230ca7-d6cd-4190-864e-2bd181052870",
+                  "23d73044-77f7-44b2-969c-17ab3f438b5d",
+                  "b3280a4b-022e-44fb-9cb9-cf73965a6641",
+                  "65c48349-ec54-47fa-8fd2-353403ce4ffb",
+                  "b32ed39d-a255-4da9-9da2-7d1ed2049907",
+                  "577854fa-22dc-4559-b1a7-fe06666dd11e"
+                ]
+              }
+            ],
+            "unavailableReason": null,
+            "nativeSchemaVersion": 1,
+            "syntheticDependency": true
+          },
+          {
+            "period": {
+              "end": "2026-10-09T02:24:59.686Z",
+              "start": "2026-10-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "lineage": [
+              {
+                "dataMode": "customer",
+                "revisionId": "ec97f95b-2256-4259-a909-7e0bb8cc1a35",
+                "payloadHash": "370559167f0b8b8559ff58db4cbdea2f44f42ee0f80044503075e5464171c0b7",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "1049547e-202b-4350-88e5-19a8ee55d9b2",
+                "payloadHash": "5f16bfb726725ee1ae5aef940e02c1c762cbb29f0aa66ae15af3364671826f81",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "0835c0dd-612e-4df4-8826-8ef39be9e3f0",
+                "payloadHash": "95a029b49d8b6f19bb2631c661291267dc9b2af73a0c3fd131eb512b9098771a",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "76b4c3df-0896-4280-ba28-1d4ef1dd5d20",
+                "payloadHash": "7e478eb16b00fa72c5025f03e4b3206a4fd718d34ad6adade14eb40c6360ad3e",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "95c6fecc-0112-489a-a5c3-56a37ad2061d",
+                "payloadHash": "2131a85097b6575c53b2877eb622b141be2e4dae3f5e31228135a7ac9d1eef7b",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "377ddbb0-6fae-4184-b90f-1a2199a77284",
+                "payloadHash": "06b9fb46f8277c9f75741a00e1821939b038861d06b021aab9a4b8470df6d758",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "e2c671a1-59e9-4e2d-b5a1-60afcec724e3",
+                "payloadHash": "b49110075fd6607254127e2ce11e149f132783fde25727d46e86607191c0200c",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "c1b5b147-87d3-4e68-9586-cab640acbc5c",
+                "payloadHash": "0b05702d5c971b65aaa7c7c86e396dadf897ce05af0f3880f01495d16f3eb5b6",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              }
+            ],
+            "dataMode": "customer",
+            "reference": {
+              "kind": "tca_ledger",
+              "revisionId": "ec97f95b-2256-4259-a909-7e0bb8cc1a35",
+              "payloadHash": "370559167f0b8b8559ff58db4cbdea2f44f42ee0f80044503075e5464171c0b7"
+            },
+            "serviceId": "7e2ddfd3-6914-4ca3-ab1e-d4eb6739d023",
+            "fixedSources": [
+              {
+                "reference": {
+                  "scope": "organization",
+                  "dataMode": "customer",
+                  "dataType": "synthetic_fixture",
+                  "revisionId": "e2c671a1-59e9-4e2d-b5a1-60afcec724e3",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "applicabilityRevisionId": "c1b5b147-87d3-4e68-9586-cab640acbc5c"
+                },
+                "rightsRevisionId": "377ddbb0-6fae-4184-b90f-1a2199a77284"
+              }
+            ],
+            "schemaVersion": 1,
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "providedFields": [],
+            "unavailableReason": "PARTIAL_SOURCE",
+            "nativeSchemaVersion": 1,
+            "syntheticDependency": true
+          }
+        ],
+        "disposition": "required",
+        "missingFields": [
+          "qualityPopulation",
+          "reviewMinutes"
+        ],
+        "providedFields": [
+          "acceptedOutcomes"
+        ],
+        "requiredFields": [
+          "qualityPopulation",
+          "acceptedOutcomes",
+          "reviewMinutes"
+        ]
+      }
+    ],
+    "approvalState": "not_approved",
+    "missingFields": [
+      "quality.qualityPopulation",
+      "quality.reviewMinutes"
+    ],
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "parentRevisionId": null,
+    "publicReferences": [
+      {
+        "kind": "gpu_price",
+        "entryId": "aws-h100-on-demand",
+        "revisionId": "gpu-prices-2026-10"
+      }
+    ],
+    "reviewRevisionId": "07c8d8df-542b-4523-8ee2-54bf51d4dbcd",
+    "customerConnection": "CUSTOMER-01~05",
+    "syntheticDependency": true,
+    "submittedRequirementKeys": [
+      "quality"
+    ],
+    "unsubmittedRequirementKeys": [],
+    "remainingSyntheticDependencies": [
+      "quality.qualityPopulation",
+      "quality.reviewMinutes",
+      "quality.acceptedOutcomes"
+    ]
+  },
+  "firstLink": {
+    "id": "9908bd08-4109-48c5-805d-b66ba9b1ec7e",
+    "run": {
+      "runId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06",
+      "format": "ai-cost-dashboard/economic-evaluation",
+      "period": {
+        "end": "2026-10-09T02:24:59.686Z",
+        "start": "2026-10-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "version": 1,
+      "dataMode": "customer",
+      "inputHash": "eb714d48c02bcb4cea991bf45b152e58bc11fbdddc162c33f7a7a470671e920c",
+      "nextInput": [
+        "quality.qualityPopulation",
+        "quality.reviewMinutes"
+      ],
+      "serviceId": "7e2ddfd3-6914-4ca3-ab1e-d4eb6739d023",
+      "resultHash": "43fdece70fc1d491419eec70137df48773dc18e30c77c7cac8b30f0065c2e646",
+      "resultState": "partial",
+      "engineVersion": "enterprise-economic-1.0.0",
+      "missingFields": [
+        "quality.qualityPopulation",
+        "quality.reviewMinutes"
+      ],
+      "evaluationKind": "economic",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "materialRevisionId": "a2e53147-a4f6-415b-a6fb-34ff921fe8df",
+      "syntheticDependency": true,
+      "materialManifestHash": "a409228e0dceec495239b169784326bf1a57b49f25e672dae3a8229688659220",
+      "remainingSyntheticDependencies": [
+        "quality.qualityPopulation",
+        "quality.reviewMinutes",
+        "quality.acceptedOutcomes"
+      ]
+    },
+    "format": "ai-cost-dashboard/customer-review-evaluation-link",
+    "dataMode": "customer",
+    "reviewId": "713ffa68-f114-43c8-912b-6fe8f0399065",
+    "createdAt": "2026-10-09T02:27:41.614Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "payloadHash": "2fb23835a394d5e94c92c8ac2f831ad791f41d3535241aeb67e4f55aa8f6db67",
+    "resultLabel": "synthetic_dependent",
+    "approvalState": "not_approved",
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "reviewRevisionId": "07c8d8df-542b-4523-8ee2-54bf51d4dbcd",
+    "customerConnection": "CUSTOMER-01~05",
+    "materialRevisionId": "a2e53147-a4f6-415b-a6fb-34ff921fe8df",
+    "materialManifestHash": "a409228e0dceec495239b169784326bf1a57b49f25e672dae3a8229688659220"
+  },
+  "firstNative": {
+    "recordKind": "economic_evaluation",
+    "revision": {
+      "recordKind": "economic_evaluation",
+      "serviceId": "7e2ddfd3-6914-4ca3-ab1e-d4eb6739d023",
+      "document": {
+        "format": "ai-cost-dashboard/economic-evaluation",
+        "version": 1,
+        "engineVersion": "enterprise-economic-1.0.0",
+        "policyVersion": "scope-value-1",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "customer",
+        "serviceId": "7e2ddfd3-6914-4ca3-ab1e-d4eb6739d023",
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-10-09T02:24:59.686Z",
+          "timeZone": "UTC"
+        },
+        "currency": "USD",
+        "syntheticDependency": true,
+        "inputHash": "eb714d48c02bcb4cea991bf45b152e58bc11fbdddc162c33f7a7a470671e920c",
+        "resultHash": "43fdece70fc1d491419eec70137df48773dc18e30c77c7cac8b30f0065c2e646",
+        "manifest": {
+          "costLedgerRevisionId": "ec97f95b-2256-4259-a909-7e0bb8cc1a35",
+          "costLedgerHash": "370559167f0b8b8559ff58db4cbdea2f44f42ee0f80044503075e5464171c0b7",
+          "boundaryRevisionId": "1049547e-202b-4350-88e5-19a8ee55d9b2",
+          "boundaryHash": "5f16bfb726725ee1ae5aef940e02c1c762cbb29f0aa66ae15af3364671826f81",
+          "outcomeDatasetRevisionId": "2c5fe4a0-0bf9-4595-8fd7-83ee09c54502",
+          "outcomeDatasetHash": "99868cb63cd52e99f070af8dcb426e532e90ce66bbb8019f78b885901abb19b2",
+          "definitionRevisionId": "6b230ca7-d6cd-4190-864e-2bd181052870",
+          "definitionHash": "37059e88107c7375df65574fec1174ab9629144540c99fbe27abb395fbce2a67",
+          "valueRevisions": [],
+          "investmentAssumption": null
+        },
+        "cost": {
+          "status": "unknown",
+          "amount": null,
+          "knownPartial": "10",
+          "reasonCode": "LEDGER_INPUTS_MISSING",
+          "missingFields": [
+            "category.ai_seats",
+            "category.compute",
+            "category.facility_energy",
+            "category.data_search",
+            "category.platform",
+            "category.personnel",
+            "category.security_controls",
+            "category.model_development",
+            "category.change_management",
+            "category.maintenance_support"
+          ]
+        },
+        "outcome": {
+          "status": "calculated",
+          "value": "1",
+          "reasonCode": null
+        },
+        "value": {
+          "status": "unknown",
+          "netBenefit": null,
+          "reasonCode": "COST_INCOMPLETE",
+          "basis": null
+        },
+        "roi": {
+          "status": "unknown",
+          "ratio": null,
+          "reasonCode": "VALUE_UNKNOWN",
+          "basis": null
+        },
+        "restrictionCodes": [
+          "COST_INCOMPLETE",
+          "ROI_INVESTMENT_ASSUMPTION"
+        ]
+      },
+      "id": "7298ee2c-3be7-4e1d-9f06-fc96618fac06",
+      "entityId": "3dc0acbe-c311-486d-a6ec-534d5fe5ad74",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "d7098e6e28e3643229f4f5e83596020b64a8ac8c7e0a20dba6f1743c99c4a26b",
+      "createdAt": "2026-10-09T02:27:41.614Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "customer"
+    },
+    "generation": 1,
+    "sourceMode": "synthetic"
+  },
+  "receipt": {
+    "format": "ai-cost-dashboard/enterprise-review-export",
+    "version": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "customer",
+    "id": "514d25bb-711a-400c-ae03-b900d70810b7",
+    "actorUserId": "00000000-0000-4000-8000-000000000101",
+    "logicalCommandId": "e6cec5c8-8ad2-4f78-871b-d972b4bead48",
+    "commandHash": "34df61c2413bc4ebc8611c4c91abe1e5be276690b98fe8ec812b0bd75cda03bd",
+    "fixed": {
+      "kind": "economic",
+      "runId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06",
+      "revisionId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06",
+      "format": "ai-cost-dashboard/economic-evaluation",
+      "version": 1,
+      "engineVersion": "enterprise-economic-1.0.0",
+      "inputHash": "eb714d48c02bcb4cea991bf45b152e58bc11fbdddc162c33f7a7a470671e920c",
+      "resultHash": "43fdece70fc1d491419eec70137df48773dc18e30c77c7cac8b30f0065c2e646",
+      "fingerprint": "d7098e6e28e3643229f4f5e83596020b64a8ac8c7e0a20dba6f1743c99c4a26b",
+      "fingerprintBasis": "revision_payload_hash"
+    },
+    "engineRefs": [
+      {
+        "kind": "economic",
+        "runId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06",
+        "revisionId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06",
+        "format": "ai-cost-dashboard/economic-evaluation",
+        "version": 1,
+        "engineVersion": "enterprise-economic-1.0.0",
+        "inputHash": "eb714d48c02bcb4cea991bf45b152e58bc11fbdddc162c33f7a7a470671e920c",
+        "resultHash": "43fdece70fc1d491419eec70137df48773dc18e30c77c7cac8b30f0065c2e646",
+        "fingerprint": "d7098e6e28e3643229f4f5e83596020b64a8ac8c7e0a20dba6f1743c99c4a26b",
+        "fingerprintBasis": "revision_payload_hash"
+      }
+    ],
+    "projectionHash": "36ecfcacab8361820e48a78abce90e083bd4d3a7c2af7125bfd3b3170ced14d1",
+    "contentHash": "8b3c056e56d3572cfab194b3c0bac2f0cba1c353c05d8766d7d5651f866711f3",
+    "outputPolicy": {
+      "version": "enterprise-review-output/1",
+      "projection": "full",
+      "maskedFields": []
+    },
+    "artifactFormat": "csv",
+    "storageReference": "enterprise-review-export/514d25bb-711a-400c-ae03-b900d70810b7",
+    "returnPosition": {
+      "scope": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "customer"
+      },
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/reviews",
+      "filter": {
+        "period": null,
+        "targetKind": null,
+        "status": null,
+        "search": "",
+        "limit": 20,
+        "sort": "created_desc_id_asc"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-10-09T02:24:59.686Z",
+        "timeZone": "UTC"
+      },
+      "selection": {
+        "kind": "economic",
+        "runId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06"
+      }
+    },
+    "syntheticDependency": true,
+    "createdAt": "2026-10-09T02:27:55.623Z"
+  },
+  "nextLink": {
+    "id": "e6d4226a-5b6c-48ac-ad1a-265aaa2cc014",
+    "run": {
+      "runId": "f0386c06-f951-4e1b-9801-665895ea424c",
+      "format": "ai-cost-dashboard/economic-evaluation",
+      "period": {
+        "end": "2026-10-09T02:24:59.686Z",
+        "start": "2026-10-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "version": 1,
+      "dataMode": "customer",
+      "inputHash": "6587bff8f6244493ce211aa8474301fb7a9fdabe905e4cd5f78f96bcc3050d01",
+      "nextInput": [
+        "quality.qualityPopulation",
+        "quality.reviewMinutes"
+      ],
+      "serviceId": "7e2ddfd3-6914-4ca3-ab1e-d4eb6739d023",
+      "resultHash": "d4d382020c63c1c0ed11ec383d3221570da01ccae6a0bc8fb3d15f64f6a7ccc3",
+      "resultState": "partial",
+      "engineVersion": "enterprise-economic-1.0.0",
+      "missingFields": [
+        "quality.qualityPopulation",
+        "quality.reviewMinutes"
+      ],
+      "evaluationKind": "economic",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "materialRevisionId": "6aa38acc-6cef-4893-aff3-8f1825ad22c4",
+      "syntheticDependency": true,
+      "materialManifestHash": "548277aa30c15d9b590f801a13ec1172714bff6b868483dd5a0d8a1a67f2f854",
+      "remainingSyntheticDependencies": [
+        "quality.qualityPopulation",
+        "quality.reviewMinutes",
+        "quality.acceptedOutcomes"
+      ]
+    },
+    "format": "ai-cost-dashboard/customer-review-evaluation-link",
+    "dataMode": "customer",
+    "reviewId": "713ffa68-f114-43c8-912b-6fe8f0399065",
+    "createdAt": "2026-10-09T02:28:22.234Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "payloadHash": "dafb4b042bb1339c9e6966d37d3191b2fd373b43da9ad6a7db63f29df098ed93",
+    "resultLabel": "synthetic_dependent",
+    "approvalState": "not_approved",
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "reviewRevisionId": "07c8d8df-542b-4523-8ee2-54bf51d4dbcd",
+    "customerConnection": "CUSTOMER-01~05",
+    "materialRevisionId": "6aa38acc-6cef-4893-aff3-8f1825ad22c4",
+    "materialManifestHash": "548277aa30c15d9b590f801a13ec1172714bff6b868483dd5a0d8a1a67f2f854"
+  },
+  "report": {
+    "format": "ai-cost-dashboard/enterprise-review-report",
+    "version": 1,
+    "scope": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "customer"
+    },
+    "fixed": {
+      "kind": "economic",
+      "runId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06",
+      "revisionId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06",
+      "format": "ai-cost-dashboard/economic-evaluation",
+      "version": 1,
+      "engineVersion": "enterprise-economic-1.0.0",
+      "inputHash": "eb714d48c02bcb4cea991bf45b152e58bc11fbdddc162c33f7a7a470671e920c",
+      "resultHash": "43fdece70fc1d491419eec70137df48773dc18e30c77c7cac8b30f0065c2e646",
+      "fingerprint": "d7098e6e28e3643229f4f5e83596020b64a8ac8c7e0a20dba6f1743c99c4a26b",
+      "fingerprintBasis": "revision_payload_hash"
+    },
+    "engineRefs": [
+      {
+        "kind": "economic",
+        "runId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06",
+        "revisionId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06",
+        "format": "ai-cost-dashboard/economic-evaluation",
+        "version": 1,
+        "engineVersion": "enterprise-economic-1.0.0",
+        "inputHash": "eb714d48c02bcb4cea991bf45b152e58bc11fbdddc162c33f7a7a470671e920c",
+        "resultHash": "43fdece70fc1d491419eec70137df48773dc18e30c77c7cac8b30f0065c2e646",
+        "fingerprint": "d7098e6e28e3643229f4f5e83596020b64a8ac8c7e0a20dba6f1743c99c4a26b",
+        "fingerprintBasis": "revision_payload_hash"
+      }
+    ],
+    "name": "고정 경제성 검토",
+    "period": {
+      "start": "2026-10-01T00:00:00.000Z",
+      "end": "2026-10-09T02:24:59.686Z",
+      "timeZone": "UTC"
+    },
+    "currency": "USD",
+    "syntheticDependency": true,
+    "outputPolicy": {
+      "version": "enterprise-review-output/1",
+      "projection": "full",
+      "maskedFields": []
+    },
+    "projectionHash": "36ecfcacab8361820e48a78abce90e083bd4d3a7c2af7125bfd3b3170ced14d1",
+    "document": {
+      "format": "ai-cost-dashboard/economic-evaluation",
+      "version": 1,
+      "engineVersion": "enterprise-economic-1.0.0",
+      "policyVersion": "scope-value-1",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "customer",
+      "serviceId": "7e2ddfd3-6914-4ca3-ab1e-d4eb6739d023",
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-10-09T02:24:59.686Z",
+        "timeZone": "UTC"
+      },
+      "currency": "USD",
+      "syntheticDependency": true,
+      "inputHash": "eb714d48c02bcb4cea991bf45b152e58bc11fbdddc162c33f7a7a470671e920c",
+      "resultHash": "43fdece70fc1d491419eec70137df48773dc18e30c77c7cac8b30f0065c2e646",
+      "manifest": {
+        "costLedgerRevisionId": "ec97f95b-2256-4259-a909-7e0bb8cc1a35",
+        "costLedgerHash": "370559167f0b8b8559ff58db4cbdea2f44f42ee0f80044503075e5464171c0b7",
+        "boundaryRevisionId": "1049547e-202b-4350-88e5-19a8ee55d9b2",
+        "boundaryHash": "5f16bfb726725ee1ae5aef940e02c1c762cbb29f0aa66ae15af3364671826f81",
+        "outcomeDatasetRevisionId": "2c5fe4a0-0bf9-4595-8fd7-83ee09c54502",
+        "outcomeDatasetHash": "99868cb63cd52e99f070af8dcb426e532e90ce66bbb8019f78b885901abb19b2",
+        "definitionRevisionId": "6b230ca7-d6cd-4190-864e-2bd181052870",
+        "definitionHash": "37059e88107c7375df65574fec1174ab9629144540c99fbe27abb395fbce2a67",
+        "valueRevisions": [],
+        "investmentAssumption": null
+      },
+      "cost": {
+        "status": "unknown",
+        "amount": null,
+        "knownPartial": "10",
+        "reasonCode": "LEDGER_INPUTS_MISSING",
+        "missingFields": [
+          "category.ai_seats",
+          "category.compute",
+          "category.facility_energy",
+          "category.data_search",
+          "category.platform",
+          "category.personnel",
+          "category.security_controls",
+          "category.model_development",
+          "category.change_management",
+          "category.maintenance_support"
+        ]
+      },
+      "outcome": {
+        "status": "calculated",
+        "value": "1",
+        "reasonCode": null
+      },
+      "value": {
+        "status": "unknown",
+        "netBenefit": null,
+        "reasonCode": "COST_INCOMPLETE",
+        "basis": null
+      },
+      "roi": {
+        "status": "unknown",
+        "ratio": null,
+        "reasonCode": "VALUE_UNKNOWN",
+        "basis": null
+      },
+      "restrictionCodes": [
+        "COST_INCOMPLETE",
+        "ROI_INVESTMENT_ASSUMPTION"
+      ]
+    },
+    "restrictions": [],
+    "returnPosition": {
+      "scope": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "customer"
+      },
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/reviews",
+      "filter": {
+        "period": null,
+        "targetKind": null,
+        "status": null,
+        "search": "",
+        "limit": 20,
+        "sort": "created_desc_id_asc"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-10-09T02:24:59.686Z",
+        "timeZone": "UTC"
+      },
+      "selection": {
+        "kind": "economic",
+        "runId": "7298ee2c-3be7-4e1d-9f06-fc96618fac06"
+      }
+    }
+  },
+  "csvHash": "8b3c056e56d3572cfab194b3c0bac2f0cba1c353c05d8766d7d5651f866711f3"
+}

@@ -1,0 +1,31 @@
+{
+  "rootAndTcaCsv": {
+    "sha": "8c3207b13492adb32d85e9c05cdec57c45f3a5e5",
+    "rootFile": "src/app/enterprise/server-workspace-client.tsx",
+    "csvTypedFile": "src/application/tca/evaluations.ts",
+    "csvMethod": "TcaEvaluations.exportCsv",
+    "csvPath": "POST /api/organizations/{org}/enterprise/tca-evaluations/{runId}/export",
+    "csvFields": "recognitionBasis seventh column; full fixed Result3 basis, restricted blank; current rights/fingerprint checked"
+  },
+  "portfolioGet": {
+    "leafSha": "e810a4aea4c90bba5bacc1d6702ed3fa45f2728e",
+    "integrationSha": "ddbd48ddd41d9ed704928b517e9b42772d67308a",
+    "typedFile": "src/application/enterprise/use-cases/read-portfolio-budget-state.ts",
+    "factoryFile": "src/infrastructure/http/routes/enterprise-investment-state-api.ts",
+    "authorizationPath": "GET /api/organizations/{org}/enterprise/portfolios/{portfolioId}/authorizations?dataMode=demo|customer",
+    "authorizationReturn": "PortfolioAuthorizationRecord|null via investmentToJson",
+    "budgetPath": "GET /api/organizations/{org}/enterprise/portfolios/{portfolioId}/budget-links?dataMode=demo|customer",
+    "budgetReturn": "PortfolioBudgetReadState {authorization,links,summary:{limit,limitUsed,cashPaid,remaining}|null}; wire Money {amount,currency}",
+    "nextExportTypeBlocker": "bindEnterpriseInvestmentStateRoute return annotation requires existing NextRouteHandler, not optional-params RouteHandler"
+  },
+  "billingNative": {
+    "sha": "543d446f2d0cd85e86ab15a712d7936900b4ab3a",
+    "inputAndView": "src/application/enterprise/use-cases/materialize-billing-ledger.ts BillingLedgerMaterializeInput/BillingLedgerMaterializationView",
+    "post": "POST /api/organizations/{org}/enterprise/billing-scope-mappings/{mappingId}/ledger-materializations",
+    "get": "GET /api/organizations/{org}/enterprise/billing-ledger-materializations/{ledgerRevisionId}?dataMode=demo",
+    "receivingOnlyDoNotRepick": "cac5897940eae6aedb9ffbf15e2bb4d65893af23"
+  },
+  "DTOCopies": false,
+  "existingAbsenceRequests": "withdrawn; contracts already existed; exact SHA/typed files confirmed",
+  "crossThreadSender": "No callable recipient; final platform parent notification"
+}

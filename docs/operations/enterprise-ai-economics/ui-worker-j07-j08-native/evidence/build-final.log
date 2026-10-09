@@ -1,0 +1,23 @@
+▲ Next.js 16.3.6 (webpack)
+✓ Running next.config.ts took 39ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 66s
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/71373cfb-4c43-4105-b639-037cc2ce11c4/build-native/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/71373cfb-4c43-4105-b639-037cc2ce11c4/build-native/dev/types/**/*.ts'
+
+.data/enterprise-test-runs/71373cfb-4c43-4105-b639-037cc2ce11c4/build-native/types/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts(55,7): error TS2344: Type '{ __tag__: "GET"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+.data/enterprise-test-runs/71373cfb-4c43-4105-b639-037cc2ce11c4/build-native/types/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts(55,7): error TS2344: Type '{ __tag__: "GET"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+Failed to type check.
+

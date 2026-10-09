@@ -1,0 +1,158 @@
+{
+  "parentSha": "543d446f2d0cd85e86ab15a712d7936900b4ab3a",
+  "receivingOnlySha": "cac5897940eae6aedb9ffbf15e2bb4d65893af23",
+  "doNotRepickInParent": true,
+  "files": [
+    {
+      "file": "drizzle/0047_billing_ledger_materializations.sql",
+      "sha256": "a72d1f0ad07e721a0781be2367e6be7a9c82eff2d66d69d2533ec419bfacaddd",
+      "bytes": 5485,
+      "previousSha256": null
+    },
+    {
+      "file": "drizzle/meta/0047_snapshot.json",
+      "sha256": "54edd63fd1d5d535ad2fd34e1038d977dd5a6df8f0dbc40fa47e70f5860dfa8e",
+      "bytes": 930471,
+      "previousSha256": null
+    },
+    {
+      "file": "drizzle/meta/_journal.json",
+      "sha256": "f72e8e43191a3341f09ce79b60123ec8207c7fd9ca2130ae3161bc3cbae00a11",
+      "bytes": 7315,
+      "previousSha256": "b19475c4ed3a50f0bcbe6d2aca2265e6a091778dd6bd08bd8f2b5179347d2f69"
+    },
+    {
+      "file": "src/app/api/organizations/[organizationId]/enterprise/billing-ledger-materializations/[ledgerRevisionId]/route.ts",
+      "sha256": "de96bf4590e719d51eb96c8174ef4fa09f55202f9950f4c1b263963475e852be",
+      "bytes": 208,
+      "previousSha256": null
+    },
+    {
+      "file": "src/app/api/organizations/[organizationId]/enterprise/billing-scope-mappings/[mappingId]/ledger-materializations/route.ts",
+      "sha256": "4e78e8c7c5056a4624e020ee06833829cef85f801fd5c0382cd7afca75af4d4c",
+      "bytes": 216,
+      "previousSha256": null
+    },
+    {
+      "file": "src/application/enterprise/ports/billing-ledger-materialization-repository.ts",
+      "sha256": "1730b0e9be5fa0691685efb29c80ac2ed3b00446cf213ae0e814eeb03fd89805",
+      "bytes": 656,
+      "previousSha256": null
+    },
+    {
+      "file": "src/application/enterprise/ports/billing-production-unit-of-work.ts",
+      "sha256": "7dd4175377af38963902bd6a4976cf7306bb487c18599cac37977eb05c1128b3",
+      "bytes": 1468,
+      "previousSha256": "2b2db8a791c602b1039c60cce106298926ca58619de45e25f55111a75f1a4d0d"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/materialize-billing-ledger.ts",
+      "sha256": "4e683553a015fe67325924b82ce1d44403d1d3ddaa5a6feb058fe6efcf440b10",
+      "bytes": 14827,
+      "previousSha256": null
+    },
+    {
+      "file": "src/domain/enterprise/billing-ledger-materialization.ts",
+      "sha256": "c6045c6eb87de645c396c5f609bfc40f7a4e83d1ce6a3ae054f103717693cd56",
+      "bytes": 4554,
+      "previousSha256": null
+    },
+    {
+      "file": "src/infrastructure/db/backup.ts",
+      "sha256": "a0fad97b8b2e33687171b1700491652b042f2be5354de0438860d50a730c8867",
+      "bytes": 26700,
+      "previousSha256": "a483975070411d156835614f51dfb9e508f3959a876376d27360a5989e2e3acc"
+    },
+    {
+      "file": "src/infrastructure/db/billing-production-unit-of-work.ts",
+      "sha256": "a37212e5a855d5a1ce4ac0bb65e6fa8cb9315573e2d608b9c4da37c6d24510ae",
+      "bytes": 4284,
+      "previousSha256": "795fc56e9d262329434fc5faa5ec088303c487fd6455c48d27c880da396f535f"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/billing-admission-reader.ts",
+      "sha256": "20ee67525909389af493191c6171c09a2070470f83474e52a89f229af989a498",
+      "bytes": 6189,
+      "previousSha256": null
+    },
+    {
+      "file": "src/infrastructure/db/repositories/billing-ledger-materialization-repository.ts",
+      "sha256": "822549fcfa44b85112ebaea584a459f8228997adf8be3a875773779f736493b3",
+      "bytes": 16414,
+      "previousSha256": null
+    },
+    {
+      "file": "src/infrastructure/db/repositories/billing-scope-mapping-repository.ts",
+      "sha256": "e22bc956d1c5fd85e6b02ff933a674a4a03c63c5ad4b95e985bf4a1c0d55a235",
+      "bytes": 12108,
+      "previousSha256": "2066c003a153e70ab5e80351ed09c27a7ef6d084613542ce6a90c679071f4434"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/billing-scope-reader.ts",
+      "sha256": "d948b4a779079133132a401f14f661f3270a856ebebfb8201385f890dd3ef67f",
+      "bytes": 6171,
+      "previousSha256": "836c6d29afc3b75c31cfc2c0d9f984b6608941661cc80d3c0e2768a9d3924009"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/tca-ledger-repository.ts",
+      "sha256": "60cecc9d1b428d6a2d8ff2675b074fb1587c4edbce36c54118bc14e6e3412dda",
+      "bytes": 2091,
+      "previousSha256": "0dddb664b74e39cbcdcbcdc7a8fecb6413c8b1b02ba9038432d3dc73efc7efeb"
+    },
+    {
+      "file": "src/infrastructure/db/schema/billing-ledger-materializations.ts",
+      "sha256": "7c0fb3a8e5c997164cd002ec028795021d94ecd9947ec19ac990b7dbd5081d12",
+      "bytes": 2813,
+      "previousSha256": null
+    },
+    {
+      "file": "src/infrastructure/db/schema/index.ts",
+      "sha256": "4dcfcb501c03ae0df51ecc74a967e35eb0e5864798161fee7519107f98d07485",
+      "bytes": 5674,
+      "previousSha256": "a165eebbf5c726f05bd61a00f247c1d55f13e62857f3cdb80a735d7dadb8f0ff"
+    },
+    {
+      "file": "src/infrastructure/http/routes/enterprise-billing-scope-api.ts",
+      "sha256": "b5045fb23d9bca746bc706ec4020bdf50192879a552d4c8d40f724b58d935535",
+      "bytes": 15494,
+      "previousSha256": "fc6cbdb0a108741b46c89573b3e9779c0a073f5f81d23334c1f5f2aa79fcc97a"
+    },
+    {
+      "file": "src/infrastructure/persistence/billing-ledger-materialization-schema.ts",
+      "sha256": "bf3a7f3089d8bea01799f02d06e22f9882e21f3ce9cd4933b9a1a261c21be301",
+      "bytes": 3908,
+      "previousSha256": null
+    },
+    {
+      "file": "test/support/enterprise-test-storage-budget.d.mts",
+      "sha256": "75f809118b1ab68496a8ff5f7286daff9d9a867f140f32a3f2621d55f7eb6211",
+      "bytes": 480,
+      "previousSha256": null
+    },
+    {
+      "file": "test/support/enterprise-test-storage-budget.mjs",
+      "sha256": "75eea089acb2e43ca849c399948611ae0b45046e770c19ce263d45d58625fada",
+      "bytes": 1454,
+      "previousSha256": null
+    },
+    {
+      "file": "test/support/enterprise-test-storage.ts",
+      "sha256": "cc45b0e11ff5be107d0b2770927862e85c41c0050ec67f063d0f5a66bd0c3e93",
+      "bytes": 7715,
+      "previousSha256": null
+    },
+    {
+      "file": "vitest.config.mts",
+      "sha256": "39556a134280b9706cedaffd78bbb0bc1af82cecb7e1c0aa55f8376af0c5944c",
+      "bytes": 3376,
+      "previousSha256": "2f086eaa31279dad5b5eebbe654a5be295e05d156f23fd83fbef5c132ec1d0b2"
+    },
+    {
+      "file": "test/support/enterprise-ui-v6v7-fixture.ts",
+      "sha256": "8c472c65fb3bc04e7d6eb0dded8d02a947ca82316837afebcb49477bc5a79857",
+      "bytes": 15575,
+      "previousSha256": "3570e981677c654da32a522416b7855f0e2de660b86c23628adf4d25381067a6"
+    }
+  ],
+  "ownUI22SourceBlobsPreserved": true
+}

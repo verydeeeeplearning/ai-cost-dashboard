@@ -1,0 +1,238 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "test/support/enterprise-ui-j07-j08-native-playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-j07-j08-native-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/j07-j08-native/71373cfb-4c43-4105-b639-037cc2ce11c4/browser-full-r5/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "billing-native-full.spec.ts",
+          "customer-materials-full-followup.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-j08-native\\71373cfb-4c43-4105-b639-037cc2ce11c4\\browser-full-r5\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "billing-native-full.spec.ts",
+      "file": "billing-native-full.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Economic/CSV·정정·과거 보고 불변",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 179191,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import')\nExpected substring: \u001b[32m\"preview\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import')\nExpected substring: \u001b[32m\"preview\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-native-full.spec.ts:215:70",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-native-full.spec.ts",
+                      "column": 70,
+                      "line": 215
+                    },
+                    "snippet": "  213 |   await obs.getByLabel('청구 업무 실적 JSON', { exact: true }).fill(JSON.stringify(rows))\n  214 |   await obs.getByRole('button', { name: '청구 업무 실적 미리보기 저장', exact: true }).click()\n> 215 |   await expect(obs.getByTestId('billing-native-measurement-import')).toContainText('preview')\n      |                                                                      ^\n  216 |   await obs.getByRole('button', { name: '청구 업무 실적 검증', exact: true }).click()\n  217 |   await expect(obs.getByTestId('billing-native-measurement-import')).toContainText('validated')\n  218 |   await obs.getByRole('button', { name: '청구 업무 실적 확정·정정 확인', exact: true }).click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-native-full.spec.ts",
+                        "column": 70,
+                        "line": 215
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import')\nExpected substring: \u001b[32m\"preview\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import')\u001b[22m\n\n\n  213 |   await obs.getByLabel('청구 업무 실적 JSON', { exact: true }).fill(JSON.stringify(rows))\n  214 |   await obs.getByRole('button', { name: '청구 업무 실적 미리보기 저장', exact: true }).click()\n> 215 |   await expect(obs.getByTestId('billing-native-measurement-import')).toContainText('preview')\n      |                                                                      ^\n  216 |   await obs.getByRole('button', { name: '청구 업무 실적 검증', exact: true }).click()\n  217 |   await expect(obs.getByTestId('billing-native-measurement-import')).toContainText('validated')\n  218 |   await obs.getByRole('button', { name: '청구 업무 실적 확정·정정 확인', exact: true }).click()\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-native-full.spec.ts:215:70"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-09T02:30:33.299Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-j08-native\\71373cfb-4c43-4105-b639-037cc2ce11c4\\browser-full-r5\\browser\\billing-native-full-J07-같은-55ee7-TC-Economic-CSV·정정·과거-보고-불변\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-j08-native\\71373cfb-4c43-4105-b639-037cc2ce11c4\\browser-full-r5\\browser\\billing-native-full-J07-같은-55ee7-TC-Economic-CSV·정정·과거-보고-불변\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-j08-native\\71373cfb-4c43-4105-b639-037cc2ce11c4\\browser-full-r5\\browser\\billing-native-full-J07-같은-55ee7-TC-Economic-CSV·정정·과거-보고-불변\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\billing-native-full.spec.ts",
+                    "column": 70,
+                    "line": 215
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8819b21de7ed93a9032f-c253f7e32e817eda9290",
+          "file": "billing-native-full.spec.ts",
+          "line": 38,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "customer-materials-full-followup.spec.ts",
+      "file": "customer-materials-full-followup.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J08 공개 고정 pointer·Economic1·customer CSV·정정 후 과거 manifest를 실제 Next 브라우저로 대조",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 80576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-09T02:33:34.247Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c8cb35bc7bb446945b9-378698557dbc3aeee4f0",
+          "file": "customer-materials-full-followup.spec.ts",
+          "line": 96,
+          "column": 5
+        },
+        {
+          "title": "J08 native 견적·가정 매출 선택은 미입수·합성·not_approved 상태를 보존한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14903,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-09T02:34:55.103Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c8cb35bc7bb446945b9-28d1924ba0dfd4ddd1ed",
+          "file": "customer-materials-full-followup.spec.ts",
+          "line": 248,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-09T02:30:32.593Z",
+    "duration": 277715.73600000003,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

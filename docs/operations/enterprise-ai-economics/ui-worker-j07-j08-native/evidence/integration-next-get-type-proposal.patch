@@ -1,0 +1,21 @@
+diff --git a/src/infrastructure/http/routes/enterprise-investment-state-api.ts b/src/infrastructure/http/routes/enterprise-investment-state-api.ts
+--- a/src/infrastructure/http/routes/enterprise-investment-state-api.ts
++++ b/src/infrastructure/http/routes/enterprise-investment-state-api.ts
+@@ -8,7 +8,7 @@
+   enterpriseDataModeSchema,
+   enterpriseUuidSchema,
+ } from '@/infrastructure/persistence/enterprise-context-schema'
+-import { defineRoute, type RouteHandler, type RouteParams } from '../route'
++import { defineRoute, type NextRouteHandler, type RouteParams } from '../route'
+ import type { EnterpriseInvestmentApiDependencies } from './enterprise-investments-api'
+ 
+ export type EnterpriseInvestmentStateApiDependencies = Omit<
+@@ -78,7 +78,7 @@
+ export function bindEnterpriseInvestmentStateRoute(
+   dependencies: () => EnterpriseInvestmentStateApiDependencies,
+   id: keyof ReturnType<typeof createEnterpriseInvestmentStateRoutes>,
+-): RouteHandler {
++): NextRouteHandler {
+   let routes: ReturnType<typeof createEnterpriseInvestmentStateRoutes> | null = null
+   return (request, context) => {
+     routes ??= createEnterpriseInvestmentStateRoutes(dependencies())

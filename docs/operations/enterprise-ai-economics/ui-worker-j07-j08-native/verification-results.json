@@ -1,0 +1,279 @@
+{
+  "sourceSha": "94d483a1fe9833fb286193663f42bc90d6174213",
+  "sourceFiles": [
+    "src/infrastructure/api-client/enterprise-billing-ledger-api-client.ts",
+    "src/app/enterprise/server/billing-native-ledger.ts",
+    "src/app/enterprise/server/server-persistent-command-key.ts",
+    "src/app/enterprise/server/server-billing-observation-panel.tsx",
+    "src/app/enterprise/server/server-billing-native-ledger-panel.tsx",
+    "src/app/enterprise/server/server-billing-scope-panel.tsx",
+    "src/app/enterprise/server/server-workspace-types.ts",
+    "test/support/enterprise-ui-v6v7-fixture.ts",
+    "test/support/enterprise-ui-j07-billing.ts",
+    "test/support/enterprise-ui-j07-observations.ts",
+    "test/support/enterprise-ui-v6v7-server.ts",
+    "test/support/enterprise-ui-export-portfolio.ts",
+    "test/support/enterprise-ui-final-seed.ts",
+    "test/support/enterprise-ui-j07-j08-native-playwright.config.ts",
+    "test/unit/presentation/enterprise/billing-native-ledger.test.ts",
+    "test/support/enterprise-ui-j08-materials.ts",
+    "test/e2e/enterprise-ui-v6v7/billing-native-full.spec.ts",
+    "test/unit/presentation/enterprise/server-persistent-command-key.test.ts",
+    "test/e2e/enterprise-ui-v6v7/customer-materials-full-followup.spec.ts",
+    "src/app/enterprise/server/server-review-output-navigation.ts",
+    "src/app/enterprise/server/server-review-output-client.tsx",
+    "test/unit/presentation/enterprise/server-review-output-navigation.test.ts",
+    "src/app/enterprise/server/server-customer-review-materials-panel.tsx"
+  ],
+  "fileCount": 23,
+  "sourceBase": "cac5897940eae6aedb9ffbf15e2bb4d65893af23",
+  "branch": "codex/windows-enterprise-ui-v6v7",
+  "receivingOnlyDoNotRepick": "cac5897940eae6aedb9ffbf15e2bb4d65893af23",
+  "billingNativeContract": "543d446f2d0cd85e86ab15a712d7936900b4ab3a",
+  "checks": [
+    {
+      "name": "owning",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "test/unit/presentation/enterprise/customer-mutation.test.tsx",
+        "test/unit/presentation/enterprise/decision-baseline-notice.test.tsx",
+        "test/unit/presentation/enterprise/demo-flow.test.tsx",
+        "test/unit/presentation/enterprise/demo-review-storage.test.tsx",
+        "test/unit/presentation/enterprise/demo-screens.test.tsx",
+        "test/unit/presentation/enterprise/planning-panels.test.tsx",
+        "test/unit/presentation/enterprise/portfolio-screen.test.tsx",
+        "test/unit/presentation/enterprise/request-boundary.test.tsx",
+        "test/unit/presentation/enterprise/route-shell.test.tsx",
+        "test/unit/presentation/enterprise/server-customer-economic-result.test.tsx",
+        "test/unit/presentation/enterprise/server-customer-public-references.test.tsx",
+        "test/unit/presentation/enterprise/server-economic-evaluation-result.test.tsx",
+        "test/unit/presentation/enterprise/server-tca-panel.test.tsx",
+        "test/unit/presentation/enterprise/ui-workspace.test.tsx",
+        "test/unit/infrastructure/api-client/enterprise-decision-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-observation-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-tca-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-create-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-billing-scope-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-customer-material-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-customer-review-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts",
+        "test/unit/infrastructure/enterprise/browser-demo-planning-repository.test.ts",
+        "test/unit/infrastructure/enterprise/browser-demo-review-repository.test.ts",
+        "test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts",
+        "test/unit/application/enterprise/demo-economics.test.ts",
+        "test/unit/application/enterprise/demo-investment-panels.test.ts",
+        "test/unit/application/enterprise/demo-observations.test.ts",
+        "test/unit/application/enterprise/demo-planning.test.ts",
+        "test/unit/application/enterprise/demo-portfolio.test.ts",
+        "test/unit/application/enterprise/demo-tc-detail.test.ts",
+        "test/unit/presentation/enterprise/billing-observation-links.test.ts",
+        "test/unit/presentation/enterprise/customer-review-public-reference-draft.test.ts",
+        "test/unit/presentation/enterprise/j08-commercial-materials.test.ts",
+        "test/unit/presentation/enterprise/server-review-output-navigation.test.ts",
+        "test/unit/presentation/enterprise/billing-native-ledger.test.ts",
+        "test/unit/presentation/enterprise/server-persistent-command-key.test.ts",
+        "--reporter=json",
+        "--outputFile=output\\enterprise-ui-v6v7\\j07-j08-native\\71373cfb-4c43-4105-b639-037cc2ce11c4\\owning-final.json"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "owning-final.log"
+    },
+    {
+      "name": "typecheck",
+      "command": ["node", "node_modules/typescript/bin/tsc", "--noEmit", "--incremental", "false"],
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "typecheck-final.log"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "src/infrastructure/api-client/enterprise-billing-ledger-api-client.ts",
+        "src/app/enterprise/server/billing-native-ledger.ts",
+        "src/app/enterprise/server/server-persistent-command-key.ts",
+        "src/app/enterprise/server/server-billing-observation-panel.tsx",
+        "src/app/enterprise/server/server-billing-native-ledger-panel.tsx",
+        "src/app/enterprise/server/server-billing-scope-panel.tsx",
+        "src/app/enterprise/server/server-workspace-types.ts",
+        "test/support/enterprise-ui-v6v7-fixture.ts",
+        "test/support/enterprise-ui-j07-billing.ts",
+        "test/support/enterprise-ui-j07-observations.ts",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "test/support/enterprise-ui-export-portfolio.ts",
+        "test/support/enterprise-ui-final-seed.ts",
+        "test/support/enterprise-ui-j07-j08-native-playwright.config.ts",
+        "test/unit/presentation/enterprise/billing-native-ledger.test.ts",
+        "test/support/enterprise-ui-j08-materials.ts",
+        "test/e2e/enterprise-ui-v6v7/billing-native-full.spec.ts",
+        "test/unit/presentation/enterprise/server-persistent-command-key.test.ts",
+        "test/e2e/enterprise-ui-v6v7/customer-materials-full-followup.spec.ts",
+        "src/app/enterprise/server/server-review-output-navigation.ts",
+        "src/app/enterprise/server/server-review-output-client.tsx",
+        "test/unit/presentation/enterprise/server-review-output-navigation.test.ts",
+        "src/app/enterprise/server/server-customer-review-materials-panel.tsx"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "lint-final.log"
+    },
+    {
+      "name": "architecture",
+      "command": [
+        "node",
+        "node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
+        "src",
+        "--config",
+        ".dependency-cruiser.cjs"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "architecture-final.log"
+    },
+    {
+      "name": "format-check",
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "src/infrastructure/api-client/enterprise-billing-ledger-api-client.ts",
+        "src/app/enterprise/server/billing-native-ledger.ts",
+        "src/app/enterprise/server/server-persistent-command-key.ts",
+        "src/app/enterprise/server/server-billing-observation-panel.tsx",
+        "src/app/enterprise/server/server-billing-native-ledger-panel.tsx",
+        "src/app/enterprise/server/server-billing-scope-panel.tsx",
+        "src/app/enterprise/server/server-workspace-types.ts",
+        "test/support/enterprise-ui-v6v7-fixture.ts",
+        "test/support/enterprise-ui-j07-billing.ts",
+        "test/support/enterprise-ui-j07-observations.ts",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "test/support/enterprise-ui-export-portfolio.ts",
+        "test/support/enterprise-ui-final-seed.ts",
+        "test/support/enterprise-ui-j07-j08-native-playwright.config.ts",
+        "test/unit/presentation/enterprise/billing-native-ledger.test.ts",
+        "test/support/enterprise-ui-j08-materials.ts",
+        "test/e2e/enterprise-ui-v6v7/billing-native-full.spec.ts",
+        "test/unit/presentation/enterprise/server-persistent-command-key.test.ts",
+        "test/e2e/enterprise-ui-v6v7/customer-materials-full-followup.spec.ts",
+        "src/app/enterprise/server/server-review-output-navigation.ts",
+        "src/app/enterprise/server/server-review-output-client.tsx",
+        "test/unit/presentation/enterprise/server-review-output-navigation.test.ts",
+        "src/app/enterprise/server/server-customer-review-materials-panel.tsx"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "format-check-final.log"
+    },
+    {
+      "name": "typecheck after build with exact HEAD tsconfig restored",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": ["node", "node_modules/typescript/bin/tsc", "--noEmit", "--incremental", "false"],
+      "evidence": "typecheck-restored-final.log",
+      "nextGeneratedRouteTypecheck": "FAIL retained build evidence; not covered by baseline tsc include"
+    }
+  ],
+  "owning": {
+    "files": 40,
+    "pass": 152,
+    "fail": 0
+  },
+  "browser": {
+    "uniquePass": 3,
+    "uniqueFailFinal": 0,
+    "J07": "browser-j07-r6",
+    "J08": "browser-full-r5 (2 pass; same run earlier J07 failed; preserved)",
+    "actual": "Chromium + webpack compiled Next router/proxy/factory/native engines/UoW/formal0047 SQL in memory PGlite",
+    "synthetic": "token/actor/org/sources/import/value/contract/revenue/customer-mode inputs",
+    "public": "actual fixed bundled gpu-prices-2026-10/aws-h100-on-demand pointer",
+    "physicalDatabaseReopen": false
+  },
+  "build": {
+    "status": "FAIL",
+    "exitCode": 1,
+    "guardStopped": false,
+    "command": ["node", "node_modules/next/dist/bin/next", "build", "--webpack"],
+    "preflight": {
+      "root": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\.data\\enterprise-test-runs",
+      "logicalBytes": 1487462023,
+      "maxTotalBytes": 4294967296,
+      "additionalBytes": 2147483648
+    },
+    "postflight": {
+      "root": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\.data\\enterprise-test-runs",
+      "logicalBytes": 2448075766,
+      "maxTotalBytes": 4294967296,
+      "additionalBytes": 0
+    },
+    "maxObservedBytes": 2448075766,
+    "realAuthOrDatabaseConnection": false,
+    "ownProcessOnly": true
+  },
+  "buildBlocker": {
+    "classification": "common Next export handler optional params typing",
+    "file": "src/infrastructure/http/routes/enterprise-investment-state-api.ts",
+    "affectedExports": [
+      "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts GET",
+      "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts GET"
+    ],
+    "diagnostic": "TS2344 ParamCheck<RouteContext>: optional params undefined not assignable to Promise<any>",
+    "proposal": "evidence/integration-next-get-type-proposal.patch",
+    "proposalCheck": "git apply --check PASS; product file not changed; actual repair/rebuild UNRUN owner action",
+    "minimalFix": "bindEnterpriseInvestmentStateRoute return RouteHandler -> existing NextRouteHandler; import NextRouteHandler",
+    "ownership": "integration only"
+  },
+  "historicalTotals": {
+    "criteria": {
+      "pass": 14,
+      "fail": 12,
+      "unrun": 6
+    },
+    "journeys": {
+      "pass": 8,
+      "fail": 1,
+      "unrun": 1
+    }
+  },
+  "currentWorkerTableTotals": {
+    "criteria": {
+      "pass": 15,
+      "fail": 12,
+      "unrun": 5
+    },
+    "journeys": {
+      "pass": 10,
+      "fail": 0,
+      "unrun": 0
+    }
+  },
+  "currentNewStatuses": {
+    "J07": "PASS mock scope",
+    "J08": "PASS mock scope",
+    "C10": "PASS historical J01 + new mock J08 scope"
+  },
+  "all55Tasks180CriteriaAdjudicated": false,
+  "actualCustomerConnected": false,
+  "productionAuthOrOperatingDatabase": false,
+  "externalSendOrActualModelCallOrDeploy": false,
+  "otherWorktreeMutation": false,
+  "oldDatabaseDeletionOrAutomaticCleanup": false,
+  "normalServerShutdown": "R4/R5/R6/R7/R8 200 + exit0; R3 stats typo own PID-only termination retained",
+  "storageGuard": "C free preflight >=16GiB; memory fixtures; dedicated aggregate4GiB budget preflight + build5s monitor; no OS hard quota claim",
+  "currentGuardBytes": 2448075766,
+  "reportReturnPosition": "canonical org reviews stored on server; exact scope/run/fingerprint matched synthetic UI alias displayed separately; server allow-list unchanged",
+  "commonChangesThisSourceCommit": false,
+  "communication": "No callable cross-thread recipient; platform notifies parent when final ends",
+  "remaining": [
+    "common portfolio GET Next typing repair + actual product rebuild",
+    "physical DB reopen/retransmission durability proof UNRUN",
+    "actual customer/Clerk/source integration deferred",
+    "PostgreSQL concurrent2session/business acceptance/full55-180 adjudication outside worker scope"
+  ]
+}
