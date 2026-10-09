@@ -1,0 +1,47 @@
+{
+  "ownCheckpoint": "1705038175ac48d91af508b091ac1e09b919b5aa",
+  "referenceCommits": {
+    "rootAndCsv": "8c3207b13492adb32d85e9c05cdec57c45f3a5e5",
+    "portfolioLeaf": "e810a4aea4c90bba5bacc1d6702ed3fa45f2728e",
+    "portfolioIntegration": "ddbd48ddd41d9ed704928b517e9b42772d67308a",
+    "nextEntry": "3bfcc377ebc1058e457ae2da41824764fc9a21a1"
+  },
+  "rootAndCsvProductsByteEqual": true,
+  "portfolioLeafProductsByteEqual": true,
+  "integratedPortfolioReaderByteEqual": true,
+  "nativeDtoOrEndpointConflict": false,
+  "missingExistingContract": false,
+  "nextCompositionDifference": {
+    "own": "bindEnterpriseInvestmentStateRoute(enterpriseDependencies, handlerId)",
+    "reference": "enterpriseInvestmentStateRoute(handlerId)",
+    "meaning": "Existing same GET leaf/path/DTO. Central composition refactor differs; no missing GET contract. Do not overwrite newer local billing/material additions with older full composition blob."
+  },
+  "portfolioGet": {
+    "currentAuthorization": "GET /api/organizations/{org}/enterprise/portfolios/{portfolioId}/authorizations?dataMode=demo|customer",
+    "authorizationReturn": "PortfolioAuthorizationRecord|null via investmentToJson",
+    "budgetLinks": "GET /api/organizations/{org}/enterprise/portfolios/{portfolioId}/budget-links?dataMode=demo|customer",
+    "stateType": "PortfolioBudgetReadState",
+    "stateFields": ["authorization", "links", "summary"],
+    "summaryFields": ["limit", "limitUsed", "cashPaid", "remaining"],
+    "wireMoney": "{amount,currency}",
+    "emptyState": {
+      "authorization": null,
+      "links": [],
+      "summary": null
+    },
+    "cacheControl": "private, no-store",
+    "query": "strict dataMode only; duplicate or unknown query rejected"
+  },
+  "tcaCsv": {
+    "typedMethod": "TcaEvaluations.exportCsv",
+    "recognitionBasisColumn": 7,
+    "full": "Same fixed ResultDocument3.result.recognitionBasis; fingerprint/current access/report rights preserved",
+    "restricted": "recognitionBasis and amount/currency blank"
+  },
+  "ownAdapter": "EnterpriseInvestmentWorkflowsApiClient.currentAuthorization/budgetLinks imports ReadPortfolioBudgetState; InvestmentBudgetState=EnterpriseWire<Awaited<ReturnType<ReadPortfolioBudgetState.budgetLinks>>>",
+  "reportingCorrection": "The previous handoff mixed original SHA/provenance confirmation with contract absence. Existing contract requests are withdrawn; no native DTO or endpoint conflict was established.",
+  "remainingContract": "Actual billing admission -> new fixed native TC ledger projection; forwarded by parent",
+  "newRuntimeExecution": false,
+  "checks": "Read-only git show/hash/type-source comparison; no build/test/browser/database execution",
+  "commonFileMutation": false
+}

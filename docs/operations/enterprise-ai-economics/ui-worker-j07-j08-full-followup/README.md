@@ -26,3 +26,7 @@
 이전 handoff: J07 source `bdab44b12f4a2f93f598ec7614c01f0649185afb`, report `6d1d92c36de099859bdd537a09006239f7e1626f`; J08 source `24273521ae5e32e97d0cb082e69ad2b9b06467dd`, report `62b47a17fced4def4fcba8c2acc7d9d31c6109bc`. 수신 전용 `39f2a001`/`71b15df0`은 parent 원본이므로 다시 cherry-pick하지 않는다. 과거 실제 browser PASS와 FAIL 원본은 기존 보고서에 그대로 있으며 이번 보고의 신규 runtime 결과가 아니다.
 
 [검증 원본](evidence/) · [보완 단위 증거](supplemental-evidence.json) · [원문/기존 보고 보존](preservation.json) · [통합 요청](contract-requests.md)
+
+## 2026-10-09 기존 계약 확인 정정
+
+[root·TC CSV·portfolio GET 대사](existing-contract-verification.md)에서 이미 있는 계약의 byte-exact 제품5파일과 Next 조립 차이를 확인했다. 이전 SHA/provenance 재요청을 계약 부재로 남긴 표현을 정정하고 해당 요청을 철회한다. 남은 서버 계약 요청은 actual billing→native TC 원장 projection이다. 새 대용량 실행과 공통 파일 변경은 없다.

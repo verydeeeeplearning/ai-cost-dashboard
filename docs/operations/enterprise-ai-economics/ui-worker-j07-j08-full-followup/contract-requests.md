@@ -2,9 +2,9 @@
 
 대상 Orchestrator `01a11856-9de6-75b7-a70c-571e8d28803b`, 통합 담당 `01a115b8-b66b-71c7-89b6-02a1af47d0b4`. 현재 환경의 callable 도구에는 cloud_threads/send_message가 없어 다른 스레드로 직접 발송하지 못했다. 이 파일과 최종 handoff가 부모에게 자동 전달되는 요청이다. 외부 메일·채팅은 사용하지 않았다.
 
-## 이전 브라우저 재검증 요청
+## 기존 root·TC CSV·portfolio-state 계약 확인 완료
 
-사용자가 상위 Orchestrator에게 확인하도록 지시한 **root·TC CSV 수리 및 portfolio-state GET**의 정확한 공통 commit SHA, typed 파일/export, 반환 경로를 전달해 달라. 기존 소유 checkpoint `c118dd4935131534f826b89444708390a153ddb8`을 언급했던 요청은 과거 checkpoint이며, 이번 보고의 구현 기준은 `62b47a17fced4def4fcba8c2acc7d9d31c6109bc`와 별도 source commit이다. 다른 worktree의 공통 파일은 수정하거나 복사하지 않았다.
+2026-10-09 부모가 전달한 `8c3207b1`/`e810a4ae`→`ddbd48dd`/`3bfcc377`를 읽기 전용으로 대조했다. root/CSV 제품2파일과 portfolio leaf3파일이 own checkout과 byte-exact다. Next wrapper는 기존 bind factory와 중앙 구성 형태의 차이가 있지만 같은 GET path/DTO를 사용한다. 계약 부재나 DTO 충돌은 아니며 원본 SHA/provenance 확인을 미해결 제품 계약으로 표현한 이전 재요청을 철회한다. 정확한 반환 필드와 차이는 [정정 보고](existing-contract-verification.md)를 따른다. 새 공통 코드나 DTO는 필요하지 않다.
 
 ## J07 실제 청구 → 새 native TC 원장 연결
 
