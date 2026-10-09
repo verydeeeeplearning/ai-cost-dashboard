@@ -341,6 +341,12 @@ export function ServerSharedResourceLedgerPanel({
               signal,
             )
             signal.throwIfAborted()
+            const url = URL.createObjectURL(new Blob([file.content], { type: file.mimeType })),
+              anchor = document.createElement('a')
+            anchor.href = url
+            anchor.download = file.fileName
+            anchor.click()
+            setTimeout(() => URL.revokeObjectURL(url), 1000)
             setDownload(file.fileName)
           })
         }

@@ -244,6 +244,21 @@ describe('공유 배부 선택의 native 저장·새 TC controller', () => {
     const api = mocks(),
       user = userEvent.setup(),
       prefix = `shared-native:${nativeScope.organizationId}:demo:${props.poolId}`
+    const createUrl = vi.fn(() => 'blob:synthetic-fixed'),
+      revokeUrl = vi.fn(),
+      downloaded: { href: string; filename: string }[] = []
+    vi.stubGlobal(
+      'URL',
+      class extends URL {
+        static override createObjectURL = createUrl
+        static override revokeObjectURL = revokeUrl
+      },
+    )
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      downloaded.push({ href: this.href, filename: this.download })
+    })
     const csv = vi.spyOn(EnterpriseTcaApiClient.prototype, 'exportCsv').mockResolvedValue({
       fileName: 'synthetic-fixed.csv',
       mimeType: 'text/csv',
@@ -266,6 +281,12 @@ describe('공유 배부 선택의 native 저장·새 TC controller', () => {
       'full',
       expect.any(AbortSignal),
     )
+    expect(createUrl).toHaveBeenCalledWith(expect.any(Blob))
+    expect(downloaded).toEqual([{ href: 'blob:synthetic-fixed', filename: 'synthetic-fixed.csv' }])
+    await waitFor(() => expect(revokeUrl).toHaveBeenCalledWith('blob:synthetic-fixed'), {
+      timeout: 2000,
+    })
+    vi.unstubAllGlobals()
     api.tcRead.mockRejectedValueOnce(new Error('HTTP 403 현재 read 회수'))
     await user.click(screen.getByRole('button', { name: '공유 TC 현재 읽기 조회' }))
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('403'))

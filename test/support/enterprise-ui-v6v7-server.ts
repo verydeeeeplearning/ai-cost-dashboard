@@ -1,3 +1,4 @@
+import { seedCounterShared, seedSharedBoundary } from './enterprise-ui-counter-shared-seed'
 import { seedJ07Observations } from './enterprise-ui-j07-observations'
 import { seedJ08Materials } from './enterprise-ui-j08-materials'
 import { seedJ07Billing } from './enterprise-ui-j07-billing'
@@ -262,6 +263,10 @@ async function main() {
       ? await seedJ08Materials(fixture.database, crossContext, crossScope.organizationId, {
           includeCommercial: process.env.ENTERPRISE_UI_J08_FULL_FOLLOWUP === 'true',
         })
+      : null
+  const counterShared =
+    process.env.ENTERPRISE_UI_COUNTER_SHARED === 'true' && j07
+      ? await seedCounterShared(deps, scenario, j07, finalSeed.resourceFields.period)
       : null
   const j01Rights = new Map(j01?.bindings.map((b) => [b.source.id, b.rights]) ?? [])
   const bootstrap: ServerWorkspaceBootstrap = {
@@ -558,6 +563,12 @@ async function main() {
         res.end(JSON.stringify(reviewTarget))
         return
       }
+      if (url.pathname === '/__ui-fixture/counter-shared-seed') {
+        res.setHeader('Cache-Control', 'private, no-store')
+        res.setHeader('Content-Type', 'application/json')
+        res.end(JSON.stringify({ ...counterShared, wrongRunId: initialTca.id }))
+        return
+      }
       if (url.pathname === '/__ui-fixture/bootstrap') {
         res.setHeader('Cache-Control', 'private, no-store')
         res.setHeader('Content-Type', 'application/json')
@@ -610,6 +621,15 @@ async function main() {
         let text = ''
         for await (const chunk of req) text += String(chunk)
         const input = JSON.parse(text || '{}')
+        if (url.pathname === '/__ui-fixture/shared-boundary' && counterShared) {
+          if (typeof input.allocationRevisionId !== 'string' || Object.keys(input).length !== 1)
+            throw new Error('배부 고정 ID만 허용')
+          const fixed = await seedSharedBoundary(deps, input.allocationRevisionId)
+          res.setHeader('Cache-Control', 'private, no-store')
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify(fixed))
+          return
+        }
         if (url.pathname === '/__ui-fixture/billing-control' && j07) {
           if (!['allowed', 'denied'].includes(input.process) || typeof input.sourceId !== 'string')
             throw new Error('합성 source/processing 값 필요')
