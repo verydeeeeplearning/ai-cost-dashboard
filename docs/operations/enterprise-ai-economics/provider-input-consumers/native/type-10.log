@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/provider-input-consumers-production.test.ts(20,10): error TS2305: Module '"@/infrastructure/persistence/tca-ledger-schema"' has no exported member 'parseCostLedgerRevision'.
+test/integration/http/provider-input-consumers-production.test.ts(20,34): error TS2305: Module '"@/infrastructure/persistence/tca-ledger-schema"' has no exported member 'parseCostLineRevision'.
+ ELIFECYCLE  Command failed with exit code 2.

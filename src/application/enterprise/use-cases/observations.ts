@@ -1,3 +1,5 @@
+import { readProviderInput } from '@/application/providers/provider-input-access'
+import { providerCommercialCost } from '@/domain/providers/provider-input-consumption'
 import { summarizeRevenue } from '@/domain/enterprise/revenue-dataset'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import type { Hasher } from '@/application/ports/hasher'
@@ -523,6 +525,27 @@ export class Observations {
           )
       }
       if (fields.recordKind === 'commercial_plan') {
+        if (fields.fields.providerInput) {
+          const fixed = await readProviderInput(
+            tx,
+            input.scope,
+            fields.fields.providerInput,
+            'process',
+            c.now.toISOString(),
+          )
+          await tx.currentAccess.requireReadAccess({
+            actor: c.actor,
+            organizationId: input.scope.organizationId,
+            action: 'enterprise.read',
+            references: fixed.references,
+          })
+          if (
+            canonicalJson(
+              providerCommercialCost(fields.fields, fixed.input, fixed.price, fixed.offering),
+            ) !== canonicalJson(fields.fields)
+          )
+            throw new PlatformError('VALIDATION_FAILED')
+        }
         const def = await tx.measurements.getOutcomeDefinition(
             input.scope,
             fields.definitionRevisionId,
@@ -638,6 +661,21 @@ export class Observations {
             : null
         if (!revision || (input.entityId && revision.entityId !== input.entityId))
           throw new PlatformError('NOT_FOUND')
+        if (revision.recordKind === 'commercial_plan' && revision.fields.providerInput) {
+          const fixed = await readProviderInput(
+            tx,
+            input.scope,
+            revision.fields.providerInput,
+            'read',
+            c.now.toISOString(),
+          )
+          await tx.currentAccess.requireReadAccess({
+            actor: c.actor,
+            organizationId: input.scope.organizationId,
+            action: 'enterprise.read',
+            references: fixed.references,
+          })
+        }
         if (revision.recordKind === 'value_claim')
           for (const id of revision.evidenceRevisionIds)
             await tx.observationReferences.require(
@@ -823,6 +861,21 @@ export class Observations {
       async (tx) => {
         const plan = await tx.observations.getRevision(scope, 'commercial_plan', revisionId)
         if (!plan || plan.recordKind !== 'commercial_plan') throw new PlatformError('NOT_FOUND')
+        if (plan.fields.providerInput) {
+          const fixed = await readProviderInput(
+            tx,
+            scope,
+            plan.fields.providerInput,
+            'process',
+            c.now.toISOString(),
+          )
+          await tx.currentAccess.requireReadAccess({
+            actor: c.actor,
+            organizationId: scope.organizationId,
+            action: 'enterprise.read',
+            references: fixed.references,
+          })
+        }
         const result = evaluateCommercialPlan(plan.fields)
         if (!revenueRevisionId)
           return {

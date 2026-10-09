@@ -60,6 +60,13 @@ export const revenueRowSchema = z
     }
   })
 export const commercialPlanFieldsSchema = z.strictObject({
+  providerInput: z
+    .strictObject({
+      inputId: uuid,
+      inputHash: z.string().regex(/^[a-f0-9]{64}$/),
+      priceBasis: z.enum(['public_reference', 'reviewed_quote', 'hypothesis']),
+    })
+    .optional(),
   priceTiers: z
     .array(z.strictObject({ upTo: count.nullable(), price: dec }))
     .max(100)

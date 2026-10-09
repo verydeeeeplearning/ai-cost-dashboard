@@ -1,0 +1,8 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/provider-input-consumers-production.test.ts(6,15): error TS2305: Module '"@/application/tca/documents"' has no exported member 'TcaEvaluationView'.
+test/integration/http/provider-input-consumers-production.test.ts(116,47): error TS2345: Argument of type '{ id: `${string}-${string}-${string}-${string}-${string}`; entityId: `${string}-${string}-${string}-${string}-${string}`; sourceLineKey: string; economicEventId?: undefined; originalAmount?: undefined; } | { id: `${string}-${string}-${string}-${string}-${string}`; entityId: `${string}-${string}-${string}-${string}-$...' is not assignable to parameter of type 'EnterpriseRevision'.
+  Type '{ id: `${string}-${string}-${string}-${string}-${string}`; entityId: `${string}-${string}-${string}-${string}-${string}`; sourceLineKey: string; economicEventId?: undefined; originalAmount?: undefined; }' is missing the following properties from type 'EnterpriseRevision': revisionNo, parentRevisionId, schemaVersion, payloadHash, and 2 more.
+ ELIFECYCLE  Command failed with exit code 2.

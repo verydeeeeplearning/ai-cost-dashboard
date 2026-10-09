@@ -197,6 +197,12 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
     for (const source of sourceLedgers) {
       const ledgers = new DrizzleCostLedgerRepository(this.database)
       await ledgers.validateEconomicEvents(source.ledger)
+      await ledgers.validateProviderInputs(
+        source.boundary,
+        source.ledger.lines,
+        'process',
+        record.createdAt,
+      )
       await ledgers.validateLegacyServiceMappings(
         source.boundary,
         source.ledger.lines,

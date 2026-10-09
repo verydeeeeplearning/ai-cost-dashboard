@@ -1,0 +1,8 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/support/provider-input-consumer-production.ts(32,11): error TS2540: Cannot assign to 'payloadHash' because it is a read-only property.
+test/support/provider-input-consumer-production.ts(36,48): error TS2345: Argument of type '{ revision: { payloadHash: string; name: string; purpose: string; ownerRole: string; organizationalUnitId: string | null; consumerScope: string; lifecycleState: "proposed" | "active" | "suspended" | "retired"; ... 12 more ...; createdBy: string; }; expectedRevisionId: null; expectedGeneration: number; }' is not assignable to parameter of type '{ readonly serviceId: string; readonly revision: BusinessServiceRevision; readonly expectedRevisionId: string | null; readonly expectedGeneration: number; }'.
+  Property 'serviceId' is missing in type '{ revision: { payloadHash: string; name: string; purpose: string; ownerRole: string; organizationalUnitId: string | null; consumerScope: string; lifecycleState: "proposed" | "active" | "suspended" | "retired"; ... 12 more ...; createdBy: string; }; expectedRevisionId: null; expectedGeneration: number; }' but required in type '{ readonly serviceId: string; readonly revision: BusinessServiceRevision; readonly expectedRevisionId: string | null; readonly expectedGeneration: number; }'.
+ ELIFECYCLE  Command failed with exit code 2.

@@ -550,3 +550,10 @@ P02/P03/P06 전체는 TC/안건/승인 실제 consumer 및 canonical 화면/권�
 ### 2026-10-09 실제 기존 계산 결과→고정 매핑→서비스 원장
 
 별도 service producer/엄격한 고정 매핑 proof/append0053/현재 read-process-report 경계/기존 UI typed 입력을 연결했다. 원래 engine/project projection/과거 result artifact는 보존했다. 서버 구성 비용을 매핑 비중으로 계산하며 whole 및60/30/10 정책의 저장·TC/strict복원·SQL금액위조23514·process/replay422·read회수제한·fullCSV403/금액없는restricted CSV를 실제 memoryPGlite와 합성demo로 검증했다. native10 PASS 뒤 split TC1 PASS(10 skip)라는 별도 명령 경계를 보고했다. T10/EE-CALC-02 서버 범위 증거이고 전체기준 PASS 승격0, 새 canonical browser/current drawer/다른비중공통비별도정책/customer/livePG/whole gates는 UNRUN 또는 후속이다. 공급자 downstream 소비 연결도 후속이며 기존55/180을 유지한다. 자료: legacy-service-bridge/README.md, native 및 proof-manifest.json.
+
+
+### 2026-10-09 공급 고정 입력 → 원장·TC·상품조건 소비 checkpoint
+
+공급 UUID/hash/priceBasis와 서버 수량×단가를 새 원장·TC에 연결하고 상품조건의 새 부분합 원가 개정을 저장했다. 기존 판매가격·수요·과거 개정과 kernel/Input7/Result3/archive를 보존했다. 명시 공개 고정 FX의 원 USD 보존/보고 KRW 계산, 현재 read/process/internal_report/head와 동일키 replay, 지원료 transitive source 접근·보고 권리, SQL typed-column 자기일치 위조23514, 같은tx 감사 rollback, 암호화 strict backup을 실제 로컬 PGlite/합성 demo로 검증했다.
+
+국소 native14PASS와 기존3파일24회귀PASS이며 타입/변경lint/arch/db169/static/format 결과와 원래 RED/GREEN은 provider-input-consumers 보고/증거에 연결한다. P02/P03/P06의 전체 browser/양의 승인 금액/전체180 판정은 후속으로 유지하며 테스트 수를 기능 완료율로 사용하지 않는다. 상품조건은 동일 기간·통화만 채택하고 FX를 임의 적용하지 않는다. UI 소비 연결과 bridge setup POST422 정확한 payload 검증이 남았다. 사용자3192/3193 고정 session/자료와 output/을 보존했으며 runtime/DB를 바꾸지 않았다. 고객/Clerk/운영/외부발송/유료/main push·merge·deploy를 실행하지 않았다.

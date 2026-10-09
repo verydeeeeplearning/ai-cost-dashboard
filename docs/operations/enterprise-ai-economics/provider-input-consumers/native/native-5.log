@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/provider-input-consumers-production.test.ts > 공급 고정 입력 → 실제 원장·TC·상품조건 소비 > 암호화 backup strict 복원은 provider ref가 있는 원장·TC·상품조건을 대사한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/http/provider-input-consumers-production.test.ts (13 tests) 29188ms
+   ✓ 공급 고정 입력 → 실제 원장·TC·상품조건 소비 (13)
+     ✓ 서버 단가×선언량 68.8 USD를 새 원장·TC에 저장하며 replay는 중복 원장·감사를 만들지 않는다 3275ms
+     ✓ 상품조건의 새 원가 개정은 불완전 부분합이며 기존 판매가격·수요·과거 개정을 보존한다 607ms
+     ✓ 평가 미기록은 null이며 공개평가 정정이 독립 기술 채널·기존 TC·상품조건 입력을 바꾸지 않는다 2108ms
+     ✓ 클라이언트 금액·hash·priceBasis 및 다른 조직 고정 입력을 거부한다 315ms
+     ✓ process 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다 3153ms
+     ✓ read 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다 2046ms
+     ✓ internal_report 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다 2414ms
+     ✓ 철회·권리 만료 뒤 과거 원장/TC는 복원하고 신규 소비는 거부한다 3066ms
+     ✓ 동일 권리를 허용한 새 head도 과거 processingRights로 새 개정을 만들지 않고 재고정을 요구한다 783ms
+     ✓ 감사 기록 후 장애는 새 원장·행·head·감사를 같은 transaction에서 전부 rollback한다 637ms
+     ✓ KRW 원장은 명시 고정 공개 FX만 사용하고 원 USD·단가·선언량을 보존한다 767ms
+     ✓ 암호화 backup strict 복원은 provider ref가 있는 원장·TC·상품조건을 대사한다 6035ms
+     ✓ 고정 sourceLineKey·event와 금액을 자기일치 hash로 위조해도 실제 SQL이 거부한다 673ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  21:07:39
+   Duration  34.80s (tests 84%, transform 12%, import 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native/native-5-tests.json

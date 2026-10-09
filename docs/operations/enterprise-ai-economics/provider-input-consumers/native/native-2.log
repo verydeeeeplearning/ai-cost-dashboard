@@ -1,0 +1,75 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/provider-input-consumers-production.test.ts > 공급 고정 입력 → 실제 원장·TC·상품조건 소비 > 암호화 backup strict 복원은 provider ref가 있는 원장·TC·상품조건을 대사한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ❯ |db| test/integration/http/provider-input-consumers-production.test.ts (9 tests | 3 failed) 21964ms
+   ❯ 공급 고정 입력 → 실제 원장·TC·상품조건 소비 (9)
+     ✓ 서버 단가×선언량 68.8 USD를 새 원장·TC에 저장하며 replay는 중복 원장·감사를 만들지 않는다 1878ms
+     ✓ 상품조건의 새 원가 개정은 불완전 부분합이며 기존 판매가격·수요·과거 개정을 보존한다 727ms
+     × 평가 미기록은 null이며 공개평가 정정이 독립 기술 채널·기존 TC·상품조건 입력을 바꾸지 않는다 1569ms
+     ✓ 클라이언트 금액·hash·priceBasis 및 다른 조직 고정 입력을 거부한다 315ms
+     ✓ process 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다 3031ms
+     × read 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다 1753ms
+     × internal_report 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다 2307ms
+     ✓ 암호화 backup strict 복원은 provider ref가 있는 원장·TC·상품조건을 대사한다 6204ms
+     ✓ 고정 sourceLineKey·event와 금액을 자기일치 hash로 위조해도 실제 SQL이 거부한다 681ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/provider-input-consumers-production.test.ts > 공급 고정 입력 → 실제 원장·TC·상품조건 소비 > 평가 미기록은 null이며 공개평가 정정이 독립 기술 채널·기존 TC·상품조건 입력을 바꾸지 않는다
+InvalidInputError: 적용 판단에는 정확한 고정 근거가 필요합니다.
+ ❯ assertProviderApplicationFields src/domain/providers/provider-evidence-applicability.ts:60:11
+     58|     throw new InvalidInputError('status', '미평가는 근거·점수·측정을 자동 채우지 않습니다.…
+     59|   if (value.status !== 'unknown' && value.evidence === null)
+     60|     throw new InvalidInputError('evidence', '적용 판단에는 정확한 고정 근거가 필요합니다.…
+       |           ^
+     61|   if (value.evidence) assertProviderEvidenceLink(value.evidence)
+     62|   if (
+ ❯ src/application/providers/provider-offerings.ts:442:7
+ ❯ run src/application/providers/provider-offerings.ts:249:14
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |db| test/integration/http/provider-input-consumers-production.test.ts > 공급 고정 입력 → 실제 원장·TC·상품조건 소비 > read 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다
+AssertionError: {"code":"VALIDATION_BLOCKED","message":"발행을 막는 검증 문제를 먼저 해결해야 한다.","retryable":false,"requestId":"project-http-31"}: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ test/integration/http/provider-input-consumers-production.test.ts:100:51
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |db| test/integration/http/provider-input-consumers-production.test.ts > 공급 고정 입력 → 실제 원장·TC·상품조건 소비 > internal_report 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다
+AssertionError: expected 422 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 422
+
+ ❯ test/integration/http/provider-input-consumers-production.test.ts:103:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 6 passed (9)
+   Start at  20:55:37
+   Duration  27.94s (tests 79%, transform 16%, import 5%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native/native-2-tests.json

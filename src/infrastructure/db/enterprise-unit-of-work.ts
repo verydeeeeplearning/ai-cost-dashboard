@@ -132,6 +132,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
       readFxReference: costLedgers.readFxReference.bind(costLedgers),
       readPriceReference: costLedgers.readPriceReference.bind(costLedgers),
       readChargeConversion: costLedgers.readChargeConversion.bind(costLedgers),
+      validateProviderInputs: costLedgers.validateProviderInputs.bind(costLedgers),
       validateLegacyServiceMappings: costLedgers.validateLegacyServiceMappings.bind(costLedgers),
       getLedger: costLedgers.getLedger.bind(costLedgers),
       getBoundaryRevision: costLedgers.getBoundaryRevision.bind(costLedgers),

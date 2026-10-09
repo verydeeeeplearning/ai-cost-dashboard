@@ -63,6 +63,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
     | 'readFxReference'
     | 'readPriceReference'
     | 'readChargeConversion'
+    | 'validateProviderInputs'
     | 'validateLegacyServiceMappings'
     | 'validateEconomicEvents'
   >

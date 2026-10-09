@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/tca/evaluations.ts(307,24): error TS2345: Argument of type '{ context: EnterpriseEvidenceContext; id: string; hash: string; }' is not assignable to parameter of type 'EnterpriseEvidenceSourceRevision'.
+  Type '{ context: EnterpriseEvidenceContext; id: string; hash: string; }' is missing the following properties from type 'EnterpriseEvidenceSourceRevision': sourceKind, publisher, sourceLocation, accessMethod, and 10 more.
+ ELIFECYCLE  Command failed with exit code 2.

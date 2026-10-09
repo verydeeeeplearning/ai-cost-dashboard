@@ -1,3 +1,4 @@
+import { DrizzleProviderInputReader } from './provider-input-reader'
 import { DrizzleLegacyServiceMappingReader } from './tca-legacy-service-mapping-reader'
 import { readLegacyServiceAllocation } from '@/domain/tca/legacy-service-allocation'
 import { DrizzleLegacyPlanProjectionRepository } from './legacy-plan-projection-repository'
@@ -176,6 +177,12 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
     writing: boolean,
     at = value.createdAt,
   ) {
+    await new DrizzleProviderInputReader(this.database).validateLines(
+      boundary,
+      [value],
+      writing ? 'process' : 'integrity',
+      at,
+    )
     if (
       value.scope.kind === 'shared_pool' ||
       value.tags.some((tag) => tag.startsWith('shared-resource-allocation/'))
@@ -310,6 +317,14 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
           ['read', 'process', 'internal_report'],
           at,
         )
+  }
+  validateProviderInputs(
+    boundary: CostBoundaryRevision,
+    lines: readonly CostLineRevision[],
+    purpose: 'integrity' | 'read' | 'process' | 'internal_report',
+    at: string,
+  ) {
+    return new DrizzleProviderInputReader(this.database).validateLines(boundary, lines, purpose, at)
   }
   async validateLegacyServiceMappings(
     boundary: CostBoundaryRevision,

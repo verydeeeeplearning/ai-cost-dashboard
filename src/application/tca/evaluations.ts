@@ -25,6 +25,10 @@ import { evaluateTca } from './evaluate-tca'
 import { enterpriseDataKindForSource, requireTcaEvidenceAccess } from './evidence-access'
 import { readTcaPublicTailLatency } from './public-tail-latency'
 import type { EnterprisePublicObservationReader } from '@/application/enterprise/ports/public-evidence-observation-reader'
+import {
+  readProviderInputRef,
+  type ProviderInputRef,
+} from '@/domain/providers/provider-input-consumption'
 
 export const TCA_PROJECTION_POLICY = 'enterprise-tca-1'
 export interface TcaEvaluationView extends EnterpriseScope {
@@ -136,6 +140,17 @@ export class TcaEvaluations {
     const references: EnterpriseDataReference[] = sharedBindings.flatMap(
       (binding) => binding.references,
     )
+    if (tx.costLedgers.validateProviderInputs)
+      references.push(
+        ...(await tx.costLedgers.validateProviderInputs(
+          boundary,
+          ledger.lines,
+          purpose,
+          context.now.toISOString(),
+        )),
+      )
+    else if (ledger.lines.some((line) => line.tags.some((tag) => tag.startsWith('provider-input'))))
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
     if (tx.costLedgers.validateLegacyServiceMappings)
       references.push(
         ...(await tx.costLedgers.validateLegacyServiceMappings(
@@ -282,8 +297,19 @@ export class TcaEvaluations {
     try {
       const fixed = await this.fixed(tx, context, record.document.scenario, 'read')
       const sourceWarnings: { sourceRevisionId: string; state: string }[] = []
-      for (const evidence of fixed.evidenceBindings) {
-        const source = evidence.binding.source
+      const sources = fixed.evidenceBindings.map((v) => ({
+        id: v.binding.source.id,
+        context: v.binding.source.context,
+      }))
+      for (const line of fixed.ledger.lines) {
+        const ref = readProviderInputRef(line.tags)
+        if (!ref) continue
+        const provider = await tx.providerOfferings?.getFrozenInput(record, ref.inputId)
+        if (!provider) throw new PlatformError('INTEGRITY_VIOLATION')
+        for (const binding of provider.inputManifest.evidenceBindings)
+          sources.push({ ...binding.source, context: binding.context })
+      }
+      for (const source of sources) {
         const control = await tx.evidence.getSourceControl(source.context, source.id)
         if (
           control &&
@@ -416,6 +442,37 @@ export class TcaEvaluations {
         ])
     const publicTail =
       input.projection === 'full' ? fresh.document?.result.publicTailLatency : undefined
+    if (input.projection === 'full') {
+      const providers = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+        const record = await tx.tcaEvaluations.getById(scope, input.runId)
+        if (!record) throw new PlatformError('NOT_FOUND')
+        await this.requireReportRights(tx, context, record)
+        const fixed = await this.fixed(tx, context, record.document.scenario, 'read')
+        const refs = new Map<string, ProviderInputRef>()
+        for (const line of fixed.ledger.lines) {
+          const ref = readProviderInputRef(line.tags)
+          if (ref) refs.set(line.id, ref)
+        }
+        return refs
+      })
+      if (providers.size) {
+        rows[0]!.push(
+          'providerInputId',
+          'providerInputHash',
+          'providerPriceBasis',
+          'providerPriceScope',
+        )
+        for (const row of rows.slice(1)) {
+          const ref = providers.get(row[7]!)
+          row.push(
+            ref?.inputId ?? '',
+            ref?.inputHash ?? '',
+            ref?.priceBasis ?? '',
+            ref ? 'provider_price_subtotal' : '',
+          )
+        }
+      }
+    }
     if (publicTail) {
       rows[0]!.push(
         'publicTailStatus',
@@ -472,6 +529,27 @@ export class TcaEvaluations {
     record: TcaEvaluationRecord,
   ) {
     const fixed = await this.fixed(tx, context, record.document.scenario, 'read')
+    if (tx.costLedgers.validateProviderInputs)
+      await tx.costLedgers.validateProviderInputs(
+        fixed.boundary,
+        fixed.ledger.lines,
+        'internal_report',
+        context.now.toISOString(),
+      )
+    for (const support of fixed.supportBindings) {
+      const sourceLedger = await tx.costLedgers.getLedgerRevision(record, support.sourceLedger.id)
+      const sourceBoundary = sourceLedger
+        ? await tx.costLedgers.getBoundaryRevision(record, sourceLedger.boundaryRevisionId)
+        : null
+      if (!sourceLedger || !sourceBoundary) throw new PlatformError('INTEGRITY_VIOLATION')
+      if (tx.costLedgers.validateProviderInputs)
+        await tx.costLedgers.validateProviderInputs(
+          sourceBoundary,
+          sourceLedger.lines,
+          'internal_report',
+          context.now.toISOString(),
+        )
+    }
     if (tx.costLedgers.validateLegacyServiceMappings)
       await tx.costLedgers.validateLegacyServiceMappings(
         fixed.boundary,

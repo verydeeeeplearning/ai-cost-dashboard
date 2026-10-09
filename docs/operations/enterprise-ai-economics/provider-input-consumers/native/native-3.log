@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/provider-input-consumers-production.test.ts > 공급 고정 입력 → 실제 원장·TC·상품조건 소비 > 암호화 backup strict 복원은 provider ref가 있는 원장·TC·상품조건을 대사한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/http/provider-input-consumers-production.test.ts (9 tests) 21317ms
+   ✓ 공급 고정 입력 → 실제 원장·TC·상품조건 소비 (9)
+     ✓ 서버 단가×선언량 68.8 USD를 새 원장·TC에 저장하며 replay는 중복 원장·감사를 만들지 않는다 1766ms
+     ✓ 상품조건의 새 원가 개정은 불완전 부분합이며 기존 판매가격·수요·과거 개정을 보존한다 620ms
+     ✓ 평가 미기록은 null이며 공개평가 정정이 독립 기술 채널·기존 TC·상품조건 입력을 바꾸지 않는다 2007ms
+     ✓ 클라이언트 금액·hash·priceBasis 및 다른 조직 고정 입력을 거부한다 322ms
+     ✓ process 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다 2686ms
+     ✓ read 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다 1993ms
+     ✓ internal_report 회수 뒤 신규·동일키 TC/원장 재전송을 차단하며 고정 DB 문서는 불변이다 2128ms
+     ✓ 암호화 backup strict 복원은 provider ref가 있는 원장·TC·상품조건을 대사한다 5442ms
+     ✓ 고정 sourceLineKey·event와 금액을 자기일치 hash로 위조해도 실제 SQL이 거부한다 674ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  20:57:26
+   Duration  26.83s (tests 80%, transform 15%, import 5%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native/native-3-tests.json

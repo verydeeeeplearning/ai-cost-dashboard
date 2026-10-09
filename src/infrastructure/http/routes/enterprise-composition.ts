@@ -1,3 +1,4 @@
+import { createProviderInputConsumerRoutes } from './provider-input-consumers-api'
 import { createCustomerReviewMaterialRoutes } from './enterprise-customer-review-materials-api'
 import { DrizzleCustomerReviewMaterialUnitOfWork } from '@/infrastructure/db/customer-review-material-unit-of-work'
 import type { CustomerReviewMaterialUnitOfWork } from '@/application/enterprise/ports/customer-review-material-unit-of-work'
@@ -574,5 +575,17 @@ export function customerReviewMaterialRoute(
       customerReviewMaterialDependencies(),
     )
     return customerReviewMaterialRoutes[id](request, context)
+  }
+}
+
+let providerInputConsumerRoutes: ReturnType<typeof createProviderInputConsumerRoutes> | null = null
+export function enterpriseProviderInputConsumerRoute(
+  id: keyof ReturnType<typeof createProviderInputConsumerRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    providerInputConsumerRoutes ??= createProviderInputConsumerRoutes(
+      enterpriseObservationDependencies(),
+    )
+    return providerInputConsumerRoutes[id](request, context)
   }
 }

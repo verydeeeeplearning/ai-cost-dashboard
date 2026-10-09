@@ -1,3 +1,7 @@
+import {
+  assertProviderInputRef,
+  type ProviderInputRef,
+} from '@/domain/providers/provider-input-ref'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import {
   assertEnterprisePeriod,
@@ -7,6 +11,7 @@ import {
 } from './context'
 import { assertEnterpriseRevision, type EnterpriseRevision } from './revision'
 export interface CommercialPlanFields {
+  readonly providerInput?: ProviderInputRef
   readonly priceTiers?: readonly { readonly upTo: string | null; readonly price: string }[]
   readonly outcomeUnitsPerBillingUnit?: string | null
   readonly period: EnterprisePeriod
@@ -45,6 +50,7 @@ export interface ServiceCommercialPlanRevision extends EnterpriseScope, Enterpri
 }
 export function assertCommercialPlanFields(f: CommercialPlanFields): void {
   assertEnterprisePeriod(f.period)
+  if (f.providerInput) assertProviderInputRef(f.providerInput)
   let lower = parseEnterpriseDecimal('0')
   for (const [i, tier] of (f.priceTiers ?? []).entries()) {
     if (
@@ -95,4 +101,9 @@ export function assertCommercialPlanFields(f: CommercialPlanFields): void {
 export function assertServiceCommercialPlan(value: ServiceCommercialPlanRevision): void {
   assertEnterpriseRevision(value)
   assertCommercialPlanFields(value.fields)
+  if (value.fields.providerInput && !value.syntheticDependency)
+    throw new InvalidInputError(
+      'providerInput',
+      '공급 가격 부분합의 상품 원가 가정은 합성 의존을 표시해야 합니다.',
+    )
 }

@@ -8,6 +8,7 @@ import { requireTcaEvidenceAccess, enterpriseDataKindForSource } from './evidenc
 import { readTcaProjectionBindings } from './fixed-projections'
 import { readAccessibleSharedResourceBindings } from './shared-resource-allocation-source'
 import type { Hasher } from '@/application/ports/hasher'
+import type { EnterpriseDataReference } from '@/application/enterprise/access'
 
 /** Same-snapshot current access includes transitive fixed source ledgers, never just the new output line. */
 export async function readAccessibleTcaSupportBindings(
@@ -41,13 +42,26 @@ export async function readAccessibleTcaSupportBindings(
         ledger.lines,
         purpose,
       )
-      const references = ledger.lines
+      const references: EnterpriseDataReference[] = ledger.lines
         .filter((line) => line.origin === 'organization_record')
         .map((line) => ({
           kind: 'organization' as const,
           organizationId: boundary.organizationId,
           dataKind: enterpriseDataKindForSource(line.provenance.sourceKind),
         }))
+      if (tx.costLedgers.validateProviderInputs)
+        references.push(
+          ...(await tx.costLedgers.validateProviderInputs(
+            boundary,
+            ledger.lines,
+            purpose,
+            context.now.toISOString(),
+          )),
+        )
+      else if (
+        ledger.lines.some((line) => line.tags.some((tag) => tag.startsWith('provider-input')))
+      )
+        throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
       const actor = await tx.currentAccess.requireReadAccess({
         actor: context.actor,
         organizationId: boundary.organizationId,

@@ -1,3 +1,4 @@
+import { DrizzleProviderInputReader } from './provider-input-reader'
 import { parseEconomicEvaluationResult1 } from '@/infrastructure/persistence/economic-evaluation-schema'
 import 'server-only'
 import { createHash } from 'node:crypto'
@@ -71,6 +72,13 @@ export class DrizzleEnterpriseObservationRepository implements EnterpriseObserva
       ['outcome_dataset_revision_id', 'outcomeDatasetRevisionId'],
     ] as const)
       if (!same(row[col], linkedId(value, field))) throw new PlatformError('INTEGRITY_VIOLATION')
+    if (value.recordKind === 'commercial_plan')
+      await new DrizzleProviderInputReader(this.database).validateCommercial(
+        value,
+        value,
+        'integrity',
+        value.createdAt,
+      )
     if (value.recordKind === 'economic_evaluation') {
       await this.verifyEconomicManifest(value)
       const links = await this.database.execute(
@@ -161,6 +169,13 @@ export class DrizzleEnterpriseObservationRepository implements EnterpriseObserva
   ): Promise<boolean> {
     this.write()
     const value = observationRevisionSchema.parse(input)
+    if (value.recordKind === 'commercial_plan')
+      await new DrizzleProviderInputReader(this.database).validateCommercial(
+        value,
+        value,
+        'process',
+        new Date().toISOString(),
+      )
     if (value.recordKind === 'economic_evaluation') await this.verifyEconomicManifest(value)
     if (enterpriseMeasurementRevisionHash(value) !== value.payloadHash)
       throw new PlatformError('INTEGRITY_VIOLATION')
