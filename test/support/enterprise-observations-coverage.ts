@@ -1,7 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { PGlite } from '@electric-sql/pglite'
+import { createEnterpriseTestPglite } from './enterprise-test-storage'
 import { drizzle } from 'drizzle-orm/pglite'
 import { migratePglite } from '@/infrastructure/db/migrate'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
@@ -71,11 +69,11 @@ export async function createObservationCoverageFixture(
 ) {
   const coverageScope = { organizationId: ORG_ID, dataMode: options.dataMode ?? 'demo' }
   const coverageContext = { ...coverageContextBase }
-  await mkdir(resolve('.data/observations-coverage'), { recursive: true })
-  const dataDirectory = resolve('.data/observations-coverage', randomUUID())
-  const client = new PGlite(dataDirectory)
+  const storage = await createEnterpriseTestPglite('observations-coverage')
+  const dataDirectory = storage.directory
+  const client = storage.client
   await client.waitReady
-  const database: TestDatabase = { client, db: drizzle({ client }), close: () => client.close() }
+  const database: TestDatabase = { client, db: drizzle({ client }), close: storage.close }
   try {
     await migratePglite(database.db)
     await seedPlatformIdentity(database)

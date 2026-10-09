@@ -1,3 +1,4 @@
+import { enterpriseTestArtifactDirectory } from '../../../support/enterprise-test-storage'
 import { randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -31,7 +32,7 @@ describe('공개 자료 metadata ID와 E02 UUID binding의 HTTP 계약 대조', 
   afterAll(async () => {
     const label = process.env.EVIDENCE_CORRECTION_PROVIDER_RUN_ID ?? 'unlabeled'
     if (!/^[A-Za-z0-9._-]+$/.test(label)) throw new Error('로컬 실행 label 형식 필요')
-    const directory = resolve('.data/evidence-contract-correction/provider', label)
+    const directory = enterpriseTestArtifactDirectory('evidence-correction-provider')
     await mkdir(directory, { recursive: true })
     try {
       await writeFile(

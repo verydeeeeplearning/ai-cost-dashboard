@@ -4,8 +4,11 @@ import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import type { MutationSpec } from './enterprise-evidence-mutation-full-oracle'
+import { enterpriseTestArtifactDirectory } from './enterprise-test-storage'
 
-export const correctionNativeNextRoot = resolve('.data/evidence-contract-correction/native-next')
+export const correctionNativeNextRoot = enterpriseTestArtifactDirectory(
+  'evidence-correction-native-next',
+)
 export const correctionNativeNextOrigin = 'http://localhost:3181'
 export const correctionNativeNextBearer = 'Bearer synthetic-correction-native-next-actor'
 const bridgeKey = Symbol.for('enterprise.evidence.contract-correction.native.next.synthetic.route')

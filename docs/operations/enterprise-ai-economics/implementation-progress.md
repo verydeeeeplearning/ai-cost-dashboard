@@ -455,3 +455,8 @@ Next/eslint16.3.8·source-map-js1.2.2·sharp0.35.5 고정으로 audit8(high3/mod
 ### 2026-10-08 전체 gate ENOSPC와 공간 조율 중단
 
 cf94f203 workers2 전체 실행은 C:0GiB로 로그 기록이 실패해 exit1이며 최종 JSON/coverage는 생성되지 않았다. 제품 FAIL이나 coverage 미달로 판정하지 않는다. 소스2891 및 기존 보고서3개의 원본 해시는 유지됐다. 소유 종료 Next 출력4곳과 문서 미참조 반복 coverage DB417곳을 정리한 뒤 부모의 후보 보존/UI 조율 지시에 즉시 소유 정리 PID42624만 중단했다. 남은264후보와 종류별 최신40DB·원본 증거·재개방 DB·사용자 output은 보존하고 C:약29.875GiB를 확인했다. 전체 재실행은 준비만 했으며 시작하지 않았다. 상세 native 원본/경로/해시는 full-regression/disk-space-recovery/README.md에 연결한다. 공간 회복 뒤 Docker도 시작 불가로 J08 nativePG는 UNRUN이다. UI 후속 반영과 최종HEAD gate, 원래180 판정은 부모의 순서 조율 후 이어가며 현재96/0/84는 자동 승격하지 않는다.
+
+
+### 2026-10-09 반복 DB 생성 제한과 기존 증거 보존
+
+반복 enterprise fixture를 실제 migrated memory PGlite로 전환하고, 실제 close/reopen 및 외부 UI 재개방만 새 실행 UUID의 disk 경로를 사용한다. 생성 전16GiB 여유/공유wx예약8개/종료시512MiB검사 및 원자manifest·사건 metadata를 추가했다. 자동 삭제는 없고 기존DB·native·output은 보존한다. 고정 findings/PDF/TCP 증거도 새 실행 경로로 분리했다. 저장 상한3PASS, 최초 SQL7파일67PASS/47FAIL/11pending과 fixture 생성자/import 수리 후4파일60PASS를 원본으로 보존한다. 중복 제외 고유SQL126개 및 실제3disk close/reopen이 통과했고 합계 논리206348408bytes다. scopedlint0warnings/format/typecheck/diffcheck 및 arch1713/8928 PASS. 전체coverage/build와 원본55/180 완료로 확대하지 않는다. 세부 계약·원본 로그/metadata/sourceSHA는 full-regression/test-storage-mitigation/에 있다. 부모 삭제 조정9대상 절대경로가 아직 없으므로 추가disk/빌드는 보류하고 J07/J08 source 통합과 비DB 검증을 이어간다.

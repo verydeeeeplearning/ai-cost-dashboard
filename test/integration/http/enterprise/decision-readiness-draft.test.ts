@@ -1,3 +1,4 @@
+import { enterpriseTestArtifactDirectory } from '../../../support/enterprise-test-storage'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { randomUUID } from 'node:crypto'
@@ -229,9 +230,10 @@ describe('기준안 없는 초안의 서버 저장·재방문·명시적 선택'
     expect(fixed.status).toBe(201)
     const after = await stored()
     expect(after).toEqual(before)
-    await mkdir('.data/decision-readiness-consumer', { recursive: true })
+    const artifactDirectory = enterpriseTestArtifactDirectory('decision-readiness')
+    await mkdir(artifactDirectory, { recursive: true })
     await writeFile(
-      '.data/decision-readiness-consumer/fixed-flow.json',
+      artifactDirectory + '/fixed-flow.json',
       canonicalJson({
         dataMode: 'demo',
         syntheticDependency: true,

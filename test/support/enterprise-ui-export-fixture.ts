@@ -1,8 +1,6 @@
 // 통합 b1333cd의 합성 고정 fixture를 UI 전용 DB 경로로 복제했습니다. 원본은 수정하지 않습니다.
 import { randomUUID } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { PGlite } from '@electric-sql/pglite'
+import { createEnterpriseTestPglite } from './enterprise-test-storage'
 import { drizzle } from 'drizzle-orm/pglite'
 import { migratePglite } from '@/infrastructure/db/migrate'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
@@ -65,11 +63,11 @@ export const crossContext = {
 
 /** 권리·참조·감사를 대체하지 않고, 번호 migration과 production UoW로 합성 자료를 저장한다. */
 export async function createUiExportFixture() {
-  await mkdir(resolve('.data/ui-exports'), { recursive: true })
-  const dataDirectory = resolve('.data/ui-exports', randomUUID())
-  const client = new PGlite(dataDirectory)
+  const storage = await createEnterpriseTestPglite('ui-export', { durable: true })
+  const dataDirectory = storage.directory
+  const client = storage.client
   await client.waitReady
-  const database: TestDatabase = { client, db: drizzle({ client }), close: () => client.close() }
+  const database: TestDatabase = { client, db: drizzle({ client }), close: storage.close }
   try {
     await migratePglite(database.db)
     await seedPlatformIdentity(database)

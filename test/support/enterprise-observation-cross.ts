@@ -1,7 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { PGlite } from '@electric-sql/pglite'
+import { createEnterpriseTestPglite } from './enterprise-test-storage'
 import { drizzle } from 'drizzle-orm/pglite'
 import { migratePglite } from '@/infrastructure/db/migrate'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
@@ -64,11 +62,11 @@ export const crossContext = {
 
 /** 권리·참조·감사를 대체하지 않고, 번호 migration과 production UoW로 합성 자료를 저장한다. */
 export async function createObservationCrossFixture() {
-  await mkdir(resolve('.data/observations-cross'), { recursive: true })
-  const dataDirectory = resolve('.data/observations-cross', randomUUID())
-  const client = new PGlite(dataDirectory)
+  const storage = await createEnterpriseTestPglite('observations-cross')
+  const dataDirectory = storage.directory
+  const client = storage.client
   await client.waitReady
-  const database: TestDatabase = { client, db: drizzle({ client }), close: () => client.close() }
+  const database: TestDatabase = { client, db: drizzle({ client }), close: storage.close }
   try {
     await migratePglite(database.db)
     await seedPlatformIdentity(database)

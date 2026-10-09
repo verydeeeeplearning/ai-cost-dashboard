@@ -1,0 +1,75 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |node| test/integration/enterprise/lineage-fixed-records-reopen.test.ts (1 test) 9889ms
+   ✓ 한정된 새 디스크에서 원장 head·출처 정정 후 닫고 열어도 고정 TC와 근거를 strict 복원한다 9888ms
+ ✓ |node| test/integration/enterprise/lineage-fixed-records.test.ts (13 tests) 35729ms
+   ✓ E02와 실제 원장·TC Result3 고정 기록의 교차검증 (13)
+     ✓ STRICT: 고정 근거가 연결된 원장과 TC Result3를 실제 저장하고 source 정정 후에도 복원한다 6911ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 withdraw 이후 다른 inputHash의 신규 실행 저장을 거부한다 3208ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 read 이후 다른 inputHash의 신규 실행 저장을 거부한다 2423ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 process 이후 다른 inputHash의 신규 실행 저장을 거부한다 2474ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 expired 이후 다른 inputHash의 신규 실행 저장을 거부한다 2238ms
+     ✓ STRICT: 처리 권리 head 교체는 과거 capture rights를 보존하고 오래된 새 실행만 거부한다 2616ms
+     ✓ STRICT: 해시를 자체 일관되게 다시 만든 원문 지문 위조도 저장된 서버 binding 대사에서 거부한다 2681ms
+     ✓ CONTROL: 근거 미연결 원장·실제 500만 원 TC 기록과 별도 binding은 양쪽 head 변경 뒤 불변이다 2318ms
+     ✓ CONTROL: 철회는 별도 고정 기록을 바꾸지 않고 원문과 신규 수집을 차단한다 2458ms
+     ✓ CONTROL: 현재 read 권리 회수는 과거 binding의 allowed를 재작성하지 않고 원문을 거부한다 2028ms
+     ✓ CONTROL: process 회수는 허용된 원문 읽기와 새 처리 거부를 구분하고 캡처 쓰기를 원자적으로 되돌린다 2129ms
+     ✓ CONTROL: 권리 유효기간 종료 이후에도 별도 저장 원장·TC·binding은 불변이다 2072ms
+     ✓ PUBLIC: 내부 source 정정·권리 변경은 실제 고정 공개154행의 선택64·제외90 및 hash를 바꾸지 않는다 2169ms
+stderr | test/integration/http/customer-review-production.test.ts > J08 실제 Next entry·production UoW의 빈 customer 입력서 저장 > 실제 암호화 backup 복원은 이 저장소의 strict reader를 호출해 문서를 대사한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/http/customer-review-production.test.ts (11 tests) 12411ms
+   ✓ J08 실제 Next entry·production UoW의 빈 customer 입력서 저장 (11)
+     ✓ 실제 암호화 backup 복원은 이 저장소의 strict reader를 호출해 문서를 대사한다 3918ms
+ ✓ |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts (35 tests) 35319ms
+   ✓ E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 (35)
+     ✓ read 거부는 신규 TC를 차단하며 과거 조회와 원문·전체 CSV 경계를 따로 적용한다 5829ms
+     ✓ process 거부는 신규 TC를 차단하며 과거 조회와 원문·전체 CSV 경계를 따로 적용한다 1356ms
+     ✓ internal_report 거부는 신규 TC를 차단하며 과거 조회와 원문·전체 CSV 경계를 따로 적용한다 1381ms
+     ✓ internal_report 미확정은 신규 처리·전체 보고를 막고 허용된 과거 조회·제한 CSV는 유지한다 1721ms
+     ✓ 만료·미래 효력은 저장 당시 권리를 바꾸지 않고 새로운 TC·원문 사용을 거부한다: {"validUntil":"2026-10-07T00:00:00.000Z"} 1526ms
+     ✓ 만료·미래 효력은 저장 당시 권리를 바꾸지 않고 새로운 TC·원문 사용을 거부한다: {"validFrom":"2026-10-07T01:00:00Z"} 1294ms
+     ✓ 동일 멱등 키는 권리 회수 때 캐시 응답을 거부하고 복원 뒤 원래 run·감사·고정 권리를 재사용한다 1530ms
+     ✓ 원천 access_restricted 복원은 같은 고정 binding을 다시 허용하지만 철회는 되돌리지 못한다 817ms
+     ✓ 초기 미확정 출처는 권리 검토 없이 available로 바꿀 수 없고 첫 철회는 정상 저장한다 797ms
+     ✓ link_only를 측정 사실로 위장하면 이미 시도한 capture·원문 쓰기까지 rollback한다 816ms
+     ✓ 미확정 권리의 수동 link는 unknown 적용만 기록하고 자동 채택을 허용하지 않는다 641ms
+     ✓ 기록 요청의 source 고정 연결 오류는 기존 capture와 원문을 보존한다 656ms
+     ✓ 기록 요청의 rights 고정 연결 오류는 기존 capture와 원문을 보존한다 898ms
+     ✓ 기록 요청의 location 고정 연결 오류는 기존 capture와 원문을 보존한다 840ms
+     ✓ 캡처의 empty 바이트 위반은 원문 blob과 capture를 남기지 않는다 843ms
+     ✓ 캡처의 oversize 바이트 위반은 원문 blob과 capture를 남기지 않는다 766ms
+     ✓ 캡처의 link_bytes 바이트 위반은 원문 blob과 capture를 남기지 않는다 507ms
+     ✓ 미등록 고정 ID·다른 target·모드는 저장소에서 null이며 빈 용도 요청도 거부한다 518ms
+     ✓ 자체 일관 TC manifest의 missing_rights 위조는 strict 형식 검사 뒤 실제 서버 고정 사슬 대사에서 거부한다 908ms
+     ✓ 자체 일관 TC manifest의 wrong_rights_hash 위조는 strict 형식 검사 뒤 실제 서버 고정 사슬 대사에서 거부한다 1042ms
+     ✓ 자체 일관 TC manifest의 missing_binding 위조는 strict 형식 검사 뒤 실제 서버 고정 사슬 대사에서 거부한다 879ms
+     ✓ read 전용 evidence 저장소와 접근 reader는 쓰기 권한을 부여하지 않는다 755ms
+     ✓ 공개 쓰기는 현재 DB price_publisher를 요구하며 stale actor 라벨을 신뢰하지 않는다 603ms
+     ✓ 공개 원천 변경에서 anonymous는 현재 인증을 통과하지 못한다 558ms
+     ✓ 공개 원천 변경에서 missing_user는 현재 인증을 통과하지 못한다 611ms
+     ✓ 공개 원천 변경에서 deleted_user는 현재 인증을 통과하지 못한다 632ms
+     ✓ 실제 저장 사슬에서 capture_rights를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 658ms
+     ✓ 실제 저장 사슬에서 evidence_capture를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 809ms
+     ✓ 실제 저장 사슬에서 processing_source를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 703ms
+     ✓ 실제 저장 사슬에서 processing_kind를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 892ms
+     ✓ 실제 저장 사슬에서 target_revision를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 739ms
+     ✓ 실제 저장 사슬에서 target_entity를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 735ms
+     ✓ 실제 저장 사슬에서 not_applicable를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 709ms
+     ✓ 실제 저장 사슬에서 source_hash를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 682ms
+     ✓ 근거 binding 누락·중복·미사용 추가는 같은 고정 비용행의 TC 입력으로 채택되지 않는다 667ms
+
+ Test Files  4 passed (4)
+      Tests  60 passed (60)
+   Start at  08:42:02
+   Duration  75.73s (tests 90%, transform 6%, import 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/storage-sql-green-c91c6fed-0558-4471-9490-20adf5084914/results.json

@@ -1,8 +1,11 @@
 import { fileURLToPath } from 'node:url'
+import { randomUUID } from 'node:crypto'
 import react from '@vitejs/plugin-react'
 import { configDefaults, defineConfig } from 'vitest/config'
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
+// coordinator에서 한 번 생성해 모든 프로젝트/worker의 새 디스크 DB 상한을 공유한다.
+process.env.ENTERPRISE_TEST_STORAGE_RUN_ID ??= randomUUID()
 // server-only는 Next.js 서버 번들에서만 빈 모듈이고, Vitest에서는 가져오는 즉시 예외를 발생시킨다. 따라서 빈 모듈로 대체한다.
 const serverOnlyStub = fileURLToPath(new URL('./test/support/server-only.ts', import.meta.url))
 // PGlite(WASM Postgres)를 사용하는 통합 테스트 폴더다. 프로젝트 node에서 제외하고, 프로젝트 db에서 실행한다.

@@ -1,11 +1,10 @@
 import { isDeepStrictEqual } from 'node:util'
 import { randomUUID } from 'node:crypto'
-import { mkdir, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { writeEnterpriseTestEvidence } from '../../../support/enterprise-test-storage'
 import { afterAll, describe, expect, it, vi } from 'vitest'
 import { callRoute } from '../../../support/http'
 import {
-  createMutationDiskDatabase,
+  createMutationMemoryDatabase,
   createEvidenceMutationFixture,
   createReviewMutationFixture,
   createApprovalMutationFixture,
@@ -15,7 +14,7 @@ import {
   type MutationSpec,
 } from '../../../support/enterprise-evidence-mutation-full-oracle'
 
-vi.mock('../../../support/db', () => ({ createTestDatabase: () => createMutationDiskDatabase() }))
+vi.mock('../../../support/db', () => ({ createTestDatabase: () => createMutationMemoryDatabase() }))
 type Result = {
   name: string
   check: string
@@ -280,14 +279,12 @@ describe('C08·EE-MODEL-11·EE-SYS-05 전체 mutation oracle 독립 대조', () 
   }
 })
 afterAll(async () => {
-  const path = resolve('docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2-followup')
-  await mkdir(path, { recursive: true })
   const report = {
     criteria: ['C08', 'EE-MODEL-11', 'EE-SYS-05'],
     head: '6ce5a8d612d54b3ffd58130df6550f7328a1b3ac',
     status: findings.some((r) => r.status === 'FAIL') ? 'FAIL' : 'PARTIAL',
-    mode: 'scope05 synthetic demo; actual typed HTTP route factories + production UoW + migrated isolated disk PGlite; auth actor fixture only',
-    dbRoot: '.data/evidence-mutation-full-oracle',
+    mode: 'scope05 synthetic demo; actual typed HTTP route factories + production UoW + migrated isolated memory PGlite; auth actor fixture only',
+    storage: 'memory SQL; historical disk oracles retained separately',
     customerConnection: 'CUSTOMER-01..05 deferred; no customer observations',
     nativePostgres:
       'UNRUN; overlapping JS requests on PGlite do not prove native transaction races',
@@ -296,10 +293,8 @@ afterAll(async () => {
     responseHash: mutationHash(JSON.stringify(findings.map((f) => f.response))),
     results: findings,
   }
-  const rawPath = '.data/evidence-mutation-full-oracle/logs/mutation-findings-raw.json'
   const raw = JSON.stringify(report, null, 2) + '\n'
-  await mkdir(resolve('.data/evidence-mutation-full-oracle/logs'), { recursive: true })
-  await writeFile(resolve(rawPath), raw)
+  const rawPath = await writeEnterpriseTestEvidence('mutation-findings-raw', raw)
   const counts = (rows: unknown) =>
     Object.fromEntries(
       Object.entries(rows as Record<string, unknown[]>).map(([table, values]) => [
@@ -324,8 +319,8 @@ afterAll(async () => {
       rawPointer: rawPath + '#/results/' + index,
     }
   })
-  await writeFile(
-    resolve(path, 'mutation-findings.json'),
+  await writeEnterpriseTestEvidence(
+    'mutation-findings',
     JSON.stringify(
       { ...report, results: summarized, rawEvidence: { path: rawPath, sha256: mutationHash(raw) } },
       null,

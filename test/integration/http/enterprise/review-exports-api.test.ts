@@ -1,3 +1,4 @@
+import { enterpriseTestArtifactDirectory } from '../../../support/enterprise-test-storage'
 import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -184,7 +185,7 @@ describe('영속 고정 출력 HTTP·감사·멱등과 현재 권리', () => {
     expect(new TextDecoder().decode(bytes.slice(0, 5))).toBe('%PDF-')
     expect(createHash('sha256').update(bytes).digest('hex')).toBe(r.contentHash)
     expect(new Uint8Array(await (await download(after, r.id)).arrayBuffer())).toEqual(bytes)
-    const evidencePath = '.data/review-export-verification/artifacts'
+    const evidencePath = enterpriseTestArtifactDirectory('review-exports-api')
     await mkdir(evidencePath, { recursive: true })
     await writeFile(`${evidencePath}/stored-review.pdf`, bytes)
     await writeFile(

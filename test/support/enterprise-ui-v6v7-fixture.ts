@@ -1,8 +1,6 @@
 // 999283e의 production 저장 fixture를 V6/V7 전용 DB로 복제합니다. 기존 fixture와 제품은 수정하지 않습니다.
 import { randomUUID } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { PGlite } from '@electric-sql/pglite'
+import { createEnterpriseTestPglite } from './enterprise-test-storage'
 import { drizzle } from 'drizzle-orm/pglite'
 import { migratePglite } from '@/infrastructure/db/migrate'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
@@ -65,11 +63,11 @@ export const crossContext = {
 
 /** 권리·참조·감사를 대체하지 않고, 번호 migration과 production UoW로 합성 자료를 저장한다. */
 export async function createUiV6V7Fixture() {
-  await mkdir(resolve('.data/ui-v6v7'), { recursive: true })
-  const dataDirectory = resolve('.data/ui-v6v7', randomUUID())
-  const client = new PGlite(dataDirectory)
+  const storage = await createEnterpriseTestPglite('ui-v6v7', { durable: true })
+  const dataDirectory = storage.directory
+  const client = storage.client
   await client.waitReady
-  const database: TestDatabase = { client, db: drizzle({ client }), close: () => client.close() }
+  const database: TestDatabase = { client, db: drizzle({ client }), close: storage.close }
   try {
     await migratePglite(database.db)
     await seedPlatformIdentity(database)

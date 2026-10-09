@@ -1,6 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { IssuedPublicLinkDto, SharedRevisionDto } from '@/application/platform/dtos/sharing'
 import type { ProjectDto } from '@/application/platform/dtos/projects'
@@ -21,22 +19,14 @@ import {
   securityProof,
 } from '../../../support/enterprise-evidence-security-full-oracle'
 
-// 공통 test/support/db와 제품 파일은 수정하지 않고 이 파일만 디스크 DB를 사용합니다.
+// 실제 migration·SQL을 메모리 DB에서 실행하며 과거 디스크 증거는 보존합니다.
 vi.mock('../../../support/db', async () => {
   const { PGlite } = await import('@electric-sql/pglite')
   const { drizzle } = await import('drizzle-orm/pglite')
   const { migratePglite } = await import('@/infrastructure/db/migrate')
   return {
     createTestDatabase: async (onQuery?: (query: string) => void) => {
-      const path = join(
-        process.cwd(),
-        '.data',
-        'evidence-acceptance-v1-v2-followup',
-        'security-db',
-        randomUUID(),
-      )
-      await mkdir(path, { recursive: true })
-      const client = new PGlite(path)
+      const client = new PGlite()
       await client.waitReady
       const db = drizzle({
         client,

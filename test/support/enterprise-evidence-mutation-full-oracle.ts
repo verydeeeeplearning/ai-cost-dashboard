@@ -7,8 +7,6 @@ import { measurementDefinition, measurementRequirement } from './enterprise-meas
 import { fixture as ledgerFixture } from '../unit/domain/tca/ledger-fixture'
 import { callRoute } from './http'
 import { createHash, randomUUID } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
 import { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
 import { migratePglite } from '@/infrastructure/db/migrate'
@@ -34,20 +32,16 @@ import type { RouteHandler } from './http'
 export const mutationHash = (value: string) => createHash('sha256').update(value).digest('hex')
 let archive: Promise<Blob> | undefined
 /** DB 경로만 대체하며 제품 route·UoW·repository·migration은 실제 구현을 실행합니다. */
-export async function createMutationDiskDatabase(): Promise<TestDatabase> {
+export async function createMutationMemoryDatabase(): Promise<TestDatabase> {
   archive ??= (async () => {
-    const dir = resolve('.data/evidence-mutation-full-oracle/template', randomUUID())
-    await mkdir(dir, { recursive: true })
-    const client = new PGlite(dir)
+    const client = new PGlite()
     await client.waitReady
     await migratePglite(drizzle({ client }))
     const saved = await client.dumpDataDir()
     await client.close()
     return saved
   })()
-  const dir = resolve('.data/evidence-mutation-full-oracle/cases', randomUUID())
-  await mkdir(dir, { recursive: true })
-  const client = new PGlite(dir, { loadDataDir: await archive })
+  const client = new PGlite({ loadDataDir: await archive })
   await client.waitReady
   return { client, db: drizzle({ client }), close: () => client.close() }
 }

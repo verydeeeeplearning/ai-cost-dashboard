@@ -1,3 +1,4 @@
+import { enterpriseTestArtifactDirectory } from '../../support/enterprise-test-storage'
 import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -99,17 +100,18 @@ describe('T08 실제 단위 청구 HTTP·정식 migration·strict 원장 소비'
   }, 120000)
   afterAll(async () => {
     if (f && direct && converted) {
-      await mkdir('.data/unit-charge-production', { recursive: true })
+      const artifactDirectory = enterpriseTestArtifactDirectory('unit-charge-production')
+      await mkdir(artifactDirectory, { recursive: true })
       const rows = await f.database.client.query(
         'select id,schema_version,payload::text,payload_hash,original_amount,original_currency from tca_cost_line_revisions where id=any($1::uuid[])',
         [[direct.revision.lines[0]!.id, converted.revision.lines[0]!.id]],
       )
       await writeFile(
-        '.data/unit-charge-production/durable-record.json',
+        artifactDirectory + '/record.json',
         JSON.stringify(
           {
             dataDir: f.dataDir,
-            kind: 'actual isolated disk PGlite + production HTTP factory; synthetic source/actor; no customer integration',
+            kind: 'actual isolated memory PGlite + production HTTP factory; synthetic source/actor; no customer integration',
             direct,
             converted,
             stored: rows.rows,

@@ -1,3 +1,5 @@
+import { enterpriseTestArtifactDirectory } from '../../support/enterprise-test-storage'
+import { resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
@@ -98,14 +100,15 @@ describe('실제 Next route entry와 production composition의 격리 DB 연결'
   afterAll(async () => {
     vi.useRealTimers()
     vi.unstubAllEnvs()
-    await mkdir('.data/next-route-entry-composition', { recursive: true })
+    const artifactDirectory = enterpriseTestArtifactDirectory('next-route-entry')
+    await mkdir(artifactDirectory, { recursive: true })
     await writeFile(
-      '.data/next-route-entry-composition/findings.json',
+      resolve(artifactDirectory, 'findings.json'),
       JSON.stringify(
         {
           entry:
             'actual src/app/api route.ts exports; actual enterprise-composition.ts factories/UoW',
-          injection: 'test-only DB resolver and synthetic actor; real migrated disk PGlite',
+          injection: 'test-only DB resolver and synthetic actor; real migrated memory PGlite',
           transport:
             'Web Request/Response route entry invocation; live Next compiler/TCP not exercised',
           dataDir: f?.dataDir,

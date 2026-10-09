@@ -1,3 +1,4 @@
+import { enterpriseTestArtifactDirectory } from '../../support/enterprise-test-storage'
 import { randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -74,17 +75,18 @@ describe('공개 p99의 TC HTTP·동일 transaction 저장·불변 복원', () =
   }, 120000)
   afterAll(async () => {
     if (f && record) {
-      await mkdir('.data/tca-public-tail-consumer', { recursive: true })
+      const artifactDirectory = enterpriseTestArtifactDirectory('tca-public-tail')
+      await mkdir(artifactDirectory, { recursive: true })
       const stored = await f.database.client.query(
         'select document::text,input_hash,result_hash,fingerprint from tca_evaluations where id=$1',
         [record.id],
       )
       await writeFile(
-        '.data/tca-public-tail-consumer/durable-record.json',
+        artifactDirectory + '/durable-record.json',
         JSON.stringify(
           {
             dataDir: f.dataDir,
-            kind: 'actual isolated disk PGlite + HTTP factory + synthetic actor; customer deferred',
+            kind: 'actual isolated memory PGlite + HTTP factory + synthetic actor; customer deferred',
             record,
             stored: stored.rows[0],
             originalFixedRecordId: original.record.id,

@@ -1,7 +1,9 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { mkdir, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { PGlite } from '@electric-sql/pglite'
+import type { PGlite } from '@electric-sql/pglite'
+import {
+  createEnterpriseTestPglite,
+  writeEnterpriseTestEvidence,
+} from '../../support/enterprise-test-storage'
 import { drizzle } from 'drizzle-orm/pglite'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { Actor } from '@/domain/platform/access/authorize'
@@ -68,7 +70,7 @@ describe('J08 실제 Next entry·production UoW의 빈 customer 입력서 저장
     create: NextRouteHandler,
     read: NextRouteHandler,
     record: EnterpriseCustomerReview
-  let dataDir: string, command: string
+  let dataDir: null, command: string
   const root = `http://localhost:3000/api/organizations/${ORG_ID}/enterprise/customer-reviews`
   const findings: Record<string, unknown>[] = []
   const actor: Actor = {
@@ -82,9 +84,9 @@ describe('J08 실제 Next entry·production UoW의 빈 customer 입력서 저장
     const template = await createTestDatabase()
     const archive = await template.client.dumpDataDir()
     await template.close()
-    dataDir = resolve('.data/customer-review-production', randomUUID())
-    await mkdir(dataDir, { recursive: true })
-    client = new PGlite(dataDir, { loadDataDir: archive })
+    const storage = await createEnterpriseTestPglite('customer-review', { loadDataDir: archive })
+    dataDir = storage.directory
+    client = storage.client
     await client.waitReady
     const raw = drizzle({ client })
     db = raw as unknown as PlatformDatabase
@@ -128,9 +130,8 @@ describe('J08 실제 Next entry·production UoW의 빈 customer 입력서 저장
     vi.useRealTimers()
     vi.unstubAllEnvs()
     if (client) {
-      await mkdir('.data/customer-review-production', { recursive: true })
-      await writeFile(
-        '.data/customer-review-production/findings.json',
+      await writeEnterpriseTestEvidence(
+        'customer-review',
         JSON.stringify(
           {
             dataDir,

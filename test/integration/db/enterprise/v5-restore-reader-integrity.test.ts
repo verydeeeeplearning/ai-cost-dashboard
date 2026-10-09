@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { writeEnterpriseTestEvidence } from '../../../support/enterprise-test-storage'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { restoreBackup, decryptBackup } from '@/infrastructure/db/backup'
@@ -15,7 +15,6 @@ import {
 } from '../../../support/v5-fixed-format-fixture'
 import { seedV5InvestmentFamilies } from '../../../support/v5-investment-family-fixture'
 
-const directory = 'docs/operations/enterprise-ai-economics/v5-restore-reader-fix'
 type Row = Record<string, unknown> & { payload: Record<string, unknown> }
 type Family = 'resource' | 'contract' | 'portfolio'
 type Axis = 'format' | 'version' | 'organization' | 'mode' | 'reference'
@@ -35,7 +34,6 @@ describe('V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부',
   beforeAll(async () => {
     f = await createV5FixedFixture()
     families = await seedV5InvestmentFamilies(f)
-    await mkdir(directory, { recursive: true })
   }, 180000)
   afterAll(async () => f?.database.close())
 
@@ -167,8 +165,8 @@ describe('V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부',
             error: error instanceof Error ? error.message : null,
             archiveHash: v5Hash(archive),
           })
-          await writeFile(
-            directory + '/integrity-vectors.json',
+          await writeEnterpriseTestEvidence(
+            'v5-integrity-vectors',
             JSON.stringify(
               {
                 data: 'synthetic demo',

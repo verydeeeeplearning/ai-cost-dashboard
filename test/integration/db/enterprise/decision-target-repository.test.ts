@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
 import { PGlite } from '@electric-sql/pglite'
+import { createEnterpriseTestPglite } from '../../../support/enterprise-test-storage'
 import { drizzle } from 'drizzle-orm/pglite'
 import { sql } from 'drizzle-orm'
 import { getTableConfig } from 'drizzle-orm/pg-core'
@@ -495,12 +494,15 @@ describe('service 외 고정 안건 대상의 실제 DB 저장', () => {
   })
   it('전용 파일 DB를 닫고 다시 열어도 고정 안건·대안·외부 대상을 재현한다', async () => {
     const stored = await fixture.save()
-    const directory = resolve('.data/decision-targets', randomUUID())
-    await mkdir(directory, { recursive: true })
     const dump = await fixture.database.client.dumpDataDir('none')
-    const client = new PGlite(directory, { loadDataDir: dump })
+    const storage = await createEnterpriseTestPglite('decision-target-durable', {
+      durable: true,
+      loadDataDir: dump,
+    })
+    const directory = storage.directory,
+      client = storage.client
     await client.waitReady
-    await client.close()
+    await storage.close()
     const reopened = new PGlite(directory)
     await reopened.waitReady
     try {

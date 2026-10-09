@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { enterpriseTestArtifactDirectory } from '../../../support/enterprise-test-storage'
 import { execFileSync } from 'node:child_process'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -39,7 +39,7 @@ async function pdf() {
   })
   const response = await routes.pdf(request('/pdf'), params())
   expect(response.status, await response.clone().text()).toBe(200)
-  const folder = resolve('.data/pf-q4-fixed-report', randomUUID())
+  const folder = enterpriseTestArtifactDirectory('pf-q4-fixed-report')
   await mkdir(folder, { recursive: true })
   const file = resolve(folder, 'P01.pdf')
   await writeFile(file, new Uint8Array(await response.arrayBuffer()))

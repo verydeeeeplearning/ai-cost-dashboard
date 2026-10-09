@@ -1,4 +1,5 @@
-import { createHash, randomUUID } from 'node:crypto'
+import { enterpriseTestArtifactDirectory } from './enterprise-test-storage'
+import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -9,7 +10,7 @@ import { migratePglite } from '@/infrastructure/db/migrate'
 import type { TestDatabase } from './db'
 import type { MutationSpec } from './enterprise-evidence-mutation-full-oracle'
 
-export const d4NextRoot = resolve('.data/evidence-d4-reverify/next')
+export const d4NextRoot = enterpriseTestArtifactDirectory('evidence-d4-next')
 export const d4NextOrigin = 'http://localhost:3181'
 export const d4NextBearer = 'Bearer synthetic-d4-next-actor'
 const bridgeKey = Symbol.for('enterprise.evidence.d4.next.synthetic.route')
@@ -19,18 +20,14 @@ let template: Promise<Blob> | undefined
 /** 실제 migration을 보존하고 이 시험 전용 disk만 사용한다. */
 export async function createD4NextDatabase(): Promise<TestDatabase> {
   template ??= (async () => {
-    const directory = resolve(d4NextRoot, 'database-template', randomUUID())
-    await mkdir(directory, { recursive: true })
-    const client = new PGlite(directory)
+    const client = new PGlite()
     await client.waitReady
     await migratePglite(drizzle({ client }))
     const archive = await client.dumpDataDir()
     await client.close()
     return archive
   })()
-  const directory = resolve(d4NextRoot, 'database-cases', randomUUID())
-  await mkdir(directory, { recursive: true })
-  const client = new PGlite(directory, { loadDataDir: await template })
+  const client = new PGlite({ loadDataDir: await template })
   await client.waitReady
   return { client, db: drizzle({ client }), close: () => client.close() }
 }
@@ -196,7 +193,7 @@ export async function createD4NextServer() {
       project,
       nextVersion,
       adapter: 'Next custom server → compiled App Router catch-all → real typed factory',
-      database: 'actual migrated PGlite, dedicated synthetic disk',
+      database: 'actual migrated PGlite in memory; synthetic fixture',
       actor: 'synthetic fixture bearer only; production Clerk/AppRouter composition UNRUN',
       guideProof,
     }

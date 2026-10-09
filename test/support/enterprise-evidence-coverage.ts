@@ -1,7 +1,4 @@
-import { randomUUID } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { PGlite } from '@electric-sql/pglite'
+import { createEnterpriseTestPglite } from './enterprise-test-storage'
 import { drizzle } from 'drizzle-orm/pglite'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { TcaEvaluations } from '@/application/tca/evaluations'
@@ -18,7 +15,7 @@ import { calculatedCost } from '@/domain/value-objects/cost-value'
 import { syntheticScenario } from './application'
 import { USER_ID } from './platform-db'
 
-/** 정상 migration·seed를 한 번 수행하고 시험별 전용 디스크 DB로 복원한다. */
+/** 정상 migration·seed를 한 번 수행하고 시험별 독립 메모리 DB로 복원한다. */
 async function template() {
   const original = await createEnterpriseEvidenceFlow()
   await original.seed()
@@ -29,12 +26,12 @@ async function template() {
 let fixtureTemplate: ReturnType<typeof template> | undefined
 export async function createEnterpriseEvidenceCoverage() {
   const { original, archive } = await (fixtureTemplate ??= template())
-  const dataDir = resolve('.data/evidence-coverage', randomUUID())
-  await mkdir(dataDir, { recursive: true })
-  const client = new PGlite(dataDir, { loadDataDir: archive })
+  const storage = await createEnterpriseTestPglite('evidence-coverage', { loadDataDir: archive })
+  const dataDir = storage.directory
+  const client = storage.client
   await client.waitReady
   const db = drizzle({ client })
-  const database = { client, db, close: () => client.close() }
+  const database = { client, db, close: storage.close }
   const uow = new DrizzleEnterpriseUnitOfWork(db)
   const deps = { ...original.deps, uow: { run: uow.writeSnapshot.bind(uow) } }
   const currentAccess = new DrizzleEnterpriseCurrentAccessReader(db)

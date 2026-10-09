@@ -16,10 +16,12 @@ import { RecordEnterpriseApplicability } from '@/application/enterprise/use-case
 import { customerReviewMaterialHash } from '@/infrastructure/persistence/customer-review-material-schema'
 import { DrizzleCustomerReviewMaterialRepository } from '@/infrastructure/db/repositories/customer-review-material-repository'
 import { PGlite } from '@electric-sql/pglite'
+import {
+  createEnterpriseTestPglite,
+  writeEnterpriseTestEvidence,
+} from '../../support/enterprise-test-storage'
 import { ChangeEnterpriseEvidenceState } from '@/application/enterprise/use-cases/change-evidence-state'
 import { drizzle } from 'drizzle-orm/pglite'
-import { mkdir, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
 import { DrizzleCustomerReviewMaterialUnitOfWork } from '@/infrastructure/db/customer-review-material-unit-of-work'
 import { EvaluateCustomerReviewMaterials } from '@/application/enterprise/use-cases/revise-customer-review-materials'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
@@ -792,12 +794,15 @@ describe('J08 production material commands/native engine/strict SQL', () => {
     }
   }, 180000)
   it('a closed physical PGlite database reopens the exact Economic1 link after process revocation', async () => {
-    const directory = resolve('.data/customer-material-durable', randomUUID())
-    await mkdir(directory, { recursive: true })
-    const archive = await f.database.client.dumpDataDir(),
-      first = new PGlite(directory, { loadDataDir: archive })
+    const archive = await f.database.client.dumpDataDir()
+    const storage = await createEnterpriseTestPglite('customer-material-durable', {
+      durable: true,
+      loadDataDir: archive,
+    })
+    const directory = storage.directory,
+      first = storage.client
     await first.waitReady
-    await first.close()
+    await storage.close()
     const reopened = new PGlite(directory)
     await reopened.waitReady
     try {
@@ -827,8 +832,8 @@ describe('J08 production material commands/native engine/strict SQL', () => {
         (await reopened.query('select count(*)::int as n from customer_review_material_commands'))
           .rows,
       ).toEqual(before.rows)
-      await writeFile(
-        '.data/customer-material-durable/findings.json',
+      await writeEnterpriseTestEvidence(
+        'customer-material-durable',
         JSON.stringify(
           {
             dataDirectory: directory,

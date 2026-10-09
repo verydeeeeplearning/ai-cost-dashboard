@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { writeEnterpriseTestEvidence } from '../../support/enterprise-test-storage'
 import { beforeAll, afterAll, describe, it, expect } from 'vitest'
 import { createServerContainer } from '@/infrastructure/config/server-container'
 import { createPublishedCatalogRoutes } from '@/infrastructure/http/routes/published-catalog'
@@ -29,7 +29,6 @@ import {
 } from '@/infrastructure/http/routes/enterprise-tca-api'
 import { ORG_ID, SECOND_ORG_ID } from '../../support/platform-db'
 
-const reportDir = 'docs/operations/enterprise-ai-economics/repairs/j01-public-candidates'
 describe('J01 기존 HTTP 계약의 실제 고정 공개 API 두 후보와 합성 TCA 적용', () => {
   let f: Awaited<ReturnType<typeof createEnterpriseLineageFixedRecords>>
   let fixed: Awaited<ReturnType<typeof seedJ01PublicCandidates>>
@@ -79,9 +78,8 @@ describe('J01 기존 HTTP 계약의 실제 고정 공개 API 두 후보와 합�
   }, 120000)
   afterAll(async () => {
     if (f && fixed && response && saved) {
-      await mkdir(reportDir, { recursive: true })
-      await writeFile(
-        reportDir + '/contract-response.json',
+      await writeEnterpriseTestEvidence(
+        'j01-contract-response',
         JSON.stringify(
           {
             releaseId: J01_RELEASE_ID,

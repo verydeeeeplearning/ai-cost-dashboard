@@ -1,0 +1,598 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/enterprise/lineage-fixed-records-reopen.test.ts (0 test)
+ ❯ |node| test/integration/enterprise/lineage-fixed-records.test.ts (13 tests | 13 failed) 32150ms
+   ❯ E02와 실제 원장·TC Result3 고정 기록의 교차검증 (13)
+     × STRICT: 고정 근거가 연결된 원장과 TC Result3를 실제 저장하고 source 정정 후에도 복원한다 4942ms
+     × STRICT: 연결된 과거 TC를 복원하면서 withdraw 이후 다른 inputHash의 신규 실행 저장을 거부한다 2260ms
+     × STRICT: 연결된 과거 TC를 복원하면서 read 이후 다른 inputHash의 신규 실행 저장을 거부한다 2142ms
+     × STRICT: 연결된 과거 TC를 복원하면서 process 이후 다른 inputHash의 신규 실행 저장을 거부한다 2166ms
+     × STRICT: 연결된 과거 TC를 복원하면서 expired 이후 다른 inputHash의 신규 실행 저장을 거부한다 2139ms
+     × STRICT: 처리 권리 head 교체는 과거 capture rights를 보존하고 오래된 새 실행만 거부한다 2334ms
+     × STRICT: 해시를 자체 일관되게 다시 만든 원문 지문 위조도 저장된 서버 binding 대사에서 거부한다 2168ms
+     × CONTROL: 근거 미연결 원장·실제 500만 원 TC 기록과 별도 binding은 양쪽 head 변경 뒤 불변이다 2247ms
+     × CONTROL: 철회는 별도 고정 기록을 바꾸지 않고 원문과 신규 수집을 차단한다 2355ms
+     × CONTROL: 현재 read 권리 회수는 과거 binding의 allowed를 재작성하지 않고 원문을 거부한다 2340ms
+     × CONTROL: process 회수는 허용된 원문 읽기와 새 처리 거부를 구분하고 캡처 쓰기를 원자적으로 되돌린다 2375ms
+     × CONTROL: 권리 유효기간 종료 이후에도 별도 저장 원장·TC·binding은 불변이다 2175ms
+     × PUBLIC: 내부 source 정정·권리 변경은 실제 고정 공개154행의 선택64·제외90 및 hash를 바꾸지 않는다 2504ms
+ ❯ |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts (35 tests | 34 failed) 51927ms
+   ❯ E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 (35)
+     × read 거부는 신규 TC를 차단하며 과거 조회와 원문·전체 CSV 경계를 따로 적용한다 5710ms
+     × process 거부는 신규 TC를 차단하며 과거 조회와 원문·전체 CSV 경계를 따로 적용한다 1278ms
+     × internal_report 거부는 신규 TC를 차단하며 과거 조회와 원문·전체 CSV 경계를 따로 적용한다 1532ms
+     × internal_report 미확정은 신규 처리·전체 보고를 막고 허용된 과거 조회·제한 CSV는 유지한다 1449ms
+     × 만료·미래 효력은 저장 당시 권리를 바꾸지 않고 새로운 TC·원문 사용을 거부한다: {"validUntil":"2026-10-07T00:00:00.000Z"} 1594ms
+     × 만료·미래 효력은 저장 당시 권리를 바꾸지 않고 새로운 TC·원문 사용을 거부한다: {"validFrom":"2026-10-07T01:00:00Z"} 1633ms
+     × 동일 멱등 키는 권리 회수 때 캐시 응답을 거부하고 복원 뒤 원래 run·감사·고정 권리를 재사용한다 1609ms
+     × 원천 access_restricted 복원은 같은 고정 binding을 다시 허용하지만 철회는 되돌리지 못한다 1590ms
+     × 초기 미확정 출처는 권리 검토 없이 available로 바꿀 수 없고 첫 철회는 정상 저장한다 1437ms
+     × link_only를 측정 사실로 위장하면 이미 시도한 capture·원문 쓰기까지 rollback한다 1236ms
+     × 미확정 권리의 수동 link는 unknown 적용만 기록하고 자동 채택을 허용하지 않는다 1575ms
+     × 기록 요청의 source 고정 연결 오류는 기존 capture와 원문을 보존한다 1353ms
+     × 기록 요청의 rights 고정 연결 오류는 기존 capture와 원문을 보존한다 1380ms
+     × 기록 요청의 location 고정 연결 오류는 기존 capture와 원문을 보존한다 1482ms
+     × 캡처의 empty 바이트 위반은 원문 blob과 capture를 남기지 않는다 1447ms
+     × 캡처의 oversize 바이트 위반은 원문 blob과 capture를 남기지 않는다 1519ms
+     × 캡처의 link_bytes 바이트 위반은 원문 blob과 capture를 남기지 않는다 1244ms
+     × 미등록 고정 ID·다른 target·모드는 저장소에서 null이며 빈 용도 요청도 거부한다 1190ms
+     × 자체 일관 TC manifest의 missing_rights 위조는 strict 형식 검사 뒤 실제 서버 고정 사슬 대사에서 거부한다 1419ms
+     × 자체 일관 TC manifest의 wrong_rights_hash 위조는 strict 형식 검사 뒤 실제 서버 고정 사슬 대사에서 거부한다 1254ms
+     × 자체 일관 TC manifest의 missing_binding 위조는 strict 형식 검사 뒤 실제 서버 고정 사슬 대사에서 거부한다 1209ms
+     ✓ read 전용 evidence 저장소와 접근 reader는 쓰기 권한을 부여하지 않는다 1371ms
+     × 공개 쓰기는 현재 DB price_publisher를 요구하며 stale actor 라벨을 신뢰하지 않는다 1265ms
+     × 공개 원천 변경에서 anonymous는 현재 인증을 통과하지 못한다 1215ms
+     × 공개 원천 변경에서 missing_user는 현재 인증을 통과하지 못한다 1253ms
+     × 공개 원천 변경에서 deleted_user는 현재 인증을 통과하지 못한다 1178ms
+     × 실제 저장 사슬에서 capture_rights를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 1214ms
+     × 실제 저장 사슬에서 evidence_capture를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 1247ms
+     × 실제 저장 사슬에서 processing_source를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 1171ms
+     × 실제 저장 사슬에서 processing_kind를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 1191ms
+     × 실제 저장 사슬에서 target_revision를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 1174ms
+     × 실제 저장 사슬에서 target_entity를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 1235ms
+     × 실제 저장 사슬에서 not_applicable를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 1422ms
+     × 실제 저장 사슬에서 source_hash를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다 1357ms
+     × 근거 binding 누락·중복·미사용 추가는 같은 고정 비용행의 TC 입력으로 채택되지 않는다 1489ms
+ ✓ |db| test/integration/db/enterprise/observation-economic-coverage.test.ts (22 tests) 79795ms
+   ✓ E06 Economic1 불완전·권한·감사 branch의 실제 고정 저장 (22)
+     ✓ 없는 ledger를 지정한 경제성은 저장·감사 없이 거부한다 3319ms
+     ✓ 없는 dataset를 지정한 경제성은 저장·감사 없이 거부한다 3141ms
+     ✓ 없는 claim를 지정한 경제성은 저장·감사 없이 거부한다 4071ms
+     ✓ value pins의 duplicate는 평가를 만들지 않는다 4340ms
+     ✓ value pins의 limit는 평가를 만들지 않는다 3863ms
+     ✓ 원장과 측정의 기간 start는 정확히 일치해야 한다 4007ms
+     ✓ 원장과 측정의 기간 end는 정확히 일치해야 한다 4028ms
+     ✓ 원장과 측정의 기간 timeZone는 정확히 일치해야 한다 3321ms
+     ✓ API 금액이 미확인이면 확인된 4250만원만 별도로 보존하고 가치·ROI를 미확인으로 고정한다 3823ms
+     ✓ 명목 현금 기준은 8200만원 원금액을 쓰고 순편익 -2200만원·가정 ROI -2.2를 고정한다 3312ms
+     ✓ 부분 범위 성과는 편익 금액과 구분하며 ROI를 계산하지 않는다 3280ms
+     ✓ 코호트 미종료 성과는 편익 금액과 구분하며 ROI를 계산하지 않는다 3193ms
+     ✓ 후속 관측 종료 이전 성과는 편익 금액과 구분하며 ROI를 계산하지 않는다 3277ms
+     ✓ 모집단 건수 미확인 성과는 편익 금액과 구분하며 ROI를 계산하지 않는다 3733ms
+     ✓ 모집단 건수 미충족 성과는 편익 금액과 구분하며 ROI를 계산하지 않는다 3757ms
+     ✓ 대기 검수는 코호트 완료로 계산하지 않고 마지막 재시도 반려는 완료 0건으로 보존한다 4416ms
+     ✓ draft 정의로 고정한 관측은 정의 미완성과 ROI 미확인을 고정한다 3428ms
+     ✓ 투자 가정 null 의 ROI 상태와 순편익을 분리한다 3453ms
+     ✓ 투자 가정 0 의 ROI 상태와 순편익을 분리한다 3503ms
+     ✓ 가치 미선택은 VALUE_MISSING이며 고정 결과를 재조회해도 가치를 추가하지 않는다 3537ms
+     ✓ 현재 역할의 금융 자료 권한 회수는 저장 응답 replay와 새 평가를 거부하고 복원 후 같은 응답을 돌려준다 3571ms
+     ✓ Economic1 감사 SQL 실패는 result·junction·멱등을 같은 transaction에서 rollback하고 같은 키 재시도를 허용한다 3418ms
+stderr | test/integration/http/customer-review-material-production.test.ts > J08 production material commands/native engine/strict SQL > encrypted full backup restores via strict material and native readers
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/db/enterprise/decision-target-repository.test.ts (29 tests) 34470ms
+   ✓ service 외 고정 안건 대상의 실제 DB 저장 (29)
+     ✓ resource의 고정 개정을 안건과 대안 구성에 저장한다 5362ms
+     ✓ contract의 고정 개정을 안건과 대안 구성에 저장한다 1013ms
+     ✓ portfolio의 고정 개정을 안건과 대안 구성에 저장한다 961ms
+     ✓ service와 세 외부 유형을 함께 저장하고 기존 service JSON을 보존한다 1123ms
+     ✓ resource 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다 1002ms
+     ✓ contract 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다 992ms
+     ✓ portfolio 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다 1007ms
+     ✓ resource / currency 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 1005ms
+     ✓ resource / period 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 979ms
+     ✓ resource / timezone 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 908ms
+     ✓ contract / currency 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 934ms
+     ✓ contract / period 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 1005ms
+     ✓ contract / timezone 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 995ms
+     ✓ portfolio / currency 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 847ms
+     ✓ portfolio / period 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 927ms
+     ✓ portfolio / timezone 외부 대상 조건이 다르면 안건·대안·head를 함께 되돌린다 951ms
+     ✓ 대안 구성은 안건의 정확한 target entity와 고정 revision을 사용한다 888ms
+     ✓ 대상 head가 새 통화 개정으로 이동해도 과거 안건은 고정 개정을 읽는다 956ms
+     ✓ strict typed 링크 parser는 유형 중복·미지원 필드·빠진 개정을 거부한다 920ms
+     ✓ raw SQL이 외부 대상 타입·entity/FK·JSON·중복 유형을 위조하지 못한다 951ms
+     ✓ enterprise_decision_case_external_targets의 update·delete·truncate를 SQL에서 거부한다 887ms
+     ✓ enterprise_decision_component_external_targets의 update·delete·truncate를 SQL에서 거부한다 1106ms
+     ✓ 사용자 trigger를 우회해도 실제 유형별 복합 FK가 다른 entity·조직·mode를 차단한다 928ms
+     ✓ leaf schema의 column·PK·FK·CHECK·index 이름을 실제 SQL 저장 제안과 대사한다 898ms
+     ✓ raw SQL 대안 JSON의 외부 구성은 typed component 행과 링크를 생략할 수 없다 996ms
+     ✓ SQL insert도 다른 통화의 외부 대상과 빠진 typed 링크를 commit할 수 없다 1013ms
+     ✓ payload와 hash를 함께 위조해도 typed 고정 링크가 다르면 read를 거부한다 729ms
+     ✓ portfolio choice→고정 안건→같은 portfolio 대상의 재귀 순환을 제한한다 706ms
+     ✓ 전용 파일 DB를 닫고 다시 열어도 고정 안건·대안·외부 대상을 재현한다 3477ms
+stderr | test/integration/http/customer-review-material-production.test.ts > J08 production material commands/native engine/strict SQL > native typed partial materials produce a newly stored Economic1 without fabricated ROI
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ❯ |db| test/integration/http/customer-review-production.test.ts (11 tests | 11 skipped) 6218ms
+   ❯ J08 실제 Next entry·production UoW의 빈 customer 입력서 저장 (11)
+     ↓ 네 fixture는 새 ID·필드별 미수집 상태만 저장하고 현재 감사와 재조회가 일치한다
+     ↓ 같은 command는 같은 문서를 반환하고 다른 요청은 409이며 감사가 늘지 않는다
+     ↓ 동시에 온 같은 명령은 문서와 감사 한 건만 남긴다
+     ↓ writer 기본 비활성 상태는 실제 공통 의존성 조립에서 저장을 거부한다
+     ↓ mode·오염 필드·중복 query·키 누락·타 조직·익명은 저장/노출 없이 거부한다
+     ↓ 현재 DB 멤버십 회수 후 과거 actor·동일 command도 조회·재저장을 우회하지 못한다
+     ↓ 감사 실패는 500이며 생성 receipt와 감사가 함께 rollback되고 같은 키 재시도가 성공한다
+     ↓ commit 뒤 권한 회수를 새 snapshot이 막고 receipt는 유지하여 안전한 같은 키 재조회가 가능하다
+     ↓ 등록된 실제 공개 pointer의 합성 unconfirmed·철회·read 회수·만료는 현재 SQL head로 판정한다
+     ↓ SQL은 빈 입력서 위조·수정·삭제·truncate를 거부하고 원문서를 보존한다
+     ↓ 실제 암호화 backup 복원은 이 저장소의 strict reader를 호출해 문서를 대사한다
+stderr | test/integration/http/customer-review-material-production.test.ts > J08 production material commands/native engine/strict SQL > self-consistent full backup still rejects a forged fixed-rights pin through the registered reader
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/http/customer-review-material-production.test.ts (15 tests) 27505ms
+   ✓ J08 production material commands/native engine/strict SQL (15)
+     ✓ actual TC creates a new immutable unknown run with fixed material context 323ms
+     ✓ encrypted full backup restores via strict material and native readers 2836ms
+     ✓ native typed partial materials produce a newly stored Economic1 without fabricated ROI 8196ms
+     ✓ missing or ambiguous native applicability blocks new discovery, while old fixed material survives a later review 1205ms
+     ✓ typed cash proof keeps actual native evidence pins, material replay and saved TC independent of processing rights 3460ms
+     ✓ self-consistent full backup still rejects a forged fixed-rights pin through the registered reader 3309ms
+     ✓ a closed physical PGlite database reopens the exact Economic1 link after process revocation 4010ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 실제 Next entry·production UoW의 빈 customer 입력서 저장
+error: relation "users" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/50]⎯
+
+ FAIL  |db| test/integration/http/customer-review-production.test.ts > J08 실제 Next entry·production UoW의 빈 customer 입력서 저장
+error: relation "public.enterprise_customer_review_creations" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/50]⎯
+
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records-reopen.test.ts [ test/integration/enterprise/lineage-fixed-records-reopen.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/revise-evidence-source' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/enterprise/lineage-fixed-records-reopen.test.ts
+ ❯ test/integration/enterprise/lineage-fixed-records-reopen.test.ts:5:1
+      3| import { expect, it } from 'vitest'
+      4| import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enter…
+      5| import { ReviseEnterpriseEvidence } from '@/application/enterprise/use…
+       | ^
+      6| import { createEnterpriseLineageFixedRecords } from '../../support/ent…
+      7|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/50]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 47 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > read 거부는 신규 TC를 차단하며 과거 조회와 원문·전체 CSV 경계를 따로 적용한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > process 거부는 신규 TC를 차단하며 과거 조회와 원문·전체 CSV 경계를 따로 적용한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > internal_report 거부는 신규 TC를 차단하며 과거 조회와 원문·전체 CSV 경계를 따로 적용한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > internal_report 미확정은 신규 처리·전체 보고를 막고 허용된 과거 조회·제한 CSV는 유지한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 만료·미래 효력은 저장 당시 권리를 바꾸지 않고 새로운 TC·원문 사용을 거부한다: {"validUntil":"2026-10-07T00:00:00.000Z"}
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 만료·미래 효력은 저장 당시 권리를 바꾸지 않고 새로운 TC·원문 사용을 거부한다: {"validFrom":"2026-10-07T01:00:00Z"}
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 동일 멱등 키는 권리 회수 때 캐시 응답을 거부하고 복원 뒤 원래 run·감사·고정 권리를 재사용한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 자체 일관 TC manifest의 missing_rights 위조는 strict 형식 검사 뒤 실제 서버 고정 사슬 대사에서 거부한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 자체 일관 TC manifest의 wrong_rights_hash 위조는 strict 형식 검사 뒤 실제 서버 고정 사슬 대사에서 거부한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 자체 일관 TC manifest의 missing_binding 위조는 strict 형식 검사 뒤 실제 서버 고정 사슬 대사에서 거부한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 실제 저장 사슬에서 capture_rights를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 실제 저장 사슬에서 evidence_capture를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 실제 저장 사슬에서 processing_source를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 실제 저장 사슬에서 processing_kind를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 실제 저장 사슬에서 target_revision를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 실제 저장 사슬에서 target_entity를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 실제 저장 사슬에서 not_applicable를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 실제 저장 사슬에서 source_hash를 바꾼 계산 입력은 서버 TC guard에서 실패하고 저장 행은 불변이다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 근거 binding 누락·중복·미사용 추가는 같은 고정 비용행의 TC 입력으로 채택되지 않는다
+Error: Failed query: insert into tca_ledgers(id,organization_id,data_mode,current_revision_id,generation,created_by,created_at,updated_at) values($1,$2,$3,null,0,$4,$5,$6)
+params: 00000000-0000-4000-8000-000000001004,00000000-0000-4000-8000-000000000201,demo,00000000-0000-4000-8000-000000000101,Wed Oct 07 2026 09:00:00 GMT+0900 (대한민국 표준시),Wed Oct 07 2026 09:00:00 GMT+0900 (대한민국 표준시)
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleCostLedgerRepository.insertLedger src/infrastructure/db/repositories/tca-ledger-store.ts:302:5
+
+ ❯ test/support/enterprise-evidence-coverage.ts:83:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: relation "tca_ledgers" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 110, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '13', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: 'insert into tca_ledgers(id,organization_id,data_mode,current_revision_id,generation,created_by,created_at,updated_at) values($1,$2,$3,null,0,$4,$5,$6)', params: [ '00000000-0000-4000-8000-000000001004', '00000000-0000-4000-8000-000000000201', 'demo', '00000000-0000-4000-8000-000000000101', '2026-10-07T00:00:00.000Z', '2026-10-07T00:00:00.000Z' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/50]⎯
+
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 원천 access_restricted 복원은 같은 고정 binding을 다시 허용하지만 철회는 되돌리지 못한다
+Error: Failed query: 
+      select id, email, deleted_at from users where id = $1 for no key update
+    
+params: 00000000-0000-4000-8000-000000000101
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleEnterpriseCurrentAccessReader.requireWriteAccess src/infrastructure/db/repositories/enterprise-current-access-reader.ts:50:24
+     48|       throw new Error('현재 접근의 행 잠금은 쓰기 트랜잭션에서만 사용할 수 있습니다.')
+     49|     if (request.actor.kind !== 'user') throw new PlatformError('UNAUTH…
+     50|     const userResult = await this.database.execute(sql`
+       |                        ^
+     51|       select id, email, deleted_at from users where id = ${request.act…
+     52|     `)
+ ❯ DrizzleEnterpriseEvidenceAccessReader.requireEvidenceWrite src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts:23:23
+ ❯ src/application/enterprise/use-cases/change-evidence-state.ts:36:23
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: relation "users" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 104, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '42', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: '
+      select id, email, deleted_at from users where id = $1 for no key update
+    ', params: [ '00000000-0000-4000-8000-000000000101' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/50]⎯
+
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 초기 미확정 출처는 권리 검토 없이 available로 바꿀 수 없고 첫 철회는 정상 저장한다
+Error: Failed query: 
+      select id, email, deleted_at from users where id = $1 for no key update
+    
+params: 00000000-0000-4000-8000-000000000101
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleEnterpriseCurrentAccessReader.requireWriteAccess src/infrastructure/db/repositories/enterprise-current-access-reader.ts:50:24
+     48|       throw new Error('현재 접근의 행 잠금은 쓰기 트랜잭션에서만 사용할 수 있습니다.')
+     49|     if (request.actor.kind !== 'user') throw new PlatformError('UNAUTH…
+     50|     const userResult = await this.database.execute(sql`
+       |                        ^
+     51|       select id, email, deleted_at from users where id = ${request.act…
+     52|     `)
+ ❯ DrizzleEnterpriseEvidenceAccessReader.requireEvidenceWrite src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts:23:23
+ ❯ src/application/enterprise/use-cases/revise-evidence.ts:52:23
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: relation "users" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 104, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '42', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: '
+      select id, email, deleted_at from users where id = $1 for no key update
+    ', params: [ '00000000-0000-4000-8000-000000000101' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/50]⎯
+
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > link_only를 측정 사실로 위장하면 이미 시도한 capture·원문 쓰기까지 rollback한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 기록 요청의 source 고정 연결 오류는 기존 capture와 원문을 보존한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 기록 요청의 rights 고정 연결 오류는 기존 capture와 원문을 보존한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 기록 요청의 location 고정 연결 오류는 기존 capture와 원문을 보존한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 캡처의 empty 바이트 위반은 원문 blob과 capture를 남기지 않는다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 캡처의 oversize 바이트 위반은 원문 blob과 capture를 남기지 않는다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 캡처의 link_bytes 바이트 위반은 원문 blob과 capture를 남기지 않는다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 공개 원천 변경에서 anonymous는 현재 인증을 통과하지 못한다
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 공개 원천 변경에서 missing_user는 현재 인증을 통과하지 못한다
+error: relation "enterprise_evidence_capture_revisions" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/50]⎯
+
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 미확정 권리의 수동 link는 unknown 적용만 기록하고 자동 채택을 허용하지 않는다
+Error: Failed query: 
+      select id, email, deleted_at from users where id = $1 for no key update
+    
+params: 00000000-0000-4000-8000-000000000101
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleEnterpriseCurrentAccessReader.requireWriteAccess src/infrastructure/db/repositories/enterprise-current-access-reader.ts:50:24
+     48|       throw new Error('현재 접근의 행 잠금은 쓰기 트랜잭션에서만 사용할 수 있습니다.')
+     49|     if (request.actor.kind !== 'user') throw new PlatformError('UNAUTH…
+     50|     const userResult = await this.database.execute(sql`
+       |                        ^
+     51|       select id, email, deleted_at from users where id = ${request.act…
+     52|     `)
+ ❯ DrizzleEnterpriseEvidenceAccessReader.requireEvidenceWrite src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts:23:23
+ ❯ src/application/enterprise/use-cases/review-source-rights.ts:40:23
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: relation "users" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 104, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '42', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: '
+      select id, email, deleted_at from users where id = $1 for no key update
+    ', params: [ '00000000-0000-4000-8000-000000000101' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/50]⎯
+
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 미등록 고정 ID·다른 target·모드는 저장소에서 null이며 빈 용도 요청도 거부한다
+Error: Failed query: select * from "enterprise_evidence_source_revisions" where id=$1 and scope_key=$2
+params: 00000000-0000-4000-8000-000000007999,org:00000000-0000-4000-8000-000000000201:demo
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleEnterpriseEvidenceRepository.get src/infrastructure/db/repositories/enterprise-evidence-repository.ts:101:20
+     99|     schema: Parser<T>,
+    100|   ): Promise<{ value: T; row: Row } | null> {
+    101|     const result = await this.database.execute(
+       |                    ^
+    102|         sql`select * from ${sql.identifier(table)} where id=${id} and …
+    103|       ),
+ ❯ DrizzleEnterpriseEvidenceRepository.getSourceRevision src/infrastructure/db/repositories/enterprise-evidence-repository.ts:245:20
+ ❯ test/integration/db/enterprise/evidence-rights-coverage.test.ts:406:27
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: relation "enterprise_evidence_source_revisions" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 135, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '15', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: 'select * from "enterprise_evidence_source_revisions" where id=$1 and scope_key=$2', params: [ '00000000-0000-4000-8000-000000007999', 'org:00000000-0000-4000-8000-000000000201:demo' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/50]⎯
+
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 공개 쓰기는 현재 DB price_publisher를 요구하며 stale actor 라벨을 신뢰하지 않는다
+AssertionError: expected Error: Failed query: select id,email,dele… { …(2) } to match object { code: 'FORBIDDEN' }
+(24 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "FORBIDDEN",
++ DrizzleQueryError {
++   "message": "Failed query: select id,email,deleted_at from users where id=$1 for no key update
++ params: 00000000-0000-4000-8000-000000000101",
++   "cause": error {
++     "message": "relation \"users\" does not exist",
++     "length": 104,
++     "name": "error",
++     "severity": "ERROR",
++     "code": "42P01",
++     "detail": undefined,
++     "hint": undefined,
++     "position": "33",
++     "internalPosition": undefined,
++     "internalQuery": undefined,
++     "where": undefined,
++     "schema": undefined,
++     "table": undefined,
++     "column": undefined,
++     "dataType": undefined,
++     "constraint": undefined,
++     "file": "parse_relation.c",
++     "line": "1469",
++     "routine": "parserOpenTable",
++     "query": "select id,email,deleted_at from users where id=$1 for no key update",
++     "params": [
++       "00000000-0000-4000-8000-000000000101",
++     ],
++     "queryOptions": {
++       "parsers": {
++         "1082": [Function 1082],
++         "1114": [Function 1114],
++         "1115": [Function 1115],
++         "1182": [Function 1182],
++         "1184": [Function 1184],
++         "1185": [Function 1185],
++         "1186": [Function 1186],
++         "1187": [Function 1187],
++         "1231": [Function 1231],
++       },
++       "rowMode": "object",
++     },
++   },
++   "query": "select id,email,deleted_at from users where id=$1 for no key update",
++   "params": [
++     "00000000-0000-4000-8000-000000000101",
++   ],
+  }
+
+ ❯ test/integration/db/enterprise/evidence-rights-coverage.test.ts:511:6
+    509|         ),
+    510|       ),
+    511|     ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+       |      ^
+    512|     await f.database.client.query(
+    513|       "insert into platform_roles(user_id,role,source) values($1,'pric…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/50]⎯
+
+ FAIL  |db| test/integration/db/enterprise/evidence-rights-coverage.test.ts > E02 현재 권리와 고정 TC의 실제 디스크 DB 경계 > 공개 원천 변경에서 deleted_user는 현재 인증을 통과하지 못한다
+error: relation "users" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/50]⎯
+
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > STRICT: 고정 근거가 연결된 원장과 TC Result3를 실제 저장하고 source 정정 후에도 복원한다
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > STRICT: 연결된 과거 TC를 복원하면서 withdraw 이후 다른 inputHash의 신규 실행 저장을 거부한다
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > STRICT: 연결된 과거 TC를 복원하면서 read 이후 다른 inputHash의 신규 실행 저장을 거부한다
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > STRICT: 연결된 과거 TC를 복원하면서 process 이후 다른 inputHash의 신규 실행 저장을 거부한다
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > STRICT: 연결된 과거 TC를 복원하면서 expired 이후 다른 inputHash의 신규 실행 저장을 거부한다
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > STRICT: 처리 권리 head 교체는 과거 capture rights를 보존하고 오래된 새 실행만 거부한다
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > STRICT: 해시를 자체 일관되게 다시 만든 원문 지문 위조도 저장된 서버 binding 대사에서 거부한다
+Error: Failed query: select * from "enterprise_applicability_revisions" where id=$1 and scope_key=$2
+params: 00000000-0000-4000-8000-000000004303,org:00000000-0000-4000-8000-000000000201:demo
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleEnterpriseEvidenceRepository.get src/infrastructure/db/repositories/enterprise-evidence-repository.ts:101:20
+     99|     schema: Parser<T>,
+    100|   ): Promise<{ value: T; row: Row } | null> {
+    101|     const result = await this.database.execute(
+       |                    ^
+    102|         sql`select * from ${sql.identifier(table)} where id=${id} and …
+    103|       ),
+ ❯ DrizzleEnterpriseEvidenceRepository.readFixedEvidenceBinding src/infrastructure/db/repositories/enterprise-evidence-repository.ts:962:20
+ ❯ readTcaEvidenceBindings src/application/tca/fixed-evidence.ts:49:10
+ ❯ test/support/enterprise-lineage-fixed-records.ts:82:24
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: relation "enterprise_applicability_revisions" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 133, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '15', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: 'select * from "enterprise_applicability_revisions" where id=$1 and scope_key=$2', params: [ '00000000-0000-4000-8000-000000004303', 'org:00000000-0000-4000-8000-000000000201:demo' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/50]⎯
+
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > CONTROL: 근거 미연결 원장·실제 500만 원 TC 기록과 별도 binding은 양쪽 head 변경 뒤 불변이다
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > CONTROL: 철회는 별도 고정 기록을 바꾸지 않고 원문과 신규 수집을 차단한다
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > CONTROL: 현재 read 권리 회수는 과거 binding의 allowed를 재작성하지 않고 원문을 거부한다
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > CONTROL: process 회수는 허용된 원문 읽기와 새 처리 거부를 구분하고 캡처 쓰기를 원자적으로 되돌린다
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > CONTROL: 권리 유효기간 종료 이후에도 별도 저장 원장·TC·binding은 불변이다
+Error: Failed query: insert into tca_ledgers(id,organization_id,data_mode,current_revision_id,generation,created_by,created_at,updated_at) values($1,$2,$3,null,0,$4,$5,$6)
+params: 00000000-0000-4000-8000-000000001004,00000000-0000-4000-8000-000000000201,demo,00000000-0000-4000-8000-000000000101,Wed Oct 07 2026 09:00:00 GMT+0900 (대한민국 표준시),Wed Oct 07 2026 09:00:00 GMT+0900 (대한민국 표준시)
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleCostLedgerRepository.insertLedger src/infrastructure/db/repositories/tca-ledger-store.ts:302:5
+
+ ❯ test/support/enterprise-lineage-fixed-records.ts:134:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: relation "tca_ledgers" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 110, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '13', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: 'insert into tca_ledgers(id,organization_id,data_mode,current_revision_id,generation,created_by,created_at,updated_at) values($1,$2,$3,null,0,$4,$5,$6)', params: [ '00000000-0000-4000-8000-000000001004', '00000000-0000-4000-8000-000000000201', 'demo', '00000000-0000-4000-8000-000000000101', '2026-10-07T00:00:00.000Z', '2026-10-07T00:00:00.000Z' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/50]⎯
+
+ FAIL  |node| test/integration/enterprise/lineage-fixed-records.test.ts > E02와 실제 원장·TC Result3 고정 기록의 교차검증 > PUBLIC: 내부 source 정정·권리 변경은 실제 고정 공개154행의 선택64·제외90 및 hash를 바꾸지 않는다
+Error: Failed query: 
+      select id, email, deleted_at from users where id = $1 for no key update
+    
+params: 00000000-0000-4000-8000-000000000101
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleEnterpriseCurrentAccessReader.requireWriteAccess src/infrastructure/db/repositories/enterprise-current-access-reader.ts:50:24
+     48|       throw new Error('현재 접근의 행 잠금은 쓰기 트랜잭션에서만 사용할 수 있습니다.')
+     49|     if (request.actor.kind !== 'user') throw new PlatformError('UNAUTH…
+     50|     const userResult = await this.database.execute(sql`
+       |                        ^
+     51|       select id, email, deleted_at from users where id = ${request.act…
+     52|     `)
+ ❯ DrizzleEnterpriseEvidenceAccessReader.requireEvidenceWrite src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts:23:23
+ ❯ src/application/enterprise/use-cases/review-source-rights.ts:40:23
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: relation "users" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 104, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '42', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable', query: '
+      select id, email, deleted_at from users where id = $1 for no key update
+    ', params: [ '00000000-0000-4000-8000-000000000101' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/50]⎯
+
+
+ Test Files  4 failed | 3 passed (7)
+      Tests  47 failed | 67 passed | 11 skipped (125)
+   Start at  08:35:28
+   Duration  148.29s (tests 93%, import 4%, transform 2%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/storage-sql-reopen-dd6ac0d6-7a58-4da1-83ff-a6a8bb6dd482/results.json

@@ -1,3 +1,4 @@
+import { enterpriseTestArtifactDirectory } from '../../../support/enterprise-test-storage'
 import { randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
@@ -38,7 +39,7 @@ describe('정식 읽기 UoW와 실제 Chromium A4 고정 출력', () => {
       engines = await seedReviewFixedEngines(fixture),
       renderer = new ChromiumEnterpriseReviewPdfRenderer(),
       routes = createEnterpriseReviewPdfRoutes({ ...deps, pdfRenderer: renderer })
-    const folder = resolve('.data/reviews-common-pdf', randomUUID())
+    const folder = enterpriseTestArtifactDirectory('enterprise-review-common')
     await mkdir(folder, { recursive: true })
     const records = [
       ['portfolio', fixture.frozen.id, fixture.frozen.document.fingerprint],

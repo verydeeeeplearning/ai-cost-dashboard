@@ -106,7 +106,8 @@ export async function securityProof(id: string, observed: unknown) {
       {
         id,
         productBaseline: '4100210013e64103328e4c6eef8b3bf8d2f8f419',
-        actual: 'typed HTTP factory / real UoW / migrated disk PGlite / fixed bundled public',
+        actual:
+          'typed HTTP factory / real UoW / migrated memory PGlite; durable reopening oracle is separate / fixed bundled public',
         mock: 'synthetic organization, identity, raw text and quantity',
         observed,
       },

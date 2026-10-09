@@ -1,7 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { PGlite } from '@electric-sql/pglite'
+import { createEnterpriseTestPglite } from './enterprise-test-storage'
 import { drizzle } from 'drizzle-orm/pglite'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { evaluateTca } from '@/application/tca/evaluate-tca'
@@ -21,18 +19,20 @@ import { createEnterpriseEvidenceFlow } from './enterprise-evidence-flow'
 import { USER_ID } from './platform-db'
 import { EVIDENCE_TIME, evidenceBytes } from './enterprise-evidence'
 
-/** 기존 실제 저장 fixture를 전용 디스크 DB로 복원한다. 제품 저장 계약을 바꾸지 않는다. */
-export async function createEnterpriseLineageFixedRecords() {
+/** 기존 실제 저장 fixture는 메모리 SQL로 복원하며 재개방 oracle만 한정된 디스크를 사용한다. 제품 저장 계약을 바꾸지 않는다. */
+export async function createEnterpriseLineageFixedRecords(options: { durable?: boolean } = {}) {
   const original = await createEnterpriseEvidenceFlow()
   await original.seed()
   const archive = await original.database.client.dumpDataDir()
   await original.database.close()
-  const dataDir = resolve('.data/evidence-cross', randomUUID())
-  await mkdir(dataDir, { recursive: true })
-  const client = new PGlite(dataDir, { loadDataDir: archive })
+  const storage = options.durable
+    ? await createEnterpriseTestPglite('evidence-cross', { durable: true, loadDataDir: archive })
+    : await createEnterpriseTestPglite('evidence-cross', { loadDataDir: archive })
+  const dataDir = storage.directory
+  const client = storage.client
   await client.waitReady
   const db = drizzle({ client })
-  const database = { client, db, close: () => client.close() }
+  const database = { client, db, close: storage.close }
   const uow = new DrizzleEnterpriseUnitOfWork(db)
   const evidenceUow: EnterpriseEvidenceUnitOfWork = { run: (work) => uow.writeSnapshot(work) }
   const deps = { ...original.deps, uow: evidenceUow }
