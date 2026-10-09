@@ -1,0 +1,308 @@
+
+ RUN  v5.0.2 C:/Users/aquap/AppData/Local/Temp/j01-price
+
+ ❯ test/unit/application/contract-transition-preview.test.ts (4 tests | 3 failed) 36ms
+   ❯ 같은 고정 입력 계약 전환 server preview (4)
+     × asOf와 고정 인식 정책을 네 지표·동일 fingerprint에 적용한다 25ms
+     × 정책 payload/hash 변조와 다른 고정 refs를 거부한다 7ms
+     × 마지막 현재 권한 재확인에서 회수되면 미리보기 금액을 반환하지 않는다 2ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  15:59:10
+   Duration  457ms (transform 68%, import 18%, tests 12%, worker 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/application/contract-transition-preview.test.ts > 같은 고정 입력 계약 전환 server preview > asOf와 고정 인식 정책을 네 지표·동일 fingerprint에 적용한다
+AssertionError: expected 'unknown' to be 'calculated' // Object.is equality
+
+Expected: "calculated"
+Received: "unknown"
+
+ ❯ test/unit/application/contract-transition-preview.test.ts:85:40
+     83|     expect(a.fingerprint).toBe(again.fingerprint)
+     84|     expect(b.fingerprint).not.toBe(a.fingerprint)
+     85|     expect(a.result.periodCost.status).toBe('calculated')
+       |                                        ^
+     86|     expect(b.result.periodCost).toEqual({
+     87|       status: 'calculated',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/unit/application/contract-transition-preview.test.ts > 같은 고정 입력 계약 전환 server preview > 정책 payload/hash 변조와 다른 고정 refs를 거부한다
+AssertionError: promise resolved "{ …(10) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "authorizationCreated": false,
++   "engineVersion": "enterprise-investment-preview-1.0.0",
++   "fingerprint": "daa620ad5eb6d38bb873dedc491c2112561fd125e4ad283ac962c01e231fbade",
++   "format": "ai-cost-dashboard/contract-transition-preview",
++   "inputHash": "c6854e1671184515d71a8579af60a7255ece9af5c204a747aa7e42d1aca545cb",
++   "inputManifest": {
++     "asOf": "2026-01-01T00:00:00Z",
++     "change": [
++       {
++         "confidence": "hypothesis",
++         "payloadHash": "0000000000000000000000000000000000000000000000000000000000000000",
++         "revisionId": "22222222-2222-4222-8222-000000000010",
++         "termination": "non_cancellable",
++       },
++       {
++         "confidence": "hypothesis",
++         "payloadHash": "0000000000000000000000000000000000000000000000000000000000000000",
++         "revisionId": "22222222-2222-4222-8222-000000000011",
++         "termination": "non_cancellable",
++       },
++     ],
++     "currency": "KRW",
++     "keep": [
++       {
++         "confidence": "hypothesis",
++         "payloadHash": "0000000000000000000000000000000000000000000000000000000000000000",
++         "revisionId": "22222222-2222-4222-8222-000000000010",
++         "termination": "non_cancellable",
++       },
++     ],
++     "period": {
++       "end": "2026-03-01T00:00:00Z",
++       "start": "2026-01-01T00:00:00Z",
++       "timeZone": "UTC",
++     },
++     "scope": {
++       "dataMode": "demo",
++       "organizationId": "22222222-2222-4222-8222-000000000001",
++     },
++   },
++   "persisted": false,
++   "result": {
++     "cash": {
++       "keepCash": {
++         "amount": "-3000000",
++         "currency": "KRW",
++       },
++       "keepOutflow": {
++         "amount": "3000000",
++         "currency": "KRW",
++       },
++       "switchCash": {
++         "amount": "-6100000",
++         "currency": "KRW",
++       },
++       "switchOutflow": {
++         "amount": "6100000",
++         "currency": "KRW",
++       },
++     },
++     "changeObligations": {
++       "confirmed": {
++         "amount": "0",
++         "currency": "KRW",
++       },
++       "futureConfirmed": {
++         "amount": "0",
++         "currency": "KRW",
++       },
++       "futureHypothetical": {
++         "amount": "2100000",
++         "currency": "KRW",
++       },
++       "hypothetical": {
++         "amount": "2100000",
++         "currency": "KRW",
++       },
++     },
++     "dataMode": "demo",
++     "incrementalOutflow": {
++       "status": "calculated",
++       "value": {
++         "amount": "3100000",
++         "currency": "KRW",
++       },
++     },
++     "keepObligations": {
++       "confirmed": {
++         "amount": "0",
++         "currency": "KRW",
++       },
++       "futureConfirmed": {
++         "amount": "0",
++         "currency": "KRW",
++       },
++       "futureHypothetical": {
++         "amount": "1000000",
++         "currency": "KRW",
++       },
++       "hypothetical": {
++         "amount": "1000000",
++         "currency": "KRW",
++       },
++     },
++     "missingObligations": [],
++     "organizationId": "22222222-2222-4222-8222-000000000001",
++     "periodCost": {
++       "missingFields": [
++         "recognitionPolicyRevisionId",
++       ],
++       "reasonCode": "RECOGNITION_POLICY_UNCONFIRMED",
++       "status": "unknown",
++     },
++     "syntheticDependency": true,
++   },
++   "resultHash": "cafe549492f7eaa1e52deea660d2ccefb551d9fb73bb2041e43b6fe1bb1b0442",
++   "version": 1,
+  }
+
+ ❯ test/unit/application/contract-transition-preview.test.ts:111:6
+    109|     await expect(
+    110|       f.comparisons.contractTransition(f.context, f.input, { readFixed…
+    111|     ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+       |      ^
+    112|   })
+    113|   it('마지막 현재 권한 재확인에서 회수되면 미리보기 금액을 반환하지 않는다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/unit/application/contract-transition-preview.test.ts > 같은 고정 입력 계약 전환 server preview > 마지막 현재 권한 재확인에서 회수되면 미리보기 금액을 반환하지 않는다
+AssertionError: promise resolved "{ …(10) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "authorizationCreated": false,
++   "engineVersion": "enterprise-investment-preview-1.0.0",
++   "fingerprint": "daa620ad5eb6d38bb873dedc491c2112561fd125e4ad283ac962c01e231fbade",
++   "format": "ai-cost-dashboard/contract-transition-preview",
++   "inputHash": "c6854e1671184515d71a8579af60a7255ece9af5c204a747aa7e42d1aca545cb",
++   "inputManifest": {
++     "asOf": "2026-01-01T00:00:00Z",
++     "change": [
++       {
++         "confidence": "hypothesis",
++         "payloadHash": "0000000000000000000000000000000000000000000000000000000000000000",
++         "revisionId": "22222222-2222-4222-8222-000000000010",
++         "termination": "non_cancellable",
++       },
++       {
++         "confidence": "hypothesis",
++         "payloadHash": "0000000000000000000000000000000000000000000000000000000000000000",
++         "revisionId": "22222222-2222-4222-8222-000000000011",
++         "termination": "non_cancellable",
++       },
++     ],
++     "currency": "KRW",
++     "keep": [
++       {
++         "confidence": "hypothesis",
++         "payloadHash": "0000000000000000000000000000000000000000000000000000000000000000",
++         "revisionId": "22222222-2222-4222-8222-000000000010",
++         "termination": "non_cancellable",
++       },
++     ],
++     "period": {
++       "end": "2026-03-01T00:00:00Z",
++       "start": "2026-01-01T00:00:00Z",
++       "timeZone": "UTC",
++     },
++     "scope": {
++       "dataMode": "demo",
++       "organizationId": "22222222-2222-4222-8222-000000000001",
++     },
++   },
++   "persisted": false,
++   "result": {
++     "cash": {
++       "keepCash": {
++         "amount": "-3000000",
++         "currency": "KRW",
++       },
++       "keepOutflow": {
++         "amount": "3000000",
++         "currency": "KRW",
++       },
++       "switchCash": {
++         "amount": "-6100000",
++         "currency": "KRW",
++       },
++       "switchOutflow": {
++         "amount": "6100000",
++         "currency": "KRW",
++       },
++     },
++     "changeObligations": {
++       "confirmed": {
++         "amount": "0",
++         "currency": "KRW",
++       },
++       "futureConfirmed": {
++         "amount": "0",
++         "currency": "KRW",
++       },
++       "futureHypothetical": {
++         "amount": "2100000",
++         "currency": "KRW",
++       },
++       "hypothetical": {
++         "amount": "2100000",
++         "currency": "KRW",
++       },
++     },
++     "dataMode": "demo",
++     "incrementalOutflow": {
++       "status": "calculated",
++       "value": {
++         "amount": "3100000",
++         "currency": "KRW",
++       },
++     },
++     "keepObligations": {
++       "confirmed": {
++         "amount": "0",
++         "currency": "KRW",
++       },
++       "futureConfirmed": {
++         "amount": "0",
++         "currency": "KRW",
++       },
++       "futureHypothetical": {
++         "amount": "1000000",
++         "currency": "KRW",
++       },
++       "hypothetical": {
++         "amount": "1000000",
++         "currency": "KRW",
++       },
++     },
++     "missingObligations": [],
++     "organizationId": "22222222-2222-4222-8222-000000000001",
++     "periodCost": {
++       "missingFields": [
++         "recognitionPolicyRevisionId",
++       ],
++       "reasonCode": "RECOGNITION_POLICY_UNCONFIRMED",
++       "status": "unknown",
++     },
++     "syntheticDependency": true,
++   },
++   "resultHash": "cafe549492f7eaa1e52deea660d2ccefb551d9fb73bb2041e43b6fe1bb1b0442",
++   "version": 1,
+  }
+
+ ❯ test/unit/application/contract-transition-preview.test.ts:123:6
+    121|     await expect(
+    122|       f.comparisons.contractTransition(f.context, f.input, f.reader),
+    123|     ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+       |      ^
+    124|   })
+    125| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯

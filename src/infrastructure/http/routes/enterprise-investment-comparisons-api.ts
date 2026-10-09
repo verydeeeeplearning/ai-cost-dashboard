@@ -9,6 +9,8 @@ import {
   enterprisePeriodSchema,
   enterpriseDecimalSchema,
 } from '@/infrastructure/persistence/enterprise-context-schema'
+import type { ContractTransitionRecognitionReader } from '@/application/enterprise/ports/contract-transition-recognition-reader'
+import { assertEnterpriseTimestamp } from '@/domain/enterprise/context'
 import type { EnterpriseInvestmentApiDependencies } from './enterprise-investments-api'
 import { defineMutationRoute, type RouteParams } from '../route'
 const ref = z.strictObject({ entityId: enterpriseUuidSchema, revisionId: enterpriseUuidSchema })
@@ -24,7 +26,9 @@ const scope = (params: RouteParams, dataMode: 'demo' | 'customer') => ({
 })
 /** 계산 미리보기는 업무 저장·승인·지급 명령과 분리한다. */
 export function createEnterpriseInvestmentComparisonRoutes(
-  deps: EnterpriseInvestmentApiDependencies,
+  deps: EnterpriseInvestmentApiDependencies & {
+    readonly contractTransitionRecognitionReader?: ContractTransitionRecognitionReader
+  },
 ) {
   const commands = new EnterpriseInvestmentComparisons({
     ...deps,
@@ -96,17 +100,29 @@ export function createEnterpriseInvestmentComparisonRoutes(
         idempotencyExempt: true,
         schema: z.strictObject({
           ...common,
-          asOf: z.string(),
+          asOf: z.string().refine((value) => {
+            try {
+              assertEnterpriseTimestamp(value, 'asOf')
+              return true
+            } catch {
+              return false
+            }
+          }),
           keep: z.array(ref).min(1).max(1000),
           change: z.array(ref).min(1).max(1000),
         }),
         authorizeReplay: async () => {},
         handle: async (context) => ({
           status: 200,
-          body: await commands.contractTransition(context, {
-            ...context.body,
-            scope: scope(context.params, context.body.dataMode),
-          }),
+          body: await commands.contractTransition(
+            context,
+            {
+              ...context.body,
+              scope: scope(context.params, context.body.dataMode),
+            },
+            deps.contractTransitionRecognitionReader ?? null,
+          ),
+          headers: { 'Cache-Control': 'private, no-store' },
         }),
       },
       deps,

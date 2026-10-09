@@ -1,0 +1,129 @@
+{
+  "baseline": "44364cbb7c48c07b1e91b418a6d8244b39eaf6b3",
+  "nodeVersion": "v22.20.0",
+  "dependencyMode": "기존 integration 설치 읽기 전용; 설치/링크/전역 설정 없음",
+  "sourceFiles": [
+    "src/domain/enterprise/contract-transition-timeline.ts",
+    "src/application/enterprise/ports/contract-transition-recognition-reader.ts",
+    "src/application/enterprise/dtos/contract-transition-preview.ts",
+    "src/application/enterprise/use-cases/investment-comparisons.ts",
+    "src/infrastructure/http/routes/enterprise-investment-comparisons-api.ts",
+    "src/app/enterprise/server/server-contract-transition-panel.tsx"
+  ],
+  "testFiles": [
+    "test/support/contract-transition-fixture.ts",
+    "test/unit/domain/contract-transition-timeline.test.ts",
+    "test/unit/application/contract-transition-preview.test.ts",
+    "test/unit/infrastructure/contract-transition-api.test.ts",
+    "test/unit/presentation/server-contract-transition-panel.test.tsx"
+  ],
+  "checks": {
+    "ownUnit": {
+      "status": "PASS",
+      "exitCode": 0,
+      "files": 4,
+      "tests": 29,
+      "bySuite": {
+        "domain": 15,
+        "application": 4,
+        "strictMemoryHttp": 6,
+        "jsdom": 4
+      },
+      "evidence": "unit-green.txt"
+    },
+    "baselineRed": {
+      "status": "EXPECTED_FAIL",
+      "exitCode": 1,
+      "failed": 3,
+      "passed": 1,
+      "evidence": "unit-red-baseline.txt",
+      "restoreEvidence": "red-baseline-command.json"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        ".data/ee-ux08-contract-transition/abf5da65-fe7c-4633-8a32-ad89155939e7/checks.tsconfig.json",
+        "--noEmit"
+      ],
+      "coverage": "전체 src/test/scripts 및 루트 TS, 원 tsconfig의 옵션과 기존 설치 typed 경로 대사"
+    },
+    "scopedLint": {
+      "status": "PASS",
+      "exitCode": 0,
+      "warnings": 0,
+      "command": [
+        "node",
+        "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/eslint/bin/eslint.js",
+        "--config",
+        ".data/ee-ux08-contract-transition/abf5da65-fe7c-4633-8a32-ad89155939e7/checks.eslint.mjs",
+        "--max-warnings",
+        "0",
+        "src/domain/enterprise/contract-transition-timeline.ts",
+        "src/application/enterprise/ports/contract-transition-recognition-reader.ts",
+        "src/application/enterprise/dtos/contract-transition-preview.ts",
+        "src/application/enterprise/use-cases/investment-comparisons.ts",
+        "src/infrastructure/http/routes/enterprise-investment-comparisons-api.ts",
+        "src/app/enterprise/server/server-contract-transition-panel.tsx",
+        "test/support/contract-transition-fixture.ts",
+        "test/unit/domain/contract-transition-timeline.test.ts",
+        "test/unit/application/contract-transition-preview.test.ts",
+        "test/unit/infrastructure/contract-transition-api.test.ts",
+        "test/unit/presentation/server-contract-transition-panel.test.tsx"
+      ],
+      "rules": "원 ESLint Next/React 규칙; 기존 설치만 읽기"
+    },
+    "lintArch": {
+      "status": "PASS",
+      "exitCode": 0,
+      "modules": 1759,
+      "dependencies": 9320,
+      "command": [
+        "node",
+        "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
+        "--config",
+        ".data/ee-ux08-contract-transition/abf5da65-fe7c-4633-8a32-ad89155939e7/checks.arch.cjs",
+        "src"
+      ],
+      "rules": "원 .dependency-cruiser.cjs + typed resolution scratch"
+    },
+    "graftMap": {
+      "status": "PASS",
+      "exitCode": 0,
+      "files": 2730,
+      "symbols": 13758,
+      "edges": 51974,
+      "command": ["node", "scripts/graft.mjs", "map"],
+      "processOnlyNodePath": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules"
+    },
+    "protectedRegions": {
+      "status": "PASS",
+      "evidence": "protected-regions.json"
+    },
+    "formatCheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "scope": "소유11 TS/TSX + 이 보고서의 MD/JSON",
+      "command": "기존 prettier/bin/prettier.cjs --check [소유 TS/TSX와 보고서 MD/JSON]"
+    },
+    "nativeFixedPolicyReader": {
+      "status": "BLOCKED",
+      "reason": "현 DrizzleEnterpriseCommercialContractRepository는 nonnull recognitionPolicyRevisionId를 거부하고 typed policy reader가 없다."
+    },
+    "uiAssembly": {
+      "status": "UNRUN",
+      "reason": "공통 UI 담당이 connection-contract.md 조립 patch를 적용해야 한다."
+    },
+    "databaseBuildBrowser": {
+      "status": "UNRUN",
+      "reason": "사용자의 UI 우선 순서에 따라 DB/build/coverage/실제 브라우저 대기; 이번 leaf에는 DB/SQL 변경 없음."
+    },
+    "actualCustomerAcceptance": {
+      "status": "UNRUN",
+      "reason": "실제 고객 연동은 보류. 모든 양성 값은 명시 합성 고정 fixture."
+    }
+  }
+}

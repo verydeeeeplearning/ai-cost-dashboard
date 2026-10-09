@@ -1,0 +1,15 @@
+criterion,status,actual_or_mock,evidence_or_remaining
+EE-UX-08/fixed-input-asOf,PASS,actual pure calculation + synthetic fixture,domain/server/HTTP의 2개 시점 동일 refs 결과·fingerprint
+EE-UX-08/four-metrics,PASS,actual server usecase + strict memory HTTP,현금2.1M/기간원가3.05M/의무2.1M/중복672h; 단일 packet
+EE-UX-08/paid-due-preservation,PASS,actual pure calculation + synthetic fixture,원 지급일/금액/상태 불변·old due 누락 보존·overdue cash unknown
+EE-UX-08/unknown-policy,PASS,actual server/HTTP with mocked fixed readers,"reader 없음·as_reported 부분 기간·equal_months 중도 월 unknown, 금액0 주입 없음"
+EE-UX-08/policy-rounding,PASS,actual pure calculation + synthetic fixture,calendar_days 31/59와28/59의 누적 차이 합이6.1M
+EE-UX-08/fixed-hash-rights,PASS,actual usecase with mocked readers,고정 정책 hash 위조·현재 권리 회수 실패
+EE-UX-08/strict-request,PASS,actual Request/Response route with mocked fixed reader,"Feb30·caller 기간원가·policy ID 주입 거부, 계산 미실행"
+EE-UX-08/auto-refresh,PASS,jsdom + mocked API,시점 정정 후 기존 네 값 함께 제거/새 응답
+EE-UX-08/repeat-cancel-error,PASS,jsdom + mocked API,반복 클릭1요청·취소 late response 미노출·예약취소·오류 입력보존
+EE-UX-08/native-policy-path,BLOCKED,actual baseline source read only,nonnull policy refs 지원/typed strict policy adapter가 통합 선행
+EE-UX-08/common-ui-assembly,UNRUN,not applied,UI 소유 파일은 미수정; 연결 snippet 전달
+EE-UX-08/browser-journey,UNRUN,no browser,재방문/뒤로가기/모바일/실제 서버 UI 검증 대기
+EE-UX-08/db-build-full-gate,UNRUN,no DB/build/coverage,사용자 UI 우선 순서; SQL 변경 없음
+EE-UX-08/overall-acceptance,PARTIAL,leaf only,로컬 leaf 시험 PASS를 전체 backend 연결·고객 인수로 확대하지 않음

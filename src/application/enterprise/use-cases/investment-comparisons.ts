@@ -11,13 +11,14 @@ import type { EnterpriseRevisionRef } from '@/domain/enterprise/revision'
 import type { DiscountPolicy } from '@/domain/enterprise/discount-factor'
 import { Money } from '@/domain/value-objects/money'
 import { Decimal } from '@/domain/value-objects/decimal'
-import { unknownCost } from '@/domain/value-objects/cost-value'
 import { organizationCostAfterRemoval } from '@/domain/enterprise/resource-pool'
 import {
-  compareContractCashSchedules,
-  remainingContractObligations,
-  type CashEvent,
-} from '@/domain/enterprise/contract-cash-schedule'
+  evaluateContractTransitionTimeline,
+  type FixedTransitionContract,
+} from '@/domain/enterprise/contract-transition-timeline'
+import { enterpriseRevisionHash } from '../revision-hash'
+import { contractTransitionResultDto } from '../dtos/contract-transition-preview'
+import type { ContractTransitionRecognitionReader } from '../ports/contract-transition-recognition-reader'
 import {
   evaluateInvestmentCashFlow,
   type InvestmentCashFlow,
@@ -218,95 +219,98 @@ export class EnterpriseInvestmentComparisons {
       keep: readonly EnterpriseRevisionRef[]
       change: readonly EnterpriseRevisionRef[]
     },
+    recognitionReader: ContractTransitionRecognitionReader | null = null,
   ) {
-    const read = async (refs: readonly EnterpriseRevisionRef[]) => {
-      const ids = new Set<string>(),
-        events: CashEvent[] = [],
-        contracts = []
-      for (const ref of refs) {
-        if (ids.has(ref.revisionId)) throw new PlatformError('VALIDATION_FAILED')
-        ids.add(ref.revisionId)
-        const value = await this.deps.investments.read(
-          context,
-          { scope: input.scope, entityId: ref.entityId, revisionId: ref.revisionId },
-          'contract',
-        )
-        if (!('paymentEvents' in value.revision) || value.revision.currency !== input.currency)
-          throw new PlatformError('VALIDATION_FAILED')
-        contracts.push({
-          revisionId: value.revision.id,
-          payloadHash: value.revision.payloadHash,
-          termination: value.revision.termination,
-          confidence: value.revision.status === 'executed' ? 'confirmed' : 'hypothesis',
-        })
-        for (const event of value.revision.paymentEvents)
-          events.push({ ...event, id: `${ref.revisionId}:${event.id}` })
+    const packets = new Map<string, FixedTransitionContract>()
+    const refs = new Map<string, EnterpriseRevisionRef>()
+    const read = async (values: readonly EnterpriseRevisionRef[]) => {
+      const fixed: FixedTransitionContract[] = []
+      for (const ref of values) {
+        const key = `${ref.entityId.toLowerCase()}:${ref.revisionId.toLowerCase()}`
+        let packet = packets.get(key)
+        if (!packet) {
+          const value = await this.deps.investments.read(
+            context,
+            { scope: input.scope, entityId: ref.entityId, revisionId: ref.revisionId },
+            'contract',
+          )
+          if (!('paymentEvents' in value.revision)) throw new PlatformError('INTEGRITY_VIOLATION')
+          const contract = value.revision
+          const recognition =
+            contract.recognitionPolicyRevisionId !== null && recognitionReader
+              ? await recognitionReader.readFixed(
+                  context,
+                  input.scope,
+                  contract.id,
+                  contract.recognitionPolicyRevisionId,
+                )
+              : null
+          if (
+            recognition &&
+            (await enterpriseRevisionHash(recognition, this.deps.hasher)) !==
+              recognition.payloadHash
+          )
+            throw new PlatformError('INTEGRITY_VIOLATION')
+          packet = { contract, recognition }
+          packets.set(key, packet)
+          refs.set(key, ref)
+        }
+        fixed.push(packet)
       }
-      return { events, contracts }
+      return fixed
     }
     const keep = await read(input.keep),
       change = await read(input.change)
-    // 계약의 미지급 의무는 전환안에서도 보존한다. 현재 계약의 due 사건이 누락된 전환은 절감 계산을 보류한다.
-    const missingObligations = keep.events
-      .filter(
-        (event) =>
-          event.paymentStatus === 'due' && !change.events.some((row) => row.id === event.id),
-      )
-      .map((event) => event.id)
-    const unknownTerms = [...keep.contracts, ...change.contracts].some(
-      (value) => value.termination === 'unknown',
-    )
-    const comparison = compareContractCashSchedules(
-      input.scope,
-      input.period,
-      input.currency,
-      keep.events,
-      change.events,
-    )
-    return this.document(
+    const result = evaluateContractTransitionTimeline({
+      ...input.scope,
+      currency: input.currency,
+      period: input.period,
+      asOf: input.asOf,
+      keep,
+      change,
+    })
+    const manifest = (values: readonly FixedTransitionContract[]) =>
+      values.map(({ contract, recognition }) => ({
+        entityId: contract.entityId,
+        revisionId: contract.id,
+        payloadHash: contract.payloadHash,
+        recognitionPolicyRevisionId: contract.recognitionPolicyRevisionId,
+        recognitionHash: recognition?.payloadHash ?? null,
+      }))
+    const document = await this.document(
       'contract-transition-preview',
-      { ...input, keep: keep.contracts, change: change.contracts },
       {
-        ...input.scope,
-        syntheticDependency: [...keep.contracts, ...change.contracts].some(
-          (value) => value.confidence === 'hypothesis',
-        ),
-        cash: {
-          keepCash: comparison.keepCash,
-          keepOutflow: comparison.keepOutflow,
-          switchCash:
-            unknownTerms || missingObligations.length
-              ? unknownCost('TRANSITION_SCOPE_UNCONFIRMED', ['change'], comparison.switchCash)
-              : comparison.switchCash,
-          switchOutflow:
-            unknownTerms || missingObligations.length
-              ? unknownCost('TRANSITION_SCOPE_UNCONFIRMED', ['change'], comparison.switchOutflow)
-              : comparison.switchOutflow,
-        },
-        incrementalOutflow:
-          unknownTerms || missingObligations.length
-            ? unknownCost(
-                unknownTerms ? 'TERMINATION_TERMS_UNCONFIRMED' : 'REMAINING_OBLIGATIONS_OMITTED',
-                ['change'],
-                comparison.incrementalOutflow,
-              )
-            : { status: 'calculated', value: comparison.incrementalOutflow },
-        periodCost: unknownCost('RECOGNITION_POLICY_UNCONFIRMED', ['recognitionPolicyRevisionId']),
-        keepObligations: remainingContractObligations(
-          input.scope,
-          input.currency,
-          keep.events,
-          input.asOf,
-        ),
-        changeObligations: remainingContractObligations(
-          input.scope,
-          input.currency,
-          change.events,
-          input.asOf,
-        ),
-        missingObligations,
+        ...input,
+        transitionPolicyVersion: result.policyVersion,
+        keep: manifest(keep),
+        change: manifest(change),
       },
+      result,
     )
+    // 서로 다른 고정 참조 조회 중 권리가 회수되면 민감 결과를 반환하지 않는다.
+    for (const [key, ref] of refs) {
+      await this.deps.investments.read(
+        context,
+        { scope: input.scope, entityId: ref.entityId, revisionId: ref.revisionId },
+        'contract',
+      )
+      const packet = packets.get(key)!
+      if (recognitionReader && packet.recognition) {
+        const current = await recognitionReader.readFixed(
+          context,
+          input.scope,
+          packet.contract.id,
+          packet.recognition.id,
+        )
+        if (
+          !current ||
+          current.payloadHash !== packet.recognition.payloadHash ||
+          (await enterpriseRevisionHash(current, this.deps.hasher)) !== current.payloadHash
+        )
+          throw new PlatformError('INTEGRITY_VIOLATION')
+      }
+    }
+    return { ...document, result: contractTransitionResultDto(result) }
   }
   private async source(
     tx: EnterpriseReadPorts,
