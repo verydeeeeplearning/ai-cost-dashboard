@@ -460,3 +460,8 @@ cf94f203 workers2 전체 실행은 C:0GiB로 로그 기록이 실패해 exit1이
 ### 2026-10-09 반복 DB 생성 제한과 기존 증거 보존
 
 반복 enterprise fixture를 실제 migrated memory PGlite로 전환하고, 실제 close/reopen 및 외부 UI 재개방만 새 실행 UUID의 disk 경로를 사용한다. 생성 전16GiB 여유/공유wx예약8개/종료시512MiB검사 및 원자manifest·사건 metadata를 추가했다. 자동 삭제는 없고 기존DB·native·output은 보존한다. 고정 findings/PDF/TCP 증거도 새 실행 경로로 분리했다. 저장 상한3PASS, 최초 SQL7파일67PASS/47FAIL/11pending과 fixture 생성자/import 수리 후4파일60PASS를 원본으로 보존한다. 중복 제외 고유SQL126개 및 실제3disk close/reopen이 통과했고 합계 논리206348408bytes다. scopedlint0warnings/format/typecheck/diffcheck 및 arch1713/8928 PASS. 전체coverage/build와 원본55/180 완료로 확대하지 않는다. 세부 계약·원본 로그/metadata/sourceSHA는 full-regression/test-storage-mitigation/에 있다. 부모 삭제 조정9대상 절대경로가 아직 없으므로 추가disk/빌드는 보류하고 J07/J08 source 통합과 비DB 검증을 이어간다.
+
+
+### 2026-10-09 J07·J08 전달 leaf 수신
+
+bdab44b1→092990fe,6d1d92c3→3d27366f,24273521→d7444068,62b47a17→0a9147f5로 지정4leaf를 통합했다. receiving-only39f2a001/71b15df0는 제외했다. 각 원본/수신 커밋271fileblob와 보고manifest248/native222 SHA256·길이 불일치0이다. 수신HEAD typecheck/arch1717·8975/static 및 source ESLint0warning/Prettier PASS, fetch mock 계약2파일4PASS다. 원본worker의 ChromiumJ07=3/J08=6 및 owning125/127는 checkpoint증거로 보존하고 최신HEAD 실제브라우저 재실행으로 전용하지 않는다. J07전체FAIL·J08/C10전체UNRUN 및 J08buildUNRUN 유지, 원본180의 역사적96/0/84를 최신전체판정으로 승격하지 않는다. j07-j08-receiving/README.md와 bytes-verification.json에 기록한다. 추가UI59bb41aa는 전용branch에서 확인했으나 아직인계되지않아수신하지않았다. 기존3closedDB존재를확인했고 새disk/Next/build/coverage는 시작하지않았다. 부모정리9절대경로·UI빌드조율과 청구반사실/downstream계보·정상publicpointer/contract/revenue/Economic복합경로 검증이 남아 있다.
