@@ -1,4 +1,5 @@
 'use client'
+import { ServerTcaLineageMount } from './server-tca-lineage-mount'
 import { ServerPublicApiCandidatesPanel } from './server-public-api-candidates-panel'
 import { useMemo, useState } from 'react'
 import { useWorkspaceShellContext } from './server-workspace-shell-context'
@@ -34,14 +35,15 @@ import {
 } from './server-workspace-session'
 const ledgers = new EnterpriseTcaLedgerApiClient(serverWorkspaceApi),
   files = new EnterprisePostFileClient({ getToken: localSyntheticToken }),
-  tca = new EnterpriseTcaApiClient(serverWorkspaceApi, (path, body, signal) =>
+  download = (path: string, body: unknown, signal?: AbortSignal) =>
     files.download(path, body, signal),
-  )
+  tca = new EnterpriseTcaApiClient(serverWorkspaceApi, download)
 export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorkspaceBootstrap }) {
   const scope = b.scenario.tca,
     [ledger, setLedger] = useState<TcaServerLedger | null>(null),
     [draft, setDraft] = useState<TcaServerLedgerDraft>(b.ledgerDraft),
     [view, setView] = useState<TcaEvaluationView | null>(null),
+    [lineageRunId, setLineageRunId] = useState<string>(),
     [fixedLedger, setFixedLedger] = useState<TcaServerLedger | null>(null),
     [detailReadFailed, setDetailReadFailed] = useState(false),
     [preview, setPreview] = useState<ResultDocument3 | null>(null),
@@ -91,6 +93,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
       const v = await tca.read(scope, runId, signal)
       signal.throwIfAborted()
       setView(v)
+      setLineageRunId(v.runId)
       await readFixedDetails(v, id, signal)
     }
   }
@@ -258,6 +261,23 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
         preview={preview}
         file={file}
         busy={command.busy}
+        fixedResult={
+          <ServerTcaLineageMount
+            scope={scope}
+            initialRunId={lineageRunId}
+            api={serverWorkspaceApi}
+            download={download}
+            parentBusy={command.busy}
+            onProjection={(next) => {
+              setView(next)
+              setFixedLedger(null)
+              setPreview(null)
+              setFile(null)
+              setDetailReadFailed(false)
+              if (next) rememberServerRef('tcaRun', next.runId)
+            }}
+          />
+        }
         exportBlockedReason={
           view?.document &&
           ledger &&
@@ -290,6 +310,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
               await readFixedDetails(v, ledger?.ledgerId ?? serverRef('editableLedger'), signal)
               rememberServerRef('tcaRun', saved.id)
               setView(v)
+              setLineageRunId(v.runId)
               setPreview(null)
               setFile(null)
             }),
@@ -300,6 +321,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
               const v = await tca.read(scope, id, signal)
               signal.throwIfAborted()
               setView(v)
+              setLineageRunId(v.runId)
               await readFixedDetails(v, ledger?.ledgerId ?? serverRef('editableLedger'), signal)
               rememberServerRef('tcaRun', v.runId)
             }),

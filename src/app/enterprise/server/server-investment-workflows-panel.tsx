@@ -1,12 +1,12 @@
 'use client'
 import { ServerBaselineMappingEditor } from './server-baseline-mapping-editor'
+import { ServerContractTransitionPanel } from './server-contract-transition-panel'
 import { ServerSharedResourceLedgerPanel } from './server-shared-resource-ledger-panel'
 import { useState, useRef } from 'react'
 import {
   EnterpriseInvestmentWorkflowsApiClient,
   type InvestmentAllocation,
   type InvestmentComparison,
-  type InvestmentContractTransition,
   type InvestmentDependencyPreview,
   type InvestmentAuthorization,
   type InvestmentBudget,
@@ -62,7 +62,6 @@ export function ServerInvestmentWorkflowsPanel({
   const [allocation, setAllocation] = useState<InvestmentAllocation | null>(null),
     [beforeAllocation, setBeforeAllocation] = useState(''),
     [resourceResult, setResourceResult] = useState<InvestmentComparison | null>(null),
-    [contractResult, setContractResult] = useState<InvestmentContractTransition | null>(null),
     [dependency, setDependency] = useState<InvestmentDependencyPreview | null>(null),
     [authorization, setAuthorization] = useState<InvestmentAuthorization | null>(null),
     [budget, setBudget] = useState<InvestmentBudget | null>(null),
@@ -75,14 +74,6 @@ export function ServerInvestmentWorkflowsPanel({
     [sourceChoices, setSourceChoices] = useState<
       Record<string, { kind: 'direct' | 'shared'; removed: boolean; removable: boolean | null }>
     >({})
-  const [keepId, setKeepId] = useState(view.identity.id),
-    [keepRevision, setKeepRevision] = useState(revision.id),
-    [changeId, setChangeId] = useState(view.identity.id),
-    [changeRevision, setChangeRevision] = useState(revision.id),
-    [retainKeep, setRetainKeep] = useState(false),
-    [switchDate, setSwitchDate] = useState(
-      'effectivePeriod' in revision ? revision.effectivePeriod.start : '',
-    )
   const [approvalLimit, setApprovalLimit] = useState(''),
     [approvalReason, setApprovalReason] = useState(''),
     [approvalConditions, setApprovalConditions] = useState(''),
@@ -100,7 +91,6 @@ export function ServerInvestmentWorkflowsPanel({
     setAllocation(null)
     setServices([])
     setResourceResult(null)
-    setContractResult(null)
     setDependency(null)
     setAuthorization(null)
     setPreviousAuthorization('')
@@ -465,88 +455,13 @@ export function ServerInvestmentWorkflowsPanel({
           </>
         </>
       )}
-      {kind === 'contract' && 'effectivePeriod' in revision && (
-        <>
-          <label className={styles.form}>
-            전환 시점 (ISO)
-            <input
-              value={switchDate}
-              onChange={(event) => {
-                setSwitchDate(event.target.value)
-                setContractResult(null)
-              }}
-            />
-          </label>
-          <label className={styles.form}>
-            유지 계약 ID
-            <input value={keepId} onChange={(event) => setKeepId(event.target.value)} />
-          </label>
-          <label className={styles.form}>
-            유지 계약 고정 개정
-            <input value={keepRevision} onChange={(event) => setKeepRevision(event.target.value)} />
-          </label>
-          <label className={styles.form}>
-            전환 계약 ID
-            <input value={changeId} onChange={(event) => setChangeId(event.target.value)} />
-          </label>
-          <label className={styles.form}>
-            전환 계약 고정 개정
-            <input
-              value={changeRevision}
-              onChange={(event) => setChangeRevision(event.target.value)}
-            />
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={retainKeep}
-              onChange={(event) => {
-                setRetainKeep(event.target.checked)
-                setContractResult(null)
-              }}
-            />
-            해지불가 기존 잔여 계약을 전환 조건에도 유지
-          </label>
-          <ScreenAction
-            onClick={() => {
-              setChangeId(view.identity.id)
-              setChangeRevision(revision.id)
-              setContractResult(null)
-            }}
-          >
-            현재 고정 개정을 전환 조건으로 사용
-          </ScreenAction>
-          <ScreenAction
-            unavailable={blocked || !switchDate || (retainKeep && keepId === changeId)}
-            onClick={() =>
-              void command.run(async (signal) => {
-                const p = await api.contractTransition(
-                  scope,
-                  {
-                    currency: revision.currency,
-                    period: revision.effectivePeriod,
-                    asOf: switchDate,
-                    keep: [{ entityId: keepId, revisionId: keepRevision }],
-                    change: [
-                      ...(retainKeep ? [{ entityId: keepId, revisionId: keepRevision }] : []),
-                      { entityId: changeId, revisionId: changeRevision },
-                    ],
-                  },
-                  signal,
-                )
-                signal.throwIfAborted()
-                setContractResult(p)
-              })
-            }
-          >
-            계약 유지·전환 잔여 의무 미리보기
-          </ScreenAction>
-          <p>
-            전환 시점 뒤 잔여 지급·누락 의무·중복 지급을 고정 계약에서 계산합니다. 기간 비용 인식
-            정책 미확인은 그대로 남깁니다.
-          </p>
-          {contractResult && <InvestmentComparisonResult document={contractResult} />}
-        </>
+      {kind === 'contract' && 'paymentEvents' in revision && (
+        <ServerContractTransitionPanel
+          key={`${scope.organizationId}:${scope.dataMode}:${revision.id}`}
+          scope={scope}
+          contract={revision}
+          parentBusy={parentBusy || command.busy}
+        />
       )}
       {kind === 'portfolio' && 'choices' in revision && (
         <>

@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import type { TcaLedgerDetailDto } from '@/application/enterprise/dtos/ui-editing'
 import type { MeasurementPreviewFields } from '@/application/enterprise/use-cases/observations'
 import {
@@ -31,8 +31,10 @@ export function ServerTcaPanel({
   ledger,
   fixedLedger,
   exportBlockedReason,
+  fixedResult,
 }: {
   readonly exportBlockedReason?: string
+  readonly fixedResult?: ReactNode
   readonly ledger?: TcaLedgerDetailDto | null
   readonly fixedLedger?: TcaLedgerDetailDto | null
   readonly initial: ScenarioInput7
@@ -195,83 +197,90 @@ export function ServerTcaPanel({
           고정 저장 확인
         </ScreenAction>
       </ScreenDialog>
-      <label className={styles.form}>
-        저장 TC 실행 ID
-        <input value={runId} onChange={(e) => setRunId(e.target.value)} />
-      </label>
-      <ScreenAction
-        unavailable={busy || !runId}
-        onClick={() => void actions.read(runId).catch(() => {})}
-      >
-        서버 TC 실행 조회
-      </ScreenAction>
-      {view && (
-        <section aria-label="서버 고정 TC 결과">
-          <p>
-            서버 실행 {view.runId} · Input7 / Result3 · 고정 지문{' '}
-            <span data-testid="tca-fingerprint">{view.fingerprint}</span>
-          </p>
-          {view.access === 'restricted' || view.document === null ? (
-            <ScreenNotice warning title="현재 접근 제한">
-              금액·원문·근거는 반환되지 않았습니다. {view.restrictionCodes.join(', ')}
-            </ScreenNotice>
-          ) : (
-            <>
+      {fixedResult === undefined ? (
+        <>
+          <label className={styles.form}>
+            저장 TC 실행 ID
+            <input value={runId} onChange={(e) => setRunId(e.target.value)} />
+          </label>
+          <ScreenAction
+            unavailable={busy || !runId}
+            onClick={() => void actions.read(runId).catch(() => {})}
+          >
+            서버 TC 실행 조회
+          </ScreenAction>
+          {view && (
+            <section aria-label="서버 고정 TC 결과">
               <p>
-                엔진 아티팩트{' '}
-                <span data-testid="engine-artifact-hash">
-                  {view.document.inputManifest?.engineArtifactHash ?? '과거 고정 결과 · 기록 없음'}
-                </span>
+                서버 실행 {view.runId} · Input7 / Result3 · 고정 지문{' '}
+                <span data-testid="tca-fingerprint">{view.fingerprint}</span>
               </p>
-              <p>
-                검토 {view.document.scenario.workloadSetId} · 총비용{' '}
-                {cost(view.document.result.total)}
-              </p>
-              <TcaResultDetail document={view.document} ledger={fixedLedger} />
-              {view.sourceWarnings.map((w) => (
-                <ScreenNotice key={w.sourceRevisionId} warning title={`원천 상태 ${w.state}`}>
-                  고정 근거 {w.sourceRevisionId}. 과거 결과의 현재 read 권한을 확인했습니다.
+              {view.access === 'restricted' || view.document === null ? (
+                <ScreenNotice warning title="현재 접근 제한">
+                  금액·원문·근거는 반환되지 않았습니다. {view.restrictionCodes.join(', ')}
                 </ScreenNotice>
-              ))}
-            </>
+              ) : (
+                <>
+                  <p>
+                    엔진 아티팩트{' '}
+                    <span data-testid="engine-artifact-hash">
+                      {view.document.inputManifest?.engineArtifactHash ??
+                        '과거 고정 결과 · 기록 없음'}
+                    </span>
+                  </p>
+                  <p>
+                    검토 {view.document.scenario.workloadSetId} · 총비용{' '}
+                    {cost(view.document.result.total)}
+                  </p>
+                  <TcaResultDetail document={view.document} ledger={fixedLedger} />
+                  {view.sourceWarnings.map((w) => (
+                    <ScreenNotice key={w.sourceRevisionId} warning title={`원천 상태 ${w.state}`}>
+                      고정 근거 {w.sourceRevisionId}. 과거 결과의 현재 read 권한을 확인했습니다.
+                    </ScreenNotice>
+                  ))}
+                </>
+              )}
+              <div className={styles.actions}>
+                <ScreenAction
+                  unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+                  unavailable={busy || !!exportBlockedReason || view.access !== 'available'}
+                  onClick={() => void actions.exportCsv('full').catch(() => {})}
+                >
+                  서버 전체 CSV 받기
+                </ScreenAction>
+                <ScreenAction
+                  unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+                  unavailable={busy || !!exportBlockedReason}
+                  onClick={() => void actions.exportCsv('restricted').catch(() => {})}
+                >
+                  서버 제한 메타 CSV 받기
+                </ScreenAction>
+                <ScreenAction
+                  unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+                  unavailable={busy}
+                  onClick={() => void actions.read(view.runId).catch(() => {})}
+                >
+                  현재 권한으로 TC 다시 조회
+                </ScreenAction>
+              </div>
+            </section>
           )}
-          <div className={styles.actions}>
-            <ScreenAction
-              unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
-              unavailable={busy || !!exportBlockedReason || view.access !== 'available'}
-              onClick={() => void actions.exportCsv('full').catch(() => {})}
-            >
-              서버 전체 CSV 받기
-            </ScreenAction>
-            <ScreenAction
-              unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
-              unavailable={busy || !!exportBlockedReason}
-              onClick={() => void actions.exportCsv('restricted').catch(() => {})}
-            >
-              서버 제한 메타 CSV 받기
-            </ScreenAction>
-            <ScreenAction
-              unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
-              unavailable={busy}
-              onClick={() => void actions.read(view.runId).catch(() => {})}
-            >
-              현재 권한으로 TC 다시 조회
-            </ScreenAction>
-          </div>
-        </section>
-      )}
-      {exportBlockedReason && <p role="status">{exportBlockedReason}</p>}
-      {file && (
-        <section aria-label="서버 CSV 확인">
-          <p>{file.fileName} · 서버가 현재 read·보고 이용 권리를 다시 확인한 파일</p>
-          <textarea
-            aria-label="서버 CSV 본문"
-            readOnly
-            value={file.content}
-            rows={8}
-            className={styles.form}
-          />
-        </section>
+          {exportBlockedReason && <p role="status">{exportBlockedReason}</p>}
+          {file && (
+            <section aria-label="서버 CSV 확인">
+              <p>{file.fileName} · 서버가 현재 read·보고 이용 권리를 다시 확인한 파일</p>
+              <textarea
+                aria-label="서버 CSV 본문"
+                readOnly
+                value={file.content}
+                rows={8}
+                className={styles.form}
+              />
+            </section>
+          )}
+        </>
+      ) : (
+        fixedResult
       )}
     </ScreenPanel>
   )
