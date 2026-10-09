@@ -1,3 +1,4 @@
+import { DrizzleContractRecognitionPolicyRepository } from './repositories/contract-recognition-policy-repository'
 import { DrizzleLegacyPlanReplayReader } from './repositories/legacy-plan-replay-reader'
 import { DrizzleLegacyPlanProjectionRepository } from './repositories/legacy-plan-projection-repository'
 import 'server-only'
@@ -46,7 +47,9 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const commercialContracts = new DrizzleEnterpriseCommercialContractRepository(db, false, evidence)
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db, false, evidence)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
+  const recognition = new DrizzleContractRecognitionPolicyRepository(db)
   return {
+    contractRecognitionPolicies: { getRevision: recognition.getRevision.bind(recognition) },
     supportCharges: {
       getPolicy: supportCharges.getPolicy.bind(supportCharges),
       getPolicyRevision: supportCharges.getPolicyRevision.bind(supportCharges),
@@ -166,6 +169,7 @@ export function createEnterpriseTransactionalPorts(
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
   const supportCharges = new DrizzleSupportChargeRepository(db, true)
   return {
+    contractRecognitionPolicies: new DrizzleContractRecognitionPolicyRepository(db, true),
     supportCharges,
     legacyPlanReplay: new DrizzleLegacyPlanReplayReader(db),
     legacyPlanProjections: new DrizzleLegacyPlanProjectionRepository(db, true),

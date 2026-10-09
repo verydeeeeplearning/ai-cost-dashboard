@@ -64,6 +64,8 @@ import { createEnterpriseInvestmentRoutes } from './enterprise-investments-api'
 import { createEnterpriseInvestmentStateRoutes } from './enterprise-investment-state-api'
 import { createEnterpriseInvestmentPlanRoutes } from './enterprise-investment-plans-api'
 import { createEnterpriseInvestmentComparisonRoutes } from './enterprise-investment-comparisons-api'
+import { createContractRecognitionPolicyRoutes } from './enterprise-contract-recognition-api'
+import { ContractRecognitionPolicies } from '@/application/enterprise/use-cases/contract-recognition-policies'
 import { DrizzleEnterpriseObservationUnitOfWork } from '@/infrastructure/db/enterprise-observation-unit-of-work'
 import { EnterpriseMeasurementParser } from '@/infrastructure/enterprise/measurement-parser'
 import { EnterpriseRevenueParser } from '@/infrastructure/enterprise/revenue-parser'
@@ -245,9 +247,25 @@ export function enterpriseInvestmentComparisonRoute(
   id: keyof ReturnType<typeof createEnterpriseInvestmentComparisonRoutes>,
 ): NextRouteHandler {
   return (request, context) => {
-    investmentComparisonRoutes ??=
-      createEnterpriseInvestmentComparisonRoutes(enterpriseDependencies())
+    if (!investmentComparisonRoutes) {
+      const deps = enterpriseDependencies()
+      investmentComparisonRoutes = createEnterpriseInvestmentComparisonRoutes({
+        ...deps,
+        contractTransitionRecognitionReader: new ContractRecognitionPolicies(deps),
+      })
+    }
     return investmentComparisonRoutes[id](request, context)
+  }
+}
+
+let contractRecognitionRoutes: ReturnType<typeof createContractRecognitionPolicyRoutes> | null =
+  null
+export function enterpriseContractRecognitionRoute(
+  id: keyof ReturnType<typeof createContractRecognitionPolicyRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    contractRecognitionRoutes ??= createContractRecognitionPolicyRoutes(enterpriseDependencies())
+    return contractRecognitionRoutes[id](request, context)
   }
 }
 

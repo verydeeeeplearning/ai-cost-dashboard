@@ -1,0 +1,49 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/contract-recognition-policies.test.ts (7 tests | 1 failed | 6 skipped) 5767ms
+   ❯ 고정 계약 인식 정책 실제 저장·조회 (7)
+     × 정책·계약·감사를 같은 transaction에 저장하고 지급 사실 및 과거 개정을 보존한다 114ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/contract-recognition-policies.test.ts > 고정 계약 인식 정책 실제 저장·조회 > 정책·계약·감사를 같은 transaction에 저장하고 지급 사실 및 과거 개정을 보존한다
+Error: Failed query: insert into enterprise_contract_recognition_policy_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_at,created_by,contract_entity_id,contract_revision_id) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13)
+params: 20887b4d-c510-44e3-a127-770bfa818078,00000000-0000-4000-8000-000000000201,demo,bd77e2b2-0da4-4e26-9a6e-425e289599be,1,,1,b2d6786fdec54330ea05d9917c1cef970e6049d634237e66eddf5a771565e47d,{"organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","id":"20887b4d-c510-44e3-a127-770bfa818078","entityId":"bd77e2b2-0da4-4e26-9a6e-425e289599be","revisionNo":1,"parentRevisionId":null,"schemaVersion":1,"payloadHash":"b2d6786fdec54330ea05d9917c1cef970e6049d634237e66eddf5a771565e47d","createdAt":"2025-12-02T00:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","contractRevision":{"entityId":"775a4633-f97d-4021-bb3f-747a2de85f06","revisionId":"5f49cd37-cc22-4e1c-8efc-0002efb016f0"},"provenance":{"sourceKind":"user_assumption","syntheticDependency":true},"method":"equal_months","lines":[{"cashEventId":"old-paid","servicePeriod":{"start":"2026-01-01T00:00:00Z","end":"2026-03-01T00:00:00Z","timeZone":"UTC"},"inclusion":"included","exclusionReason":null},{"cashEventId":"old-due","servicePeriod":{"start":"2026-01-01T00:00:00Z","end":"2026-03-01T00:00:00Z","timeZone":"UTC"},"inclusion":"included","exclusionReason":null}]},2025-12-02T00:00:00.000Z,00000000-0000-4000-8000-000000000101,775a4633-f97d-4021-bb3f-747a2de85f06,5f49cd37-cc22-4e1c-8efc-0002efb016f0
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleContractRecognitionPolicyRepository.insert src/infrastructure/db/repositories/contract-recognition-policy-repository.ts:32:5
+
+ ❯ work src/application/enterprise/use-cases/contract-recognition-policies.ts:82:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: invalid input syntax for type json
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 1845, severity: 'ERROR', code: '22P02', detail: 'Token "contractRevision" is invalid.', hint: undefined, position: undefined, internalPosition: '1002', internalQuery: 'NOT(p ?& keys) OR p-keys<>'{}'::jsonb OR
+  (NEW.id,NEW.organization_id,NEW.data_mode,NEW.entity_id,NEW.revision_no,NEW.parent_revision_id,NEW.schema_version,NEW.payload_hash,NEW.created_at,NEW.created_by,NEW.contract_entity_id,NEW.contract_revision_id)
+  IS DISTINCT FROM ((p->>'id')::uuid,(p->>'organizationId')::uuid,p->>'dataMode',(p->>'entityId')::uuid,(p->>'revisionNo')::integer,(p->>'parentRevisionId')::uuid,(p->>'schemaVersion')::integer,p->>'payloadHash',(p->>'createdAt')::timestamptz,(p->>'createdBy')::uuid,(p->'contractRevision'->>'entityId')::uuid,(p->'contractRevision'->>'revisionId')::uuid) OR
+  NEW.payload_hash IS DISTINCT FROM encode(sha256(convert_to(catalog_canonical_json(p-'payloadHash'),'UTF8')),'hex') OR
+  jsonb_typeof(p->'method') IS DISTINCT FROM 'string' OR p->>'method' NOT IN ('as_reported','calendar_days','equal_months') OR
+  jsonb_typeof(p->'contractRevision') IS DISTINCT FROM 'object' OR NOT(p->'contractRevision' ?& ARRAY['entityId','revisionId']) OR
+  p->'contractRevision'-ARRAY['entityId','revisionId']<>'{}'::jsonb OR
+  jsonb_typeof(p->'provenance') IS DISTINCT FROM 'object' OR NOT(p->'provenance' ?& ARRAY['sourceKind','syntheticDependency']) OR p->'provenance'-ARRAY['sourceKind','syntheticDependency']<>'{}'::jsonb OR jsonb_typeof(p->'provenance'->'sourceKind') IS DISTINCT FROM 'string' OR p->'provenance'->>'sourceKind' NOT IN ('synthetic_fixture','user_assumption') OR p->'provenance'->'syntheticDependency' IS DISTINCT FROM 'true'::jsonb OR
+  jsonb_typeof(p->'lines') IS DISTINCT FROM 'array' OR jsonb_array_length(p->'lines')>10000', where: 'JSON data, line 1: contractRevision
+PL/pgSQL function validate_contract_recognition_payload() line 5 at IF', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'jsonfuncs.c', routine: 'json_errsave_error', query: 'insert into enterprise_contract_recognition_policy_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_at,created_by,contract_entity_id,contract_revision_id) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13)', params: [ '20887b4d-c510-44e3-a127-770bfa818078', '00000000-0000-4000-8000-000000000201', 'demo', 'bd77e2b2-0da4-4e26-9a6e-425e289599be', 1, null, 1, 'b2d6786fdec54330ea05d9917c1cef970e6049d634237e66eddf5a771565e47d', '{"organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","id":"20887b4d-c510-44e3-a127-770bfa818078","entityId":"bd77e2b2-0da4-4e26-9a6e-425e289599be","revisionNo":1,"parentRevisionId":null,"schemaVersion":1,"payloadHash":"b2d6786fdec54330ea05d9917c1cef970e6049d634237e66eddf5a771565e47d","createdAt":"2025-12-02T00:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","contractRevision":{"entityId":"775a4633-f97d-4021-bb3f-747a2de85f06","revisionId":"5f49cd37-cc22-4e1c-8efc-0002efb016f0"},"provenance":{"sourceKind":"user_assumption","syntheticDependency":true},"method":"equal_months","lines":[{"cashEventId":"old-paid","servicePeriod":{"start":"2026-01-01T00:00:00Z","end":"2026-03-01T00:00:00Z","timeZone":"UTC"},"inclusion":"included","exclusionReason":null},{"cashEventId":"old-due","servicePeriod":{"start":"2026-01-01T00:00:00Z","end":"2026-03-01T00:00:00Z","timeZone":"UTC"},"inclusion":"included","exclusionReason":null}]}', '2025-12-02T00:00:00.000Z', '00000000-0000-4000-8000-000000000101', '775a4633-f97d-4021-bb3f-747a2de85f06', '5f49cd37-cc22-4e1c-8efc-0002efb016f0' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  16:52:13
+   Duration  15.54s (transform 46%, tests 38%, import 16%)
+

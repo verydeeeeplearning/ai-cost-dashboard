@@ -1,0 +1,84 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/contract-recognition-policies.test.ts (7 tests | 5 failed) 10053ms
+   ❯ 고정 계약 인식 정책 실제 저장·조회 (7)
+     × 정책·계약·감사를 같은 transaction에 저장하고 지급 사실 및 과거 개정을 보존한다 194ms
+     × 고정 인식 정책으로 시점별 현금·기간 원가·중복·잔여 의무를 실제 미리보기에서 동시에 계산한다 149ms
+     × 별도 키의 stale 저장·중복 사건·과도한 필드·모드 혼합을 거부한다 80ms
+     × 현재 역할 철회 뒤 저장 replay와 고정 조회를 거부하며 중복 query도 거부한다 70ms
+     × SQL 불변 제약과 암호화 백업의 실제 strict reader 복원에 정책을 포함한다 78ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/contract-recognition-policies.test.ts > 고정 계약 인식 정책 실제 저장·조회 > 정책·계약·감사를 같은 transaction에 저장하고 지급 사실 및 과거 개정을 보존한다
+AssertionError: [object Object]: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/contract-recognition-policies.test.ts:55:49
+     53|     const key = randomUUID()
+     54|     const result = await save(created.revision,key)
+     55|     expect(result.status,result.body as string).toBe(201)
+       |                                                 ^
+     56|     const saved = result.body as Saved
+     57|     expect((await save(created.revision,key)).body).toEqual(result.bod…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |db| test/integration/http/contract-recognition-policies.test.ts > 고정 계약 인식 정책 실제 저장·조회 > 고정 인식 정책으로 시점별 현금·기간 원가·중복·잔여 의무를 실제 미리보기에서 동시에 계산한다
+TypeError: Cannot read properties of undefined (reading 'entityId')
+ ❯ test/integration/http/contract-recognition-policies.test.ts:75:113
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |db| test/integration/http/contract-recognition-policies.test.ts > 고정 계약 인식 정책 실제 저장·조회 > 별도 키의 stale 저장·중복 사건·과도한 필드·모드 혼합을 거부한다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/contract-recognition-policies.test.ts:102:45
+    100|   it('별도 키의 stale 저장·중복 사건·과도한 필드·모드 혼합을 거부한다',async()=>{
+    101|     const c=await create()
+    102|     expect((await save(c.revision)).status).toBe(201)
+       |                                             ^
+    103|     expect((await save(c.revision)).status).toBe(409)
+    104|     const d=await create(),input=body(d.revision)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |db| test/integration/http/contract-recognition-policies.test.ts > 고정 계약 인식 정책 실제 저장·조회 > 현재 역할 철회 뒤 저장 replay와 고정 조회를 거부하며 중복 query도 거부한다
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ read test/integration/http/contract-recognition-policies.test.ts:49:94
+
+ ❯ test/integration/http/contract-recognition-policies.test.ts:121:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |db| test/integration/http/contract-recognition-policies.test.ts > 고정 계약 인식 정책 실제 저장·조회 > SQL 불변 제약과 암호화 백업의 실제 strict reader 복원에 정책을 포함한다
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ test/integration/http/contract-recognition-policies.test.ts:129:146
+    127|   it('SQL 불변 제약과 암호화 백업의 실제 strict reader 복원에 정책을 포함한다',async()=>{
+    128|     const c=await create(),saved=(await save(c.revision)).body as Saved
+    129|     await expect(f.database.client.query('update enterprise_contract_r…
+       |                                                                                                                                                  ^
+    130|     await expect(f.database.client.query('delete from enterprise_contr…
+    131|     const file=await createPgliteBackup(f.database.client,'local-demo-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  16:49:28
+   Duration  23.19s (tests 44%, transform 35%, import 21%)
+

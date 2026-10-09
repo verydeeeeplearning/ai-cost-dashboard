@@ -1,0 +1,76 @@
+{
+  "name": "recognition-storage-verified",
+  "command": [
+    "node",
+    "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "test/integration/http/contract-recognition-policies.test.ts",
+    "test/integration/http/billing-ledger-materialization.test.ts",
+    "test/unit/application/contract-transition-preview.test.ts",
+    "test/unit/domain/contract-transition-timeline.test.ts",
+    "test/unit/infrastructure/contract-transition-api.test.ts",
+    "test/unit/presentation/server-contract-transition-panel.test.tsx",
+    "--maxWorkers=1"
+  ],
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+  "utcStart": "2026-10-09T08:05:18Z",
+  "preflight": {
+    "utc": "2026-10-09T08:05:18Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487949558
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2112297638
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 18989215
+      }
+    ],
+    "totalBytes": 2619236411,
+    "reservationBytes": 0,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 246255177728,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "reservationArithmeticalOnly": true,
+  "realCustomerAuthOrDB": false,
+  "pid": 58088,
+  "exitCode": 0,
+  "guardStopped": false,
+  "seconds": 118.66359853744507,
+  "utcEnd": "2026-10-09T08:07:16Z",
+  "maxObservedBytes": 2619276087,
+  "postflight": {
+    "utc": "2026-10-09T08:07:17Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487949558
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2112297638
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 19029054
+      }
+    ],
+    "totalBytes": 2619276250,
+    "reservationBytes": 0,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 246256275456,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  }
+}

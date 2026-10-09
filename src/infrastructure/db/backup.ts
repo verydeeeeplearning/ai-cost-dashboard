@@ -398,6 +398,10 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
       'enterprise_commercial_contract_revisions',
       (scope, id) => common.commercialContracts.getRevision(scope, id),
     ],
+    [
+      'enterprise_contract_recognition_policy_revisions',
+      (scope, id) => common.contractRecognitionPolicies!.getRevision(scope, id),
+    ],
     ['enterprise_portfolio_evaluations', (scope, id) => common.portfolios.getEvaluation(scope, id)],
     ['tca_legacy_plan_projections', (scope, id) => legacyProjections.getById(scope, id)],
     ['enterprise_review_shares', (scope, id) => reviewShares.getById(scope, id)],

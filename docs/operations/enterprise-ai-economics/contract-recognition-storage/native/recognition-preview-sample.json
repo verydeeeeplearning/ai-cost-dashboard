@@ -1,0 +1,418 @@
+{
+  "data": "synthetic demo",
+  "first": {
+    "format": "ai-cost-dashboard/contract-transition-preview",
+    "version": 1,
+    "engineVersion": "enterprise-investment-preview-1.0.0",
+    "inputManifest": {
+      "dataMode": "demo",
+      "currency": "KRW",
+      "period": {
+        "start": "2026-01-01T00:00:00Z",
+        "end": "2026-03-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "asOf": "2026-01-01T00:00:00Z",
+      "keep": [
+        {
+          "entityId": "6543c3bb-c853-4b20-82f4-11d16a83c089",
+          "revisionId": "900188c4-ec84-477c-bd47-91f23b4c1008",
+          "payloadHash": "c93890a58a26816c861c9d06697b325799465da632c9e34d092f3ebc7eecae14",
+          "recognitionPolicyRevisionId": "7258a96c-10d0-48a3-bbf0-3262e93cdc05",
+          "recognitionHash": "8c07a86d9f76f32ae7bbc183b8baf332a40c4df51fc76e3703a153dd8edf0f94"
+        }
+      ],
+      "change": [
+        {
+          "entityId": "6543c3bb-c853-4b20-82f4-11d16a83c089",
+          "revisionId": "900188c4-ec84-477c-bd47-91f23b4c1008",
+          "payloadHash": "c93890a58a26816c861c9d06697b325799465da632c9e34d092f3ebc7eecae14",
+          "recognitionPolicyRevisionId": "7258a96c-10d0-48a3-bbf0-3262e93cdc05",
+          "recognitionHash": "8c07a86d9f76f32ae7bbc183b8baf332a40c4df51fc76e3703a153dd8edf0f94"
+        },
+        {
+          "entityId": "6bf6c811-a284-4152-9ca8-e6bd9373d399",
+          "revisionId": "81aa3cf3-b49b-40d4-a04a-f4428860c984",
+          "payloadHash": "1b94b9e7085c00c259a93ea028d8fa9a19f04160f1daaa2d79bc6cc88990f3de",
+          "recognitionPolicyRevisionId": "705db02e-6a1f-47b1-984d-a4df0c0c1514",
+          "recognitionHash": "22dec209d0cd693d6b2539ac017a2b5b2e55d6d96dce39264f231fcd6a6b4b48"
+        }
+      ],
+      "scope": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "transitionPolicyVersion": "contract-transition-timeline/1"
+    },
+    "inputHash": "de5913d7556dba890079f6c07857b2f5d087bb24186f70a2f4ffb241cd0da5f7",
+    "result": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "asOf": "2026-01-01T00:00:00Z",
+      "comparisonPeriod": {
+        "start": "2026-01-01T00:00:00.000Z",
+        "end": "2026-03-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "policyVersion": "contract-transition-timeline/1",
+      "syntheticDependency": true,
+      "cash": {
+        "keepCash": {
+          "amount": "-3000000",
+          "currency": "KRW"
+        },
+        "keepOutflow": {
+          "amount": "3000000",
+          "currency": "KRW"
+        },
+        "switchCash": {
+          "amount": "-6100000",
+          "currency": "KRW"
+        },
+        "switchOutflow": {
+          "amount": "6100000",
+          "currency": "KRW"
+        }
+      },
+      "incrementalOutflow": {
+        "status": "calculated",
+        "value": {
+          "amount": "3100000",
+          "currency": "KRW"
+        }
+      },
+      "periodCost": {
+        "status": "calculated",
+        "value": {
+          "amount": "6100000",
+          "currency": "KRW"
+        }
+      },
+      "periodCosts": {
+        "keep": {
+          "status": "calculated",
+          "value": {
+            "amount": "3000000",
+            "currency": "KRW"
+          }
+        },
+        "change": {
+          "status": "calculated",
+          "value": {
+            "amount": "6100000",
+            "currency": "KRW"
+          }
+        },
+        "incremental": {
+          "status": "calculated",
+          "value": {
+            "amount": "3100000",
+            "currency": "KRW"
+          }
+        }
+      },
+      "keepObligations": {
+        "confirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "hypothetical": {
+          "amount": "1000000",
+          "currency": "KRW"
+        },
+        "futureConfirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "futureHypothetical": {
+          "amount": "1000000",
+          "currency": "KRW"
+        }
+      },
+      "changeObligations": {
+        "confirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "hypothetical": {
+          "amount": "2100000",
+          "currency": "KRW"
+        },
+        "futureConfirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "futureHypothetical": {
+          "amount": "2100000",
+          "currency": "KRW"
+        }
+      },
+      "missingObligations": [],
+      "preservedCashEventIds": [],
+      "overdueObligations": {
+        "keep": [],
+        "change": []
+      },
+      "sunk": {
+        "keep": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "change": {
+          "amount": "0",
+          "currency": "KRW"
+        }
+      },
+      "overlap": {
+        "status": "calculated",
+        "basis": "fixed_contract_service_periods",
+        "actualExecution": false,
+        "hours": "1416",
+        "intervals": [
+          {
+            "keepRevisionId": "900188c4-ec84-477c-bd47-91f23b4c1008",
+            "changeRevisionId": "81aa3cf3-b49b-40d4-a04a-f4428860c984",
+            "period": {
+              "start": "2026-01-01T00:00:00.000Z",
+              "end": "2026-03-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            }
+          }
+        ]
+      },
+      "claimEligibility": {
+        "realizedSavings": false
+      }
+    },
+    "resultHash": "b81d605da5df33eb19183db33fc920aa84db100fcc9b0894b5db908bfc884809",
+    "fingerprint": "1ebd40d84f9054cb5af0580731249464a77907516648abe4f901dd77adb792bc",
+    "persisted": false,
+    "authorizationCreated": false
+  },
+  "later": {
+    "format": "ai-cost-dashboard/contract-transition-preview",
+    "version": 1,
+    "engineVersion": "enterprise-investment-preview-1.0.0",
+    "inputManifest": {
+      "dataMode": "demo",
+      "currency": "KRW",
+      "period": {
+        "start": "2026-01-01T00:00:00Z",
+        "end": "2026-03-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "asOf": "2026-02-02T00:00:00Z",
+      "keep": [
+        {
+          "entityId": "6543c3bb-c853-4b20-82f4-11d16a83c089",
+          "revisionId": "900188c4-ec84-477c-bd47-91f23b4c1008",
+          "payloadHash": "c93890a58a26816c861c9d06697b325799465da632c9e34d092f3ebc7eecae14",
+          "recognitionPolicyRevisionId": "7258a96c-10d0-48a3-bbf0-3262e93cdc05",
+          "recognitionHash": "8c07a86d9f76f32ae7bbc183b8baf332a40c4df51fc76e3703a153dd8edf0f94"
+        }
+      ],
+      "change": [
+        {
+          "entityId": "6543c3bb-c853-4b20-82f4-11d16a83c089",
+          "revisionId": "900188c4-ec84-477c-bd47-91f23b4c1008",
+          "payloadHash": "c93890a58a26816c861c9d06697b325799465da632c9e34d092f3ebc7eecae14",
+          "recognitionPolicyRevisionId": "7258a96c-10d0-48a3-bbf0-3262e93cdc05",
+          "recognitionHash": "8c07a86d9f76f32ae7bbc183b8baf332a40c4df51fc76e3703a153dd8edf0f94"
+        },
+        {
+          "entityId": "6bf6c811-a284-4152-9ca8-e6bd9373d399",
+          "revisionId": "81aa3cf3-b49b-40d4-a04a-f4428860c984",
+          "payloadHash": "1b94b9e7085c00c259a93ea028d8fa9a19f04160f1daaa2d79bc6cc88990f3de",
+          "recognitionPolicyRevisionId": "705db02e-6a1f-47b1-984d-a4df0c0c1514",
+          "recognitionHash": "22dec209d0cd693d6b2539ac017a2b5b2e55d6d96dce39264f231fcd6a6b4b48"
+        }
+      ],
+      "scope": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "transitionPolicyVersion": "contract-transition-timeline/1"
+    },
+    "inputHash": "d96690d77f2451680111bfd9dcdae23dde4da6d4ad7fbc73b60d436610f8af22",
+    "result": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "asOf": "2026-02-02T00:00:00Z",
+      "comparisonPeriod": {
+        "start": "2026-02-02T00:00:00.000Z",
+        "end": "2026-03-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "policyVersion": "contract-transition-timeline/1",
+      "syntheticDependency": true,
+      "cash": {
+        "keepCash": {
+          "status": "unknown",
+          "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
+          "missingFields": [
+            "paymentTiming"
+          ],
+          "knownPartial": {
+            "amount": "0",
+            "currency": "KRW"
+          }
+        },
+        "keepOutflow": {
+          "status": "unknown",
+          "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
+          "missingFields": [
+            "paymentTiming"
+          ],
+          "knownPartial": {
+            "amount": "0",
+            "currency": "KRW"
+          }
+        },
+        "switchCash": {
+          "status": "unknown",
+          "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
+          "missingFields": [
+            "paymentTiming"
+          ],
+          "knownPartial": {
+            "amount": "0",
+            "currency": "KRW"
+          }
+        },
+        "switchOutflow": {
+          "status": "unknown",
+          "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
+          "missingFields": [
+            "paymentTiming"
+          ],
+          "knownPartial": {
+            "amount": "0",
+            "currency": "KRW"
+          }
+        }
+      },
+      "incrementalOutflow": {
+        "status": "unknown",
+        "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
+        "missingFields": [
+          "paymentTiming"
+        ],
+        "knownPartial": {
+          "amount": "0",
+          "currency": "KRW"
+        }
+      },
+      "periodCost": {
+        "status": "calculated",
+        "value": {
+          "amount": "2791525.423728813559",
+          "currency": "KRW"
+        }
+      },
+      "periodCosts": {
+        "keep": {
+          "status": "calculated",
+          "value": {
+            "amount": "1372881.35593220339",
+            "currency": "KRW"
+          }
+        },
+        "change": {
+          "status": "calculated",
+          "value": {
+            "amount": "2791525.423728813559",
+            "currency": "KRW"
+          }
+        },
+        "incremental": {
+          "status": "calculated",
+          "value": {
+            "amount": "1418644.067796610169",
+            "currency": "KRW"
+          }
+        }
+      },
+      "keepObligations": {
+        "confirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "hypothetical": {
+          "amount": "1000000",
+          "currency": "KRW"
+        },
+        "futureConfirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "futureHypothetical": {
+          "amount": "0",
+          "currency": "KRW"
+        }
+      },
+      "changeObligations": {
+        "confirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "hypothetical": {
+          "amount": "2100000",
+          "currency": "KRW"
+        },
+        "futureConfirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "futureHypothetical": {
+          "amount": "0",
+          "currency": "KRW"
+        }
+      },
+      "missingObligations": [],
+      "preservedCashEventIds": [],
+      "overdueObligations": {
+        "keep": [
+          "900188c4-ec84-477c-bd47-91f23b4c1008:old-due"
+        ],
+        "change": [
+          "900188c4-ec84-477c-bd47-91f23b4c1008:old-due",
+          "81aa3cf3-b49b-40d4-a04a-f4428860c984:new-due"
+        ]
+      },
+      "sunk": {
+        "keep": {
+          "amount": "2000000",
+          "currency": "KRW"
+        },
+        "change": {
+          "amount": "4000000",
+          "currency": "KRW"
+        }
+      },
+      "overlap": {
+        "status": "calculated",
+        "basis": "fixed_contract_service_periods",
+        "actualExecution": false,
+        "hours": "648",
+        "intervals": [
+          {
+            "keepRevisionId": "900188c4-ec84-477c-bd47-91f23b4c1008",
+            "changeRevisionId": "81aa3cf3-b49b-40d4-a04a-f4428860c984",
+            "period": {
+              "start": "2026-02-02T00:00:00.000Z",
+              "end": "2026-03-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            }
+          }
+        ]
+      },
+      "claimEligibility": {
+        "realizedSavings": false
+      }
+    },
+    "resultHash": "0626db671faaa6f1ee72470eb1768111aff16d2cd51f2fc7ec4753e3b780a4c1",
+    "fingerprint": "c4b6542a99d40efdf2f756f76d5982b7503e5e83d3867cff4d3bd7a8da3b8284",
+    "persisted": false,
+    "authorizationCreated": false
+  }
+}

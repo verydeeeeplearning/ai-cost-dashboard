@@ -1,0 +1,86 @@
+{
+  "name": "recognition-lint-final",
+  "command": [
+    "node",
+    "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+    "pnpm",
+    "exec",
+    "eslint",
+    "--max-warnings",
+    "0",
+    "src/application/enterprise/ports/contract-recognition-policy-repository.ts",
+    "src/application/enterprise/use-cases/contract-recognition-policies.ts",
+    "src/infrastructure/db/repositories/contract-recognition-policy-repository.ts",
+    "src/infrastructure/db/schema/contract-recognition-policies.ts",
+    "src/infrastructure/persistence/contract-recognition-policy-schema.ts",
+    "src/infrastructure/http/routes/enterprise-contract-recognition-api.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/contracts/[contractId]/recognition-policies/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/contract-recognition-policies/[policyRevisionId]/route.ts",
+    "test/integration/http/contract-recognition-policies.test.ts",
+    "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+    "src/infrastructure/db/enterprise-unit-of-work.ts",
+    "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+    "src/infrastructure/db/schema/index.ts",
+    "src/infrastructure/http/routes/enterprise-composition.ts",
+    "src/infrastructure/db/backup.ts",
+    "test/integration/http/billing-ledger-materialization.test.ts"
+  ],
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+  "utcStart": "2026-10-09T08:05:35Z",
+  "preflight": {
+    "utc": "2026-10-09T08:05:35Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487949558
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2112297638
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 18994392
+      }
+    ],
+    "totalBytes": 2619241588,
+    "reservationBytes": 0,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 246236225536,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "reservationArithmeticalOnly": true,
+  "realCustomerAuthOrDB": false,
+  "pid": 47596,
+  "exitCode": 0,
+  "guardStopped": false,
+  "seconds": 7.006796360015869,
+  "utcEnd": "2026-10-09T08:05:42Z",
+  "maxObservedBytes": 2619256392,
+  "postflight": {
+    "utc": "2026-10-09T08:05:43Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487949558
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2112297638
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 19009196
+      }
+    ],
+    "totalBytes": 2619256392,
+    "reservationBytes": 0,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 246235242496,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  }
+}

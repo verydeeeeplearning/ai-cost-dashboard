@@ -1,3 +1,4 @@
+import type { ContractRecognitionPolicyRepository } from './contract-recognition-policy-repository'
 import type { LegacyPlanReplayReader } from '@/application/tca/ports/legacy-plan-replay-reader'
 import type { LegacyPlanProjectionRepository } from '@/application/tca/ports/legacy-plan-projection-repository'
 import type { TransactionalPorts, UnitOfWork } from '@/application/platform/ports/unit-of-work'
@@ -23,6 +24,7 @@ import type { SupportChargeRepository } from '@/application/tca/ports/support-ch
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly contractRecognitionPolicies?: Pick<ContractRecognitionPolicyRepository, 'getRevision'>
   readonly supportCharges?: Pick<
     SupportChargeRepository,
     'getPolicy' | 'getPolicyRevision' | 'getCalculation' | 'findByOutputLine'
@@ -96,6 +98,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly contractRecognitionPolicies?: ContractRecognitionPolicyRepository
   readonly supportCharges?: SupportChargeRepository
   readonly legacyPlanReplay?: LegacyPlanReplayReader
   readonly legacyPlanProjections?: LegacyPlanProjectionRepository

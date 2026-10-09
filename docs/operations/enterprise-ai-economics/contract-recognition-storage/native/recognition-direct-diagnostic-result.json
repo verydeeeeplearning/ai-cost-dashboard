@@ -1,0 +1,73 @@
+{
+  "name": "recognition-direct-diagnostic",
+  "command": [
+    "node",
+    "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "test/integration/http/contract-recognition-policies.test.ts",
+    "-t",
+    "\uac19\uc740 transaction",
+    "--maxWorkers=1"
+  ],
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+  "utcStart": "2026-10-09T07:52:08Z",
+  "preflight": {
+    "utc": "2026-10-09T07:52:08Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487949558
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2112297638
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 18950575
+      }
+    ],
+    "totalBytes": 2619197771,
+    "reservationBytes": 0,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 246468005888,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "reservationArithmeticalOnly": true,
+  "realCustomerAuthOrDB": false,
+  "pid": 66712,
+  "exitCode": 1,
+  "guardStopped": false,
+  "seconds": 20.353534698486328,
+  "utcEnd": "2026-10-09T07:52:29Z",
+  "maxObservedBytes": 2619199205,
+  "postflight": {
+    "utc": "2026-10-09T07:52:30Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487949558
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2112297638
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 18959868
+      }
+    ],
+    "totalBytes": 2619207064,
+    "reservationBytes": 0,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 246482440192,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  }
+}

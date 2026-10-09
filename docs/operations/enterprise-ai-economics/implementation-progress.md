@@ -528,3 +528,8 @@ UI 증거c33eba70는4cd35084로 수신했으며98개 원본/502331bytes를commit
 [실제 저장·조회 증거](economic-event-identity-storage/README.md)에 새 v2 binding identity·정규 UUID, append0050 SQL·strict parser/repository, 원장 신규 채택/TC process 보호를 연결했습니다. 불변 v1 원문/UUID는 읽기·복원에서 보존하고, 신규 채택만 같은 고정 계획 사건·동일 alias의 중복을 거부합니다. 고정 청구 부모+포함 GPU 설명의 실제 SQL 원장/Input7/Result3 재조회에서 합성 청구30USD가 한 번만 기여하며 비어있는 TCA 항목은 unknown입니다. owning17시험은최종PASS, 관련37개기존회귀도PASS이며 이전 RED/시험 wrapper 실패 raw 로그를 보존합니다. type/scopedlint0/arch1757·9303/db162 PASS입니다.
 
 실제 engine_projection source는 project 경계, 청구 계획은 service 경계여서 고정 workload binding/분할 policy source bridge가 남았습니다. 현재 manual_assumption fixture를 실제 엔진 source로 확대하지 않았고 T10/EE-CALC-02/전체180 승격0입니다. 부모의 EE-UX-08 leaf f5ba6f3은 수신했고 저장된 고정 인식 policy/strict reader/common 연결을 이어갑니다. UI 우선 actual 여정 동안 build/whole suite는 실행하지 않았으며 사용자 output/·기존 frozen4702/운영·실고객·main 제한을 유지합니다.
+
+
+### 2026-10-09 계약 인식 정책 storage/reader 통합
+
+정식0051·동일 transaction 정책/계약/감사·CAS/멱등·current role/read/process·strict backup·comparison composition을 연결했다. 합성 demo 6파일54시험 PASS, typecheck/scoped ESLint warning0/architecture/db:check163table PASS. 금액·시각·지급상태 보존과 과거 고정 정책 조회, 현재 역할 철회/replay, SQL 자기일치 위조 차단 및 시점별 네 projection을 검증했다. 증거: contract-recognition-storage/README.md, proof-manifest.json 및 raw native logs. EE-UX-08 전체는 S07 canonical browser 미실행으로 PARTIAL이며 고객/Clerk/livePG/whole build·coverage는 별도 미실행이다. 원본55ID/180oracle를 수정하거나 테스트수로 기능 완료를 환산하지 않았다. UI source/report 64cacf3/2a2c565 및5e6f0c16/5d955213의109+171 Git blobs exact hash PASS, CSV후속8654ceb/3f12544 수신. 공급상품98433b34는 source receipt만 완료했고 공통 저장/consumer 연결은 진행중이다. 기존 output/와 원본 RED 로그를 보존했다.

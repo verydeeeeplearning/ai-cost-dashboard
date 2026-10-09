@@ -1,0 +1,58 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/contract-recognition-policies.test.ts (7 tests | 2 failed) 6717ms
+   ❯ 고정 계약 인식 정책 실제 저장·조회 (7)
+     × 별도 키의 stale 저장·중복 사건·과도한 필드·모드 혼합을 거부한다 104ms
+     × SQL 불변 제약과 암호화 백업의 실제 strict reader 복원에 정책을 포함한다 48ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/contract-recognition-policies.test.ts > 고정 계약 인식 정책 실제 저장·조회 > 별도 키의 stale 저장·중복 사건·과도한 필드·모드 혼합을 거부한다
+AssertionError: expected 400 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 400
+
+ ❯ test/integration/http/contract-recognition-policies.test.ts:108:112
+    106|     const d=await create(),input=body(d.revision)
+    107|     expect((await save(d.revision,randomUUID(),routes,{...input,fields…
+    108|     expect((await save(d.revision,randomUUID(),routes,{...input,fields…
+       |                                                                                                                ^
+    109|     expect((await save(d.revision,randomUUID(),routes,{...input,dataMo…
+    110|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/contract-recognition-policies.test.ts > 고정 계약 인식 정책 실제 저장·조회 > SQL 불변 제약과 암호화 백업의 실제 strict reader 복원에 정책을 포함한다
+AssertionError: expected error: enterprise revision is immutable { …(18) } to match object { code: '23514' }
+(20 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "23514",
++ N {
++   "code": "P0001",
+  }
+
+ ❯ test/integration/http/contract-recognition-policies.test.ts:131:151
+    129|   it('SQL 불변 제약과 암호화 백업의 실제 strict reader 복원에 정책을 포함한다',async()=>{
+    130|     const c=await create(),saved=(await save(c.revision)).body as Saved
+    131|     await expect(f.database.client.query('update enterprise_contract_r…
+       |                                                                                                                                                       ^
+    132|     await expect(f.database.client.query('delete from enterprise_contr…
+    133|     const file=await createPgliteBackup(f.database.client,'local-demo-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  16:53:37
+   Duration  13.77s (tests 49%, transform 38%, import 13%)
+

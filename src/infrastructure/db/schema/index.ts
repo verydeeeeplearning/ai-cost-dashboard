@@ -180,3 +180,5 @@ export * from './enterprise-billing-scope-mappings'
 
 export * from './customer-review-materials'
 export * from './billing-ledger-materializations'
+
+export * from './contract-recognition-policies'

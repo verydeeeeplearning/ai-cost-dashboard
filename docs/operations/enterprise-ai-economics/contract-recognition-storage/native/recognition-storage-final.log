@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/contract-recognition-policies.test.ts (8 tests | 1 failed) 10037ms
+   ❯ 고정 계약 인식 정책 실제 저장·조회 (8)
+     × 고정 인식 정책으로 시점별 현금·기간 원가·중복·잔여 의무를 실제 미리보기에서 동시에 계산한다 483ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/contract-recognition-policies.test.ts > 고정 계약 인식 정책 실제 저장·조회 > 고정 인식 정책으로 시점별 현금·기간 원가·중복·잔여 의무를 실제 미리보기에서 동시에 계산한다
+AssertionError: expected { status: 'unknown', …(2) } to match object { status: 'calculated' }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "status": "calculated",
++   "status": "unknown",
+  }
+
+ ❯ test/integration/http/contract-recognition-policies.test.ts:232:30
+    230|       reasonCode: 'PAYMENT_TIMING_UNCONFIRMED',
+    231|     })
+    232|     expect(later.periodCost).toMatchObject({ status: 'calculated' })
+       |                              ^
+    233|     expect(later.periodCost).not.toEqual(result.periodCost)
+    234|     expect(later.overlap.hours).toBe('648')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 11 passed (12)
+   Start at  17:01:32
+   Duration  34.30s (tests 57%, import 25%, transform 18%)
+

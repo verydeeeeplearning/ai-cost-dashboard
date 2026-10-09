@@ -1,3 +1,7 @@
+import {
+  parseContractRecognitionPolicy,
+  requireContractRecognitionMatch,
+} from '@/infrastructure/persistence/contract-recognition-policy-schema'
 import 'server-only'
 import { sql } from 'drizzle-orm'
 import { PlatformError } from '@/application/platform/platform-errors'
@@ -62,8 +66,15 @@ export class DrizzleEnterpriseCommercialContractRepository implements Commercial
         'VALIDATION_FAILED',
         '견적은 같은 조직의 고정 계약 근거가 필요합니다.',
       )
-    if (value.recognitionPolicyRevisionId !== null)
-      throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+    if (value.recognitionPolicyRevisionId !== null) {
+      const policy = (
+        await this.database.execute(
+          sql`select payload from enterprise_contract_recognition_policy_revisions where organization_id=${value.organizationId} and data_mode=${value.dataMode} and id=${value.recognitionPolicyRevisionId}`,
+        )
+      ).rows[0]
+      if (!policy) throw new PlatformError('INTEGRITY_VIOLATION')
+      requireContractRecognitionMatch(parseContractRecognitionPolicy(policy.payload), value)
+    }
     if (value.publicPriceReleaseId !== null) {
       const release = await this.database.execute(
         sql`select scope,organization_id from reference_releases where id=${value.publicPriceReleaseId}`,

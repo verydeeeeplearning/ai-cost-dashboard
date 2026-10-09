@@ -28,6 +28,7 @@ import { PlatformError } from '@/application/platform/platform-errors'
 import { DrizzleCostLedgerRepository } from '@/infrastructure/db/repositories/tca-ledger-repository'
 import { evaluateCostLedger } from '@/domain/tca/cost-ledger'
 import type { BillingLedgerMaterialization } from '@/domain/enterprise/billing-ledger-materialization'
+import { readFileSync } from 'node:fs'
 
 describe('확정 청구에서 고정 native TC 원장을 생성한다', () => {
   let f: Awaited<ReturnType<typeof createBillingProductionFixture>>
@@ -846,7 +847,7 @@ describe('확정 청구에서 고정 native TC 원장을 생성한다', () => {
       ),
     ).toEqual(view.materialization)
   })
-  it('암호화 backup의 전체162table 복원에서 새 proof strict reader도 실행한다', async () => {
+  it('암호화 backup의 최신 정식 schema 전체 복원에서 새 proof strict reader도 실행한다', async () => {
     const p = await prepare(),
       view = await saved(p),
       before = await state()
@@ -856,7 +857,23 @@ describe('확정 청구에서 고정 native TC 원장을 생성한다', () => {
     )
     const restored = await restoreBackup(archive, 'synthetic-billing-ledger-passphrase')
     expect(restored.tables.some((t) => t.name === 'billing_ledger_materializations')).toBe(true)
-    expect(restored.tables.filter((t) => t.schema === 'public')).toHaveLength(162)
+    const journal = JSON.parse(readFileSync('drizzle/meta/_journal.json', 'utf8')) as {
+      entries: { idx: number }[]
+    }
+    const index = String(journal.entries.at(-1)!.idx).padStart(4, '0')
+    const snapshot = JSON.parse(readFileSync(`drizzle/meta/${index}_snapshot.json`, 'utf8')) as {
+      tables: Record<string, { name: string; schema: string }>
+    }
+    const names = Object.values(snapshot.tables)
+      .filter((t) => !t.schema || t.schema === 'public')
+      .map((t) => t.name)
+      .sort()
+    expect(
+      restored.tables
+        .filter((t) => t.schema === 'public')
+        .map((t) => t.name)
+        .sort(),
+    ).toEqual(names)
     expect(
       await f.deps.unitOfWork.readSnapshot((tx) =>
         tx.billingLedgerMaterializations.getByLedgerRevision(f.scope, view.revision.id),
