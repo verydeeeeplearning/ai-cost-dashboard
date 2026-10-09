@@ -1,0 +1,43 @@
+
+Running 1 test using 1 worker
+
+(node:56172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\enterprise-ui-v6v7\fixed-tca-lineage.spec.ts:25:5 › UX07 실제 Next: 임의 TC 고정 행·E02·초점·재방문·철회·read 마스킹 (57.3s)
+
+
+  1) test\e2e\enterprise-ui-v6v7\fixed-tca-lineage.spec.ts:25:5 › UX07 실제 Next: 임의 TC 고정 행·E02·초점·재방문·철회·read 마스킹 
+
+    Error: SYNTHETIC_FIXTURE_FAILURE
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      10 | async function control(request: APIRequestContext, body: unknown) {
+      11 |   const r = await request.post('/__ui-fixture/control', { headers, data: body })
+    > 12 |   expect(r.status(), await r.text()).toBe(200)
+         |                                      ^
+      13 | }
+      14 | async function get(request: APIRequestContext, id: string) {
+      15 |   const r = await request.get(`${base}/tca-evaluations/${id}?dataMode=demo`, { headers })
+        at control (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\fixed-tca-lineage.spec.ts:12:38)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\fixed-tca-lineage.spec.ts:100:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\tca-lineage\browser-r1\browser\fixed-tca-lineage-UX07-실제--986df-고정-행·E02·초점·재방문·철회·read-마스킹\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\enterprise-ui-v6v7\tca-lineage\browser-r1\browser\fixed-tca-lineage-UX07-실제--986df-고정-행·E02·초점·재방문·철회·read-마스킹\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-v6v7\tca-lineage\browser-r1\browser\fixed-tca-lineage-UX07-실제--986df-고정-행·E02·초점·재방문·철회·read-마스킹\trace.zip
+    Usage:
+
+        npx playwright show-trace output\enterprise-ui-v6v7\tca-lineage\browser-r1\browser\fixed-tca-lineage-UX07-실제--986df-고정-행·E02·초점·재방문·철회·read-마스킹\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\e2e\enterprise-ui-v6v7\fixed-tca-lineage.spec.ts:25:5 › UX07 실제 Next: 임의 TC 고정 행·E02·초점·재방문·철회·read 마스킹 

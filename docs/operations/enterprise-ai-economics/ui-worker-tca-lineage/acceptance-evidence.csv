@@ -1,0 +1,16 @@
+id,criterion,status,evidence_kind,evidence
+L01,임의 TC entity head 없이 fixed revision/hash 조회,PASS,actual Next/synthetic memory browser,native/browser-r3/lineage-evidence.json; native/server-r3/server-journal.json
+L02,각 금액 버튼의 행·포함·원천 사건·담당·기간·세금·산식,PASS,actual browser + mock/unit,fixed-line/details and E02 rows; new drawer source
+L03,Enter/Escape 및 source 상세/back 정확 초점 복원,PASS,actual browser,native/browser-r3/browser-results.json
+L04,조직/모드별 ID만 저장하고 새로고침·뒤로가기 현재 read,PASS,actual browser + mock/unit,ID restoration assertions; native/owning-final.json
+L05,withdrawn read허용에서 과거 fixed Result3/hash 유지,PASS,actual Next/browser,native/browser-r3/lineage-evidence.json; withdrawn-mobile.png
+L06,현재 source read회수의 restricted200·document:null·금액/원천 미노출,PASS,actual Next/browser,restricted-mobile.png; restricted.sourceWarnings=[]
+L07,source store회수 원문 위치/캡처 재현 제한,PASS,mock/unit,new UI unit; actual store-revocation browser UNRUN
+L08,hash mismatch/current-read race/중복 click/late abort/다른조직 cache 제거,PASS,mock/unit,new adapter/UI tests; actual full race and otherorg branch UNRUN
+L09,실제 shared allocation 상세 reader 및 명시 unit-charge/support 모든 분기,UNRUN,actual lineage browser,source uses existing typed fixed reader; prior separate shared journey actual PASS remains separate
+L10,공통root mount·정적 drawer 교체·기존full CSV 동시 제거,UNRUN,canonical product browser,connection-contract.md; callback unit only
+L11,UI source/tests 타입·lint·arch·format·소유회귀,PASS,actual tooling,native/*-final*-result.json; 53 files200 uniquePASS
+L12,EE-UX-08 기존투자 조립과 정책reader 연결,UNRUN,canonical product,pending-ee-ux08-assembly.patch + json; reader closure not received
+L13,P02/P03/P06 최종 공급상품 고정 평가·가격·승인 UI 연결,UNRUN,canonical product,parent leaf98433b34 pending final DTO/runtime; reuse current screens
+UX07,기존 전체수용기준,PARTIAL,scope boundary,own leaf actual proof PASS; canonical mount pending
+EE-UX-06,기존 전체수용기준,PARTIAL,scope boundary,parent CSV/current projection and all calculation source branches pending
