@@ -1,0 +1,20 @@
+{
+  "args": [
+    "exec",
+    "vitest",
+    "run",
+    "--project=node",
+    "--maxWorkers=1",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=.data/provider-offerings-leaf-20261009/vitest-final.json",
+    "test/unit/domain/providers/provider-offering.test.ts",
+    "test/unit/application/providers/provider-offerings.test.ts",
+    "test/unit/infrastructure/http/provider-offerings-api.test.ts",
+    "test/unit/infrastructure/persistence/provider-offering.test.ts"
+  ],
+  "start": "2026-10-09T07:13:22.344Z",
+  "end": "2026-10-09T07:13:25.255Z",
+  "exit": 0,
+  "error": null
+}

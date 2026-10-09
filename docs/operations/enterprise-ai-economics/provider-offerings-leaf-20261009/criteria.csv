@@ -1,0 +1,4 @@
+criterion_id,original_acceptance,leaf_status,whole_criterion_status,integration_oracle_status,data_boundary,remaining_dependency
+"P02","공개 평가와 기술 측정의 적용 상태를 독립 저장한다","PASS","PARTIAL_PASS","UNRUN","actual leaf; memory/query mock","common target + SQL/UoW/audit + HTTP Next wrapper + UI"
+"P03","평가가 없는 공급업체가 0점이나 최하 등급이 되지 않는다","PASS","PARTIAL_PASS","UNRUN","actual leaf; memory/query mock","common target + SQL/UoW/audit + HTTP Next wrapper + UI"
+"P06","공급업체 평가 갱신이 기존 계산·승인 금액을 바꾸지 않는다","PASS","PARTIAL_PASS","UNRUN","actual leaf; memory/query mock","common fixed target + SQL/UoW/audit + existing execution/approval + UI"

@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ❯ |node| test/unit/domain/providers/provider-offering.test.ts (0 test)
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:33:25
+   Duration  477ms (worker 99%, environment 1%)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/providers/provider-offering.test.ts [ test/unit/domain/providers/provider-offering.test.ts ]
+Error: Cannot find package '@/domain/providers/provider-evidence-applicability' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/unit/domain/providers/provider-offering.test.ts
+ ❯ test/unit/domain/providers/provider-offering.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import { providerRating, assertProviderApplicationFields } from '@/dom…
+       | ^
+      3| import { providerPriceSubtotal, assertProviderOfferingFields } from '@…
+      4| describe('공급상품의 독립 근거 적용과 미평가 상태', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

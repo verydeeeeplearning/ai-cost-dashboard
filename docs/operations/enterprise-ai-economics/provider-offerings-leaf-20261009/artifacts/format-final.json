@@ -1,0 +1,25 @@
+{
+  "args": [
+    "exec",
+    "prettier",
+    "--write",
+    "src/application/providers/dtos/provider-offerings.ts",
+    "src/application/providers/ports/provider-offering-repository.ts",
+    "src/application/providers/provider-offerings.ts",
+    "src/domain/providers/provider-evidence-applicability.ts",
+    "src/domain/providers/provider-offering.ts",
+    "src/infrastructure/db/repositories/provider-offering-repository.ts",
+    "src/infrastructure/db/schema/provider-offerings.ts",
+    "src/infrastructure/http/routes/provider-offerings-api.ts",
+    "src/infrastructure/persistence/provider-offering-schema.ts",
+    "test/support/provider-offering.ts",
+    "test/unit/application/providers/provider-offerings.test.ts",
+    "test/unit/domain/providers/provider-offering.test.ts",
+    "test/unit/infrastructure/http/provider-offerings-api.test.ts",
+    "test/unit/infrastructure/persistence/provider-offering.test.ts"
+  ],
+  "start": "2026-10-09T07:12:11.973Z",
+  "end": "2026-10-09T07:12:13.000Z",
+  "exit": 0,
+  "error": null
+}

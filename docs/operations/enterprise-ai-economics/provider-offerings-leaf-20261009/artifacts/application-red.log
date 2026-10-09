@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ❯ |node| test/unit/application/providers/provider-offerings.test.ts (12 tests | 1 failed) 57ms
+   ❯ Provider offering independent channels and fixed inputs (memory mock) (12)
+     × selected unknown application stays explicitly fixed with no invented evidence 6ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  15:55:06
+   Duration  1.94s (import 86%, transform 10%, tests 3%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/providers/provider-offerings.test.ts > Provider offering independent channels and fixed inputs (memory mock) > selected unknown application stays explicitly fixed with no invented evidence
+PlatformError: INTEGRITY_VIOLATION
+ ❯ Object.insertFrozenInput test/unit/application/providers/provider-offerings.test.ts:40:91
+
+ ❯ src/application/providers/provider-offerings.ts:150:33
+ ❯ Object.run test/unit/application/providers/provider-offerings.test.ts:50:120
+ ❯ test/unit/application/providers/provider-offerings.test.ts:78:268
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
