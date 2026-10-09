@@ -1,0 +1,861 @@
+{
+  "utc": "2026-10-09T01:46:47.538Z",
+  "sourceHead": "543d446f2d0cd85e86ab15a712d7936900b4ab3a",
+  "sourceReviewOnly": true,
+  "newTestsOrBuildsRun": false,
+  "taskCount": 55,
+  "criteriaCount": 180,
+  "tcCriteria": 90,
+  "eeCriteria": 90,
+  "historicalProductCounts": {
+    "PARTIAL_PASS": 84,
+    "PASS": 96
+  },
+  "latestUIReportedCounts": {
+    "UNRUN": 6,
+    "PASS": 14,
+    "FAIL": 12
+  },
+  "taskInitialCounts": {
+    "verified": 1,
+    "contract_ready": 3,
+    "planned": 45,
+    "implemented": 6
+  },
+  "taskHistoricalWindowsCounts": {
+    "verified": 1,
+    "implemented": 27,
+    "in_progress": 27
+  },
+  "automaticProductPromotions": 0,
+  "productIdentity": {
+    "trackedEntries": 2924,
+    "gitBlobListSha256": "cf9e8762f1a3b32abc2d4e92ea8bd56091e4cdb5a2f28b4bd2028cd97e9a0eb5"
+  },
+  "sourceEvidence": [
+    {
+      "path": "docs/plans/PLAN_enterprise-ai-economics-implementation.md",
+      "bytes": 40308,
+      "sha256": "7cbcaac8e859f8b55620c9e1476e50a5d07410b5111369b686b5725fc009023d"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/README.md",
+      "bytes": 4828,
+      "sha256": "5aec9069dbf38ba01926cb398bf746b670f0562c9e497521738137e205230e36"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/01-integration-contracts.md",
+      "bytes": 73772,
+      "sha256": "265ae1a44cb641f9b953dfe1fa5b33e44696cd0e453fcee96649b949dbe777e1"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/02-work-packages.md",
+      "bytes": 147700,
+      "sha256": "875bfba37cdeafbe9db152ddd676b8f555f35f298d067532edef00ac7714ded4"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/03-screen-implementation.md",
+      "bytes": 101165,
+      "sha256": "7c02e7f2dd8af55471ebd8c24bff2a8a7fe75b6ef97aa8f49e0c8c60c019797d"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/04-verification-and-delivery.md",
+      "bytes": 20414,
+      "sha256": "14eddedb62e5cf9499bf1328057f0c0485bdde1862a1de5de02c3e76a09ab24a"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/05-current-delivery-scope.md",
+      "bytes": 6296,
+      "sha256": "591a6b88c845764007d57d45198dcbdf1012466d36cdcfc33917f3023026657b"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/execution-ledger.csv",
+      "bytes": 51371,
+      "sha256": "bfa15e4b4417240d0d91f605661e129264315f33fdbca5d9ce14ca562c14a76a"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/acceptance-task-map.csv",
+      "bytes": 226372,
+      "sha256": "d4508f6282a93ae9859c675cd7dd60476480a48c42b75dc24bd067605ca33fcd"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/windows-task-dependencies.csv",
+      "bytes": 41605,
+      "sha256": "d0124b7f1ae88043cac19f536440c74305ea0cf4da1f080f226bbdf48f717319"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/integration-criterion-results.csv",
+      "bytes": 189952,
+      "sha256": "c9aa96612679d377448ae7d512aaedd8e9f3db03445d1ac42c2f59b4aec1bcb6"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/integration-live-status.json",
+      "bytes": 32715,
+      "sha256": "377c019fde6c546378126858f3c4a71386e1ebeb963c1634e4e80c7a80f0529f"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/acceptance-numeric-decision/followup/criterion-evidence.csv",
+      "bytes": 30360,
+      "sha256": "745702df51273f9de527fd6bcf9217e0421e89da6116de05f7451b4d1d7564e7"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/ui-worker-j07-j08-full-followup/criterion-results.csv",
+      "bytes": 33156,
+      "sha256": "c73056823ded199ab04912a286cff15593d12d54e90ffba7750914e2475e57a0"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/ui-worker-v6v7-portfolio-state-followup/criterion-results.csv",
+      "bytes": 57762,
+      "sha256": "f7317d298461bec0293a3967020f947cec49a4aafbb2c8e85b9b8543d4a51192"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/ui-worker-j01/criterion-results.csv",
+      "bytes": 15762,
+      "sha256": "1b2c0195ecd783fe480c38a166e957d5ce034c8390d6030b338d01522f072a59"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/customer-review-production/materials/acceptance-scope.csv",
+      "bytes": 804,
+      "sha256": "8b04fc500fdcd66e42c4ae5bdfc49aa4bf955241f5058f124fe9f28c4cf89aa8"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "bytes": 6004,
+      "sha256": "e8771759208ac23dc0273adeb0eba4739e66b2bb88a04e869626e7ca2bc59dcf"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/investments-worker-acceptance.csv",
+      "bytes": 9139,
+      "sha256": "ab8c9a9e1c2655dbaf492020a06103487ca4aa6f89060cc088215e2239c9361f"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "bytes": 8236,
+      "sha256": "faa69336076fe6920b5e53dd44ff52f13b75c5ab3f6a80a1a39e23dfe7d5e926"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/observations/acceptance-evidence.csv",
+      "bytes": 30850,
+      "sha256": "eff5cbc723b08c29a66edea995c9c82418950cde0c2e35e500a6a364cf93bfc0"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/billing-scope/ledger-materialization/README.md",
+      "bytes": 3249,
+      "sha256": "3a0d89305dbd356fee6ed2b8b4dcfe8b0c65ee6602d96f1a432757732030661e"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-retention-consumer/README.md",
+      "bytes": 2697,
+      "sha256": "d15c22c28fc5118e0c09a8cc9fd0a8009a203519788f33403eb6455148e47a18"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/tca-public-tail-consumer/README.md",
+      "bytes": 3074,
+      "sha256": "bfac957f586b775150917cff1499717be0d4f59a4c24f5be5701fa0eb9b1a24b"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/unit-charge-production/README.md",
+      "bytes": 3197,
+      "sha256": "28acf2eb2806ba4e625c963f66e18a6d6b1ee4996c81dc446bb2c3e0bc58fa25"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/common-transaction-retry/README.md",
+      "bytes": 2584,
+      "sha256": "e69c681362b93024b5e88bc395c5ea71a20ecd5a190918cd02e56cfdd08f2644"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/portfolio-state-composition/README.md",
+      "bytes": 1775,
+      "sha256": "be9641a901a97c86a929ea2f91af99ec205814287f1cfb71ae7d26a60fecf676"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/customer-review-production/materials/README.md",
+      "bytes": 4445,
+      "sha256": "8a5e93dff0af12b36d60e16dadd5899a87c3cd79f4a6662012939ac8a7f71cdb"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/j07-j08-receiving/README.md",
+      "bytes": 4780,
+      "sha256": "49fc2078b5348fef72f8aa68950e97704a1a82231206b88b50caf75ceee380ab"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-plan-ledger-api/README.md",
+      "bytes": 2948,
+      "sha256": "79d3d03cb21e8d0c5632196dcf2b217e6812d18e809d6f30b9cfda32fc23fc10"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/billing-scope/ledger-materialization/native-manifest.json",
+      "bytes": 19839,
+      "sha256": "b307d223685a03a8aa4c8cc865db2945ed7d254064aa05e0a2a46ad051668fe9"
+    }
+  ],
+  "unresolvedHistoricalCitations": [],
+  "gaps": [
+    {
+      "id": "GAP-CF",
+      "classification": "implementation_missing",
+      "tasks": ["E06-3"],
+      "criteria": ["V04", "V05", "EE-DATA-06"],
+      "files": [
+        "src/infrastructure/db/repositories/billing-scope-projection-reader.ts",
+        "src/application/enterprise/use-cases/compare-billing-scope.ts",
+        "src/domain/enterprise/billing-scope-comparison.ts"
+      ],
+      "observed": "readProjection returns counterfactual:null; CompareBillingScope returns COUNTERFACTUAL_MISSING; domain has ordered demand/model_mix/price/operations/fx/tax_credits pure contract",
+      "required": "server-fixed original/scenario/price/demand/etc revisions plus identical-engine replay chain and row-level hashes must feed projection; missing counterfactual stays unknown; mock bridge cannot await customer input"
+    },
+    {
+      "id": "GAP-SHARED",
+      "classification": "implementation_missing_narrow_bridge",
+      "tasks": ["E03-3", "E04-2", "E04-6"],
+      "criteria": ["EE-CALC-02", "EE-MODEL-09", "T05", "T12"],
+      "files": [
+        "src/infrastructure/db/repositories/tca-ledger-store.ts",
+        "src/application/tca/ports/cost-ledger-repository.ts"
+      ],
+      "observed": "unsupportedBoundary rejects non-null allocationPolicyRevisionId; unsupportedLine rejects scope.kind shared_pool. Existing enterprise resource/allocation/portfolio arithmetic+typed storage are present.",
+      "required": "same-tx fixed resource/allocation read proof and native shared-pool boundary/line adapter+immutable validation; do not remove guards or claim all E04 missing"
+    },
+    {
+      "id": "GAP-J07-J08",
+      "classification": "active_UI_full_oracle_verification",
+      "tasks": ["E07-3", "E07-6", "E07-8", "E08-4"],
+      "criteria": ["C10", "EE-VERIFY-01", "EE-FLOW-10", "EE-DATA-06", "EE-DATA-11", "EE-DATA-12"],
+      "files": [
+        "src/app/enterprise/server/server-billing-scope-panel.tsx",
+        "src/app/enterprise/server/server-customer-review-materials-panel.tsx",
+        "src/app/enterprise/server/server-economic-evaluation-result.tsx",
+        "src/app/enterprise/server/server-review-output-client.tsx"
+      ],
+      "observed": "latest handed-off UI32=14PASS/12FAIL/6UNRUN; J07 FAIL/J08 UNRUN. Required API now exists; stale claims of billing/partial-material API absence are no longer current implementation gaps.",
+      "required": "active UI worker completes same service/definition/period cost+outcome+value→new native TC/Economic→fixed report/CSV; public pointer+quote/revenue J08, corrections/rights/cancel/retry/back/revisit; no automatic promotion from representative pass"
+    },
+    {
+      "id": "GAP-EVENT",
+      "classification": "cross_expression_proof_not_yet_verified",
+      "tasks": ["E03-3", "E06-1", "E06-3"],
+      "criteria": ["T10", "EE-CALC-02"],
+      "files": [
+        "src/application/enterprise/use-cases/materialize-billing-ledger.ts",
+        "src/domain/tca/cost-ledger.ts"
+      ],
+      "observed": "native bill command and supported legacy projection exist; per-ledger duplicate checks and replay passed. Original combined engine/billing/included-GPU canonical event acceptance has not been proved.",
+      "required": "same fixed business event entered through all three representations, one sum or explicit duplicate rejection, without altering source meaning. Static guards alone do not prove bridge absence."
+    },
+    {
+      "id": "GAP-PERF",
+      "classification": "verification_remaining",
+      "tasks": ["E08-5"],
+      "criteria": ["EE-VERIFY-07"],
+      "files": [
+        "test/performance/enterprise-benchmarks.ts",
+        "src/infrastructure/db/enterprise-review-unit-of-work.ts"
+      ],
+      "observed": "historical warm pure TC1000/50/20-selected-IDs p95109.910ms and portfolio100/30/90/24mo/20000rows p95135.371ms; SQL/external0; this is not 20 real price/Goodput candidates or cold DB/HTTP.",
+      "required": "latest frozen code, >=30 raw warm samples, cold/SQL/HTTP/current rights, real20candidate price+Goodput, large import and pagination; do not run concurrently with UI/build/coverage"
+    },
+    {
+      "id": "GAP-WHOLE",
+      "classification": "final_gate_and_acceptance_remaining",
+      "tasks": ["E08-1", "E08-2", "E08-3", "E08-4", "E08-6", "E08-7"],
+      "criteria": ["EE-VERIFY-01", "EE-VERIFY-02", "EE-VERIFY-03", "EE-VERIFY-05", "EE-VERIFY-07"],
+      "files": ["vitest.config.mts", "playwright.config.ts", "playwright.platform.config.ts"],
+      "observed": "latest complete whole native gate did not finish after ENOSPC; cf94 source is older than memory storage/UI/billing fixes. Historical6950PASS/application64branch deficit is not latest coverage.",
+      "required": "after UI handoff, freeze source+artifact+lock+journal identities, run sequential whole gates and original180 oracles; customer/real-auth deferred separately"
+    },
+    {
+      "id": "LIMIT-BILL",
+      "classification": "implemented_restriction_not_silent_fallback",
+      "tasks": ["E06-1", "E06-3"],
+      "criteria": ["EE-DATA-06"],
+      "files": ["src/application/enterprise/use-cases/materialize-billing-ledger.ts"],
+      "observed": "native materialization permits period_cost and uniform chosen category/legacyComponent/owner; nominal_cash without payment proof and multiple category mappings return422.",
+      "required": "retain payment-proof guard; if mock journeys need multi-category/native payment inputs, add explicit typed row/category/payment policy instead of guessing cashDate or amounts"
+    },
+    {
+      "id": "DEFER-ACTUAL",
+      "classification": "CUSTOMER_01_04_05_not_mock_feature_exemption",
+      "tasks": ["E03-6", "E07-3", "E08-4"],
+      "criteria": ["EE-UX-14"],
+      "files": ["src/infrastructure/db/repositories/enterprise-operating-repository.ts"],
+      "observed": "actualExecutionReader null fails closed for real execution/observed claims. Synthetic stage events and role/capacity guards exist.",
+      "required": "current acceptance uses separately stored synthetic planned/assigned/executed/observed events and clear non-actual labels; live execution/account/customer effect remain deferred, not a reason to omit mock flow"
+    },
+    {
+      "id": "LIMIT-DOCUMENT",
+      "classification": "explicit_manual_review_policy_and_broader_oracle_remaining",
+      "tasks": ["E02-5", "E06-1", "E08-5"],
+      "criteria": ["C09", "EE-SYS-10"],
+      "files": [
+        "src/infrastructure/enterprise/document-extraction.ts",
+        "src/application/enterprise/use-cases/review-document-extraction.ts"
+      ],
+      "observed": "CSV is actually parsed; non CSV/text returns manual_review_required; DOCX/PDF automatic extraction is not implemented in this adapter.",
+      "required": "manual-review protection can be evidence for a safe restriction, not automatic PDF/DOCX extraction/cancel/partial success. Plan MIME/20MiB/DOCX100MiB/PDF200 limits and workflow need separate acceptance if required."
+    }
+  ],
+  "newerProofs": [
+    {
+      "name": "billing-native-ledger-543d446f",
+      "criterionIds": [
+        "T10",
+        "V01",
+        "V02",
+        "V03",
+        "C01",
+        "C04",
+        "C05",
+        "C06",
+        "C08",
+        "EE-CALC-02",
+        "EE-DATA-03",
+        "EE-DATA-04",
+        "EE-DATA-06",
+        "EE-DATA-09",
+        "EE-DATA-10",
+        "EE-DATA-12",
+        "EE-MODEL-04",
+        "EE-MODEL-11",
+        "EE-MODEL-12",
+        "EE-SYS-03",
+        "EE-SYS-05",
+        "EE-SYS-06",
+        "EE-SYS-09",
+        "EE-SYS-11",
+        "EE-SYS-13"
+      ],
+      "taskIds": [
+        "E01-3",
+        "E01-4",
+        "E01-5",
+        "E01-6",
+        "E02-2",
+        "E02-3",
+        "E03-3",
+        "E06-1",
+        "E06-2",
+        "E06-3"
+      ],
+      "report": "docs/operations/enterprise-ai-economics/billing-scope/ledger-materialization/README.md",
+      "scope": "synthetic demo; actual formal memory SQL/UoW/audit/idempotency/native TC/CSV/162table encrypted restore; 10 own+49 related+5 storage; whole counterfactual/ROI/browser not proved",
+      "automaticProductPromotion": false
+    },
+    {
+      "name": "raw-retention",
+      "criterionIds": ["C05", "EE-MODEL-12", "EE-DATA-03", "EE-DATA-12", "EE-SYS-09"],
+      "taskIds": ["E01-6", "E02-2", "E02-3", "E08-6"],
+      "report": "docs/operations/enterprise-ai-economics/evidence-retention-consumer/README.md",
+      "scope": "synthetic demo retention/hold/tombstone, fixed TC past preservation and strict restore; all affected runs/concurrent whole outputs remain separate",
+      "automaticProductPromotion": false
+    },
+    {
+      "name": "public-p99-persisted",
+      "criterionIds": ["G04", "G05"],
+      "taskIds": ["E02-5", "E03-4"],
+      "report": "docs/operations/enterprise-ai-economics/tca-public-tail-consumer/README.md",
+      "scope": "same actual public154 rows, selected64/excluded90; Input7/Result3/UoW/Next GET/CSV/restore; unrecorded units unknown, no customer joint pass rate",
+      "automaticProductPromotion": false
+    },
+    {
+      "name": "typed-charge-units",
+      "criterionIds": ["T08", "C01", "EE-MODEL-06"],
+      "taskIds": ["E03-3", "E03-4"],
+      "report": "docs/operations/enterprise-ai-economics/unit-charge-production/README.md",
+      "scope": "typed GB/GiB and FX proof plus historical engines; synthetic calculation/store/HTTP/TC/restore",
+      "automaticProductPromotion": false
+    },
+    {
+      "name": "whole-callback-retry",
+      "criterionIds": ["C08", "EE-MODEL-11", "EE-SYS-05"],
+      "taskIds": ["E01-5", "E08-3"],
+      "report": "docs/operations/enterprise-ai-economics/common-transaction-retry/README.md",
+      "scope": "local PostgreSQL two independent connections for common UoW; separate UoWs are not automatically covered",
+      "automaticProductPromotion": false
+    },
+    {
+      "name": "portfolio-current-state",
+      "criterionIds": ["EE-FLOW-03", "EE-MODEL-10", "EE-SYS-08", "EE-UX-03"],
+      "taskIds": ["E05-5", "E05-6", "E07-5"],
+      "report": "docs/operations/enterprise-ai-economics/portfolio-state-composition/README.md",
+      "scope": "registered current authorization/budget state GET and native Next entry; complete approval/browser/baseline journey separate",
+      "automaticProductPromotion": false
+    },
+    {
+      "name": "customer-materials",
+      "criterionIds": ["C10", "EE-FLOW-10", "EE-DATA-11"],
+      "taskIds": ["E02-4", "E06-3", "E07-6"],
+      "report": "docs/operations/enterprise-ai-economics/customer-review-production/materials/README.md",
+      "scope": "synthetic customer-mode native TC/Economic SQL/Next entry/current rights/restore/durable reopening; full public/quote/revenue/J08 browser pending",
+      "automaticProductPromotion": false
+    },
+    {
+      "name": "ui-received-byte-proof",
+      "criterionIds": ["EE-VERIFY-01", "EE-VERIFY-02"],
+      "taskIds": ["E07-1", "E07-2", "E07-3", "E07-4", "E07-5", "E07-6", "E07-7", "E07-8", "E08-1"],
+      "report": "docs/operations/enterprise-ai-economics/j07-j08-receiving/README.md",
+      "scope": "original271+extra22/53/7 Git blobs and native222+44 verified; historical worker claims retained; new final browser not executed",
+      "automaticProductPromotion": false
+    },
+    {
+      "name": "legacy-projection-consumer",
+      "criterionIds": ["T01", "C01", "EE-CALC-02"],
+      "taskIds": ["E01-3", "E03-3"],
+      "report": "docs/operations/enterprise-ai-economics/legacy-plan-ledger-api/README.md",
+      "scope": "fixed legacy engine projection to native ledger; unbound engine_projection rejected; cross-expression canonical event proof still separate",
+      "automaticProductPromotion": false
+    },
+    {
+      "name": "whole-style-latest",
+      "criterionIds": ["EE-VERIFY-03"],
+      "taskIds": ["E08-2", "E08-7"],
+      "report": "docs/operations/enterprise-ai-economics/billing-scope/ledger-materialization/native-manifest.json",
+      "scope": "type/scopedlint0/full lint282warnings/full format/arch1730-9079/db162/static PASS; whole coverage/build/e2e not executed on this source SHA",
+      "automaticProductPromotion": false
+    }
+  ],
+  "nonCriterionClaims": [
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "server_registration",
+        "status": "pass",
+        "execution_and_data": "actual_adapter/synthetic_data",
+        "mode": "demo/customer",
+        "actual_evidence": "client observed/actor/hash/scope extra 400; server declared_assumption/syntheticDependency=true 고정; UUID와 scenario 원문/head/hash 대사",
+        "evidence_file": "test/integration/http/enterprise/workload-mapping-api.test.ts;test/unit/infrastructure/enterprise/workload-mapping-schema.test.ts",
+        "remaining_dependency": "customer labels are synthetic fixtures"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "split_typed_store",
+        "status": "pass",
+        "execution_and_data": "actual_adapter/synthetic_data",
+        "mode": "demo",
+        "actual_evidence": "payload/hash/metadata/allocation rows 및 fixed service 기간 대사; immutable UPDATE/TRUNCATE 거부; readonly repo write 거부",
+        "evidence_file": "test/integration/db/enterprise/workload-mapping-repository.test.ts",
+        "remaining_dependency": "actual0034 strictbackup verified by production cross-check; Next/browser separate"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "cas_and_history",
+        "status": "pass",
+        "execution_and_data": "actual_adapter/synthetic_data",
+        "mode": "demo",
+        "actual_evidence": "binding와 policy 정정 201; 같은 expected generation 재전송 409; 과거 fixed revision 재방문 200",
+        "evidence_file": "test/integration/http/enterprise/workload-mapping-api.test.ts",
+        "remaining_dependency": "independent PostgreSQL connection race is unrun"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "same_tx_registered_audit",
+        "status": "pass",
+        "execution_and_data": "actual_adapter/synthetic_data",
+        "mode": "demo",
+        "actual_evidence": "등록/binding/policy audit failure 500 뒤 identity/revision/allocation/proof/audit 및 success idempotency 기록 rollback",
+        "evidence_file": "test/integration/http/enterprise/workload-mapping-api.test.ts",
+        "remaining_dependency": "production DrizzleWorkloadMappingUnitOfWork and actual0034 verified; Next registration separate"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "idempotency_current_access",
+        "status": "pass",
+        "execution_and_data": "actual_adapter/synthetic_data",
+        "mode": "demo",
+        "actual_evidence": "같은 key 기록 1개; actor의 오래된 admin role 대신 현재 DB viewer 회수 시 replay 403",
+        "evidence_file": "test/integration/http/enterprise/workload-mapping-api.test.ts",
+        "remaining_dependency": "common Next composition pending"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "current_source_rights",
+        "status": "pass",
+        "execution_and_data": "actual_adapter/synthetic_data",
+        "mode": "demo",
+        "actual_evidence": "현재 process/internal_report denied 후 과거 read 200 유지; 새 process/replay 거부; target coverage 전부 필요",
+        "evidence_file": "test/integration/http/enterprise/workload-mapping-api.test.ts",
+        "remaining_dependency": "actual customer source onboarding deferred"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "read_only_http",
+        "status": "pass",
+        "execution_and_data": "actual_adapter/synthetic_data",
+        "mode": "demo",
+        "actual_evidence": "GET 저장 후 재방문/list mutation SQL 0; private,no-store; 중복 query 400; writer default false 422",
+        "evidence_file": "test/integration/http/enterprise/workload-mapping-api.test.ts;test/integration/db/enterprise/workload-mapping-repository.test.ts",
+        "remaining_dependency": "browser mobile/back/cancel UI-owned"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "scenario_head_and_raw_hash",
+        "status": "pass",
+        "execution_and_data": "actual_adapter/synthetic_data",
+        "mode": "demo",
+        "actual_evidence": "actual save revision 후 새 등록의 stale head 409; 기존 replay fixed proof 201; 원문/normalized 전체hash 변조 strict reader 거부",
+        "evidence_file": "test/integration/http/enterprise/workload-mapping-api.test.ts;test/unit/infrastructure/enterprise/workload-mapping-schema.test.ts",
+        "remaining_dependency": "fixed refs remain immutable across head change"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "postgres_multi_connection_race",
+        "status": "unrun",
+        "execution_and_data": "not_executed",
+        "mode": "not_executed",
+        "actual_evidence": "순차 CAS/idempotency만 확인; PGlite를 별도 PostgreSQL 경합으로 확대하지 않음",
+        "evidence_file": "",
+        "remaining_dependency": "dedicated PostgreSQL race environment"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "production_uow_0034_strict_backup",
+        "status": "pass",
+        "execution_and_data": "actual_adapter/actual_migration/synthetic_data",
+        "mode": "demo/customer",
+        "actual_evidence": "실제0034 적용 journalhash 전체대사;135publictable/snapshot 일치;scenariohead 복합FK;productionUoW HTTP;등록/policy/binding strictreader 정상restore 및 자기일치 손상2종 INTEGRITY 거부",
+        "evidence_file": "test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts;test/integration/http/enterprise/workload-mapping-api.test.ts;test/integration/db/enterprise/workload-mapping-common.test.ts",
+        "remaining_dependency": "Next composition + real browser + independent PostgreSQL unrun"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E07-2/S02",
+      "taskId": "E07-2",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E07-2/S02",
+        "case": "real_browser_mapping_journey",
+        "status": "unrun",
+        "execution_and_data": "not_executed",
+        "mode": "not_executed",
+        "actual_evidence": "실제 브라우저 저장·재방문·정정·반복클릭·취소·뒤로·모바일은 UI 담당",
+        "evidence_file": "",
+        "remaining_dependency": "UI owner + Next composition"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "CUSTOMER-01~05",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "CUSTOMER-01~05",
+        "case": "actual_customer_and_operations",
+        "status": "unrun",
+        "execution_and_data": "not_executed",
+        "mode": "not_executed",
+        "actual_evidence": "실고객 연동/실인증/운영DB/고객 효과/배포는 승인된 현재05mock 범위 밖",
+        "evidence_file": "docs/plans/enterprise-ai-economics/05-current-delivery-scope.md",
+        "remaining_dependency": "explicit later authorization and customer evidence"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "E03-1",
+      "taskId": "E03-1",
+      "report": "docs/operations/enterprise-ai-economics/workload-mapping/workload-mapping-acceptance.csv",
+      "row": {
+        "criterion": "E03-1",
+        "case": "next_composition_routes",
+        "status": "unrun",
+        "execution_and_data": "not_executed",
+        "mode": "not_executed",
+        "actual_evidence": "HTTP factory10handler의 운영 Next/container/API등록은 통합 담당 작업; 전용 시험은 Request/Response factory를 직접 호출",
+        "evidence_file": "src/infrastructure/http/routes/enterprise-workload-mapping-api.ts",
+        "remaining_dependency": "integration owner + Next registration"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-STAGE-GUARD",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-STAGE-GUARD",
+        "task_ids": "E03-6",
+        "scope": "HTTP counterexamples",
+        "status": "pass",
+        "execution_basis": "actual_server_synthetic_demo",
+        "fixture": "고정 단계 chain 및 execution ref",
+        "expected_and_observed": "단계 건너뛰기/실행 누락/위조 target 개정422; classification IDs 누락409 VALIDATION_REQUIRED; 결과 해시 위조500 INTEGRITY_VIOLATION; 사건 수 불변",
+        "evidence": "operations-api.test.ts",
+        "limits": "status는 공통 responses.ts 계약을 사용; 무결성 실패를 성공으로 완화하지 않음"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-SCOPE",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-SCOPE",
+        "task_ids": "E03-5;E03-6",
+        "scope": "DB + HTTP",
+        "status": "pass",
+        "execution_basis": "actual_server_synthetic_demo",
+        "fixture": "조직 UUID; demo/customer 분리",
+        "expected_and_observed": "다른 조직/다른 mode는404; strict actor/hash/scope 위조400; 중복 query400",
+        "evidence": "operating-repository.test.ts;operations-api.test.ts",
+        "limits": "customer는 조회 격리 반례; 고객 연동 자료 없음"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-CAS",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-CAS",
+        "task_ids": "E03-5;E03-6",
+        "scope": "HTTP stale tabs",
+        "status": "pass",
+        "execution_basis": "actual_server_synthetic_demo",
+        "fixture": "동일 head + generation1",
+        "expected_and_observed": "첫 수정201; 낡은 수정409 STALE_REVISION; 과거 immutable 개정 보존",
+        "evidence": "operations-api.test.ts",
+        "limits": "PGlite 시험; 실제 브라우저 두 탭은 UI 담당 범위"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-IDEMPOTENCY",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-IDEMPOTENCY",
+        "task_ids": "E03-5;E03-6",
+        "scope": "HTTP repeat + fresh role",
+        "status": "pass",
+        "execution_basis": "actual_server_synthetic_demo",
+        "fixture": "동일 멱등 key; DB membership editor→viewer",
+        "expected_and_observed": "한 identity/개정·사건만 저장; replay 현재 역할 회수403",
+        "evidence": "operations-api.test.ts",
+        "limits": "실제 현재권한·Drizzle 멱등 repo 사용"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-READ-RIGHTS",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-READ-RIGHTS",
+        "task_ids": "E03-5;E03-6",
+        "scope": "HTTP + typed evidence rights",
+        "status": "pass",
+        "execution_basis": "actual_server_synthetic_demo",
+        "fixture": "권리개정 process true→false; read true 유지",
+        "expected_and_observed": "고정 과거 GET200; 새 저장/새 민감도422 VALIDATION_BLOCKED",
+        "evidence": "operations-api.test.ts",
+        "limits": "read에 process/internal_report를 소급 요구하지 않음"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-READ-NOWRITE",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-READ-NOWRITE",
+        "task_ids": "E03-5;E03-6",
+        "scope": "SQL trace",
+        "status": "pass",
+        "execution_basis": "actual_server_synthetic_demo",
+        "fixture": "GET 재방문·서비스 목록·POST sensitivity",
+        "expected_and_observed": "INSERT/UPDATE/DELETE/TRUNCATE 0; readSnapshot 조회 포트에 insert 없음",
+        "evidence": "operating-repository.test.ts;operations-api.test.ts",
+        "limits": "POST sensitivity는 read-only/idempotencyExempt; 계산·조회는 저장 명령과 분리"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-ATOMIC",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-ATOMIC",
+        "task_ids": "E03-5;E03-6",
+        "scope": "HTTP → common UoW → audit",
+        "status": "pass",
+        "execution_basis": "actual_server_synthetic_demo",
+        "fixture": "실제 감사 append 후 합성 실패; 잘못된 labor 고정 참조",
+        "expected_and_observed": "감사 실패500 뒤 identity/revision/audit/멱등 성공0; 잘못된 참조422 뒤 orphan identity0",
+        "evidence": "operations-api.test.ts",
+        "limits": "감사만 mock으로 대체하지 않음; 등록한 공통 audit action+실제 repo 사용"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-CAPACITY",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-CAPACITY",
+        "task_ids": "E03-6",
+        "scope": "HTTP + organization row guard",
+        "status": "pass",
+        "execution_basis": "actual_server_synthetic_demo",
+        "fixture": "계산 순확보5200; 원천operator-capacity",
+        "expected_and_observed": "5300 또는 fake source 거부; 5200 예약 후1 추가 거부; Promise.all 5200 두 요청 중 저장1/identity1",
+        "evidence": "operating-revisions.test.ts;redeployment-plan.test.ts;operations-api.test.ts",
+        "limits": "PGlite 단일 연결의 Promise.all; DB 조직 lock+변경없는 model row version guard 코드"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-CAPACITY",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-CAPACITY",
+        "task_ids": "E03-6",
+        "scope": "live PostgreSQL two connections",
+        "status": "unrun",
+        "execution_basis": "not_executed",
+        "fixture": "repeatable-read 동시 두 connection",
+        "expected_and_observed": "row guard의 실제 PostgreSQL 40001 재시도 경쟁 검증 미실행",
+        "evidence": "integration owner follow-up",
+        "limits": "PGlite가 요청을 직렬화하므로 별도 두 연결 시험 결과로 확대하지 않음"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-IMMUTABLE",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-IMMUTABLE",
+        "task_ids": "E03-5;E03-6",
+        "scope": "owned DDL + strict reader",
+        "status": "pass",
+        "execution_basis": "actual_server_synthetic_demo",
+        "fixture": "3개 운영 table + payload hash/typed metadata",
+        "expected_and_observed": "개정·사건 UPDATE/TRUNCATE 거부 /immutable/i; getRevision은 사건 typed rows와 고정 payload를 대사",
+        "evidence": "operating-repository.test.ts;operations-api.test.ts",
+        "limits": "기준선에0033 table이 없을 때만 소유 fixture DDL 적용"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-DEFAULT-OFF",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-DEFAULT-OFF",
+        "task_ids": "E03-5;E03-6",
+        "scope": "HTTP capability + Origin",
+        "status": "pass",
+        "execution_basis": "actual_server_synthetic_demo",
+        "fixture": "operations default false; foreign Origin",
+        "expected_and_observed": "disabled writer422 ENGINE_VERSION_UNAVAILABLE; 외부 Origin403",
+        "evidence": "operations-api.test.ts;operating-audit-contract.test.ts",
+        "limits": "서버 환경/실인증 설정 변경 없음"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    },
+    {
+      "originalScopeId": "OPS-0033",
+      "taskId": null,
+      "report": "docs/operations/enterprise-ai-economics/operations/operations-worker-acceptance.csv",
+      "row": {
+        "criterion_id": "OPS-0033",
+        "task_ids": "E03-5;E03-6",
+        "scope": "numbered migration + backup + composition",
+        "status": "unrun",
+        "execution_basis": "not_executed_here",
+        "fixture": "integration common a3e9d77",
+        "expected_and_observed": "통합 담당 소유0033/journal/index/backup·thin Next 등록의 전체 선행 checkout 검증 미실행",
+        "evidence": "integration owner follow-up",
+        "limits": "이 checkout은 a3e9d77 소스3blob만 사용; 전체 migration history를 가져오지 않음"
+      },
+      "classification": "worker_scope_outside_original_180;not_automatically_mapped"
+    }
+  ],
+  "activeUIBuildPriority": true,
+  "currentPlatformCustomerGate": "DEFERRED_CUSTOMER_05;not_mock_PASS",
+  "storage": {
+    "hardDiskFixtureFreeMinimumGiB": 16,
+    "perRunDiskSlots": 8,
+    "perClosedDBMiB": 512,
+    "aggregateLogicalGiB": 4,
+    "globalReservationOrOSQuota": false,
+    "operationalPlanningFreeGiB": 24,
+    "planningFreeIsConservativeUnmeasuredBuildReserve": true
+  },
+  "fullLatestAcceptance": "pending_UI_delivery_and_source_freeze_then_sequential_gates",
+  "full55CompletionClaim": false,
+  "full180CompletionClaim": false,
+  "resolvedHistoricalLineCitations": [
+    {
+      "criterionId": "EE-UX-08",
+      "reference": "test/e2e/enterprise-ui/followup.spec.ts:12",
+      "status": "file_exists;line_pointer_requires_final_oracle_review"
+    },
+    {
+      "criterionId": "EE-UX-13",
+      "reference": "test/e2e/enterprise-ui/followup.spec.ts:59",
+      "status": "file_exists;line_pointer_requires_final_oracle_review"
+    },
+    {
+      "criterionId": "EE-UX-14",
+      "reference": "test/e2e/enterprise-ui/followup.spec.ts:109",
+      "status": "file_exists;line_pointer_requires_final_oracle_review"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "sourceHead": "543d446f2d0cd85e86ab15a712d7936900b4ab3a",
+  "utc": "2026-10-09T01:57:04.944Z",
+  "interpretation": "Committed code evidence for two narrow implementation gaps; static source review, no new tests or product completion claim.",
+  "evidence": [
+    {
+      "gap": "GAP-CF",
+      "path": "src/infrastructure/db/repositories/billing-scope-projection-reader.ts",
+      "from": 172,
+      "to": 186,
+      "token": "counterfactual: null",
+      "gitBlob": "53b7aff69aaf26c97b8d8a788b30798cd3d139cf",
+      "committedBytes": 9823,
+      "committedSha256": "6bf1f7f30d34339843d896f6e93421c18236b9e9ce5e8cecebee82873fd72715",
+      "snippet": "    )\n    return {\n      syntheticDependency: true,\n      plan,\n      outcome,\n      values,\n      counterfactual: null,\n      lineage: {\n        mapping: { id: v.id, payloadHash: v.payloadHash },\n        service: v.service,\n        ledger: v.ledger,\n        boundary: v.boundary,\n        definition: v.definition,\n        costLines: v.costLines,\n        sources: lineage,"
+    },
+    {
+      "gap": "GAP-CF",
+      "path": "src/application/enterprise/use-cases/compare-billing-scope.ts",
+      "token": "COUNTERFACTUAL_MISSING",
+      "from": 111,
+      "to": 124,
+      "gitBlob": "1f7fe67c60097f8a0f9e33a3aed122bc98ab63eb",
+      "committedBytes": 5888,
+      "committedSha256": "fca4a973f3dbbeee31c2137481665d8fcf88aa9eb479f08525bbacac62f08de5",
+      "snippet": "          ? { status: 'unknown' as const, reasonCode: 'OUTCOME_VALUE_NOT_SELECTED' }\n          : billingJoinedScope(snapshot.plan, snapshot.outcome, snapshot.values)\n      const variance =\n        costComparison.status === 'calculated' && snapshot.counterfactual\n          ? explainBillingVariance(snapshot.plan, costComparison.actual, snapshot.counterfactual)\n          : {\n              status: 'unknown' as const,\n              reasonCode:\n                costComparison.status === 'unknown'\n                  ? costComparison.reasonCode\n                  : 'COUNTERFACTUAL_MISSING',\n            }\n      const realizedRoi = {\n        status: 'unknown' as const,"
+    },
+    {
+      "gap": "GAP-SHARED",
+      "path": "src/infrastructure/db/repositories/tca-ledger-store.ts",
+      "from": 93,
+      "to": 112,
+      "token": "value.scope.kind === 'shared_pool'",
+      "gitBlob": "70562c0dd081f41ddfd95670a6d010829e9c0229",
+      "committedBytes": 31778,
+      "committedSha256": "b407c689f1a066580be79e75ee2f37903b7d8d09b86e64d890ab18f006623333",
+      "snippet": "  private unsupportedBoundary(value: CostBoundaryRevision, writing: boolean) {\n    if (value.allocationPolicyRevisionId !== null)\n      throw new PlatformError(\n        writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',\n        '고정 환산·배부 정책의 검증 저장소가 연결되지 않았습니다.',\n      )\n  }\n  private unsupportedLine(value: CostLineRevision, writing: boolean) {\n    if (\n      value.scope.kind === 'shared_pool' ||\n      (value.origin === 'engine_projection' && value.sourceProjection === undefined) ||\n      (value.origin !== 'manual_assumption' &&\n        value.evidence.length === 0 &&\n        value.sourceProjection === undefined)\n    )\n      throw new PlatformError(\n        writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',\n        '환산·공유 자원·엔진 투영은 고정 검증 정책이 필요하며 원천 기반 비용행에는 근거가 필요합니다.',\n      )\n  }"
+    }
+  ]
+}
