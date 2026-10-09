@@ -512,3 +512,13 @@ UI24f9afb9→6c2f78b2→0271fd97을73353b32/99bf5643/8a8b7b48로 수신했습니
 UI 증거c33eba70는4cd35084로 수신했으며98개 원본/502331bytes를committed Git과manifest에직접대사했습니다. 고정4702 runtime의전체src/scripts/schema/Next/config/test runtime선택prefix를대사해86파일/4456413bytes의확정계약과UI소유수신script를부모에게전달했습니다. source71에누락된추가15개도포함하며UI16파일은보존합니다. script읽기전용verify-only가PASS이고UI대상쓰기는하지않았습니다. root/TC CSV·portfolio-state typed경로와Promise params계약을확인했습니다. 수신98원본만서식수정대상에서보호하고전체format:check도PASS입니다. actual2browser/CSS1/최종whole은아직UNRUN입니다.
 
 2026-10-09T05:37:39Z formal누적2954931458B/headroom1340035838B, Cfree247521546240B입니다. browser320MiB+build1GiB동시가정은cap보다69250306B초과하므로동시예약하지않습니다. UImemory2여정의실제증가량후다음build1GiB와최종coverage예약을각각대사하며한도부족시삭제없이해당실행을UNRUN으로기록합니다. 현재새build/새wholecoverage는시작하지않았습니다. parent가UI소유캐시에서runtime수신·2여정을배정하도록구체인계를완료했습니다.
+
+## 2026-10-09 기존 8개 공백 배분과 동일 사건 선행 계약
+
+44364cbb 기준의 원래180 criterion/55 task 계약을 다시 대조했습니다. T10·EE-CALC-02는 통합 owner의 동일 경제 사건 저장 대사, P02/P03/P06은 별도 공급상품/평가 leaf, UX07·EE-UX-06은 임의 고정 TC lineage UI leaf, EE-UX-08은 server contract transition UI/기존 comparison leaf로 파일 경계를 나눴습니다. 부모 인계 파일 integration-eight-gap-file-boundaries-20261009.md가 구체 경로/선행을 담습니다. 새 worker를 임의로 생성하지 않았습니다. P02/P03/P06 자체에20후보라는 새 수량 조건을 추가하지 않았습니다.
+
+[공통 기대값 여섯 건의 원래 계약 근거](repairs/final-quality-oracles-20261009/original-contract-basis.md)는 감사 허용 사전, artifact별 독립 hash/strict 재현, 정식 journal snapshot의 정확 table 집합, EE-FLOW-02 기준 미정/EE-FLOW-05 부분 초안 저장을 직접 연결합니다. 기존 RED와 보존 대상/불변 반례를 유지하고 수용 문구·threshold를 바꾸지 않았습니다.
+
+[동일 사건 identity 선행](economic-event-identity-foundation/README.md)의 domain/application 및 node 반례7개가 PASS입니다. 새 module 부재 RED와 시험 import 경로 중간 실패를 보존했습니다. mapping의 고정 경제 사건 UUID는 같은 selected plan scope/기간/성분과 hash를 요구하며, 선언 text alias는 org/mode/service/provider/account/기간/성분별 서버 안정 ID로 해석합니다. 유사 금액은 대응 근거가 아닙니다. 현재 실제 materialization/SQL/HTTP/UI에 연결하지 않았고, 기존 v1 binding/과거 UUID와 현재 UI frozen4702 runtime을 바꾸지 않았습니다. 새 저장 버전·proof strict read/append migration·중복 채택 거부를 이어 연결해야 합니다. T10/EE-CALC-02 전체 PASS로 올리지 않았습니다.
+
+실제 UI browser-r1의 billing-scope-mappings POST500은 INTEGRITY_VIOLATION, 새 mapping_revision0건이며, resources는 업무B picker 요소 미발견입니다. 외부 trace/log를 읽기 전용으로 대사했고 제품 검증/SQL/감사 중 정확 최초 cause는 UI fixture에서 수집 중입니다. 원인 없이 요청에서counterfactual을 제거하거나 기대값을 줄이지 않습니다. 해당 캐시/프로세스/파일은 직접 수정하지 않았습니다. UI가 무거운 실행 우선권을 유지하며 추가 build·whole coverage/E2E는 대기합니다. 운영/삭제/고객/인증/외부발송/main 변경을 수행하지 않았습니다.
