@@ -1,0 +1,21 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7
+
+ ✓ |dom| test/unit/presentation/enterprise/server-customer-economic-result.test.tsx (4 tests) 417ms
+   ✓ 고객 자료 평가의 native Economic 조회 연결 · HTTP/DB는 mocked (4)
+     ✓ 재방문은 customer 고정 run을 조회하고 현재 read 403 뒤 보호 결과·보고 대상을 지우며 재조회로만 복원한다 342ms
+ ✓ |dom| test/unit/presentation/enterprise/server-economic-evaluation-result.test.tsx (2 tests) 133ms
+ ✓ |node| test/unit/presentation/enterprise/j08-commercial-materials.test.ts (2 tests) 24ms
+ ✓ |node| test/unit/presentation/enterprise/customer-review-public-reference-draft.test.ts (2 tests) 6ms
+ ✓ |node| test/unit/presentation/enterprise/server-review-output-navigation.test.ts (2 tests) 6ms
+ ✓ |node| test/unit/presentation/enterprise/billing-observation-links.test.ts (3 tests) 4ms
+ ✓ |dom| test/unit/presentation/enterprise/server-customer-public-references.test.tsx (3 tests) 1297ms
+   ✓ 초기 고객 입력서 공개 참조의 실제 DOM 조작 (3)
+     ✓ 취소는 요청하지 않고 응답유실·재방문 재시도는 같은 refs/body/key, 선택 변경은 새 key를 사용한다 880ms
+
+ Test Files  7 passed (7)
+      Tests  18 passed (18)
+   Start at  08:59:34
+   Duration  26.45s (environment 68%, setup 13%, import 11%, transform 5%, tests 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/j07-j08-full-followup/owning-small-r4.json

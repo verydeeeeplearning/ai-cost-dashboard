@@ -1,0 +1,87 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7
+
+ ✓ |dom| test/unit/presentation/enterprise/demo-review-storage.test.tsx (8 tests) 2797ms
+   ✓ 시연 검토안의 브라우저 저장 화면 흐름 (8)
+     ✓ S08 고정본을 S09에서 조회하고 입력 변경·새로고침 이후에도 금액과 선택 기록을 보존한다 1771ms
+     ✓ 저장 후 손상 자료를 보관·복구하면 기존 세대를 초기화하고 현재 편집을 유지해 새 저장을 허용한다 358ms
+ ✓ |dom| test/unit/presentation/enterprise/demo-flow.test.tsx (17 tests) 2967ms
+   ✓ 승인한 전사 11개 화면의 데모 흐름 (17)
+     ✓ 전사 현황 화면은 고유 제목·합성 표시·전사 탐색과 본문을 제공한다 363ms
+     ✓ 운영 입력 변경은 실제 공수 재계산이며 불리한 조건도 남긴다 303ms
+     ✓ 고정 검토 이유 초안은 승인·저장 성공이 아니며 출력도 같은 조합을 사용한다 477ms
+     ✓ 상품 분모0과 잘못된 입력은 미산정·오류로 구분하고 이전 평가를 보존한다 414ms
+     ✓ 하위 화면 왕복은 현재 선택·검색을 유지하고 고정 예시를 자동 채택하지 않는다 313ms
+ ✓ |dom| test/unit/presentation/enterprise/planning-panels.test.tsx (4 tests) 1710ms
+   ✓ 독립 계획 패널의 실제 조작 의미 (4)
+     ✓ 계약 조건 편집은 고정을 막고 미확인·취소는 저장하지 않는다 503ms
+     ✓ 대체 경로와 품질 미확인을 표시하고 거부·대기량을 임의로 지우지 않는다 339ms
+     ✓ TC 미확인·0분모·유효값 경계를 유지하고 입력 취소는 저장 기록을 삭제하지 않는다 731ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-screen.test.tsx (4 tests) 1004ms
+   ✓ 전사 투자 배분 합성 화면 (4)
+     ✓ 근거 탭의 화살표 키 이동과 검색 결과가 없는 상태를 제공한다 315ms
+ ✓ |dom| test/unit/presentation/enterprise/ui-workspace.test.tsx (11 tests) 1051ms
+   ✓ 실적 화면 저장과 상태 경계 (11)
+     ✓ 미리보기와 취소는 저장하지 않고 잘못된 행의 확정은 비활성이다 969ms
+ ✓ |dom| test/unit/presentation/enterprise/server-customer-public-references.test.tsx (3 tests) 1191ms
+   ✓ 초기 고객 입력서 공개 참조의 실제 DOM 조작 (3)
+     ✓ 취소는 요청하지 않고 응답유실·재방문 재시도는 같은 refs/body/key, 선택 변경은 새 key를 사용한다 743ms
+     ✓ 잘못된 공개 참조 초안은 보존하며 저장을 막고 실제 bundle 출처와 미확인 권리를 표시한다 307ms
+ ✓ |dom| test/unit/presentation/enterprise/demo-screens.test.tsx (3 tests) 429ms
+   ✓ 전사 현황과 업무 상세의 합성 진입 (3)
+     ✓ 투자 묶음과 별도 확인 항목의 금액을 구분하고 필터를 복원 가능한 callback으로 전달한다 327ms
+ ✓ |dom| test/unit/presentation/enterprise/server-customer-economic-result.test.tsx (4 tests) 349ms
+ ✓ |dom| test/unit/presentation/enterprise/request-boundary.test.tsx (2 tests) 236ms
+ ✓ |dom| test/unit/presentation/enterprise/customer-mutation.test.tsx (2 tests) 345ms
+ ✓ |dom| test/unit/presentation/enterprise/route-shell.test.tsx (5 tests) 180ms
+ ✓ |dom| test/unit/presentation/enterprise/server-tca-panel.test.tsx (2 tests) 220ms
+stderr | test/unit/presentation/enterprise/decision-baseline-notice.test.tsx > 기준안 부족 입력 안내 > 후보가 있어도 자동 지정하지 않고 명시 선택을 안내한다
+In HTML, <p> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <DecisionBaselineNotice revision={{...}}>
+    <ScreenNotice warning={true} title="비교 기준안 미지정...">
+      <div className="_warning_a...">
+        <EnterpriseIcon>
+        <div>
+          <strong>
+>         <p>
+>           <p>
+            ...
+
+<p> cannot contain a nested <p>.
+See this log for the ancestor stack trace.
+
+ ✓ |dom| test/unit/presentation/enterprise/decision-baseline-notice.test.tsx (2 tests) 158ms
+ ✓ |dom| test/unit/presentation/enterprise/server-economic-evaluation-result.test.tsx (2 tests) 155ms
+ ✓ |node| test/unit/infrastructure/enterprise/browser-demo-review-repository.test.ts (12 tests) 246ms
+ ✓ |node| test/unit/application/enterprise/demo-tc-detail.test.ts (3 tests) 160ms
+ ✓ |node| test/unit/application/enterprise/demo-economics.test.ts (3 tests) 39ms
+ ✓ |node| test/unit/infrastructure/enterprise/browser-demo-planning-repository.test.ts (5 tests) 39ms
+ ✓ |node| test/unit/application/enterprise/demo-portfolio.test.ts (3 tests) 35ms
+ ✓ |node| test/unit/application/enterprise/demo-planning.test.ts (5 tests) 30ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts (2 tests) 24ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-create-api-client.test.ts (2 tests) 26ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts (3 tests) 27ms
+ ✓ |node| test/unit/application/enterprise/demo-observations.test.ts (3 tests) 32ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts (2 tests) 26ms
+ ✓ |node| test/unit/application/enterprise/demo-investment-panels.test.ts (1 test) 21ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-tca-api-client.test.ts (2 tests) 30ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-decision-api-client.test.ts (2 tests) 25ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-observation-api-client.test.ts (4 tests) 24ms
+ ✓ |node| test/unit/presentation/enterprise/j08-commercial-materials.test.ts (2 tests) 29ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts (6 tests) 20ms
+ ✓ |node| test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts (3 tests) 13ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-customer-material-api-client.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-billing-scope-api-client.test.ts (2 tests) 7ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-customer-review-api-client.test.ts (2 tests) 9ms
+ ✓ |node| test/unit/presentation/enterprise/server-review-output-navigation.test.ts (2 tests) 7ms
+ ✓ |node| test/unit/presentation/enterprise/customer-review-public-reference-draft.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/presentation/enterprise/billing-observation-links.test.ts (3 tests) 5ms
+
+ Test Files  38 passed (38)
+      Tests  145 passed (145)
+   Start at  09:02:40
+   Duration  37.85s (environment 51%, tests 20%, setup 15%, import 8%, transform 6%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/j07-j08-full-followup/owning-regression-final.json

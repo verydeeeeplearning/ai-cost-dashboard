@@ -1,0 +1,142 @@
+{
+  "sourceSha": "59bb41aa7b7ec1bbc2fd7f129f5cdeb20f6a1eb8",
+  "scope": "UI independent follow-up only",
+  "checks": [
+    {
+      "name": "owning unit/DOM regression",
+      "status": "PASS",
+      "testFiles": 38,
+      "passed": 146,
+      "failed": 0,
+      "mockActual": "HTTP/DB mocked; native bundled public data, parser/domain and browser-storage code actual",
+      "evidence": "evidence/owning-regression-final-r2.json"
+    },
+    {
+      "name": "format-final-r2",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "src/app/enterprise/server/server-review-output-navigation.ts",
+        "src/app/enterprise/server/server-review-output-client.tsx",
+        "test/unit/presentation/enterprise/server-review-output-navigation.test.ts"
+      ],
+      "evidence": "evidence/format-final-r2.txt"
+    },
+    {
+      "name": "lint-final-r2",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "src/app/enterprise/server/server-review-output-navigation.ts",
+        "src/app/enterprise/server/server-review-output-client.tsx",
+        "test/unit/presentation/enterprise/server-review-output-navigation.test.ts"
+      ],
+      "evidence": "evidence/lint-final-r2.txt"
+    },
+    {
+      "name": "architecture-final-r2",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
+        "src",
+        "--config",
+        ".dependency-cruiser.cjs"
+      ],
+      "evidence": "evidence/architecture-final-r2.txt"
+    },
+    {
+      "name": "typecheck-final-r2",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": ["node", "node_modules/typescript/bin/tsc", "--noEmit", "--incremental", "false"],
+      "evidence": "evidence/typecheck-final-r2.txt"
+    },
+    {
+      "name": "scoped lint all source files",
+      "status": "PASS",
+      "fileCount": 22,
+      "evidence": "evidence/lint-final.txt",
+      "followupEvidence": "evidence/lint-final-r2.txt"
+    },
+    {
+      "name": "format all source files",
+      "status": "PASS",
+      "fileCount": 22,
+      "evidence": "evidence/format-final.txt",
+      "followupEvidence": "evidence/format-final-r2.txt"
+    },
+    {
+      "name": "new Next build",
+      "status": "UNRUN",
+      "reason": "parent disk/runtime coordination pause; no new build/browser/DB executed"
+    },
+    {
+      "name": "new actual browser public/Economic/customer CSV/old manifest/mobile flow",
+      "status": "UNRUN",
+      "reason": "parent disk/runtime coordination pause; no new build/browser/DB executed"
+    },
+    {
+      "name": "new actual browser quote/revenue materials flow",
+      "status": "UNRUN",
+      "reason": "parent disk/runtime coordination pause; no new build/browser/DB executed"
+    },
+    {
+      "name": "additional native quote/revenue DB seed",
+      "status": "UNRUN",
+      "reason": "parent disk/runtime coordination pause; no new build/browser/DB executed"
+    },
+    {
+      "name": "same-service actual billing new TC/value/Economic/report compound flow",
+      "status": "UNRUN",
+      "reason": "parent disk/runtime coordination pause; no new build/browser/DB executed"
+    }
+  ],
+  "preservedEarlierFailures": [
+    {
+      "evidence": "evidence/target-public-red.json",
+      "classification": "expected missing modules RED; 0 product tests executed"
+    },
+    {
+      "evidence": "evidence/economic-red.json",
+      "classification": "expected missing component RED; 0 product tests executed"
+    },
+    {
+      "evidence": "evidence/target-public-economic-green.json",
+      "classification": "5 pass/1 fail: substring zero-amount test oracle matched 10 USD; assertion corrected"
+    },
+    {
+      "evidence": "evidence/typecheck-first.txt",
+      "classification": "test fixture selector DEMO-output revision ID was used as fixture input; corrected to PF-Q4"
+    },
+    {
+      "evidence": "evidence/owning-small-r3.json",
+      "classification": "12 pass/2 fail: native revision guard rejected test-only equal entity/revision IDs; corrected fixture IDs"
+    },
+    {
+      "evidence": "evidence/typecheck-r3.txt",
+      "classification": "test-only costKind api did not belong to native costKind union; corrected to reported_cost"
+    },
+    {
+      "evidence": "evidence/architecture-final.txt",
+      "classification": "CLI path typo MODULE_NOT_FOUND; 0 architecture modules inspected. Actual installed CLI later passed."
+    },
+    {
+      "evidence": "evidence/source-commit-initial-error.txt",
+      "classification": "Windows default cp949 JSON read failed before staging; explicit UTF-8 corrected orchestration"
+    }
+  ],
+  "architecture": {
+    "modules": 1705,
+    "dependencies": 8891
+  },
+  "standardIncrementalTypecheck": "UNRUN this follow-up; same tsc noEmit inspection with incremental=false passed",
+  "acceptedCustomerIntegration": false,
+  "operationalApprovalPaymentOrDeployment": false
+}
