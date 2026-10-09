@@ -32,6 +32,8 @@ const eslintConfig = defineConfig([
     'docs/operations/enterprise-ai-economics/evidence-contract-correction/evidence/native-next/compile-proof/compiled-route.js',
     'docs/operations/enterprise-ai-economics/evidence-contract-correction/evidence/provider/run-provider.cjs',
     'docs/operations/enterprise-ai-economics/evidence-d4-reverify/evidence/next/proof/next-compiled-route.js',
+    // UI worker의 원본 label 계측 스크립트는 manifest bytes로 검증합니다.
+    'docs/operations/enterprise-ai-economics/ui-worker-j07-j08-native/evidence/inspect-label.cjs',
   ]),
 ])
 
