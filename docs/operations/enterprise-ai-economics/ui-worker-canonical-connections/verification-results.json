@@ -1,0 +1,195 @@
+{
+  "recordedAt": "2026-10-09T07:49:38.977548+00:00",
+  "sourceCommit": "8654ceb61de2179dcb026e5b68f92aaecf4d4a37",
+  "baseCommit": "5d9552131130aa0f23a382144ae3018e1a72fe97",
+  "runtimeContract": "4702d2752352970eb35144749cf3c12b042d3b91",
+  "receivingCommit": "6ca8d9c566b41c16ef6e50e7c6b95792b82f8c90",
+  "worktree": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7",
+  "branch": "codex/windows-enterprise-ui-v6v7",
+  "files": [
+    "src/infrastructure/api-client/enterprise-tca-lineage-api-client.ts",
+    "src/app/enterprise/server/server-tca-lineage-panel.tsx",
+    "test/support/enterprise-ui-lineage-test-mount.tsx",
+    "test/unit/infrastructure/api-client/enterprise-tca-lineage-export.test.ts",
+    "test/unit/presentation/enterprise/tca-lineage-csv.test.tsx"
+  ],
+  "checks": {
+    "csv-red": {
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "test/unit/infrastructure/api-client/enterprise-tca-lineage-export.test.ts",
+        "--reporter=json",
+        "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\canonical-connections/csv-red.json"
+      ],
+      "exitCode": 1,
+      "seconds": 1.5664358139038086,
+      "counts": {
+        "numTotalTests": 5,
+        "numPassedTests": 0,
+        "numFailedTests": 5,
+        "numPendingTests": 0,
+        "success": false
+      },
+      "testFiles": 1
+    },
+    "csv-green": {
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "test/unit/infrastructure/api-client/enterprise-tca-lineage-export.test.ts",
+        "test/unit/presentation/enterprise/tca-lineage-csv.test.tsx",
+        "test/unit/infrastructure/api-client/enterprise-tca-lineage-api-client.test.ts",
+        "test/unit/presentation/enterprise/tca-lineage-panel.test.tsx",
+        "--reporter=json",
+        "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\canonical-connections/csv-green.json"
+      ],
+      "exitCode": 0,
+      "seconds": 4.382007837295532,
+      "counts": {
+        "numTotalTests": 25,
+        "numPassedTests": 25,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "testFiles": 4
+    },
+    "owning-final": {
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "test/unit/presentation/enterprise/customer-mutation.test.tsx",
+        "test/unit/presentation/enterprise/decision-baseline-notice.test.tsx",
+        "test/unit/presentation/enterprise/demo-flow.test.tsx",
+        "test/unit/presentation/enterprise/demo-review-storage.test.tsx",
+        "test/unit/presentation/enterprise/demo-screens.test.tsx",
+        "test/unit/presentation/enterprise/planning-panels.test.tsx",
+        "test/unit/presentation/enterprise/portfolio-screen.test.tsx",
+        "test/unit/presentation/enterprise/request-boundary.test.tsx",
+        "test/unit/presentation/enterprise/route-shell.test.tsx",
+        "test/unit/presentation/enterprise/server-customer-economic-result.test.tsx",
+        "test/unit/presentation/enterprise/server-customer-public-references.test.tsx",
+        "test/unit/presentation/enterprise/server-economic-evaluation-result.test.tsx",
+        "test/unit/presentation/enterprise/server-tca-panel.test.tsx",
+        "test/unit/presentation/enterprise/ui-workspace.test.tsx",
+        "test/unit/infrastructure/api-client/enterprise-decision-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-observation-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-tca-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-create-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-billing-scope-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-customer-material-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-customer-review-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts",
+        "test/unit/infrastructure/enterprise/browser-demo-planning-repository.test.ts",
+        "test/unit/infrastructure/enterprise/browser-demo-review-repository.test.ts",
+        "test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts",
+        "test/unit/application/enterprise/demo-economics.test.ts",
+        "test/unit/application/enterprise/demo-investment-panels.test.ts",
+        "test/unit/application/enterprise/demo-observations.test.ts",
+        "test/unit/application/enterprise/demo-planning.test.ts",
+        "test/unit/application/enterprise/demo-portfolio.test.ts",
+        "test/unit/application/enterprise/demo-tc-detail.test.ts",
+        "test/unit/presentation/enterprise/billing-observation-links.test.ts",
+        "test/unit/presentation/enterprise/customer-review-public-reference-draft.test.ts",
+        "test/unit/presentation/enterprise/j08-commercial-materials.test.ts",
+        "test/unit/presentation/enterprise/server-review-output-navigation.test.ts",
+        "test/unit/presentation/enterprise/billing-native-ledger.test.ts",
+        "test/unit/presentation/enterprise/server-persistent-command-key.test.ts",
+        "test/unit/presentation/enterprise/billing-counterfactual-draft.test.ts",
+        "test/unit/presentation/enterprise/billing-counterfactual-editor.test.tsx",
+        "test/unit/presentation/enterprise/shared-resource-allocation-detail.test.tsx",
+        "test/unit/presentation/enterprise/billing-variance-detail.test.tsx",
+        "test/unit/presentation/enterprise/billing-counterfactual-selection.test.ts",
+        "test/unit/presentation/enterprise/shared-resource-native-selection.test.ts",
+        "test/unit/presentation/enterprise/shared-resource-native-panel.test.tsx",
+        "test/unit/infrastructure/api-client/enterprise-shared-resource-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-counterfactual-mapping.test.ts",
+        "test/unit/presentation/enterprise/tca-ledger-allocation-policy.test.tsx",
+        "test/unit/presentation/enterprise/billing-counterfactual-panel.test.tsx",
+        "test/unit/infrastructure/api-client/enterprise-tca-lineage-api-client.test.ts",
+        "test/unit/presentation/enterprise/tca-lineage-panel.test.tsx",
+        "test/unit/infrastructure/api-client/enterprise-tca-lineage-export.test.ts",
+        "test/unit/presentation/enterprise/tca-lineage-csv.test.tsx",
+        "--reporter=json",
+        "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\canonical-connections\\owning-final.json"
+      ],
+      "exitCode": 0,
+      "seconds": 13.134300231933594,
+      "counts": {
+        "numTotalTests": 209,
+        "numPassedTests": 209,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "testFiles": 55
+    },
+    "typecheck": {
+      "command": ["node", "node_modules/typescript/bin/tsc", "--noEmit"],
+      "exitCode": 0,
+      "seconds": 11.112884998321533
+    },
+    "lint": {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "src/infrastructure/api-client/enterprise-tca-lineage-api-client.ts",
+        "src/app/enterprise/server/server-tca-lineage-panel.tsx",
+        "test/support/enterprise-ui-lineage-test-mount.tsx",
+        "test/unit/infrastructure/api-client/enterprise-tca-lineage-export.test.ts",
+        "test/unit/presentation/enterprise/tca-lineage-csv.test.tsx"
+      ],
+      "exitCode": 0,
+      "seconds": 4.1850059032440186
+    },
+    "arch": {
+      "command": [
+        "node",
+        "C:/Users/aquap/AppData/Roaming/npm/node_modules/pnpm/bin/pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "seconds": 12.402475118637085
+    },
+    "format-check": {
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "src/infrastructure/api-client/enterprise-tca-lineage-api-client.ts",
+        "src/app/enterprise/server/server-tca-lineage-panel.tsx",
+        "test/support/enterprise-ui-lineage-test-mount.tsx",
+        "test/unit/infrastructure/api-client/enterprise-tca-lineage-export.test.ts",
+        "test/unit/presentation/enterprise/tca-lineage-csv.test.tsx"
+      ],
+      "exitCode": 0,
+      "seconds": 0.5783770084381104
+    }
+  },
+  "uniqueOwningTests": 209,
+  "newOwningTests": 9,
+  "repeatedTargetedTests": 25,
+  "newBrowserRuns": 0,
+  "unrun": [
+    "canonical TC root mount and full/restricted native CSV browser",
+    "EE-UX-08 policy-reader runtime and browser",
+    "P02/P03/P06 typed consumer and browser",
+    "integration native/browser coordinated storage preflight",
+    "customer connection/production/full build"
+  ],
+  "acceptanceUpgrades": 0,
+  "claims": {
+    "downloadPostFileContract": "existing ExportedFile and EnterprisePostDownload reused",
+    "unitMode": "synthetic jsdom and mocked adapters",
+    "actualNewBrowser": false,
+    "durableFileReplay": false,
+    "customerAcceptance": false
+  }
+}

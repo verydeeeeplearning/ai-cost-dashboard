@@ -1,0 +1,13 @@
+evidenceId,status,mode,scope,evidence
+TC-CSV-01,PASS,mock unit,동일 고정 지문과 explicit full/restricted POST body,raw/csv-green.json
+TC-CSV-02,PASS,mock unit,CSV 전후 fresh current read와 full 접근 회수 file 제거,raw/csv-green.json
+TC-CSV-03,PASS,mock unit,403·지문 오류·취소가 이전 성공파일을 채택하지 않음,raw/csv-green.json
+TC-CSV-04,PASS,jsdom,Blob/anchor 파일명·bytes size·URL revoke,raw/csv-green.json
+TC-CSV-05,PASS,jsdom,다음 회수/오류가 이전 파일·금액을 제거,raw/csv-green.json
+TC-CSV-06,PASS,jsdom Host,안정 mount callback이 기존 ServerTcaPanel 금액/CSV 제거,raw/csv-green.json
+OWNING-209,PASS,synthetic owning,55파일209고유시험; 집중25중복 합산 없음,raw/owning-final.json
+CANONICAL-TC-CSV,UNRUN,actual browser,공통 mount 및 native full/restricted actual browser 미연결,connection-contract.md
+EE-UX-08,UNRUN,runtime/browser,고정 policy reader runtime closure 미수신,connection-contract.md
+P02-P03-P06,UNRUN,runtime/browser,가격 read projection·consumer approvalTarget 계약 미수신,connection-contract.md
+NEXT-BROWSER,UNRUN,coordination,통합 native 일정/용량측정 후 실행,connection-contract.md
+CUSTOMER,UNRUN,customer,고객 연결 보류,README.md
