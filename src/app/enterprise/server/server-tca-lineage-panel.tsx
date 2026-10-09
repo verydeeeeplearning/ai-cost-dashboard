@@ -1,6 +1,8 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
+import type { ExportedFile } from '@/application/ports/result-exporter'
+import type { EnterprisePostDownload } from '@/infrastructure/api-client/enterprise-tca-api-client'
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
 import type { TcaEvidenceBindingManifest } from '@/application/tca/documents'
 import { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
@@ -22,6 +24,7 @@ export interface ServerTcaLineagePanelProps {
   readonly scope: EnterpriseScopeDto
   readonly initialRunId?: string
   readonly api: PlatformApiClient
+  readonly download?: EnterprisePostDownload
   readonly onProjection?: (view: TcaEvaluationView | null) => void
 }
 /** common 조립은 onProjection으로 기존 금액/CSV도 함께 무효화해야 한다. */
@@ -33,11 +36,18 @@ export function ServerTcaLineagePanel(props: ServerTcaLineagePanelProps) {
     />
   )
 }
-function LineagePanel({ scope, initialRunId, api, onProjection }: ServerTcaLineagePanelProps) {
-  const client = useMemo(() => new EnterpriseTcaLineageApiClient(api), [api]),
+function LineagePanel({
+  scope,
+  initialRunId,
+  api,
+  download,
+  onProjection,
+}: ServerTcaLineagePanelProps) {
+  const client = useMemo(() => new EnterpriseTcaLineageApiClient(api, download), [api, download]),
     [runId, setRunId] = useState(initialRunId ?? ''),
     [snapshot, setSnapshot] = useState<TcaLineageSnapshot | null>(null),
     [source, setSource] = useState<TcaLineageEvidence | null>(null),
+    [csvFile, setCsvFile] = useState<ExportedFile | null>(null),
     [target, setTarget] = useState<string | null>(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState<string | null>(null)
@@ -69,6 +79,7 @@ function LineagePanel({ scope, initialRunId, api, onProjection }: ServerTcaLinea
       setBusy(true)
       setSnapshot(null)
       setSource(null)
+      setCsvFile(null)
       projection.current?.(null)
       try {
         const value = await client.read(scope, saved!, pending.signal)
@@ -96,7 +107,7 @@ function LineagePanel({ scope, initialRunId, api, onProjection }: ServerTcaLinea
     }
   }, [client, initialRunId, referenceKey, scope])
   async function request(
-    kind: 'read' | 'drawer' | 'source',
+    kind: 'read' | 'drawer' | 'source' | 'csv-full' | 'csv-restricted',
     nextTarget?: string,
     binding?: TcaEvidenceBindingManifest,
   ) {
@@ -108,15 +119,27 @@ function LineagePanel({ scope, initialRunId, api, onProjection }: ServerTcaLinea
     setError(null)
     setSnapshot(null)
     setSource(null)
+    setCsvFile(null)
     projection.current?.(null)
     if (nextTarget) setTarget(nextTarget)
     try {
+      const exported =
+        previous && (kind === 'csv-full' || kind === 'csv-restricted')
+          ? await client.exportCsv(
+              scope,
+              previous,
+              kind === 'csv-full' ? 'full' : 'restricted',
+              pending.signal,
+            )
+          : null
       const reply =
         kind === 'source' && previous && binding
           ? await client.readEvidence(scope, previous, binding, pending.signal)
           : null
       const value =
-        reply?.snapshot ?? (await client.read(scope, previous?.view.runId ?? runId, pending.signal))
+        exported?.snapshot ??
+        reply?.snapshot ??
+        (await client.read(scope, previous?.view.runId ?? runId, pending.signal))
       pending.signal.throwIfAborted()
       if (
         nextTarget &&
@@ -129,11 +152,29 @@ function LineagePanel({ scope, initialRunId, api, onProjection }: ServerTcaLinea
       setSnapshot(value)
       setSource(reply)
       projection.current?.(value.view)
+      if (exported?.file) {
+        pending.signal.throwIfAborted()
+        const url = URL.createObjectURL(
+          new Blob([exported.file.content], { type: exported.file.mimeType }),
+        )
+        const anchor = document.createElement('a')
+        anchor.href = url
+        anchor.download = exported.file.fileName
+        document.body.appendChild(anchor)
+        try {
+          anchor.click()
+          setCsvFile(exported.file)
+        } finally {
+          anchor.remove()
+          URL.revokeObjectURL(url)
+        }
+      }
     } catch (e) {
       if (!pending.signal.aborted) {
         setError(e instanceof Error ? e.message : '고정 근거를 조회하지 못했습니다.')
         setSnapshot(null)
         setSource(null)
+        setCsvFile(null)
         projection.current?.(null)
       }
     } finally {
@@ -187,6 +228,7 @@ function LineagePanel({ scope, initialRunId, api, onProjection }: ServerTcaLinea
             setRunId(e.target.value)
             setSnapshot(null)
             setSource(null)
+            setCsvFile(null)
             setTarget(null)
             setError(null)
             projection.current?.(null)
@@ -235,6 +277,24 @@ function LineagePanel({ scope, initialRunId, api, onProjection }: ServerTcaLinea
             ))}
           </ScreenTable>
         </>
+      )}
+      {download && view && (
+        <div className={styles.actions}>
+          <ScreenAction
+            unavailable={busy || view.access !== 'available'}
+            onClick={() => void request('csv-full')}
+          >
+            고정 TC 전체 CSV 다운로드
+          </ScreenAction>
+          <ScreenAction unavailable={busy} onClick={() => void request('csv-restricted')}>
+            고정 TC 제한 메타 CSV 다운로드
+          </ScreenAction>
+        </div>
+      )}
+      {csvFile && (
+        <p role="status">
+          다운로드 {csvFile.fileName} · 서버가 같은 고정 지문과 현재 보고 권리를 확인했습니다.
+        </p>
       )}
       <TcaLineageDrawer
         open={target !== null}

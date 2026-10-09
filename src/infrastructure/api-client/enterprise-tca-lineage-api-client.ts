@@ -1,3 +1,5 @@
+import type { ExportedFile } from '@/application/ports/result-exporter'
+import type { EnterprisePostDownload } from './enterprise-tca-api-client'
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
 import type { EnterpriseFixedEvidenceView } from '@/application/enterprise/dtos/evidence'
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
@@ -99,8 +101,11 @@ function checkLedger(snapshot: TcaLineageSnapshot) {
 /** 기존 고정 GET와 현재 read projection을 이어준다. 금액·도메인 산식을 다시 계산하지 않는다. */
 export class EnterpriseTcaLineageApiClient {
   private readonly tca: EnterpriseTcaApiClient
-  constructor(private readonly api: PlatformApiClient) {
-    this.tca = new EnterpriseTcaApiClient(api)
+  constructor(
+    private readonly api: PlatformApiClient,
+    download?: EnterprisePostDownload,
+  ) {
+    this.tca = new EnterpriseTcaApiClient(api, download)
   }
   async read(
     scope: EnterpriseScopeDto,
@@ -223,5 +228,32 @@ export class EnterpriseTcaLineageApiClient {
     return current.access === 'restricted'
       ? { snapshot: { view: current, ledger: null, allocation: null }, binding, evidence: null }
       : { snapshot: { ...snapshot, view: current }, binding, evidence }
+  }
+  async exportCsv(
+    scope: EnterpriseScopeDto,
+    previous: TcaLineageSnapshot,
+    projection: 'full' | 'restricted',
+    signal?: AbortSignal,
+  ): Promise<{ readonly snapshot: TcaLineageSnapshot; readonly file: ExportedFile | null }> {
+    const current = await this.read(scope, previous.view.runId, signal)
+    checkView(scope, previous.view.runId, current.view, previous.view.fingerprint)
+    signal?.throwIfAborted()
+    if (projection === 'full' && current.view.access === 'restricted')
+      return { snapshot: current, file: null }
+    const file = await this.tca.exportCsv(
+      scope,
+      current.view.runId,
+      current.view.fingerprint,
+      projection,
+      signal,
+    )
+    signal?.throwIfAborted()
+    const latest = await this.read(scope, previous.view.runId, signal)
+    checkView(scope, previous.view.runId, latest.view, previous.view.fingerprint)
+    signal?.throwIfAborted()
+    return {
+      snapshot: latest,
+      file: projection === 'full' && latest.view.access === 'restricted' ? null : file,
+    }
   }
 }
