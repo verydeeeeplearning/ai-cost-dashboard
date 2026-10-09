@@ -482,3 +482,7 @@ bdab44b1→092990fe,6d1d92c3→3d27366f,24273521→d7444068,62b47a17→0a9147f5�
 부모의 UI 빌드·브라우저 우선권을 유지하며 543d446f 기준의 가벼운 문서·소스 검토만 수행했다. 원본55작업의 착수·완료 의존성과 원본180기준(TC90/Enterprise90)의 주·보조 소유·검증 조건을 보존한 tasks-55/criteria-180 CSV를 작성했다. 역사적96PASS/84PARTIAL와 최신 인계UI32행14PASS/12FAIL/6UNRUN은 당시 범위로 남기고 자동 승격0이다. 계획CSV의 planned45를 현재 미구현45로 환산하지 않는다. 실제 코드 조각·Git blob·SHA256으로 청구 반사실 counterfactual:null 연결과 native TC 공유풀/배부 정책 거부라는 좁은 구현 공백2개를 확인했다. 기존 청구 원장 API·검증 engine projection·자원/배부 도메인·원문 보존/만료 등 연결된 기능은 공백에서 제외했다.
 
 UI 수신·mock 공백 수리→코드/lock/SQL/artifact 고정→가벼운 품질 명령→전체coverage→격리webpack build→전체Chromium/11화면/J01~10→로컬PG독립연결→성능/strict복원→180기준 최종 대사의 순차 계획을 final-readiness-review-20261009/에 연결했다. 기존4GiB누적·실행8disk·DB512MiB·생성전16GiB를 유지하고 24GiB는 실측 최소값이 아닌 보수적 준비 제안으로 명시했다. 실제 인증 platform E2E는 CUSTOMER-05 보류이며 로컬 mock 권한 검증과 구분한다. 제품 코드·원본 계획·기준표·output·DB·native·삭제후보를 변경하지 않았고 새시험/build/coverage/브라우저/DB생성·삭제·운영/main변경0이다. 전체55/180 완료를 선언하지 않는다.
+
+### 2026-10-09 청구 반사실 서버 연결
+
+고정 TC 실행의 7단계(scope/demand/model_mix/price/operations/fx/tax_credits)를 mapping v2와 정식0048에 연결했습니다. 기존 v1/원장/TC 불변, 현재 권한·멱등·CAS·unknown·합성 의존을 유지했습니다. 국소20시험과 관련47시험 및 타입/소유lint/format/arch/162table db/static을 확인했습니다. [계약과 실제 증거](billing-scope/counterfactual/README.md)를 기준으로 판단하며 UI 선택·최신 전체 gate·실PG·180기준 전체 완료로 확대하지 않습니다. native RED·중간 실패를 보존했습니다.

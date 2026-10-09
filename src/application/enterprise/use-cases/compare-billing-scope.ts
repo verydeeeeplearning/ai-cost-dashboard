@@ -71,7 +71,7 @@ export class CompareBillingScope {
         references,
       }
       await tx.currentAccess.requireReadAccess(request)
-      const snapshot = await tx.billingScope.read(selection)
+      const snapshot = await tx.billingScope.read(selection, context)
       if (!snapshot) throw new PlatformError('NOT_FOUND')
       if (
         snapshot.plan.organizationId !== selection.organizationId ||

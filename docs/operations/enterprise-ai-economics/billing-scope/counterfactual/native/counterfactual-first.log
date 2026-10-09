@@ -1,0 +1,122 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |node| test/unit/infrastructure/billing-counterfactual-schema.test.ts (3 tests) 9ms
+ ❯ |db| test/integration/http/billing-counterfactual.test.ts (6 tests | 5 failed) 18562ms
+   ❯ 청구 반사실 production HTTP·동일 엔진·불변 저장 (6)
+     × 고정25→수요30→가격24와 실제청구30의 잔차6을 7단계로 계산하고 원본 원장을 보존한다 6749ms
+     × 미확인 model_mix 이후를 0으로 채우지 않고 알려진 수요와 미확인 요인·잔차를 유지한다 1997ms
+     ✓ 가격 단계에서 수량도 바꾼 경우 전체 명령·감사·identity를 rollback한다 2037ms
+     × 같은 key는 원장·매핑·감사를 추가하지 않고 다른 실행 연결 본문은409다 2530ms
+     × process 회수 후 신규 연결·재시도·계산을 거부하고 과거 strict 개정/TC 문서는 불변이다 2625ms
+     × 전체 payloadHash를 다시 계산한 fixed resultHash 위조도 strict reader와 SQL이 거부한다 2622ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/billing-counterfactual.test.ts > 청구 반사실 production HTTP·동일 엔진·불변 저장 > 고정25→수요30→가격24와 실제청구30의 잔차6을 7단계로 계산하고 원본 원장을 보존한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"63820432-6152-428b-9634-2e1678a6d6ef"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ saved test/integration/http/billing-counterfactual.test.ts:79:53
+     77|   async function saved(p: Awaited<ReturnType<typeof prepare>>, body: u…
+     78|     const response = await p.post(body, key), result = await response.…
+     79|     expect(response.status, JSON.stringify(result)).toBe(201)
+       |                                                     ^
+     80|     return result
+     81|   }
+ ❯ test/integration/http/billing-counterfactual.test.ts:83:79
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |db| test/integration/http/billing-counterfactual.test.ts > 청구 반사실 production HTTP·동일 엔진·불변 저장 > 미확인 model_mix 이후를 0으로 채우지 않고 알려진 수요와 미확인 요인·잔차를 유지한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"a8da1fb8-2c11-4e15-a5db-ff9e84f0e1cc"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ saved test/integration/http/billing-counterfactual.test.ts:79:53
+     77|   async function saved(p: Awaited<ReturnType<typeof prepare>>, body: u…
+     78|     const response = await p.post(body, key), result = await response.…
+     79|     expect(response.status, JSON.stringify(result)).toBe(201)
+       |                                                     ^
+     80|     return result
+     81|   }
+ ❯ test/integration/http/billing-counterfactual.test.ts:105:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |db| test/integration/http/billing-counterfactual.test.ts > 청구 반사실 production HTTP·동일 엔진·불변 저장 > 같은 key는 원장·매핑·감사를 추가하지 않고 다른 실행 연결 본문은409다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"baacc119-cdd3-4e36-8bbe-7255b5414d95"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ saved test/integration/http/billing-counterfactual.test.ts:79:53
+     77|   async function saved(p: Awaited<ReturnType<typeof prepare>>, body: u…
+     78|     const response = await p.post(body, key), result = await response.…
+     79|     expect(response.status, JSON.stringify(result)).toBe(201)
+       |                                                     ^
+     80|     return result
+     81|   }
+ ❯ test/integration/http/billing-counterfactual.test.ts:123:62
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |db| test/integration/http/billing-counterfactual.test.ts > 청구 반사실 production HTTP·동일 엔진·불변 저장 > process 회수 후 신규 연결·재시도·계산을 거부하고 과거 strict 개정/TC 문서는 불변이다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"088b14ce-3639-4c40-a47f-87ca23d38714"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ saved test/integration/http/billing-counterfactual.test.ts:79:53
+     77|   async function saved(p: Awaited<ReturnType<typeof prepare>>, body: u…
+     78|     const response = await p.post(body, key), result = await response.…
+     79|     expect(response.status, JSON.stringify(result)).toBe(201)
+       |                                                     ^
+     80|     return result
+     81|   }
+ ❯ test/integration/http/billing-counterfactual.test.ts:131:62
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |db| test/integration/http/billing-counterfactual.test.ts > 청구 반사실 production HTTP·동일 엔진·불변 저장 > 전체 payloadHash를 다시 계산한 fixed resultHash 위조도 strict reader와 SQL이 거부한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"d238794d-f2b6-4943-8891-f2146f8f4464"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ saved test/integration/http/billing-counterfactual.test.ts:79:53
+     77|   async function saved(p: Awaited<ReturnType<typeof prepare>>, body: u…
+     78|     const response = await p.post(body, key), result = await response.…
+     79|     expect(response.status, JSON.stringify(result)).toBe(201)
+       |                                                     ^
+     80|     return result
+     81|   }
+ ❯ test/integration/http/billing-counterfactual.test.ts:147:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 4 passed (9)
+   Start at  11:44:30
+   Duration  23.86s (tests 79%, transform 16%, import 5%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/billing-scope/counterfactual/native/counterfactual-first.json

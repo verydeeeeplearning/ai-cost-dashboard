@@ -1,0 +1,53 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/billing-counterfactual.test.ts(27,26): error TS2554: Expected 3-4 arguments, but got 2.
+test/integration/http/billing-counterfactual.test.ts(27,102): error TS2339: Property 'run' does not exist on type '{ admission: BillingDemoAdmission; import: BillingImportSummaryDto; duplicate: boolean; records: readonly BillingRecordDto[]; nextCursor: number | null; overlap: { ...; }; confirmable: { ...; }; }'.
+test/integration/http/billing-counterfactual.test.ts(36,108): error TS2339: Property 'parse' does not exist on type 'typeof Money'.
+test/integration/http/billing-counterfactual.test.ts(37,69): error TS2339: Property 'parse' does not exist on type 'typeof Money'.
+test/integration/http/billing-counterfactual.test.ts(40,72): error TS2345: Argument of type '{ id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; quantity: { value: string; unit: string; }; rate: any; rateUnitQuantity: string; originalAmount: CalculatedCost; ... 30 more ...; createdBy: string; }' is not assignable to parameter of type 'TcaRevision'.
+  Type '{ id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; quantity: { value: string; unit: string; }; rate: any; rateUnitQuantity: string; originalAmount: CalculatedCost; ... 30 more ...; createdBy: string; }' is not assignable to type 'CostLineRevision'.
+    Types of property 'evidence' are incompatible.
+      Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }[]' is not assignable to type 'readonly EnterpriseEvidenceRef[]'.
+        Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'EnterpriseEvidenceRef'.
+          Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'FixedEvidenceRef & EnterpriseScope & { readonly scope: "organization"; }'.
+            Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is missing the following properties from type 'FixedEvidenceRef': dataType, applicabilityRevisionId
+test/integration/http/billing-counterfactual.test.ts(43,76): error TS2345: Argument of type '{ id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; lines: { payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; ... 33 more ...; createdBy: string; }[]; ... 7 more ...; createdBy: string; }' is not assignable to parameter of type 'TcaRevision'.
+  Type '{ id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; lines: { payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; ... 33 more ...; createdBy: string; }[]; ... 7 more ...; createdBy: string; }' is not assignable to type 'CostLedgerRevision'.
+    Types of property 'lines' are incompatible.
+      Type '{ payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; quantity: { value: string; unit: string; }; rate: any; rateUnitQuantity: string; originalAmount: CalculatedCost; ... 29 more ...; createdBy: string; }[]' is not assignable to type 'readonly CostLineRevision[]'.
+        Type '{ payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; quantity: { value: string; unit: string; }; rate: any; rateUnitQuantity: string; originalAmount: CalculatedCost; ... 29 more ...; createdBy: string; }' is not assignable to type 'CostLineRevision'.
+          Types of property 'evidence' are incompatible.
+            Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }[]' is not assignable to type 'readonly EnterpriseEvidenceRef[]'.
+              Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'EnterpriseEvidenceRef'.
+                Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'FixedEvidenceRef & EnterpriseScope & { readonly scope: "organization"; }'.
+                  Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is missing the following properties from type 'FixedEvidenceRef': dataType, applicabilityRevisionId
+test/integration/http/billing-counterfactual.test.ts(45,53): error TS2345: Argument of type '{ payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; quantity: { value: string; unit: string; }; rate: any; rateUnitQuantity: string; originalAmount: CalculatedCost; ... 29 more ...; createdBy: string; }' is not assignable to parameter of type 'CostLineRevision'.
+  Types of property 'evidence' are incompatible.
+    Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }[]' is not assignable to type 'readonly EnterpriseEvidenceRef[]'.
+      Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'EnterpriseEvidenceRef'.
+        Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'FixedEvidenceRef & EnterpriseScope & { readonly scope: "organization"; }'.
+          Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is missing the following properties from type 'FixedEvidenceRef': dataType, applicabilityRevisionId
+test/integration/http/billing-counterfactual.test.ts(46,67): error TS2322: Type '{ payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; lines: { payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; ... 34 more ...; createdBy: string; }[]; ... 6 more ...; createdBy: string; }' is not assignable to type 'CostLedgerRevision'.
+  Types of property 'lines' are incompatible.
+    Type '{ payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; quantity: { value: string; unit: string; }; rate: any; rateUnitQuantity: string; originalAmount: CalculatedCost; ... 29 more ...; createdBy: string; }[]' is not assignable to type 'readonly CostLineRevision[]'.
+      Type '{ payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; quantity: { value: string; unit: string; }; rate: any; rateUnitQuantity: string; originalAmount: CalculatedCost; ... 29 more ...; createdBy: string; }' is not assignable to type 'CostLineRevision'.
+        Types of property 'evidence' are incompatible.
+          Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }[]' is not assignable to type 'readonly EnterpriseEvidenceRef[]'.
+            Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'EnterpriseEvidenceRef'.
+              Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'FixedEvidenceRef & EnterpriseScope & { readonly scope: "organization"; }'.
+                Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is missing the following properties from type 'FixedEvidenceRef': dataType, applicabilityRevisionId
+test/integration/http/billing-counterfactual.test.ts(59,31): error TS2345: Argument of type '{ line: { payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; quantity: { value: string; unit: string; }; rate: any; rateUnitQuantity: string; ... 30 more ...; createdBy: string; }; ledger: { ...; }; run: TcaEvaluationRecord; }' is not assignable to parameter of type '{ line: CostLineRevision; ledger: CostLedgerRevision; }'.
+  The types of 'line.evidence' are incompatible between these types.
+    Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }[]' is not assignable to type 'readonly EnterpriseEvidenceRef[]'.
+      Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'EnterpriseEvidenceRef'.
+        Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'FixedEvidenceRef & EnterpriseScope & { readonly scope: "organization"; }'.
+          Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is missing the following properties from type 'FixedEvidenceRef': dataType, applicabilityRevisionId
+test/integration/http/billing-counterfactual.test.ts(60,30): error TS2345: Argument of type '{ line: { payloadHash: string; id: `${string}-${string}-${string}-${string}-${string}`; parentRevisionId: string; revisionNo: number; quantity: { value: string; unit: string; }; rate: any; rateUnitQuantity: string; ... 30 more ...; createdBy: string; }; ledger: { ...; }; run: TcaEvaluationRecord; }' is not assignable to parameter of type '{ line: CostLineRevision; ledger: CostLedgerRevision; }'.
+  The types of 'line.evidence' are incompatible between these types.
+    Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }[]' is not assignable to type 'readonly EnterpriseEvidenceRef[]'.
+      Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'EnterpriseEvidenceRef'.
+        Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is not assignable to type 'FixedEvidenceRef & EnterpriseScope & { readonly scope: "organization"; }'.
+          Type '{ revisionId: string; organizationId: string; dataMode: "demo"; scope: "organization"; }' is missing the following properties from type 'FixedEvidenceRef': dataType, applicabilityRevisionId
+ ELIFECYCLE  Command failed with exit code 2.

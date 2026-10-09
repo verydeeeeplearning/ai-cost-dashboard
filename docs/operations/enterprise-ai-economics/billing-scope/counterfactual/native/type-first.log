@@ -1,0 +1,15 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/billing-counterfactual.ts(25,10): error TS2724: '"@/application/tca/fixed-support-charges"' has no exported member named 'readAccessibleTcaSupportBindings'. Did you mean 'readTcaSupportBindings'?
+src/application/enterprise/billing-counterfactual.ts(133,62): error TS2345: Argument of type 'CostLedgerRevision | null' is not assignable to parameter of type 'CostLedgerRevision'.
+  Type 'null' is not assignable to type 'CostLedgerRevision'.
+src/application/enterprise/billing-counterfactual.ts(140,7): error TS18047: 'baseline.ledger' is possibly 'null'.
+src/application/enterprise/billing-counterfactual.ts(140,49): error TS18047: 'baseline.ledger' is possibly 'null'.
+src/application/enterprise/billing-counterfactual.ts(143,35): error TS18047: 'loaded.ledger' is possibly 'null'.
+src/application/enterprise/billing-counterfactual.ts(150,17): error TS2345: Argument of type 'CostLedgerRevision | null' is not assignable to parameter of type '{ id: string; payloadHash: string; }'.
+  Type 'null' is not assignable to type '{ id: string; payloadHash: string; }'.
+src/application/enterprise/billing-counterfactual.ts(159,28): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Decimal'.
+src/application/enterprise/billing-counterfactual.ts(181,95): error TS18047: 'loaded.ledger' is possibly 'null'.
+ ELIFECYCLE  Command failed with exit code 2.

@@ -2,11 +2,13 @@ import type { EnterprisePeriod, EnterpriseScope } from './context'
 import type { EnterpriseRevision } from './revision'
 import type { ActualComponent, ActualCostKind } from '@/domain/platform/billing/actual-record'
 import type { BillingOriginalRecord } from './billing-scope-comparison'
+import type {
+  BillingCounterfactualSelection,
+  BillingCounterfactualBinding,
+} from './billing-counterfactual'
 
-export interface BillingFixedReference {
-  readonly id: string
-  readonly payloadHash: string
-}
+import type { BillingFixedReference } from './billing-fixed-reference'
+export type { BillingFixedReference } from './billing-fixed-reference'
 /** 서버 번들 원문에서만 만드는 admission이다. legacy import의 이름이나 caller label은 증명이 아니다. */
 export interface BillingDemoAdmission extends EnterpriseRevision, EnterpriseScope {
   readonly dataMode: 'demo'
@@ -32,6 +34,7 @@ export interface BillingDemoAdmission extends EnterpriseRevision, EnterpriseScop
   readonly rows: readonly { readonly recordId: string; readonly original: BillingOriginalRecord }[]
 }
 export interface BillingMappingFields {
+  readonly counterfactual?: BillingCounterfactualSelection
   readonly dataMode: 'demo'
   readonly serviceId: string
   readonly serviceRevisionId: string
@@ -50,6 +53,7 @@ export interface BillingMappingFields {
   readonly economicEvaluationRevisionId: string | null
 }
 export interface BillingMappingRevision extends EnterpriseRevision, EnterpriseScope {
+  readonly counterfactual?: BillingCounterfactualBinding
   readonly dataMode: 'demo'
   readonly serviceId: string
   readonly service: BillingFixedReference

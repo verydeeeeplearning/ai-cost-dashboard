@@ -1,0 +1,121 @@
+{
+  "base": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+  "normalizedText": true,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 3231,
+      "sha256": "ef53dc8dae07a785e4eb8bd0c474f438cc5360612e8350ec8c72ec280d346a1b"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "bytes": 7474,
+      "sha256": "42b1bab3a01a1206451ec49dc461a621e682626d46ad99797b712e4ac2ffc2f2"
+    },
+    {
+      "path": "src/application/enterprise/ports/billing-scope-mapping-repository.ts",
+      "bytes": 1212,
+      "sha256": "76b7e294c6749bd3f1952e94dc423b97887edb923cf80acf6447915adc578f93"
+    },
+    {
+      "path": "src/application/enterprise/ports/billing-scope-reader.ts",
+      "bytes": 4537,
+      "sha256": "9ff37e9e52b689dbe9c170b3f1117d60874ad9cf8df1f33e48be0bf22587434f"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/billing-production.ts",
+      "bytes": 22385,
+      "sha256": "9b7de2f087a0e3abb54804bd13a5503c8682f688e3b8ca36c72dc46961016196"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/compare-billing-scope.ts",
+      "bytes": 5897,
+      "sha256": "984805461796d65aa080590d1c72f1cbc0616b0a3f0bb938bd8be28bac7793a9"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/materialize-billing-ledger.ts",
+      "bytes": 14836,
+      "sha256": "03ae21ead4d6665e1dd1a6436510a946bc41f504521997020982f6dbbd5728da"
+    },
+    {
+      "path": "src/domain/enterprise/billing-scope-mapping.ts",
+      "bytes": 3449,
+      "sha256": "764ab8fb0f17fd30d0f87b32bb4436552817d1985a0491d3ab9d23ddb81267cb"
+    },
+    {
+      "path": "src/infrastructure/db/billing-production-unit-of-work.ts",
+      "bytes": 4403,
+      "sha256": "47708d36dff96246c7a32d66eba0595a88e4bf6cbc1e7f2b42018a82ddcf4f29"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-scope-mapping-repository.ts",
+      "bytes": 12692,
+      "sha256": "d7307805a8e8ac311c84604468bf68c3c422235f3896b9b5a7f3418968b14fae"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-scope-projection-reader.ts",
+      "bytes": 10352,
+      "sha256": "d2cb3bc09343764a61bcde7f3839aa74513280dfd57c9d150100ba9bae94488c"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-scope-reader.ts",
+      "bytes": 6296,
+      "sha256": "916d91109fc8b04cfbc419c6f348a480a5e5694b1108964a77018bbfcfb9d51e"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-billing-scope-mappings.ts",
+      "bytes": 5346,
+      "sha256": "0d66e6e8aafd22863fccba79a928b884844fde11f5d8eed17eb28a2c25f11b8d"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-billing-scope-api.ts",
+      "bytes": 15572,
+      "sha256": "164aaef60484f984873450e372ddbde4d42a028bdc03c03ad208ed6107e8cae6"
+    },
+    {
+      "path": "src/infrastructure/persistence/billing-scope-mapping-schema.ts",
+      "bytes": 7036,
+      "sha256": "7be57434bdcb78bbce4ce3b1926243331c99636be0b5183a577ec1f20e888fe7"
+    },
+    {
+      "path": "drizzle/0048_billing_counterfactual_binding.sql",
+      "bytes": 13688,
+      "sha256": "333f92a8c94572bd42437f24a484cb50efce8996b9793295e6108bef89fcade5"
+    },
+    {
+      "path": "drizzle/meta/0048_snapshot.json",
+      "bytes": 930477,
+      "sha256": "dc65ef881d14e70450201db33c8048969c6b89b8343e8e4c0dad730b65d0e427"
+    },
+    {
+      "path": "src/application/enterprise/billing-counterfactual.ts",
+      "bytes": 16712,
+      "sha256": "082e0c836aa752045dc55b58b7e883426c78b132f79c3fdb334d91c8de54f694"
+    },
+    {
+      "path": "src/domain/enterprise/billing-counterfactual.ts",
+      "bytes": 5368,
+      "sha256": "0b1ef94d9877f6733c19127aecfbeb7a2138f7385079083e16619c827fd36545"
+    },
+    {
+      "path": "src/domain/enterprise/billing-fixed-reference.ts",
+      "bytes": 96,
+      "sha256": "a971e3380d8d650f81afa976b758deb4f2e8eac628b7aae24d94d672631a8c93"
+    },
+    {
+      "path": "test/integration/http/billing-counterfactual.test.ts",
+      "bytes": 19474,
+      "sha256": "cabde5e1b6fa14a1bfb90b4e5c20dcf9aa969b2273d60b24ab2ed517437419c2"
+    },
+    {
+      "path": "test/unit/domain/billing-counterfactual.test.ts",
+      "bytes": 3904,
+      "sha256": "0b02acfb2efad7ef293d2a4cd3b995b4e00d876f3d71d9f332ecdf15242d71fd"
+    },
+    {
+      "path": "test/unit/infrastructure/billing-counterfactual-schema.test.ts",
+      "bytes": 2321,
+      "sha256": "339751a300a57a94a968e808b27d1f45c72b739c58610586fbcf603abd708bd2"
+    }
+  ]
+}

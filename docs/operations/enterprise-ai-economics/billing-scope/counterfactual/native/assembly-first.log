@@ -1,0 +1,175 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |node| test/unit/infrastructure/billing-counterfactual-schema.test.ts (3 tests) 8ms
+ ❯ |db| test/integration/http/billing-production.test.ts (8 tests | 8 skipped) 4154ms
+   ❯ 실제 청구 admission·매핑·제한 비용 비교 HTTP (8)
+     ↓ 서버 고정 CSV preview와 native E02 원문/권리/admission을 같은 DB에 저장한다
+     ↓ 클라이언트 금액·mode·CSV·synthetic 표시는 strict 입력에서 거부한다
+     ↓ 매핑은 실제 고정 원장/서비스/정의/비용행/hash를 저장하고 확정 청구를 비교한다
+     ↓ 재방문 고정 mapping과 fingerprint 일치를 확인하고 오래된 fingerprint를 거부한다
+     ↓ 다른 mode/조직과 중복query를 거부한다
+     ↓ 현재 mapping에 포함되지 않은 새 admission을 암묵적으로 매핑하지 않는다
+     ↓ default-off writer는 저장 전 422를 반환한다
+     ↓ 동일 UUID 재시도는 같은 admission을 반환하고 commit 직후 자격회수 시 응답을 숨긴다
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/billing-production.test.ts > 실제 청구 admission·매핑·제한 비용 비교 HTTP
+Error: Failed query: 
+ALTER TABLE "enterprise_billing_mapping_revisions" ADD CONSTRAINT "ck_billing_mapping_revision_demo" CHECK ("enterprise_billing_mapping_revisions"."data_mode"='demo' and "enterprise_billing_mapping_revisions"."schema_version" in (1,2) and "enterprise_billing_mapping_revisions"."revision_no">=1 and ("enterprise_billing_mapping_revisions"."revision_no"=1)=("enterprise_billing_mapping_revisions"."parent_revision_id" is null) and "enterprise_billing_mapping_revisions"."payload_hash" ~ '^[a-f0-9]{64}$');
+CREATE FUNCTION validate_billing_counterfactual_mapping() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+ c jsonb := NEW.payload->'counterfactual';
+ step jsonb;
+ fixed jsonb;
+ line jsonb;
+ run tca_evaluations%ROWTYPE;
+ factors text[] := ARRAY['scope','demand','model_mix','price','operations','fx','tax_credits'];
+ missing boolean := false;
+ i integer;
+BEGIN
+ IF NEW.schema_version=1 THEN
+  IF NEW.payload ? 'counterfactual' THEN RAISE EXCEPTION 'v1 billing mapping has no counterfactual' USING ERRCODE='23514'; END IF;
+  RETURN NEW;
+ END IF;
+ IF NEW.schema_version<>2 OR jsonb_typeof(c) IS DISTINCT FROM 'object' OR
+   c - ARRAY['format','engineVersion','engineArtifactHash','policyVersion','syntheticDependency','reproduced','steps'] <> '{}'::jsonb OR
+   c->>'format' IS DISTINCT FROM 'billing-counterfactual/1' OR c->'syntheticDependency' IS DISTINCT FROM 'true'::jsonb OR
+   coalesce(c->>'engineArtifactHash','') !~ '^[a-f0-9]{64}$' OR jsonb_typeof(c->'steps') IS DISTINCT FROM 'array'
+ THEN RAISE EXCEPTION 'invalid fixed billing counterfactual' USING ERRCODE='23514'; END IF;
+ IF jsonb_array_length(c->'steps')<>7 THEN RAISE EXCEPTION 'seven ordered counterfactual stages required' USING ERRCODE='23514'; END IF;
+ FOR i IN 0..7 LOOP
+  IF i=0 THEN fixed:=c->'reproduced';
+  ELSE
+   step:=c->'steps'->(i-1);
+   IF jsonb_typeof(step) IS DISTINCT FROM 'object' OR step - ARRAY['factor','run','reasonCode'] <> '{}'::jsonb OR step->>'factor' IS DISTINCT FROM factors[i]
+   THEN RAISE EXCEPTION 'counterfactual stage order or fields mismatch' USING ERRCODE='23514'; END IF;
+   fixed:=step->'run';
+   IF fixed='null'::jsonb THEN
+    IF step->>'reasonCode' IS DISTINCT FROM 'COUNTERFACTUAL_INPUT_UNAVAILABLE' THEN RAISE EXCEPTION 'missing counterfactual reason' USING ERRCODE='23514'; END IF;
+    missing:=true;
+    CONTINUE;
+   END IF;
+   IF missing OR step->'reasonCode' IS DISTINCT FROM 'null'::jsonb THEN RAISE EXCEPTION 'counterfactual chain cannot skip missing input' USING ERRCODE='23514'; END IF;
+  END IF;
+  IF jsonb_typeof(fixed) IS DISTINCT FROM 'object' OR
+    fixed - ARRAY['runId','inputHash','resultHash','fingerprint','boundary','ledger','costLines'] <> '{}'::jsonb OR
+    fixed->'boundary' IS DISTINCT FROM NEW.payload->'boundary' OR jsonb_typeof(fixed->'costLines') IS DISTINCT FROM 'array'
+  THEN RAISE EXCEPTION 'invalid counterfactual run pin' USING ERRCODE='23514'; END IF;
+  IF i=0 AND fixed->'ledger' IS DISTINCT FROM NEW.payload->'ledger' THEN RAISE EXCEPTION 'reproduced plan ledger mismatch' USING ERRCODE='23514'; END IF;
+  SELECT * INTO run FROM tca_evaluations WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND id=(fixed->>'runId')::uuid;
+  IF NOT FOUND OR run.created_at>NEW.created_at OR
+    run.input_hash IS DISTINCT FROM fixed->>'inputHash' OR run.result_hash IS DISTINCT FROM fixed->>'resultHash' OR run.fingerprint IS DISTINCT FROM fixed->>'fingerprint' OR
+    run.engine_version IS DISTINCT FROM c->>'engineVersion' OR run.policy_version IS DISTINCT FROM c->>'policyVersion' OR
+    coalesce(run.document->>'engineArtifactHash',run.document->'inputManifest'->>'engineArtifactHash') IS DISTINCT FROM c->>'engineArtifactHash' OR
+    run.boundary_revision_id IS DISTINCT FROM (fixed->'boundary'->>'id')::uuid OR run.ledger_revision_id IS DISTINCT FROM (fixed->'ledger'->>'id')::uuid OR
+    run.document->'inputManifest'->>'boundaryHash' IS DISTINCT FROM fixed->'boundary'->>'payloadHash' OR
+    run.document->'inputManifest'->>'ledgerHash' IS DISTINCT FROM fixed->'ledger'->>'payloadHash'
+  THEN RAISE EXCEPTION 'counterfactual fixed run scope/hash/engine mismatch' USING ERRCODE='23514'; END IF;
+  IF jsonb_array_length(fixed->'costLines') NOT BETWEEN 1 AND 5000 OR
+    (SELECT count(DISTINCT value->>'id') FROM jsonb_array_elements(fixed->'costLines'))<>jsonb_array_length(fixed->'costLines')
+  THEN RAISE EXCEPTION 'counterfactual selected lines invalid' USING ERRCODE='23514'; END IF;
+  FOR line IN SELECT value FROM jsonb_array_elements(fixed->'costLines') LOOP
+   IF line - ARRAY['id','payloadHash'] <> '{}'::jsonb OR NOT EXISTS(
+    SELECT 1 FROM jsonb_array_elements(run.document->'inputManifest'->'costLineRevisions') p
+    WHERE p->>'id'=line->>'id' AND p->>'hash'=line->>'payloadHash'
+   ) THEN RAISE EXCEPTION 'counterfactual fixed cost line mismatch' USING ERRCODE='23514'; END IF;
+  END LOOP;
+  IF i=0 AND fixed->'costLines' IS DISTINCT FROM NEW.payload->'costLines' THEN RAISE EXCEPTION 'reproduced selected plan mismatch' USING ERRCODE='23514'; END IF;
+ END LOOP;
+ RETURN NEW;
+END $$;
+
+params: 
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/dialect.ts:102:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: cannot insert multiple commands into a prepared statement
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 123, severity: 'ERROR', code: '42601', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'postgres.c', routine: 'exec_parse_message', query: '
+ALTER TABLE "enterprise_billing_mapping_revisions" ADD CONSTRAINT "ck_billing_mapping_revision_demo" CHECK ("enterprise_billing_mapping_revisions"."data_mode"='demo' and "enterprise_billing_mapping_revisions"."schema_version" in (1,2) and "enterprise_billing_mapping_revisions"."revision_no">=1 and ("enterprise_billing_mapping_revisions"."revision_no"=1)=("enterprise_billing_mapping_revisions"."parent_revision_id" is null) and "enterprise_billing_mapping_revisions"."payload_hash" ~ '^[a-f0-9]{64}$');
+CREATE FUNCTION validate_billing_counterfactual_mapping() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+ c jsonb := NEW.payload->'counterfactual';
+ step jsonb;
+ fixed jsonb;
+ line jsonb;
+ run tca_evaluations%ROWTYPE;
+ factors text[] := ARRAY['scope','demand','model_mix','price','operations','fx','tax_credits'];
+ missing boolean := false;
+ i integer;
+BEGIN
+ IF NEW.schema_version=1 THEN
+  IF NEW.payload ? 'counterfactual' THEN RAISE EXCEPTION 'v1 billing mapping has no counterfactual' USING ERRCODE='23514'; END IF;
+  RETURN NEW;
+ END IF;
+ IF NEW.schema_version<>2 OR jsonb_typeof(c) IS DISTINCT FROM 'object' OR
+   c - ARRAY['format','engineVersion','engineArtifactHash','policyVersion','syntheticDependency','reproduced','steps'] <> '{}'::jsonb OR
+   c->>'format' IS DISTINCT FROM 'billing-counterfactual/1' OR c->'syntheticDependency' IS DISTINCT FROM 'true'::jsonb OR
+   coalesce(c->>'engineArtifactHash','') !~ '^[a-f0-9]{64}$' OR jsonb_typeof(c->'steps') IS DISTINCT FROM 'array'
+ THEN RAISE EXCEPTION 'invalid fixed billing counterfactual' USING ERRCODE='23514'; END IF;
+ IF jsonb_array_length(c->'steps')<>7 THEN RAISE EXCEPTION 'seven ordered counterfactual stages required' USING ERRCODE='23514'; END IF;
+ FOR i IN 0..7 LOOP
+  IF i=0 THEN fixed:=c->'reproduced';
+  ELSE
+   step:=c->'steps'->(i-1);
+   IF jsonb_typeof(step) IS DISTINCT FROM 'object' OR step - ARRAY['factor','run','reasonCode'] <> '{}'::jsonb OR step->>'factor' IS DISTINCT FROM factors[i]
+   THEN RAISE EXCEPTION 'counterfactual stage order or fields mismatch' USING ERRCODE='23514'; END IF;
+   fixed:=step->'run';
+   IF fixed='null'::jsonb THEN
+    IF step->>'reasonCode' IS DISTINCT FROM 'COUNTERFACTUAL_INPUT_UNAVAILABLE' THEN RAISE EXCEPTION 'missing counterfactual reason' USING ERRCODE='23514'; END IF;
+    missing:=true;
+    CONTINUE;
+   END IF;
+   IF missing OR step->'reasonCode' IS DISTINCT FROM 'null'::jsonb THEN RAISE EXCEPTION 'counterfactual chain cannot skip missing input' USING ERRCODE='23514'; END IF;
+  END IF;
+  IF jsonb_typeof(fixed) IS DISTINCT FROM 'object' OR
+    fixed - ARRAY['runId','inputHash','resultHash','fingerprint','boundary','ledger','costLines'] <> '{}'::jsonb OR
+    fixed->'boundary' IS DISTINCT FROM NEW.payload->'boundary' OR jsonb_typeof(fixed->'costLines') IS DISTINCT FROM 'array'
+  THEN RAISE EXCEPTION 'invalid counterfactual run pin' USING ERRCODE='23514'; END IF;
+  IF i=0 AND fixed->'ledger' IS DISTINCT FROM NEW.payload->'ledger' THEN RAISE EXCEPTION 'reproduced plan ledger mismatch' USING ERRCODE='23514'; END IF;
+  SELECT * INTO run FROM tca_evaluations WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND id=(fixed->>'runId')::uuid;
+  IF NOT FOUND OR run.created_at>NEW.created_at OR
+    run.input_hash IS DISTINCT FROM fixed->>'inputHash' OR run.result_hash IS DISTINCT FROM fixed->>'resultHash' OR run.fingerprint IS DISTINCT FROM fixed->>'fingerprint' OR
+    run.engine_version IS DISTINCT FROM c->>'engineVersion' OR run.policy_version IS DISTINCT FROM c->>'policyVersion' OR
+    coalesce(run.document->>'engineArtifactHash',run.document->'inputManifest'->>'engineArtifactHash') IS DISTINCT FROM c->>'engineArtifactHash' OR
+    run.boundary_revision_id IS DISTINCT FROM (fixed->'boundary'->>'id')::uuid OR run.ledger_revision_id IS DISTINCT FROM (fixed->'ledger'->>'id')::uuid OR
+    run.document->'inputManifest'->>'boundaryHash' IS DISTINCT FROM fixed->'boundary'->>'payloadHash' OR
+    run.document->'inputManifest'->>'ledgerHash' IS DISTINCT FROM fixed->'ledger'->>'payloadHash'
+  THEN RAISE EXCEPTION 'counterfactual fixed run scope/hash/engine mismatch' USING ERRCODE='23514'; END IF;
+  IF jsonb_array_length(fixed->'costLines') NOT BETWEEN 1 AND 5000 OR
+    (SELECT count(DISTINCT value->>'id') FROM jsonb_array_elements(fixed->'costLines'))<>jsonb_array_length(fixed->'costLines')
+  THEN RAISE EXCEPTION 'counterfactual selected lines invalid' USING ERRCODE='23514'; END IF;
+  FOR line IN SELECT value FROM jsonb_array_elements(fixed->'costLines') LOOP
+   IF line - ARRAY['id','payloadHash'] <> '{}'::jsonb OR NOT EXISTS(
+    SELECT 1 FROM jsonb_array_elements(run.document->'inputManifest'->'costLineRevisions') p
+    WHERE p->>'id'=line->>'id' AND p->>'hash'=line->>'payloadHash'
+   ) THEN RAISE EXCEPTION 'counterfactual fixed cost line mismatch' USING ERRCODE='23514'; END IF;
+  END LOOP;
+  IF i=0 AND fixed->'costLines' IS DISTINCT FROM NEW.payload->'costLines' THEN RAISE EXCEPTION 'reproduced selected plan mismatch' USING ERRCODE='23514'; END IF;
+ END LOOP;
+ RETURN NEW;
+END $$;
+', params: [], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 passed | 8 skipped (11)
+   Start at  11:37:00
+   Duration  9.39s (tests 46%, transform 41%, import 14%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/billing-scope/counterfactual/native/assembly-first.json

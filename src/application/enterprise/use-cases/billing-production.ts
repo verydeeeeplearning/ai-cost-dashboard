@@ -28,6 +28,11 @@ import { ReviewEnterpriseSourceRights } from './review-source-rights'
 import { ChangeEnterpriseEvidenceState } from './change-evidence-state'
 import { RecordEnterpriseEvidence } from './record-evidence'
 import { RecordEnterpriseApplicability } from './record-applicability'
+import {
+  pinBillingCounterfactual,
+  authorizeBillingCounterfactualRuns,
+} from '../billing-counterfactual'
+import type { BillingCounterfactualSelection } from '@/domain/enterprise/billing-counterfactual'
 
 export interface BillingProductionDependencies {
   readonly unitOfWork: BillingProductionUnitOfWork
@@ -61,12 +66,16 @@ export class BillingProduction {
       ],
     })
   }
-  authorizeReplay(
+  async authorizeReplay(
     c: RequestContext,
     scope: EnterpriseScope,
     tx: BillingProductionTransactionalPorts,
+    counterfactual?: BillingCounterfactualSelection,
   ) {
-    return this.actor(tx, c, scope)
+    const actor = await this.actor(tx, c, scope)
+    if (counterfactual)
+      await authorizeBillingCounterfactualRuns(tx, scope, counterfactual, { ...c, actor })
+    return actor
   }
   async preview(
     c: RequestContext,
@@ -465,7 +474,7 @@ export class BillingProduction {
         entityId: existing?.mappingId ?? this.deps.ids.next(),
         revisionNo: expected.generation + 1,
         parentRevisionId: expected.revisionId,
-        schemaVersion: 1,
+        schemaVersion: fields.counterfactual ? 2 : 1,
         payloadHash: '0'.repeat(64),
         createdAt: now,
         createdBy: actor.userId,
@@ -493,9 +502,20 @@ export class BillingProduction {
       }
       const revision = {
         ...unsigned,
-        payloadHash: await enterpriseRevisionHash(unsigned, this.deps.hasher),
+        ...(fields.counterfactual
+          ? {
+              counterfactual: await pinBillingCounterfactual(tx, unsigned, fields.counterfactual, {
+                ...c,
+                actor,
+              }),
+            }
+          : {}),
       }
-      if (!(await tx.billingMappings.save(revision, expected)))
+      const hashed = {
+        ...revision,
+        payloadHash: await enterpriseRevisionHash(revision, this.deps.hasher),
+      }
+      if (!(await tx.billingMappings.save(hashed, expected)))
         throw new PlatformError('REVISION_CONFLICT')
       try {
         await recordAuditEvent(
@@ -520,7 +540,7 @@ export class BillingProduction {
       }
       return {
         mappingId: revision.entityId,
-        revision,
+        revision: hashed,
         generation: revision.revisionNo,
         sourceMode: 'synthetic' as const,
       }
@@ -547,7 +567,7 @@ export class BillingProduction {
           : current?.revision
       if (!current || !revision || revision.entityId !== mappingId)
         throw new PlatformError('NOT_FOUND')
-      await tx.billingMappings.validateCurrentSources(revision, 'read')
+      await tx.billingMappings.validateCurrentSources(revision, 'read', c)
       return {
         mappingId,
         revision,
@@ -557,7 +577,7 @@ export class BillingProduction {
     })
     await this.deps.unitOfWork.readSnapshot(async (tx) => {
       await tx.currentAccess.requireReadAccess(request)
-      await tx.billingMappings.validateCurrentSources(result.revision, 'read')
+      await tx.billingMappings.validateCurrentSources(result.revision, 'read', c)
     })
     return result
   }

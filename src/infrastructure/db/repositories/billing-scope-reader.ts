@@ -14,6 +14,7 @@ import {
 } from '@/domain/enterprise/context'
 import type { ActualRecordFields } from '@/domain/platform/billing/actual-record'
 import type { PlatformDatabase } from './platform-database'
+import type { RequestContext } from '@/application/platform/request-context'
 
 /** 기존 billing에는 data_mode가 없다. projection adapter가 mode별 합성/고객 매핑의 소유권을 증명해야 한다. */
 export class DrizzleBillingScopeReader implements BillingScopeReader {
@@ -25,12 +26,15 @@ export class DrizzleBillingScopeReader implements BillingScopeReader {
   requiredReadReferences(selection: BillingScopeSelection) {
     return this.projection.requiredReadReferences(selection)
   }
-  async read(selection: BillingScopeSelection): Promise<BillingScopeSnapshot | null> {
+  async read(
+    selection: BillingScopeSelection,
+    context?: RequestContext,
+  ): Promise<BillingScopeSnapshot | null> {
     assertEnterpriseScope(selection)
     assertEnterpriseUuid(selection.serviceId)
     assertEnterpriseUuid(selection.mappingRevisionId)
     assertEnterprisePeriod(selection.period)
-    const projected = await this.projection.readProjection(selection)
+    const projected = await this.projection.readProjection(selection, context)
     if (!projected) return null
     // 조회의 시간대는 항상 원래 UTC다. 현지 월은 facade의 비교 보류 사유로 남긴다.
     const start = new Date(selection.period.start).toISOString().slice(0, 10)

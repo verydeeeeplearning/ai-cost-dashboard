@@ -1,0 +1,111 @@
+{
+  "base": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+  "recordedAt": "2026-10-09T03:04:32.826Z",
+  "scope": "Windows local demo, formal memory PGlite, no production/customer/build/browser/coverage",
+  "tests": [
+    {
+      "path": "docs/operations/enterprise-ai-economics/billing-scope/counterfactual/native/owning-green.json",
+      "passed": 20,
+      "failed": 0,
+      "files": [
+        {
+          "path": "test/integration/http/billing-counterfactual.test.ts",
+          "status": "passed",
+          "tests": 9
+        },
+        {
+          "path": "test/unit/domain/billing-counterfactual.test.ts",
+          "status": "passed",
+          "tests": 8
+        },
+        {
+          "path": "test/unit/infrastructure/billing-counterfactual-schema.test.ts",
+          "status": "passed",
+          "tests": 3
+        }
+      ],
+      "startTime": 1791514694155
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/billing-scope/counterfactual/native/related-green.json",
+      "passed": 47,
+      "failed": 0,
+      "files": [
+        {
+          "path": "test/integration/http/billing-ledger-materialization.test.ts",
+          "status": "passed",
+          "tests": 10
+        },
+        {
+          "path": "test/integration/http/billing-production.test.ts",
+          "status": "passed",
+          "tests": 8
+        },
+        {
+          "path": "test/integration/db/enterprise/billing-production-boundaries.test.ts",
+          "status": "passed",
+          "tests": 7
+        },
+        {
+          "path": "test/integration/application/platform/enterprise/billing-scope-comparison.test.ts",
+          "status": "passed",
+          "tests": 22
+        }
+      ],
+      "startTime": 1791514816188
+    }
+  ],
+  "gates": {
+    "typecheck": {
+      "exit": 0,
+      "native": "type-final-after-refactor.log"
+    },
+    "scopedESLint": {
+      "exit": 0,
+      "warnings": 0,
+      "native": [
+        "scoped-lint.log",
+        "refactor-lint.log"
+      ]
+    },
+    "prettier": {
+      "exit": 0,
+      "native": [
+        "format.log",
+        "format-final.log"
+      ]
+    },
+    "architecture": {
+      "exit": 0,
+      "modules": 1733,
+      "dependencies": 9114,
+      "native": "architecture-green.log"
+    },
+    "database": {
+      "exit": 0,
+      "publicTables": 162,
+      "latest": "0048_billing_counterfactual_binding",
+      "native": "database.log"
+    },
+    "staticAndPinnedArtifacts": {
+      "exit": 0,
+      "native": "static.log"
+    }
+  },
+  "acceptance": {
+    "V04": "PASS delegated server persisted comparison and unknown/synthetic boundary; browser and whole criterion pending",
+    "V05": "PASS delegated same-engine fixed 7-stage variance/residual; browser and whole criterion pending",
+    "EE-DATA-06": "PASS delegated factor isolation/unknown/source rights; complete reports and whole criterion pending"
+  },
+  "unrun": [
+    "latest whole build/coverage/browser",
+    "counterfactual UI selection",
+    "live PG independent connections",
+    "customer/production",
+    "whole 55/180 acceptance"
+  ],
+  "automaticReview": {
+    "rejected": "auto-discovered format writes could include other owners",
+    "resolved": "explicit owned file paths only; no other owner modifications"
+  }
+}

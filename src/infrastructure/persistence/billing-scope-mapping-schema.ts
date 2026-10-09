@@ -8,6 +8,7 @@ import type {
   BillingMappingRevision,
 } from '@/domain/enterprise/billing-scope-mapping'
 import { enterprisePeriodSchema, enterpriseUuidSchema } from './enterprise-context-schema'
+import { BILLING_VARIANCE_ORDER } from '@/domain/enterprise/billing-scope-comparison'
 const uuid = enterpriseUuidSchema
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const ref = z.strictObject({ id: uuid, payloadHash: hash })
@@ -29,7 +30,70 @@ const metadata = {
   organizationId: uuid,
   dataMode: z.literal('demo'),
 }
+const ordered = <T extends { factor: string }>(steps: readonly T[]) =>
+  steps.length === BILLING_VARIANCE_ORDER.length &&
+  steps.every((step, index) => step.factor === BILLING_VARIANCE_ORDER[index])
+const selectionStep = z.strictObject({
+  factor: z.enum(BILLING_VARIANCE_ORDER),
+  runId: uuid.nullable(),
+  selectedCostLineRevisionIds: unique(uuid).optional(),
+})
+export const billingCounterfactualSelectionSchema = z.strictObject({
+  reproducedRunId: uuid,
+  steps: z
+    .array(selectionStep)
+    .length(7)
+    .refine(ordered)
+    .refine((steps) => {
+      let missing = false
+      return steps.every((step) => {
+        if (step.runId === null) {
+          missing = true
+          return step.selectedCostLineRevisionIds === undefined
+        }
+        return !missing
+      })
+    }),
+})
+const runPin = z.strictObject({
+  runId: uuid,
+  inputHash: hash,
+  resultHash: hash,
+  fingerprint: hash,
+  boundary: ref,
+  ledger: ref,
+  costLines: unique(ref),
+})
+export const billingCounterfactualBindingSchema = z.strictObject({
+  format: z.literal('billing-counterfactual/1'),
+  engineVersion: z.string().min(1).max(100),
+  engineArtifactHash: hash,
+  policyVersion: z.string().min(1).max(100),
+  syntheticDependency: z.literal(true),
+  reproduced: runPin,
+  steps: z
+    .array(
+      z.strictObject({
+        factor: z.enum(BILLING_VARIANCE_ORDER),
+        run: runPin.nullable(),
+        reasonCode: z.literal('COUNTERFACTUAL_INPUT_UNAVAILABLE').nullable(),
+      }),
+    )
+    .length(7)
+    .refine(ordered)
+    .refine((steps) => {
+      let missing = false
+      return steps.every((step) => {
+        if (step.run === null) {
+          missing = true
+          return step.reasonCode === 'COUNTERFACTUAL_INPUT_UNAVAILABLE'
+        }
+        return !missing && step.reasonCode === null
+      })
+    }),
+})
 export const billingMappingFieldsSchema = z.strictObject({
+  counterfactual: billingCounterfactualSelectionSchema.optional(),
   dataMode: z.literal('demo'),
   serviceId: uuid,
   serviceRevisionId: uuid,
@@ -92,7 +156,7 @@ export const billingAdmissionSchema = z.strictObject({
   evidence: ref,
   rows: unique(z.strictObject({ recordId: uuid, original })),
 })
-export const billingMappingRevisionSchema = z.strictObject({
+const mappingShape = {
   ...metadata,
   serviceId: uuid,
   service: ref,
@@ -114,7 +178,15 @@ export const billingMappingRevisionSchema = z.strictObject({
   values: z.array(ref).max(100),
   economicEvaluation: ref.nullable(),
   syntheticDependency: z.literal(true),
-})
+}
+export const billingMappingRevisionSchema = z.discriminatedUnion('schemaVersion', [
+  z.strictObject(mappingShape),
+  z.strictObject({
+    ...mappingShape,
+    schemaVersion: z.literal(2),
+    counterfactual: billingCounterfactualBindingSchema,
+  }),
+])
 export const billingDocumentHash = (v: unknown) =>
   createHash('sha256').update(canonicalJson(v)).digest('hex')
 export function billingRevisionHash(v: { readonly payloadHash: string }) {

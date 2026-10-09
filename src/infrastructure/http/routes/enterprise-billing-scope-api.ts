@@ -134,6 +134,7 @@ export function createBillingProductionRoutes(deps: BillingProductionApiDependen
           ctx,
           { organizationId: id(ctx.params, 'organizationId'), dataMode: ctx.body.dataMode },
           ctx.transaction,
+          ctx.body.counterfactual,
         )
         for (const admissionId of ctx.body.admissionIds) {
           const a = await ctx.transaction.billingMappings.admission(
@@ -175,13 +176,14 @@ export function createBillingProductionRoutes(deps: BillingProductionApiDependen
           ctx,
           { organizationId: id(ctx.params, 'organizationId'), dataMode: ctx.body.dataMode },
           ctx.transaction,
+          ctx.body.counterfactual,
         )
         const head = await ctx.transaction.billingMappings.current(
           { organizationId: id(ctx.params, 'organizationId'), dataMode: 'demo' },
           id(ctx.params, 'mappingId'),
         )
         if (!head) throw new PlatformError('NOT_FOUND')
-        await ctx.transaction.billingMappings.validateCurrentSources(head.revision, 'process')
+        await ctx.transaction.billingMappings.validateCurrentSources(head.revision, 'process', ctx)
       },
       handle: async (ctx) => {
         const { expected, ...fields } = ctx.body
@@ -400,7 +402,7 @@ export function createBillingProductionRoutes(deps: BillingProductionApiDependen
                     parsed.revision.id,
                   )
                 if (!mapping) throw new PlatformError('INTEGRITY_VIOLATION')
-                await tx.billingMappings.validateCurrentSources(mapping, 'read')
+                await tx.billingMappings.validateCurrentSources(mapping, 'read', c)
               }
             })
           }

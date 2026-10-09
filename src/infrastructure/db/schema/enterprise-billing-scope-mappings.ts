@@ -140,7 +140,7 @@ export const enterpriseBillingMappingRevisions = pgTable(
     }).onDelete('restrict'),
     check(
       'ck_billing_mapping_revision_demo',
-      sql`${t.dataMode}='demo' and ${t.schemaVersion}=1 and ${t.revisionNo}>=1 and (${t.revisionNo}=1)=(${t.parentRevisionId} is null) and ${t.payloadHash} ~ '^[a-f0-9]{64}$'`,
+      sql`${t.dataMode}='demo' and ${t.schemaVersion} in (1,2) and ${t.revisionNo}>=1 and (${t.revisionNo}=1)=(${t.parentRevisionId} is null) and ${t.payloadHash} ~ '^[a-f0-9]{64}$'`,
     ),
   ],
 )

@@ -1,0 +1,18 @@
+src/application/enterprise/billing-counterfactual.ts 130ms
+src/domain/enterprise/billing-counterfactual.ts 24ms
+src/application/enterprise/ports/billing-scope-mapping-repository.ts 5ms (unchanged)
+src/application/enterprise/ports/billing-scope-reader.ts 9ms
+src/application/enterprise/use-cases/billing-production.ts 64ms
+src/application/enterprise/use-cases/compare-billing-scope.ts 10ms (unchanged)
+src/application/enterprise/use-cases/materialize-billing-ledger.ts 32ms (unchanged)
+src/domain/enterprise/billing-scope-mapping.ts 7ms
+src/infrastructure/db/billing-production-unit-of-work.ts 16ms
+src/infrastructure/db/repositories/billing-scope-mapping-repository.ts 48ms
+src/infrastructure/db/repositories/billing-scope-projection-reader.ts 35ms
+src/infrastructure/db/repositories/billing-scope-reader.ts 13ms
+src/infrastructure/db/schema/enterprise-billing-scope-mappings.ts 16ms (unchanged)
+src/infrastructure/http/routes/enterprise-billing-scope-api.ts 35ms (unchanged)
+src/infrastructure/persistence/billing-scope-mapping-schema.ts 15ms
+test/integration/http/billing-counterfactual.test.ts 29ms
+test/unit/infrastructure/billing-counterfactual-schema.test.ts 3ms
+test/unit/domain/billing-counterfactual.test.ts 6ms

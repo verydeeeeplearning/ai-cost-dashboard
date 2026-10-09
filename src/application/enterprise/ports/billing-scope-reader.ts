@@ -24,6 +24,7 @@ export interface BillingScopeSelection extends EnterpriseScope {
   readonly join: 'cost_only' | 'cost_outcome_value'
 }
 export interface BillingScopeLineage {
+  readonly counterfactual?: import('@/domain/enterprise/billing-counterfactual').BillingCounterfactualBinding
   readonly mapping: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
   readonly service: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
   readonly ledger: import('@/domain/enterprise/billing-scope-mapping').BillingFixedReference
@@ -59,7 +60,10 @@ export interface BillingScopeSnapshot extends BillingScopeProjection {
 /** 서비스 매핑과 원래 청구 열은 서로 다른 계약이다. 동일 DB transaction에 결합해 사용한다. */
 export interface BillingScopeProjectionReader {
   requiredReadReferences(selection: BillingScopeSelection): readonly EnterpriseDataReference[]
-  readProjection(selection: BillingScopeSelection): Promise<BillingScopeProjection | null>
+  readProjection(
+    selection: BillingScopeSelection,
+    context?: import('@/application/platform/request-context').RequestContext,
+  ): Promise<BillingScopeProjection | null>
   mapRecord(
     selection: BillingScopeSelection,
     record: BillingScopeRecord,
@@ -67,7 +71,10 @@ export interface BillingScopeProjectionReader {
 }
 export interface BillingScopeReader {
   requiredReadReferences(selection: BillingScopeSelection): readonly EnterpriseDataReference[]
-  read(selection: BillingScopeSelection): Promise<BillingScopeSnapshot | null>
+  read(
+    selection: BillingScopeSelection,
+    context?: import('@/application/platform/request-context').RequestContext,
+  ): Promise<BillingScopeSnapshot | null>
 }
 export interface BillingScopeReadPorts {
   readonly currentAccess: EnterpriseCurrentReadAccessReader

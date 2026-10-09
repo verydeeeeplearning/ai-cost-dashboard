@@ -16,6 +16,8 @@ import { evaluateCostLedger } from '@/domain/tca/cost-ledger'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
+import type { RequestContext } from '@/application/platform/request-context'
+import { readBillingCounterfactual } from '@/application/enterprise/billing-counterfactual'
 const equal = (a: unknown, b: unknown) => canonicalJson(a) === canonicalJson(b)
 /** 선언된 수량/금액을 대신 계산하지 않고 같은 transaction의 고정 typed 원장을 사용한다. */
 export class DrizzleBillingScopeProjectionReader implements BillingScopeProjectionReader {
@@ -35,9 +37,13 @@ export class DrizzleBillingScopeProjectionReader implements BillingScopeProjecti
       },
     ]
   }
-  async readProjection(selection: BillingScopeSelection): Promise<BillingScopeProjection | null> {
+  async readProjection(
+    selection: BillingScopeSelection,
+    context?: RequestContext,
+  ): Promise<BillingScopeProjection | null> {
     const v = await this.mappings.revision(selection, selection.mappingRevisionId)
     if (!v) return null
+    if (v.counterfactual && !context) throw new PlatformError('FORBIDDEN')
     if (
       v.serviceId !== selection.serviceId ||
       v.provider !== selection.provider ||
@@ -46,13 +52,15 @@ export class DrizzleBillingScopeProjectionReader implements BillingScopeProjecti
       !equal(v.period, selection.period)
     )
       throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
-    await this.mappings.validateCurrentSources(v, 'process')
+    await this.mappings.validateCurrentSources(v, 'process', context)
     this.fixed = v
     const ledger = await this.sources.costLedgers.getLedgerRevision(selection, v.ledger.id),
       boundary = await this.sources.costLedgers.getBoundaryRevision(selection, v.boundary.id)
     if (!ledger || !boundary) throw new PlatformError('INTEGRITY_VIOLATION')
-    const evaluated = evaluateCostLedger(boundary, ledger),
-      chosen = evaluated.rows.filter((r) => v.costLines.some((l) => l.id === r.lineRevisionId))
+    const replay = await readBillingCounterfactual(this.sources, v)
+    const evaluated = replay ? null : evaluateCostLedger(boundary, ledger),
+      chosen =
+        evaluated?.rows.filter((r) => v.costLines.some((l) => l.id === r.lineRevisionId)) ?? []
     let amount = Decimal.ZERO,
       complete = chosen.length === v.costLines.length
     for (const row of chosen) {
@@ -62,7 +70,7 @@ export class DrizzleBillingScopeProjectionReader implements BillingScopeProjecti
       }
       amount = amount.plus(row.cost.value.amount)
     }
-    const plan = {
+    const plan = replay?.counterfactual.reproduced ?? {
       organizationId: v.organizationId,
       dataMode: v.dataMode,
       serviceId: v.serviceId,
@@ -175,8 +183,9 @@ export class DrizzleBillingScopeProjectionReader implements BillingScopeProjecti
       plan,
       outcome,
       values,
-      counterfactual: null,
+      counterfactual: replay?.counterfactual ?? null,
       lineage: {
+        ...(v.counterfactual ? { counterfactual: v.counterfactual } : {}),
         mapping: { id: v.id, payloadHash: v.payloadHash },
         service: v.service,
         ledger: v.ledger,

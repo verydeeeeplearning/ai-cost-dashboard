@@ -69,7 +69,7 @@ export class MaterializeBillingLedger {
       canonicalJson(mapping.admissions) !== canonicalJson(input.admissions)
     )
       throw new PlatformError('REVISION_CONFLICT')
-    await tx.billingMappings.validateCurrentSources(mapping, 'process')
+    await tx.billingMappings.validateCurrentSources(mapping, 'process', c)
     return { actor, mapping }
   }
   async execute(
@@ -101,7 +101,7 @@ export class MaterializeBillingLedger {
         action: 'enterprise.read',
         references: tx.billingScope.requiredReadReferences(selection),
       })
-      const snapshot = await tx.billingScope.read(selection)
+      const snapshot = await tx.billingScope.read(selection, c)
       if (!snapshot) throw new PlatformError('NOT_FOUND')
       const fingerprint = await this.d.hasher.sha256Hex(canonicalJson({ selection, snapshot }))
       if (fingerprint !== input.expectedFingerprint) throw new PlatformError('REVISION_CONFLICT')
@@ -349,7 +349,7 @@ export class MaterializeBillingLedger {
         })
         const v = await tx.billingLedgerMaterializations.getByLedgerRevision(scope, revisionId)
         if (!v) throw new PlatformError('NOT_FOUND')
-        await tx.billingMappings.validateCurrentSources(v.binding.mapping, 'read')
+        await tx.billingMappings.validateCurrentSources(v.binding.mapping, 'read', c)
         const revision = await tx.costLedgers.getLedgerRevision(scope, revisionId),
           boundary = await tx.costLedgers.getBoundaryRevision(scope, v.boundaryRevisionId)
         if (!revision || !boundary) throw new PlatformError('INTEGRITY_VIOLATION')

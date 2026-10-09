@@ -1,4 +1,5 @@
 import type { EnterpriseScope } from '@/domain/enterprise/context'
+import type { RequestContext } from '@/application/platform/request-context'
 import type {
   BillingDemoAdmission,
   BillingMappingRevision,
@@ -23,5 +24,6 @@ export interface BillingScopeMappingRepository {
   validateCurrentSources(
     revision: BillingMappingRevision,
     purpose: 'read' | 'process',
+    context?: RequestContext,
   ): Promise<void>
 }

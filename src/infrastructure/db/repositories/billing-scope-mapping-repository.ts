@@ -16,6 +16,8 @@ import {
   parseBillingMappingRevision,
 } from '@/infrastructure/persistence/billing-scope-mapping-schema'
 import type { PlatformDatabase } from './platform-database'
+import type { RequestContext } from '@/application/platform/request-context'
+import { readBillingCounterfactual } from '@/application/enterprise/billing-counterfactual'
 function fail(): never {
   throw new PlatformError('INTEGRITY_VIOLATION')
 }
@@ -180,6 +182,15 @@ export class DrizzleBillingScopeMappingRepository implements BillingScopeMapping
       )
         fail()
     }
+    if (v.counterfactual) {
+      try {
+        await readBillingCounterfactual(this.sources, v)
+      } catch (error) {
+        if (error instanceof PlatformError && error.code === 'ENGINE_VERSION_UNAVAILABLE')
+          throw error
+        fail()
+      }
+    }
     return v
   }
   async current(scope: EnterpriseScope, id: string) {
@@ -225,7 +236,7 @@ export class DrizzleBillingScopeMappingRepository implements BillingScopeMapping
       return false
     if (head.service_id !== v.serviceId) fail()
     await this.db.execute(
-      sql`insert into enterprise_billing_mapping_revisions(organization_id,data_mode,id,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_at,created_by,service_id,service_revision_id)values(${v.organizationId},${v.dataMode},${v.id},${v.entityId},${v.revisionNo},${v.parentRevisionId},1,${v.payloadHash},${JSON.stringify(v)}::jsonb,${v.createdAt},${v.createdBy},${v.serviceId},${v.service.id})`,
+      sql`insert into enterprise_billing_mapping_revisions(organization_id,data_mode,id,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_at,created_by,service_id,service_revision_id)values(${v.organizationId},${v.dataMode},${v.id},${v.entityId},${v.revisionNo},${v.parentRevisionId},${v.schemaVersion},${v.payloadHash},${JSON.stringify(v)}::jsonb,${v.createdAt},${v.createdBy},${v.serviceId},${v.service.id})`,
     )
     await this.db.execute(
       sql`update enterprise_billing_mappings set current_revision_id=${v.id},generation=${v.revisionNo},updated_at=${v.createdAt} where organization_id=${v.organizationId} and data_mode=${v.dataMode} and id=${v.entityId}`,
@@ -234,7 +245,11 @@ export class DrizzleBillingScopeMappingRepository implements BillingScopeMapping
     await this.validateCurrentSources(v, 'process')
     return true
   }
-  async validateCurrentSources(v: BillingMappingRevision, purpose: 'read' | 'process') {
+  async validateCurrentSources(
+    v: BillingMappingRevision,
+    purpose: 'read' | 'process',
+    context?: RequestContext,
+  ) {
     if (!this.sources) fail()
     for (const ref of v.admissions) {
       const a = await this.admission(v, ref.id)
@@ -246,6 +261,7 @@ export class DrizzleBillingScopeMappingRepository implements BillingScopeMapping
         this.now(),
       )
     }
+    await readBillingCounterfactual(this.sources, v, { purpose, context, now: this.now() })
   }
   async affected(
     organizationId: string,

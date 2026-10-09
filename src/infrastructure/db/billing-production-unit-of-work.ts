@@ -77,7 +77,11 @@ export class DrizzleBillingProductionUnitOfWork implements BillingProductionUnit
   ) {
     await this.readSnapshot(async (tx) => {
       await tx.currentAccess.requireReadAccess(request)
-      await tx.billingScope.read(selection)
+      await tx.billingScope.read(selection, {
+        actor: request.actor,
+        requestId: 'billing-fresh-access',
+        now: new Date(this.now()),
+      })
     })
   }
   private async retry<T>(work: () => Promise<T>): Promise<T> {
