@@ -1,5 +1,6 @@
 'use client'
 import { ServerBaselineMappingEditor } from './server-baseline-mapping-editor'
+import { ServerSharedResourceLedgerPanel } from './server-shared-resource-ledger-panel'
 import { useState, useRef } from 'react'
 import {
   EnterpriseInvestmentWorkflowsApiClient,
@@ -332,6 +333,12 @@ export function ServerInvestmentWorkflowsPanel({
                   원천 합계 {allocation.result.total.amount} {allocation.result.total.currency} ·
                   미배분 {allocation.result.unallocated.amount}
                 </p>
+                <ServerSharedResourceLedgerPanel
+                  bootstrap={b}
+                  allocation={allocation}
+                  poolId={view.identity.id}
+                  parentBusy={blocked}
+                />
               </>
             )}
             {revision.costLines.map((line, index) => {
