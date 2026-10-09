@@ -1,3 +1,4 @@
+import type { EnterpriseDataReference } from '@/application/enterprise/access'
 import type { EnterpriseScope, EnterpriseEvidenceRef } from '@/domain/enterprise/context'
 import type { FixedChargeConversion } from './fixed-charge-conversion'
 import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
@@ -17,6 +18,12 @@ export interface CostLedgerIdentity extends EnterpriseScope {
 
 /** 현재 사용자·멤버십 권한은 서버 유스케이스가 같은 transaction 안에서 검사한다. */
 export interface CostLedgerRepository {
+  validateLegacyServiceMappings?(
+    boundary: CostBoundaryRevision,
+    lines: readonly CostLineRevision[],
+    purpose: 'integrity' | 'read' | 'process' | 'internal_report',
+    at: string,
+  ): Promise<readonly EnterpriseDataReference[]>
   readChargeConversion?(
     boundary: CostBoundaryRevision,
     ref: EnterpriseEvidenceRef,

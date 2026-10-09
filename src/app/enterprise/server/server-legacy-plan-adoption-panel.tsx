@@ -36,6 +36,7 @@ const plans = new EnterpriseLegacyPlanLedgerApiClient(serverWorkspaceApi),
 export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: EnterpriseScopeDto }) {
   const [run, setRun] = useState(''),
     [boundary, setBoundary] = useState(''),
+    [serviceBindings, setServiceBindings] = useState(''),
     [selection, setSelection] = useState<LegacyPlanLedgerDraft['selection']>('selected'),
     [periodText, setPeriodText] = useState('[]'),
     [periodIds, setPeriodIds] = useState(''),
@@ -107,6 +108,9 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
     sourceRunId: run,
     selection,
     boundaryRevisionId: boundary,
+    ...(serviceBindings.trim()
+      ? { serviceBindingRevisionIds: serviceBindings.split(/[,\s]+/).filter(Boolean) }
+      : {}),
     periods: JSON.parse(periodText),
     periodIds: periodIds
       .split(',')
@@ -142,6 +146,22 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
             }}
           />
         </label>
+        <label>
+          서비스 반영에 사용할 고정 업무 매핑 개정
+          <input
+            value={serviceBindings}
+            disabled={command.busy}
+            onChange={(event) => {
+              setServiceBindings(event.target.value)
+              invalidate()
+            }}
+            aria-describedby="legacy-service-bindings-help"
+          />
+        </label>
+        <p id="legacy-service-bindings-help">
+          서비스 비용 경계에는 업무 연결에서 저장한 매핑 개정을 지정합니다. 여러 개는 쉼표로
+          구분합니다. 서버가 원래 계산 결과와 고정 서비스·기간·분할 비중을 다시 확인합니다.
+        </p>
         <label>
           고정 공급 선택
           <select

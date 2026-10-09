@@ -194,8 +194,16 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
       if (!sourceLedger || !sourceBoundary) throw new PlatformError('INTEGRITY_VIOLATION')
       sourceLedgers.push({ boundary: sourceBoundary, ledger: sourceLedger })
     }
-    for (const source of sourceLedgers)
-      await new DrizzleCostLedgerRepository(this.database).validateEconomicEvents(source.ledger)
+    for (const source of sourceLedgers) {
+      const ledgers = new DrizzleCostLedgerRepository(this.database)
+      await ledgers.validateEconomicEvents(source.ledger)
+      await ledgers.validateLegacyServiceMappings(
+        source.boundary,
+        source.ledger.lines,
+        'process',
+        record.createdAt,
+      )
+    }
     for (const source of sourceLedgers)
       for (const line of source.ledger.lines)
         if (line.scope.kind === 'shared_pool') {

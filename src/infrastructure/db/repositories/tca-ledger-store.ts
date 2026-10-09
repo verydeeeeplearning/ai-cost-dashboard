@@ -1,3 +1,5 @@
+import { DrizzleLegacyServiceMappingReader } from './tca-legacy-service-mapping-reader'
+import { readLegacyServiceAllocation } from '@/domain/tca/legacy-service-allocation'
 import { DrizzleLegacyPlanProjectionRepository } from './legacy-plan-projection-repository'
 import 'server-only'
 import { sql } from 'drizzle-orm'
@@ -191,20 +193,38 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
       const projection = await repository.getById(value, value.sourceProjection.projectionId)
       const row = projection?.rows.find((r) => r.rowKey === value.sourceProjection!.rowKey)
       const fail = () => new PlatformError(writing ? 'VALIDATION_FAILED' : 'INTEGRITY_VIOLATION')
+      const servicePin = readLegacyServiceAllocation(value.tags)
+      const serviceMapping =
+        boundary.target.type === 'service' && servicePin && projection && row
+          ? await new DrizzleLegacyServiceMappingReader(this.database).fixed(
+              boundary,
+              value,
+              projection,
+              row,
+              writing ? 'process' : 'integrity',
+              at,
+            )
+          : null
       const boundaryWorkloads =
         boundary.target.type === 'project' ? boundary.target.workloadIds : []
       if (
         !projection ||
         !row ||
-        boundary.target.type !== 'project' ||
-        !same(boundary.target.projectId, projection.projectId) ||
-        row.projectWorkloadIds.some((id) => !boundaryWorkloads.some((w) => same(w, id))) ||
+        (boundary.target.type === 'project'
+          ? !!servicePin ||
+            !same(boundary.target.projectId, projection.projectId) ||
+            row.projectWorkloadIds.some((id) => !boundaryWorkloads.some((w) => same(w, id)))
+          : !serviceMapping) ||
         value.economicEventId !== row.economicEventId ||
         value.sourceLineKey !== 'legacy:' + row.rowKey ||
         value.categoryId !== row.categoryId ||
         value.legacyComponent !== row.legacyComponent ||
         canonicalJson(toTcaRevisionPayload(value).originalAmount) !==
-          canonicalJson(JSON.parse(JSON.stringify(row.calculation.cost))) ||
+          canonicalJson(
+            JSON.parse(
+              JSON.stringify(serviceMapping ? serviceMapping.originalAmount : row.calculation.cost),
+            ),
+          ) ||
         canonicalJson(value.servicePeriod) !== canonicalJson(row.servicePeriod) ||
         value.cashDate !== row.cashDate ||
         value.quantity !== null ||
@@ -290,6 +310,19 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
           ['read', 'process', 'internal_report'],
           at,
         )
+  }
+  async validateLegacyServiceMappings(
+    boundary: CostBoundaryRevision,
+    lines: readonly CostLineRevision[],
+    purpose: 'integrity' | 'read' | 'process' | 'internal_report',
+    at: string,
+  ) {
+    return new DrizzleLegacyServiceMappingReader(this.database).validate(
+      boundary,
+      lines,
+      purpose,
+      at,
+    )
   }
   private async parent(
     table: 'tca_boundary_revisions' | 'tca_cost_line_revisions',

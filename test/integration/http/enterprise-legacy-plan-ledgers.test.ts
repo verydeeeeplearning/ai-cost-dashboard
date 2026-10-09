@@ -1,3 +1,10 @@
+import { Decimal } from '@/domain/value-objects/decimal'
+import { createHash } from 'node:crypto'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { fixedEvidenceRevision } from '../../support/enterprise-evidence'
+import { TcaEvaluations } from '@/application/tca/evaluations'
+import type { ScenarioInput7 } from '@/application/tca/documents'
+import { seedWorkloadMappingEvidence } from '../../support/workload-mapping-evidence'
 import { randomUUID } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { WorkloadMappings } from '@/application/enterprise/use-cases/workload-mappings'
@@ -424,4 +431,383 @@ describe('server fixed legacy source producer HTTP', () => {
     expect(await read.json()).toEqual(record.projection)
     expect(await counts()).toEqual(before)
   })
+})
+
+async function serviceMappingSelection(share = '1', secondShare = '0', unallocatedShare = '0') {
+  const evidence = await seedWorkloadMappingEvidence(f)
+  const fixed = await deps.unitOfWork.readSnapshot((tx) =>
+    tx.legacyPlanReplay!.read(f.scope, f.saved.run.id, 'selected', USER_ID),
+  )
+  const mappings = new WorkloadMappings(f.deps)
+  const pins = []
+  for (const c of fixed!.source.classifications) {
+    const allocations = [
+      {
+        serviceId: f.services[0]!.service.id,
+        serviceRevisionId: f.services[0]!.revision.id,
+        quantity: Decimal.parse(mappingSource.quantity.value)
+          .times(Decimal.parse(share))
+          .toString(),
+        share,
+      },
+      ...(secondShare === '0'
+        ? []
+        : [
+            {
+              serviceId: f.services[1]!.service.id,
+              serviceRevisionId: f.services[1]!.revision.id,
+              quantity: Decimal.parse(mappingSource.quantity.value)
+                .times(Decimal.parse(secondShare))
+                .toString(),
+              share: secondShare,
+            },
+          ]),
+    ]
+    const fields = {
+      projectId: f.project.id,
+      projectWorkloadId: c.projectWorkloadId,
+      scenarioRevisionId: f.saved.revision.id,
+      allocations,
+      unallocatedQuantity: Decimal.parse(mappingSource.quantity.value)
+        .times(Decimal.parse(unallocatedShare))
+        .toString(),
+      unallocatedShare,
+      evidence: secondShare === '0' ? [evidence.refs[0]!] : evidence.refs,
+    }
+    let splitPolicyRevisionId: string | null = null
+    if (allocations.length > 1) {
+      const policy = await mappings.save(f.context, {
+        scope: f.scope,
+        kind: 'split_policy',
+        fields: { ...fields, reason: '합성 고정 서비스 분할; 원량과 미배분 보존' },
+      })
+      splitPolicyRevisionId = policy.revision.id
+    }
+    const b = await mappings.save(f.context, {
+      scope: f.scope,
+      kind: 'binding',
+      fields: { ...fields, splitPolicyRevisionId },
+    })
+    pins.push(b.revision.id)
+  }
+  const old = await deps.unitOfWork.readSnapshot((tx) =>
+    tx.costLedgers.getBoundaryRevision(f.scope, String(body.boundaryRevisionId)),
+  )
+  const raw: CostBoundaryRevision = {
+    ...old!,
+    id: randomUUID(),
+    entityId: randomUUID(),
+    target: {
+      type: 'service',
+      serviceId: f.services[0]!.service.id,
+      serviceRevisionId: f.services[0]!.revision.id,
+    },
+    period: mappingSource.quantity.period,
+  }
+  const boundary = { ...raw, payloadHash: computeTcaRevisionHash(raw) }
+  await deps.unitOfWork.writeSnapshot((tx) => tx.costLedgers.insertBoundaryRevision(boundary))
+  const value = {
+    ...body,
+    boundaryRevisionId: boundary.id,
+    serviceBindingRevisionIds: pins,
+    periods: (body.periods as { servicePeriod: unknown }[]).map((p) => ({
+      ...p,
+      servicePeriod: mappingSource.quantity.period,
+    })),
+  }
+  return { value, evidence, boundary, pins }
+}
+
+describe('actual legacy engine → fixed workload mapping → service ledger', () => {
+  it('stores actual engine rows through a whole service mapping and freezes TC without replacing original legacy records', async () => {
+    const selected = await serviceMappingSelection()
+    const before = await counts()
+    const p = await post('legacyPlanPreview', selected.value)
+    expect(p.status, await p.clone().text()).toBe(200)
+    const preview = await p.json()
+    expect(await counts()).toEqual(before)
+    expect(preview.lines.length).toBeGreaterThan(0)
+    expect(
+      preview.lines.every(
+        (l: { origin: string; tags: string[] }) =>
+          l.origin === 'engine_projection' && l.tags.includes('legacy-service-bindings/1'),
+      ),
+    ).toBe(true)
+    const saved = await post('legacyPlanCreate', {
+      ...selected.value,
+      previewFingerprint: preview.previewFingerprint,
+    })
+    expect(saved.status, await saved.clone().text()).toBe(201)
+    const record = await saved.json()
+    const restored = await deps.unitOfWork.readSnapshot((tx) =>
+      tx.costLedgers.getLedgerRevision(f.scope, record.revision.id),
+    )
+    expect(JSON.parse(JSON.stringify(restored))).toEqual(record.revision)
+    const tc = createEnterpriseTcaRoutes(deps)
+    const req = (body: unknown) =>
+      new Request('http://localhost' + path() + '/tca-evaluations/preview', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: 'Bearer fixture-token',
+          origin: 'http://localhost',
+          'idempotency-key': randomUUID(),
+        },
+        body: JSON.stringify(body),
+      })
+    const parameters = { params: Promise.resolve({ organizationId: f.scope.organizationId }) }
+    const evaluated = await tc.tcaPreview(req({ scenario: record.scenario }), parameters)
+    expect(evaluated.status, await evaluated.clone().text()).toBe(200)
+    const document = await evaluated.json()
+    const frozen = await tc.tcaFreeze(
+      req({ scenario: record.scenario, previewFingerprint: document.fingerprint }),
+      parameters,
+    )
+    expect(frozen.status, await frozen.clone().text()).toBe(201)
+    expect(document.inputManifest.projectionBindings.length).toBeGreaterThan(0)
+    expect(document.result.claimEligibility.realizedSavings).toBe(false)
+  }, 60000)
+  it('rejects missing/wrong fixed mapping without writing a partial projection or ledger', async () => {
+    const selected = await serviceMappingSelection(),
+      before = await counts()
+    for (const pins of [[], [randomUUID()]]) {
+      const r = await post('legacyPlanPreview', {
+        ...selected.value,
+        serviceBindingRevisionIds: pins,
+      })
+      expect(r.status).toBeGreaterThanOrEqual(400)
+    }
+    expect(await counts()).toEqual(before)
+  }, 60000)
+  it('uses the fixed 60/30/10 policy once and preserves actual native component rows instead of manually copying totals', async () => {
+    const selected = await serviceMappingSelection('0.6', '0.3', '0.1')
+    const p = await post('legacyPlanPreview', selected.value)
+    expect(p.status, await p.clone().text()).toBe(200)
+    const document = await p.json()
+    for (const line of document.lines) {
+      const row = document.projection.rows.find(
+        (r: { rowKey: string }) => r.rowKey === line.sourceProjection.rowKey,
+      )
+      expect(row).toBeDefined()
+      if (row.calculation.cost.status === 'calculated') {
+        expect(
+          Decimal.parse(line.originalAmount.value.amount).equals(
+            Decimal.parse(row.calculation.cost.value.amount).times(Decimal.parse('0.6')),
+          ),
+        ).toBe(true)
+      }
+      expect(line.tags).toContain('legacy-service-share/0.6')
+      expect(line.origin).toBe('engine_projection')
+    }
+    const saved = await post('legacyPlanCreate', {
+      ...selected.value,
+      previewFingerprint: document.previewFingerprint,
+    })
+    expect(saved.status, await saved.clone().text()).toBe(201)
+    const record = await saved.json()
+    const binding = await deps.unitOfWork.readSnapshot((tx) =>
+      tx.services.getWorkloadBindingRevision(f.scope, selected.pins[0]!),
+    )
+    expect(binding!.unallocatedShare).toBe('0.1')
+    expect(binding!.splitPolicyRevisionId).not.toBeNull()
+    expect(
+      await deps.unitOfWork.readSnapshot((tx) =>
+        tx.costLedgers.getLedgerRevision(f.scope, record.revision.id),
+      ),
+    ).not.toBeNull()
+  }, 60000)
+  it('rejects self-consistent derived amount forgery at the formal SQL boundary', async () => {
+    const selected = await serviceMappingSelection('0.6', '0.3', '0.1')
+    const p = await post('legacyPlanPreview', selected.value)
+    expect(p.status, await p.clone().text()).toBe(200)
+    const preview = await p.json()
+    const r = await post('legacyPlanCreate', {
+      ...selected.value,
+      previewFingerprint: preview.previewFingerprint,
+    })
+    expect(r.status, await r.clone().text()).toBe(201)
+    const saved = await r.json(),
+      line = saved.revision.lines.find(
+        (l: { originalAmount: { status: string; value?: { amount: string } } }) =>
+          l.originalAmount.status === 'calculated' &&
+          Decimal.parse(l.originalAmount.value!.amount).isPositive(),
+      )
+    expect(line).toBeDefined()
+    const forged = {
+      ...line,
+      id: randomUUID(),
+      entityId: randomUUID(),
+      originalAmount: {
+        ...line.originalAmount,
+        value: { ...line.originalAmount.value, amount: '987654321' },
+      },
+    }
+    const hashWire = { ...forged }
+    delete hashWire.payloadHash
+    forged.payloadHash = createHash('sha256').update(canonicalJson(hashWire)).digest('hex')
+    const columns = (
+      await f.database.client.query<{ column_name: string }>(
+        "select column_name from information_schema.columns where table_schema='public' and table_name='tca_cost_line_revisions' and is_generated='NEVER' order by ordinal_position",
+      )
+    ).rows.map((r) => r.column_name)
+    expect(columns.every((c) => /^[a-z_]+$/.test(c))).toBe(true)
+    const expressions = columns.map((c) =>
+      c === 'id'
+        ? '$2::uuid'
+        : c === 'entity_id'
+          ? '$3::uuid'
+          : c === 'payload'
+            ? '$4::jsonb'
+            : c === 'payload_hash'
+              ? '$5::text'
+              : c === 'original_amount'
+                ? '$6::text'
+                : '"' + c + '"',
+    )
+    await f.database.client.query('begin')
+    try {
+      await expect(
+        f.database.client.query(
+          'insert into tca_cost_line_revisions (' +
+            columns.map((c) => '"' + c + '"').join(',') +
+            ') select ' +
+            expressions.join(',') +
+            ' from tca_cost_line_revisions where id=$1',
+          [
+            line.id,
+            forged.id,
+            forged.entityId,
+            JSON.stringify(forged),
+            forged.payloadHash,
+            '987654321',
+          ],
+        ),
+      ).rejects.toMatchObject({ code: '23514' })
+    } finally {
+      await f.database.client.query('rollback')
+    }
+  }, 60000)
+  it('preserves old fixed TC after process revocation, rejects new processing and masks read-revoked metadata', async () => {
+    const selected = await serviceMappingSelection(),
+      p = await post('legacyPlanPreview', selected.value)
+    expect(p.status, await p.clone().text()).toBe(200)
+    const preview = await p.json(),
+      key = randomUUID(),
+      r = await post(
+        'legacyPlanCreate',
+        { ...selected.value, previewFingerprint: preview.previewFingerprint },
+        key,
+      )
+    expect(r.status, await r.clone().text()).toBe(201)
+    const saved = await r.json(),
+      tc = new TcaEvaluations(deps),
+      scenario = saved.scenario as ScenarioInput7
+    const doc = await tc.preview({ ...f.context, now: new Date(now) }, scenario)
+    const frozen = await deps.unitOfWork.writeSnapshot((tx) =>
+      tc.freeze(
+        { ...f.context, now: new Date(now) },
+        { scenario, previewFingerprint: doc.fingerprint },
+        tx,
+      ),
+    )
+    const before = JSON.stringify(frozen.document)
+    const processDenied = fixedEvidenceRevision({
+      ...selected.evidence.rights,
+      id: randomUUID(),
+      revisionNo: 2,
+      parentRevisionId: selected.evidence.rights.id,
+      createdAt: now,
+      checkedAt: now,
+      permissions: { ...selected.evidence.rights.permissions, process: 'denied' as const },
+    })
+    await f.unitOfWork.writeSnapshot((tx) =>
+      tx.evidence.saveRightsRevision(selected.evidence.context, {
+        revision: processDenied,
+        expectedRevisionId: selected.evidence.rights.id,
+        expectedGeneration: 1,
+      }),
+    )
+    expect(
+      (
+        await post(
+          'legacyPlanCreate',
+          { ...selected.value, previewFingerprint: preview.previewFingerprint },
+          key,
+        )
+      ).status,
+    ).toBe(422)
+    await expect(tc.preview({ ...f.context, now: new Date(now) }, scenario)).rejects.toMatchObject({
+      code: 'VALIDATION_BLOCKED',
+    })
+    expect((await tc.read({ ...f.context, now: new Date(now) }, f.scope, frozen.id)).access).toBe(
+      'available',
+    )
+    expect(
+      JSON.stringify(
+        (await deps.unitOfWork.readSnapshot((tx) => tx.tcaEvaluations.getById(f.scope, frozen.id)))!
+          .document,
+      ),
+    ).toBe(before)
+    const readDenied = fixedEvidenceRevision({
+      ...processDenied,
+      id: randomUUID(),
+      revisionNo: 3,
+      parentRevisionId: processDenied.id,
+      permissions: { ...processDenied.permissions, read: 'denied' as const },
+    })
+    await f.unitOfWork.writeSnapshot((tx) =>
+      tx.evidence.saveRightsRevision(selected.evidence.context, {
+        revision: readDenied,
+        expectedRevisionId: processDenied.id,
+        expectedGeneration: 2,
+      }),
+    )
+    const restricted = await tc.read({ ...f.context, now: new Date(now) }, f.scope, frozen.id)
+    expect(restricted.access).toBe('restricted')
+    expect(restricted.document).toBeNull()
+    await expect(
+      tc.exportCsv({ ...f.context, now: new Date(now) }, f.scope, {
+        runId: frozen.id,
+        expectedFingerprint: frozen.document.fingerprint,
+        projection: 'full',
+      }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    const csv = await tc.exportCsv({ ...f.context, now: new Date(now) }, f.scope, {
+      runId: frozen.id,
+      expectedFingerprint: frozen.document.fingerprint,
+      projection: 'restricted',
+    })
+    expect(csv.content).toContain('ACCESS_RESTRICTED')
+    expect(csv.content).not.toContain('engine_projection')
+  }, 60000)
+  it('freezes a split service TC with original source manifest and derived component hashes', async () => {
+    const selected = await serviceMappingSelection('0.6', '0.3', '0.1')
+    const p = await post('legacyPlanPreview', selected.value)
+    expect(p.status, await p.clone().text()).toBe(200)
+    const preview = await p.json(),
+      r = await post('legacyPlanCreate', {
+        ...selected.value,
+        previewFingerprint: preview.previewFingerprint,
+      })
+    expect(r.status, await r.clone().text()).toBe(201)
+    const saved = await r.json(),
+      scenario = saved.scenario as ScenarioInput7,
+      tc = new TcaEvaluations(deps),
+      context = { ...f.context, now: new Date(now) }
+    const document = await tc.preview(context, scenario)
+    const frozen = await deps.unitOfWork.writeSnapshot((tx) =>
+      tc.freeze(context, { scenario, previewFingerprint: document.fingerprint }, tx),
+    )
+    const restored = await deps.unitOfWork.readSnapshot((tx) =>
+      tx.tcaEvaluations.getById(f.scope, frozen.id),
+    )
+    expect(restored!.document).toEqual(frozen.document)
+    expect(document.inputManifest.projectionBindings).toHaveLength(saved.revision.lines.length)
+    expect(document.inputManifest.costLineRevisions.map((r) => r.hash)).toEqual(
+      saved.revision.lines.map((r: { payloadHash: string }) => r.payloadHash),
+    )
+    expect(document.result.syntheticDependency).toBe(true)
+    expect(document.result.claimEligibility.realizedSavings).toBe(false)
+    expect(document.result.total.status).toBe('unknown')
+  }, 60000)
 })

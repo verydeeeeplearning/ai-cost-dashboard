@@ -1,0 +1,11 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/enterprise-legacy-plan-ledgers.test.ts(725,9): error TS2322: Type '{ id: `${string}-${string}-${string}-${string}-${string}`; revisionNo: number; parentRevisionId: string; createdAt: string; checkedAt: string; permissions: { process: string; read: EnterpriseSourcePermissionState; internal_report: EnterpriseSourcePermissionState; store: EnterpriseSourcePermissionState; external_repo...' is not assignable to type 'EnterpriseSourceRightsRevision'.
+  The types of 'permissions.process' are incompatible between these types.
+    Type 'string' is not assignable to type 'EnterpriseSourcePermissionState'.
+test/integration/http/enterprise-legacy-plan-ledgers.test.ts(760,9): error TS2322: Type '{ id: `${string}-${string}-${string}-${string}-${string}`; revisionNo: number; parentRevisionId: `${string}-${string}-${string}-${string}-${string}`; permissions: { read: string; process: string; internal_report: EnterpriseSourcePermissionState; store: EnterpriseSourcePermissionState; external_report: EnterpriseSour...' is not assignable to type 'EnterpriseSourceRightsRevision'.
+  The types of 'permissions.read' are incompatible between these types.
+    Type 'string' is not assignable to type 'EnterpriseSourcePermissionState'.
+ ELIFECYCLE  Command failed with exit code 2.

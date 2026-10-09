@@ -37,6 +37,24 @@ export async function requireTcaLedgerReadAccess(
     action: 'enterprise.read',
     references,
   })
+  if (ledger.lines.some((line) => line.tags.some((tag) => tag.startsWith('legacy-service-')))) {
+    if (!tx.costLedgers.validateLegacyServiceMappings)
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    references.push(
+      ...(await tx.costLedgers.validateLegacyServiceMappings(
+        boundary,
+        ledger.lines,
+        'read',
+        context.now.toISOString(),
+      )),
+    )
+    await tx.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: boundary.organizationId,
+      action: 'enterprise.read',
+      references,
+    })
+  }
   await requireTcaEvidenceAccess(tx, context, boundary, ledger.lines, 'read')
   if (ledger.lines.some((line) => line.sourceProjection !== undefined) && !tx.legacyPlanProjections)
     throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')

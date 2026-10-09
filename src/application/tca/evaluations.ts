@@ -136,6 +136,19 @@ export class TcaEvaluations {
     const references: EnterpriseDataReference[] = sharedBindings.flatMap(
       (binding) => binding.references,
     )
+    if (tx.costLedgers.validateLegacyServiceMappings)
+      references.push(
+        ...(await tx.costLedgers.validateLegacyServiceMappings(
+          boundary,
+          ledger.lines,
+          purpose,
+          context.now.toISOString(),
+        )),
+      )
+    else if (
+      ledger.lines.some((line) => line.tags.some((tag) => tag.startsWith('legacy-service-')))
+    )
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
     for (const p of [
       ...new Map(
         projectionBindings.map((binding) => [binding.projection.id, binding.projection]),
@@ -459,6 +472,13 @@ export class TcaEvaluations {
     record: TcaEvaluationRecord,
   ) {
     const fixed = await this.fixed(tx, context, record.document.scenario, 'read')
+    if (tx.costLedgers.validateLegacyServiceMappings)
+      await tx.costLedgers.validateLegacyServiceMappings(
+        fixed.boundary,
+        fixed.ledger.lines,
+        'internal_report',
+        context.now.toISOString(),
+      )
     for (const entry of fixed.evidenceBindings) {
       const source = entry.binding.source
       const control = await tx.evidence.getSourceControl(source.context, source.id)

@@ -1,3 +1,6 @@
+import { readLegacyServiceAllocation } from '@/domain/tca/legacy-service-allocation'
+import { projectLegacyPlanServiceCostLines } from './project-legacy-plan-service-cost-lines'
+import { readLegacyServiceBindings } from './legacy-service-mapping-access'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import type { RequestContext } from '@/application/platform/request-context'
@@ -29,6 +32,7 @@ export interface LegacyPlanLedgerSelection {
   readonly boundaryRevisionId: string
   readonly periods: readonly LegacyPlanPeriodMapping[]
   readonly periodIds: readonly string[]
+  readonly serviceBindingRevisionIds?: readonly string[]
 }
 export interface LegacyPlanLedgerDependencies {
   readonly unitOfWork: EnterpriseUnitOfWork
@@ -80,7 +84,7 @@ export class LegacyPlanLedgerCommands {
       },
       this.d.hasher,
     )
-    const references = await tx.legacyPlanProjections.requiredAccessReferences(projection)
+    const references = [...(await tx.legacyPlanProjections.requiredAccessReferences(projection))]
     await tx.currentAccess.requireReadAccess({ ...this.request(c, input.scope), references })
     await tx.legacyPlanProjections.requireCurrentProcessing(projection, actor.userId)
     for (const periodId of input.periodIds) {
@@ -96,13 +100,55 @@ export class LegacyPlanLedgerCommands {
       boundary.fxPolicyRevisionId === null
         ? null
         : await tx.costLedgers.readFxReference?.(input.scope, boundary.fxPolicyRevisionId)
-    const lines = await projectLegacyPlanCostLines(projection, boundary, input.periodIds, {
+    const server = {
       uuid: () => this.d.ids.next(),
       createdBy: actor.userId,
       createdAt: c.now.toISOString(),
       hasher: this.d.hasher,
       fixedFx,
-    })
+    }
+    let lines
+    if (boundary.target.type === 'service') {
+      const ids = input.serviceBindingRevisionIds
+      if (!ids?.length || new Set(ids).size !== ids.length)
+        throw new PlatformError('VALIDATION_FAILED')
+      const pins = []
+      for (const id of ids) {
+        const binding = await tx.services.getWorkloadBindingRevision(input.scope, id)
+        if (!binding) throw new PlatformError('NOT_FOUND')
+        pins.push({ revisionId: binding.id, hash: binding.payloadHash })
+      }
+      const mapping = await readLegacyServiceBindings(
+        input.scope,
+        pins,
+        tx.services,
+        tx.evidence,
+        'process',
+        c.now.toISOString(),
+      )
+      const workloads = new Set(
+        projection.rows
+          .filter((r) => input.periodIds.includes(r.source.periodId))
+          .flatMap((r) => r.projectWorkloadIds),
+      )
+      if (
+        mapping.bindings.length !== workloads.size ||
+        mapping.bindings.some((b) => !workloads.has(b.projectWorkloadId))
+      )
+        throw new PlatformError('VALIDATION_FAILED')
+      references.push(...mapping.references)
+      lines = await projectLegacyPlanServiceCostLines(
+        projection,
+        boundary,
+        input.periodIds,
+        mapping.bindings,
+        server,
+      )
+    } else {
+      if (input.serviceBindingRevisionIds !== undefined)
+        throw new PlatformError('VALIDATION_FAILED')
+      lines = await projectLegacyPlanCostLines(projection, boundary, input.periodIds, server)
+    }
     const value: CostLedgerRevision = {
       ...input.scope,
       id: this.d.ids.next(),
@@ -137,6 +183,13 @@ export class LegacyPlanLedgerCommands {
             boundary: { id: boundary.id, hash: boundary.payloadHash },
             periodIds: input.periodIds,
             fixedFx: fixedFx ?? null,
+            ...(input.serviceBindingRevisionIds
+              ? {
+                  serviceMappings: lines.map((line) =>
+                    line.tags.filter((tag) => tag.startsWith('legacy-service-')),
+                  ),
+                }
+              : {}),
           }),
         ),
       ),
@@ -166,6 +219,27 @@ export class LegacyPlanLedgerCommands {
     await this.d.unitOfWork.readSnapshot(async (tx) => {
       if (!tx.legacyPlanProjections) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
       await tx.legacyPlanProjections.requireCurrentProcessing(fixed.projection, fixed.actor.userId)
+      if (fixed.boundary.target.type === 'service') {
+        const pins = [
+          ...new Map(
+            fixed.revision.lines
+              .flatMap((line) => readLegacyServiceAllocation(line.tags)?.bindings ?? [])
+              .map((pin) => [pin.revisionId, pin]),
+          ).values(),
+        ]
+        const fresh = await readLegacyServiceBindings(
+          input.scope,
+          pins,
+          tx.services,
+          tx.evidence,
+          'process',
+          c.now.toISOString(),
+        )
+        await tx.currentAccess.requireReadAccess({
+          ...this.request(c, input.scope),
+          references: fresh.references,
+        })
+      }
     })
     return {
       projection: fixed.projection,

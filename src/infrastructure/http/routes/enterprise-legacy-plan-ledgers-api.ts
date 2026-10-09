@@ -27,6 +27,7 @@ export const legacyPlanLedgerBody = z.strictObject({
   boundaryRevisionId: uuid,
   periods: legacyPlanProjectionSchema.shape.periods,
   periodIds: z.array(z.string().min(1).max(2000)).min(1).max(1000),
+  serviceBindingRevisionIds: z.array(uuid).min(1).max(1000).optional(),
 })
 const saveBody = legacyPlanLedgerBody.extend({
   previewFingerprint: z.string().regex(/^[a-f0-9]{64}$/),
@@ -50,6 +51,9 @@ export function createLegacyPlanLedgerRoutes(d: LegacyPlanLedgerApiDependencies)
     boundaryRevisionId: v.boundaryRevisionId.toLowerCase(),
     periods: v.periods,
     periodIds: v.periodIds,
+    ...(v.serviceBindingRevisionIds
+      ? { serviceBindingRevisionIds: v.serviceBindingRevisionIds.map((id) => id.toLowerCase()) }
+      : {}),
   })
   return {
     legacyPlanPreview: defineMutationRoute(

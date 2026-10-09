@@ -1,0 +1,701 @@
+{
+  "baseCommit": "dfd5d4423ef3e4b5662066d66c489019c7cb7914",
+  "nativeVerification": "formal0000~0053 + local memoryPGlite + real native calculation artifact + HTTP/SQL/current-rights/audit/idempotency",
+  "realCustomer": false,
+  "tests": {
+    "green-3": "10/10 PASS; existing5+new5",
+    "split-tca": "additional distinct1 PASS;10SKIP; final11 full run not claimed"
+  },
+  "quality": [
+    {
+      "name": "green-3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise-legacy-plan-ledgers.test.ts",
+        "--maxWorkers=1",
+        "--no-file-parallelism"
+      ],
+      "utcStart": "2026-10-09T10:40:32Z",
+      "utcEnd": "2026-10-09T10:42:27Z",
+      "exitCode": 0,
+      "seconds": 114.8777437210083
+    },
+    {
+      "name": "split-tca",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise-legacy-plan-ledgers.test.ts",
+        "--testNamePattern",
+        "freezes a split service TC",
+        "--maxWorkers=1",
+        "--no-file-parallelism"
+      ],
+      "utcStart": "2026-10-09T10:44:01Z",
+      "utcEnd": "2026-10-09T10:44:40Z",
+      "exitCode": 0,
+      "seconds": 38.84366798400879
+    },
+    {
+      "name": "type-5",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "utcStart": "2026-10-09T10:50:06Z",
+      "utcEnd": "2026-10-09T10:50:20Z",
+      "exitCode": 0,
+      "seconds": 13.933077335357666
+    },
+    {
+      "name": "lint-3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "--max-warnings",
+        "0",
+        "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/tca/evaluations.ts",
+        "src/application/tca/ledger-read-access.ts",
+        "src/application/tca/legacy-plan-ledger-commands.ts",
+        "src/application/tca/legacy-service-mapping-access.ts",
+        "src/application/tca/ports/cost-ledger-repository.ts",
+        "src/application/tca/project-legacy-plan-service-cost-lines.ts",
+        "src/domain/tca/legacy-service-allocation.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+        "src/infrastructure/db/repositories/tca-ledger-store.ts",
+        "src/infrastructure/db/repositories/tca-legacy-service-mapping-reader.ts",
+        "src/infrastructure/http/routes/enterprise-legacy-plan-ledgers-api.ts",
+        "test/integration/http/enterprise-legacy-plan-ledgers.test.ts"
+      ],
+      "utcStart": "2026-10-09T10:50:22Z",
+      "utcEnd": "2026-10-09T10:51:00Z",
+      "exitCode": 0,
+      "seconds": 38.537819623947144
+    },
+    {
+      "name": "arch-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "utcStart": "2026-10-09T10:51:02Z",
+      "utcEnd": "2026-10-09T10:51:14Z",
+      "exitCode": 0,
+      "seconds": 11.909549236297607
+    },
+    {
+      "name": "db-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "db:check"
+      ],
+      "utcStart": "2026-10-09T10:31:20Z",
+      "utcEnd": "2026-10-09T10:31:38Z",
+      "exitCode": 0,
+      "seconds": 18.526671409606934
+    },
+    {
+      "name": "static-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "check:static"
+      ],
+      "utcStart": "2026-10-09T10:31:20Z",
+      "utcEnd": "2026-10-09T10:31:49Z",
+      "exitCode": 0,
+      "seconds": 28.381948471069336
+    },
+    {
+      "name": "format-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/tca/evaluations.ts",
+        "src/application/tca/ledger-read-access.ts",
+        "src/application/tca/legacy-plan-ledger-commands.ts",
+        "src/application/tca/legacy-service-mapping-access.ts",
+        "src/application/tca/ports/cost-ledger-repository.ts",
+        "src/application/tca/project-legacy-plan-service-cost-lines.ts",
+        "src/domain/tca/legacy-service-allocation.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+        "src/infrastructure/db/repositories/tca-ledger-store.ts",
+        "src/infrastructure/db/repositories/tca-legacy-service-mapping-reader.ts",
+        "src/infrastructure/http/routes/enterprise-legacy-plan-ledgers-api.ts",
+        "test/integration/http/enterprise-legacy-plan-ledgers.test.ts",
+        "drizzle/meta/_journal.json",
+        "drizzle/meta/0053_snapshot.json",
+        "docs/operations/enterprise-ai-economics/legacy-service-bridge/README.md",
+        "docs/operations/enterprise-ai-economics/legacy-service-bridge/acceptance-scope.json"
+      ],
+      "utcStart": "2026-10-09T10:55:42Z",
+      "utcEnd": "2026-10-09T10:55:43Z",
+      "exitCode": 0,
+      "seconds": 1.3078267574310303
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/operations/enterprise-ai-economics/implementation-progress.md",
+      "bytes": 103856,
+      "sha256": "e4ba71e052a7b8c3f667ab1732ebfb47a12f2ac365c9b79726f05bb78187018d",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/.gitattributes",
+      "bytes": 28,
+      "sha256": "d164074c33e1685152b44dff8d2e7f48999accd029a8a8fe3ff78de9457fe8db",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/README.md",
+      "bytes": 3528,
+      "sha256": "caf0f855bf7d6e98e5b948a0b995874bbceb8dad4bcab97457a63bf6f3268c3c",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/acceptance-scope.json",
+      "bytes": 546,
+      "sha256": "92963bb3629512cb31a21f643f7f79f39addffca1db47ef524137e6af92c7942",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/arch-1-result.json",
+      "bytes": 4140,
+      "sha256": "ecafe6cdc68b08671115a01dd6d8abd871c6b1efec94d887aa6793d05dda27a1",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/arch-1-start.json",
+      "bytes": 2172,
+      "sha256": "fd55d9b0b82c8ff28b222853f1a81a7894def1144f418150a01dfa29b9eacdd3",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/arch-1.log",
+      "bytes": 239,
+      "sha256": "6f8a07ee1b9fb0e7ce1de1ac7e1bbeb6be8d51648190e8ced67a6f42175cfeeb",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/arch-2-result.json",
+      "bytes": 4960,
+      "sha256": "3c3b443a41a34da5fb2ea4da87ccfe8a48197b71995134e98cbcda0b16f09153",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/arch-2-start.json",
+      "bytes": 2582,
+      "sha256": "837129e2a8da91380b47f246e5487a66057fe821cc235948915a7011abe22eb1",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/arch-2.log",
+      "bytes": 239,
+      "sha256": "6f8a07ee1b9fb0e7ce1de1ac7e1bbeb6be8d51648190e8ced67a6f42175cfeeb",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/db-1-result.json",
+      "bytes": 4137,
+      "sha256": "6498f89b8ef3941a9030178002fedff6dce12ba6adb3ea2d83c6d7fd2045fe2b",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/db-1-start.json",
+      "bytes": 2169,
+      "sha256": "8c7a78e4f424516e54afc8edaf8f648674b1e0f01ea3c07f10174a24c2b4d207",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/db-1.log",
+      "bytes": 9746,
+      "sha256": "0b46d6fe2c165ff82fa10e12dfd81fb75ec66f53130efb83e1dd6644af304d70",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-1-result.json",
+      "bytes": 5051,
+      "sha256": "db654c90949eda3d02a9b0ffc25f3c23c1f3952f0220c175b3c78fdaee86c860",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-1-start.json",
+      "bytes": 3083,
+      "sha256": "0aac82eb6e7b8cb7f4fced081652fb5e5105038f34dbad09ac33601af4fcd4d3",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-1.log",
+      "bytes": 836,
+      "sha256": "4a9c37ac3eabf792ac36d2fae27bf7f71d83c4f3cad8d531f0f8bc291f4e6114",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-2-result.json",
+      "bytes": 5051,
+      "sha256": "e0352223d36da5aa73279c761110388414b9ce3df0dda745693dda161418c961",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-2-start.json",
+      "bytes": 3083,
+      "sha256": "289dab160675954ca805eb46f0aa03f9468483187f50b47ecba326017ac17a98",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-2.log",
+      "bytes": 990,
+      "sha256": "482c9d47af319b1127c253c0023cdefa7851d05d3da441ac52ecf24dc3e50398",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-3-result.json",
+      "bytes": 5125,
+      "sha256": "d2887381e925983f85a12ffe5972ead75c92beb71ccd0eddc89c89aa7e5111dd",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-3-start.json",
+      "bytes": 3156,
+      "sha256": "5f637c5a77048aeaa7f7a5ea07f5fa34c02a3ab5342f1a424fac1e9af758b2d2",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-3.log",
+      "bytes": 1059,
+      "sha256": "8afad023005b3ff8cd4687521ff684b72db814d59633b40afb80d15c658ca81a",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-final-result.json",
+      "bytes": 6193,
+      "sha256": "2dedf262eb97bf8fc8767279a2353e5d62e6cf88e52831b407d12757c5dbc52f",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-final-start.json",
+      "bytes": 3816,
+      "sha256": "03854d419f7b46e091fd7b0cd85b5a3ca6cb4f06f39a59abe97dc9d2fcb7d976",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/format-final.log",
+      "bytes": 1172,
+      "sha256": "6d2c560f2303b95f1ff3e562f87fb6fde3ef4e9b15816f5f76b9b75426783012",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/green-1-result.json",
+      "bytes": 4283,
+      "sha256": "d458429387ef7c3b37d4dc39eb9a82d22f4922a8b83e6a688aaa84ff82a78445",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/green-1-start.json",
+      "bytes": 2316,
+      "sha256": "bb757e4a92691ad3e27815580a8f2465a3577a8f29847099913baf28e187698f",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/green-1.log",
+      "bytes": 218,
+      "sha256": "b4a2a104660e2df3d7a953281a4211cb8ed884a8871d4d0ab3f9ff772e87d696",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/green-2-result.json",
+      "bytes": 4285,
+      "sha256": "b29e2384f43519059bdfe262bca4c1a8d18fa3ad548ce4f55c184886cf4ec392",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/green-2-start.json",
+      "bytes": 2317,
+      "sha256": "36c6ac359ac0c304832d10421a454edf122e4e79846f67a8ebae26881ac76989",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/green-2.log",
+      "bytes": 1438,
+      "sha256": "acf9327f7180010b30ff170e5be3c1e83ca50e45c4e67386dd576270b0d512da",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/green-3-result.json",
+      "bytes": 5104,
+      "sha256": "32fd799ff8803fd037a0423f45c827178816ade9ce759d12996f3623d9038b03",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/green-3-start.json",
+      "bytes": 2727,
+      "sha256": "8e124f464da3d8825850af02c88ac3bcede63cec4b2398aad23c83a19d440159",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/green-3.log",
+      "bytes": 221,
+      "sha256": "f56b7868a8c6fcb05ce27b123aa68bbd15fa45a336de9a1c283a2b6a90e92e5a",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/lint-1-result.json",
+      "bytes": 5062,
+      "sha256": "ec8073a3ac61a4aefd845da5bbff1170987f48e17b6b0e6c48c926acb6bc5d9a",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/lint-1-start.json",
+      "bytes": 3096,
+      "sha256": "07a9711625bc25bd06d6fa29e4e7240d5950fe24aa73c2cef1aa3195a5c3c478",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/lint-1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/lint-2-result.json",
+      "bytes": 5136,
+      "sha256": "282be35e5d0bf725f2e47b09245d0a17dde5a259a4ad2e19c333e90bcc49b4fe",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/lint-2-start.json",
+      "bytes": 3169,
+      "sha256": "8b92e41669324720bb850dcc8af4a58271974eda01c8542f81e218a8e15842b6",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/lint-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/lint-3-result.json",
+      "bytes": 5956,
+      "sha256": "404f1ea08e6868f45844bc418d4ce4e778191e006f8f2493cac05737dfbd5b22",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/lint-3-start.json",
+      "bytes": 3578,
+      "sha256": "1646cc3d7d3dae35f9fdb1046a9c90f679cbab8c4ca6c935129d7e7843dbab21",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/lint-3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/red-result.json",
+      "bytes": 4273,
+      "sha256": "32f741a3cb31d5aa6342b67ab3690d5e787732b18325b1cfbe95d44e91b72fbe",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/red-start.json",
+      "bytes": 2308,
+      "sha256": "4f46684884d0193ed1da2d8cd32d7f2a2f68ef332379196faeeb5cbf753870bc",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/red.log",
+      "bytes": 1755,
+      "sha256": "fdf9285da9ca5f69801c343468ca87754b29b61a36d42e9fa591a88584d83ab6",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/rights-result.json",
+      "bytes": 4343,
+      "sha256": "d2134ef9024c12ed5ed1ede31f367ad918f385ad8e3f9dcb36f12154aef7b9ed",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/rights-start.json",
+      "bytes": 2374,
+      "sha256": "799a0901de8b1ba71fcad1fcc0375ab1393af92a240e3d43051c56a446df6646",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/rights.log",
+      "bytes": 232,
+      "sha256": "1b64b295489cf8bbf0429b7fef1dd1b7a761b53f0cc2c98c9bc550a900647999",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/split-tca-result.json",
+      "bytes": 5167,
+      "sha256": "8a64e074d8a4fe8e838d4494e08ba5784e6e87f77a192dbe5c1993de66544a72",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/split-tca-start.json",
+      "bytes": 2790,
+      "sha256": "894b3236615031ce14a338eb8fc9d6faad2cf65100b389d34be2f1e1c206d95f",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/split-tca.log",
+      "bytes": 233,
+      "sha256": "2458aeca98a157a84f6ddd4aa00b3d31d8124356029cce8b46292b855275ab8c",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/static-1-result.json",
+      "bytes": 4145,
+      "sha256": "dae869e045488a9b98a161c09bf0602a3eb750fc758ecf84329f322bc22e82b6",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/static-1-start.json",
+      "bytes": 2177,
+      "sha256": "decf67062755fb2871852227da7da3a785b173af2947f6c379cf270b7ede832c",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/static-1.log",
+      "bytes": 2579,
+      "sha256": "25829b3dbc9dac50e8e26be0b4aaff758dc252f7dc46064181160de5b3166e16",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-1-result.json",
+      "bytes": 4140,
+      "sha256": "37b2d80696905785a8db83b72dc2b3d95ce24f88b0648dab3c8e3fa4bc8bd28d",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-1-start.json",
+      "bytes": 2172,
+      "sha256": "1479d686ce9bb8fdd05e7433bd613ad0e45a5d82256bee9cfffce0e2b3edcddb",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-1.log",
+      "bytes": 123,
+      "sha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-2-result.json",
+      "bytes": 4139,
+      "sha256": "271158755fe99760054855ca7258327966b8c4c9175a5fbc162da651e65dfdba",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-2-start.json",
+      "bytes": 2172,
+      "sha256": "e4493ff13dcd97fe623f8fa8722e65ec519a53ac2d8383a170adacd31b13734f",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-2.log",
+      "bytes": 1426,
+      "sha256": "b8a3cb668601f872b2e0fc4ff21e965cddb372ed26a883f39a1dfb30406d1ac5",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-3-result.json",
+      "bytes": 4140,
+      "sha256": "3906689c54af7577eeaa2cad1ce981cc6417f5bfbb029484076e26bc24349189",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-3-start.json",
+      "bytes": 2172,
+      "sha256": "24bfbf940d0acf30b4c34273713086595732bba81b8d3b90cd0bdbf5eb20369f",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-3.log",
+      "bytes": 123,
+      "sha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-4-result.json",
+      "bytes": 4142,
+      "sha256": "b9afeef6dedef47840bfaa73798ba9ecfb2e7213c7388d459de25419c85b77d2",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-4-start.json",
+      "bytes": 2173,
+      "sha256": "a0a44f795d012126b7adc2b2e353af91983cdf73bf336ccb5f744ab45bf7ea22",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-4.log",
+      "bytes": 123,
+      "sha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-5-result.json",
+      "bytes": 4960,
+      "sha256": "f87b6cfbbd49dd766f2b51c8f87aaf7330f76c135b15a231c6d2061fd8f4f535",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-5-start.json",
+      "bytes": 2582,
+      "sha256": "21040b4f98be69d7eca92a887a227393b001846e95a586013665b92073920e4b",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/legacy-service-bridge/native/type-5.log",
+      "bytes": 123,
+      "sha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "drizzle/0053_legacy_service_mappings.sql",
+      "bytes": 10928,
+      "sha256": "ccb1058b2b4aba03d185058f4485457fe774ff66b417a11893ecdf1f217c6f25",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "drizzle/meta/0053_snapshot.json",
+      "bytes": 987142,
+      "sha256": "e4c2c9806693482d5e7fedb18d1b36ed745cf62faba476419740900ef41ba9dd",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "bytes": 8247,
+      "sha256": "b1b95daf8a2d5bd8c79f3dbff95b114e16fa26c2c83468c35196ecae0b33c2fa",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx",
+      "bytes": 12573,
+      "sha256": "a07ac540f89209b4a2ce512a44ad9958f1b47be7403b81215a4cb596e19e9dc4",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "bytes": 5217,
+      "sha256": "abedccc523ecab45ac9c4f277b8aa776320b6c48a6aa999ec53bb80bd369ec86",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/application/tca/evaluations.ts",
+      "bytes": 19100,
+      "sha256": "021cd66317ec006a2cc0459c6875fbbe9f5ebd89dd4e95c7289803ef1e12bd6c",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/application/tca/ledger-read-access.ts",
+      "bytes": 3289,
+      "sha256": "2fa04aaacbbdf20485489afb1f2e5aee6929cc3b1c8c03074a3a97dd9d5b1019",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/application/tca/legacy-plan-ledger-commands.ts",
+      "bytes": 13453,
+      "sha256": "4a6bc3ea2de378406edd91e95693d9fbdc329d4a1ea5db063ad0199fbe5b5851",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/application/tca/legacy-service-mapping-access.ts",
+      "bytes": 3397,
+      "sha256": "5c39663a3108bfdd6742fb3fb9572cfcae3aa36c68bb1fef0c36d06cbefc4215",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/application/tca/ports/cost-ledger-repository.ts",
+      "bytes": 2839,
+      "sha256": "42b01a4e8fad433d77e78e6c88c4d63ad2906e1096a3a04b5ea0372dabff2e62",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/application/tca/project-legacy-plan-service-cost-lines.ts",
+      "bytes": 2216,
+      "sha256": "f59e84ed9e07498f76fdca247ae346df1c6b18941e6da8ddce90185eaf9f391f",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/domain/tca/legacy-service-allocation.ts",
+      "bytes": 4831,
+      "sha256": "d06e3a9abd88c8251f763bbd5b8877dfb5f912dcfb7f21c213fdea66d3f64353",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "bytes": 14158,
+      "sha256": "47d034b49e3de66ad21d93437f851b050a6b174440b02ea25cb9b81357d52cda",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+      "bytes": 14471,
+      "sha256": "fde2ad947b369a6eb359b2781a23437a048c58a517ab18e68262ff6ca9c6838e",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-ledger-store.ts",
+      "bytes": 33414,
+      "sha256": "22bfe4b8c96a3ec5a24e6af2ead938304aa89f155c6d5f57967da1c198443fa1",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-legacy-service-mapping-reader.ts",
+      "bytes": 2970,
+      "sha256": "746d2fb1c1b90011a1933cc61b99d4a3c9e472bb09d2855f69fccee631925c7d",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-legacy-plan-ledgers-api.ts",
+      "bytes": 4593,
+      "sha256": "5c9f21f1a9e903f7b5e1b211d9bc4f054ef5f0b626a67097c91a30c07291eebc",
+      "hashBasis": "Git index blob"
+    },
+    {
+      "path": "test/integration/http/enterprise-legacy-plan-ledgers.test.ts",
+      "bytes": 31365,
+      "sha256": "bbc03cbf16f8c2121b4b96fb964108f2ad663eb02c98585e9519fa2ab63b0437",
+      "hashBasis": "Git index blob"
+    }
+  ],
+  "originalCriteria": [
+    "T10",
+    "EE-CALC-02"
+  ],
+  "promotion": 0,
+  "remaining": [
+    "canonical browser",
+    "mapping detail drawer",
+    "provider consumers",
+    "independent livePG concurrency",
+    "whole final gates",
+    "full180 redecision"
+  ]
+}

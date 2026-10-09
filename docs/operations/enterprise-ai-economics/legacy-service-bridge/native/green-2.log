@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise-legacy-plan-ledgers.test.ts (10 tests | 1 failed) 191844ms
+   ❯ actual legacy engine → fixed workload mapping → service ledger (5)
+     × preserves old fixed TC after process revocation, rejects new processing and masks read-revoked metadata 43100ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise-legacy-plan-ledgers.test.ts > actual legacy engine → fixed workload mapping → service ledger > preserves old fixed TC after process revocation, rejects new processing and masks read-revoked metadata
+AssertionError: expected 422 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 422
+
+ ❯ test/integration/http/enterprise-legacy-plan-ledgers.test.ts:554:123
+    556|         body: JSON.stringify(body),
+    557|       })
+    558|     const parameters = { params: Promise.resolve({ organizationId: f.s…
+       |                        ^
+    559|     const evaluated = await tc.tcaPreview(req({ scenario: record.scena…
+    560|     expect(evaluated.status, await evaluated.clone().text()).toBe(200)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  19:29:28
+   Duration  201.23s (tests 95%, transform 4%, import 1%)
+

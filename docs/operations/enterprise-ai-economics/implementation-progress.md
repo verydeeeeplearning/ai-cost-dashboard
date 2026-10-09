@@ -545,3 +545,8 @@ P02/P03/P06 전체는 TC/안건/승인 실제 consumer 및 canonical 화면/권�
 ### 2026-10-09 canonical 계약 전환/TC·CSV 연결 고정
 
 `bed2d451fc84419bc81518e59e27304af14c9bb6`에서 S07 고정 계약 전환 패널과 TC `fixedResult` 슬롯/현재 권한 조회·CSV leaf를 조립했다. 부모 요청 시 pending leaf read/export abort, projection null에서 mount 보존, 이전 금액/CSV 중복 표시 제거를 DOM 4파일17시험과 타입/scoped lint/format으로 검증했다. exact committed runtime closure 842파일 해시는 작업 root `integration-canonical-runtime-contract-20261009.json`에 제공했다. supplied initial run ID는 leaf의 명시적 현재 권한 조회 흐름이며 새 canonical Chromium/서버 DB 브라우저는 아직 UNRUN이다. 공급자 변경과 이 작은 UI 커밋을 분리했다. 3192 사용자가 열 수 있는 기존 preview는 그대로 유지했다. 원래55/180 및 전체 PASS 승격0은 유지한다.
+
+
+### 2026-10-09 실제 기존 계산 결과→고정 매핑→서비스 원장
+
+별도 service producer/엄격한 고정 매핑 proof/append0053/현재 read-process-report 경계/기존 UI typed 입력을 연결했다. 원래 engine/project projection/과거 result artifact는 보존했다. 서버 구성 비용을 매핑 비중으로 계산하며 whole 및60/30/10 정책의 저장·TC/strict복원·SQL금액위조23514·process/replay422·read회수제한·fullCSV403/금액없는restricted CSV를 실제 memoryPGlite와 합성demo로 검증했다. native10 PASS 뒤 split TC1 PASS(10 skip)라는 별도 명령 경계를 보고했다. T10/EE-CALC-02 서버 범위 증거이고 전체기준 PASS 승격0, 새 canonical browser/current drawer/다른비중공통비별도정책/customer/livePG/whole gates는 UNRUN 또는 후속이다. 공급자 downstream 소비 연결도 후속이며 기존55/180을 유지한다. 자료: legacy-service-bridge/README.md, native 및 proof-manifest.json.
