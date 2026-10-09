@@ -1,15 +1,5 @@
 'use client'
 import { useState } from 'react'
-import { BillingCounterfactualEditor } from '@/presentation/enterprise/billing-counterfactual-editor'
-import {
-  billingCounterfactualDraftIssue,
-  emptyBillingCounterfactualDraft,
-} from '@/application/enterprise/dtos/demo-billing-counterfactual'
-import {
-  billingCounterfactualSelection,
-  billingCounterfactualDraftFromBinding,
-} from './billing-counterfactual-selection'
-import { EnterpriseTcaApiClient } from '@/infrastructure/api-client/enterprise-tca-api-client'
 import { ServerBillingNativeLedgerPanel } from './server-billing-native-ledger-panel'
 import { BillingVarianceDetail } from '@/presentation/enterprise/billing-variance-detail'
 import { ServerBillingObservationPanel } from './server-billing-observation-panel'
@@ -48,8 +38,7 @@ import {
 } from './server-workspace-session'
 import type { ServerWorkspaceBootstrap } from './server-workspace-types'
 const api = new EnterpriseBillingScopeApiClient(serverWorkspaceApi),
-  observationApi = new EnterpriseObservationApiClient(serverWorkspaceApi),
-  tcaApi = new EnterpriseTcaApiClient(serverWorkspaceApi)
+  observationApi = new EnterpriseObservationApiClient(serverWorkspaceApi)
 export function ServerBillingScopePanel() {
   const [scope, setScope] = useState<EnterpriseScopeDto | null>(null),
     [base, setBase] = useState<ServerWorkspaceBootstrap['billing']>(),
@@ -69,7 +58,6 @@ export function ServerBillingScopePanel() {
     [components, setComponents] = useState('charge'),
     [replace, setReplace] = useState(false),
     [join, setJoin] = useState<'cost_only' | 'cost_outcome_value'>('cost_only'),
-    [counterfactual, setCounterfactual] = useState(emptyBillingCounterfactualDraft),
     [dialog, setDialog] = useState<'preview' | 'confirm' | 'mapping' | null>(null)
   const command = useServerCommand(() => {
     setBootstrap(null)
@@ -114,7 +102,6 @@ export function ServerBillingScopePanel() {
       setOutcomeId(v.revision.outcome?.id ?? '')
       setValueIds(v.revision.values.map((x) => x.id).join(', '))
       setEconomicId(v.revision.economicEvaluation?.id ?? '')
-      setCounterfactual(billingCounterfactualDraftFromBinding(v.revision.counterfactual))
       setComparison(c)
     }
   }
@@ -126,7 +113,6 @@ export function ServerBillingScopePanel() {
       !!base &&
       !!preview &&
       links !== null &&
-      billingCounterfactualDraftIssue(counterfactual) === null &&
       rowIds.length > 0 &&
       rowIds.every((id) => rules[id]?.trim())
   const execute = () =>
@@ -173,23 +159,9 @@ export function ServerBillingScopePanel() {
       } else if (dialog === 'mapping') {
         if (!base || !preview || !canMap)
           throw new Error('모든 청구 행의 사건 ID와 고정 참조가 필요합니다.')
-        const selected = billingCounterfactualSelection(counterfactual)
-        if (selected) {
-          // 현재 읽기 허용을 다시 확인합니다. 처리권·전체 요인 전이는 저장 API에서 검증합니다.
-          for (const runId of new Set([
-            selected.reproducedRunId,
-            ...selected.steps.flatMap((step) => (step.runId ? [step.runId] : [])),
-          ])) {
-            const fixed = await tcaApi.read(scope, runId, signal)
-            signal.throwIfAborted()
-            if (fixed.runId !== runId || fixed.access !== 'available' || !fixed.document)
-              throw new Error('선택한 고정 TC 실행의 현재 읽기가 허용되지 않습니다.')
-          }
-        }
         const fields: BillingMappingFields = {
             ...base,
             ...links!,
-            ...(selected ? { counterfactual: selected } : {}),
             admissionIds: [preview.admission.id],
             components: components === 'charge' ? ['charge'] : ['charge', 'tax', 'credit'],
             rowRules: rowIds.map((sourceRecordId) => ({
@@ -410,11 +382,6 @@ export function ServerBillingScopePanel() {
           <ScreenAction unavailable={command.busy || !canMap} onClick={() => setDialog('mapping')}>
             {mapping ? '청구 비교 범위 새 개정 확인' : '청구 비교 범위 고정 확인'}
           </ScreenAction>
-          <BillingCounterfactualEditor
-            draft={counterfactual}
-            onChange={setCounterfactual}
-            busy={command.busy}
-          />
         </div>
       )}
       {mapping && (
@@ -434,23 +401,6 @@ export function ServerBillingScopePanel() {
             {mapping.revision.definition.id} · 선택 비용행{' '}
             {mapping.revision.costLines.map((l) => l.id).join(' / ')}
           </p>
-          {mapping.revision.counterfactual && (
-            <details data-testid="billing-counterfactual-fixed">
-              <summary>저장된 고정 TC 반사실 계보</summary>
-              <p>
-                재현 실행 {mapping.revision.counterfactual.reproduced.runId} · input{' '}
-                {mapping.revision.counterfactual.reproduced.inputHash} · result{' '}
-                {mapping.revision.counterfactual.reproduced.resultHash}
-              </p>
-              <p>고정 엔진 {mapping.revision.counterfactual.engineArtifactHash} · 합성 의존 true</p>
-              {mapping.revision.counterfactual.steps.map((step) => (
-                <p key={step.factor}>
-                  {step.factor} · {step.run?.runId ?? '미선택'} ·{' '}
-                  {step.run?.fingerprint ?? step.reasonCode}
-                </p>
-              ))}
-            </details>
-          )}
           <label className={styles.form}>
             청구 비교 연결
             <select
