@@ -1,0 +1,71 @@
+{
+  "sourceSha": "94d483a1fe9833fb286193663f42bc90d6174213",
+  "originalReportSha": "d2f9614e7330efa7baa068c3cf91dbb11a66494d",
+  "parentTypeFixSha": "60f354b36c990b7c90ce9eaa5022221876a2efbc",
+  "receivedReferenceSha": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+  "receivingOnlyDoNotRepick": "3425d6c5df85ef0e52f9de41c418990c7cc30658",
+  "priorReceivingOnlyDoNotRepick": "cac5897940eae6aedb9ffbf15e2bb4d65893af23",
+  "changes": "exact parent blobs only; no manual common implementation patch",
+  "checks": [
+    {
+      "name": "next-generated-typecheck",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false",
+        "--project",
+        "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-j08-native\\71373cfb-4c43-4105-b639-037cc2ce11c4\\next-context-check-tsconfig.json"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "actualNewBuild": false
+    },
+    {
+      "name": "received-common-lint",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-evidence-retention-api.ts",
+        "src/infrastructure/db/evidence-retention-unit-of-work.ts",
+        "src/application/enterprise/use-cases/evidence-retention.ts"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "actualNewBuild": false
+    },
+    {
+      "name": "received-common-arch",
+      "command": [
+        "node",
+        "node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
+        "src",
+        "--config",
+        ".dependency-cruiser.cjs"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "actualNewBuild": false
+    }
+  ],
+  "originalBrowserEvidence": "3 unique Chromium flows PASS in separate final runs; inherited from d2f; not rerun after common receive",
+  "originalOwningTests": "40 files/152 PASS; inherited from d2f; not rerun after common receive",
+  "oldBuild": "FAIL retained; webpack compiled then 2 Next GET TS2344 errors",
+  "newActualBuild": "UNRUN pending parent reservation coordination",
+  "newCommonRuntimeBrowser": "UNRUN after exact common receive",
+  "acceptanceTable": "unchanged d2f 32criteria/10journeys; no whole55/180 acceptance expansion",
+  "oldLeafProposal": "superseded/withdrawn; not applied; existing central Next wrapper used",
+  "crossThreadDelivery": "no callable cross-thread target; local handoff and platform parent notification",
+  "syntheticVsActualScope": "unchanged original report; no actual customer/auth/physical database-reopen claim",
+  "reportArtifactWhitespaceDiagnostic": {
+    "exitCode": 2,
+    "status": "FAIL original raw artifact whitespace retained",
+    "reason": "exact parent diff context spaces and arch log terminal blank line; no source-code whitespace change",
+    "evidence": "evidence/raw-evidence-diff-check.log",
+    "productChecksUnchanged": true
+  }
+}

@@ -1,0 +1,106 @@
+--- own/src/infrastructure/http/routes/enterprise-composition.ts
++++ integration/src/infrastructure/http/routes/enterprise-composition.ts
+@@ -9,10 +9,10 @@
+ } from '@/infrastructure/enterprise/billing-demo-fixtures'
+ import { ArchivedBillingCsvParser1 } from '@/infrastructure/import/archives/billing-csv-1/billing-csv-parser'
+ import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
++import { createLegacyPlanLedgerRoutes } from './enterprise-legacy-plan-ledgers-api'
+ import { createEnterpriseCustomerReviewRoutes } from './enterprise-customer-reviews-api'
+ import { DrizzleCustomerReviewUnitOfWork } from '@/infrastructure/db/customer-review-unit-of-work'
+ import type { EnterpriseCustomerReviewUnitOfWork } from '@/application/enterprise/ports/customer-review-unit-of-work'
+-import { createLegacyPlanLedgerRoutes } from './enterprise-legacy-plan-ledgers-api'
+ import { randomBytes } from 'node:crypto'
+ import type { EnterpriseReviewUnitOfWork } from '@/application/enterprise/ports/enterprise-review-reader'
+ import { DrizzleEnterpriseReviewUnitOfWork } from '@/infrastructure/db/enterprise-review-unit-of-work'
+@@ -51,6 +51,7 @@
+ import { DrizzleIdempotencyStore } from '@/infrastructure/db/repositories/idempotency-store'
+ import { DrizzleEnterpriseCurrentAccessReader } from '@/infrastructure/db/repositories/enterprise-current-access-reader'
+ import { BundledEnterprisePublicEvidenceReader } from '@/infrastructure/enterprise/bundled-public-evidence-reader'
++import { FixedEnterprisePublicObservationReader } from '@/infrastructure/enterprise/fixed-public-observation-reader'
+ import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
+ import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
+ import type { NextRouteHandler } from '../route'
+@@ -59,6 +60,7 @@
+ import { createEnterpriseEvidenceRoutes } from './enterprise-evidence-api'
+ import { createEnterpriseObservationRoutes } from './enterprise-observations-api'
+ import { createEnterpriseInvestmentRoutes } from './enterprise-investments-api'
++import { createEnterpriseInvestmentStateRoutes } from './enterprise-investment-state-api'
+ import { createEnterpriseInvestmentPlanRoutes } from './enterprise-investment-plans-api'
+ import { createEnterpriseInvestmentComparisonRoutes } from './enterprise-investment-comparisons-api'
+ import { DrizzleEnterpriseObservationUnitOfWork } from '@/infrastructure/db/enterprise-observation-unit-of-work'
+@@ -69,6 +71,9 @@
+ import { createEnterpriseTcaRoutes } from './enterprise-tca-api'
+ import { createEnterpriseTcaLedgerRoutes } from './enterprise-tca-ledgers-api'
+ import { createEnterpriseSupportChargeRoutes } from './enterprise-support-charges-api'
++import { createEvidenceRetentionRoutes } from './enterprise-evidence-retention-api'
++import { DrizzleEvidenceRetentionUnitOfWork } from '@/infrastructure/db/evidence-retention-unit-of-work'
++import type { EvidenceRetentionUnitOfWork } from '@/application/enterprise/ports/evidence-retention'
+ 
+ export function enterpriseDependencies() {
+   const container = getServerContainer()
+@@ -94,6 +99,7 @@
+     currentAccess: database.ok
+       ? new DrizzleEnterpriseCurrentAccessReader(database.db)
+       : { requireReadAccess: unavailable },
++    publicObservations: new FixedEnterprisePublicObservationReader(),
+     capabilities: getEnterpriseCapabilities(),
+     ...(database.ok
+       ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }
+@@ -110,6 +116,33 @@
+     evidenceWriterEnabled: process.env.ENTERPRISE_EVIDENCE_WRITES_ENABLED === 'true',
+     publicEvidence: new BundledEnterprisePublicEvidenceReader(),
+     recordEvidenceAudit: recordAuditEvent,
++  }
++}
++function evidenceRetentionDependencies() {
++  const common = enterpriseDependencies(),
++    database = getDatabase(getServerContainer().config)
++  const unavailable = async (): Promise<never> => {
++    throw new PlatformError('PLATFORM_NOT_CONFIGURED')
++  }
++  const unitOfWork: EvidenceRetentionUnitOfWork = database.ok
++    ? new DrizzleEvidenceRetentionUnitOfWork(database.db)
++    : { run: unavailable, readSnapshot: unavailable }
++  return {
++    ...common,
++    unitOfWork,
++    retentionWriterEnabled: process.env.ENTERPRISE_EVIDENCE_RETENTION_WRITES_ENABLED === 'true',
++    idempotency: database.ok
++      ? { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher: common.hasher }
++      : undefined,
++  }
++}
++let retentionRoutes: ReturnType<typeof createEvidenceRetentionRoutes> | null = null
++export function enterpriseEvidenceRetentionRoute(
++  id: keyof ReturnType<typeof createEvidenceRetentionRoutes>,
++): NextRouteHandler {
++  return (request, context) => {
++    retentionRoutes ??= createEvidenceRetentionRoutes(evidenceRetentionDependencies())
++    return retentionRoutes[id](request, context)
+   }
+ }
+ export function enterpriseObservationDependencies() {
+@@ -169,6 +202,15 @@
+   }
+ }
+ let investmentRoutes: ReturnType<typeof createEnterpriseInvestmentRoutes> | null = null
++let investmentStateRoutes: ReturnType<typeof createEnterpriseInvestmentStateRoutes> | null = null
++export function enterpriseInvestmentStateRoute(
++  id: keyof ReturnType<typeof createEnterpriseInvestmentStateRoutes>,
++): NextRouteHandler {
++  return (request, context) => {
++    investmentStateRoutes ??= createEnterpriseInvestmentStateRoutes(enterpriseDependencies())
++    return investmentStateRoutes[id](request, context)
++  }
++}
+ export function enterpriseInvestmentRoute(
+   id: keyof ReturnType<typeof createEnterpriseInvestmentRoutes>,
+ ): NextRouteHandler {
+@@ -377,7 +419,6 @@
+     return legacyPlanRoutes[id](request, context)
+   }
+ }
+-
+ export function enterpriseCustomerReviewDependencies() {
+   const common = enterpriseDependencies(),
+     database = getDatabase(getServerContainer().config)

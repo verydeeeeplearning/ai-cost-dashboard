@@ -1,0 +1,18 @@
+--- own/src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts
++++ integration/src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts
+@@ -1,13 +1,9 @@
+-import { bindEnterpriseInvestmentStateRoute } from '@/infrastructure/http/routes/enterprise-investment-state-api'
+ import {
+-  enterpriseDependencies,
++  enterpriseInvestmentStateRoute,
+   enterpriseInvestmentRoute,
+ } from '@/infrastructure/http/routes/enterprise-composition'
+ 
+ export const dynamic = 'force-dynamic'
+ export const POST = enterpriseInvestmentRoute('portfolioAuthorize')
+ 
+-export const GET = bindEnterpriseInvestmentStateRoute(
+-  enterpriseDependencies,
+-  'portfolioCurrentAuthorization',
+-)
++export const GET = enterpriseInvestmentStateRoute('portfolioCurrentAuthorization')

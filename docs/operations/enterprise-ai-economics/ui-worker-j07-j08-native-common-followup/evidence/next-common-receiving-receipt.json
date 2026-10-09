@@ -1,0 +1,69 @@
+{
+  "parentAuthorized": "60f354b3 fix/central enterpriseInvestmentStateRoute exact common receive; no casts/exclusions",
+  "referenceSha": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+  "typeFixSha": "60f354b36c990b7c90ce9eaa5022221876a2efbc",
+  "sourceSha": "94d483a1fe9833fb286193663f42bc90d6174213",
+  "uiReportSha": "d2f9614e7330efa7baa068c3cf91dbb11a66494d",
+  "files": [
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts",
+      "referenceSha": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+      "beforeSha256": "7c844697d396d041601b23609b19b67a11a0d81290111d41534a588be269df5f",
+      "receivedSha256": "dea2f9408794ee15ce2aaf44fc20caad15b37ef5d188fb84fab99a1e58b60c4c",
+      "exactGitBlob": true,
+      "reason": "central Next GET wrapper"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts",
+      "referenceSha": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+      "beforeSha256": "71973bdc0d0682f0ef3e093213831b08c19137f6af578a15c20d469d14dfc578",
+      "receivedSha256": "9dfd57d8a524dee0a918a83528e342d1ed452a3a56051d1f6c70ef3665c8d752",
+      "exactGitBlob": true,
+      "reason": "central Next GET wrapper"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "referenceSha": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+      "beforeSha256": "ec3a50a9d2fc59ef55c46647d57008adfefec2271a5d9c2077efa0bdc5da4d17",
+      "receivedSha256": "b761c6f34b3ea4601635f42e86dc8b2fdbc4d9046315c148e212ba0e517a1824",
+      "exactGitBlob": true,
+      "reason": "central Next GET wrapper"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-evidence-retention-api.ts",
+      "referenceSha": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+      "beforeSha256": null,
+      "receivedSha256": "c4c7e3fafeb33c9683e4d567edb7d8990d2a731da039c3b6082bf619558f221a",
+      "exactGitBlob": true,
+      "reason": "exact dependency missing for received central composition"
+    },
+    {
+      "path": "src/infrastructure/db/evidence-retention-unit-of-work.ts",
+      "referenceSha": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+      "beforeSha256": null,
+      "receivedSha256": "a4ee328a1b9d4d86a10ab3e543e39c2caa27b3180f4cc73129cb127e8716978f",
+      "exactGitBlob": true,
+      "reason": "exact dependency missing for received central composition"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/evidence-retention.ts",
+      "referenceSha": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+      "beforeSha256": null,
+      "receivedSha256": "fbbf9fcc83fe23a5bd32915e7367b9dcb11b1f9cc2f701d450b1cc1ea63f0455",
+      "exactGitBlob": true,
+      "reason": "exact dependency missing for received central composition"
+    }
+  ],
+  "originalUIUnchanged": true,
+  "nativeBillingCompositionPreserved": true,
+  "otherWorktreeMutation": false,
+  "noNumberedMigrationOrIndexChanged": true,
+  "oldLeafPatch": "not applied; existing central wrapper used instead",
+  "newBuild": "UNRUN pending reservation coordination",
+  "receivingOnlySha": "3425d6c5df85ef0e52f9de41c418990c7cc30658",
+  "parentMustNotRepick": true,
+  "nextGeneratedTypecheck": "PASS includes actual existing failed-build Next-generated route checks",
+  "scopedLint": "PASS6",
+  "architecture": "PASS",
+  "newActualBuild": "UNRUN pending parent reservation scheduling"
+}

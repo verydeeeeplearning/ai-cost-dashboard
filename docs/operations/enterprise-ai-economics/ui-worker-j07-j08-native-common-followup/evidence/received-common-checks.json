@@ -1,0 +1,46 @@
+[
+  {
+    "name": "next-generated-typecheck",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--incremental",
+      "false",
+      "--project",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j07-j08-native\\71373cfb-4c43-4105-b639-037cc2ce11c4\\next-context-check-tsconfig.json"
+    ],
+    "exitCode": 0,
+    "status": "PASS",
+    "actualNewBuild": false
+  },
+  {
+    "name": "received-common-lint",
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/authorizations/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links/route.ts",
+      "src/infrastructure/http/routes/enterprise-composition.ts",
+      "src/infrastructure/http/routes/enterprise-evidence-retention-api.ts",
+      "src/infrastructure/db/evidence-retention-unit-of-work.ts",
+      "src/application/enterprise/use-cases/evidence-retention.ts"
+    ],
+    "exitCode": 0,
+    "status": "PASS",
+    "actualNewBuild": false
+  },
+  {
+    "name": "received-common-arch",
+    "command": [
+      "node",
+      "node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
+      "src",
+      "--config",
+      ".dependency-cruiser.cjs"
+    ],
+    "exitCode": 0,
+    "status": "PASS",
+    "actualNewBuild": false
+  }
+]
