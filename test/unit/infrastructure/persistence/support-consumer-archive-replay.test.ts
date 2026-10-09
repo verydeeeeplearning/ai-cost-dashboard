@@ -139,16 +139,39 @@ describe('지원료 소비 전 TC953·계획aaa의 불변 보관 엔진', () => 
     const current = await evaluateTca(fixed, hasher)
     const archived = await evaluateArchivedTca(fixed, hasher)
     expect(archived.engineArtifactHash).toBe(tcHash)
-    expect(canonicalJson(archived)).toBe(canonicalJson(current))
+    expect(current.engineArtifactHash).not.toBe(tcHash)
+    expect(archived.scenario).toEqual(current.scenario)
+    expect(archived.result).toEqual(current.result)
+    expect(archived.resultHash).toBe(current.resultHash)
+    const { engineArtifactHash: archivedArtifact, ...archivedInputs } = archived.inputManifest
+    const { engineArtifactHash: currentArtifact, ...currentInputs } = current.inputManifest
+    expect(archivedArtifact).toBe(archived.engineArtifactHash)
+    expect(currentArtifact).toBe(current.engineArtifactHash)
+    expect(archivedInputs).toEqual(currentInputs)
+    for (const document of [archived, current]) {
+      expect(document.inputHash).toBe(await hasher.sha256Hex(canonicalJson(document.inputManifest)))
+      expect(document.resultHash).toBe(await hasher.sha256Hex(canonicalJson(document.result)))
+      expect(document.fingerprint).toBe(
+        await hasher.sha256Hex(
+          canonicalJson({
+            engineVersion: document.engineVersion,
+            engineArtifactHash: document.engineArtifactHash,
+            policyVersion: document.policyVersion,
+            inputHash: document.inputHash,
+            resultHash: document.resultHash,
+          }),
+        ),
+      )
+      expect(canonicalJson(await reproduceTcaForArtifact(document, fixed, hasher))).toBe(
+        canonicalJson(document),
+      )
+    }
     expect(archived.inputManifest.supportBindings?.[0]?.baseLineRevisions).toEqual([
       {
         id: fixed.supportBindings[0]!.sourceLedger.lines[8]!.id,
         hash: fixed.supportBindings[0]!.sourceLedger.lines[8]!.payloadHash,
       },
     ])
-    expect(canonicalJson(await reproduceTcaForArtifact(current, fixed, hasher))).toBe(
-      canonicalJson(current),
-    )
     expect(canonicalJson(fixed)).toBe(before)
   })
 

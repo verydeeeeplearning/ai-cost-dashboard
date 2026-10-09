@@ -1,0 +1,73 @@
+{
+  "name": "service-case-oracle-repair-green",
+  "command": [
+    "node",
+    "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+    "exec",
+    "vitest",
+    "run",
+    "--project=db",
+    "test/integration/http/enterprise/acceptance-service-cases.test.ts",
+    "--maxWorkers=1",
+    "--reporter=json",
+    "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\final-gates\\a33848bb-50f7-4f93-b2e6-5d59c074afba\\service-case-oracle-repair-green.json"
+  ],
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+  "utcStart": "2026-10-09T05:15:11Z",
+  "preflight": {
+    "utc": "2026-10-09T05:15:11Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487949558
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2448075766
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 18845481
+      }
+    ],
+    "totalBytes": 2954870805,
+    "reservationBytes": 67108864,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 247565033472,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "reservationArithmeticalOnly": true,
+  "realCustomerAuthOrDB": false,
+  "pid": 83580,
+  "exitCode": 0,
+  "guardStopped": false,
+  "seconds": 15.579196691513062,
+  "utcEnd": "2026-10-09T05:15:27Z",
+  "maxObservedBytes": 2954872322,
+  "postflight": {
+    "utc": "2026-10-09T05:15:28Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487949558
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2448075766
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 18848482
+      }
+    ],
+    "totalBytes": 2954873806,
+    "reservationBytes": 0,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 247559712768,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  }
+}

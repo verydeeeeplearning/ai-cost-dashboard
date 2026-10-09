@@ -2,6 +2,67 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.customer_review_materials_revised': {
+    target: 'enterprise_customer_review',
+    details: [
+      'logicalCommandId',
+      'reviewRevisionId',
+      'materialManifestHash',
+      'generation',
+      'relationship',
+      'syntheticDependency',
+    ],
+  },
+  'enterprise.customer_review_evaluated': {
+    target: 'enterprise_customer_review_evaluation',
+    details: [
+      'logicalCommandId',
+      'reviewId',
+      'reviewRevisionId',
+      'materialRevisionId',
+      'materialManifestHash',
+      'runId',
+      'inputHash',
+      'resultHash',
+      'engineVersion',
+      'syntheticDependency',
+    ],
+  },
+  'enterprise.customer_review_created': {
+    target: 'enterprise_customer_review',
+    details: ['fixtureRevisionId', 'relationship', 'dataMode', 'status', 'logicalCommandId'],
+  },
+  'enterprise.billing_demo_admitted': {
+    target: 'billing_import',
+    details: ['revisionId', 'dataMode', 'sourceHash'],
+  },
+  'enterprise.billing_scope_mapping_revised': {
+    target: 'billing_scope_mapping',
+    details: ['serviceId', 'revisionId', 'generation', 'dataMode'],
+  },
+  'enterprise.support_policy_revised': {
+    target: 'support_policy',
+    details: ['revisionId', 'generation', 'dataMode', 'boundaryRevisionId'],
+  },
+  'enterprise.support_charge_recorded': {
+    target: 'support_charge',
+    details: [
+      'calculationId',
+      'policyRevisionId',
+      'sourceLedgerRevisionId',
+      'lineRevisionId',
+      'dataMode',
+      'formulaVersion',
+    ],
+  },
+  'enterprise.evidence.retention_revised': {
+    target: 'evidence_retention',
+    details: ['revisionId', 'generation', 'dataMode'],
+  },
+  'enterprise.evidence.raw_expired': {
+    target: 'evidence_raw_blob',
+    details: ['revisionId', 'dataMode', 'captureCount'],
+  },
   'enterprise.review_export_shared': {
     target: 'enterprise_review_share',
     details: ['shareId', 'exportId', 'eventId', 'fingerprint'],
@@ -305,6 +366,15 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
 }
 
 const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
+  'enterprise.customer_review_materials_revised': [true, true],
+  'enterprise.customer_review_evaluated': [false, true],
+  'enterprise.customer_review_created': [false, true],
+  'enterprise.billing_demo_admitted': [false, true],
+  'enterprise.billing_scope_mapping_revised': [false, true],
+  'enterprise.support_policy_revised': [false, true],
+  'enterprise.support_charge_recorded': [false, true],
+  'enterprise.evidence.retention_revised': [false, true],
+  'enterprise.evidence.raw_expired': [false, true],
   ...Object.fromEntries(
     [
       'project_workload_registered',

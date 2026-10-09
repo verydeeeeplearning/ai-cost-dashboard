@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/app/enterprise/server/server-shared-resource-ledger-panel.tsx(278,11): error TS2322: Type '{ children: Element[]; title: string; onClose: () => void; }' is not assignable to type 'IntrinsicAttributes & { readonly open: boolean; readonly title: string; readonly onCancel: () => void; readonly children: ReactNode; }'.
+  Property 'onClose' does not exist on type 'IntrinsicAttributes & { readonly open: boolean; readonly title: string; readonly onCancel: () => void; readonly children: ReactNode; }'.
+ ELIFECYCLE  Command failed with exit code 2.

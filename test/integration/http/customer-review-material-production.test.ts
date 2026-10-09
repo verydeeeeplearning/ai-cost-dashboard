@@ -1,5 +1,7 @@
 import { beforeAll, afterAll, describe, it, expect, vi } from 'vitest'
 import { randomUUID } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { expectedMigrations } from '@/infrastructure/db/migrate'
 import { sql } from 'drizzle-orm'
 import { createCustomerReviewMaterialProduction } from '../../support/customer-review-material-production'
 import type {
@@ -25,6 +27,19 @@ import { drizzle } from 'drizzle-orm/pglite'
 import { DrizzleCustomerReviewMaterialUnitOfWork } from '@/infrastructure/db/customer-review-material-unit-of-work'
 import { EvaluateCustomerReviewMaterials } from '@/application/enterprise/use-cases/revise-customer-review-materials'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
+
+async function expectedPublicTables(): Promise<string[]> {
+  const latest = expectedMigrations().at(-1)!
+  const snapshot = JSON.parse(
+    await readFile(`drizzle/meta/${latest.tag.slice(0, 4)}_snapshot.json`, 'utf8'),
+  ) as {
+    tables: Record<string, { name: string; schema: string }>
+  }
+  return Object.values(snapshot.tables)
+    .filter((table) => !table.schema || table.schema === 'public')
+    .map((table) => table.name)
+    .sort()
+}
 describe('J08 production material commands/native engine/strict SQL', () => {
   let f: Awaited<ReturnType<typeof createCustomerReviewMaterialProduction>>,
     material: CustomerReviewMaterialRevision,
@@ -236,7 +251,12 @@ describe('J08 production material commands/native engine/strict SQL', () => {
         'local-synthetic-material-passphrase',
       ),
       snapshot = await restoreBackup(encrypted, 'local-synthetic-material-passphrase')
-    expect(snapshot.tables.filter((t) => t.schema === 'public')).toHaveLength(161)
+    expect(
+      snapshot.tables
+        .filter((t) => t.schema === 'public')
+        .map((t) => t.name)
+        .sort(),
+    ).toEqual(await expectedPublicTables())
   }, 180000)
   it('private GET rejects wrong mode, duplicate queries and another organization', async () => {
     const good = await f.routes.materialRead(
@@ -387,7 +407,12 @@ describe('J08 production material commands/native engine/strict SQL', () => {
       await createPgliteBackup(f.database.client, 'synthetic-native-materials'),
       'synthetic-native-materials',
     )
-    expect(restored.tables.filter((t) => t.schema === 'public')).toHaveLength(161)
+    expect(
+      restored.tables
+        .filter((t) => t.schema === 'public')
+        .map((t) => t.name)
+        .sort(),
+    ).toEqual(await expectedPublicTables())
   }, 180000)
   it('membership removed after commit hides the new material response', async () => {
     const original = f.deps.unitOfWork,

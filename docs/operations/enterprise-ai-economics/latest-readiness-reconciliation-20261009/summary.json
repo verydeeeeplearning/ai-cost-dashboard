@@ -1,0 +1,75 @@
+{
+  "sourceHead": "4702d2752352970eb35144749cf3c12b042d3b91",
+  "historicalCounts": {
+    "PARTIAL_PASS": 84,
+    "PASS": 96
+  },
+  "currentConservativeCounts": {
+    "PARTIAL_PASS": 84,
+    "PASS_CARRIED_HISTORICAL": 96
+  },
+  "remainingCategoryCounts": {
+    "AWAITING_EXECUTION": 76,
+    "NONE_CURRENT_MOCK": 96,
+    "MISSING_IMPLEMENTATION": 8
+  },
+  "taskStates": {
+    "VERIFIED_BASELINE_ONLY": 1,
+    "SCOPED_IMPLEMENTED_PENDING_ORACLE": 29,
+    "IMPLEMENTATION_GAP": 16,
+    "HISTORICAL_SCOPE_PASS_PENDING_FINAL_GATES": 9
+  },
+  "knownImplementationGapIds": [
+    "T10",
+    "P02",
+    "P03",
+    "P06",
+    "UX07",
+    "EE-UX-06",
+    "EE-UX-08",
+    "EE-CALC-02"
+  ],
+  "currentUIKnownUnfinishedSelections": [
+    "optional counterfactual7step select→fixed mapping CAS→read restored pin",
+    "shared allocation→native ledger preview/save/read→fixed native TC"
+  ],
+  "uiPreparedOnlyCommits": [
+    "24f9afb94a576d20618d7708c918a496fdfd678a",
+    "6c2f78b22d22968504154a8c6d03b03b934de5db",
+    "0271fd9793b7294ae30763028a62c7aff584dfda"
+  ],
+  "coverage": "FIRST RUN COMPLETED FAIL7; subsequent code/tests and final rerun pending",
+  "firstQualityFindings": [
+    "CSS12px below13 at enterprise-shell.module.css438",
+    "audit expected9 actions missing",
+    "TC953 versus currenta906 metadata equality invalid",
+    "J08 both backup expectations161 stale against162; actual native Economic201/read200/new denied422 path passed before count assertion",
+    "legacy baseline alias now creates explicit undetermined draft, baseline=null and fixed evaluation409 blocked; prior422 create expectation stale"
+  ],
+  "remainingEffortEstimate15to25Percent": "not validated by weighted effort or original criterion completion; must not present as acceptance completion ratio",
+  "wholeCriteriaPromoted": 0,
+  "originalOraclesAndTaskDependenciesPreserved": true,
+  "externalCustomerDeferredIDs": [
+    "CUSTOMER-01",
+    "CUSTOMER-02",
+    "CUSTOMER-03",
+    "CUSTOMER-04",
+    "CUSTOMER-05"
+  ],
+  "knownImplementationGapIsLowerBound": true,
+  "awaitingExecutionMeaning": "original whole oracle still needs execution; complete implementation of every unexecuted combination is not asserted",
+  "currentFormalWholeAcceptance": false,
+  "firstWholeCoverage": {
+    "head": "4702d2752352970eb35144749cf3c12b042d3b91",
+    "exit": 1,
+    "utcEnd": "2026-10-09T04:36:56Z",
+    "tests": 8116,
+    "passed": 8061,
+    "failed": 7,
+    "skipped": 48,
+    "files": 804,
+    "coveragePercentageAvailable": false
+  },
+  "receivedUiHead": "8a8b7b48220ddc1b2c529ae4bb9ff2932aea61ac",
+  "originalContractVerification": "original-contract-verification.json"
+}

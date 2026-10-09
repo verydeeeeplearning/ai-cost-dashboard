@@ -498,3 +498,13 @@ UI 수신·mock 공백 수리→코드/lock/SQL/artifact 고정→가벼운 품�
 기존 formal 시험 자료 UI2448075766B+통합206462170B를 보존하고 4GiB cap·16GiB free·fixture8개/512MiB를 유지합니다. 새 build1GiB 산술 예약을 포함해 한도 내임을 확인했으며 삭제·junction 변경·타 process 종료를 하지 않았습니다.
 
 첫 순차 type/arch/db162/static/audit는 PASS입니다. 전체 lint는 원본 UI label probe의 CJS require 1개가 실패하여 해당 원본 계측 자료만 기존 raw evidence ignore 규칙에 명시합니다. 제품·시험 lint 범위를 제외하지 않습니다. 보고서 verification JSON2개의 서식을 교정하며 초기 FAIL 원본은 보존합니다. 최종 lint/format·전체 coverage·build·E2E는 실행 중/미실행이며 완료를 미리 판정하지 않습니다.
+
+### 2026-10-09 최초 whole 결과와 원본 55·180 대사
+
+첫 고정4702d275의 전체 시험은804파일/8,116시험에서8,061PASS/7FAIL/48SKIP, exit1입니다. 시험 실패로 coverage 비율 보고서는 생성되지 않았습니다. CSS12px1개는 기존13px 제품 기준 위반이고, 감사 기대표2개·서로 다른 엔진 메타 동일 비교1개·J08 backup161상수2개·초안 생성422 기대1개를 확인했습니다. 원래 금액·해시·정확 테이블 집합·누락 기준안 차단을 유지해 공통6개 기대값을 수리했고 영향 시험은7unit+15J08DB+1servicecase PASS입니다. CSS는 UI 소유의 독립 교정을 요청했으며 최초 FAIL과 최종 재실행은 구분합니다.
+
+원본55 ID·진입/완료 의존성과180 원문·oracle·담당을 셀별 직접 비교했습니다. [최신 대사](latest-readiness-reconciliation-20261009/README.md)는 기존96PASS 이력을 보존하고84PARTIAL 중 보고된 구현/연결 공백 최소8과 원래 전체 실행 대기76을 분리합니다. 공백8은 T10/P02/P03/P06/UX07/EE-UX-06/08/EE-CALC-02이고 하한입니다. 실행 대기는 모든 미실행 조합이 구현됐다는 뜻이 아닙니다. 실제 CUSTOMER01~05는 별도 보류이며 mock 조건을 보류로 옮기지 않았습니다. 15~25% 남음은 검증된 전체 완료율이 아닙니다. 전체 신규PASS 승격0입니다.
+
+UI24f9afb9→6c2f78b2→0271fd97을73353b32/99bf5643/8a8b7b48로 수신했습니다. 기존 폼·상세를 소비해 선택한 고정TC ID의 현재 읽기→청구 mapping CAS 생성/정정→고정 계보 복원을 연결했습니다. 공유 배부는 native preview→명시 고정→현재 조회→새 TC를 연결하고 과거 배부·조직 원금·다른 업무·미배분을 구분했습니다. 신규 canonical DTO 복제와 client 금액/결과 생성은 없습니다. 타입·소유9파일 lint경고0·architecture1754/9285를 확인했습니다. 두 실제 브라우저 선택 여정과 한 최종 build·whole coverage/gates는 아직 미실행입니다. UI 소유 기존 캐시·memory fixture·320MiB 산술예약 및 공통4GiB/16GiB guard로 조율하고 있으며 삭제·운영 변경은 없습니다. 전체 시험이 재생성한 보고5개는 별도 실행 폴더에 보존하고 원래 committed 증거로 복원했습니다. 사용자 output/는 보존했습니다.
+
+선택 구현 중복은 통합bfdf5파일을635f0665로 revert해 이력을 보존하고 UI fde847a의16파일을a7764698로 수신했습니다. canonical8 수신전용f688은 제외했습니다. 실제 node/dom7파일21시험과 타입·소유lint0·arch1755/9291을 통합에서 확인했습니다. 기존받은4UI파일11시험도 확인했으며 이 숫자를 새 기능 완료로 환산하지 않습니다. actual2여정에는 UIcheckout과4702 runtime의71개 backend/schema/Next blob 대사가 필요합니다. 부모 전달 JSON은 정확경로/hash를 포함하며8계약만으로 actual조립을 주장하지 않습니다. CSS13px는 UI담당별도 요청 상태입니다.

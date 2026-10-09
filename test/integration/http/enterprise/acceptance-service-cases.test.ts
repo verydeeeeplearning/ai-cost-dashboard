@@ -154,7 +154,53 @@ describe('V4 한 서비스의 독립 도입·대체·갱신 안건과 미입력'
       }),
       { organizationId: ORG_ID },
     )
-    expect(absent.status).toBe(422)
+    expect(absent.status, JSON.stringify(absent.body)).toBe(201)
+    const incomplete = absent.body as DecisionCaseViewDto
+    expect(incomplete.revision.state).toBe('draft')
+    expect(incomplete.revision.baselineAlternativeRevisionId).toBeNull()
+    expect(incomplete.alternatives.map((candidate) => candidate.name)).toEqual(['baseline', 'new'])
+    expect(incomplete.revision.alternativeRevisionIds).toEqual(
+      incomplete.alternatives.map((candidate) => candidate.id),
+    )
+    expect(incomplete.readiness).toMatchObject({
+      status: 'undetermined',
+      reasonCode: 'BASELINE_MISSING',
+      baselineAlternativeRevisionId: null,
+      fixedEvaluation: { status: 'blocked', reasonCode: 'BASELINE_MISSING' },
+    })
+    const revisited = await callRoute(
+      routes.caseRead,
+      fixture.request(path + '/' + incomplete.decisionCase.id + '?dataMode=demo'),
+      { organizationId: ORG_ID, caseId: incomplete.decisionCase.id },
+    )
+    expect(revisited.status).toBe(200)
+    expect(revisited.body).toEqual(incomplete)
+    const blocked = await callRoute(
+      routes.decisionFreeze,
+      fixture.request(path + '/' + incomplete.decisionCase.id + '/evaluations', 'POST', {
+        dataMode: 'demo',
+        expectedCaseRevisionId: incomplete.revision.id,
+        previewFingerprint: historical[0]!.run.document.fingerprint,
+      }),
+      { organizationId: ORG_ID, caseId: incomplete.decisionCase.id },
+    )
+    expect(blocked.status, JSON.stringify(blocked.body)).toBe(409)
+    expect(blocked.body).toMatchObject({
+      code: 'VALIDATION_REQUIRED',
+      details: {
+        readiness: { reasonCode: 'BASELINE_MISSING', fixedEvaluation: { status: 'blocked' } },
+      },
+    })
+    const externalBaseline = await callRoute(
+      routes.casesCreate,
+      fixture.request(path, 'POST', {
+        dataMode: 'demo',
+        ...fields('외부 고정 기준안', 'operating_model'),
+        baselineKey: historical[0]!.view.alternatives[0]!.id,
+      }),
+      { organizationId: ORG_ID },
+    )
+    expect(externalBaseline.status).toBe(422)
     expect(await raw()).toEqual(before)
     await recordEvidence('three-cases', { historical, revised, absent, before, after: await raw() })
   }, 60_000)

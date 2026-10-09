@@ -1,0 +1,74 @@
+{
+  "name": "common-oracle-repair-db",
+  "command": [
+    "node",
+    "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+    "exec",
+    "vitest",
+    "run",
+    "--project=db",
+    "test/integration/http/customer-review-material-production.test.ts",
+    "test/integration/http/enterprise/acceptance-service-cases.test.ts",
+    "--maxWorkers=1",
+    "--reporter=json",
+    "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\final-gates\\a33848bb-50f7-4f93-b2e6-5d59c074afba\\common-oracle-repair-db.json"
+  ],
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+  "utcStart": "2026-10-09T05:07:37Z",
+  "preflight": {
+    "utc": "2026-10-09T05:07:37Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 418614487
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2448075766
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 18831281
+      }
+    ],
+    "totalBytes": 2885521534,
+    "reservationBytes": 134217728,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 247527223296,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "reservationArithmeticalOnly": true,
+  "realCustomerAuthOrDB": false,
+  "pid": 41452,
+  "exitCode": 1,
+  "guardStopped": false,
+  "seconds": 45.18681812286377,
+  "utcEnd": "2026-10-09T05:08:22Z",
+  "maxObservedBytes": 2954858179,
+  "postflight": {
+    "utc": "2026-10-09T05:08:23Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487949558
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2448075766
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 18842265
+      }
+    ],
+    "totalBytes": 2954867589,
+    "reservationBytes": 0,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 247454908416,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  }
+}

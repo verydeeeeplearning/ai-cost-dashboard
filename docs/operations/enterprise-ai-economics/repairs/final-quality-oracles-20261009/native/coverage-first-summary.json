@@ -1,0 +1,80 @@
+{
+  "tests": 8116,
+  "passed": 8061,
+  "failed": 7,
+  "pending": 48,
+  "totalSuites": 804,
+  "failedSuites": 5,
+  "startTime": 1791518206392,
+  "success": false,
+  "coverageSummaryPresent": false,
+  "failedDetails": [
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/customer-review-material-production.test.ts",
+      "tests": [
+        {
+          "name": "J08 production material commands/native engine/strict SQL encrypted full backup restores via strict material and native readers",
+          "messages": [
+            "AssertionError: expected [ { schema: 'public', …(3) }, …(161) ] to have a length of 161 but got 162\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:2148:20)\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:1945:14)\n    at Proxy.methodWrapper (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/chai@6.2.2/node_modules/chai/index.js:1700:25)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/customer-review-material-production.test.ts:239:66\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+          ]
+        },
+        {
+          "name": "J08 production material commands/native engine/strict SQL native typed partial materials produce a newly stored Economic1 without fabricated ROI",
+          "messages": [
+            "AssertionError: expected [ { schema: 'public', …(3) }, …(161) ] to have a length of 161 but got 162\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:2148:20)\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:1945:14)\n    at Proxy.methodWrapper (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/chai@6.2.2/node_modules/chai/index.js:1700:25)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/customer-review-material-production.test.ts:390:66\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/acceptance-service-cases.test.ts",
+      "tests": [
+        {
+          "name": "V4 한 서비스의 독립 도입·대체·갱신 안건과 미입력 [EE-FLOW-01 EE-FLOW-02 EE-FLOW-04 EE-FLOW-05]세 안건을 따로 저장·고정·조회하고 기준안 누락을 새 기준안으로 채우지 않는다",
+          "messages": [
+            "AssertionError: expected 201 to be 422 // Object.is equality\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/acceptance-service-cases.test.ts:157:27\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/persistence/support-consumer-archive-replay.test.ts",
+      "tests": [
+        {
+          "name": "지원료 소비 전 TC953·계획aaa의 불변 보관 엔진 지원료 원천·모수·정책·새 금액의 전체 TC 문서와 해시를 독립 bundle에서 재현한다",
+          "messages": [
+            "AssertionError: expected '{\"engineArtifactHash\":\"953320efdaa5d1…' to be '{\"engineArtifactHash\":\"a9065b954d6d25…' // Object.is equality\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/persistence/support-consumer-archive-replay.test.ts:142:37\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/styles/minimum-font-size.test.ts",
+      "tests": [
+        {
+          "name": "최소 글자 크기 스타일 파일의 글자 크기는 13px 이상이다",
+          "messages": [
+            "AssertionError: expected [ Array(1) ] to deeply equal []\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/styles/minimum-font-size.test.ts:36:19\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:26\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3319:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3314:10)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3299:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3257:10)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3876:64"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/platform/audit/audit-action.test.ts",
+      "tests": [
+        {
+          "name": "감사 동작 표 계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다",
+          "messages": [
+            "AssertionError: expected [ 'actuals.periods_created', …(114) ] to deeply equal [ 'actuals.periods_created', …(105) ]\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/platform/audit/audit-action.test.ts:367:52\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:26\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3319:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3314:10)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3299:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3257:10)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3876:64"
+          ]
+        },
+        {
+          "name": "감사 동작 표 개정 ID가 필요한 동작을 계획의 표와 같이 표시한다",
+          "messages": [
+            "AssertionError: expected { …(4) } to match object { beforeRevision: false, …(1) }\n(2 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:2051:10)\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:1945:14)\n    at Proxy.methodWrapper (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/chai@6.2.2/node_modules/chai/index.js:1700:25)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/platform/audit/audit-action.test.ts:378:29\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1628:35\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:26\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3319:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3314:10)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3299:20"
+          ]
+        }
+      ]
+    }
+  ]
+}
