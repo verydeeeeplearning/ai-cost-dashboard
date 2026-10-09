@@ -178,7 +178,7 @@ export function CustomerReviewPreparationClient() {
           </ScreenAction>
         </ScreenDialog>
       </ScreenPanel>
-      <ServerCustomerReviewInitialPanel fixtureId={fixture} />
+      <ServerCustomerReviewInitialPanel key={fixture} fixtureId={fixture} />
       <ServerCustomerReviewMaterialsPanel />
     </main>
   )

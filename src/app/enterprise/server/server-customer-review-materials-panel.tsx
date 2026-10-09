@@ -1,5 +1,9 @@
 'use client'
 import { useState } from 'react'
+import type { EconomicEvaluationRevision } from '@/domain/enterprise/economic-evaluation'
+import { EnterpriseObservationApiClient } from '@/infrastructure/api-client/enterprise-observation-api-client'
+import { ServerEconomicEvaluationResult } from './server-economic-evaluation-result'
+import { ServerReviewOutputPanel } from './server-review-output-client'
 import type { EnterpriseCustomerReview } from '@/domain/enterprise/customer-review'
 import type {
   CustomerReviewMaterialRevision,
@@ -35,7 +39,8 @@ import {
 import type { ServerWorkspaceBootstrap } from './server-workspace-types'
 const client = new EnterpriseCustomerMaterialApiClient(serverWorkspaceApi),
   initialClient = new EnterpriseCustomerReviewApiClient(serverWorkspaceApi),
-  tcaClient = new EnterpriseTcaApiClient(serverWorkspaceApi)
+  tcaClient = new EnterpriseTcaApiClient(serverWorkspaceApi),
+  observationClient = new EnterpriseObservationApiClient(serverWorkspaceApi)
 type Draft = {
   mode: 'keep' | 'replace' | 'remove'
   references: readonly CustomerReviewMaterialReference[]
@@ -66,6 +71,7 @@ export function ServerCustomerReviewMaterialsPanel() {
     [material, setMaterial] = useState<CustomerReviewMaterialRevision | null>(null),
     [evaluation, setEvaluation] = useState<CustomerReviewEvaluationLink | null>(null),
     [native, setNative] = useState<TcaEvaluationView | null>(null),
+    [economic, setEconomic] = useState<EconomicEvaluationRevision | null>(null),
     [pastMaterial, setPastMaterial] = useState<CustomerReviewMaterialRevision | null>(null),
     [pastEvaluation, setPastEvaluation] = useState<CustomerReviewEvaluationLink | null>(null),
     [conflictHead, setConflictHead] = useState<CustomerReviewMaterialHead | null>(null),
@@ -77,6 +83,7 @@ export function ServerCustomerReviewMaterialsPanel() {
     setMaterial(null)
     setEvaluation(null)
     setNative(null)
+    setEconomic(null)
     setPastMaterial(null)
     setPastEvaluation(null)
     setConfirm(null)
@@ -90,6 +97,37 @@ export function ServerCustomerReviewMaterialsPanel() {
         storeKey(initial.id, scope.organizationId, 'draft'),
         JSON.stringify(next),
       )
+  }
+  const readNative = async (
+    next: EnterpriseScopeDto,
+    fixed: CustomerReviewEvaluationLink,
+    signal: AbortSignal,
+  ) => {
+    setNative(null)
+    setEconomic(null)
+    if (fixed.run.evaluationKind === 'tca') {
+      const view = await tcaClient.read(next, fixed.run.runId, signal)
+      signal.throwIfAborted()
+      setNative(view)
+    } else {
+      const view = await observationClient.readEconomic(next, fixed.run.runId, signal)
+      signal.throwIfAborted()
+      const revision = view.revision
+      if (
+        revision.recordKind !== 'economic_evaluation' ||
+        revision.id !== fixed.run.runId ||
+        revision.organizationId !== next.organizationId ||
+        revision.dataMode !== next.dataMode ||
+        revision.document.inputHash !== fixed.run.inputHash ||
+        revision.document.resultHash !== fixed.run.resultHash ||
+        revision.serviceId !== fixed.run.serviceId ||
+        revision.document.period.start !== fixed.run.period.start ||
+        revision.document.period.end !== fixed.run.period.end ||
+        revision.document.period.timeZone !== fixed.run.period.timeZone
+      )
+        throw new Error('고정 평가 link와 native Economic 계보가 다릅니다.')
+      setEconomic(revision)
+    }
   }
   const load = async (signal: AbortSignal) => {
     if (!(await localSyntheticToken())) throw new Error('전용 합성 서버가 필요합니다.')
@@ -136,11 +174,7 @@ export function ServerCustomerReviewMaterialsPanel() {
       const fixed = await client.readEvaluation(next, review.id, link, signal)
       signal.throwIfAborted()
       setEvaluation(fixed)
-      if (fixed.run.evaluationKind === 'tca') {
-        const view = await tcaClient.read(next, fixed.run.runId, signal)
-        signal.throwIfAborted()
-        setNative(view)
-      }
+      await readNative(next, fixed, signal)
     }
   }
   useServerInitialLoad(load, command.run)
@@ -205,6 +239,7 @@ export function ServerCustomerReviewMaterialsPanel() {
           setMaterial(await client.read(scope, review.id, v.id, signal))
           setEvaluation(null)
           setNative(null)
+          setEconomic(null)
           sessionStorage.removeItem(storeKey(review.id, scope.organizationId, 'evaluation'))
           saveDraft({})
         } else {
@@ -220,8 +255,7 @@ export function ServerCustomerReviewMaterialsPanel() {
             )
           rememberServerRef('customerEvaluation', v.id)
           setEvaluation(await client.readEvaluation(scope, review.id, v.id, signal))
-          if (v.run.evaluationKind === 'tca')
-            setNative(await tcaClient.read(scope, v.run.runId, signal))
+          await readNative(scope, v, signal)
         }
         signal.throwIfAborted()
         finish()
@@ -531,6 +565,26 @@ export function ServerCustomerReviewMaterialsPanel() {
             </p>
           )}
         </div>
+      )}
+      {scope && economic && (
+        <ServerEconomicEvaluationResult
+          key={economic.id}
+          revision={economic}
+          returnPath="/enterprise/synthetic-server/prepare-customer-review"
+        />
+      )}
+      {scope && native?.document && (
+        <ServerReviewOutputPanel
+          key={`tca:${native.runId}`}
+          target={{
+            scope,
+            kind: 'tca',
+            runId: native.runId,
+            expectedFingerprint: native.fingerprint,
+            returnPath: '/enterprise/synthetic-server/prepare-customer-review',
+            returnPeriod: period,
+          }}
+        />
       )}
       {pastMaterial && (
         <p data-testid="customer-material-past">

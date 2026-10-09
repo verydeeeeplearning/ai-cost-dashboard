@@ -1,7 +1,6 @@
 'use client'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { useEffect, useState } from 'react'
-import type { EnterpriseReviewReportRequest } from '@/application/enterprise/ports/enterprise-review-reader'
 import type {
   EnterpriseReviewExportReceipt,
   EnterpriseReviewArtifactFormat,
@@ -23,34 +22,22 @@ import {
   useServerInitialLoad,
 } from './server-workspace-session'
 import styles from '@/presentation/enterprise/review-output.module.css'
-export type ReviewOutputTarget = Omit<EnterpriseReviewReportRequest, 'projection'>
+import {
+  serverReviewOutputHref,
+  serverReviewOutputTarget,
+  serverReviewReturnHref,
+  serverReviewReceiptId,
+  type ReviewOutputTarget,
+} from './server-review-output-navigation'
+export type { ReviewOutputTarget } from './server-review-output-navigation'
 const api = new EnterpriseReviewExportApiClient({ getToken: localSyntheticToken })
 function referenceKey(t: ReviewOutputTarget) {
   return `enterprise-review-output:${t.scope.organizationId}:${t.scope.dataMode}:${t.kind}:${t.runId}`
 }
 function reviewHref(t: ReviewOutputTarget, receipt?: EnterpriseReviewExportReceipt | null) {
-  const q = new URLSearchParams({
-    organizationId: t.scope.organizationId,
-    kind: t.kind,
-    runId: t.runId,
-    fingerprint: t.expectedFingerprint,
-  })
-  if (receipt) q.set('exportId', receipt.id)
-  return `/enterprise/synthetic-server/review-output?${q}`
+  return serverReviewOutputHref(t, receipt?.id)
 }
-function returnHref(r: EnterpriseReviewExportReceipt) {
-  const position = r.returnPosition
-  const q = new URLSearchParams({
-    organizationId: position.scope.organizationId,
-    kind: position.selection.kind,
-    runId: position.selection.runId,
-    fingerprint: r.fixed.fingerprint,
-    exportId: r.id,
-    returnFilter: JSON.stringify(position.filter),
-    returnPeriod: JSON.stringify(position.period),
-  })
-  return `${position.path}?${q}`
-}
+const returnHref = serverReviewReturnHref
 export function ServerReviewOutputPanel({ target: t }: { readonly target: ReviewOutputTarget }) {
   const [report, setReport] = useState<EnterpriseReviewReport | null>(null),
     [receipt, setReceipt] = useState<EnterpriseReviewExportReceipt | null>(null)
@@ -64,13 +51,16 @@ export function ServerReviewOutputPanel({ target: t }: { readonly target: Review
     setDownloaded('')
   })
   const currentReceipt = () =>
-    new URL(window.location.href).searchParams.get('exportId') ??
-    sessionStorage.getItem(referenceKey(t))
+    serverReviewReceiptId(
+      new URL(window.location.href).searchParams,
+      t,
+      sessionStorage.getItem(referenceKey(t)),
+    )
   const remember = (r: EnterpriseReviewExportReceipt) => {
     sessionStorage.setItem(referenceKey(t), r.id)
-    const url = new URL(window.location.href)
-    url.searchParams.set('exportId', r.id)
-    window.history.replaceState(window.history.state, '', url)
+    if (window.location.pathname === '/enterprise/synthetic-server/review-output') {
+      window.history.replaceState(window.history.state, '', serverReviewOutputHref(t, r.id))
+    }
   }
   const load = async (signal: AbortSignal) => {
     const savedId = currentReceipt()
@@ -290,23 +280,9 @@ export function ServerReviewOutputClient() {
             throw new Error('전용 localhost 합성 서버가 필요합니다.')
           const q = new URL(window.location.href).searchParams
           let t: ReviewOutputTarget
-          if (q.has('runId') && q.has('organizationId') && q.has('fingerprint') && q.has('kind')) {
-            const kind = q.get('kind')!
-            if (!['portfolio', 'decision', 'tca', 'economic'].includes(kind))
-              throw new Error('고정 보고 종류가 유효하지 않습니다.')
-            t = {
-              scope: { organizationId: q.get('organizationId')!, dataMode: 'demo' },
-              kind: kind as ReviewOutputTarget['kind'],
-              runId: q.get('runId')!,
-              expectedFingerprint: q.get('fingerprint')!,
-              returnPath: '/enterprise/synthetic-server/screens/reviews',
-              ...(q.has('returnFilter')
-                ? { returnFilter: JSON.parse(q.get('returnFilter')!) }
-                : {}),
-              ...(q.has('returnPeriod')
-                ? { returnPeriod: JSON.parse(q.get('returnPeriod')!) }
-                : {}),
-            }
+          const selected = serverReviewOutputTarget(q)
+          if (selected) {
+            t = selected
           } else {
             const r = await fetch('/__ui-fixture/review-target', {
               cache: 'no-store',

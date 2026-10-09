@@ -14,6 +14,10 @@ import type {
 import type { EnterpriseWire } from '@/infrastructure/api-client/enterprise-wire'
 import type { WorkloadServerSource } from '@/infrastructure/api-client/enterprise-workload-mapping-api-client'
 export interface ServerWorkspaceBootstrap extends SyntheticServerBootstrap {
+  readonly customerPublicReferences?: readonly {
+    readonly reference: import('@/domain/enterprise/customer-review').CustomerReviewPublicReference
+    readonly fixed: import('@/application/enterprise/ports/public-evidence-reader').EnterprisePublicReference
+  }[]
   readonly customerMaterials?: {
     readonly serviceId: string
     readonly period: import('@/domain/enterprise/context').EnterprisePeriod

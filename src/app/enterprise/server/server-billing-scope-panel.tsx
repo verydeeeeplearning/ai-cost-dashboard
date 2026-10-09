@@ -1,5 +1,12 @@
 'use client'
 import { useState } from 'react'
+import type { EconomicEvaluationRevision } from '@/domain/enterprise/economic-evaluation'
+import { EnterpriseObservationApiClient } from '@/infrastructure/api-client/enterprise-observation-api-client'
+import {
+  readBillingObservationLinks,
+  matchesBillingEconomicRevision,
+} from './billing-observation-links'
+import { ServerEconomicEvaluationResult } from './server-economic-evaluation-result'
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
 import type { BillingImportDetailDto } from '@/application/platform/dtos/billing'
 import type { BillingScopeComparisonDto } from '@/application/enterprise/dtos/billing-scope-comparison'
@@ -27,7 +34,8 @@ import {
   useServerInitialLoad,
 } from './server-workspace-session'
 import type { ServerWorkspaceBootstrap } from './server-workspace-types'
-const api = new EnterpriseBillingScopeApiClient(serverWorkspaceApi)
+const api = new EnterpriseBillingScopeApiClient(serverWorkspaceApi),
+  observationApi = new EnterpriseObservationApiClient(serverWorkspaceApi)
 export function ServerBillingScopePanel() {
   const [scope, setScope] = useState<EnterpriseScopeDto | null>(null),
     [base, setBase] = useState<ServerWorkspaceBootstrap['billing']>(),
@@ -39,6 +47,10 @@ export function ServerBillingScopePanel() {
     [historical, setHistorical] = useState<BillingMappingView | null>(null),
     [comparison, setComparison] = useState<BillingScopeComparisonDto | null>(null),
     [rules, setRules] = useState<Readonly<Record<string, string>>>({}),
+    [outcomeId, setOutcomeId] = useState(''),
+    [valueIds, setValueIds] = useState(''),
+    [economicId, setEconomicId] = useState(''),
+    [economic, setEconomic] = useState<EconomicEvaluationRevision | null>(null),
     [components, setComponents] = useState('charge'),
     [replace, setReplace] = useState(false),
     [join, setJoin] = useState<'cost_only' | 'cost_outcome_value'>('cost_only'),
@@ -49,6 +61,7 @@ export function ServerBillingScopePanel() {
     setMapping(null)
     setHistorical(null)
     setComparison(null)
+    setEconomic(null)
     setDialog(null)
   })
   const load = async (signal: AbortSignal) => {
@@ -60,6 +73,9 @@ export function ServerBillingScopePanel() {
     signal.throwIfAborted()
     setScope(next)
     setBase(b.billing)
+    setOutcomeId(b.billing?.outcomeDatasetRevisionId ?? '')
+    setValueIds(b.billing?.valueRevisionIds.join(', ') ?? '')
+    setEconomicId(b.billing?.economicEvaluationRevisionId ?? '')
     const fs = await api.fixtures(next, signal)
     signal.throwIfAborted()
     setFixtures(fs)
@@ -77,13 +93,22 @@ export function ServerBillingScopePanel() {
       const c = await api.compare(next, v.revision.id, join, undefined, signal)
       signal.throwIfAborted()
       setMapping(v)
+      setOutcomeId(v.revision.outcome?.id ?? '')
+      setValueIds(v.revision.values.map((x) => x.id).join(', '))
+      setEconomicId(v.revision.economicEvaluation?.id ?? '')
       setComparison(c)
     }
   }
   useServerInitialLoad(load, command.run)
+  const links = readBillingObservationLinks(outcomeId, valueIds, economicId)
   const rowIds =
       preview?.admission.rows.map((r) => r.original.sourceRecordId!).filter(Boolean) ?? [],
-    canMap = !!base && !!preview && rowIds.length > 0 && rowIds.every((id) => rules[id]?.trim())
+    canMap =
+      !!base &&
+      !!preview &&
+      links !== null &&
+      rowIds.length > 0 &&
+      rowIds.every((id) => rules[id]?.trim())
   const execute = () =>
     command.run(async (signal) => {
       if (!scope) throw new Error('청구 조직 범위가 필요합니다.')
@@ -104,6 +129,7 @@ export function ServerBillingScopePanel() {
         setPreview(v)
         setImported(fresh)
         setComparison(null)
+        setEconomic(null)
         setReplace(false)
         setRules({})
         rememberServerRef('billingImport', v.import.id)
@@ -123,11 +149,13 @@ export function ServerBillingScopePanel() {
         signal.throwIfAborted()
         setImported(v)
         setComparison(null)
+        setEconomic(null)
       } else if (dialog === 'mapping') {
         if (!base || !preview || !canMap)
           throw new Error('모든 청구 행의 사건 ID와 고정 참조가 필요합니다.')
         const fields: BillingMappingFields = {
             ...base,
+            ...links!,
             admissionIds: [preview.admission.id],
             components: components === 'charge' ? ['charge'] : ['charge', 'tax', 'credit'],
             rowRules: rowIds.map((sourceRecordId) => ({
@@ -153,6 +181,7 @@ export function ServerBillingScopePanel() {
         signal.throwIfAborted()
         setMapping(v)
         setComparison(null)
+        setEconomic(null)
         rememberServerRef('billingMapping', v.mappingId)
         rememberServerRef('billingMappingRevision', v.revision.id)
         if (!serverRef('billingOriginalRevision'))
@@ -164,6 +193,7 @@ export function ServerBillingScopePanel() {
     command.run(async (signal) => {
       if (!scope || !mapping) throw new Error('고정 비교 범위가 필요합니다.')
       setComparison(null)
+      setEconomic(null)
       const v = await api.compare(scope, mapping.revision.id, join, undefined, signal)
       signal.throwIfAborted()
       setComparison(v)
@@ -188,6 +218,7 @@ export function ServerBillingScopePanel() {
             setPreview(null)
             setImported(null)
             setComparison(null)
+            setEconomic(null)
             setRules({})
             setDialog(null)
           }}
@@ -294,6 +325,54 @@ export function ServerBillingScopePanel() {
               <option value="charge,tax,credit">charge·tax·credit</option>
             </select>
           </label>
+          <fieldset disabled={command.busy}>
+            <legend>같은 업무·기간의 고정 성과·가치 연결</legend>
+            <p>
+              고정 개정 ID를 명시적으로 선택합니다. 서버가 업무·기간·정의·근거를 대조하며 미입력은
+              미산정으로 유지합니다. 연결 초안은 저장된 매핑을 변경하지 않습니다.
+            </p>
+            <label>
+              청구 업무 성과 자료 개정 ID
+              <input
+                aria-label="청구 업무 성과 자료 개정 ID"
+                value={outcomeId}
+                onChange={(e) => {
+                  setOutcomeId(e.target.value)
+                  setComparison(null)
+                  setEconomic(null)
+                }}
+              />
+            </label>
+            <label>
+              청구 업무 가치 개정 ID 목록
+              <input
+                aria-label="청구 업무 가치 개정 ID 목록"
+                value={valueIds}
+                onChange={(e) => {
+                  setValueIds(e.target.value)
+                  setComparison(null)
+                  setEconomic(null)
+                }}
+              />
+            </label>
+            <label>
+              청구 업무 고정 경제성 개정 ID
+              <input
+                aria-label="청구 업무 고정 경제성 개정 ID"
+                value={economicId}
+                onChange={(e) => {
+                  setEconomicId(e.target.value)
+                  setComparison(null)
+                  setEconomic(null)
+                }}
+              />
+            </label>
+            {links === null && (
+              <p role="alert">
+                중복 없는 고정 개정 ID가 필요합니다. 초안은 보존되며 매핑 저장은 보류합니다.
+              </p>
+            )}
+          </fieldset>
           <ScreenAction unavailable={command.busy || !canMap} onClick={() => setDialog('mapping')}>
             {mapping ? '청구 비교 범위 새 개정 확인' : '청구 비교 범위 고정 확인'}
           </ScreenAction>
@@ -325,6 +404,7 @@ export function ServerBillingScopePanel() {
               onChange={(e) => {
                 setJoin(e.target.value as typeof join)
                 setComparison(null)
+                setEconomic(null)
               }}
             >
               <option value="cost_only">선택 비용만</option>
@@ -361,6 +441,28 @@ export function ServerBillingScopePanel() {
           사용합니다.
         </p>
       )}
+      <ScreenAction
+        unavailable={command.busy || !scope || !mapping?.revision.economicEvaluation}
+        onClick={() =>
+          void command.run(async (signal) => {
+            const pin = mapping?.revision.economicEvaluation
+            if (!scope || !mapping || !pin)
+              throw new Error('매핑에 고정 경제성 개정을 연결해 주세요.')
+            setEconomic(null)
+            const v = await observationApi.readEconomic(scope, pin.id, signal)
+            signal.throwIfAborted()
+            if (
+              v.revision.recordKind !== 'economic_evaluation' ||
+              !matchesBillingEconomicRevision(mapping.revision, v.revision)
+            )
+              throw new Error('고정 매핑과 경제성 결과 계보가 다릅니다.')
+            setEconomic(v.revision)
+          })
+        }
+      >
+        매핑의 고정 경제성 결과 조회
+      </ScreenAction>
+      {economic && <ServerEconomicEvaluationResult key={economic.id} revision={economic} />}
       {comparison && (
         <div data-testid="billing-comparison">
           <p>

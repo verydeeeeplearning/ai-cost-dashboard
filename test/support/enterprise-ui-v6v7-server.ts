@@ -258,13 +258,16 @@ async function main() {
     })
   const j08 =
     process.env.ENTERPRISE_UI_J08_MATERIALS === 'true'
-      ? await seedJ08Materials(fixture.database, crossContext, crossScope.organizationId)
+      ? await seedJ08Materials(fixture.database, crossContext, crossScope.organizationId, {
+          includeCommercial: process.env.ENTERPRISE_UI_J08_FULL_FOLLOWUP === 'true',
+        })
       : null
   const j01Rights = new Map(j01?.bindings.map((b) => [b.source.id, b.rights]) ?? [])
   const bootstrap: ServerWorkspaceBootstrap = {
     ...finalSeed,
     ...(j08
       ? {
+          customerPublicReferences: j08.publicReferences,
           customerMaterials: {
             serviceId: j08.serviceId,
             period: j08.period,

@@ -1,5 +1,8 @@
+import { BundledEnterprisePublicEvidenceReader } from '@/infrastructure/enterprise/bundled-public-evidence-reader'
 import { randomUUID } from 'node:crypto'
 import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enterprise-unit-of-work'
+import { EnterpriseInvestments } from '@/application/enterprise/use-cases/investments'
+import { j08QuoteFields, j08RevenueRows } from './enterprise-ui-j08-commercial-fields'
 import { BusinessServices } from '@/application/enterprise/use-cases/services'
 import { enterpriseCapabilities } from '@/application/enterprise/capabilities'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
@@ -28,6 +31,7 @@ export async function seedJ08Materials(
   database: { db: PlatformDatabase },
   inputContext: RequestContext,
   organizationId: string,
+  options: { readonly includeCommercial?: boolean } = {},
 ) {
   if (inputContext.actor.kind !== 'user') throw new Error('합성 user actor 필요')
   const userId = inputContext.actor.userId,
@@ -45,6 +49,8 @@ export async function seedJ08Materials(
       tca: true,
       values: true,
       measurements: true,
+      commercial_contracts: true,
+      revenue: true,
     })
   const service = await new BusinessServices({
     unitOfWork: new DrizzleEnterpriseUnitOfWork(database.db),
@@ -352,6 +358,8 @@ export async function seedJ08Materials(
       expectedGeneration: 0,
     })
     return {
+      captureSynthetic,
+      definition,
       ledger,
       dataset: confirmed.revision,
       nativeSource,
@@ -363,6 +371,98 @@ export async function seedJ08Materials(
   }
   const first = await seedTypedInputs('10'),
     second = await seedTypedInputs('20')
+  const commercial = options.includeCommercial
+    ? await (async () => {
+        const commercialEvidence = await first.captureSynthetic(
+          JSON.stringify({
+            status: 'quote',
+            executedAt: null,
+            paymentEvents: [],
+            period,
+            syntheticDependency: true,
+          }),
+          'USD',
+        )
+        if (!commercialEvidence.reference)
+          throw new Error('합성 견적의 고정 업무 근거가 필요합니다.')
+        const contract = await new EnterpriseInvestments({
+          unitOfWork: new DrizzleEnterpriseUnitOfWork(database.db),
+          hasher,
+          ids,
+          capabilities,
+        }).reviseContract(context, {
+          scope,
+          expectedRevisionId: null,
+          expectedGeneration: 0,
+          fields: j08QuoteFields(period, commercialEvidence.reference),
+        })
+        const observations = new Observations({
+          unitOfWork: new DrizzleEnterpriseObservationUnitOfWork(database.db),
+          hasher,
+          ids,
+          capabilities,
+          measurementParser: new EnterpriseMeasurementParser(),
+          revenueParser: new EnterpriseRevenueParser(),
+          recordObservationAudit: recordEnterpriseObservationAudit,
+        })
+        const segment = await observations.revise(context, {
+          scope,
+          expectedRevisionId: null,
+          expectedGeneration: 0,
+          fields: {
+            recordKind: 'customer_segment',
+            serviceId: service.service.id,
+            name: '합성 검토 고객군',
+            description: '개인정보 없는 격리 가정 자료',
+            syntheticDependency: true,
+          },
+        })
+        if (segment.revision.recordKind !== 'customer_segment')
+          throw new Error('고정 합성 고객군이 필요합니다.')
+        const revenueText = JSON.stringify(j08RevenueRows(period)),
+          revenueEvidence = await first.captureSynthetic(revenueText, 'USD')
+        const revenuePreview = await observations.previewRevenue(context, {
+          scope,
+          sourceText: revenueText,
+          fields: {
+            serviceId: service.service.id,
+            definitionRevisionId: first.definition.id,
+            segmentRevisionId: segment.revision.id,
+            sourceRevisionId: revenueEvidence.source.id,
+            mappingRevisionId: randomUUID(),
+            parserVersion: 'enterprise-revenue-json/1',
+            period,
+            completeness: 'complete',
+            missingScope: null,
+            datumBasis: 'assumed',
+            syntheticDependency: true,
+          },
+        })
+        if (!revenuePreview) throw new Error('합성 매출 미리보기 저장이 필요합니다.')
+        const revenueValid = await observations.validateRevenue(
+          context,
+          scope,
+          revenuePreview.id,
+          0,
+        )
+        if (!revenueValid?.validationHash) throw new Error('합성 매출 검증 hash가 필요합니다.')
+        const revenue = await observations.confirmRevenue(context, {
+          scope,
+          importId: revenuePreview.id,
+          expectedImportGeneration: 1,
+          validationHash: revenueValid.validationHash,
+          expectedRevisionId: null,
+          expectedGeneration: 0,
+        })
+        if (revenue.revision.recordKind !== 'revenue_dataset')
+          throw new Error('고정 합성 매출 자료가 필요합니다.')
+        return {
+          contract: contract.revision,
+          revenue: revenue.revision,
+          sourceIds: [commercialEvidence.source.id, revenueEvidence.source.id],
+        }
+      })()
+    : null
   const ref = (
     kind: CustomerReviewMaterialReference['kind'],
     revision: { id: string; payloadHash: string },
@@ -371,7 +471,16 @@ export async function seedJ08Materials(
     revisionId: revision.id,
     payloadHash: revision.payloadHash,
   })
+  const publicReference = {
+      kind: 'gpu_price' as const,
+      revisionId: 'gpu-prices-2026-10',
+      entryId: 'aws-h100-on-demand',
+    },
+    publicFixed = await new BundledEnterprisePublicEvidenceReader().readFixed(publicReference)
+  if (!publicFixed || publicFixed.syntheticDependency)
+    throw new Error('고정 공개 가격 참고자료가 필요합니다.')
   return {
+    publicReferences: [{ reference: publicReference, fixed: publicFixed }],
     serviceId: service.service.id,
     period,
     candidates: [
@@ -381,7 +490,24 @@ export async function seedJ08Materials(
         label: '합성 측정 자료 · 서버 필드 확인',
         reference: ref('measurement_dataset', first.dataset),
       },
+      ...(commercial
+        ? [
+            {
+              label: '합성 견적 · 체결·지급 미확인',
+              reference: ref('commercial_contract', commercial.contract),
+            },
+            {
+              label: '합성 가정 매출 · 인식 7 USD·환불 2 USD',
+              reference: ref('revenue_dataset', commercial.revenue),
+            },
+          ]
+        : []),
     ],
-    sourceIds: [first.costEvidence.source.id, second.costEvidence.source.id, first.nativeSource.id],
+    sourceIds: [
+      first.costEvidence.source.id,
+      second.costEvidence.source.id,
+      first.nativeSource.id,
+      ...(commercial?.sourceIds ?? []),
+    ],
   }
 }
