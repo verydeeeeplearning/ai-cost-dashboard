@@ -367,12 +367,12 @@ export class TcaLedgerCommands {
       const identity = await tx.costLedgers.getLedger(scope, ledgerId)
       if (!identity || !identity.currentRevisionId) throw new PlatformError('NOT_FOUND')
       const fixed = await this.prior(tx, scope, ledgerId, revisionId ?? identity.currentRevisionId)
-      await requireTcaLedgerReadAccess(tx, c, fixed.boundary, fixed.revision)
+      await requireTcaLedgerReadAccess(tx, c, fixed.boundary, fixed.revision, this.d.hasher)
       return { ...scope, ledgerId, generation: identity.generation, ...fixed }
     })
     await this.d.currentAccess.requireReadAccess(request)
     await this.d.unitOfWork.readSnapshot((tx) =>
-      requireTcaLedgerReadAccess(tx, c, view.boundary, view.revision),
+      requireTcaLedgerReadAccess(tx, c, view.boundary, view.revision, this.d.hasher),
     )
     return view
   }
@@ -398,7 +398,7 @@ export class TcaLedgerCommands {
       const identity = await tx.costLedgers.getLedger(scope, revision.entityId)
       const boundary = await tx.costLedgers.getBoundaryRevision(scope, revision.boundaryRevisionId)
       if (!identity || !boundary) throw new PlatformError('INTEGRITY_VIOLATION')
-      await requireTcaLedgerReadAccess(tx, c, boundary, revision)
+      await requireTcaLedgerReadAccess(tx, c, boundary, revision, this.d.hasher)
       if (revision.payloadHash !== expectedLedgerHash) throw new PlatformError('REVISION_CONFLICT')
       return {
         ...scope,
@@ -410,7 +410,7 @@ export class TcaLedgerCommands {
     })
     await this.d.currentAccess.requireReadAccess(request)
     await this.d.unitOfWork.readSnapshot((tx) =>
-      requireTcaLedgerReadAccess(tx, c, view.boundary, view.revision),
+      requireTcaLedgerReadAccess(tx, c, view.boundary, view.revision, this.d.hasher),
     )
     return view
   }

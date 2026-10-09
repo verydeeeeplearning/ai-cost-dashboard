@@ -74,7 +74,13 @@ export class BillingProduction {
   ) {
     const actor = await this.actor(tx, c, scope)
     if (counterfactual)
-      await authorizeBillingCounterfactualRuns(tx, scope, counterfactual, { ...c, actor })
+      await authorizeBillingCounterfactualRuns(
+        tx,
+        scope,
+        counterfactual,
+        { ...c, actor },
+        this.deps.hasher,
+      )
     return actor
   }
   async preview(
@@ -504,10 +510,16 @@ export class BillingProduction {
         ...unsigned,
         ...(fields.counterfactual
           ? {
-              counterfactual: await pinBillingCounterfactual(tx, unsigned, fields.counterfactual, {
-                ...c,
-                actor,
-              }),
+              counterfactual: await pinBillingCounterfactual(
+                tx,
+                unsigned,
+                fields.counterfactual,
+                {
+                  ...c,
+                  actor,
+                },
+                this.deps.hasher,
+              ),
             }
           : {}),
       }

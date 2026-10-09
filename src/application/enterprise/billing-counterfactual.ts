@@ -30,6 +30,8 @@ import {
 } from '@/application/tca/evidence-access'
 import { readTcaEvidenceBindings } from '@/application/tca/fixed-evidence'
 import { readAccessibleTcaSupportBindings } from '@/application/tca/support-charge-access'
+import { readAccessibleSharedResourceBindings } from '@/application/tca/shared-resource-allocation-source'
+import type { Hasher } from '@/application/ports/hasher'
 
 type Basis = Pick<
   BillingMappingRevision,
@@ -51,6 +53,7 @@ type Options = {
   readonly purpose?: 'read' | 'process'
   readonly context?: RequestContext
   readonly now?: string
+  readonly hasher?: Hasher
 }
 const same = (a: unknown, b: unknown) => canonicalJson(a) === canonicalJson(b)
 const ref = (v: { id: string; payloadHash: string }) => ({ id: v.id, payloadHash: v.payloadHash })
@@ -182,7 +185,24 @@ async function requireReplayAccess(
       action: 'calculation.read',
       references,
     })
-    await readAccessibleTcaSupportBindings(tx, options.context, ledger.lines, options.purpose)
+    await readAccessibleTcaSupportBindings(
+      tx,
+      options.context,
+      ledger.lines,
+      options.purpose,
+      options.hasher,
+    )
+    if (ledger.lines.some((line) => line.scope.kind === 'shared_pool')) {
+      if (!options.hasher) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+      const bindings = await readAccessibleSharedResourceBindings(
+        tx,
+        options.context,
+        boundary,
+        ledger.lines,
+        options.hasher,
+      )
+      references.push(...bindings.flatMap((binding) => binding.references))
+    }
     for (const pin of record.document.inputManifest.projectionBindings ?? []) {
       const projection = await tx.legacyPlanProjections?.getById(record, pin.projection.id)
       if (!projection || projection.payloadHash !== pin.projection.hash)
@@ -206,6 +226,7 @@ export async function authorizeBillingCounterfactualRuns(
   scope: EnterpriseScope,
   selection: BillingCounterfactualSelection,
   context: RequestContext,
+  hasher?: Hasher,
 ) {
   for (const id of new Set([
     selection.reproducedRunId,
@@ -226,6 +247,7 @@ export async function authorizeBillingCounterfactualRuns(
       context,
       purpose: 'process',
       now: context.now.toISOString(),
+      hasher,
     })
   }
 }
@@ -418,9 +440,15 @@ export async function pinBillingCounterfactual(
   basis: Basis,
   input: BillingCounterfactualSelection,
   context: RequestContext,
+  hasher?: Hasher,
 ) {
   return (
-    await resolve(tx, basis, input, { context, purpose: 'process', now: context.now.toISOString() })
+    await resolve(tx, basis, input, {
+      context,
+      purpose: 'process',
+      now: context.now.toISOString(),
+      hasher,
+    })
   ).binding
 }
 export async function readBillingCounterfactual(

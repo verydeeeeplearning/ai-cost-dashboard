@@ -1,0 +1,161 @@
+{
+  "base": "fe9dc2e3",
+  "leaf": "c9f5c3e035426b38d84dba1f7aa69914d8d2a691",
+  "recordedAt": "2026-10-09T03:44:26.723Z",
+  "scope": "Windows local formal memory PGlite and synthetic source, actual Next Web Request/Response entry, mocked actor/DB resolver only",
+  "tests": [
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/shared-resource-native-tca/integration/native/owning-green.json",
+      "passed": 59,
+      "failed": 0,
+      "files": [
+        {
+          "path": "test/integration/db/shared-resource-native-tca.test.ts",
+          "status": "passed",
+          "tests": 3
+        },
+        {
+          "path": "test/integration/http/shared-resource-native-production.test.ts",
+          "status": "passed",
+          "tests": 8
+        },
+        {
+          "path": "test/integration/http/shared-resource-next-entry.test.ts",
+          "status": "passed",
+          "tests": 1
+        },
+        {
+          "path": "test/unit/domain/shared-resource-allocation.test.ts",
+          "status": "passed",
+          "tests": 16
+        },
+        {
+          "path": "test/unit/infrastructure/shared-resource-ledgers-api.test.ts",
+          "status": "passed",
+          "tests": 6
+        },
+        {
+          "path": "test/unit/application/shared-resource-ledgers.test.ts",
+          "status": "passed",
+          "tests": 25
+        }
+      ],
+      "startTime": 1791516533330
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/shared-resource-native-tca/integration/native/related-green.json",
+      "passed": 62,
+      "failed": 1,
+      "files": [
+        {
+          "path": "test/integration/db/support-charge-repository.test.ts",
+          "status": "failed",
+          "tests": 10
+        },
+        {
+          "path": "test/integration/db/tca-evaluation-repository.test.ts",
+          "status": "passed",
+          "tests": 5
+        },
+        {
+          "path": "test/integration/db/tca-ledger-repository.test.ts",
+          "status": "passed",
+          "tests": 12
+        },
+        {
+          "path": "test/integration/http/billing-counterfactual.test.ts",
+          "status": "passed",
+          "tests": 9
+        },
+        {
+          "path": "test/integration/http/billing-ledger-materialization.test.ts",
+          "status": "passed",
+          "tests": 10
+        },
+        {
+          "path": "test/integration/http/enterprise-support-charges.test.ts",
+          "status": "passed",
+          "tests": 7
+        },
+        {
+          "path": "test/integration/http/enterprise-tca-ledger-fixed-read.test.ts",
+          "status": "passed",
+          "tests": 4
+        },
+        {
+          "path": "test/integration/http/enterprise-tca.test.ts",
+          "status": "passed",
+          "tests": 6
+        }
+      ],
+      "startTime": 1791516680153
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/repairs/shared-resource-native-tca/integration/native/support-schema-green.json",
+      "passed": 10,
+      "failed": 0,
+      "files": [
+        {
+          "path": "test/integration/db/support-charge-repository.test.ts",
+          "status": "passed",
+          "tests": 10
+        }
+      ],
+      "startTime": 1791516866362
+    }
+  ],
+  "unique": {
+    "owning": 59,
+    "related": 63,
+    "relatedInitial": 62,
+    "relatedInitialFailed": 1,
+    "relatedFailRepaired": "snapshot table name set instead of149 hard-coded count; complete support file replay"
+  },
+  "gates": {
+    "type": {
+      "exit": 0,
+      "native": "type-final.log"
+    },
+    "scopedESLint": {
+      "exit": 0,
+      "warnings": 0,
+      "native": [
+        "scoped-lint.log",
+        "scoped-lint-final.log"
+      ]
+    },
+    "prettier": {
+      "exit": 0,
+      "native": [
+        "format.log",
+        "format-final.log",
+        "document-format.log"
+      ]
+    },
+    "architecture": {
+      "exit": 0,
+      "native": "architecture-final.log",
+      "modules": 1742,
+      "dependencies": 9195
+    },
+    "database": {
+      "exit": 0,
+      "publicTables": 162,
+      "latest": "0049_shared_resource_native_tca",
+      "native": "database.log"
+    },
+    "staticAndPinnedArtifacts": {
+      "exit": 0,
+      "native": "static.log"
+    }
+  },
+  "sourceProof": "allocationHash/poolHash/all service refs hash in generated costLine tags, costLine hash in existingTC manifest; no math engine change",
+  "unrun": [
+    "whole55/180 final adjudication",
+    "shared-resource browser selection",
+    "live PG independent connections",
+    "customer/production",
+    "latest final build/whole coverage/e2e afterUI delivery"
+  ],
+  "finalTypeArchitectureVerified": true
+}

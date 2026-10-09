@@ -6,6 +6,8 @@ import { supportChargeSourceId } from '@/domain/tca/support-charge-revision'
 import { readTcaSupportBindings } from './fixed-support-charges'
 import { requireTcaEvidenceAccess, enterpriseDataKindForSource } from './evidence-access'
 import { readTcaProjectionBindings } from './fixed-projections'
+import { readAccessibleSharedResourceBindings } from './shared-resource-allocation-source'
+import type { Hasher } from '@/application/ports/hasher'
 
 /** Same-snapshot current access includes transitive fixed source ledgers, never just the new output line. */
 export async function readAccessibleTcaSupportBindings(
@@ -13,6 +15,7 @@ export async function readAccessibleTcaSupportBindings(
   context: RequestContext,
   lines: readonly CostLineRevision[],
   purpose: 'read' | 'process',
+  hasher?: Hasher,
 ) {
   if (!lines.some((line) => supportChargeSourceId(line.tags) !== null)) return []
   if (!tx.supportCharges) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
@@ -21,6 +24,16 @@ export async function readAccessibleTcaSupportBindings(
     tx.costLedgers,
     lines,
     async (boundary, ledger) => {
+      if (
+        ledger.lines.some(
+          (line) =>
+            line.scope.kind === 'shared_pool' ||
+            line.tags.some((tag) => tag.startsWith('shared-resource-allocation/')),
+        )
+      ) {
+        if (!hasher) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+        await readAccessibleSharedResourceBindings(tx, context, boundary, ledger.lines, hasher)
+      }
       const evidenceBindings = await requireTcaEvidenceAccess(
         tx,
         context,

@@ -30,6 +30,9 @@ import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repos
 import type { PlatformDatabase } from './platform-database'
 import { readTcaPublicTailLatency } from '@/application/tca/public-tail-latency'
 import { FixedEnterprisePublicObservationReader } from '@/infrastructure/enterprise/fixed-public-observation-reader'
+import { DrizzleSharedResourceAllocationReader } from './tca-shared-resource-allocation-reader'
+import { sharedResourceReferences } from '@/application/tca/shared-resource-allocation-source'
+import { DrizzleEnterpriseCurrentAccessReader } from './enterprise-current-access-reader'
 
 type Row = Record<string, unknown>
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
@@ -172,14 +175,42 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
     }
     if (canonicalJson(reproduced) !== canonicalJson(document))
       throw new PlatformError('INTEGRITY_VIOLATION')
-    return { document, definition }
+    return { document, definition, boundary, ledger }
   }
   async insert(record: TcaEvaluationRecord): Promise<void> {
     if (!this.writable) throw new Error('TC 실행 저장은 쓰기 transaction에만 허용합니다.')
-    const { document, definition } = await this.verify(record)
+    const { document, definition, boundary, ledger } = await this.verify(record)
     if (document.engineArtifactHash !== TCA_ENGINE_ARTIFACT_HASH)
       throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
     const m = document.inputManifest
+    const shared = new DrizzleSharedResourceAllocationReader(this.database)
+    const sourceLedgers = [{ boundary, ledger }]
+    for (const support of m.supportBindings ?? []) {
+      const ledgers = new DrizzleCostLedgerRepository(this.database)
+      const sourceLedger = await ledgers.getLedgerRevision(record, support.sourceLedger.id)
+      const sourceBoundary = sourceLedger
+        ? await ledgers.getBoundaryRevision(record, sourceLedger.boundaryRevisionId)
+        : null
+      if (!sourceLedger || !sourceBoundary) throw new PlatformError('INTEGRITY_VIOLATION')
+      sourceLedgers.push({ boundary: sourceBoundary, ledger: sourceLedger })
+    }
+    for (const source of sourceLedgers)
+      for (const line of source.ledger.lines)
+        if (line.scope.kind === 'shared_pool') {
+          const fixed = await shared.verifyLine(source.boundary, line, hasher)
+          await new DrizzleEnterpriseCurrentAccessReader(this.database, true).requireWriteAccess({
+            actor: {
+              kind: 'user',
+              userId: record.createdBy,
+              verifiedEmail: null,
+              memberships: [],
+              platformRoles: [],
+            },
+            organizationId: record.organizationId,
+            action: 'enterprise.read',
+            references: sharedResourceReferences(fixed),
+          })
+        }
     const projectionRepository = new DrizzleLegacyPlanProjectionRepository(this.database)
     for (const pin of [
       ...(m.projectionBindings ?? []),

@@ -1,0 +1,21 @@
+src/application/enterprise/billing-counterfactual.ts 129ms
+src/application/enterprise/use-cases/billing-production.ts 67ms
+src/application/tca/evaluations.ts 45ms
+src/application/tca/ledger-commands.ts 27ms (unchanged)
+src/application/tca/ledger-read-access.ts 5ms (unchanged)
+src/application/tca/shared-resource-allocation-source.ts 19ms
+src/application/tca/support-charge-access.ts 5ms
+src/application/tca/support-charge-commands.ts 24ms
+src/infrastructure/db/repositories/billing-scope-mapping-repository.ts 20ms
+src/infrastructure/db/repositories/customer-review-native-dispatcher.ts 32ms
+src/infrastructure/db/repositories/tca-evaluation-repository.ts 15ms
+src/infrastructure/db/repositories/tca-ledger-store.ts 47ms
+src/infrastructure/db/schema/tca-ledger.ts 19ms
+src/infrastructure/http/routes/enterprise-composition.ts 28ms
+test/integration/db/shared-resource-native-tca.test.ts 6ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/shared-resource-ledgers/route.ts 1ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/shared-resource-ledgers/preview/route.ts 1ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/shared-resource-ledgers/[ledgerRevisionId]/route.ts 1ms (unchanged)
+test/integration/http/shared-resource-native-production.test.ts 21ms
+test/integration/http/shared-resource-next-entry.test.ts 7ms
+test/support/shared-resource-production.ts 6ms

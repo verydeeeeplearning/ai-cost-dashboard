@@ -1,3 +1,4 @@
+import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import { DrizzleBillingAdmissionReader } from './billing-admission-reader'
 import { DrizzleEnterpriseObservationRepository } from './enterprise-observation-repository'
 import 'server-only'
@@ -261,7 +262,12 @@ export class DrizzleBillingScopeMappingRepository implements BillingScopeMapping
         this.now(),
       )
     }
-    await readBillingCounterfactual(this.sources, v, { purpose, context, now: this.now() })
+    await readBillingCounterfactual(this.sources, v, {
+      hasher: new NodeSha256Hasher(),
+      purpose,
+      context,
+      now: this.now(),
+    })
   }
   async affected(
     organizationId: string,

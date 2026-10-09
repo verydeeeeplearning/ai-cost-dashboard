@@ -259,7 +259,13 @@ export class SupportChargeCommands {
     )
       throw new PlatformError('STALE_REVISION')
     await requireTcaEvidenceAccess(tx, c, fixed.boundary, ledger.lines, 'process')
-    const dependencies = await readAccessibleTcaSupportBindings(tx, c, ledger.lines, 'process')
+    const dependencies = await readAccessibleTcaSupportBindings(
+      tx,
+      c,
+      ledger.lines,
+      'process',
+      this.d.hasher,
+    )
     if (
       ledger.lines.some((line) => line.sourceProjection !== undefined) &&
       !tx.legacyPlanProjections
@@ -426,7 +432,7 @@ export class SupportChargeCommands {
       if (!calculation) throw new PlatformError('NOT_FOUND')
       const line = await tx.costLedgers.getCostLineRevision(scope, calculation.outputLine.id)
       if (!line) throw new PlatformError('INTEGRITY_VIOLATION')
-      await readAccessibleTcaSupportBindings(tx, c, [line], 'read')
+      await readAccessibleTcaSupportBindings(tx, c, [line], 'read', this.d.hasher)
       const policy = await this.repository(tx).getPolicyRevision(scope, calculation.policy.id)
       if (!policy) throw new PlatformError('INTEGRITY_VIOLATION')
       await this.policyAccess(c, scope, policy, tx, 'read')

@@ -7,6 +7,8 @@ import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
 import { requireTcaEvidenceAccess, enterpriseDataKindForSource } from './evidence-access'
 import { readTcaProjectionBindings } from './fixed-projections'
 import { readAccessibleTcaSupportBindings } from './support-charge-access'
+import { readAccessibleSharedResourceBindings } from './shared-resource-allocation-source'
+import type { Hasher } from '@/application/ports/hasher'
 
 /** 고정 상세 조회도 원천 plan·지원료의 모든 현재 read 권한을 확인한다. */
 export async function requireTcaLedgerReadAccess(
@@ -14,6 +16,7 @@ export async function requireTcaLedgerReadAccess(
   context: RequestContext,
   boundary: CostBoundaryRevision,
   ledger: CostLedgerRevision,
+  hasher: Hasher,
 ): Promise<void> {
   const references: EnterpriseDataReference[] = ledger.lines
     .filter((line) => line.origin === 'organization_record')
@@ -47,5 +50,6 @@ export async function requireTcaLedgerReadAccess(
         references: await tx.legacyPlanProjections.requiredAccessReferences(projection),
       })
   }
-  await readAccessibleTcaSupportBindings(tx, context, ledger.lines, 'read')
+  await readAccessibleTcaSupportBindings(tx, context, ledger.lines, 'read', hasher)
+  await readAccessibleSharedResourceBindings(tx, context, boundary, ledger.lines, hasher)
 }

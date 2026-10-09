@@ -1,5 +1,6 @@
 import { readTcaProjectionBindings } from './fixed-projections'
 import { readAccessibleTcaSupportBindings } from './support-charge-access'
+import { readAccessibleSharedResourceBindings } from './shared-resource-allocation-source'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import type { RequestContext } from '@/application/platform/request-context'
@@ -93,6 +94,14 @@ export class TcaEvaluations {
       context,
       ledger.lines,
       purpose,
+      this.dependencies.hasher,
+    )
+    const sharedBindings = await readAccessibleSharedResourceBindings(
+      tx,
+      context,
+      boundary,
+      ledger.lines,
+      this.dependencies.hasher,
     )
     if (
       ledger.lines.some((line) => line.sourceProjection !== undefined) &&
@@ -114,7 +123,9 @@ export class TcaEvaluations {
         ])
           await tx.legacyPlanProjections!.requireCurrentProcessing(p, actor.userId)
     }
-    const references: EnterpriseDataReference[] = []
+    const references: EnterpriseDataReference[] = sharedBindings.flatMap(
+      (binding) => binding.references,
+    )
     for (const p of [
       ...new Map(
         projectionBindings.map((binding) => [binding.projection.id, binding.projection]),

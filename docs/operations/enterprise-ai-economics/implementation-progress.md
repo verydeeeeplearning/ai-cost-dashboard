@@ -486,3 +486,7 @@ UI 수신·mock 공백 수리→코드/lock/SQL/artifact 고정→가벼운 품�
 ### 2026-10-09 청구 반사실 서버 연결
 
 고정 TC 실행의 7단계(scope/demand/model_mix/price/operations/fx/tax_credits)를 mapping v2와 정식0048에 연결했습니다. 기존 v1/원장/TC 불변, 현재 권한·멱등·CAS·unknown·합성 의존을 유지했습니다. 국소20시험과 관련47시험 및 타입/소유lint/format/arch/162table db/static을 확인했습니다. [계약과 실제 증거](billing-scope/counterfactual/README.md)를 기준으로 판단하며 UI 선택·최신 전체 gate·실PG·180기준 전체 완료로 확대하지 않습니다. native RED·중간 실패를 보존했습니다.
+
+### 2026-10-09 공유자원 native TC 공통 통합
+
+원 leaf c9f5c3e를 수신하고 정식0049 복합 FK·strict 원천/hash 검증, generic TC·지원료·반사실 현재 권한, composition/Next3개를 연결했습니다. 원금200만 중 업무120만만 TC에 반영하고 다른업무60만/미배분20만 및 cash 지급일 unknown을 보존했습니다. native9+leaf50=59시험과 관련63개 고유 회귀를 확인했습니다. [실제 통합 증거](repairs/shared-resource-native-tca/integration/README.md)는 로컬 demo/정식 memory SQL이며 actual 고객/운영/브라우저/180전체 완료로 확대하지 않습니다.

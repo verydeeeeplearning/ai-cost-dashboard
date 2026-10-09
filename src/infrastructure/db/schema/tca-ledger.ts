@@ -17,6 +17,7 @@ import { businessServiceRevisions } from './enterprise-context'
 import { projects } from './projects'
 import { projectWorkloads } from './enterprise-workloads'
 import { referenceRevisions } from './publication'
+import { enterpriseResourceAllocationRevisions } from './enterprise-investments'
 
 const revisionColumns = () => ({
   id: uuid('id').primaryKey(),
@@ -129,8 +130,17 @@ export const tcaBoundaryRevisions = pgTable(
     ),
     check(
       'ck_tca_boundary_policy',
-      sql`${t.recognitionBasis} in ('nominal_cash','period_cost') and ${t.taxPolicy} in ('exclude','include_nonrecoverable','reported') and ${t.allocationPolicyRevisionId} is null`,
+      sql`${t.recognitionBasis} in ('nominal_cash','period_cost') and ${t.taxPolicy} in ('exclude','include_nonrecoverable','reported')`,
     ),
+    foreignKey({
+      name: 'fk_tca_boundary_allocation',
+      columns: [t.organizationId, t.dataMode, t.allocationPolicyRevisionId],
+      foreignColumns: [
+        enterpriseResourceAllocationRevisions.organizationId,
+        enterpriseResourceAllocationRevisions.dataMode,
+        enterpriseResourceAllocationRevisions.id,
+      ],
+    }).onDelete('restrict'),
   ],
 )
 

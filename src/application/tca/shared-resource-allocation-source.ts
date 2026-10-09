@@ -148,6 +148,11 @@ export async function materializeSharedResourceCostLine(
     [fixed.allocation.id, fixed.pool.id, source.id, selected.serviceRevisionId]
       .map((id) => id.toLowerCase())
       .join(':')
+  const chainHash = await hasher.sha256Hex(
+    canonicalJson(
+      fixed.services.map((service) => ({ id: service.id, payloadHash: service.payloadHash })),
+    ),
+  )
   const value: CostLineRevision = {
     organizationId: boundary.organizationId,
     dataMode: boundary.dataMode,
@@ -164,7 +169,10 @@ export async function materializeSharedResourceCostLine(
     sourceLineKey: `shared:${fixed.allocation.id.toLowerCase()}:${selected.serviceRevisionId}`,
     categoryId,
     legacyComponent,
-    tags: [tag],
+    tags: [
+      tag,
+      `shared-resource-chain/v1:${fixed.allocation.payloadHash}:${fixed.pool.payloadHash}:${chainHash}`,
+    ],
     origin: 'manual_assumption',
     provenance: source.provenance,
     evidenceLevel: 'assumed',

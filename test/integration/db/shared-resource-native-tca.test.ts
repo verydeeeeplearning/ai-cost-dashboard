@@ -132,8 +132,9 @@ describe('최신 공식 SQL 메모리 DB에서 공유 자원 strict reader', () 
       }),
     ).toBe(line.payloadHash)
   })
-  it('미연결 또는 존재하지 않는 고정 정책은 native 저장 성공으로 확대하지 않는다', async () => {
-    const boundary = { ...fixed.boundary, payloadHash: computeTcaRevisionHash(fixed.boundary) }
+  it('존재하지 않는 고정 정책은 native 저장 성공으로 확대하지 않는다', async () => {
+    const input = { ...fixed.boundary, allocationPolicyRevisionId: sharedId(999) }
+    const boundary = { ...input, payloadHash: computeTcaRevisionHash(input) }
     await expect(
       db.transaction((tx) => new DrizzleCostLedgerStore(tx, true).insertBoundaryRevision(boundary)),
     ).rejects.toBeInstanceOf(PlatformError)

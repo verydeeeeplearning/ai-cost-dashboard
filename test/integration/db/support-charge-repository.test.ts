@@ -1,4 +1,6 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
+import { readFile } from 'node:fs/promises'
+import { expectedMigrations } from '@/infrastructure/db/migrate'
 import { createPgliteBackup, decryptBackup, restoreBackup } from '@/infrastructure/db/backup'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { projectSupportCharge } from '@/application/tca/project-support-charge'
@@ -205,10 +207,19 @@ describe('support charge fixed policy, ledger and output persistence', () => {
       expect(await reader().getCalculation(other, stored.calculation.id)).toBeNull()
       expect(await reader().getPolicyRevision(other, value.policy.id)).toBeNull()
     }
-    const tables = await database.client.query(
+    const tables = await database.client.query<{ table_name: string }>(
       "select table_name from information_schema.tables where table_schema='public' and table_type='BASE TABLE'",
     )
-    expect(tables.rows).toHaveLength(149)
+    const latest = expectedMigrations().at(-1)!
+    const snapshot = JSON.parse(
+      await readFile(`drizzle/meta/${latest.tag.slice(0, 4)}_snapshot.json`, 'utf8'),
+    ) as { tables: Record<string, { name: string; schema: string }> }
+    expect(tables.rows.map((row) => row.table_name).sort()).toEqual(
+      Object.values(snapshot.tables)
+        .filter((table) => !table.schema || table.schema === 'public')
+        .map((table) => table.name)
+        .sort(),
+    )
   })
 
   it('policy corrections preserve old calculations and stale CAS leaves no orphan revision', async () => {

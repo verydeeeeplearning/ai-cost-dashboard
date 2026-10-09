@@ -10,6 +10,7 @@ import {
 import { ArchivedBillingCsvParser1 } from '@/infrastructure/import/archives/billing-csv-1/billing-csv-parser'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { createLegacyPlanLedgerRoutes } from './enterprise-legacy-plan-ledgers-api'
+import { createSharedResourceLedgerRoutes } from './tca-shared-resource-ledgers-api'
 import { createEnterpriseCustomerReviewRoutes } from './enterprise-customer-reviews-api'
 import { DrizzleCustomerReviewUnitOfWork } from '@/infrastructure/db/customer-review-unit-of-work'
 import type { EnterpriseCustomerReviewUnitOfWork } from '@/application/enterprise/ports/customer-review-unit-of-work'
@@ -168,6 +169,15 @@ export function enterpriseObservationDependencies() {
 let observationRoutes: ReturnType<typeof createEnterpriseObservationRoutes> | null = null
 let tcaRoutes: ReturnType<typeof createEnterpriseTcaRoutes> | null = null
 let tcaLedgerRoutes: ReturnType<typeof createEnterpriseTcaLedgerRoutes> | null = null
+let sharedResourceRoutes: ReturnType<typeof createSharedResourceLedgerRoutes> | null = null
+export function enterpriseSharedResourceLedgerRoute(
+  id: keyof ReturnType<typeof createSharedResourceLedgerRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    sharedResourceRoutes ??= createSharedResourceLedgerRoutes(enterpriseDependencies())
+    return sharedResourceRoutes[id](request, context)
+  }
+}
 let supportChargeRoutes: ReturnType<typeof createEnterpriseSupportChargeRoutes> | null = null
 export function enterpriseSupportChargeRoute(
   id: keyof ReturnType<typeof createEnterpriseSupportChargeRoutes>,

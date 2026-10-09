@@ -1,3 +1,4 @@
+import { readAccessibleSharedResourceBindings } from '@/application/tca/shared-resource-allocation-source'
 import 'server-only'
 import { randomUUID, createHash } from 'node:crypto'
 import { sql } from 'drizzle-orm'
@@ -228,7 +229,12 @@ export class DrizzleCustomerReviewNativeDispatcher implements CustomerReviewEval
         projectionBindings = tx.legacyPlanProjections
           ? await readTcaProjectionBindings(tx.legacyPlanProjections, ledger.lines)
           : [],
-        supportBindings = await readAccessibleTcaSupportBindings(tx, c, ledger.lines, 'process')
+        supportBindings = await readAccessibleTcaSupportBindings(tx, c, ledger.lines, 'process', {
+          sha256Hex: async (value) => createHash('sha256').update(value).digest('hex'),
+        })
+      await readAccessibleSharedResourceBindings(tx, c, boundary, ledger.lines, {
+        sha256Hex: async (value) => createHash('sha256').update(value).digest('hex'),
+      })
       const scenario: ScenarioInput7 = {
         schemaVersion: 7,
         releaseId: this.identity(m, r.runId),
