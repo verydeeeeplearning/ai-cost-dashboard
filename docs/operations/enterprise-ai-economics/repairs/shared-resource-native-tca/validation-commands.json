@@ -1,0 +1,63 @@
+{
+  "owning-tests": [
+    "node",
+    "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\vitest\\vitest.mjs",
+    "run",
+    "--config",
+    "C:\\Users\\aquap\\AppData\\Local\\Temp\\j01-price\\.data\\shared-resource-native-tca\\6967c1eb-b808-47d3-8794-81618c1f5997\\checks.config.mjs"
+  ],
+  "typecheck": [
+    "node",
+    "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\typescript\\lib\\tsc.js",
+    "--noEmit",
+    "-p",
+    "C:\\Users\\aquap\\AppData\\Local\\Temp\\j01-price\\.data\\shared-resource-native-tca\\6967c1eb-b808-47d3-8794-81618c1f5997\\checks.tsconfig.json"
+  ],
+  "scoped-lint": [
+    "node",
+    "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\eslint\\bin\\eslint.js",
+    "--config",
+    "C:\\Users\\aquap\\AppData\\Local\\Temp\\j01-price\\.data\\shared-resource-native-tca\\6967c1eb-b808-47d3-8794-81618c1f5997\\checks.eslint.mjs",
+    "--max-warnings",
+    "0",
+    "src/application/tca/ports/shared-resource-allocation.ts",
+    "src/application/tca/shared-resource-allocation-source.ts",
+    "src/application/tca/shared-resource-ledger-commands.ts",
+    "src/domain/tca/shared-resource-allocation.ts",
+    "src/infrastructure/db/repositories/tca-shared-resource-allocation-reader.ts",
+    "src/infrastructure/http/routes/tca-shared-resource-ledgers-api.ts",
+    "test/integration/db/shared-resource-native-tca.test.ts",
+    "test/support/shared-resource-allocation-fixture.ts",
+    "test/support/shared-resource-memory.ts",
+    "test/unit/application/shared-resource-ledgers.test.ts",
+    "test/unit/domain/shared-resource-allocation.test.ts",
+    "test/unit/infrastructure/shared-resource-ledgers-api.test.ts"
+  ],
+  "format-check": [
+    "node",
+    "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\prettier\\bin\\prettier.cjs",
+    "--check",
+    "src/application/tca/ports/shared-resource-allocation.ts",
+    "src/application/tca/shared-resource-allocation-source.ts",
+    "src/application/tca/shared-resource-ledger-commands.ts",
+    "src/domain/tca/shared-resource-allocation.ts",
+    "src/infrastructure/db/repositories/tca-shared-resource-allocation-reader.ts",
+    "src/infrastructure/http/routes/tca-shared-resource-ledgers-api.ts",
+    "test/integration/db/shared-resource-native-tca.test.ts",
+    "test/support/shared-resource-allocation-fixture.ts",
+    "test/support/shared-resource-memory.ts",
+    "test/unit/application/shared-resource-ledgers.test.ts",
+    "test/unit/domain/shared-resource-allocation.test.ts",
+    "test/unit/infrastructure/shared-resource-ledgers-api.test.ts",
+    "C:/Users/aquap/AppData/Local/Temp/j01-price/docs/operations/enterprise-ai-economics/repairs/shared-resource-native-tca/common-integration-contract.md",
+    "C:/Users/aquap/AppData/Local/Temp/j01-price/docs/operations/enterprise-ai-economics/repairs/shared-resource-native-tca/README.md",
+    "C:/Users/aquap/AppData/Local/Temp/j01-price/docs/operations/enterprise-ai-economics/repairs/shared-resource-native-tca/red-green.md"
+  ],
+  "lint-arch": [
+    "node",
+    "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\dependency-cruiser\\bin\\dependency-cruiser.mjs",
+    "src",
+    "--config",
+    "C:\\Users\\aquap\\AppData\\Local\\Temp\\j01-price\\.data\\shared-resource-native-tca\\6967c1eb-b808-47d3-8794-81618c1f5997\\checks.arch.cjs"
+  ]
+}

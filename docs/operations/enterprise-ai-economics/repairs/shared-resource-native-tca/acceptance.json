@@ -1,0 +1,78 @@
+{
+  "baseline": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+  "scope": "공유 자원 native TCA leaf; 전체 수용 기준 판정 아님",
+  "criteria": [
+    {
+      "criterion": "T05",
+      "status": "PASS",
+      "mode": "mock",
+      "evidence": "domain 2000000 KRW → 1200000/600000/unallocated 200000; 실제 typed repo memory 복원"
+    },
+    {
+      "criterion": "T12",
+      "status": "PASS",
+      "mode": "mock",
+      "evidence": "배부+미배분=원금, 서비스 native domain total 1200000; full native DB/조직 화면 연결 BLOCKED"
+    },
+    {
+      "criterion": "EE-MODEL-09",
+      "status": "PASS",
+      "mode": "mock",
+      "evidence": "sumSharedResourceOriginals의 동일 고정 원 사건 2회 참조는 원금 1회; 다른 policy/version 거부. 조직 화면 UNRUN"
+    },
+    {
+      "criterion": "EE-CALC-02",
+      "status": "PARTIAL",
+      "mode": "mock",
+      "evidence": "native ledger domain의 원금/서비스 몫 동일 event 이중 합산 거부. engine/billing/GPU 실제 합성 연계 인수 UNRUN"
+    },
+    {
+      "criterion": "EE-CALC-10",
+      "status": "PASS",
+      "mode": "mock",
+      "evidence": "100 KRW 3 equal weights → fixed ID 34/33/33; all-zero weighted 전액 미배분; negative 보존"
+    },
+    {
+      "criterion": "current-access",
+      "status": "PASS",
+      "mode": "mock",
+      "evidence": "실제 HTTP+합성 memory current port: snapshot 후/재전송 전 회수 403; DB current rights generic hook 통합 UNRUN"
+    },
+    {
+      "criterion": "atomic-audit-idempotency",
+      "status": "PASS",
+      "mode": "mock",
+      "evidence": "실제 HTTP common executeIdempotently + 메모리 UoW: audit 500 rollback, stale 409 별도 기록, 성공 replay 1개 저장. 실제 DB UoW 저장 positive BLOCKED"
+    },
+    {
+      "criterion": "strict-reader",
+      "status": "PASS",
+      "mode": "actual adapter / mock data",
+      "evidence": "최신 공식 SQL PGlite memory + actual typed repositories: pool/policy/2service 고정 복원, 다른 org/mode null, native hash와 domain hash 동일"
+    },
+    {
+      "criterion": "unknown",
+      "status": "PASS",
+      "mode": "mock / domain only",
+      "evidence": "unknown→0 없음, knownPartial 각 몫 보존, 실제 allocation DB unknown 원금 지원 BLOCKED"
+    },
+    {
+      "criterion": "native-db-positive",
+      "status": "UNRUN",
+      "mode": "mock requested",
+      "evidence": "공통 unsupportedBoundary/shared_pool guard·SQL 아직 미연결; 실제 baseline valid boundary UNSUPPORTED_SCHEMA_VERSION"
+    },
+    {
+      "criterion": "Next-composition-browser",
+      "status": "UNRUN",
+      "mode": "mock requested",
+      "evidence": "통합/UI 담당 소유. leaf factory만 구현"
+    },
+    {
+      "criterion": "real-customer-integration",
+      "status": "UNRUN",
+      "mode": "actual",
+      "evidence": "사용자 보류 범위; 신규 credentials/외부 송신/model 호출 없음"
+    }
+  ]
+}

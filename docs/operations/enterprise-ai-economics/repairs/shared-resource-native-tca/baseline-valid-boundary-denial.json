@@ -1,0 +1,11 @@
+{
+  "baseline": "a74a63c3648555dce9229e3fd0d95eebd35c1b9e",
+  "observedAt": "2026-10-09T11:33:43Z",
+  "fixture": "최신 공식 SQL이 적용된 PGlite memory, typed service/pool/allocation 저장·복원",
+  "operation": "DrizzleCostLedgerStore(tx,true).insertBoundaryRevision(valid shared fixture boundary)",
+  "result": "BLOCKED",
+  "errorCode": "UNSUPPORTED_SCHEMA_VERSION",
+  "nativeBoundaryRowsAfterRollback": 0,
+  "evidence": "own memory DB 최초 3시험 PASS 도구 출력. 공통 unsupportedBoundary는 수정하지 않음.",
+  "customerIntegration": "mock only"
+}
