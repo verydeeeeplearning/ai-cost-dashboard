@@ -1,0 +1,11 @@
+evidenceId,status,mode,scope,evidence
+RECEIPT19,PASS,Git blobs,19file1123504bytes hash mismatch0,receipt.json
+CLOSURE842,PASS,frozen source,842source/SQL hashes mismatch0,candidate-receipt.json
+OWNING216,PASS,mock/jsdom,"57files216unique, R2 same assertions/timeout2workers",raw/owning-r2.json
+OWNING-R1,FAIL,mock/jsdom,214PASS2FAIL immutable initial timeout/followup,raw/owning.json
+STORAGE-RERUN,PASS,mock/jsdom,same8tests1worker,raw/storage-rerun.json
+CANONICAL-BROWSER,UNRUN,actual browser,new runtime/assets/window pending,runtime-impact.md
+NEW-POLICY-DB,UNRUN,actual DB,candidate did not start DB,runtime-impact.md
+CURRENT-PREVIEW,PASS,actual GET,old user preview200 preserved; not new runtime,preview-guard-snapshot.json
+PROVIDER-CONSUMER,UNRUN,typed API,consumer request remains pending,README.md
+GLOBAL180,UNRUN,acceptance,promotion0/customer/fullbuild not asserted,verification-results.json
