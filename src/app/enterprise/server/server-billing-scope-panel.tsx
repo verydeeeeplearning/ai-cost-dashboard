@@ -1,5 +1,7 @@
 'use client'
 import { useState } from 'react'
+import { ServerBillingNativeLedgerPanel } from './server-billing-native-ledger-panel'
+import { ServerBillingObservationPanel } from './server-billing-observation-panel'
 import type { EconomicEvaluationRevision } from '@/domain/enterprise/economic-evaluation'
 import { EnterpriseObservationApiClient } from '@/infrastructure/api-client/enterprise-observation-api-client'
 import {
@@ -39,6 +41,7 @@ const api = new EnterpriseBillingScopeApiClient(serverWorkspaceApi),
 export function ServerBillingScopePanel() {
   const [scope, setScope] = useState<EnterpriseScopeDto | null>(null),
     [base, setBase] = useState<ServerWorkspaceBootstrap['billing']>(),
+    [bootstrap, setBootstrap] = useState<ServerWorkspaceBootstrap | null>(null),
     [fixtures, setFixtures] = useState<readonly BillingFixtureView[]>([]),
     [fixtureId, setFixtureId] = useState('B-CASH-BASE'),
     [preview, setPreview] = useState<BillingPreviewView | null>(null),
@@ -56,6 +59,7 @@ export function ServerBillingScopePanel() {
     [join, setJoin] = useState<'cost_only' | 'cost_outcome_value'>('cost_only'),
     [dialog, setDialog] = useState<'preview' | 'confirm' | 'mapping' | null>(null)
   const command = useServerCommand(() => {
+    setBootstrap(null)
     setPreview(null)
     setImported(null)
     setMapping(null)
@@ -73,6 +77,7 @@ export function ServerBillingScopePanel() {
     signal.throwIfAborted()
     setScope(next)
     setBase(b.billing)
+    setBootstrap(b)
     setOutcomeId(b.billing?.outcomeDatasetRevisionId ?? '')
     setValueIds(b.billing?.valueRevisionIds.join(', ') ?? '')
     setEconomicId(b.billing?.economicEvaluationRevisionId ?? '')
@@ -514,6 +519,26 @@ export function ServerBillingScopePanel() {
             </details>
           )}
         </div>
+      )}
+      {bootstrap?.billingObservation && (
+        <ServerBillingObservationPanel
+          bootstrap={bootstrap.billingObservation}
+          onSelect={(dataset, values) => {
+            setOutcomeId(dataset.revision.id)
+            setValueIds(values.join(', '))
+            setEconomicId('')
+            setComparison(null)
+            setEconomic(null)
+          }}
+        />
+      )}
+      {bootstrap && mapping && (
+        <ServerBillingNativeLedgerPanel
+          bootstrap={bootstrap}
+          mapping={mapping}
+          comparison={comparison}
+          join={join}
+        />
       )}
       <ScreenDialog
         open={dialog !== null}

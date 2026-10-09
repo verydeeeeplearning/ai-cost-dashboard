@@ -67,8 +67,19 @@ export function serverReviewOutputHref(t: ReviewOutputTarget, exportId?: string)
   if (t.returnPeriod) q.set('returnPeriod', JSON.stringify(t.returnPeriod))
   return `/enterprise/synthetic-server/review-output?${q}`
 }
+/** 합성 화면의 UI 복귀 주소는 정식 서버 저장 경로와 별개다. 서버 허용 범위를 넓히지 않는다. */
+const syntheticReturnPaths = new Set([
+  '/enterprise/synthetic-server/prepare-customer-review',
+  '/enterprise/synthetic-server/screens/actuals',
+])
+export function serverReviewServerReturnPath(t: ReviewOutputTarget): string | undefined {
+  return t.returnPath && syntheticReturnPaths.has(t.returnPath)
+    ? `/enterprise/${t.scope.organizationId}/reviews`
+    : t.returnPath
+}
 export function serverReviewReturnHref(
   r: Pick<EnterpriseReviewExportReceipt, 'id' | 'fixed' | 'returnPosition'>,
+  target?: ReviewOutputTarget,
 ): string {
   const p = r.returnPosition,
     q = new URLSearchParams({
@@ -81,7 +92,18 @@ export function serverReviewReturnHref(
       returnFilter: JSON.stringify(p.filter),
       returnPeriod: JSON.stringify(p.period),
     })
-  return `${p.path}?${q}`
+  const syntheticPath =
+    target?.returnPath &&
+    syntheticReturnPaths.has(target.returnPath) &&
+    target.scope.organizationId === p.scope.organizationId &&
+    target.scope.dataMode === p.scope.dataMode &&
+    target.kind === p.selection.kind &&
+    target.runId === p.selection.runId &&
+    target.expectedFingerprint === r.fixed.fingerprint
+      ? target.returnPath
+      : null
+  if (syntheticPath) q.set('returnPath', syntheticPath)
+  return `${syntheticPath ?? p.path}?${q}`
 }
 
 /** 같은 페이지에 새 고정 run이 표시되면 옛 URL receipt를 그 결과에 연결하지 않는다. */

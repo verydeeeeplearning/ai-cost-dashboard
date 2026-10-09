@@ -16,7 +16,7 @@ import { ORG_ID } from './platform-db'
 
 /** PF-Q4 합성 A/C/S를 실제 정식 저장·고정 평가로 만들며 승인은 추가하지 않는다. */
 export async function seedUiExportPortfolio(
-  fixture: Awaited<ReturnType<typeof createUiExportFixture>>,
+  fixture: Omit<Awaited<ReturnType<typeof createUiExportFixture>>, 'dataDirectory'>,
   deps: EnterpriseServiceApiDependencies,
 ) {
   const f = {

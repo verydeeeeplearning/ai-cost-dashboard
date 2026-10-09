@@ -141,5 +141,5 @@ export async function seedJ07Billing(
     valueRevisionIds: [],
     economicEvaluationRevisionId: null,
   }
-  return { fields, service }
+  return { fields, service, definition }
 }

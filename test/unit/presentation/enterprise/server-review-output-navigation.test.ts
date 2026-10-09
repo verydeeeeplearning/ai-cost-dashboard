@@ -4,6 +4,7 @@ import {
   serverReviewOutputTarget,
   serverReviewReturnHref,
   serverReviewReceiptId,
+  serverReviewServerReturnPath,
 } from '@/app/enterprise/server/server-review-output-navigation'
 const org = '00000000-0000-4000-8000-000000000201',
   run = '00000000-0000-4000-8000-000000000601',
@@ -98,4 +99,37 @@ it('같은 페이지의 새 run·다른 모드·지문은 옛 URL receipt를 상
   expect(
     serverReviewReceiptId(new URLSearchParams({ exportId: oldReceipt }), target, ownReceipt),
   ).toBe(ownReceipt)
+})
+
+it('합성 화면 복귀는 서버 조직 검토 경로와 구분하며 저장 receipt의 정식 경로는 보존한다', () => {
+  const target = {
+    scope: { organizationId: org, dataMode: 'customer' as const },
+    kind: 'economic' as const,
+    runId: run,
+    expectedFingerprint: fingerprint,
+    returnPath: '/enterprise/synthetic-server/prepare-customer-review',
+  }
+  expect(serverReviewServerReturnPath(target)).toBe(`/enterprise/${org}/reviews`)
+  expect(
+    serverReviewServerReturnPath({ ...target, returnPath: `/enterprise/${org}/services/${run}` }),
+  ).toBe(`/enterprise/${org}/services/${run}`)
+  const receipt = {
+    id: run,
+    fixed: { kind: target.kind, runId: run, fingerprint },
+    returnPosition: {
+      scope: target.scope,
+      path: `/enterprise/${org}/reviews`,
+      selection: { kind: target.kind, runId: run },
+      filter: {},
+      period: {},
+    },
+  } as unknown as Parameters<typeof serverReviewReturnHref>[0]
+  expect(new URL(serverReviewReturnHref(receipt, target), 'http://localhost:3192').pathname).toBe(
+    target.returnPath,
+  )
+  expect(receipt.returnPosition.path).toBe(`/enterprise/${org}/reviews`)
+  expect(
+    new URL(serverReviewReturnHref(receipt, { ...target, runId: org }), 'http://localhost:3192')
+      .pathname,
+  ).toBe(receipt.returnPosition.path)
 })

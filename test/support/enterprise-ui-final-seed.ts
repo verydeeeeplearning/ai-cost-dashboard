@@ -32,7 +32,7 @@ import {
 } from './enterprise-ui-server-fixture'
 /** 같은 전용 DB의 production handler/UoW에만 합성 고정 참조를 만든다. */
 export async function seedUiFinal(
-  f: Awaited<ReturnType<typeof createUiServerFixture>>,
+  f: Omit<Awaited<ReturnType<typeof createUiServerFixture>>, 'dataDirectory'>,
   deps: EnterpriseInvestmentApiDependencies,
   cost: Awaited<ReturnType<typeof f.seedLedger>>,
 ): Promise<

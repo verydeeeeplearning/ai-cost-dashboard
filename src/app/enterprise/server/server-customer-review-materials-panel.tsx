@@ -138,6 +138,15 @@ export function ServerCustomerReviewMaterialsPanel() {
     signal.throwIfAborted()
     setScope(next)
     setSources(b.customerMaterials)
+    // 새 초기 입력서에는 이전 입력서의 고정 자료·평가를 표시하지 않는다. 과거 서버 개정은 삭제하지 않는다.
+    setMaterial(null)
+    setEvaluation(null)
+    setNative(null)
+    setEconomic(null)
+    setPastMaterial(null)
+    setPastEvaluation(null)
+    setConflictHead(null)
+    setBlockedFields([])
     const reviewId = serverRef('customerReview')
     if (!reviewId) {
       setInitial(null)

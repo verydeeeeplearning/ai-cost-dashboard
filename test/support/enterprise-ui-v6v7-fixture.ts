@@ -1,4 +1,4 @@
-// 999283e의 production 저장 fixture를 V6/V7 전용 DB로 복제합니다. 기존 fixture와 제품은 수정하지 않습니다.
+// 정식 migration을 적용한 격리 memory DB를 사용하며 과거 디스크 fixture를 보존합니다.
 import { randomUUID } from 'node:crypto'
 import { createEnterpriseTestPglite } from './enterprise-test-storage'
 import { drizzle } from 'drizzle-orm/pglite'
@@ -63,7 +63,7 @@ export const crossContext = {
 
 /** 권리·참조·감사를 대체하지 않고, 번호 migration과 production UoW로 합성 자료를 저장한다. */
 export async function createUiV6V7Fixture() {
-  const storage = await createEnterpriseTestPglite('ui-v6v7', { durable: true })
+  const storage = await createEnterpriseTestPglite('ui-v6v7')
   const dataDirectory = storage.directory
   const client = storage.client
   await client.waitReady

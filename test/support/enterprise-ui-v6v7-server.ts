@@ -1,3 +1,4 @@
+import { seedJ07Observations } from './enterprise-ui-j07-observations'
 import { seedJ08Materials } from './enterprise-ui-j08-materials'
 import { seedJ07Billing } from './enterprise-ui-j07-billing'
 import { seedJ01PublicCandidates, J01_RELEASE_ID } from './enterprise-ui-j01-public-candidates'
@@ -275,7 +276,21 @@ async function main() {
           },
         }
       : {}),
-    ...(j07 ? { billing: j07.fields } : {}),
+    ...(j07
+      ? {
+          billing: j07.fields,
+          ...(process.env.ENTERPRISE_UI_J07_NATIVE === 'true'
+            ? {
+                billingObservation: await seedJ07Observations(
+                  fixture.database,
+                  crossContext,
+                  j07.service,
+                  j07.definition,
+                ),
+              }
+            : {}),
+        }
+      : {}),
     ...(j01
       ? {
           publicApi: {
@@ -493,7 +508,7 @@ async function main() {
   const stats = async () =>
     (
       await fixture.database.client.query(
-        `select (select count(*)::int from billing_dataset_heads) billing_heads,(select count(*)::int from billing_imports) billing_imports,(select count(*)::int from enterprise_billing_admissions) billing_admissions,(select count(*)::int from enterprise_billing_mapping_revisions) billing_mapping_revisions,(select count(*)::int from observation_revisions where record_kind='review_signal') review_signals,(select count(*)::int from customer_review_material_revisions) customer_materials,(select count(*)::int from customer_review_evaluation_links) customer_evaluations,(select count(*)::int from customer_review_material_commands) customer_material_commands,(select count(*)::int from enterprise_customer_review_creations) customer_reviews,(select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from observation_revenue_imports) revenue_imports,(select count(*)::int from observation_revisions where record_kind='revenue_dataset') revenue_datasets,(select count(*)::int from budget_baselines) baselines,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
+        `select (select count(*)::int from billing_ledger_materializations) billing_native_ledgers,(select count(*)::int from billing_dataset_heads) billing_heads,(select count(*)::int from billing_imports) billing_imports,(select count(*)::int from enterprise_billing_admissions) billing_admissions,(select count(*)::int from enterprise_billing_mapping_revisions) billing_mapping_revisions,(select count(*)::int from observation_revisions where record_kind='review_signal') review_signals,(select count(*)::int from customer_review_material_revisions) customer_materials,(select count(*)::int from customer_review_evaluation_links) customer_evaluations,(select count(*)::int from customer_review_material_commands) customer_material_commands,(select count(*)::int from enterprise_customer_review_creations) customer_reviews,(select count(*)::int from enterprise_review_export_receipts) receipts,(select count(*)::int from enterprise_review_export_artifacts) artifacts,(select count(*)::int from enterprise_review_shares) shares,(select count(*)::int from enterprise_review_share_events) share_events,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from observation_revenue_imports) revenue_imports,(select count(*)::int from observation_revisions where record_kind='revenue_dataset') revenue_datasets,(select count(*)::int from budget_baselines) baselines,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
       )
     ).rows[0]
   const server = createServer(async (req, res) => {

@@ -35,7 +35,14 @@ async function initial(page: Page, fixture: EnterpriseEvidenceFixtureId, publicP
       .getByRole('checkbox', { name: '공개 고정 참조 · aws-h100-on-demand', exact: true })
       .check()
   await p.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }).click()
+  const created = page.waitForResponse(
+    (r) => r.request().method() === 'POST' && r.url().endsWith('/customer-reviews'),
+  )
   await page.getByRole('button', { name: '서버 초기 입력서 생성', exact: true }).click()
+  const response = await created
+  expect(response.status(), await response.text()).toBe(201)
+  const fixed = await response.json()
+  await expect(p.getByTestId('server-customer-review-initial')).toContainText(fixed.id)
   await expect(p.getByTestId('server-customer-review-initial')).toContainText('not_evaluated')
   const materials = page.getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true })
   await materials
@@ -52,12 +59,23 @@ async function save(page: Page, kind: 'material' | 'evaluation') {
       exact: true,
     })
     .click()
+  const created = page.waitForResponse(
+    (r) =>
+      r.request().method() === 'POST' &&
+      r.url().endsWith(kind === 'material' ? '/material-revisions' : '/evaluations'),
+  )
   await page
     .getByRole('button', {
       name: kind === 'material' ? '고정 자료 개정 저장' : '새 평가 서버 고정',
       exact: true,
     })
     .click()
+  const response = await created
+  expect(response.status(), await response.text()).toBe(201)
+  const fixed = await response.json()
+  await expect(
+    p.getByTestId(kind === 'material' ? 'customer-material-fixed' : 'customer-evaluation-fixed'),
+  ).toContainText(fixed.id)
   await expect(
     p.getByTestId(kind === 'material' ? 'customer-material-fixed' : 'customer-evaluation-fixed'),
   ).toContainText('not_approved')
@@ -85,7 +103,7 @@ test('J08 공개 고정 pointer·Economic1·customer CSV·정정 후 과거 mani
     '내부값 0개 · 관측 0개 · 공개 pointer 1개',
   )
   await p.getByLabel('자료 변경 · quality', { exact: true }).selectOption('replace')
-  await p.getByRole('checkbox', { name: 'quality · 합성 증분 현금 10 USD', exact: true }).check()
+  await p.getByRole('checkbox', { name: 'quality · 합성 기간 비용 10 USD', exact: true }).check()
   await p
     .getByRole('checkbox', { name: 'quality · 합성 측정 자료 · 서버 필드 확인', exact: true })
     .check()
@@ -146,6 +164,7 @@ test('J08 공개 고정 pointer·Economic1·customer CSV·정정 후 과거 mani
       fingerprintBasis: 'revision_payload_hash',
     },
     syntheticDependency: true,
+    returnPosition: { path: `/enterprise/${org}/reviews` },
   })
   const file = await request.get(
     `${root}/review-exports/${receipt.id}/download?dataMode=customer`,
@@ -160,17 +179,17 @@ test('J08 공개 고정 pointer·Economic1·customer CSV·정정 후 과거 mani
   expect(new URL(href!, 'http://localhost:3192').searchParams.get('dataMode')).toBe('customer')
   await page.goto(href!)
   await expect(
-    page.getByRole('link', { name: '저장 당시 검토 위치로 돌아가기', exact: true }),
+    page.getByRole('link', { name: '합성 검토 화면으로 돌아가기', exact: true }),
   ).toBeVisible()
   const back = await page
-    .getByRole('link', { name: '저장 당시 검토 위치로 돌아가기', exact: true })
+    .getByRole('link', { name: '합성 검토 화면으로 돌아가기', exact: true })
     .getAttribute('href')
   expect(new URL(back!, 'http://localhost:3192').searchParams.get('dataMode')).toBe('customer')
-  await page.getByRole('link', { name: '저장 당시 검토 위치로 돌아가기', exact: true }).click()
+  await page.getByRole('link', { name: '합성 검토 화면으로 돌아가기', exact: true }).click()
   await expect(page.getByTestId('server-native-economic')).toContainText(firstRevision.id)
   await p.getByLabel('자료 변경 · quality', { exact: true }).selectOption('replace')
   await p
-    .getByRole('checkbox', { name: 'quality · 합성 증분 현금 20 USD 정정', exact: true })
+    .getByRole('checkbox', { name: 'quality · 합성 기간 비용 20 USD 정정', exact: true })
     .check()
   await p
     .getByRole('checkbox', { name: 'quality · 합성 측정 자료 · 서버 필드 확인', exact: true })
@@ -247,7 +266,7 @@ test('J08 native 견적·가정 매출 선택은 미입수·합성·not_approved
       ),
       need = material.requirements.find((n) => n.key === key)!
     expect(material).toMatchObject({
-      completeness: 'partial',
+      completeness: key === 'contract' ? 'unknown' : 'partial',
       syntheticDependency: true,
       approvalState: 'not_approved',
     })

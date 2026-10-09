@@ -27,6 +27,7 @@ import {
   serverReviewOutputTarget,
   serverReviewReturnHref,
   serverReviewReceiptId,
+  serverReviewServerReturnPath,
   type ReviewOutputTarget,
 } from './server-review-output-navigation'
 export type { ReviewOutputTarget } from './server-review-output-navigation'
@@ -75,6 +76,7 @@ export function ServerReviewOutputPanel({ target: t }: { readonly target: Review
     const value = await api.report(
       {
         ...t,
+        returnPath: serverReviewServerReturnPath(t),
         projection: r?.outputPolicy.projection ?? projection,
         ...(r
           ? {
@@ -112,7 +114,7 @@ export function ServerReviewOutputPanel({ target: t }: { readonly target: Review
           logicalCommandId: keys.logicalCommandId,
           projection,
           artifactFormat: format,
-          ...(t.returnPath ? { returnPath: t.returnPath } : {}),
+          ...(t.returnPath ? { returnPath: serverReviewServerReturnPath(t) } : {}),
           ...(t.returnFilter ? { returnFilter: t.returnFilter } : {}),
           ...(t.returnPeriod ? { returnPeriod: t.returnPeriod } : {}),
         },
@@ -242,7 +244,17 @@ export function ServerReviewOutputPanel({ target: t }: { readonly target: Review
         )}
         <ScreenLink href={reviewHref(t, receipt)}>P01 고정 출력 페이지</ScreenLink>
         {receipt && (
-          <ScreenLink href={returnHref(receipt)}>저장 당시 검토 위치로 돌아가기</ScreenLink>
+          <ScreenLink href={returnHref(receipt, t)}>
+            {serverReviewServerReturnPath(t) !== t.returnPath
+              ? '합성 검토 화면으로 돌아가기'
+              : '저장 당시 검토 위치로 돌아가기'}
+          </ScreenLink>
+        )}
+        {receipt && serverReviewServerReturnPath(t) !== t.returnPath && (
+          <p>
+            서버 저장 복귀 위치: {receipt.returnPosition.path} · 합성 화면 링크는 별도 브라우저 복귀
+            경로입니다.
+          </p>
         )}
         {receipt && <ServerReviewSharePanel key={receipt.id} scope={t.scope} receipt={receipt} />}
         <ScreenDialog open={confirm} title="고정 출력 저장 확인" onCancel={() => setConfirm(false)}>

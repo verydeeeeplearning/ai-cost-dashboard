@@ -1,3 +1,4 @@
+import type { EnterpriseEvidenceWriteContext } from '@/application/enterprise/ports/evidence-unit-of-work'
 import { BundledEnterprisePublicEvidenceReader } from '@/infrastructure/enterprise/bundled-public-evidence-reader'
 import { randomUUID } from 'node:crypto'
 import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enterprise-unit-of-work'
@@ -85,8 +86,14 @@ export async function seedJ08Materials(
     const observationUow = new DrizzleEnterpriseObservationUnitOfWork(database.db),
       evidenceDeps = { uow: observationUow, clock: { now: () => now }, hasher, ids },
       evidenceContext = { ...scope, scope: 'organization' as const }
-    const captureSynthetic = async (text: string, unit: string, bind = true) =>
-      observationUow.run(async (tx) => {
+    const captureSynthetic = async (
+      text: string,
+      unit: string,
+      bind = true,
+      contractTarget?: { entityId: string; revisionId: string },
+      transaction?: EnterpriseEvidenceWriteContext,
+    ) => {
+      const work = async (tx: EnterpriseEvidenceWriteContext) => {
         const location = `document:material-synthetic:${randomUUID()}`,
           bytes = new TextEncoder().encode(text),
           rawBytesHash = await hasher.sha256Hex(text)
@@ -98,7 +105,7 @@ export async function seedJ08Materials(
             expected: { revisionId: null, generation: 0 },
             correction: null,
             fields: {
-              sourceKind: 'synthetic_fixture',
+              sourceKind: contractTarget ? 'commercial_contract' : 'synthetic_fixture',
               publisher: 'Local material acceptance fixture',
               sourceLocation: location,
               accessMethod: 'upload',
@@ -180,9 +187,9 @@ export async function seedJ08Materials(
                 evidenceContext,
                 evidenceRevisionId: evidence.id,
                 target: {
-                  type: 'business_service',
-                  entityId: service.service.id,
-                  revisionId: service.revision.id,
+                  type: contractTarget ? 'commercial_contract' : 'business_service',
+                  entityId: contractTarget?.entityId ?? service.service.id,
+                  revisionId: contractTarget?.revisionId ?? service.revision.id,
                 },
                 status: 'exact',
                 reviewedAs: 'general_reference',
@@ -192,6 +199,25 @@ export async function seedJ08Materials(
               tx,
             )
           : null
+        if (contractTarget)
+          await new RecordEnterpriseApplicability(evidenceDeps).execute(
+            context.actor,
+            evidenceContext,
+            {
+              evidenceContext,
+              evidenceRevisionId: evidence.id,
+              target: {
+                type: 'business_service',
+                entityId: service.service.id,
+                revisionId: service.revision.id,
+              },
+              status: 'exact',
+              reviewedAs: 'general_reference',
+              differences: ['SYNTHETIC_ONLY'],
+              reason: 'Same synthetic quote explicitly bound to this customer review service',
+            },
+            tx,
+          )
         return {
           source,
           rights,
@@ -201,13 +227,15 @@ export async function seedJ08Materials(
           reference: app
             ? {
                 ...evidenceContext,
-                dataType: 'synthetic_fixture' as const,
+                dataType: source.sourceKind,
                 revisionId: evidence.id,
                 applicabilityRevisionId: app.id,
               }
             : null,
         }
-      })
+      }
+      return transaction ? work(transaction) : observationUow.run(work)
+    }
     const costEvidence = await captureSynthetic(
       JSON.stringify({
         amount,
@@ -373,28 +401,43 @@ export async function seedJ08Materials(
     second = await seedTypedInputs('20')
   const commercial = options.includeCommercial
     ? await (async () => {
-        const commercialEvidence = await first.captureSynthetic(
-          JSON.stringify({
-            status: 'quote',
-            executedAt: null,
-            paymentEvents: [],
-            period,
-            syntheticDependency: true,
-          }),
-          'USD',
-        )
-        if (!commercialEvidence.reference)
-          throw new Error('합성 견적의 고정 업무 근거가 필요합니다.')
-        const contract = await new EnterpriseInvestments({
-          unitOfWork: new DrizzleEnterpriseUnitOfWork(database.db),
-          hasher,
-          ids,
-          capabilities,
-        }).reviseContract(context, {
-          scope,
-          expectedRevisionId: null,
-          expectedGeneration: 0,
-          fields: j08QuoteFields(period, commercialEvidence.reference),
+        const contractId = randomUUID(),
+          contractRevisionId = randomUUID(),
+          contractIds = [contractId, contractRevisionId]
+        const { commercialEvidence, contract } = await new DrizzleEnterpriseUnitOfWork(
+          database.db,
+        ).writeSnapshot(async (tx) => {
+          const commercialEvidence = await first.captureSynthetic(
+            JSON.stringify({
+              status: 'quote',
+              executedAt: null,
+              paymentEvents: [],
+              period,
+              syntheticDependency: true,
+            }),
+            'USD',
+            true,
+            { entityId: contractId, revisionId: contractRevisionId },
+            tx,
+          )
+          if (!commercialEvidence.reference)
+            throw new Error('합성 견적의 고정 업무 근거가 필요합니다.')
+          const contract = await new EnterpriseInvestments({
+            unitOfWork: new DrizzleEnterpriseUnitOfWork(database.db),
+            hasher,
+            ids: { next: () => contractIds.shift() ?? randomUUID() },
+            capabilities,
+          }).reviseContract(
+            context,
+            {
+              scope,
+              expectedRevisionId: null,
+              expectedGeneration: 0,
+              fields: j08QuoteFields(period, commercialEvidence.reference),
+            },
+            tx,
+          )
+          return { commercialEvidence, contract }
         })
         const observations = new Observations({
           unitOfWork: new DrizzleEnterpriseObservationUnitOfWork(database.db),
@@ -463,6 +506,9 @@ export async function seedJ08Materials(
         }
       })()
     : null
+  const economicInputs = options.includeCommercial
+    ? { first: await seedTypedInputs('10', false), second: await seedTypedInputs('20', false) }
+    : null
   const ref = (
     kind: CustomerReviewMaterialReference['kind'],
     revision: { id: string; payloadHash: string },
@@ -490,6 +536,18 @@ export async function seedJ08Materials(
         label: '합성 측정 자료 · 서버 필드 확인',
         reference: ref('measurement_dataset', first.dataset),
       },
+      ...(economicInputs
+        ? [
+            {
+              label: '합성 기간 비용 10 USD',
+              reference: ref('tca_ledger', economicInputs.first.ledger),
+            },
+            {
+              label: '합성 기간 비용 20 USD 정정',
+              reference: ref('tca_ledger', economicInputs.second.ledger),
+            },
+          ]
+        : []),
       ...(commercial
         ? [
             {
