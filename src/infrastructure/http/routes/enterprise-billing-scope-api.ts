@@ -5,6 +5,8 @@ import {
   type BillingProductionDependencies,
 } from '@/application/enterprise/use-cases/billing-production'
 import { CompareBillingScope } from '@/application/enterprise/use-cases/compare-billing-scope'
+import { MaterializeBillingLedger } from '@/application/enterprise/use-cases/materialize-billing-ledger'
+import { billingLedgerMaterializeInputSchema } from '@/infrastructure/persistence/billing-ledger-materialization-schema'
 import type { BillingProductionTransactionalPorts } from '@/application/enterprise/ports/billing-production-unit-of-work'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { billingMappingFieldsSchema } from '@/infrastructure/persistence/billing-scope-mapping-schema'
@@ -38,6 +40,7 @@ function query<T>(request: Request, schema: z.ZodType<T>) {
 }
 export function createBillingProductionRoutes(deps: BillingProductionApiDependencies) {
   const commands = new BillingProduction(deps),
+    materialize = new MaterializeBillingLedger(deps),
     compare = new CompareBillingScope(deps),
     base = '/api/organizations/:organizationId/enterprise',
     context = async () => ({
@@ -272,6 +275,85 @@ export function createBillingProductionRoutes(deps: BillingProductionApiDependen
     deps,
   )
 
+  const billingLedgerMaterialize = defineMutationRoute(
+    {
+      method: 'POST',
+      route: `${base}/billing-scope-mappings/:mappingId/ledger-materializations`,
+      schema: billingLedgerMaterializeInputSchema,
+      authorizeReplay: async (ctx) => {
+        if (!ctx.transaction) throw new PlatformError('INTEGRITY_VIOLATION')
+        const authorized = await materialize.authorize(
+          ctx,
+          { organizationId: id(ctx.params, 'organizationId'), dataMode: ctx.body.dataMode },
+          ctx.body,
+          ctx.transaction,
+        )
+        if (authorized.mapping.entityId !== id(ctx.params, 'mappingId'))
+          throw new PlatformError('NOT_FOUND')
+      },
+      handle: async (ctx) => ({
+        status: 201,
+        body: await materialize.execute(
+          ctx,
+          id(ctx.params, 'organizationId'),
+          id(ctx.params, 'mappingId'),
+          ctx.body,
+          ctx.transaction,
+        ),
+        headers: { 'cache-control': 'private, no-store' },
+      }),
+    },
+    deps,
+  )
+  const billingLedgerRead = defineRoute(
+    {
+      method: 'GET',
+      route: `${base}/billing-ledger-materializations/:ledgerRevisionId`,
+      requires: ['database', 'auth'],
+      handle: async ({ request, params }) => {
+        const q = query(request, z.strictObject({ dataMode: z.literal('demo') })),
+          c = await context()
+        return privateResult(
+          await materialize.read(
+            c,
+            { organizationId: id(params, 'organizationId'), dataMode: q.dataMode },
+            id(params, 'ledgerRevisionId'),
+          ),
+        )
+      },
+    },
+    deps,
+  )
+  const materializationResponse = defineRoute(
+    {
+      method: 'POST',
+      route: `${base}/billing-scope-mappings/:mappingId/ledger-materializations/response`,
+      requires: ['database', 'auth'],
+      handle: async (ctx) => {
+        const response = await billingLedgerMaterialize(ctx.request, {
+            params: Promise.resolve(ctx.params),
+          }),
+          body: unknown = await response.json()
+        if (response.status < 400) {
+          const shape = z.object({ revision: z.object({ id: uuid }) }).parse(body)
+          await materialize.read(
+            await context(),
+            { organizationId: id(ctx.params, 'organizationId'), dataMode: 'demo' },
+            shape.revision.id,
+          )
+        }
+        return {
+          status: response.status,
+          body,
+          headers: {
+            ...Object.fromEntries(response.headers),
+            'cache-control': 'private, no-store',
+          },
+        }
+      },
+    },
+    deps,
+  )
   function freshResponse(handler: import('../route').RouteHandler, kind: 'admission' | 'mapping') {
     return defineRoute(
       {
@@ -342,5 +424,7 @@ export function createBillingProductionRoutes(deps: BillingProductionApiDependen
     reviseMapping: freshResponse(reviseMapping, 'mapping'),
     readMapping,
     comparison,
+    billingLedgerMaterialize: materializationResponse,
+    billingLedgerRead,
   }
 }

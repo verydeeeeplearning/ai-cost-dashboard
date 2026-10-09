@@ -1,4 +1,5 @@
 import { DrizzleBillingScopeMappingRepository } from './repositories/billing-scope-mapping-repository'
+import { DrizzleBillingLedgerMaterializationRepository } from './repositories/billing-ledger-materialization-repository'
 import { DrizzleCustomerReviewMaterialResolver } from './repositories/customer-review-material-resolver'
 import { DrizzleCustomerReviewMaterialRepository } from './repositories/customer-review-material-repository'
 import { DrizzleCustomerReviewNativeDispatcher } from './repositories/customer-review-native-dispatcher'
@@ -359,10 +360,15 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   const supportCharges = new DrizzleSupportChargeRepository(db)
   const customerReviews = new DrizzleCustomerReviewRepository(db)
   const billingMappings = new DrizzleBillingScopeMappingRepository(db, false, common)
+  const billingLedgerMaterializations = new DrizzleBillingLedgerMaterializationRepository(db)
   const materialResolver = new DrizzleCustomerReviewMaterialResolver(db, common, observations)
   const reviewMaterials = new DrizzleCustomerReviewMaterialRepository(db, false, materialResolver)
   const customerNativeRuns = new DrizzleCustomerReviewNativeDispatcher(db, common, reviewMaterials)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
+    [
+      'billing_ledger_materializations',
+      (scope, id) => billingLedgerMaterializations.getById(scope, id),
+    ],
     ['customer_review_material_revisions', (scope, id) => reviewMaterials.getRevision(scope, id)],
     [
       'customer_review_evaluation_links',

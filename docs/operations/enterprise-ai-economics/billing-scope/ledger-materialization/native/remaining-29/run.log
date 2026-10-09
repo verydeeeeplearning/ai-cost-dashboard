@@ -1,0 +1,41 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |db| test/integration/http/enterprise-tca-ledger-fixed-read.test.ts (4 tests) 12392ms
+   ✓ 고정 TC에서 identity를 모르는 원장 revision의 권한 있는 상세 조회 (4)
+     ✓ 고정 hash로 identity를 찾고 최신 head가 바뀌어도 과거 상세를 그대로 돌려주며 GET은 쓰지 않는다 4898ms
+     ✓ wrong hash·중복 query·조직·mode를 거부하고 source process 회수는 과거 read에 소급하지 않는다 2421ms
+     ✓ 첫 snapshot 뒤 read 권리가 회수되면 fresh revalidation이 상세 응답을 차단한다 2345ms
+     ✓ 지원료 행만 남은 원장도 간접 원천의 현재 read 회수 뒤 신규·기존 상세 조회를 차단한다 2727ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts (12 tests) 9355ms
+   ✓ TCA 비용 원장의 고정 저장과 원자 head (12)
+     ✓ 실제 서비스의 exact 개정만 경계로 채택한다 3029ms
+     ✓ 프로젝트 업무 FK와 비용행 연결을 실제 typed 행으로 보존한다 509ms
+     ✓ 저장소를 우회한 raw 분해도 원금 보존과 membership 누락을 검사한다 690ms
+     ✓ 미확인 분해는 저장 뒤에도 역산 없이 부분합·합성 의존을 보존한다 618ms
+     ✓ 저장된 payload의 hash·엄격 형식 손상을 읽기에서 거부한다 590ms
+     ✓ 모든 TCA 고정 개정·연결·identity의 TRUNCATE를 차단한다 487ms
+     ✓ 엄격한 Money·부분합·합성·행 순서를 보존하고 다른 조직·mode 읽기를 숨긴다 592ms
+     ✓ head CAS 충돌은 새 개정과 membership을 하나도 저장하지 않는다 636ms
+     ✓ 원문·economicEvent 중복과 분해 보존 실패는 transaction 전체를 되돌린다 722ms
+     ✓ 가짜 hash·존재하지 않는 exact 행·다른 조직 FK를 채택하지 않는다 477ms
+     ✓ 과거 개정과 head generation을 SQL로 임의 수정하지 못한다 546ms
+     ✓ 읽기 저장소는 쓰기를 거부하고 존재하지 않는 고정 환율 UUID를 확정하지 않는다 459ms
+ ✓ |db| test/integration/db/tca-evaluation-repository.test.ts (5 tests) 5876ms
+   ✓ TC 입력7·결과3의 고정 DB 실행 (5)
+     ✓ 보관 아티팩트의 기존 SQL 문서·해시·지문은 복원하고 신규 저장은 거부한다 3314ms
+     ✓ 기존 artifact 미기록 결과의 원래 입력해시·지문을 복원하고 새 저장에는 요구한다 682ms
+     ✓ 고정 run을 저장하고 readonly 메서드만 제공하며 조직·모드로 격리한다 662ms
+     ✓ 결과를 자체 일관된 해시로 위조해도 고정 원장 재현 대사에서 거부한다 602ms
+     ✓ 오류는 실행과 업무를 함께 되돌리고 저장 후 UPDATE·DELETE·TRUNCATE를 거부한다 614ms
+ ✓ |db| test/integration/http/billing-production.test.ts (8 tests) 4699ms
+   ✓ 실제 청구 admission·매핑·제한 비용 비교 HTTP (8)
+     ✓ 매핑은 실제 고정 원장/서비스/정의/비용행/hash를 저장하고 확정 청구를 비교한다 408ms
+     ✓ 재방문 고정 mapping과 fingerprint 일치를 확인하고 오래된 fingerprint를 거부한다 545ms
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  10:16:34
+   Duration  39.25s (tests 83%, import 9%, transform 8%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/billing-ledger-remaining-22c92528-dbf0-4113-b636-5d0173cc0183/results.json

@@ -1,0 +1,511 @@
+{
+  "utc": "2026-10-09T01:19:39.923Z",
+  "parentHead": "750723de96a35e3c16e81c7d06ee9da2ca3448ed",
+  "uniqueFinalTests": 64,
+  "uniqueFinalFiles": 8,
+  "finalReceiptLabels": ["verified-35", "remaining-29"],
+  "database": "formal migrations 0000..0047; memory PGlite; demo/synthetic sources and fixture authentication",
+  "quality": {
+    "exits": {
+      "format": 0,
+      "type": 0,
+      "db": 0,
+      "lint": 0,
+      "arch": 0
+    },
+    "changedTs": [
+      "src/application/enterprise/ports/billing-production-unit-of-work.ts",
+      "src/infrastructure/db/backup.ts",
+      "src/infrastructure/db/billing-production-unit-of-work.ts",
+      "src/infrastructure/db/repositories/billing-scope-mapping-repository.ts",
+      "src/infrastructure/db/repositories/billing-scope-reader.ts",
+      "src/infrastructure/db/repositories/tca-ledger-repository.ts",
+      "src/infrastructure/db/schema/index.ts",
+      "src/infrastructure/http/routes/enterprise-billing-scope-api.ts",
+      "test/integration/db/enterprise/billing-production-boundaries.test.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/billing-ledger-materializations/[ledgerRevisionId]/route.ts",
+      "src/app/api/organizations/[organizationId]/enterprise/billing-scope-mappings/[mappingId]/ledger-materializations/route.ts",
+      "src/application/enterprise/ports/billing-ledger-materialization-repository.ts",
+      "src/application/enterprise/use-cases/materialize-billing-ledger.ts",
+      "src/domain/enterprise/billing-ledger-materialization.ts",
+      "src/infrastructure/db/repositories/billing-admission-reader.ts",
+      "src/infrastructure/db/repositories/billing-ledger-materialization-repository.ts",
+      "src/infrastructure/db/schema/billing-ledger-materializations.ts",
+      "src/infrastructure/persistence/billing-ledger-materialization-schema.ts",
+      "test/integration/http/billing-ledger-materialization.test.ts"
+    ],
+    "endedUtc": "2026-10-09T01:18:23.5246830Z",
+    "startedUtc": "2026-10-09T01:18:00.0778722Z"
+  },
+  "static": {
+    "command": "pnpm check:static",
+    "exit": 0,
+    "source": ".data/billing-ledger-quality-final-adec6323-d109-435e-b2e5-6b456000472f/static.log"
+  },
+  "tests": [
+    {
+      "label": "endpoint-red",
+      "classification": "product RED: absent handler before implementation",
+      "source": ".data/billing-ledger-endpoint-red-543bbfe4-434f-43d8-a4b7-4873a1c995c3",
+      "startTime": 1791505809250,
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "files": [
+        {
+          "path": "test/integration/http/billing-ledger-materialization.test.ts",
+          "tests": 1,
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "label": "fixture-red",
+      "classification": "fixture name typo, not a product failure",
+      "source": ".data/billing-ledger-red-020263d3-4924-4187-aa72-0090ca3d8b0e",
+      "startTime": 1791505623475,
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "files": [
+        {
+          "path": "test/integration/http/billing-ledger-materialization.test.ts",
+          "tests": 1,
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "label": "sql-fk-red",
+      "classification": "product RED: target FK referenced a non-unique 3-column key",
+      "source": ".data/billing-ledger-first-green-cd383e91-511d-41d0-ade8-bebe3bfbf043",
+      "startTime": 1791506500374,
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "files": [
+        {
+          "path": "test/integration/http/billing-ledger-materialization.test.ts",
+          "tests": 1,
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "label": "mapping-guard-red",
+      "classification": "product RED: no-op mapping identity UPDATE rejected its consecutive-head trigger",
+      "source": ".data/billing-ledger-oracles-47db45c7-8c94-4da5-aad8-cc2a9174358c",
+      "startTime": 1791507345263,
+      "total": 8,
+      "passed": 1,
+      "failed": 7,
+      "files": [
+        {
+          "path": "test/integration/http/billing-ledger-materialization.test.ts",
+          "tests": 8,
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "label": "table-count-red",
+      "classification": "obsolete test expected 161 tables; new schema has 162",
+      "source": ".data/billing-ledger-related-dcf0ca38-ec6b-4c62-ab5f-edc3c6879edc",
+      "startTime": 1791507746484,
+      "total": 49,
+      "passed": 48,
+      "failed": 1,
+      "files": [
+        {
+          "path": "test/integration/db/tca-evaluation-repository.test.ts",
+          "tests": 5,
+          "status": "passed"
+        },
+        {
+          "path": "test/integration/db/tca-ledger-repository.test.ts",
+          "tests": 12,
+          "status": "passed"
+        },
+        {
+          "path": "test/integration/http/billing-production.test.ts",
+          "tests": 8,
+          "status": "passed"
+        },
+        {
+          "path": "test/integration/http/enterprise-tca-ledger-fixed-read.test.ts",
+          "tests": 4,
+          "status": "passed"
+        },
+        {
+          "path": "test/integration/db/enterprise/billing-production-boundaries.test.ts",
+          "tests": 7,
+          "status": "failed"
+        },
+        {
+          "path": "test/integration/enterprise/lineage-fixed-records.test.ts",
+          "tests": 13,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "own-final",
+      "classification": "10 owning tests PASS",
+      "source": ".data/billing-ledger-delivery-6ad328f9-f2e4-4a83-a025-b6407a531198",
+      "startTime": 1791508388882,
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "files": [
+        {
+          "path": "test/integration/http/billing-ledger-materialization.test.ts",
+          "tests": 10,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "verified-35",
+      "classification": "4 actual files/35 PASS; four absent path filters were corrected in remaining-29",
+      "source": ".data/billing-ledger-verified-e4214d3a-59a0-49f7-8556-efe5aeb4f4ee",
+      "startTime": 1791508449564,
+      "total": 35,
+      "passed": 35,
+      "failed": 0,
+      "files": [
+        {
+          "path": "test/integration/http/billing-ledger-materialization.test.ts",
+          "tests": 10,
+          "status": "passed"
+        },
+        {
+          "path": "test/integration/db/enterprise/billing-production-boundaries.test.ts",
+          "tests": 7,
+          "status": "passed"
+        },
+        {
+          "path": "test/integration/enterprise/lineage-fixed-records.test.ts",
+          "tests": 13,
+          "status": "passed"
+        },
+        {
+          "path": "test/unit/support/enterprise-test-storage.test.ts",
+          "tests": 5,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "remaining-29",
+      "classification": "4 actual files/29 PASS; distinct from verified-35",
+      "source": ".data/billing-ledger-remaining-22c92528-dbf0-4113-b636-5d0173cc0183",
+      "startTime": 1791508594649,
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "files": [
+        {
+          "path": "test/integration/db/tca-evaluation-repository.test.ts",
+          "tests": 5,
+          "status": "passed"
+        },
+        {
+          "path": "test/integration/db/tca-ledger-repository.test.ts",
+          "tests": 12,
+          "status": "passed"
+        },
+        {
+          "path": "test/integration/http/billing-production.test.ts",
+          "tests": 8,
+          "status": "passed"
+        },
+        {
+          "path": "test/integration/http/enterprise-tca-ledger-fixed-read.test.ts",
+          "tests": 4,
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "native/endpoint-red/results.json",
+      "source": ".data/billing-ledger-endpoint-red-543bbfe4-434f-43d8-a4b7-4873a1c995c3/results.json",
+      "bytes": 1623,
+      "sha256": "22c0d18de82351a3976f21fb114d9286c0d68a2eb51c5537c54477c82b9c42e5"
+    },
+    {
+      "path": "native/endpoint-red/run.log",
+      "source": ".data/billing-ledger-endpoint-red-543bbfe4-434f-43d8-a4b7-4873a1c995c3/run.log",
+      "bytes": 1259,
+      "sha256": "2211c584178c750fed91fbead7fa7bacbf8e5e67754a6ec876b1f518cf1d6711"
+    },
+    {
+      "path": "native/fixture-red/results.json",
+      "source": ".data/billing-ledger-red-020263d3-4924-4187-aa72-0090ca3d8b0e/results.json",
+      "bytes": 2915,
+      "sha256": "4122d0b87b73eacff74a99a6d095369b16435e8097fc5bab774c03cf3504bed3"
+    },
+    {
+      "path": "native/fixture-red/run.log",
+      "source": ".data/billing-ledger-red-020263d3-4924-4187-aa72-0090ca3d8b0e/run.log",
+      "bytes": 1655,
+      "sha256": "5a56a58056c918fdd5756be76c1fcdca8707b1eebbc50f30470a97fd7d085859"
+    },
+    {
+      "path": "native/sql-fk-red/results.json",
+      "source": ".data/billing-ledger-first-green-cd383e91-511d-41d0-ade8-bebe3bfbf043/results.json",
+      "bytes": 1162,
+      "sha256": "8f65b5609127a4ad0db45b5922fb30d62ed1adbaa27ca8aaf1f1ec5f339a7842"
+    },
+    {
+      "path": "native/sql-fk-red/run.log",
+      "source": ".data/billing-ledger-first-green-cd383e91-511d-41d0-ade8-bebe3bfbf043/run.log",
+      "bytes": 3744,
+      "sha256": "6f89b494a8074e357bdca18be6cc675cdaa644e428bccfbba26fbd69f7b9af64"
+    },
+    {
+      "path": "native/mapping-guard-red/results.json",
+      "source": ".data/billing-ledger-oracles-47db45c7-8c94-4da5-aad8-cc2a9174358c/results.json",
+      "bytes": 9619,
+      "sha256": "dab8324e48a29be35d49ab1cc014af054c46f5d0be2a3153b114e7abcea18f51"
+    },
+    {
+      "path": "native/mapping-guard-red/run.log",
+      "source": ".data/billing-ledger-oracles-47db45c7-8c94-4da5-aad8-cc2a9174358c/run.log",
+      "bytes": 9813,
+      "sha256": "0325e15e65054200e9905ddf17536e6cf18de690e3a511246fbdc03e191d56d9"
+    },
+    {
+      "path": "native/table-count-red/results.json",
+      "source": ".data/billing-ledger-related-dcf0ca38-ec6b-4c62-ab5f-edc3c6879edc/results.json",
+      "bytes": 25530,
+      "sha256": "b0c7dec1dcd72ead478c54fecea1864d3df732fd23deb8d63f02cd879b4fc1a0"
+    },
+    {
+      "path": "native/table-count-red/run.log",
+      "source": ".data/billing-ledger-related-dcf0ca38-ec6b-4c62-ab5f-edc3c6879edc/run.log",
+      "bytes": 7915,
+      "sha256": "3210b7e48ecd3d81ae8f2b4e6b739372cfdbfb9131e07a905ea9cb98e7a97998"
+    },
+    {
+      "path": "native/own-final/results.json",
+      "source": ".data/billing-ledger-delivery-6ad328f9-f2e4-4a83-a025-b6407a531198/results.json",
+      "bytes": 5347,
+      "sha256": "5c84cc3f560c00baf92e37446a4e03c0000a493302b16c2e25d177fba5486010"
+    },
+    {
+      "path": "native/own-final/run.log",
+      "source": ".data/billing-ledger-delivery-6ad328f9-f2e4-4a83-a025-b6407a531198/run.log",
+      "bytes": 2177,
+      "sha256": "c71620da95b30398c716c911812509555468ee62bc4d2649610b6e8b1c6a95ac"
+    },
+    {
+      "path": "native/verified-35/results.json",
+      "source": ".data/billing-ledger-verified-e4214d3a-59a0-49f7-8556-efe5aeb4f4ee/results.json",
+      "bytes": 17892,
+      "sha256": "a1342b5de48e65c9cdc8775c1083587b7bbaacda23b61ab60901914851b4ce21"
+    },
+    {
+      "path": "native/verified-35/run.log",
+      "source": ".data/billing-ledger-verified-e4214d3a-59a0-49f7-8556-efe5aeb4f4ee/run.log",
+      "bytes": 5562,
+      "sha256": "2d00e6cec7030ec7b93ab6fffd664b021d1dd57d1de61570900df6c1c563d41d"
+    },
+    {
+      "path": "native/remaining-29/results.json",
+      "source": ".data/billing-ledger-remaining-22c92528-dbf0-4113-b636-5d0173cc0183/results.json",
+      "bytes": 14350,
+      "sha256": "49e390039b06c444348bd6f21a81ce856c084aa53e8188ab606f86a5ad511a5b"
+    },
+    {
+      "path": "native/remaining-29/run.log",
+      "source": ".data/billing-ledger-remaining-22c92528-dbf0-4113-b636-5d0173cc0183/run.log",
+      "bytes": 3577,
+      "sha256": "189e924e63eaa404c2211dff2f93435d04fb94571b1395254c592f74ea1258fe"
+    },
+    {
+      "path": "native/quality/architecture.log",
+      "source": ".data/billing-ledger-final-quality-86911e07-9f7b-4b5f-9855-5f9b4c715dd9/architecture.log",
+      "bytes": 243,
+      "sha256": "d9331a658512360210e038c1b3bc562f62247fccd35b45c7c565fde6aed4f0df"
+    },
+    {
+      "path": "native/quality/database.log",
+      "source": ".data/billing-ledger-final-quality-86911e07-9f7b-4b5f-9855-5f9b4c715dd9/database.log",
+      "bytes": 9530,
+      "sha256": "f3d60a6ecc396d7f209f3b936e03c50ddc69721f032159d6218f03db6b20c9b8"
+    },
+    {
+      "path": "native/quality/format-write.log",
+      "source": ".data/billing-ledger-final-quality-86911e07-9f7b-4b5f-9855-5f9b4c715dd9/format-write.log",
+      "bytes": 1627,
+      "sha256": "3d80b314bb369b3e122731f13604c439eacd25d1ca4370aad9f2ac7ca29fcd91"
+    },
+    {
+      "path": "native/quality/quality.json",
+      "source": ".data/billing-ledger-final-quality-86911e07-9f7b-4b5f-9855-5f9b4c715dd9/quality.json",
+      "bytes": 1669,
+      "sha256": "27e72e80d27704c37d27658a8f3d06773d714e2c6eeeb7443e343547a5954945"
+    },
+    {
+      "path": "native/quality/typecheck.log",
+      "source": ".data/billing-ledger-final-quality-86911e07-9f7b-4b5f-9855-5f9b4c715dd9/typecheck.log",
+      "bytes": 127,
+      "sha256": "fdff423b93f3b202faf6f1f5c881df6f476d4768d15a00b1b8100be9bdbbcfac"
+    },
+    {
+      "path": "native/quality/static.log",
+      "source": ".data/billing-ledger-quality-final-adec6323-d109-435e-b2e5-6b456000472f/static.log",
+      "bytes": 2596,
+      "sha256": "e5cf9b0c534fbd4f25b100a4c64ca2bd5c3b28b95a4648efb7441c5aaa016fb4"
+    },
+    {
+      "path": "native/quality/whole-lint.log",
+      "source": ".data/billing-ledger-whole-style-aac7a0c6-fa25-4747-9f2a-30e6c52a758c/lint.log",
+      "bytes": 35718,
+      "sha256": "3d1b7745f0b23239a846545eb906f5cbb4bf31c0556e7cd9994fa901113c0a8b"
+    },
+    {
+      "path": "native/quality/whole-format.log",
+      "source": ".data/billing-ledger-whole-style-aac7a0c6-fa25-4747-9f2a-30e6c52a758c/format.log",
+      "bytes": 204,
+      "sha256": "0cfff98985f16a49a98915b662f01b84ee492da519ba33cefaf7509d926158f9"
+    },
+    {
+      "path": "native/quality/whole-quality.json",
+      "source": ".data/billing-ledger-whole-style-aac7a0c6-fa25-4747-9f2a-30e6c52a758c/quality.json",
+      "bytes": 220,
+      "sha256": "b88ecd3566f916959d705648541a81bb9ce46d7c268d1c882261ff1b5d6d3885"
+    }
+  ],
+  "source": [
+    {
+      "path": "drizzle/0047_billing_ledger_materializations.sql",
+      "workingTreeBytes": 5485,
+      "workingTreeSha256": "a72d1f0ad07e721a0781be2367e6be7a9c82eff2d66d69d2533ec419bfacaddd"
+    },
+    {
+      "path": "drizzle/meta/0047_snapshot.json",
+      "workingTreeBytes": 930471,
+      "workingTreeSha256": "54edd63fd1d5d535ad2fd34e1038d977dd5a6df8f0dbc40fa47e70f5860dfa8e"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "workingTreeBytes": 7315,
+      "workingTreeSha256": "f72e8e43191a3341f09ce79b60123ec8207c7fd9ca2130ae3161bc3cbae00a11"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/billing-ledger-materializations/[ledgerRevisionId]/route.ts",
+      "workingTreeBytes": 208,
+      "workingTreeSha256": "de96bf4590e719d51eb96c8174ef4fa09f55202f9950f4c1b263963475e852be"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/billing-scope-mappings/[mappingId]/ledger-materializations/route.ts",
+      "workingTreeBytes": 216,
+      "workingTreeSha256": "4e78e8c7c5056a4624e020ee06833829cef85f801fd5c0382cd7afca75af4d4c"
+    },
+    {
+      "path": "src/application/enterprise/ports/billing-ledger-materialization-repository.ts",
+      "workingTreeBytes": 656,
+      "workingTreeSha256": "1730b0e9be5fa0691685efb29c80ac2ed3b00446cf213ae0e814eeb03fd89805"
+    },
+    {
+      "path": "src/application/enterprise/ports/billing-production-unit-of-work.ts",
+      "workingTreeBytes": 1468,
+      "workingTreeSha256": "7dd4175377af38963902bd6a4976cf7306bb487c18599cac37977eb05c1128b3"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/materialize-billing-ledger.ts",
+      "workingTreeBytes": 14827,
+      "workingTreeSha256": "4e683553a015fe67325924b82ce1d44403d1d3ddaa5a6feb058fe6efcf440b10"
+    },
+    {
+      "path": "src/domain/enterprise/billing-ledger-materialization.ts",
+      "workingTreeBytes": 4554,
+      "workingTreeSha256": "c6045c6eb87de645c396c5f609bfc40f7a4e83d1ce6a3ae054f103717693cd56"
+    },
+    {
+      "path": "src/infrastructure/db/backup.ts",
+      "workingTreeBytes": 26700,
+      "workingTreeSha256": "a0fad97b8b2e33687171b1700491652b042f2be5354de0438860d50a730c8867"
+    },
+    {
+      "path": "src/infrastructure/db/billing-production-unit-of-work.ts",
+      "workingTreeBytes": 4284,
+      "workingTreeSha256": "a37212e5a855d5a1ce4ac0bb65e6fa8cb9315573e2d608b9c4da37c6d24510ae"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-admission-reader.ts",
+      "workingTreeBytes": 6189,
+      "workingTreeSha256": "20ee67525909389af493191c6171c09a2070470f83474e52a89f229af989a498"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-ledger-materialization-repository.ts",
+      "workingTreeBytes": 16414,
+      "workingTreeSha256": "822549fcfa44b85112ebaea584a459f8228997adf8be3a875773779f736493b3"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-scope-mapping-repository.ts",
+      "workingTreeBytes": 12108,
+      "workingTreeSha256": "e22bc956d1c5fd85e6b02ff933a674a4a03c63c5ad4b95e985bf4a1c0d55a235"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-scope-reader.ts",
+      "workingTreeBytes": 6171,
+      "workingTreeSha256": "d948b4a779079133132a401f14f661f3270a856ebebfb8201385f890dd3ef67f"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-ledger-repository.ts",
+      "workingTreeBytes": 2091,
+      "workingTreeSha256": "60cecc9d1b428d6a2d8ff2675b074fb1587c4edbce36c54118bc14e6e3412dda"
+    },
+    {
+      "path": "src/infrastructure/db/schema/billing-ledger-materializations.ts",
+      "workingTreeBytes": 2813,
+      "workingTreeSha256": "7c0fb3a8e5c997164cd002ec028795021d94ecd9947ec19ac990b7dbd5081d12"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "workingTreeBytes": 5674,
+      "workingTreeSha256": "4dcfcb501c03ae0df51ecc74a967e35eb0e5864798161fee7519107f98d07485"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-billing-scope-api.ts",
+      "workingTreeBytes": 15494,
+      "workingTreeSha256": "b5045fb23d9bca746bc706ec4020bdf50192879a552d4c8d40f724b58d935535"
+    },
+    {
+      "path": "src/infrastructure/persistence/billing-ledger-materialization-schema.ts",
+      "workingTreeBytes": 3908,
+      "workingTreeSha256": "bf3a7f3089d8bea01799f02d06e22f9882e21f3ce9cd4933b9a1a261c21be301"
+    },
+    {
+      "path": "test/integration/db/enterprise/billing-production-boundaries.test.ts",
+      "workingTreeBytes": 13981,
+      "workingTreeSha256": "4a50fe8a090ef475430f73052d1428a344804f7c645703b3ef24c9c96cd68a2d"
+    },
+    {
+      "path": "test/integration/http/billing-ledger-materialization.test.ts",
+      "workingTreeBytes": 19218,
+      "workingTreeSha256": "7432fe2c933adf4b8a64c69eca12c0cf268986a4f806bbfa09b9639517344d14"
+    }
+  ],
+  "limitations": [
+    "browser/compiled Next TCP/live independent PostgreSQL sessions unrun",
+    "whole J07/outcome/value/counterfactual/report/ROI and whole 55/180 remain separate",
+    "aggregate 4GiB preflight is not an OS quota or independent-process global reservation",
+    "no new physical DB, build, coverage, deletion, junction change, production or customer integration"
+  ],
+  "wholeStyle": {
+    "exits": {
+      "format": 0,
+      "lint": 0
+    },
+    "commands": ["pnpm lint", "pnpm format:check"],
+    "endedUtc": "2026-10-09T01:23:43.2260068Z",
+    "startedUtc": "2026-10-09T01:22:31.4948747Z",
+    "existingWarnings": 282,
+    "errors": 0
+  }
+}

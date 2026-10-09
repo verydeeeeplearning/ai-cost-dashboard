@@ -1,0 +1,95 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |db| test/integration/http/enterprise-tca-ledger-fixed-read.test.ts (4 tests) 12341ms
+   ✓ 고정 TC에서 identity를 모르는 원장 revision의 권한 있는 상세 조회 (4)
+     ✓ 고정 hash로 identity를 찾고 최신 head가 바뀌어도 과거 상세를 그대로 돌려주며 GET은 쓰지 않는다 4977ms
+     ✓ wrong hash·중복 query·조직·mode를 거부하고 source process 회수는 과거 read에 소급하지 않는다 2399ms
+     ✓ 첫 snapshot 뒤 read 권리가 회수되면 fresh revalidation이 상세 응답을 차단한다 2277ms
+     ✓ 지원료 행만 남은 원장도 간접 원천의 현재 read 회수 뒤 신규·기존 상세 조회를 차단한다 2686ms
+stderr | test/integration/db/enterprise/billing-production-boundaries.test.ts > 정식0045 청구 매핑 저장 경계 > 암호화 backup은 실제 strict reader로 admission/매핑/기존 원장을 복원한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ❯ |db| test/integration/db/enterprise/billing-production-boundaries.test.ts (7 tests | 1 failed) 11217ms
+   ❯ 정식0045 청구 매핑 저장 경계 (7)
+     ✓ 같은 번들 bytes/hash의 기존 legacy import도 서버 admission 없이 demo로 채택하지 않는다 3045ms
+     ✓ partial 하루 자료와 tax/credit 중복 위험은 금액0/wholeTCA로 대체하지 않는다 1456ms
+     ✓ 미확인 고정 비용행은 계획 금액null/PLAN_COST_UNKNOWN을 유지한다 984ms
+     ✓ 현재 source read/process 회수 후 신규 비교/저장은 차단하고 과거 strict 개정은 보존한다 897ms
+     ✓ 청구 교체·current condition 신호·등록 감사가 모두 같은 transaction에서 rollback/commit한다 986ms
+     × 암호화 backup은 실제 strict reader로 admission/매핑/기존 원장을 복원한다 3100ms
+     ✓ 자기일치 미등록 필드 payload는 실제SQL INSERT에서 거부한다 748ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts (12 tests) 9173ms
+   ✓ TCA 비용 원장의 고정 저장과 원자 head (12)
+     ✓ 실제 서비스의 exact 개정만 경계로 채택한다 2949ms
+     ✓ 프로젝트 업무 FK와 비용행 연결을 실제 typed 행으로 보존한다 507ms
+     ✓ 저장소를 우회한 raw 분해도 원금 보존과 membership 누락을 검사한다 663ms
+     ✓ 미확인 분해는 저장 뒤에도 역산 없이 부분합·합성 의존을 보존한다 600ms
+     ✓ 저장된 payload의 hash·엄격 형식 손상을 읽기에서 거부한다 565ms
+     ✓ 모든 TCA 고정 개정·연결·identity의 TRUNCATE를 차단한다 472ms
+     ✓ 엄격한 Money·부분합·합성·행 순서를 보존하고 다른 조직·mode 읽기를 숨긴다 586ms
+     ✓ head CAS 충돌은 새 개정과 membership을 하나도 저장하지 않는다 634ms
+     ✓ 원문·economicEvent 중복과 분해 보존 실패는 transaction 전체를 되돌린다 694ms
+     ✓ 가짜 hash·존재하지 않는 exact 행·다른 조직 FK를 채택하지 않는다 482ms
+     ✓ 과거 개정과 head generation을 SQL로 임의 수정하지 못한다 570ms
+     ✓ 읽기 저장소는 쓰기를 거부하고 존재하지 않는 고정 환율 UUID를 확정하지 않는다 448ms
+ ✓ |db| test/integration/db/tca-evaluation-repository.test.ts (5 tests) 5891ms
+   ✓ TC 입력7·결과3의 고정 DB 실행 (5)
+     ✓ 보관 아티팩트의 기존 SQL 문서·해시·지문은 복원하고 신규 저장은 거부한다 3165ms
+     ✓ 기존 artifact 미기록 결과의 원래 입력해시·지문을 복원하고 새 저장에는 요구한다 692ms
+     ✓ 고정 run을 저장하고 readonly 메서드만 제공하며 조직·모드로 격리한다 680ms
+     ✓ 결과를 자체 일관된 해시로 위조해도 고정 원장 재현 대사에서 거부한다 669ms
+     ✓ 오류는 실행과 업무를 함께 되돌리고 저장 후 UPDATE·DELETE·TRUNCATE를 거부한다 682ms
+ ✓ |db| test/integration/http/billing-production.test.ts (8 tests) 4824ms
+   ✓ 실제 청구 admission·매핑·제한 비용 비교 HTTP (8)
+     ✓ 매핑은 실제 고정 원장/서비스/정의/비용행/hash를 저장하고 확정 청구를 비교한다 448ms
+     ✓ 재방문 고정 mapping과 fingerprint 일치를 확인하고 오래된 fingerprint를 거부한다 526ms
+ ✓ |node| test/integration/enterprise/lineage-fixed-records.test.ts (13 tests) 33799ms
+   ✓ E02와 실제 원장·TC Result3 고정 기록의 교차검증 (13)
+     ✓ STRICT: 고정 근거가 연결된 원장과 TC Result3를 실제 저장하고 source 정정 후에도 복원한다 5268ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 withdraw 이후 다른 inputHash의 신규 실행 저장을 거부한다 2494ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 read 이후 다른 inputHash의 신규 실행 저장을 거부한다 2445ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 process 이후 다른 inputHash의 신규 실행 저장을 거부한다 2436ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 expired 이후 다른 inputHash의 신규 실행 저장을 거부한다 2407ms
+     ✓ STRICT: 처리 권리 head 교체는 과거 capture rights를 보존하고 오래된 새 실행만 거부한다 2523ms
+     ✓ STRICT: 해시를 자체 일관되게 다시 만든 원문 지문 위조도 저장된 서버 binding 대사에서 거부한다 2392ms
+     ✓ CONTROL: 근거 미연결 원장·실제 500만 원 TC 기록과 별도 binding은 양쪽 head 변경 뒤 불변이다 2281ms
+     ✓ CONTROL: 철회는 별도 고정 기록을 바꾸지 않고 원문과 신규 수집을 차단한다 2289ms
+     ✓ CONTROL: 현재 read 권리 회수는 과거 binding의 allowed를 재작성하지 않고 원문을 거부한다 2266ms
+     ✓ CONTROL: process 회수는 허용된 원문 읽기와 새 처리 거부를 구분하고 캡처 쓰기를 원자적으로 되돌린다 2337ms
+     ✓ CONTROL: 권리 유효기간 종료 이후에도 별도 저장 원장·TC·binding은 불변이다 2255ms
+     ✓ PUBLIC: 내부 source 정정·권리 변경은 실제 고정 공개154행의 선택64·제외90 및 hash를 바꾸지 않는다 2400ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/billing-production-boundaries.test.ts > 정식0045 청구 매핑 저장 경계 > 암호화 backup은 실제 strict reader로 admission/매핑/기존 원장을 복원한다
+AssertionError: expected [ { schema: 'public', …(3) }, …(161) ] to have a length of 161 but got 162
+
+- Expected
++ Received
+
+- 161
++ 162
+
+ ❯ test/integration/db/enterprise/billing-production-boundaries.test.ts:265:74
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 48 passed (49)
+   Start at  10:02:26
+   Duration  86.51s (tests 90%, import 6%, transform 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/billing-ledger-related-dcf0ca38-ec6b-4c62-ab5f-edc3c6879edc/results.json
+    263|     expect(await restoreBackup(archive, passphrase)).toEqual(payload.s…
+    264|     expect(spy).toHaveBeenCalled()
+    265|     expect(payload.snapshot.tables.filter((t) => t.schema === 'public'…
+       |                                                                          ^
+    266|     expect(
+    267|       payload.snapshot.tables.find((t) => t.name === 'enterprise_billi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

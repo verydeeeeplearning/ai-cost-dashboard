@@ -1,0 +1,165 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./test/support/enterprise-test-storage" without a file extension (vitest.config.mts:5:51). Add the file extension
+  - ESM syntax in a file loaded as CommonJS (test/support/enterprise-test-storage.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/billing-ledger-materialization.test.ts (8 tests | 7 failed) 10607ms
+   ❯ 확정 청구에서 고정 native TC 원장을 생성한다 (8)
+     × 30USD 원천을 저장하고 Input7/Result3 고정 실행과 서버 CSV에 연결한다 3648ms
+     × 같은 명령 재시도는 원장과 감사1건을 유지하고 같은 key의 본문 변경을 거부한다 1036ms
+     × 청구 head 교체 뒤 과거 원장을 복원하며 오래된 fingerprint로 신규 저장하지 않는다 1014ms
+     ✓ 최초 생성 감사 실패는 identity·행·proof·감사를 같은 tx에서 rollback한다 974ms
+     × 처리 권리 회수 뒤 신규 저장·멱등 replay는 차단하고 과거 고정 조회는 유지한다 979ms
+     × 원천·proof 해시를 함께 맞춘 금액 위조도 native 원문 대사에서 거부한다 985ms
+     × 정정은 별도 고정 개정을 저장하고 이전 개정 및 계획을 보존한다 979ms
+     × 암호화 backup의 전체162table 복원에서 새 proof strict reader도 실행한다 991ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다 > 30USD 원천을 저장하고 Input7/Result3 고정 실행과 서버 CSV에 연결한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"d7397beb-6ffe-46aa-9854-7b4461c71014"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ saved test/integration/http/billing-ledger-materialization.test.ts:55:50
+     53|   async function saved(p:Awaited<ReturnType<typeof prepare>>) {
+     54|     const response=await p.post(),body=await response.json()
+     55|     expect(response.status,JSON.stringify(body)).toBe(201)
+       |                                                  ^
+     56|     return body
+     57|   }
+ ❯ test/integration/http/billing-ledger-materialization.test.ts:65:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |db| test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다 > 같은 명령 재시도는 원장과 감사1건을 유지하고 같은 key의 본문 변경을 거부한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"534f82a7-6a81-4c58-af77-33e17c5204cb"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/billing-ledger-materialization.test.ts:91:47
+     89|   it('같은 명령 재시도는 원장과 감사1건을 유지하고 같은 key의 본문 변경을 거부한다',async()=>{
+     90|     const p=await prepare(),key=randomUUID(),first=await p.post(p.inpu…
+     91|     expect(first.status,JSON.stringify(view)).toBe(201)
+       |                                               ^
+     92|     const replay=await p.post(p.input,key)
+     93|     expect(replay.status).toBe(201);expect(await replay.json()).toEqua…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |db| test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다 > 청구 head 교체 뒤 과거 원장을 복원하며 오래된 fingerprint로 신규 저장하지 않는다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"879a2660-a96a-43a2-b7f7-e8826f2bdeb6"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ saved test/integration/http/billing-ledger-materialization.test.ts:55:50
+     53|   async function saved(p:Awaited<ReturnType<typeof prepare>>) {
+     54|     const response=await p.post(),body=await response.json()
+     55|     expect(response.status,JSON.stringify(body)).toBe(201)
+       |                                                  ^
+     56|     return body
+     57|   }
+ ❯ test/integration/http/billing-ledger-materialization.test.ts:98:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |db| test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다 > 처리 권리 회수 뒤 신규 저장·멱등 replay는 차단하고 과거 고정 조회는 유지한다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/billing-ledger-materialization.test.ts:114:29
+    112|   it('처리 권리 회수 뒤 신규 저장·멱등 replay는 차단하고 과거 고정 조회는 유지한다',async()=>{
+    113|     const p=await prepare(),key=randomUUID(),response=await p.post(p.i…
+    114|     expect(response.status).toBe(201);await revoke(p,'allowed','denied…
+       |                             ^
+    115|     const before=await state()
+    116|     expect((await p.post(p.input,key)).status).toBe(403)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |db| test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다 > 원천·proof 해시를 함께 맞춘 금액 위조도 native 원문 대사에서 거부한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"1d12778c-c711-464b-8707-c33bb92794d4"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ saved test/integration/http/billing-ledger-materialization.test.ts:55:50
+     53|   async function saved(p:Awaited<ReturnType<typeof prepare>>) {
+     54|     const response=await p.post(),body=await response.json()
+     55|     expect(response.status,JSON.stringify(body)).toBe(201)
+       |                                                  ^
+     56|     return body
+     57|   }
+ ❯ test/integration/http/billing-ledger-materialization.test.ts:125:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |db| test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다 > 정정은 별도 고정 개정을 저장하고 이전 개정 및 계획을 보존한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"d7190195-8d2e-4ce5-98e4-72ba3591a06c"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ saved test/integration/http/billing-ledger-materialization.test.ts:55:50
+     53|   async function saved(p:Awaited<ReturnType<typeof prepare>>) {
+     54|     const response=await p.post(),body=await response.json()
+     55|     expect(response.status,JSON.stringify(body)).toBe(201)
+       |                                                  ^
+     56|     return body
+     57|   }
+ ❯ test/integration/http/billing-ledger-materialization.test.ts:136:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |db| test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다 > 암호화 backup의 전체162table 복원에서 새 proof strict reader도 실행한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"9d502353-942a-495f-9c3d-1897db79ee1f"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ saved test/integration/http/billing-ledger-materialization.test.ts:55:50
+     53|   async function saved(p:Awaited<ReturnType<typeof prepare>>) {
+     54|     const response=await p.post(),body=await response.json()
+     55|     expect(response.status,JSON.stringify(body)).toBe(201)
+       |                                                  ^
+     56|     return body
+     57|   }
+ ❯ test/integration/http/billing-ledger-materialization.test.ts:145:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 1 passed (8)
+   Start at  09:55:45
+   Duration  15.55s (tests 69%, transform 20%, import 11%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/billing-ledger-oracles-47db45c7-8c94-4da5-aad8-cc2a9174358c/results.json

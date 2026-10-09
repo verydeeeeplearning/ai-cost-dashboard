@@ -1,0 +1,41 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/billing-ledger-materialization.test.ts (1 test | 1 skipped) 3966ms
+   ❯ 확정 청구에서 고정 native TC 원장을 생성한다 (1)
+     ↓ 서버 확정 30USD 행을 원천·파서·매핑 binding과 organization_record로 저장한다
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다
+Error: Failed query: 
+ALTER TABLE "billing_ledger_materializations" ADD CONSTRAINT "fk_billing_ledger_materialization_ledger" FOREIGN KEY ("organization_id","data_mode","ledger_revision_id") REFERENCES "public"."tca_ledger_revisions"("organization_id","data_mode","id") ON DELETE restrict ON UPDATE no action DEFERRABLE INITIALLY DEFERRED;
+params: 
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/dialect.ts:102:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: there is no unique constraint matching given keys for referenced table "tca_ledger_revisions"
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 166, severity: 'ERROR', code: '42830', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'tablecmds.c', routine: 'transformFkeyCheckAttrs', query: '
+ALTER TABLE "billing_ledger_materializations" ADD CONSTRAINT "fk_billing_ledger_materialization_ledger" FOREIGN KEY ("organization_id","data_mode","ledger_revision_id") REFERENCES "public"."tca_ledger_revisions"("organization_id","data_mode","id") ON DELETE restrict ON UPDATE no action DEFERRABLE INITIALLY DEFERRED;', params: [], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 skipped (1)
+   Start at  09:41:40
+   Duration  11.47s (tests 38%, transform 34%, import 28%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/billing-ledger-first-green-cd383e91-511d-41d0-ade8-bebe3bfbf043/results.json

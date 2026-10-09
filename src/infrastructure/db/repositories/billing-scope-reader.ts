@@ -20,6 +20,7 @@ export class DrizzleBillingScopeReader implements BillingScopeReader {
   constructor(
     private readonly database: PlatformDatabase,
     private readonly projection: BillingScopeProjectionReader,
+    private readonly guardHeads = false,
   ) {}
   requiredReadReferences(selection: BillingScopeSelection) {
     return this.projection.requiredReadReferences(selection)
@@ -34,6 +35,10 @@ export class DrizzleBillingScopeReader implements BillingScopeReader {
     // 조회의 시간대는 항상 원래 UTC다. 현지 월은 facade의 비교 보류 사유로 남긴다.
     const start = new Date(selection.period.start).toISOString().slice(0, 10)
     const end = new Date(selection.period.end).toISOString().slice(0, 10)
+    if (this.guardHeads)
+      await this.database.execute(
+        sql`update billing_dataset_heads set current_import_id=current_import_id where organization_id=${selection.organizationId} and provider=${selection.provider} and external_account_id=${selection.externalAccountId} and record_kind='cost' and cost_kind=${selection.costKind} and range_start<${end}::date and ${start}::date<range_end`,
+      )
     const heads = await this.database.execute(sql`
       select range_start::text as start, range_end::text as end, current_import_id as id, completeness
       from billing_dataset_heads where organization_id = ${selection.organizationId}

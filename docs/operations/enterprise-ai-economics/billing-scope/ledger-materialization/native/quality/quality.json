@@ -1,0 +1,32 @@
+{
+  "exits": {
+    "format": 0,
+    "type": 0,
+    "db": 0,
+    "lint": 0,
+    "arch": 0
+  },
+  "changedTs": [
+    "src/application/enterprise/ports/billing-production-unit-of-work.ts",
+    "src/infrastructure/db/backup.ts",
+    "src/infrastructure/db/billing-production-unit-of-work.ts",
+    "src/infrastructure/db/repositories/billing-scope-mapping-repository.ts",
+    "src/infrastructure/db/repositories/billing-scope-reader.ts",
+    "src/infrastructure/db/repositories/tca-ledger-repository.ts",
+    "src/infrastructure/db/schema/index.ts",
+    "src/infrastructure/http/routes/enterprise-billing-scope-api.ts",
+    "test/integration/db/enterprise/billing-production-boundaries.test.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/billing-ledger-materializations/[ledgerRevisionId]/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/billing-scope-mappings/[mappingId]/ledger-materializations/route.ts",
+    "src/application/enterprise/ports/billing-ledger-materialization-repository.ts",
+    "src/application/enterprise/use-cases/materialize-billing-ledger.ts",
+    "src/domain/enterprise/billing-ledger-materialization.ts",
+    "src/infrastructure/db/repositories/billing-admission-reader.ts",
+    "src/infrastructure/db/repositories/billing-ledger-materialization-repository.ts",
+    "src/infrastructure/db/schema/billing-ledger-materializations.ts",
+    "src/infrastructure/persistence/billing-ledger-materialization-schema.ts",
+    "test/integration/http/billing-ledger-materialization.test.ts"
+  ],
+  "endedUtc": "2026-10-09T01:18:23.5246830Z",
+  "startedUtc": "2026-10-09T01:18:00.0778722Z"
+}

@@ -16,6 +16,7 @@ import { DrizzleBillingScopeReader } from './repositories/billing-scope-reader'
 import { DrizzleEnterpriseObservationRepository } from './repositories/enterprise-observation-repository'
 import type { PlatformDatabase } from './repositories/platform-database'
 import { classifyDatabaseError } from './errors'
+import { DrizzleBillingLedgerMaterializationRepository } from './repositories/billing-ledger-materialization-repository'
 /** 모든 source/mapping/청구 preview/idempotency/감사 adapter를 같은 부모 transaction에 묶는다. */
 export class DrizzleBillingProductionUnitOfWork implements BillingProductionUnitOfWork {
   constructor(
@@ -30,6 +31,7 @@ export class DrizzleBillingProductionUnitOfWork implements BillingProductionUnit
     return {
       ...common,
       billingMappings: mappings,
+      billingLedgerMaterializations: new DrizzleBillingLedgerMaterializationRepository(db),
       billingScope: new DrizzleBillingScopeReader(db, projection),
     }
   }
@@ -49,10 +51,22 @@ export class DrizzleBillingProductionUnitOfWork implements BillingProductionUnit
         await db.execute(sql`set transaction isolation level repeatable read read write`)
         const enterprise = createObservationTransactionalPorts(db),
           platform = createPlatformTransactionalPorts(db)
+        const mappings = new DrizzleBillingScopeMappingRepository(db, true, enterprise, this.now)
+        const projection = new DrizzleBillingScopeProjectionReader(
+          mappings,
+          enterprise,
+          enterprise.observations,
+          this.now,
+        )
         return work({
           ...enterprise,
           ...platform,
-          billingMappings: new DrizzleBillingScopeMappingRepository(db, true, enterprise, this.now),
+          billingMappings: mappings,
+          billingScope: new DrizzleBillingScopeReader(db, projection, true),
+          billingLedgerMaterializations: new DrizzleBillingLedgerMaterializationRepository(
+            db,
+            true,
+          ),
         })
       }),
     )

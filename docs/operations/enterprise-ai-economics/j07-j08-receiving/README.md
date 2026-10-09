@@ -24,4 +24,6 @@
 
 추가 디스크/빌드 실행은 부모의 정리 대상 9개 절대 경로 및 UI 빌드 순서가 대사된 뒤 새 실행 경로에서 진행한다. 기존 DB를 지우거나 junction을 변경하는 실행은 없다. 새 대상 경로는 `.data/enterprise-test-runs/<새 UUID>`이며 현재 3개의 closed DB 경로는 작업 루트 `integration-current-paths-20261008.txt`에 보존돼 있다.
 
-UI 전용 브랜치에서 추가 후속 source `59bb41aa7b7ec1bbc2fd7f129f5cdeb20f6a1eb8`을 읽기 전용으로 확인했다. 이번 지정된 네 커밋 이후의 자료·경제성·보고 연결 보강이며, 최종 전달 보고를 아직 받지 않아 반영하거나 PASS 근거로 사용하지 않았다. 추가 원본 source/report가 인계되면 다음 수신 대상으로 대사한다.
+추가 후속 source `59bb41aa7b7ec1bbc2fd7f129f5cdeb20f6a1eb8`→`e83df3e9`, 보고 `1705038175ac48d91af508b091ac1e09b919b5aa`→`66f16453`, 증거 교정 `ec0cdf24e3cb194fea00f1b4bbdb9b26002cd522`→`1e05ba02`도 반영했다. [추가 대사](extra-bytes-verification.json)의22/53/7개 file blob과 native44개 SHA256·길이 불일치0이다. 원본146 단위/DOM 및 worker browser 보고는 해당 baseline 증거로 보존하며 최신 whole/browser/build PASS로 전용하지 않는다.
+
+[공통 계약](current-shared-contracts.md)에 기존 root/TC CSV/portfolio 현재 승인·예약 GET과 새 [청구→고정 native 원장](../billing-scope/ledger-materialization/README.md) 연결을 기록했다. API·DB 국소 결과와 J07/J08 전체 여정 판정은 별도다.
