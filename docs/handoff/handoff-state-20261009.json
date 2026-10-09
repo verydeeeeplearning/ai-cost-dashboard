@@ -1,0 +1,502 @@
+{
+  "capturedAtUtc": "2026-10-09T13:27:32.745216+00:00",
+  "stopInstruction": "사용자 지시: 구현 중단 및 다른 Agent용 저장소 인수인계 작성. 문서 외 새 구현/시험/build 금지.",
+  "productHead": "475d4ee75034c1320e8971988f967b8437a6c340",
+  "integrationBranch": "codex/windows-enterprise-integration",
+  "integrationPath": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration",
+  "integrationStatusBeforeHandoff": [
+    "?? docs/operations/enterprise-ai-economics/canonical-bridge-seed/",
+    "?? output/",
+    "?? test/integration/http/enterprise/canonical-bridge-mapping-seed.test.ts",
+    "?? test/support/enterprise-canonical-bridge-seed.ts"
+  ],
+  "originalHead": "0e69175216f334994b85529536b16b333a681824",
+  "originalBranch": "codex/phase2c-data-integration",
+  "originalPath": "C:/Users/aquap/Desktop/AI Cost Dashboard",
+  "originalStatusBeforePointer": [
+    " M .prettierignore",
+    " M .vercelignore",
+    " M AGENTS.md",
+    " M AI-Cost-Module-Design.ko.md",
+    " M AI-Cost-Web-Plan.ko.md",
+    " M docs/plans/enterprise-ai-economics/execution-ledger.csv",
+    " M drizzle/meta/_journal.json",
+    " M eslint.config.mjs",
+    " D reviewed-sources.json",
+    " M src/app/layout.tsx",
+    " M src/application/enterprise/ports/portfolio-budget-link-repository.ts",
+    " M src/application/enterprise/ports/portfolio-repository.ts",
+    " M src/application/enterprise/ports/resource-pool-repository.ts",
+    " M src/infrastructure/db/schema/index.ts",
+    " M src/presentation/components/nav-rail.tsx",
+    " M test/unit/presentation/components/nav-rail.test.tsx",
+    " M vercel.json",
+    "?? .design-autopilot/project/reviews/",
+    "?? .impeccable/critique/",
+    "?? .impeccable/enterprise-regions.json",
+    "?? .impeccable/surfaces/enterprise-portfolios.md",
+    "?? README.md",
+    "?? docs/README.md",
+    "?? docs/maintenance/",
+    "?? drizzle/0027_enterprise_investments.sql",
+    "?? drizzle/0028_enterprise_evidence.sql",
+    "?? drizzle/meta/0027_snapshot.json",
+    "?? drizzle/meta/0028_snapshot.json",
+    "?? sources/reviewed-sources.json",
+    "?? src/.design-autopilot/",
+    "?? src/PRODUCT.md",
+    "?? src/app/enterprise-customer-client.tsx",
+    "?? src/app/enterprise-customer-mutation.tsx",
+    "?? src/app/enterprise-customer-page.tsx",
+    "?? src/app/enterprise-customer-types.ts",
+    "?? src/app/enterprise-request.tsx",
+    "?? src/app/enterprise/",
+    "?? src/app/route-shell-client.tsx",
+    "?? src/application/enterprise/demo-economics.ts",
+    "?? src/application/enterprise/demo-portfolio.ts",
+    "?? src/application/enterprise/demo-review.ts",
+    "?? src/application/enterprise/demo-screen-data.ts",
+    "?? src/application/enterprise/dtos/demo-review.ts",
+    "?? src/application/enterprise/dtos/demo-screens.ts",
+    "?? src/application/enterprise/dtos/portfolio-screen.ts",
+    "?? src/application/enterprise/dtos/screen-context.ts",
+    "?? src/application/enterprise/mappers/customer-screens.ts",
+    "?? src/application/enterprise/ports/commercial-contract-repository.ts",
+    "?? src/application/enterprise/ports/demo-review-repository.ts",
+    "?? src/application/enterprise/ports/evidence-repository.ts",
+    "?? src/application/enterprise/ports/evidence-unit-of-work.ts",
+    "?? src/application/enterprise/ports/evidence-write-access-reader.ts",
+    "?? src/application/enterprise/ports/project-baseline-mapping-repository.ts",
+    "?? src/application/enterprise/ports/resource-allocation-repository.ts",
+    "?? src/application/enterprise/use-cases/record-applicability.ts",
+    "?? src/application/enterprise/use-cases/review-source-rights.ts",
+    "?? src/domain/enterprise/evidence-source.ts",
+    "?? src/domain/enterprise/project-baseline-mapping.ts",
+    "?? src/domain/enterprise/resource-allocation-revision.ts",
+    "?? src/domain/enterprise/resource-usage-source.ts",
+    "?? src/domain/goodput/",
+    "?? src/infrastructure/db/repositories/enterprise-budget-link-repository.ts",
+    "?? src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+    "?? src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts",
+    "?? src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+    "?? src/infrastructure/db/repositories/enterprise-portfolio-repository.ts",
+    "?? src/infrastructure/db/repositories/enterprise-resource-repository.ts",
+    "?? src/infrastructure/db/repositories/investment-repository-support.ts",
+    "?? src/infrastructure/db/schema/enterprise-evidence.ts",
+    "?? src/infrastructure/db/schema/enterprise-investments.ts",
+    "?? src/infrastructure/persistence/browser-demo-review-repository.ts",
+    "?? src/infrastructure/persistence/enterprise-evidence-schema.ts",
+    "?? src/infrastructure/persistence/enterprise-investment-schema.ts",
+    "?? src/infrastructure/persistence/enterprise-portfolio-evaluation-schema.ts",
+    "?? src/presentation/enterprise/",
+    "?? test/integration/db/enterprise/evidence-repository.test.ts",
+    "?? test/integration/db/enterprise/investment-allocation.test.ts",
+    "?? test/integration/db/enterprise/investment-budget-links.test.ts",
+    "?? test/integration/db/enterprise/investment-contracts.test.ts",
+    "?? test/integration/db/enterprise/investment-portfolios.test.ts",
+    "?? test/integration/db/enterprise/investment-resources.test.ts",
+    "?? test/support/enterprise-evidence.ts",
+    "?? test/support/enterprise-investments.ts",
+    "?? test/unit/application/enterprise/demo-economics.test.ts",
+    "?? test/unit/application/enterprise/demo-portfolio.test.ts",
+    "?? test/unit/application/enterprise/evidence-review.test.ts",
+    "?? test/unit/domain/goodput/",
+    "?? test/unit/infrastructure/enterprise/browser-demo-review-repository.test.ts",
+    "?? test/unit/infrastructure/enterprise/investment-schema.test.ts",
+    "?? test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts",
+    "?? test/unit/presentation/enterprise/"
+  ],
+  "worktreePorcelain": [
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration",
+    "HEAD 475d4ee75034c1320e8971988f967b8437a6c340",
+    "branch refs/heads/codex/windows-enterprise-integration",
+    "",
+    "worktree C:/Users/aquap/AppData/Local/Temp/j01-price",
+    "HEAD f5ba6f3ad1135321fa72d72d421708e77e063dcd",
+    "branch refs/heads/codex/windows-ee-ux08-contract-transition",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-acceptance-numeric-decision",
+    "HEAD 7ead62bac3e5c4ab3b7b43359c9d94725ec31e40",
+    "branch refs/heads/codex/windows-enterprise-acceptance-numeric-decision",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-billing-scope",
+    "HEAD 8bfac33105790d86eb80a0c14391ae15c344615a",
+    "branch refs/heads/codex/windows-enterprise-billing-scope",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-charge-units",
+    "HEAD c02c657bd60e6152ba660e7dfaa4f5495d2b2c9e",
+    "branch refs/heads/codex/windows-enterprise-charge-units",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-customer-materials",
+    "HEAD ccb1c90baeaa5dfbd322cb93b4b7932f7c80b3e2",
+    "branch refs/heads/codex/windows-enterprise-customer-materials",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-customer-review",
+    "HEAD 1aea5d71b8bf4cb8a07ed41225303a9383d0fa01",
+    "branch refs/heads/codex/windows-enterprise-customer-review",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets",
+    "HEAD 872cfd1af3de6585c5be7633abe31379e1e57a27",
+    "branch refs/heads/codex/windows-enterprise-decision-targets",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence",
+    "HEAD 936738597961d2a7fb142889f5b087c6cd0ccf93",
+    "branch refs/heads/codex/windows-enterprise-evidence",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance",
+    "HEAD 98433b34c8198bdf5928f2a0a48305d5cf846b74",
+    "branch refs/heads/codex/windows-provider-offering-leaf",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-coverage",
+    "HEAD 9217b656ffc7d909f40b2d14cb70e70ddaae2c82",
+    "branch refs/heads/codex/windows-enterprise-evidence-coverage",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-cross",
+    "HEAD c474821a7c7d86587ca34e24e06dc40a21748b50",
+    "branch refs/heads/codex/windows-enterprise-evidence-cross",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-gap",
+    "HEAD c5e61c3fcafc6a8560f87cda1a5caad229d61fc8",
+    "branch refs/heads/codex/windows-enterprise-evidence-gap",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-format-restore",
+    "HEAD 77e2b164569de77ab1175d934c37bb6a8efd042d",
+    "branch refs/heads/codex/windows-enterprise-format-restore",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration-source-next",
+    "HEAD ef034b7fe1ddefe65ea9defeec001f3d79b92198",
+    "branch refs/heads/codex/windows-enterprise-source-projection",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-investments",
+    "HEAD 086a522db56e771e50013921723bb81111a7cd86",
+    "branch refs/heads/codex/windows-enterprise-investments",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations",
+    "HEAD 1098decd6f1fef10ddcb9f5baf26fb42f191e1e3",
+    "branch refs/heads/codex/windows-enterprise-observations",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-coverage",
+    "HEAD 167daa9e798bcd61045b7f899b299820f517f4d8",
+    "branch refs/heads/codex/windows-enterprise-observations-coverage",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-cross",
+    "HEAD dc030f4d744027d73ebb923789887cee43aa2a34",
+    "branch refs/heads/codex/windows-enterprise-observations-cross",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-gap",
+    "HEAD 119ac99bdcf8d4fe2e014b7ba6885acd9070cbfc",
+    "branch refs/heads/codex/windows-enterprise-observations-gap",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-operations",
+    "HEAD 7cd733d0da2f211d4f4bf1b41ae9191565935f52",
+    "branch refs/heads/codex/windows-enterprise-operations",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-portfolio-state",
+    "HEAD e810a4aea4c90bba5bacc1d6702ed3fa45f2728e",
+    "branch refs/heads/codex/windows-enterprise-portfolio-state",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-reviews",
+    "HEAD 407f73ad3700ec61676bdf2e7bdb563ef84c8485",
+    "branch refs/heads/codex/windows-enterprise-reviews",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-support-charge",
+    "HEAD c412244fa43b32a96dc90c7ac6dc946fe1ec7641",
+    "branch refs/heads/codex/windows-enterprise-support-charge",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-tail-adapter",
+    "HEAD f9b0454fc73f52b81171b663679918e91adfa81e",
+    "branch refs/heads/codex/windows-enterprise-tail-adapter",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-tail-latency",
+    "HEAD 4716812ff642386982ed42226e4698b4d53bb1b8",
+    "branch refs/heads/codex/windows-enterprise-tail-latency",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui",
+    "HEAD 19a6349c12faf1862b18a9b997889fa5c014290f",
+    "branch refs/heads/codex/windows-enterprise-ui",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-exports",
+    "HEAD 5197f1e3e1c149d90f4fd8cbdd06c9013f2a6e56",
+    "branch refs/heads/codex/windows-enterprise-ui-exports",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-server",
+    "HEAD 8d408e94fc9d6c115f7e02730bee5bbae05a7c96",
+    "branch refs/heads/codex/windows-enterprise-ui-server",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-server-final",
+    "HEAD 58d1013a5424b1663b793152136c3e32dd4c179f",
+    "branch refs/heads/codex/windows-enterprise-ui-server-final",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7",
+    "HEAD 218e0dbde0e98da7823083b5657e44837ea4e2a0",
+    "branch refs/heads/codex/windows-enterprise-ui-v6v7",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage/canonical-receipt-96ea1c00/candidate",
+    "HEAD 80dafb4c633ba9629683a60201a7242b5c5ee475",
+    "branch refs/heads/codex/windows-enterprise-ui-canonical-96ea",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage/provider-consumer-475d/candidate",
+    "HEAD a0895daa3b38af99d9dbabcaf110b662e1f83b60",
+    "branch refs/heads/codex/windows-enterprise-ui-provider-consumer-475d",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage/recognition-receipt-17109/candidate",
+    "HEAD bed2d451fc84419bc81518e59e27304af14c9bb6",
+    "branch refs/heads/codex/windows-enterprise-ui-canonical-verify",
+    "",
+    "worktree C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-workload-mapping",
+    "HEAD b7e90d0c51d75ec1698e88c8e1420f73a2ed6ac3",
+    "branch refs/heads/codex/windows-enterprise-workload-mapping",
+    ""
+  ],
+  "planHashes": [
+    {
+      "path": "docs/plans/PLAN_enterprise-ai-economics-implementation.md",
+      "integrationSha256": "7cbcaac8e859f8b55620c9e1476e50a5d07410b5111369b686b5725fc009023d",
+      "originalSha256": "7cbcaac8e859f8b55620c9e1476e50a5d07410b5111369b686b5725fc009023d"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/README.md",
+      "integrationSha256": "5aec9069dbf38ba01926cb398bf746b670f0562c9e497521738137e205230e36",
+      "originalSha256": "5aec9069dbf38ba01926cb398bf746b670f0562c9e497521738137e205230e36"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/01-integration-contracts.md",
+      "integrationSha256": "265ae1a44cb641f9b953dfe1fa5b33e44696cd0e453fcee96649b949dbe777e1",
+      "originalSha256": "265ae1a44cb641f9b953dfe1fa5b33e44696cd0e453fcee96649b949dbe777e1"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/02-work-packages.md",
+      "integrationSha256": "875bfba37cdeafbe9db152ddd676b8f555f35f298d067532edef00ac7714ded4",
+      "originalSha256": "875bfba37cdeafbe9db152ddd676b8f555f35f298d067532edef00ac7714ded4"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/03-screen-implementation.md",
+      "integrationSha256": "7c02e7f2dd8af55471ebd8c24bff2a8a7fe75b6ef97aa8f49e0c8c60c019797d",
+      "originalSha256": "7c02e7f2dd8af55471ebd8c24bff2a8a7fe75b6ef97aa8f49e0c8c60c019797d"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/04-verification-and-delivery.md",
+      "integrationSha256": "14eddedb62e5cf9499bf1328057f0c0485bdde1862a1de5de02c3e76a09ab24a",
+      "originalSha256": "14eddedb62e5cf9499bf1328057f0c0485bdde1862a1de5de02c3e76a09ab24a"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/05-current-delivery-scope.md",
+      "integrationSha256": "591a6b88c845764007d57d45198dcbdf1012466d36cdcfc33917f3023026657b",
+      "originalSha256": "591a6b88c845764007d57d45198dcbdf1012466d36cdcfc33917f3023026657b"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/execution-ledger.csv",
+      "integrationSha256": "bfa15e4b4417240d0d91f605661e129264315f33fdbca5d9ce14ca562c14a76a",
+      "originalSha256": "9f05a9d28176f68e257db9ad5edbc2741f32a6dce3cf11a593c2e773bce49bd8",
+      "rowCount": 55
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/acceptance-task-map.csv",
+      "integrationSha256": "d4508f6282a93ae9859c675cd7dd60476480a48c42b75dc24bd067605ca33fcd",
+      "originalSha256": "d4508f6282a93ae9859c675cd7dd60476480a48c42b75dc24bd067605ca33fcd",
+      "rowCount": 180
+    }
+  ],
+  "uncommittedFiles": [
+    {
+      "path": "test/support/enterprise-canonical-bridge-seed.ts",
+      "bytes": 5888,
+      "sha256": "ea70744df0ca60475270f5ca4f212e88fe1587d0d76c2f42273f2741dd5155cd",
+      "tracked": false
+    },
+    {
+      "path": "test/integration/http/enterprise/canonical-bridge-mapping-seed.test.ts",
+      "bytes": 4586,
+      "sha256": "6e50be6b2a0cee395fc7613b638fc6121faef148ce01cc79426e87ce3262e3a1",
+      "tracked": false
+    }
+  ],
+  "latestBridgeCommands": [
+    {
+      "name": "format-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "test/integration/http/enterprise/canonical-bridge-mapping-seed.test.ts",
+        "test/support/enterprise-canonical-bridge-seed.ts"
+      ],
+      "utcStart": "2026-10-09T13:23:15Z",
+      "utcEnd": "2026-10-09T13:23:16Z",
+      "exitCode": 0,
+      "seconds": 0.7082796096801758
+    },
+    {
+      "name": "native-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/canonical-bridge-mapping-seed.test.ts",
+        "--maxWorkers=1",
+        "--no-file-parallelism",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\enterprise-ai-economics\\canonical-bridge-seed\\native\\native-1-tests.json"
+      ],
+      "utcStart": "2026-10-09T13:21:45Z",
+      "utcEnd": "2026-10-09T13:22:07Z",
+      "exitCode": 1,
+      "seconds": 21.33102560043335
+    },
+    {
+      "name": "type-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "utcStart": "2026-10-09T13:17:34Z",
+      "utcEnd": "2026-10-09T13:17:52Z",
+      "exitCode": 2,
+      "seconds": 18.44299578666687
+    },
+    {
+      "name": "type-3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "utcStart": "2026-10-09T13:19:40Z",
+      "utcEnd": "2026-10-09T13:19:53Z",
+      "exitCode": 0,
+      "seconds": 13.28831934928894
+    }
+  ],
+  "serversObserved": [
+    {
+      "port": 3193,
+      "pid": 70116,
+      "address": "127.0.0.1",
+      "fixedSourceHead": "80dafb4c633ba9629683a60201a7242b5c5ee475",
+      "productBaseline": "96ea1c00",
+      "mayChangeLater": true
+    },
+    {
+      "port": 3192,
+      "pid": 14192,
+      "address": "127.0.0.1",
+      "fixedSourceHead": "8654ceb",
+      "mayChangeLater": true
+    }
+  ],
+  "noNewTestsOrBuildAfterStop": true,
+  "noProcessesKilled": true,
+  "noDeletes": true,
+  "noPushMergeDeploy": true,
+  "lastGuardReceipt": {
+    "utc": "2026-10-09T13:23:18Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 487956005
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2078926109
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 19031653
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+        "bytes": 100068426
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+        "bytes": 6274112
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+        "bytes": 713478894
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+        "bytes": 4042425
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+        "bytes": 28136
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+        "bytes": 172745
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+        "bytes": 184991
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+        "bytes": 549224
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+        "bytes": 35393
+      }
+    ],
+    "totalBytes": 3410748113,
+    "reservationBytes": 0,
+    "maxTotalBytes": 4294967296,
+    "freeBytes": 231516217344,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "uiHandoff": {
+    "path": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/handoff/UI_HANDOFF.md",
+    "documentationCommit": "ae0b87de12c372d1aa309b37a6252f952a4e1d66",
+    "productParent": "218e0dbde0e98da7823083b5657e44837ea4e2a0",
+    "sha256": "5acc4a072c6db3e31f2031e461370b4f1dbdd2242aa1f10e1b370311cb61dee1",
+    "uncommittedProviderConsumerFiles": [
+      {
+        "path": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage/provider-consumer-475d/candidate/src/app/enterprise/server/server-ledger-tca-panel.tsx",
+        "bytes": 13631,
+        "sha256": "fd166fceeb4e9dc8e32a5416f509eebac5fb93b7ad3a035b2d0777caad838198",
+        "validated": false,
+        "committed": false
+      },
+      {
+        "path": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage/provider-consumer-475d/candidate/src/app/enterprise/server/server-product-panel.tsx",
+        "bytes": 16097,
+        "sha256": "37b045a16c96b335096bc6532f50b448ca1779a353ef66d9cd559046efe20ec1",
+        "validated": false,
+        "committed": false
+      },
+      {
+        "path": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage/provider-consumer-475d/candidate/src/app/enterprise/server/server-investment-workflows-panel.tsx",
+        "bytes": 39746,
+        "sha256": "c7cc196952a9a2a3e23dc216df803982e358c236eb13da2fc28cd9684da4b627",
+        "validated": false,
+        "committed": false
+      },
+      {
+        "path": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage/provider-consumer-475d/candidate/src/app/enterprise/server/server-provider-input-panel.tsx",
+        "bytes": 25194,
+        "sha256": "a19b3e16278f06fc24eaad561ca1db04a2a8d0742f48bf0a7cd9aed3e9f6ecc4",
+        "validated": false,
+        "committed": false
+      },
+      {
+        "path": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage/provider-consumer-475d/candidate/src/infrastructure/api-client/enterprise-provider-input-api-client.ts",
+        "bytes": 6812,
+        "sha256": "65fa2871e0384294cb96cf3cd35eadc4cfe40c188f16fa27c452c491037ba753",
+        "validated": false,
+        "committed": false
+      }
+    ],
+    "uiStopped": true,
+    "guardsMayDiffer": true
+  }
+}
