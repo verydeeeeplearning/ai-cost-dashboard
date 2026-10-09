@@ -37,11 +37,15 @@ export class DrizzleCostLedgerRepository extends DrizzleCostLedgerStore {
     await this.billing.verifyLine(v)
     return super.insertCostLineRevision(v)
   }
+  async validateEconomicEvents(ledger: import('@/domain/tca/cost-ledger').CostLedgerRevision) {
+    await this.billing.validateEconomicEvents(ledger)
+  }
   override async saveLedgerRevision(
     scope: EnterpriseScope,
     input: Parameters<CostLedgerRepository['saveLedgerRevision']>[1],
   ) {
     for (const line of input.revision.lines) await this.billing.verifyLine(line)
+    await this.validateEconomicEvents(input.revision)
     return super.saveLedgerRevision(scope, input)
   }
 }

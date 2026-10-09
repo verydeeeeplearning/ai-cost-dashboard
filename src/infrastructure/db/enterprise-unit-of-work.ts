@@ -113,6 +113,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
       requireCurrentRights: evidence.requireCurrentRights.bind(evidence),
     },
     costLedgers: {
+      validateEconomicEvents: costLedgers.validateEconomicEvents.bind(costLedgers),
       readFxReference: costLedgers.readFxReference.bind(costLedgers),
       readPriceReference: costLedgers.readPriceReference.bind(costLedgers),
       readChargeConversion: costLedgers.readChargeConversion.bind(costLedgers),

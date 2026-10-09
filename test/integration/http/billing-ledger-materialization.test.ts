@@ -1,3 +1,6 @@
+import { DrizzleCostLedgerStore } from '@/infrastructure/db/repositories/tca-ledger-store'
+import { notApplicableCost } from '@/domain/value-objects/cost-value'
+import { projectBillingLedgerLine } from '@/domain/enterprise/billing-ledger-materialization'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { randomUUID } from 'node:crypto'
 import { createBillingProductionFixture } from '../../support/billing-production'
@@ -22,6 +25,8 @@ import {
 } from '@/infrastructure/persistence/tca-ledger-schema'
 import { createPgliteBackup, restoreBackup } from '@/infrastructure/db/backup'
 import { PlatformError } from '@/application/platform/platform-errors'
+import { DrizzleCostLedgerRepository } from '@/infrastructure/db/repositories/tca-ledger-repository'
+import { evaluateCostLedger } from '@/domain/tca/cost-ledger'
 import type { BillingLedgerMaterialization } from '@/domain/enterprise/billing-ledger-materialization'
 
 describe('확정 청구에서 고정 native TC 원장을 생성한다', () => {
@@ -64,17 +69,26 @@ describe('확정 청구에서 고정 native TC 원장을 생성한다', () => {
       ...extra,
     })
   }
-  async function prepare() {
-    const preview = await f.commands.preview(f.context, f.scope.organizationId, 'B-CASH-CORRECTED')
-    const mapping = await f.commands.save(
-      f.context,
-      f.scope.organizationId,
-      f.fields([preview.admission.id]),
-    )
-    await f.confirmation.execute(f.context, preview.import.id, {
-      fileHash: preview.import.fileHash,
-      expectedCurrentImportIds: [],
+  async function prepare(
+    eventKey?: string,
+    fixtureId: 'B-CASH-BASE' | 'B-CASH-CORRECTED' = 'B-CASH-CORRECTED',
+  ) {
+    const preview = await f.commands.preview(f.context, f.scope.organizationId, fixtureId)
+    const mapping = await f.commands.save(f.context, f.scope.organizationId, {
+      ...f.fields([preview.admission.id]),
+      ...(eventKey
+        ? {
+            rowRules: f
+              .fields([preview.admission.id])
+              .rowRules.map((r) => ({ ...r, economicEventId: eventKey })),
+          }
+        : {}),
     })
+    if (preview.import.status === 'previewed')
+      await f.confirmation.execute(f.context, preview.import.id, {
+        fileHash: preview.import.fileHash,
+        expectedCurrentImportIds: [],
+      })
     const api = routes(),
       context = {
         params: Promise.resolve({
@@ -149,6 +163,389 @@ describe('확정 청구에서 고정 native TC 원장을 생성한다', () => {
     expect(response.status, JSON.stringify(body)).toBe(201)
     return body
   }
+  it('고정 계획 사건 UUID를 명시한 청구는 v2 근거와 동일 경제 사건으로 저장한다', async () => {
+    const p = await prepare(f.line.economicEventId),
+      view = await saved(p)
+    expect(view.materialization.version).toBe(2)
+    expect(view.revision.lines[0].economicEventId).toBe(f.line.economicEventId)
+    expect(view.materialization.binding.rows[0].economicEventIdentity).toMatchObject({
+      policyVersion: 'mapped-economic-event/1',
+      kind: 'fixed_cost_line',
+      declaredEvent: f.line.economicEventId,
+      references: [{ id: f.line.id, payloadHash: f.line.payloadHash }],
+    })
+    const restored = await new DrizzleBillingLedgerMaterializationRepository(
+      f.database.db,
+    ).getByLedgerRevision(f.scope, view.revision.id)
+    expect(restored).toEqual(view.materialization)
+  })
+  it('같은 선언 사건의 별도 매핑·원장도 새 UUID로 중복 표현을 숨기지 않는다', async () => {
+    const first = await prepare(),
+      a = await saved(first)
+    const second = await prepare(),
+      b = await saved(second)
+    expect(a.materialization.version).toBe(2)
+    expect(b.materialization.id).not.toBe(a.materialization.id)
+    expect(b.materialization.binding.mapping.id).not.toBe(a.materialization.binding.mapping.id)
+    expect(b.revision.lines[0].economicEventId).toBe(a.revision.lines[0].economicEventId)
+  })
+  it('확정 사건의 계획+청구 별도 합산과 다른 매핑의 같은 사건 이중 채택을 쓰기 전 거부한다', async () => {
+    const p = await prepare(f.line.economicEventId),
+      view = await saved(p),
+      before = await state()
+    const repo = new DrizzleCostLedgerRepository(f.database.db, true)
+    const mixed = { ...view.revision, lines: [f.line, ...view.revision.lines] }
+    await expect(repo.validateEconomicEvents(mixed)).rejects.toMatchObject({
+      code: 'VALIDATION_FAILED',
+      message: 'DUPLICATE_ECONOMIC_EVENT',
+    })
+    await expect(
+      f.deps.unitOfWork.run((tx) =>
+        tx.costLedgers.saveLedgerRevision(f.scope, {
+          revision: mixed,
+          expectedRevisionId: null,
+          expectedGeneration: 0,
+        }),
+      ),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(await state()).toEqual(before)
+    const second = await saved(await prepare(f.line.economicEventId))
+    await expect(
+      repo.validateEconomicEvents({
+        ...view.revision,
+        lines: [view.revision.lines[0], second.revision.lines[0]],
+      }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(view.revision.lines[0].originalAmount.value.amount).toBe('30')
+    expect(
+      f.line.originalAmount.status === 'calculated' &&
+        f.line.originalAmount.value.amount.toString(),
+    ).toBe('25')
+  })
+  it('포함 GPU 설명은 부모와 같은 사건으로 한 번만 반영하고 별도 합산은 거부한다', async () => {
+    const p = await prepare(f.line.economicEventId),
+      view = await saved(p)
+    const parent = (await f.deps.unitOfWork.readSnapshot((tx) =>
+      tx.costLedgers.getCostLineRevision(f.scope, view.revision.lines[0].id),
+    ))!
+    const child = {
+      ...parent,
+      id: randomUUID(),
+      entityId: randomUUID(),
+      sourceLineKey: 'included-gpu-description',
+      inclusion: 'included_in_other' as const,
+      originalAmount: notApplicableCost('INCLUDED_IN_OTHER'),
+      includedInLineId: parent.entityId,
+    }
+    const ledger = { ...view.revision, lines: [parent, child] }
+    const selected = evaluateCostLedger(view.boundary, ledger)
+    // Independent oracle: one invoice contributes 30 USD; included explanation contributes nothing.
+    // Other unfilled TCA categories remain unknown, so the native partial sum is 30, never 55.
+    expect(JSON.parse(JSON.stringify(selected)).total).toMatchObject({
+      status: 'unknown',
+      reasonCode: 'LEDGER_INPUTS_MISSING',
+      knownPartial: { amount: '30', currency: 'USD' },
+    })
+    expect(selected.rows.filter((r) => r.includedInTotal).map((r) => r.lineRevisionId)).toEqual([
+      parent.id,
+    ])
+    expect(() =>
+      evaluateCostLedger(view.boundary, {
+        ...ledger,
+        lines: [parent, { ...child, inclusion: 'separate', includedInLineId: null }],
+      }),
+    ).toThrow()
+    expect(() =>
+      evaluateCostLedger(view.boundary, {
+        ...ledger,
+        lines: [parent, { ...child, economicEventId: randomUUID() }],
+      }),
+    ).toThrow()
+    expect(parent.economicEventId).toBe(f.line.economicEventId)
+
+    const childValue = {
+      ...child,
+      origin: 'manual_assumption' as const,
+      tags: [],
+      evidence: [],
+      assumptions: ['합성 포함 GPU 설명: 금액을 별도 합산하지 않는다.'],
+    }
+    const fixedChild = { ...childValue, payloadHash: computeTcaRevisionHash(childValue) }
+    const unsigned = {
+      ...ledger,
+      id: randomUUID(),
+      entityId: randomUUID(),
+      lines: [parent, fixedChild],
+    }
+    const fixedLedger = { ...unsigned, payloadHash: computeTcaRevisionHash(unsigned) }
+    const common = new DrizzleEnterpriseUnitOfWork(f.database.db)
+    await common.writeSnapshot(async (tx) => {
+      await tx.costLedgers.insertLedger({
+        ...f.scope,
+        id: fixedLedger.entityId,
+        currentRevisionId: null,
+        generation: 0,
+        createdAt: fixedLedger.createdAt,
+        updatedAt: fixedLedger.createdAt,
+        createdBy: fixedLedger.createdBy,
+      })
+      await tx.costLedgers.insertCostLineRevision(fixedChild)
+      expect(
+        await tx.costLedgers.saveLedgerRevision(f.scope, {
+          revision: fixedLedger,
+          expectedRevisionId: null,
+          expectedGeneration: 0,
+        }),
+      ).toBe(true)
+    })
+    const restored = await common.readSnapshot((tx) =>
+      tx.costLedgers.getLedgerRevision(f.scope, fixedLedger.id),
+    )
+    expect(restored).toEqual(fixedLedger)
+    const commands = new TcaEvaluations({
+      unitOfWork: common,
+      currentAccess: new DrizzleEnterpriseCurrentAccessReader(f.database.db),
+      hasher: f.deps.hasher,
+      ids: f.deps.ids,
+      capabilities: enterpriseCapabilities({ tca: true }),
+    })
+    const scenario = parseTcaScenarioInput({
+      ...syntheticScenario(),
+      schemaVersion: 7,
+      tca: {
+        ...f.scope,
+        boundaryRevisionId: view.boundary.id,
+        boundaryHash: view.boundary.payloadHash,
+        ledgerRevisionId: fixedLedger.id,
+        ledgerHash: fixedLedger.payloadHash,
+        policyVersion: 'tca-recognition/1',
+        outcomeDefinitionRevisionId: null,
+        outcome: { status: 'unknown', reasonCode: 'OUTCOME_UNCONFIRMED' },
+      },
+    })
+    const preview = await commands.preview(f.context, scenario)
+    const run = await common.writeSnapshot((tx) =>
+      commands.freeze(f.context, { scenario, previewFingerprint: preview.fingerprint }, tx),
+    )
+    expect(run.document.result.total).toMatchObject({
+      status: 'unknown',
+      reasonCode: 'LEDGER_INPUTS_MISSING',
+      knownPartial: { amount: '30', currency: 'USD' },
+    })
+    expect((await commands.read(f.context, f.scope, run.id)).document).toEqual(run.document)
+  })
+  it('자기일치 해시로 사건 UUID·고정 참조를 위조해도 strict repo와 정식 SQL이 거부한다', async () => {
+    const p = await prepare(f.line.economicEventId),
+      view = await saved(p),
+      proof = view.materialization as BillingLedgerMaterialization
+    const before = await state()
+    const forgedRows = [
+      proof.binding.rows.map((r) => ({ ...r, economicEventId: randomUUID() })),
+      proof.binding.rows.map((r) => ({
+        ...r,
+        economicEventIdentity: {
+          ...r.economicEventIdentity!,
+          references: [{ id: randomUUID(), payloadHash: f.line.payloadHash }],
+        },
+      })),
+    ]
+    for (const rows of forgedRows) {
+      const binding = { ...proof.binding, rows },
+        unsigned = { ...proof, binding, bindingHash: billingDocumentHash(binding) }
+      const forged = { ...unsigned, payloadHash: billingMaterializationHash(unsigned) }
+      await expect(
+        f.deps.unitOfWork.run((tx) => tx.billingLedgerMaterializations.insert(forged)),
+      ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+      await expect(
+        f.database.client.query(
+          `insert into billing_ledger_materializations(id,organization_id,data_mode,ledger_id,ledger_revision_id,boundary_revision_id,mapping_revision_id,generation,binding_hash,payload_hash,payload,created_at,created_by) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12,$13)`,
+          [
+            forged.id,
+            forged.organizationId,
+            forged.dataMode,
+            forged.ledgerId,
+            forged.ledgerRevisionId,
+            forged.boundaryRevisionId,
+            forged.binding.mapping.id,
+            forged.generation,
+            forged.bindingHash,
+            forged.payloadHash,
+            JSON.stringify(forged),
+            forged.createdAt,
+            forged.createdBy,
+          ],
+        ),
+      ).rejects.toMatchObject({
+        code: '23514',
+        message: 'canonical fixed billing economic event required',
+      })
+    }
+    expect(await state()).toEqual(before)
+  })
+  it('원문 재입력은 같은 import와 admission이며 정정은 같은 사건 ID를 보존한다', async () => {
+    const p = await prepare(),
+      first = await saved(p),
+      before = await state()
+    const repeated = await f.commands.preview(f.context, f.scope.organizationId, 'B-CASH-CORRECTED')
+    expect(repeated.import.id).toBe(p.preview.import.id)
+    expect(repeated.admission.id).toBe(p.preview.admission.id)
+    expect(await state()).toEqual(before)
+    const replacement = await f.commands.preview(f.context, f.scope.organizationId, 'B-CASH-BASE')
+    await f.confirmation.execute(f.context, replacement.import.id, {
+      fileHash: replacement.import.fileHash,
+      expectedCurrentImportIds: [p.preview.import.id],
+      replace: true,
+    })
+    const next = await saved(await prepare(undefined, 'B-CASH-BASE'))
+    expect(next.revision.lines[0].economicEventId).toBe(first.revision.lines[0].economicEventId)
+    expect(
+      await new DrizzleBillingLedgerMaterializationRepository(f.database.db).getByLedgerRevision(
+        f.scope,
+        first.revision.id,
+      ),
+    ).toEqual(first.materialization)
+  })
+  it('불변 v1 proof와 과거 UUID는 복원하고 새 채택에서만 고정 계획 사건의 중복을 검사한다', async () => {
+    const p = await prepare(f.line.economicEventId),
+      view = await saved(p)
+    const v2 = view.materialization as BillingLedgerMaterialization
+    const binding = {
+      ...v2.binding,
+      rows: v2.binding.rows.map(({ economicEventIdentity: _identity, ...r }) => {
+        void _identity
+        return { ...r, economicEventId: randomUUID() }
+      }),
+    }
+    const bindingHash = billingDocumentHash(binding),
+      proofId = randomUUID(),
+      ledgerId = randomUUID()
+    const unsignedLine = projectBillingLedgerLine(
+      binding,
+      0,
+      proofId,
+      bindingHash,
+      { ...f.line, id: randomUUID(), entityId: randomUUID() },
+      view.boundary.id,
+    )
+    const line = { ...unsignedLine, payloadHash: computeTcaRevisionHash(unsignedLine) }
+    const unsignedLedger = {
+      ...f.ledger,
+      id: randomUUID(),
+      entityId: ledgerId,
+      boundaryRevisionId: view.boundary.id,
+      lines: [line],
+    }
+    const ledger = { ...unsignedLedger, payloadHash: computeTcaRevisionHash(unsignedLedger) }
+    const unsignedProof: BillingLedgerMaterialization = {
+      ...v2,
+      id: proofId,
+      version: 1,
+      ledgerId,
+      ledgerRevisionId: ledger.id,
+      bindingHash,
+      binding,
+      lines: [
+        {
+          recordId: binding.rows[0]!.recordId,
+          costLineRevisionId: line.id,
+          payloadHash: line.payloadHash,
+        },
+      ],
+    }
+    const proof = { ...unsignedProof, payloadHash: billingMaterializationHash(unsignedProof) }
+    await f.deps.unitOfWork.run(async (tx) => {
+      await tx.costLedgers.insertLedger({
+        ...f.scope,
+        id: ledgerId,
+        currentRevisionId: null,
+        generation: 0,
+        createdAt: ledger.createdAt,
+        updatedAt: ledger.createdAt,
+        createdBy: ledger.createdBy,
+      })
+      await tx.billingLedgerMaterializations.insert(proof)
+      await tx.costLedgers.insertCostLineRevision(line)
+      expect(
+        await tx.costLedgers.saveLedgerRevision(f.scope, {
+          revision: ledger,
+          expectedRevisionId: null,
+          expectedGeneration: 0,
+        }),
+      ).toBe(true)
+    })
+    const raw = (
+      await f.database.client.query(
+        'select payload::text from billing_ledger_materializations where id=$1',
+        [proof.id],
+      )
+    ).rows
+    const repo = new DrizzleCostLedgerRepository(f.database.db, true)
+    expect(await repo.getLedgerRevision(f.scope, ledger.id)).toEqual(ledger)
+    await expect(
+      repo.validateEconomicEvents({ ...ledger, lines: [line, f.line] }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(
+      (
+        await f.database.client.query(
+          'select payload::text from billing_ledger_materializations where id=$1',
+          [proof.id],
+        )
+      ).rows,
+    ).toEqual(raw)
+    expect(
+      (
+        await new DrizzleBillingLedgerMaterializationRepository(f.database.db).getByLedgerRevision(
+          f.scope,
+          ledger.id,
+        )
+      )?.version,
+    ).toBe(1)
+    // Bypass the application guard through the store: formal SQL still resolves the legacy alias.
+    const before = await state()
+    await expect(
+      f.database.db.transaction(async (db) => {
+        const store = new DrizzleCostLedgerStore(db, true)
+        const estimateInput = {
+          ...f.line,
+          id: randomUUID(),
+          entityId: randomUUID(),
+          boundaryRevisionId: view.boundary.id,
+        }
+        const estimate = { ...estimateInput, payloadHash: computeTcaRevisionHash(estimateInput) }
+        const mixedInput = {
+          ...ledger,
+          id: randomUUID(),
+          entityId: randomUUID(),
+          lines: [line, estimate],
+        }
+        const mixed = { ...mixedInput, payloadHash: computeTcaRevisionHash(mixedInput) }
+        await store.insertLedger({
+          ...f.scope,
+          id: mixed.entityId,
+          currentRevisionId: null,
+          generation: 0,
+          createdAt: mixed.createdAt,
+          updatedAt: mixed.createdAt,
+          createdBy: mixed.createdBy,
+        })
+        await store.insertCostLineRevision(estimate)
+        await store.saveLedgerRevision(f.scope, {
+          revision: mixed,
+          expectedRevisionId: null,
+          expectedGeneration: 0,
+        })
+      }),
+    ).rejects.toMatchObject({
+      cause: { code: '23514', message: 'duplicate adopted billing economic event' },
+    })
+    expect(await state()).toEqual(before)
+    const archive = await createPgliteBackup(f.database.client, 'synthetic-event-v1-v2-passphrase')
+    expect(
+      (await restoreBackup(archive, 'synthetic-event-v1-v2-passphrase')).tables.some(
+        (t) => t.name === 'billing_ledger_materializations',
+      ),
+    ).toBe(true)
+  }, 60000)
   async function revoke(
     p: Awaited<ReturnType<typeof prepare>>,
     read: 'allowed' | 'denied',

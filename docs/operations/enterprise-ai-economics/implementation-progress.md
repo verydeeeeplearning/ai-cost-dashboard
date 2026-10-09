@@ -522,3 +522,9 @@ UI 증거c33eba70는4cd35084로 수신했으며98개 원본/502331bytes를commit
 [동일 사건 identity 선행](economic-event-identity-foundation/README.md)의 domain/application 및 node 반례7개가 PASS입니다. 새 module 부재 RED와 시험 import 경로 중간 실패를 보존했습니다. mapping의 고정 경제 사건 UUID는 같은 selected plan scope/기간/성분과 hash를 요구하며, 선언 text alias는 org/mode/service/provider/account/기간/성분별 서버 안정 ID로 해석합니다. 유사 금액은 대응 근거가 아닙니다. 현재 실제 materialization/SQL/HTTP/UI에 연결하지 않았고, 기존 v1 binding/과거 UUID와 현재 UI frozen4702 runtime을 바꾸지 않았습니다. 새 저장 버전·proof strict read/append migration·중복 채택 거부를 이어 연결해야 합니다. T10/EE-CALC-02 전체 PASS로 올리지 않았습니다.
 
 실제 UI browser-r1의 billing-scope-mappings POST500은 INTEGRITY_VIOLATION, 새 mapping_revision0건이며, resources는 업무B picker 요소 미발견입니다. 외부 trace/log를 읽기 전용으로 대사했고 제품 검증/SQL/감사 중 정확 최초 cause는 UI fixture에서 수집 중입니다. 원인 없이 요청에서counterfactual을 제거하거나 기대값을 줄이지 않습니다. 해당 캐시/프로세스/파일은 직접 수정하지 않았습니다. UI가 무거운 실행 우선권을 유지하며 추가 build·whole coverage/E2E는 대기합니다. 운영/삭제/고객/인증/외부발송/main 변경을 수행하지 않았습니다.
+
+## 2026-10-09 고정 사건 v2 실제 저장·조회 통합
+
+[실제 저장·조회 증거](economic-event-identity-storage/README.md)에 새 v2 binding identity·정규 UUID, append0050 SQL·strict parser/repository, 원장 신규 채택/TC process 보호를 연결했습니다. 불변 v1 원문/UUID는 읽기·복원에서 보존하고, 신규 채택만 같은 고정 계획 사건·동일 alias의 중복을 거부합니다. 고정 청구 부모+포함 GPU 설명의 실제 SQL 원장/Input7/Result3 재조회에서 합성 청구30USD가 한 번만 기여하며 비어있는 TCA 항목은 unknown입니다. owning17시험은최종PASS, 관련37개기존회귀도PASS이며 이전 RED/시험 wrapper 실패 raw 로그를 보존합니다. type/scopedlint0/arch1757·9303/db162 PASS입니다.
+
+실제 engine_projection source는 project 경계, 청구 계획은 service 경계여서 고정 workload binding/분할 policy source bridge가 남았습니다. 현재 manual_assumption fixture를 실제 엔진 source로 확대하지 않았고 T10/EE-CALC-02/전체180 승격0입니다. 부모의 EE-UX-08 leaf f5ba6f3은 수신했고 저장된 고정 인식 policy/strict reader/common 연결을 이어갑니다. UI 우선 actual 여정 동안 build/whole suite는 실행하지 않았으며 사용자 output/·기존 frozen4702/운영·실고객·main 제한을 유지합니다.

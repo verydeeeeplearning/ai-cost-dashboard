@@ -1,4 +1,5 @@
 import type { EnterpriseScope } from './context'
+import type { EconomicEventIdentity } from '@/domain/tca/source-event-identity'
 import type { EnterpriseRevision } from './revision'
 import type { BillingDemoAdmission, BillingMappingRevision } from './billing-scope-mapping'
 import type { BillingOriginalRecord } from './billing-scope-comparison'
@@ -31,11 +32,13 @@ export interface BillingLedgerBinding {
     readonly original: BillingOriginalRecord
     readonly mappedEconomicEventId: string
     readonly economicEventId: string
+    /** v2 pins the server-resolved event; v1 retains its original immutable row. */
+    readonly economicEventIdentity?: EconomicEventIdentity
   }[]
 }
 export interface BillingLedgerMaterialization extends EnterpriseScope {
   readonly format: 'ai-cost-dashboard/billing-ledger-materialization'
-  readonly version: 1
+  readonly version: 1 | 2
   readonly id: string
   readonly createdAt: string
   readonly createdBy: string

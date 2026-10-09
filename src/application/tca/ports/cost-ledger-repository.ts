@@ -28,6 +28,8 @@ export interface CostLedgerRepository {
     scope: EnterpriseScope,
     revisionId: string,
   ): Promise<FixedTcaPriceReference | null>
+  /** New adoption resolves immutable billing aliases; historical reads keep their original UUIDs. */
+  validateEconomicEvents?(ledger: CostLedgerRevision): Promise<void>
   insertLedger(ledger: CostLedgerIdentity): Promise<void>
   insertBoundaryRevision(revision: CostBoundaryRevision): Promise<void>
   insertCostLineRevision(revision: CostLineRevision): Promise<void>

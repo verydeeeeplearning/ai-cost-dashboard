@@ -1,3 +1,4 @@
+import { resolveBillingEconomicEvent } from '@/application/tca/fixed-economic-events'
 import type { RequestContext } from '@/application/platform/request-context'
 import type { BillingProductionDependencies } from './billing-production'
 import type { BillingProductionTransactionalPorts } from '../ports/billing-production-unit-of-work'
@@ -189,15 +190,37 @@ export class MaterializeBillingLedger {
         categoryId: representative.categoryId,
         legacyComponent: representative.legacyComponent,
         ownerRole: representative.ownerRole,
-        rows: rows.map((r) => ({
-          recordId: r.recordId,
-          importId: r.importId,
-          sourceHash: r.sourceHash,
-          parserVersion: r.parserVersion,
-          original: r.original,
-          mappedEconomicEventId: r.mapping!.economicEventId,
-          economicEventId: this.d.ids.next(),
-        })),
+        rows: await Promise.all(
+          rows.map(async (r) => {
+            const event = await resolveBillingEconomicEvent(
+              {
+                scope,
+                serviceId: mapping.serviceId,
+                provider: mapping.provider,
+                externalAccountId: mapping.externalAccountId,
+                period: {
+                  start: `${r.original.periodStart}T00:00:00.000Z`,
+                  end: `${r.original.periodEnd}T00:00:00.000Z`,
+                  timeZone: 'UTC',
+                },
+                component: r.original.component as 'charge' | 'tax' | 'credit' | 'refund',
+                mappedEconomicEventId: r.mapping!.economicEventId,
+                planLines: categories,
+              },
+              this.d.hasher,
+            )
+            return {
+              recordId: r.recordId,
+              importId: r.importId,
+              sourceHash: r.sourceHash,
+              parserVersion: r.parserVersion,
+              original: r.original,
+              mappedEconomicEventId: r.mapping!.economicEventId,
+              economicEventId: event.economicEventId,
+              economicEventIdentity: event.identity,
+            }
+          }),
+        ),
       }
       const bindingHash = await this.d.hasher.sha256Hex(canonicalJson(binding))
       const metadata = (prior?: { id: string; entityId: string; revisionNo: number } | null) => ({
@@ -252,7 +275,7 @@ export class MaterializeBillingLedger {
       }
       const unsignedProof: BillingLedgerMaterialization = {
         format: 'ai-cost-dashboard/billing-ledger-materialization',
-        version: 1,
+        version: 2,
         ...scope,
         id: materializationId,
         createdAt: now,

@@ -31,6 +31,23 @@ export const billingLedgerMaterializeInputSchema = z
       ? v.expectedRevisionId === null && v.expectedGeneration === 0
       : v.expectedRevisionId !== null && v.expectedGeneration > 0,
   )
+const economicEventIdentitySchema = z.strictObject({
+  policyVersion: z.literal('mapped-economic-event/1'),
+  kind: z.enum(['fixed_cost_line', 'declared_billing_alias']),
+  organizationId: uuid,
+  dataMode: enterpriseDataModeSchema,
+  serviceId: uuid,
+  provider: z.string().min(1).max(200),
+  externalAccountId: z.string().min(1).max(200),
+  period: z.strictObject({
+    start: z.iso.datetime(),
+    end: z.iso.datetime(),
+    timeZone: z.string().min(1),
+  }),
+  component: z.enum(['charge', 'tax', 'credit', 'refund']),
+  declaredEvent: z.string().min(1).max(200),
+  references: z.array(z.strictObject({ id: uuid, payloadHash: hash })).max(1000),
+})
 export const billingLedgerBindingSchema = z.strictObject({
   mapping: billingMappingRevisionSchema,
   admissions: z.array(billingAdmissionSchema).min(1).max(1000),
@@ -54,6 +71,7 @@ export const billingLedgerBindingSchema = z.strictObject({
         original: billingAdmissionSchema.shape.rows.element.shape.original,
         mappedEconomicEventId: z.string().min(1).max(200),
         economicEventId: uuid,
+        economicEventIdentity: economicEventIdentitySchema.optional(),
       }),
     )
     .min(1)
@@ -61,7 +79,7 @@ export const billingLedgerBindingSchema = z.strictObject({
 })
 const schema = z.strictObject({
   format: z.literal('ai-cost-dashboard/billing-ledger-materialization'),
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   organizationId: uuid,
   dataMode: enterpriseDataModeSchema,
   id: uuid,
@@ -91,6 +109,11 @@ export function parseBillingLedgerMaterialization(raw: unknown): BillingLedgerMa
     const v = schema.parse(raw)
     if (
       v.dataMode !== 'demo' ||
+      v.binding.rows.some((r) =>
+        v.version === 2
+          ? r.economicEventIdentity === undefined
+          : r.economicEventIdentity !== undefined,
+      ) ||
       v.binding.mapping.organizationId !== v.organizationId ||
       v.binding.mapping.dataMode !== v.dataMode ||
       billingDocumentHash(v.binding) !== v.bindingHash ||

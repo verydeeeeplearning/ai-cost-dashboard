@@ -195,6 +195,8 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
       sourceLedgers.push({ boundary: sourceBoundary, ledger: sourceLedger })
     }
     for (const source of sourceLedgers)
+      await new DrizzleCostLedgerRepository(this.database).validateEconomicEvents(source.ledger)
+    for (const source of sourceLedgers)
       for (const line of source.ledger.lines)
         if (line.scope.kind === 'shared_pool') {
           const fixed = await shared.verifyLine(source.boundary, line, hasher)

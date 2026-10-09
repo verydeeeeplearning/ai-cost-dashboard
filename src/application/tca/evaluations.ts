@@ -78,6 +78,16 @@ export class TcaEvaluations {
     const boundary = await tx.costLedgers.getBoundaryRevision(scope, scope.boundaryRevisionId)
     const ledger = await tx.costLedgers.getLedgerRevision(scope, scope.ledgerRevisionId)
     if (boundary === null || ledger === null) throw new PlatformError('NOT_FOUND')
+    if (purpose === 'process') {
+      if (tx.costLedgers.validateEconomicEvents) await tx.costLedgers.validateEconomicEvents(ledger)
+      else if (
+        ledger.lines.some(
+          (l) =>
+            l.sourceLineKey.startsWith('billing:') || l.tags.some((t) => t.startsWith('billing_')),
+        )
+      )
+        throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    }
     const definition =
       scope.outcomeDefinitionRevisionId === null
         ? null

@@ -1,3 +1,5 @@
+import { resolveBillingEconomicEvent } from '@/application/tca/fixed-economic-events'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import 'server-only'
 import { sql } from 'drizzle-orm'
 import type { BillingLedgerMaterializationRepository } from '@/application/enterprise/ports/billing-ledger-materialization-repository'
@@ -250,6 +252,35 @@ export class DrizzleBillingLedgerMaterializationRepository implements BillingLed
         Date.parse(`${row.original.periodEnd}T00:00:00Z`) > Date.parse(m.period.end)
       )
         fail()
+      if (v.version === 2) {
+        let event
+        try {
+          event = await resolveBillingEconomicEvent(
+            {
+              scope: v,
+              serviceId: m.serviceId,
+              provider: m.provider,
+              externalAccountId: m.externalAccountId,
+              period: {
+                start: `${row.original.periodStart}T00:00:00.000Z`,
+                end: `${row.original.periodEnd}T00:00:00.000Z`,
+                timeZone: 'UTC',
+              },
+              component: row.original.component as 'charge' | 'tax' | 'credit' | 'refund',
+              mappedEconomicEventId: row.mappedEconomicEventId,
+              planLines: selected.map((l) => l!),
+            },
+            new Sha256Hasher(),
+          )
+        } catch {
+          fail()
+        }
+        if (
+          !same(event.identity, row.economicEventIdentity) ||
+          event.economicEventId !== row.economicEventId
+        )
+          fail()
+      }
     }
   }
   async insert(value: BillingLedgerMaterialization) {
@@ -373,15 +404,71 @@ export class DrizzleBillingLedgerMaterializationRepository implements BillingLed
       await this.checkLedger(v, ledger)
       return
     }
+    // A new composed ledger may reference an immutable billing line without changing its original proof.
+    for (const line of ledger.lines) await this.verifyLine(line, ancestors)
+  }
+  /** Current adoption only: do not rewrite or invalidate a historical v1 read. */
+  async validateEconomicEvents(ledger: CostLedgerRevision) {
     if (
-      ledger.lines.some(
+      !ledger.lines.some(
         (l) =>
           l.sourceLineKey.startsWith('billing:') || l.tags.some((t) => t.startsWith('billing_')),
       )
     )
-      fail()
+      return
+    const seen = new Set<string>()
+    for (const line of ledger.lines) {
+      let eventId = line.economicEventId.toLowerCase()
+      if (
+        line.sourceLineKey.startsWith('billing:') ||
+        line.tags.some((t) => t.startsWith('billing_'))
+      ) {
+        await this.verifyLine(line)
+        const proof = this.lineBindings.get(`${line.organizationId}:${line.dataMode}:${line.id}`)
+        if (!proof) fail()
+        const row = proof.binding.rows.find((r) =>
+          proof.lines.some((l) => l.recordId === r.recordId && l.costLineRevisionId === line.id),
+        )
+        if (!row) fail()
+        if (proof.version === 2) eventId = row.economicEventId
+        else {
+          const m = proof.binding.mapping
+          const plan = await this.store.getLedgerRevision(proof, m.ledger.id)
+          if (!plan) fail()
+          try {
+            const event = await resolveBillingEconomicEvent(
+              {
+                scope: proof,
+                serviceId: m.serviceId,
+                provider: m.provider,
+                externalAccountId: m.externalAccountId,
+                period: {
+                  start: `${row.original.periodStart}T00:00:00.000Z`,
+                  end: `${row.original.periodEnd}T00:00:00.000Z`,
+                  timeZone: 'UTC',
+                },
+                component: row.original.component as 'charge' | 'tax' | 'credit' | 'refund',
+                mappedEconomicEventId: row.mappedEconomicEventId,
+                planLines: m.costLines.map((pin) =>
+                  plan.lines.find((l) => l.id === pin.id && l.payloadHash === pin.payloadHash)!,
+                ),
+              },
+              new Sha256Hasher(),
+            )
+            eventId = event.economicEventId
+          } catch {
+            throw new PlatformError('VALIDATION_BLOCKED', 'BILLING_ECONOMIC_EVENT_UNCONFIRMED')
+          }
+        }
+      }
+      if (line.inclusion === 'separate' || line.inclusion === 'unresolved') {
+        if (seen.has(eventId))
+          throw new PlatformError('VALIDATION_FAILED', 'DUPLICATE_ECONOMIC_EVENT')
+        seen.add(eventId)
+      }
+    }
   }
-  async verifyLine(line: CostLineRevision) {
+  async verifyLine(line: CostLineRevision, ancestors: ReadonlySet<string> = new Set()) {
     const cached = this.lineBindings.get(`${line.organizationId}:${line.dataMode}:${line.id}`)
     if (cached) {
       await this.checkLine(cached, line)
@@ -400,7 +487,7 @@ export class DrizzleBillingLedgerMaterializationRepository implements BillingLed
         fail()
       return
     }
-    const v = await this.load(line, String(row.id))
+    const v = await this.load(line, String(row.id), ancestors)
     if (!v) fail()
     await this.checkLine(v, line)
   }
