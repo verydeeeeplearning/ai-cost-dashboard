@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { ServerBillingNativeLedgerPanel } from './server-billing-native-ledger-panel'
+import { BillingVarianceDetail } from '@/presentation/enterprise/billing-variance-detail'
 import { ServerBillingObservationPanel } from './server-billing-observation-panel'
 import type { EconomicEvaluationRevision } from '@/domain/enterprise/economic-evaluation'
 import { EnterpriseObservationApiClient } from '@/infrastructure/api-client/enterprise-observation-api-client'
@@ -502,6 +503,14 @@ export function ServerBillingScopePanel() {
               : ''}{' '}
             · 인과 효과 미확인
           </p>
+          <BillingVarianceDetail
+            variance={comparison.variance}
+            currency={
+              comparison.costComparison.status === 'calculated'
+                ? comparison.costComparison.currency
+                : (mapping?.revision.currency ?? '통화 미입수')
+            }
+          />
           {comparison.lineage && (
             <details>
               <summary>고정 원문·파서·업무 매핑 근거</summary>
