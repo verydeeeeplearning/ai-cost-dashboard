@@ -1,0 +1,184 @@
+{
+  "checkedAtUtc": "2026-10-09T04:23:36.485894+00:00",
+  "integrationContractHead": "4702d2752352970eb35144749cf3c12b042d3b91",
+  "integrationCoverageEvidenceHeadUnchanged": "4702d2752352970eb35144749cf3c12b042d3b91",
+  "counterfactualServerSha": "d9e8c8032286e2d8e3579dd3b32cca40a20be509",
+  "sharedResourceServerSha": "54cad714287db812774da64bfa9f509b4b6985db",
+  "uiSourceShas": [
+    "24f9afb94a576d20618d7708c918a496fdfd678a",
+    "6c2f78b22d22968504154a8c6d03b03b934de5db"
+  ],
+  "changedOwnedFiles": [
+    "src/application/enterprise/dtos/demo-billing-counterfactual.ts",
+    "src/presentation/enterprise/billing-counterfactual-editor.tsx",
+    "src/presentation/enterprise/shared-resource-allocation-detail.tsx",
+    "test/unit/presentation/enterprise/billing-counterfactual-draft.test.ts",
+    "test/unit/presentation/enterprise/billing-counterfactual-editor.test.tsx",
+    "test/unit/presentation/enterprise/shared-resource-allocation-detail.test.tsx",
+    "src/presentation/enterprise/billing-variance-detail.tsx",
+    "src/app/enterprise/server/server-billing-scope-panel.tsx",
+    "test/unit/presentation/enterprise/billing-variance-detail.test.tsx"
+  ],
+  "findings": {
+    "counterfactual": "missing fields.counterfactual selection and persisted binding UI; current BillingMappingFields has no counterfactual",
+    "sharedResource": "existing resource+allocation save/read/change-preview connected; missing shared-resource-ledgers preview/save/read and native TC selection"
+  },
+  "implemented": {
+    "counterfactualEditor": "PASS unit, default disabled, prefix-only ordered7, UUID and unique cost-line validation; not attached to mapping write yet",
+    "varianceDetail": "PASS unit and static screen connection; server contributions/unknown/residual displayed, no browser decomposition",
+    "sharedResourceDetail": "PASS unit, original/allocation/unallocated separated and unknown preserved; not attached to native API yet"
+  },
+  "newTests": {
+    "newFiles": 4,
+    "newPass": 11,
+    "relatedFiles": 2,
+    "relatedPass": 5,
+    "total": {
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "test/unit/presentation/enterprise/billing-counterfactual-draft.test.ts",
+        "test/unit/presentation/enterprise/billing-counterfactual-editor.test.tsx",
+        "test/unit/presentation/enterprise/shared-resource-allocation-detail.test.tsx",
+        "test/unit/presentation/enterprise/billing-variance-detail.test.tsx",
+        "test/unit/presentation/enterprise/billing-observation-links.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-billing-scope-api-client.test.ts",
+        "--maxWorkers",
+        "1",
+        "--no-file-parallelism",
+        "--reporter=json",
+        "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\counterfactual-shared-resource\\ui-light\\ui-light-final.json"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "files": 6,
+      "passed": 16,
+      "failed": 0,
+      "unitScope": "jsdom/fixture only; no server browser or new DB"
+    }
+  },
+  "typecheck": {
+    "command": ["node", "node_modules/typescript/bin/tsc", "--noEmit", "--incremental", "false"],
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "checks": [
+    {
+      "name": "ui-light-lint-final",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "src/application/enterprise/dtos/demo-billing-counterfactual.ts",
+        "src/presentation/enterprise/billing-counterfactual-editor.tsx",
+        "src/presentation/enterprise/shared-resource-allocation-detail.tsx",
+        "test/unit/presentation/enterprise/billing-counterfactual-draft.test.ts",
+        "test/unit/presentation/enterprise/billing-counterfactual-editor.test.tsx",
+        "test/unit/presentation/enterprise/shared-resource-allocation-detail.test.tsx",
+        "src/presentation/enterprise/billing-variance-detail.tsx",
+        "src/app/enterprise/server/server-billing-scope-panel.tsx",
+        "test/unit/presentation/enterprise/billing-variance-detail.test.tsx"
+      ],
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "ui-light-arch-final",
+      "command": [
+        "node",
+        "node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
+        "src",
+        "--config",
+        ".dependency-cruiser.cjs"
+      ],
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "ui-light-format-check-final",
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "src/application/enterprise/dtos/demo-billing-counterfactual.ts",
+        "src/presentation/enterprise/billing-counterfactual-editor.tsx",
+        "src/presentation/enterprise/shared-resource-allocation-detail.tsx",
+        "test/unit/presentation/enterprise/billing-counterfactual-draft.test.ts",
+        "test/unit/presentation/enterprise/billing-counterfactual-editor.test.tsx",
+        "test/unit/presentation/enterprise/shared-resource-allocation-detail.test.tsx",
+        "src/presentation/enterprise/billing-variance-detail.tsx",
+        "src/app/enterprise/server/server-billing-scope-panel.tsx",
+        "test/unit/presentation/enterprise/billing-variance-detail.test.tsx"
+      ],
+      "exitCode": 0,
+      "status": "PASS"
+    }
+  ],
+  "pendingRequiredContractReceive": [
+    {
+      "path": "src/domain/enterprise/billing-counterfactual.ts",
+      "existsInUiCheckout": false,
+      "differsFromReference": true,
+      "referenceBytes": 5368,
+      "referenceSha256": "0b1ef94d9877f6733c19127aecfbeb7a2138f7385079083e16619c827fd36545"
+    },
+    {
+      "path": "src/domain/enterprise/billing-fixed-reference.ts",
+      "existsInUiCheckout": false,
+      "differsFromReference": true,
+      "referenceBytes": 96,
+      "referenceSha256": "a971e3380d8d650f81afa976b758deb4f2e8eac628b7aae24d94d672631a8c93"
+    },
+    {
+      "path": "src/domain/enterprise/billing-scope-mapping.ts",
+      "existsInUiCheckout": true,
+      "differsFromReference": true,
+      "referenceBytes": 3449,
+      "referenceSha256": "764ab8fb0f17fd30d0f87b32bb4436552817d1985a0491d3ab9d23ddb81267cb"
+    },
+    {
+      "path": "src/application/enterprise/ports/billing-scope-reader.ts",
+      "existsInUiCheckout": true,
+      "differsFromReference": true,
+      "referenceBytes": 4537,
+      "referenceSha256": "9ff37e9e52b689dbe9c170b3f1117d60874ad9cf8df1f33e48be0bf22587434f"
+    },
+    {
+      "path": "src/domain/tca/shared-resource-allocation.ts",
+      "existsInUiCheckout": false,
+      "differsFromReference": true,
+      "referenceBytes": 7427,
+      "referenceSha256": "844389cfa2c8116816548050212dd14eecc603488be8351ae60df6eefcedc3ef"
+    },
+    {
+      "path": "src/application/tca/shared-resource-ledger-commands.ts",
+      "existsInUiCheckout": false,
+      "differsFromReference": true,
+      "referenceBytes": 8639,
+      "referenceSha256": "1b07e81358fae6a8fde39e293e785db5e0d7fe141dc2af6aef1dc4b0b2f6f128"
+    },
+    {
+      "path": "src/application/tca/shared-resource-allocation-source.ts",
+      "existsInUiCheckout": false,
+      "differsFromReference": true,
+      "referenceBytes": 10285,
+      "referenceSha256": "1c55a5fd29233b591b36c38422812b6fbbdd510e0fbc00ce6ddda60875789267"
+    },
+    {
+      "path": "src/application/tca/ports/shared-resource-allocation.ts",
+      "existsInUiCheckout": false,
+      "differsFromReference": true,
+      "referenceBytes": 1010,
+      "referenceSha256": "d967464caa9a74c4eb43e8e60ffe07e3a15b562fe8cca54064c346e05221cd66"
+    }
+  ],
+  "receiptRequest": "8 exact blobs or common minimal typed DTO; confirmation pending; no copies performed",
+  "newBrowser": "UNRUN parent coverage priority not returned",
+  "newBuild": "UNRUN parent coverage priority not returned",
+  "newDiskDatabase": "UNRUN no new disk DB",
+  "oldReportsAndCriteriaUnchanged": true,
+  "actualCustomerAuthOrProduction": "UNRUN/out of scope",
+  "noCommonManualEditsOrMigrations": true,
+  "runtimePrerequisite": "actual new browser requires same integration4702 server handlers/UoW/official0048+0049 SQL; typed8 receipt alone is not native server integration acceptance",
+  "parentAction": "confirm exact typed8 receipt so owned adapter and screen selection writes can be completed, then return browser execution priority"
+}

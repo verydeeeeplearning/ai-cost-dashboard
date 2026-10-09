@@ -1,0 +1,35 @@
+{
+  "browserStartAllowed": false,
+  "minimalPlannedJourneys": [
+    {
+      "path": "/enterprise/synthetic-server/screens/actuals",
+      "scope": "synthetic demo only",
+      "actions": "fixed reproducedTC +ordered7 prefix selection, CAS mapping save/read, missing suffix/invalidtransition rejection, current read/process restriction, repeated click/cancel/revisit/correction and immutable historical variance/report",
+      "execution": "UNRUN requires typed adapter+same integration server fixture"
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/resources",
+      "scope": "synthetic demo only",
+      "actions": "reuse existing source/allocation selection; native preview→explicit save→fixed read→new TC; original3000000, 1800000/900000+unallocated300000 preserved; allocation correction then old ledger unchanged; unknown/capacity restriction; current read/process and mobile390/back",
+      "execution": "UNRUN requires typed adapter+same integration server fixture"
+    }
+  ],
+  "existingDedicatedNextCacheReuse": true,
+  "memoryPGliteReuseNoNewDiskDatabase": true,
+  "formalGuardPreflight": {
+    "root": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\.data\\enterprise-test-runs",
+    "logicalBytes": 2448075766,
+    "maxTotalBytes": 4294967296,
+    "additionalBytes": 268435456
+  },
+  "proposedAdditionalCacheBytes": 268435456,
+  "proposedAdditionalEvidenceBytesOutsideGuardRoot": 67108864,
+  "proposedTotalAdditionalBrowserBytes": 335544320,
+  "minimalFutureGrowthGuaranteed": false,
+  "proposalMeaning": "bounded initial reservation proposal for2journeys using existingcache, not observed runtime minimum; retain max4GiB guard and16GiB free check, stop own new execution rather than delete",
+  "buildSeparateAdditionalReservationBytes": 1073741824,
+  "buildExecuted": false,
+  "deletedArtifacts": false,
+  "guardChanged": false,
+  "port3192Listening": false
+}

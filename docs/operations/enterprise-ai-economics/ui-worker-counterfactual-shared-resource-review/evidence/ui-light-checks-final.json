@@ -1,0 +1,51 @@
+[
+  {
+    "name": "ui-light-lint-final",
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "src/application/enterprise/dtos/demo-billing-counterfactual.ts",
+      "src/presentation/enterprise/billing-counterfactual-editor.tsx",
+      "src/presentation/enterprise/shared-resource-allocation-detail.tsx",
+      "test/unit/presentation/enterprise/billing-counterfactual-draft.test.ts",
+      "test/unit/presentation/enterprise/billing-counterfactual-editor.test.tsx",
+      "test/unit/presentation/enterprise/shared-resource-allocation-detail.test.tsx",
+      "src/presentation/enterprise/billing-variance-detail.tsx",
+      "src/app/enterprise/server/server-billing-scope-panel.tsx",
+      "test/unit/presentation/enterprise/billing-variance-detail.test.tsx"
+    ],
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  {
+    "name": "ui-light-arch-final",
+    "command": [
+      "node",
+      "node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
+      "src",
+      "--config",
+      ".dependency-cruiser.cjs"
+    ],
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  {
+    "name": "ui-light-format-check-final",
+    "command": [
+      "node",
+      "node_modules/prettier/bin/prettier.cjs",
+      "--check",
+      "src/application/enterprise/dtos/demo-billing-counterfactual.ts",
+      "src/presentation/enterprise/billing-counterfactual-editor.tsx",
+      "src/presentation/enterprise/shared-resource-allocation-detail.tsx",
+      "test/unit/presentation/enterprise/billing-counterfactual-draft.test.ts",
+      "test/unit/presentation/enterprise/billing-counterfactual-editor.test.tsx",
+      "test/unit/presentation/enterprise/shared-resource-allocation-detail.test.tsx",
+      "src/presentation/enterprise/billing-variance-detail.tsx",
+      "src/app/enterprise/server/server-billing-scope-panel.tsx",
+      "test/unit/presentation/enterprise/billing-variance-detail.test.tsx"
+    ],
+    "exitCode": 0,
+    "status": "PASS"
+  }
+]
