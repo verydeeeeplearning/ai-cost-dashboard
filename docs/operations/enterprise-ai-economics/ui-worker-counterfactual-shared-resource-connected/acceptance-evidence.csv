@@ -1,0 +1,21 @@
+id,criterion,status,evidenceKind,evidence
+CF01,기본 off·7단계 연속 prefix·UUID·고정 비용행 선택,PASS,mock/unit,prior preserved draft/editor and current selection tests
+CF02,v2 선택 재방문 복원·미선택 단계 null,PASS,mock/unit,billing-counterfactual-panel/selection tests
+CF03,선택 실행 currentread 재조회·같은 조직/모드·restricted 차단,PASS,mock/unit,billing-counterfactual-selection/panel tests
+CF04,취소 write0·반복 확인 write1·mapping CAS에 ID만 전달,PASS,mock/unit,billing-counterfactual-panel +enterprise-ui-counterfactual-mapping
+CF05,서버 차이·미산정·잔차·고정 binding 표시,PASS,mock/unit/static connection,prior BillingVarianceDetail tests; source panel wiring
+CF06,실제 서버 v2 저장·process 회수·잘못된 요인 전이 거절·고정 보고 불변,UNRUN,actual HTTP/browser,needs complete native runtime and scheduled browser window
+SR01,정확8 공통 typed 파일 SHA256 수신·원본 무수정,PASS,actual file read/receipt,typed-eight-receiving-receipt.json; receiving-only f6884255
+SR02,기존 공유 자원/배부 선택을 native preview/save/read로 연결,PASS,mock/unit,enterprise-shared-resource-api-client +native panel
+SR03,편집 원장 배부 정책 ID 저장·null 유지·잘못된 UUID 안내,PASS,mock/unit,tca-ledger-allocation-policy tests
+SR04,저장 편집 원장 currentread로 경계 선택·불일치 거절·ID 재방문,PASS,mock/unit,shared-resource-native-panel tests
+SR05,원래3M·배부1.8M/.9M·미배부.3M 분리·capacity unknown 유지,PASS,mock/unit,preserved allocation detail +native panel fixtures; amounts are mock server responses
+SR06,native 저장 취소·반복 확인·고정 GET 후 결과 채택,PASS,mock/unit,shared-resource-native-panel tests
+SR07,새 TC의 scope·boundary/ledger·manifest/hash·preview fingerprint 확인,PASS,mock/unit,shared-resource-native-selection/panel tests
+SR08,배부 선택 변경은 이전 결과 유지·새 TC 차단,PASS,mock/unit,shared-resource-native-panel rerender test
+SR09,현재read 회수/restricted는 비용·TC 미리보기·CSV 표시 제거,PASS,mock/unit,shared-resource-native-panel currentread/restricted/CSV tests
+SR10,현재 고정 TC CSV에 full·expectedFingerprint 요청,PASS,mock/unit,shared-resource-native-panel CSV spy test; no actual file HTTP claim
+SR11,native SQL 저장·권한·원천 proof·current process replay 차단,UNRUN,actual HTTP/DB/browser,owner server evidence exists separately; UI worker has not executed
+SR12,배부 정정 후 과거 원장/TC/보고 유지·실제 CSV,UNRUN,actual browser,resources native journey pending
+UI01,저장·재방문·정정·반복 클릭·취소·뒤로가기·모바일390,UNRUN,actual browser,two minimal actuals/resources journeys pending owner runtime/window
+UI02,소유51파일184시험·최종 타입·해당lint·arch·format,PASS,actual tooling/mock unit,connections-final-all +controller-final +typecheck-final +final checks

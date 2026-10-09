@@ -1,0 +1,24 @@
+--- 
+
++++ 
+
+@@ -244,13 +244,11 @@
+
+     const api = mocks(),
+       user = userEvent.setup(),
+       prefix = `shared-native:${nativeScope.organizationId}:demo:${props.poolId}`
+-    const csv = vi
+-      .spyOn(EnterpriseTcaApiClient.prototype, 'exportCsv')
+-      .mockResolvedValue({
+-        fileName: 'synthetic-fixed.csv',
+-        mimeType: 'text/csv',
+-        content: 'fixture metadata',
+-      })
++    const csv = vi.spyOn(EnterpriseTcaApiClient.prototype, 'exportCsv').mockResolvedValue({
++      fileName: 'synthetic-fixed.csv',
++      mimeType: 'text/csv',
++      content: 'fixture metadata',
++    })
+     sessionStorage.setItem('enterprise-server-ref:' + prefix + ':ledger', sharedNative.revision.id)
+     sessionStorage.setItem('enterprise-server-ref:' + prefix + ':tc', nativeTcView.runId)
+     render(<ServerSharedResourceLedgerPanel {...props} />)

@@ -1,0 +1,52 @@
+{
+  "requestedByUser": "최종 브라우저 root·TC CSV 수리와 portfolio-state 정확한 SHA 및 typed 반환/경로를 Orchestrator에 전달해 확인 요청",
+  "delivery": "parent automatic handoff; no cross-thread send tool is exposed in this worker",
+  "referenceCommit": "4702d2752352970eb35144749cf3c12b042d3b91",
+  "rootTcCsvHistoryCommit": "8c3207b13492adb32d85e9c05cdec57c45f3a5e5",
+  "rootFile": "src/app/enterprise/server-workspace-client.tsx",
+  "tcCsvFile": "src/application/tca/evaluations.ts",
+  "portfolioStateHistoryCommit": "ddbd48ddd41d9ed704928b517e9b42772d67308a",
+  "portfolioHttpFile": "src/infrastructure/http/routes/enterprise-investment-state-api.ts",
+  "portfolioTypedFile": "src/application/enterprise/use-cases/read-portfolio-budget-state.ts",
+  "portfolioJsonAdapter": "src/application/enterprise/dtos/investment-json.ts",
+  "paths": [
+    {
+      "method": "GET",
+      "path": "/api/organizations/{organizationId}/enterprise/portfolios/{portfolioId}/authorizations?dataMode=demo|customer",
+      "typedReturn": "PortfolioAuthorizationRecord|null; investmentToJson"
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/{organizationId}/enterprise/portfolios/{portfolioId}/budget-links?dataMode=demo|customer",
+      "typedReturn": "PortfolioBudgetReadState{authorization,links,summary}; investmentToJson"
+    }
+  ],
+  "restriction": "history/file read verification only; current integration execution priority and complete native runtime receipt still need owner handoff",
+  "byteComparisons": [
+    {
+      "path": "src/app/enterprise/server-workspace-client.tsx",
+      "referenceSha256": "020d1caeff0660e711309f62b12e7e16029920486518909414dd0463414e3e16",
+      "localEqual": true
+    },
+    {
+      "path": "src/application/tca/evaluations.ts",
+      "referenceSha256": "77a66db56381e9e7cba046d45095bd3ed6f64288c233910381abf00aaa9e037c",
+      "localEqual": false
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-investment-state-api.ts",
+      "referenceSha256": "9b7c57603f557f23114bd8d117a057e7416126c465eed4e9316b89b4c5eeaba8",
+      "localEqual": true
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-portfolio-budget-state.ts",
+      "referenceSha256": "0103dd8a8a3a44396f293ce5d9e0b37ebb5ccc4f4aa95bf4e276ada6223ad251",
+      "localEqual": true
+    },
+    {
+      "path": "src/application/enterprise/dtos/investment-json.ts",
+      "referenceSha256": "e3067ec60030372baff48a3c3524a0173734692ab52e0f56a7821801a92f143e",
+      "localEqual": true
+    }
+  ]
+}

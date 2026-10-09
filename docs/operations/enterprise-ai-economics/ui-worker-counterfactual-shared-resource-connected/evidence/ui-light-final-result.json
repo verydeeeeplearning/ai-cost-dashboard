@@ -1,0 +1,24 @@
+{
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "test/unit/presentation/enterprise/billing-counterfactual-draft.test.ts",
+    "test/unit/presentation/enterprise/billing-counterfactual-editor.test.tsx",
+    "test/unit/presentation/enterprise/shared-resource-allocation-detail.test.tsx",
+    "test/unit/presentation/enterprise/billing-variance-detail.test.tsx",
+    "test/unit/presentation/enterprise/billing-observation-links.test.ts",
+    "test/unit/infrastructure/api-client/enterprise-ui-billing-scope-api-client.test.ts",
+    "--maxWorkers",
+    "1",
+    "--no-file-parallelism",
+    "--reporter=json",
+    "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\counterfactual-shared-resource\\ui-light\\ui-light-final.json"
+  ],
+  "exitCode": 0,
+  "status": "PASS",
+  "files": 6,
+  "passed": 16,
+  "failed": 0,
+  "unitScope": "jsdom/fixture only; no server browser or new DB"
+}

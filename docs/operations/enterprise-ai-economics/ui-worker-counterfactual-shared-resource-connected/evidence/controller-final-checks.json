@@ -1,0 +1,41 @@
+[
+  {
+    "name": "controller-final",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "test/unit/presentation/enterprise/billing-counterfactual-panel.test.tsx",
+      "--maxWorkers",
+      "1",
+      "--no-file-parallelism",
+      "--reporter=json",
+      "--outputFile=output\\enterprise-ui-v6v7\\counterfactual-shared-resource\\ui-light\\controller-final.json"
+    ],
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  {
+    "name": "controller-final-lint",
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "test/support/enterprise-ui-counterfactual-controller.ts",
+      "test/unit/presentation/enterprise/billing-counterfactual-panel.test.tsx"
+    ],
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  {
+    "name": "controller-final-format",
+    "command": [
+      "node",
+      "node_modules/prettier/bin/prettier.cjs",
+      "--check",
+      "test/support/enterprise-ui-counterfactual-controller.ts",
+      "test/unit/presentation/enterprise/billing-counterfactual-panel.test.tsx"
+    ],
+    "exitCode": 0,
+    "status": "PASS"
+  }
+]
