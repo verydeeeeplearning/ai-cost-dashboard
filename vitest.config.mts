@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { randomUUID } from 'node:crypto'
 import react from '@vitejs/plugin-react'
 import { configDefaults, defineConfig } from 'vitest/config'
+import { assertEnterpriseTestStorageBudget } from './test/support/enterprise-test-storage-budget.mjs'
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
 // coordinator에서 한 번 생성해 모든 프로젝트/worker의 새 디스크 DB 상한을 공유한다.
@@ -17,6 +18,7 @@ const databaseTests = [
   'test/integration/application/platform/**/*.test.ts',
 ]
 
+await assertEnterpriseTestStorageBudget()
 export default defineConfig({
   plugins: [react()],
   resolve: {

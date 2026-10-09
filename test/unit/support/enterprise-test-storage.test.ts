@@ -1,14 +1,48 @@
 import { randomUUID } from 'node:crypto'
-import { mkdtemp, readFile, readdir } from 'node:fs/promises'
+import { mkdtemp, readFile, readdir, writeFile, mkdir } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   EnterpriseDiskFixtureBudget,
   enterpriseDiskLimits,
+  assertEnterpriseTestStorageBudget,
 } from '../../support/enterprise-test-storage'
 
 describe('새 시험 디스크의 공유 상한과 원본 보존', () => {
+  it('이전 실행들이 누적 상한을 넘으면 새 실행 폴더도 만들지 않고 기존 bytes를 보존한다', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'enterprise-storage-total-')),
+      previous = join(root, randomUUID())
+    await mkdir(previous)
+    const file = join(previous, 'retained.bin'),
+      original = Buffer.alloc(128, 7)
+    await writeFile(file, original, { flag: 'wx' })
+    const before = await readdir(root),
+      budget = new EnterpriseDiskFixtureBudget(randomUUID(), root, async () => 100 * 1024 ** 3, 127)
+    await expect(budget.reserve('new-oracle')).rejects.toThrow('TEST_STORAGE_TOTAL')
+    expect(await readdir(root)).toEqual(before)
+    expect(await readFile(file)).toEqual(original)
+    await expect(assertEnterpriseTestStorageBudget(root, 0, 128)).resolves.toMatchObject({
+      logicalBytes: 128,
+    })
+    await expect(assertEnterpriseTestStorageBudget(root, 1, 128)).rejects.toThrow(
+      'TEST_STORAGE_TOTAL',
+    )
+  })
+  it('기존 누적량과 새 fixture의 최대 예약량을 함께 검사한다', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'enterprise-storage-headroom-')),
+      file = join(root, 'retained.json')
+    await writeFile(file, 'fixed', { flag: 'wx' })
+    const budget = new EnterpriseDiskFixtureBudget(
+      randomUUID(),
+      root,
+      async () => 100 * 1024 ** 3,
+      enterpriseDiskLimits.maxFixtureBytes + 4,
+    )
+    await expect(budget.reserve('new-oracle')).rejects.toThrow('TEST_STORAGE_TOTAL')
+    expect(await readdir(root)).toEqual(['retained.json'])
+    expect(await readFile(file, 'utf8')).toBe('fixed')
+  })
   it('독립 budget들이 동시에 요청해도 합계8개만 예약하고 기존 manifest bytes를 유지한다', async () => {
     const root = await mkdtemp(join(tmpdir(), 'enterprise-storage-count-')),
       runId = randomUUID()

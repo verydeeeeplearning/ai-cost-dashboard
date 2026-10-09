@@ -1,14 +1,18 @@
 import { randomUUID } from 'node:crypto'
-import { link, mkdir, open, readFile, readdir, stat, statfs, writeFile } from 'node:fs/promises'
+import { link, mkdir, open, readFile, statfs, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { PGlite } from '@electric-sql/pglite'
 
-const GiB = 1024 ** 3
-export const enterpriseDiskLimits = {
-  maxFixtures: 8,
-  minFreeBytes: 16 * GiB,
-  maxFixtureBytes: 512 * 1024 ** 2,
-} as const
+import {
+  enterpriseDiskLimits,
+  enterpriseTestStorageBytes,
+  assertEnterpriseTestStorageBudget,
+} from './enterprise-test-storage-budget.mjs'
+export {
+  enterpriseDiskLimits,
+  enterpriseTestStorageBytes,
+  assertEnterpriseTestStorageBudget,
+} from './enterprise-test-storage-budget.mjs'
 
 /** Vitest coordinator가 설정한 ID를 모든 worker가 공유한다. standalone 실행은 새 ID다. */
 export function enterpriseTestRunId() {
@@ -39,11 +43,17 @@ export class EnterpriseDiskFixtureBudget {
       const info = await statfs(resolve('.'))
       return info.bavail * info.bsize
     },
+    private readonly maxTotalBytes: number = enterpriseDiskLimits.maxTotalBytes,
   ) {
     if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(runId)) {
       throw new Error('시험 저장 run ID는 UUID여야 합니다')
     }
     this.directory = join(root, runId)
+    this.root = root
+  }
+  private readonly root: string
+  preflight(additionalBytes = 0) {
+    return assertEnterpriseTestStorageBudget(this.root, additionalBytes, this.maxTotalBytes)
   }
 
   async record(kind: string, details: Record<string, unknown>) {
@@ -60,6 +70,7 @@ export class EnterpriseDiskFixtureBudget {
   }
 
   private async publishHeader() {
+    await this.preflight()
     await mkdir(this.directory, { recursive: true })
     const header = {
       format: 'enterprise-test-storage/1',
@@ -83,6 +94,7 @@ export class EnterpriseDiskFixtureBudget {
 
   async reserve(purpose: string) {
     if (!/^[a-z][a-z0-9-]{0,79}$/.test(purpose)) throw new Error('고정 시험 purpose가 필요합니다')
+    await this.preflight(enterpriseDiskLimits.maxFixtureBytes)
     await this.initialize()
     const available = await this.freeBytes()
     if (available < enterpriseDiskLimits.minFreeBytes) {
@@ -119,23 +131,14 @@ export class EnterpriseDiskFixtureBudget {
   }
 
   async closed(directory: string, purpose: string) {
-    const total = async (root: string): Promise<number> => {
-      let bytes = 0
-      for (const entry of await readdir(root, { withFileTypes: true })) {
-        const path = join(root, entry.name)
-        if (entry.isSymbolicLink())
-          throw new Error('시험 DB 내부 symbolic link는 허용하지 않습니다')
-        bytes += entry.isDirectory() ? await total(path) : (await stat(path)).size
-      }
-      return bytes
-    }
-    const bytes = await total(directory)
+    const bytes = await enterpriseTestStorageBytes(directory)
     await this.record('disk-closed', { directory, purpose, logicalBytes: bytes })
     if (bytes > enterpriseDiskLimits.maxFixtureBytes) {
       throw new Error(
         'TEST_STORAGE_SIZE: 단일 fixture 512MiB 상한을 초과했습니다. 자료는 보존합니다.',
       )
     }
+    await this.preflight()
   }
 }
 
@@ -166,6 +169,7 @@ export async function createEnterpriseTestPglite(
 ): Promise<MemoryFixture | DiskFixture> {
   const runId = enterpriseTestRunId(),
     budget = new EnterpriseDiskFixtureBudget(runId)
+  await budget.preflight()
   const directory = options.durable ? await budget.reserve(purpose) : null
   const client = directory
     ? new PGlite(directory, { loadDataDir: options.loadDataDir })

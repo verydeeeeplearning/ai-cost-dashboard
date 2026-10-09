@@ -465,3 +465,8 @@ cf94f203 workers2 전체 실행은 C:0GiB로 로그 기록이 실패해 exit1이
 ### 2026-10-09 J07·J08 전달 leaf 수신
 
 bdab44b1→092990fe,6d1d92c3→3d27366f,24273521→d7444068,62b47a17→0a9147f5로 지정4leaf를 통합했다. receiving-only39f2a001/71b15df0는 제외했다. 각 원본/수신 커밋271fileblob와 보고manifest248/native222 SHA256·길이 불일치0이다. 수신HEAD typecheck/arch1717·8975/static 및 source ESLint0warning/Prettier PASS, fetch mock 계약2파일4PASS다. 원본worker의 ChromiumJ07=3/J08=6 및 owning125/127는 checkpoint증거로 보존하고 최신HEAD 실제브라우저 재실행으로 전용하지 않는다. J07전체FAIL·J08/C10전체UNRUN 및 J08buildUNRUN 유지, 원본180의 역사적96/0/84를 최신전체판정으로 승격하지 않는다. j07-j08-receiving/README.md와 bytes-verification.json에 기록한다. 추가UI59bb41aa는 전용branch에서 확인했으나 아직인계되지않아수신하지않았다. 기존3closedDB존재를확인했고 새disk/Next/build/coverage는 시작하지않았다. 부모정리9절대경로·UI빌드조율과 청구반사실/downstream계보·정상publicpointer/contract/revenue/Economic복합경로 검증이 남아 있다.
+
+
+### 2026-10-09 누적 시험 저장 상한 검사
+
+부모의 직접 구현 재개 범위에서 전체 .data/enterprise-test-runs 누적4GiB preflight를 Vitest 시작/fixture 생성/최대512MiB disk 예약/close 뒤에 연결했다. 실측206436851B·5982files, Temp 의미 반례를 포함한 storage5PASS다. 넘으면 새 run 폴더·DB 생성 전 중단하고 기존 bytes를 보존하며 링크를 따라가지 않는다. live OS quota·독립 process 전역예약이 아니고 자동삭제0이다. 원문 native receipt와 범위는 full-regression/test-storage-mitigation/aggregate-guard/에 연결한다. 청구 고정 원장 신규8PASS는 별도 구현 중이며 이 checkpoint로 전체55/180·브라우저·운영 완료를 선언하지 않는다.

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다 > 암호화 backup의 전체162table 복원에서 새 proof strict reader도 실행한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/http/billing-ledger-materialization.test.ts (8 tests) 21755ms
+   ✓ 확정 청구에서 고정 native TC 원장을 생성한다 (8)
+     ✓ 30USD 원천을 저장하고 Input7/Result3 고정 실행과 서버 CSV에 연결한다 6017ms
+     ✓ 같은 명령 재시도는 원장과 감사1건을 유지하고 같은 key의 본문 변경을 거부한다 1976ms
+     ✓ 청구 head 교체 뒤 과거 원장을 복원하며 오래된 fingerprint로 신규 저장하지 않는다 1889ms
+     ✓ 최초 생성 감사 실패는 identity·행·proof·감사를 같은 tx에서 rollback한다 1272ms
+     ✓ 처리 권리 회수 뒤 신규 저장·멱등 replay는 차단하고 과거 고정 조회는 유지한다 2038ms
+     ✓ 원천·proof 해시를 함께 맞춘 금액 위조도 native 원문 대사에서 거부한다 1710ms
+     ✓ 정정은 별도 고정 개정을 저장하고 이전 개정 및 계획을 보존한다 2642ms
+     ✓ 암호화 backup의 전체162table 복원에서 새 proof strict reader도 실행한다 4208ms
+ ✓ |node| test/unit/support/enterprise-test-storage.test.ts (5 tests) 61ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  09:59:24
+   Duration  26.41s (tests 83%, transform 12%, import 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/billing-ledger-oracles-3-f6ad32b7-31c7-44c2-89b7-2c2883e9ab4a/results.json
