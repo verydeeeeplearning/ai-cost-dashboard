@@ -2,6 +2,19 @@
 import { useState } from 'react'
 import { ServerBillingNativeLedgerPanel } from './server-billing-native-ledger-panel'
 import { BillingVarianceDetail } from '@/presentation/enterprise/billing-variance-detail'
+import { BillingCounterfactualEditor } from '@/presentation/enterprise/billing-counterfactual-editor'
+import {
+  emptyBillingCounterfactualDraft,
+  billingCounterfactualDraftIssue,
+  billingFactorLabels,
+} from '@/application/enterprise/dtos/demo-billing-counterfactual'
+import {
+  billingCounterfactualSelection,
+  restoreBillingCounterfactualDraft,
+  readAccessibleCounterfactualRuns,
+} from './billing-counterfactual-selection'
+import { EnterpriseTcaApiClient } from '@/infrastructure/api-client/enterprise-tca-api-client'
+import { serverPersistentCommandKey } from './server-persistent-command-key'
 import { ServerBillingObservationPanel } from './server-billing-observation-panel'
 import type { EconomicEvaluationRevision } from '@/domain/enterprise/economic-evaluation'
 import { EnterpriseObservationApiClient } from '@/infrastructure/api-client/enterprise-observation-api-client'
@@ -37,6 +50,7 @@ import {
   useServerInitialLoad,
 } from './server-workspace-session'
 import type { ServerWorkspaceBootstrap } from './server-workspace-types'
+const tcaApi = new EnterpriseTcaApiClient(serverWorkspaceApi)
 const api = new EnterpriseBillingScopeApiClient(serverWorkspaceApi),
   observationApi = new EnterpriseObservationApiClient(serverWorkspaceApi)
 export function ServerBillingScopePanel() {
@@ -55,12 +69,17 @@ export function ServerBillingScopePanel() {
     [valueIds, setValueIds] = useState(''),
     [economicId, setEconomicId] = useState(''),
     [economic, setEconomic] = useState<EconomicEvaluationRevision | null>(null),
+    [counterDraft, setCounterDraft] = useState(emptyBillingCounterfactualDraft),
+    [counterPins, setCounterPins] = useState<
+      Awaited<ReturnType<typeof readAccessibleCounterfactualRuns>>
+    >([]),
     [components, setComponents] = useState('charge'),
     [replace, setReplace] = useState(false),
     [join, setJoin] = useState<'cost_only' | 'cost_outcome_value'>('cost_only'),
     [dialog, setDialog] = useState<'preview' | 'confirm' | 'mapping' | null>(null)
   const command = useServerCommand(() => {
     setBootstrap(null)
+    setCounterPins([])
     setPreview(null)
     setImported(null)
     setMapping(null)
@@ -99,6 +118,7 @@ export function ServerBillingScopePanel() {
       const c = await api.compare(next, v.revision.id, join, undefined, signal)
       signal.throwIfAborted()
       setMapping(v)
+      setCounterDraft(restoreBillingCounterfactualDraft(v.revision.counterfactual))
       setOutcomeId(v.revision.outcome?.id ?? '')
       setValueIds(v.revision.values.map((x) => x.id).join(', '))
       setEconomicId(v.revision.economicEvaluation?.id ?? '')
@@ -113,6 +133,7 @@ export function ServerBillingScopePanel() {
       !!base &&
       !!preview &&
       links !== null &&
+      billingCounterfactualDraftIssue(counterDraft) === null &&
       rowIds.length > 0 &&
       rowIds.every((id) => rules[id]?.trim())
   const execute = () =>
@@ -159,9 +180,18 @@ export function ServerBillingScopePanel() {
       } else if (dialog === 'mapping') {
         if (!base || !preview || !canMap)
           throw new Error('모든 청구 행의 사건 ID와 고정 참조가 필요합니다.')
+        const counterfactual = billingCounterfactualSelection(counterDraft)
+        if (counterfactual)
+          setCounterPins(
+            await readAccessibleCounterfactualRuns(scope, counterfactual, tcaApi, signal),
+          )
+        // bootstrap의 기존 선택을 새 사용자 초안으로 자동 계승하지 않는다.
+        const { counterfactual: ignoredBaseSelection, ...billingBase } = base
+        void ignoredBaseSelection
         const fields: BillingMappingFields = {
-            ...base,
+            ...billingBase,
             ...links!,
+            ...(counterfactual ? { counterfactual } : {}),
             admissionIds: [preview.admission.id],
             components: components === 'charge' ? ['charge'] : ['charge', 'tax', 'credit'],
             rowRules: rowIds.map((sourceRecordId) => ({
@@ -173,19 +203,19 @@ export function ServerBillingScopePanel() {
             ? { revisionId: mapping.revision.id, generation: mapping.generation }
             : null
         const body = { fields, expected },
+          mappingKey = counterfactual
+            ? await serverPersistentCommandKey(
+                `billing-counterfactual:${scope.organizationId}:${mapping?.mappingId ?? 'new'}`,
+                body,
+              )
+            : command.key(mapping ? 'billing-revise' : 'billing-create', body),
           v =
             mapping && expected
-              ? await api.revise(
-                  scope,
-                  mapping.mappingId,
-                  fields,
-                  expected,
-                  command.key('billing-revise', body),
-                  signal,
-                )
-              : await api.create(scope, fields, command.key('billing-create', body), signal)
+              ? await api.revise(scope, mapping.mappingId, fields, expected, mappingKey, signal)
+              : await api.create(scope, fields, mappingKey, signal)
         signal.throwIfAborted()
         setMapping(v)
+        setCounterDraft(restoreBillingCounterfactualDraft(v.revision.counterfactual))
         setComparison(null)
         setEconomic(null)
         rememberServerRef('billingMapping', v.mappingId)
@@ -301,6 +331,41 @@ export function ServerBillingScopePanel() {
           </ScreenAction>
         </div>
       )}
+      <BillingCounterfactualEditor
+        draft={counterDraft}
+        busy={command.busy}
+        onChange={(draft) => {
+          setCounterDraft(draft)
+          setCounterPins([])
+          setDialog(null)
+        }}
+      />
+      <ScreenAction
+        unavailable={
+          command.busy ||
+          !scope ||
+          !counterDraft.enabled ||
+          billingCounterfactualDraftIssue(counterDraft) !== null
+        }
+        onClick={() =>
+          void command.run(async (signal) => {
+            if (!scope) throw new Error('고정 조직 범위가 필요합니다.')
+            const selected = billingCounterfactualSelection(counterDraft)
+            if (selected)
+              setCounterPins(
+                await readAccessibleCounterfactualRuns(scope, selected, tcaApi, signal),
+              )
+          })
+        }
+      >
+        반사실 고정 실행 현재 읽기 확인
+      </ScreenAction>
+      {counterPins.length > 0 && (
+        <p data-testid="counterfactual-current-read">
+          고정 실행 {counterPins.length}개 현재 읽기 확인 · 저장 처리 권한은 서버가 다시 확인합니다.
+        </p>
+      )}
+
       {preview && (
         <div>
           <p>
@@ -517,6 +582,26 @@ export function ServerBillingScopePanel() {
               <p>
                 mapping {comparison.lineage.mapping.id} / {comparison.lineage.mapping.payloadHash}
               </p>
+              {comparison.lineage.counterfactual && (
+                <div data-testid="counterfactual-fixed-binding">
+                  <p>
+                    고정 반사실 {comparison.lineage.counterfactual.format} · engine{' '}
+                    {comparison.lineage.counterfactual.engineVersion} /{' '}
+                    {comparison.lineage.counterfactual.engineArtifactHash} · 정책{' '}
+                    {comparison.lineage.counterfactual.policyVersion} · 합성 의존
+                  </p>
+                  <p>
+                    재현 TC {comparison.lineage.counterfactual.reproduced.runId} /{' '}
+                    {comparison.lineage.counterfactual.reproduced.fingerprint}
+                  </p>
+                  {comparison.lineage.counterfactual.steps.map((step) => (
+                    <p key={step.factor}>
+                      {billingFactorLabels[step.factor]} ·{' '}
+                      {step.run ? `${step.run.runId} / ${step.run.fingerprint}` : step.reasonCode}
+                    </p>
+                  ))}
+                </div>
+              )}
               {comparison.lineage.sources.map((s) => (
                 <p key={s.admission.id}>
                   admission {s.admission.id} · raw {s.rawBytesHash} · parser {s.parser.version} /{' '}

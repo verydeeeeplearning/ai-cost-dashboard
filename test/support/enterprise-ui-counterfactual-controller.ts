@@ -1,0 +1,216 @@
+import type {
+  BillingPreviewView,
+  BillingMappingView,
+  BillingFixtureView,
+} from '@/infrastructure/api-client/enterprise-billing-scope-api-client'
+import type { BillingImportDetailDto } from '@/application/platform/dtos/billing'
+import type { BillingMappingFields } from '@/domain/enterprise/billing-scope-mapping'
+import type { BillingCounterfactualBinding } from '@/domain/enterprise/billing-counterfactual'
+import type { BillingScopeComparisonDto } from '@/application/enterprise/dtos/billing-scope-comparison'
+import type { ServerWorkspaceBootstrap } from '@/app/enterprise/server/server-workspace-types'
+import { emptyBillingCounterfactualDraft } from '@/application/enterprise/dtos/demo-billing-counterfactual'
+import {
+  nativeId,
+  nativeScope,
+  nativeScenario,
+  nativeTcView,
+  nativeDocument,
+} from './enterprise-ui-native-selections'
+const period = { start: '2026-10-01T00:00:00Z', end: '2026-11-01T00:00:00Z', timeZone: 'UTC' }
+const meta = (n: number) => ({
+  ...nativeScope,
+  id: nativeId(n),
+  entityId: nativeId(n + 100),
+  revisionNo: 1,
+  parentRevisionId: null,
+  schemaVersion: 1,
+  payloadHash: 'a'.repeat(64),
+  createdAt: '2026-10-01T00:00:00Z',
+  createdBy: nativeId(202),
+})
+const pin = { id: nativeId(851), payloadHash: 'a'.repeat(64) }
+export const counterBinding: BillingCounterfactualBinding = {
+  format: 'billing-counterfactual/1',
+  engineVersion: 'unit-fixture-engine',
+  engineArtifactHash: 'b'.repeat(64),
+  policyVersion: 'unit-fixture-policy',
+  syntheticDependency: true,
+  reproduced: {
+    runId: nativeTcView.runId,
+    inputHash: nativeDocument.inputHash,
+    resultHash: nativeDocument.resultHash,
+    fingerprint: nativeDocument.fingerprint,
+    boundary: pin,
+    ledger: pin,
+    costLines: [],
+  },
+  steps: emptyBillingCounterfactualDraft().steps.map(({ factor }) => ({
+    factor,
+    run: null,
+    reasonCode: 'COUNTERFACTUAL_INPUT_UNAVAILABLE',
+  })),
+}
+export const counterFields: BillingMappingFields = {
+  dataMode: 'demo',
+  serviceId: nativeId(301),
+  serviceRevisionId: nativeId(302),
+  planLedgerRevisionId: nativeId(803),
+  boundaryRevisionId: nativeId(801),
+  definitionRevisionId: nativeId(850),
+  selectedCostLineRevisionIds: [nativeId(804)],
+  admissionIds: [nativeId(860)],
+  components: ['charge'],
+  rowRules: [{ sourceRecordId: 'unit-billing-row', economicEventId: 'unit-billing-event' }],
+  outcomeDatasetRevisionId: null,
+  valueRevisionIds: [],
+  economicEvaluationRevisionId: null,
+}
+/** 공통 typed 제품 계약을 사용하는 단위 응답이다. 원문 proof나 서버 실행의 증거로 사용하지 않는다. */
+export const counterBootstrap: Pick<ServerWorkspaceBootstrap, 'scenario' | 'billing'> = {
+  scenario: nativeScenario,
+  billing: counterFields,
+}
+export const counterFixture: BillingFixtureView = {
+  fixtureId: 'B-CASH-BASE',
+  provider: 'unit-synthetic',
+  externalAccountId: 'unit-account',
+  costKind: 'invoiced_cost',
+  period,
+  rawBytesHash: 'a'.repeat(64),
+  parser: {
+    version: 'billing-csv/1',
+    artifactHash: 'b'.repeat(64),
+    fieldMappingHash: 'c'.repeat(64),
+  },
+  origin: 'bundled_synthetic_fixture',
+  syntheticDependency: true,
+}
+export const counterImport: BillingImportDetailDto = {
+  import: {
+    id: nativeId(861),
+    provider: counterFixture.provider,
+    externalAccountId: counterFixture.externalAccountId,
+    sourceKind: 'csv',
+    recordKind: 'cost',
+    costKind: 'invoiced_cost',
+    grain: 'month',
+    periodStart: '2026-10-01',
+    periodEnd: '2026-11-01',
+    fileName: 'unit.csv',
+    fileHash: 'a'.repeat(64),
+    status: 'previewed',
+    completeness: 'complete',
+    rowCount: 1,
+    errorCount: 0,
+    validRowCount: 1,
+    totals: { costs: [], usage: [] },
+    createdAt: '2026-10-01T00:00:00Z',
+    confirmedAt: null,
+    rejectedAt: null,
+    rejectReason: null,
+  },
+  duplicate: false,
+  nextCursor: null,
+  overlap: { currentImportIds: [], includesComplete: false },
+  confirmable: { complete: true, partial: false },
+  records: [
+    {
+      rowNumber: 1,
+      sourceRecordId: 'unit-billing-row',
+      periodStart: '2026-10-01',
+      periodEnd: '2026-11-01',
+      component: 'charge',
+      amount: '100',
+      currency: 'KRW',
+      quantity: null,
+      unit: null,
+      externalProjectId: null,
+      workspaceId: null,
+      modelId: null,
+      dimension: null,
+      issues: [],
+      included: true,
+    },
+  ],
+}
+export const counterPreview: BillingPreviewView = {
+  ...counterImport,
+  admission: {
+    ...meta(860),
+    dataMode: 'demo',
+    importId: counterImport.import.id,
+    fixtureId: counterFixture.fixtureId,
+    provider: counterFixture.provider,
+    externalAccountId: counterFixture.externalAccountId,
+    costKind: 'invoiced_cost',
+    period,
+    origin: 'bundled_synthetic_fixture',
+    syntheticDependency: true,
+    rawBytesHash: counterFixture.rawBytesHash,
+    parser: { ...counterFixture.parser, normalizedHash: 'd'.repeat(64) },
+    source: pin,
+    capture: pin,
+    rights: pin,
+    evidence: pin,
+    rows: [
+      {
+        recordId: nativeId(862),
+        original: {
+          sourceRecordId: 'unit-billing-row',
+          recordKind: 'cost',
+          periodStart: '2026-10-01',
+          periodEnd: '2026-11-01',
+          costKind: 'invoiced_cost',
+          component: 'charge',
+          amount: '100',
+          currency: 'KRW',
+          quantity: '',
+          unit: '',
+        },
+      },
+    ],
+  },
+}
+export const counterMapping: BillingMappingView = {
+  ...nativeScope,
+  sourceMode: 'synthetic',
+  mappingId: nativeId(870),
+  generation: 2,
+  revision: {
+    ...meta(871),
+    schemaVersion: 2,
+    dataMode: 'demo',
+    serviceId: counterFields.serviceId,
+    service: pin,
+    ledger: pin,
+    boundary: pin,
+    definition: pin,
+    costLines: [pin],
+    admissions: [pin],
+    applicability: [pin],
+    provider: counterFixture.provider,
+    externalAccountId: counterFixture.externalAccountId,
+    costKind: 'invoiced_cost',
+    period,
+    currency: 'KRW',
+    recognitionBasis: 'period_cost',
+    components: ['charge'],
+    rowRules: counterFields.rowRules,
+    outcome: null,
+    values: [],
+    economicEvaluation: null,
+    syntheticDependency: true,
+    counterfactual: counterBinding,
+  },
+}
+export const counterComparison: BillingScopeComparisonDto = {
+  dataFingerprint: 'e'.repeat(64),
+  sourceMode: 'synthetic',
+  records: [],
+  headImportIds: [],
+  costComparison: { status: 'unknown', reasonCode: 'UNIT_UNAVAILABLE', wholeTca: false },
+  joinedScope: { status: 'unknown', reasonCode: 'UNIT_UNAVAILABLE' },
+  variance: { status: 'unknown', reasonCode: 'COUNTERFACTUAL_INPUT_UNAVAILABLE' },
+  realizedRoi: { status: 'unknown', reasonCode: 'UNIT_UNAVAILABLE', ratio: null },
+  saving: null,
+}

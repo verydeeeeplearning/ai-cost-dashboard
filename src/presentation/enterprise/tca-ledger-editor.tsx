@@ -106,6 +106,12 @@ export function TcaLedgerEditor({
   const focusAmount = (index = 0) => document.getElementById(`${prefix}-amount-${index}`)?.focus()
   const save = () => {
     const failures: Record<string, string> = {}
+    const allocationPolicy = draft.boundary.allocationPolicyRevisionId
+    if (
+      allocationPolicy !== null &&
+      !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(allocationPolicy)
+    )
+      failures.allocationPolicy = '배부 정책 고정 개정 ID를 UUID 형식으로 입력해 주세요.'
     let first = -1
     const lines = draft.lines.map((line, index) => {
       if (
@@ -206,6 +212,7 @@ export function TcaLedgerEditor({
           비용 가정 수정
         </ScreenAction>
       </div>
+      {errors.allocationPolicy && <p role="alert">{errors.allocationPolicy}</p>}
       <details>
         <summary>비용 포함 분류와 기간 편집</summary>
         <div className={editor.stack}>
@@ -227,6 +234,26 @@ export function TcaLedgerEditor({
               />
             </label>
           ))}
+          <label className={styles.form}>
+            배부 정책 고정 개정 ID
+            <input
+              value={draft.boundary.allocationPolicyRevisionId ?? ''}
+              disabled={busy}
+              onChange={(event) =>
+                update({
+                  ...draft,
+                  boundary: {
+                    ...draft.boundary,
+                    allocationPolicyRevisionId: event.target.value || null,
+                  },
+                })
+              }
+            />
+          </label>
+          <p>
+            공유 배부를 연결할 때 선택 배부의 고정 개정 ID를 입력하고 원장을 저장합니다.
+            기간·통화·업무 범위의 일치는 서버가 확인합니다.
+          </p>
           {draft.boundary.categoryScope.map((category, index) => (
             <fieldset key={category.categoryId} className={editor.fieldset}>
               <legend>{tcaCategoryNames[category.categoryId]} 포함 경계</legend>
