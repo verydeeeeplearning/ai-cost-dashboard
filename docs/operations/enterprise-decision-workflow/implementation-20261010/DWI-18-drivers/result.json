@@ -1,0 +1,240 @@
+{
+  "task": "DWI-18",
+  "status": "in_progress",
+  "date": "2026-10-11",
+  "baselineHead": "170823d9fc5f33c56fd176c33af990ccf08899cd",
+  "scope": "G01 고정 기간·표시 계약과 G02 공통 API 산식의 순차 대체 계산 기반",
+  "sourceHashes": {
+    "src/domain/enterprise/decision-cost-drivers.ts": "3584b6e525ecb4c532e3f2f0660980cbf01df9ce747a1738ed60fc16234a0de2",
+    "src/application/enterprise/decision-cost-graphs.ts": "b832c1b1c0a463a04fe530149ae1480a1e0abe927d922b5fa3fd643bde3d3267",
+    "test/unit/domain/enterprise/decision-cost-drivers.test.ts": "4585ef132de6f782f0902cee011decd70193c61aa29c572299cc4b8fead12beb",
+    "test/unit/application/enterprise/decision-cost-graphs.test.ts": "c556efb9dded452385cb4393bf031681f7f4a5726a7b56bd8ef9915daa03aecd",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-18-drivers.md": "030ade4134c2916a4bda84f8d230b1db5222fd0ed522ce881a5dfef9d48e3bf1"
+  },
+  "dependencySourceHashes": {
+    "src/domain/services/api-cost.ts": "4f15020144a068e1e0c19082fddc7648506b46174555c42e4db60e1e500f3a3d",
+    "src/domain/services/formula-ids.ts": "ae3393d2a2e31f92d101fbada56729ee0fc567d4f7852b7b04182fd81c4db5db",
+    "src/domain/enterprise/actuals-comparison.ts": "998e2f7cfd903883ed762a8e7f23dc4e746294296dd81e138664ee8743951c58",
+    "src/domain/enterprise/billing-counterfactual.ts": "0b1ef94d9877f6733c19127aecfbeb7a2138f7385079083e16619c827fd36545",
+    "src/application/enterprise/billing-counterfactual.ts": "24a6df43489055975d7ea86fea7e6f7c2b08f08944443292c79aec4b29302355",
+    "src/domain/enterprise/decision-estimation-policy.ts": "e26f83398ae9502076f60d7c41b6781b861605fcaf029a3ae8d0e5859a369d37",
+    "src/application/enterprise/use-cases/evaluate-decision-estimation.ts": "d1e0e92c1673784522abe5c10f75033b3fdb3494acefc6801a6bfaeb4611c273"
+  },
+  "runs": [
+    {
+      "name": "dwi18-drivers-red-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-drivers-red-01-result.json",
+      "recordSha256": "f5b330567a5eeedd03fc284fbf6d2ab4aaefeac3119fb9b2c9e1ca3a678511af",
+      "logSha256": "8a8c686e036f56569c41c7b94c03d413472500ceb007006e289860cafbe6d2f0",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts"
+      ],
+      "exitCode": 1
+    },
+    {
+      "name": "dwi18-drivers-green-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-drivers-green-01-result.json",
+      "recordSha256": "641360d6d3bd3c48adce2c9f681c311dce00b7c2f408770776457b4a8cbdd1e8",
+      "logSha256": "f0005b8be8b47c83cc8b0f077b3c49cc50524558cf0bd732b4a853e40c462558",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts"
+      ],
+      "exitCode": 1
+    },
+    {
+      "name": "dwi18-drivers-green-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-drivers-green-02-result.json",
+      "recordSha256": "2c2950f1d6dc87c13c1581fac75a0c311a2882b6e0236fdf169f97c49a681c7d",
+      "logSha256": "d9350ca6e6bfdbff94008e8967ad5ac73296101114cb1224856b31088ddedf26",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-drivers-format-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-drivers-format-01-result.json",
+      "recordSha256": "6901ca982526264382656d57f41a342947fd239abb0f6125d1bbb28a616218b7",
+      "logSha256": "50a70f3e889ec1869080780ac366591c60969bb43502edd3d25545bc022aea3c",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/enterprise/decision-cost-drivers.ts",
+        "src/application/enterprise/decision-cost-graphs.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/application/enterprise/decision-cost-graphs.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-drivers-regression-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-drivers-regression-01-result.json",
+      "recordSha256": "b39121cc952baaff85ef536489d419b7d5b4bc75d7cfd41387fb791ee5c4532a",
+      "logSha256": "81407efd843a61f200dda626c306ed580c880c251ef79625ebed76054694e131",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/application/enterprise/decision-cost-graphs.test.ts",
+        "test/unit/domain/services/api-cost.test.ts",
+        "test/unit/domain/enterprise/actuals-comparison.test.ts",
+        "test/unit/domain/enterprise/billing-counterfactual.test.ts",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-drivers-format-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-drivers-format-02-result.json",
+      "recordSha256": "082241ec00e4164c51da28267eb7f399808208d0d18e7e3aebf6525cc457f4f5",
+      "logSha256": "a06cd4deb35a6ddcf9bdfa545f2793266f1e599e1f6b3fc9fe6e15165a5fed25",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/enterprise/decision-cost-drivers.ts",
+        "src/application/enterprise/decision-cost-graphs.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/application/enterprise/decision-cost-graphs.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-drivers-final-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-drivers-final-01-result.json",
+      "recordSha256": "8798f6f43e37842f5905c57ee807b30ea81ecf038972727e7fb727cc515a59fc",
+      "logSha256": "3855f590609b4ea4ab53fa8dd9f3a5a107eab61bc7165e73cf86ff66b0ab6168",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/application/enterprise/decision-cost-graphs.test.ts",
+        "test/unit/domain/services/api-cost.test.ts",
+        "test/unit/domain/billing-counterfactual.test.ts",
+        "test/unit/domain/enterprise/billing-scope-counterfactual.test.ts",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-drivers-lint-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-drivers-lint-01-result.json",
+      "recordSha256": "57091181d078f7c492f911666f2663b073fe209b4019092bfa721058585a98cc",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/domain/enterprise/decision-cost-drivers.ts",
+        "src/application/enterprise/decision-cost-graphs.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/application/enterprise/decision-cost-graphs.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-drivers-format-final",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-drivers-format-final-result.json",
+      "recordSha256": "010b2f2d69ab640e29161d35991e677b8e0907d7c34a88b55655656279ca8ad4",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/enterprise/decision-cost-drivers.ts",
+        "src/application/enterprise/decision-cost-graphs.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/application/enterprise/decision-cost-graphs.test.ts",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-18-drivers.md"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "verified": {
+    "finalFiles": 6,
+    "finalTests": 72,
+    "newTests": 15,
+    "failures": 0,
+    "scopedLint": true,
+    "scopedFormatCheck": true,
+    "oracle": {
+      "opening": "9000000",
+      "contributions": [
+        "2000000",
+        "400000",
+        "300000",
+        "-700000"
+      ],
+      "residual": "0",
+      "closing": "11000000"
+    },
+    "actualCalculator": "calculateApiCost",
+    "policyVersion": "decision-cost-drivers/sequential-api/1",
+    "engineVersion": "decision-cost-graphs/1",
+    "signedCreditAndDecrease": true,
+    "unknownTotalsPreserveNullResidual": true,
+    "missingFactorsPreserveResidual": true,
+    "embeddedCacheAndRetryNotDoubled": true,
+    "syntheticOnly": true
+  },
+  "fixedConsumption": {
+    "inputType": "DecisionCostGraphInput",
+    "mapper": "createDecisionCostGraphs",
+    "dto": "DecisionCostGraphsDto",
+    "manifestIncludes": [
+      "before/after basis",
+      "openingPins/closingPins",
+      "groups/factorSources/before/after",
+      "trend/coveredPeriod/dataThrough/representation/pins",
+      "reconciliationPolicy",
+      "engineArtifactHash",
+      "formulaIds",
+      "policyVersion"
+    ],
+    "accessValidation": "required_at_hydration_and_return",
+    "currentRightsImplemented": false,
+    "persisted": false
+  },
+  "supported": "요청 기반 API 비용, 모델별 추가 재시도 요청, 읽기 cache 직접 토큰, 고정 이전 단가",
+  "remaining": [
+    "저장 근거 hydration과 실제 현재 권한",
+    "native 청구 대사·업무 workspace·고정 문서 저장",
+    "실제 G01/G02 화면과 막대 상세 조회",
+    "GPU·cache 쓰기·배치 요인의 분해",
+    "전체 typecheck와 Quality Gate",
+    "브라우저·운영 반영"
+  ],
+  "storagePolicy": "기존 8GiB 상한 wrapper를 사용하고 이전 증거를 보존했습니다.",
+  "customerIntegration": "보류 유지",
+  "commitStagePush": false,
+  "existingEngineDbWorkspaceEdited": false
+}

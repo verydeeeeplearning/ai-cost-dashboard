@@ -7,6 +7,38 @@ import {
 import { decisionWorkspaceScreenFixture } from '../../../support/decision-workspace-screen'
 
 describe('안건 검토의 고정 그래프 화면', () => {
+  it('수집 시각은 비교 시간대로 표시하고 잔여 수집과 고정 평가를 구분한다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    render(
+      <DecisionWorkspaceScreen
+        view={{
+          ...view,
+          comparisonScope: {
+            ...view.comparisonScope,
+            period: { ...view.comparisonScope.period, timeZone: 'Asia/Seoul' },
+          },
+          freshness: {
+            ...view.freshness,
+            dataThrough: '2026-09-30T15:00:00Z',
+            sourceStatus: 'reported',
+            sourceCount: 2,
+            hasMore: true,
+            collectionBasis: 'fixed_evaluation_sources_current_checkpoints',
+          },
+        }}
+        onDetails={vi.fn()}
+        onEvaluate={vi.fn()}
+        busy={false}
+      />,
+    )
+    expect(
+      screen.getByText(/2개 원천의 공통 수집 기준 시각은 2026-10-01 00:00 \(Asia\/Seoul\)/),
+    ).toBeTruthy()
+    expect(screen.getByText(/추가로 수집할 자료가 남아 있습니다/)).toBeTruthy()
+    expect(
+      screen.getByText(/새로 수집한 자료를 비용에 적용하려면 새 평가가 필요합니다/),
+    ).toBeTruthy()
+  })
   it('부분합·품질 미확인을 표시하고 같은 고정 지점의 근거를 연다', async () => {
     const view = await decisionWorkspaceScreenFixture(),
       details = vi.fn()

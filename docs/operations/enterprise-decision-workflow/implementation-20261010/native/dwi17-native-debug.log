@@ -1,0 +1,134 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/enterprise/decision-native-reconciliation.test.ts > 명시 coverage 대사부터 native TCA·workflow까지 실제 SQL·HTTP > 100건 중60건 확정·40건 잔여를 서비스 배부 뒤67원으로 native/TCA/workflow에 고정한다
+insertCostLineRevision DrizzleQueryError: Failed query: insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)
+params: 1fab2def-ee6d-5e9a-a9a9-33684ba209f4,00000000-0000-4000-8000-000000000201,demo,8de197c7-3b70-5362-aca3-517a787d814c,1,,3,eccd5e18b454ab1e9728aee3c7972095a552ddf92468afca95b617c64690d777,{"id":"1fab2def-ee6d-5e9a-a9a9-33684ba209f4","entityId":"8de197c7-3b70-5362-aca3-517a787d814c","revisionNo":1,"parentRevisionId":null,"schemaVersion":3,"payloadHash":"eccd5e18b454ab1e9728aee3c7972095a552ddf92468afca95b617c64690d777","createdAt":"2026-10-10T00:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","sourceDecisionFact":{"policyVersion":"decision-fact-costs/2","inputFingerprint":"e9b1c22bd329a8ae7909a7b60945bacfec7b3da671069b4ce1062d47caa1d928","fact":{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592","recordId":"49284222-b920-4f4a-8ecb-2952cae64f7f"},"mapping":{"revisionId":"9c5cb8c5-00c5-4e3a-b86c-10cecfb950db","payloadHash":"2d3ad5f0e9c71ebfff62f9bc2e241717d4c090f4e6fcebe8702e60e5cca35a52"},"dependencies":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"usage-1","sourceRevision":"1","payloadHash":"789eb42e142a29b229cac0ce78bb4f0b62cd6204ac22facd73918538b2971f11","recordId":"c5a25559-5600-47c8-9eb2-79709bf5b35f"}],"history":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"1","payloadHash":"46683ec74143f391bb6832980179855e2086f6a05be8b0f3424875dfc3a530f8"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"2","payloadHash":"a376e2f71fd7ea39914818bed929723794ec053dd83d8ed740ff4386a1fdd56c"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592"}],"limitations":[],"reconciliation":{"policyVersion":"decision-cost-reconciliation/1","inputs":[{"fact":{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592","recordId":"49284222-b920-4f4a-8ecb-2952cae64f7f"},"mapping":{"revisionId":"9c5cb8c5-00c5-4e3a-b86c-10cecfb950db","payloadHash":"2d3ad5f0e9c71ebfff62f9bc2e241717d4c090f4e6fcebe8702e60e5cca35a52"},"history":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"1","payloadHash":"46683ec74143f391bb6832980179855e2086f6a05be8b0f3424875dfc3a530f8"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"2","payloadHash":"a376e2f71fd7ea39914818bed929723794ec053dd83d8ed740ff4386a1fdd56c"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592"}],"limitations":[]},{"fact":{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"confirmed","sourceRevision":"1","payloadHash":"7553620bb664a25aa7f6bc6d6bd5940bac22b036767b8af917b7219d703c0ce5","recordId":"118f86ee-e78f-48eb-8fe0-5ec8e441907d"},"mapping":{"revisionId":"9c5cb8c5-00c5-4e3a-b86c-10cecfb950db","payloadHash":"2d3ad5f0e9c71ebfff62f9bc2e241717d4c090f4e6fcebe8702e60e5cca35a52"},"history":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"confirmed","sourceRevision":"1","payloadHash":"7553620bb664a25aa7f6bc6d6bd5940bac22b036767b8af917b7219d703c0ce5"}],"limitations":[]}],"resultHash":"19a2c323e188567ac7ec484c3d2ddd28c1b4e59fb49188ec3e75b1e2ee465399"}},"boundaryRevisionId":"0fa83588-b4bb-5c0b-a9dd-cda3f7acb348","economicEventId":"478bec91-d599-515e-a8eb-e83e8532e143","sourceLineKey":"decision-fact:870b9cc505f18c0241af7af433b551ed87433d086a870956f160d69f2edff665","categoryId":"model_api","legacyComponent":"compute","tags":["decision-fact-costs/2"],"origin":"organization_record","provenance":{"sourceKind":"synthetic_fixture","syntheticDependency":true},"evidenceLevel":"assumed","chargeType":"adjustment","originalAmount":{"status":"calculated","value":{"amount":"67","currency":"KRW"}},"fx":null,"quantity":null,"rate":null,"rateUnitQuantity":null,"servicePeriod":{"start":"2026-09-01T00:00:00.000Z","end":"2026-10-01T00:00:00.000Z","timeZone":"Asia/Seoul"},"cashDate":null,"recognitionPolicy":"as_reported","recurrence":"metered","inclusion":"separate","includedInLineId":null,"scope":{"kind":"unallocated"},"ownerRole":"원가 담당자","taxRecoverable":null,"evidence":[],"assumptions":["합성 시연 원천과 고정 서비스 배부를 사용합니다. 전체 비용이나 실제 고객 실측을 뜻하지 않습니다."]},00000000-0000-4000-8000-000000000101,Sat Oct 10 2026 09:00:00 GMT+0900 (대한민국 표준시),0fa83588-b4bb-5c0b-a9dd-cda3f7acb348,478bec91-d599-515e-a8eb-e83e8532e143,decision-fact:870b9cc505f18c0241af7af433b551ed87433d086a870956f160d69f2edff665,model_api,separate,,calculated,67,KRW,,
+    at PglitePreparedQuery.queryWithCache (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/drizzle-orm/pg-core/session.js:41:15)
+    at DrizzleCostLedgerRepository.insertCostLineRevision (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/repositories/tca-ledger-store.ts:537:5)
+    at DrizzleCostLedgerRepository.<anonymous> (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/decision-native-reconciliation.test.ts:276:22) {
+  query: 'insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)',
+  params: [
+    '1fab2def-ee6d-5e9a-a9a9-33684ba209f4',
+    '00000000-0000-4000-8000-000000000201',
+    'demo',
+    '8de197c7-3b70-5362-aca3-517a787d814c',
+    1,
+    null,
+    3,
+    'eccd5e18b454ab1e9728aee3c7972095a552ddf92468afca95b617c64690d777',
+    '{"id":"1fab2def-ee6d-5e9a-a9a9-33684ba209f4","entityId":"8de197c7-3b70-5362-aca3-517a787d814c","revisionNo":1,"parentRevisionId":null,"schemaVersion":3,"payloadHash":"eccd5e18b454ab1e9728aee3c7972095a552ddf92468afca95b617c64690d777","createdAt":"2026-10-10T00:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","sourceDecisionFact":{"policyVersion":"decision-fact-costs/2","inputFingerprint":"e9b1c22bd329a8ae7909a7b60945bacfec7b3da671069b4ce1062d47caa1d928","fact":{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592","recordId":"49284222-b920-4f4a-8ecb-2952cae64f7f"},"mapping":{"revisionId":"9c5cb8c5-00c5-4e3a-b86c-10cecfb950db","payloadHash":"2d3ad5f0e9c71ebfff62f9bc2e241717d4c090f4e6fcebe8702e60e5cca35a52"},"dependencies":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"usage-1","sourceRevision":"1","payloadHash":"789eb42e142a29b229cac0ce78bb4f0b62cd6204ac22facd73918538b2971f11","recordId":"c5a25559-5600-47c8-9eb2-79709bf5b35f"}],"history":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"1","payloadHash":"46683ec74143f391bb6832980179855e2086f6a05be8b0f3424875dfc3a530f8"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"2","payloadHash":"a376e2f71fd7ea39914818bed929723794ec053dd83d8ed740ff4386a1fdd56c"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592"}],"limitations":[],"reconciliation":{"policyVersion":"decision-cost-reconciliation/1","inputs":[{"fact":{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592","recordId":"49284222-b920-4f4a-8ecb-2952cae64f7f"},"mapping":{"revisionId":"9c5cb8c5-00c5-4e3a-b86c-10cecfb950db","payloadHash":"2d3ad5f0e9c71ebfff62f9bc2e241717d4c090f4e6fcebe8702e60e5cca35a52"},"history":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"1","payloadHash":"46683ec74143f391bb6832980179855e2086f6a05be8b0f3424875dfc3a530f8"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"2","payloadHash":"a376e2f71fd7ea39914818bed929723794ec053dd83d8ed740ff4386a1fdd56c"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592"}],"limitations":[]},{"fact":{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"confirmed","sourceRevision":"1","payloadHash":"7553620bb664a25aa7f6bc6d6bd5940bac22b036767b8af917b7219d703c0ce5","recordId":"118f86ee-e78f-48eb-8fe0-5ec8e441907d"},"mapping":{"revisionId":"9c5cb8c5-00c5-4e3a-b86c-10cecfb950db","payloadHash":"2d3ad5f0e9c71ebfff62f9bc2e241717d4c090f4e6fcebe8702e60e5cca35a52"},"history":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"confirmed","sourceRevision":"1","payloadHash":"7553620bb664a25aa7f6bc6d6bd5940bac22b036767b8af917b7219d703c0ce5"}],"limitations":[]}],"resultHash":"19a2c323e188567ac7ec484c3d2ddd28c1b4e59fb49188ec3e75b1e2ee465399"}},"boundaryRevisionId":"0fa83588-b4bb-5c0b-a9dd-cda3f7acb348","economicEventId":"478bec91-d599-515e-a8eb-e83e8532e143","sourceLineKey":"decision-fact:870b9cc505f18c0241af7af433b551ed87433d086a870956f160d69f2edff665","categoryId":"model_api","legacyComponent":"compute","tags":["decision-fact-costs/2"],"origin":"organization_record","provenance":{"sourceKind":"synthetic_fixture","syntheticDependency":true},"evidenceLevel":"assumed","chargeType":"adjustment","originalAmount":{"status":"calculated","value":{"amount":"67","currency":"KRW"}},"fx":null,"quantity":null,"rate":null,"rateUnitQuantity":null,"servicePeriod":{"start":"2026-09-01T00:00:00.000Z","end":"2026-10-01T00:00:00.000Z","timeZone":"Asia/Seoul"},"cashDate":null,"recognitionPolicy":"as_reported","recurrence":"metered","inclusion":"separate","includedInLineId":null,"scope":{"kind":"unallocated"},"ownerRole":"원가 담당자","taxRecoverable":null,"evidence":[],"assumptions":["합성 시연 원천과 고정 서비스 배부를 사용합니다. 전체 비용이나 실제 고객 실측을 뜻하지 않습니다."]}',
+    '00000000-0000-4000-8000-000000000101',
+    2026-10-10T00:00:00.000Z,
+    '0fa83588-b4bb-5c0b-a9dd-cda3f7acb348',
+    '478bec91-d599-515e-a8eb-e83e8532e143',
+    'decision-fact:870b9cc505f18c0241af7af433b551ed87433d086a870956f160d69f2edff665',
+    'model_api',
+    'separate',
+    null,
+    'calculated',
+    '67',
+    'KRW',
+    null,
+    null
+  ],
+  cause: error: column reference "amount" is ambiguous
+      at pe.Ue (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959)
+      at pe.tt (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347)
+      at pe.parse (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021)
+      at N.qe (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762)
+      at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+      at null.<anonymous> (wasm://wasm/0267bb86:1:5922000)
+      at null.<anonymous> (wasm://wasm/0267bb86:1:2616044)
+      at null.<anonymous> (wasm://wasm/0267bb86:1:2648530)
+      at null.<anonymous> (wasm://wasm/0267bb86:1:2649134)
+      at null.<anonymous> (wasm://wasm/0267bb86:1:5569870) {
+    length: 2488,
+    severity: 'ERROR',
+    code: '42702',
+    detail: 'It could refer to either a PL/pgSQL variable or a table column.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: '1684',
+    internalQuery: "WITH rows AS (SELECT x FROM jsonb_array_elements(prepared) x WHERE x->>'chargeType' NOT IN ('credit','refund')),\r\n" +
+      "  endpoints AS (SELECT (x->'coverage'->>'start')::numeric AS n FROM rows UNION SELECT (x->'coverage'->>'end')::numeric FROM rows),\r\n" +
+      '  intervals AS (SELECT n AS start,lead(n) OVER(ORDER BY n) AS finish,row_number() OVER(ORDER BY n) AS i FROM endpoints),\r\n' +
+      "  active AS (SELECT i.*,r.x,(r.x->>'id') AS id,(r.x->'coverage'->>'moneyMinorUnit')::numeric AS minor FROM intervals i CROSS JOIN rows r WHERE i.finish IS NOT NULL AND i.start>=(r.x->'coverage'->>'start')::numeric AND i.finish<=(r.x->'coverage'->>'end')::numeric),\r\n" +
+      "  quotas AS (SELECT *,div(abs((x->>'amount')::numeric)/minor*(finish-start),(x->'coverage'->>'end')::numeric-(x->'coverage'->>'start')::numeric) AS units,mod(abs((x->>'amount')::numeric)/minor*(finish-start),(x->'coverage'->>'end')::numeric-(x->'coverage'->>'start')::numeric) AS remainder FROM active),\r\n" +
+      "  ranked AS (SELECT *,row_number() OVER(PARTITION BY id ORDER BY remainder DESC,i) AS rank,abs((x->>'amount')::numeric)/minor-sum(units) OVER(PARTITION BY id) AS remaining FROM quotas),\r\n" +
+      "  classified AS (SELECT i,count(*) FILTER(WHERE x->'estimated'='true'::jsonb) AS estimates,count(*) FILTER(WHERE x->'estimated'='false'::jsonb) AS confirmed FROM ranked GROUP BY i),\r\n" +
+      "  totals AS (SELECT c.estimates,c.confirmed,CASE WHEN (c.confirmed=1 AND r.x->'estimated'='false'::jsonb) OR (c.confirmed=0 AND r.x->'estimated'='true'::jsonb) THEN (r.units+CASE WHEN r.rank<=r.remaining THEN 1 ELSE 0 END)*r.minor*CASE WHEN (r.x->>'amount')::numeric<0 THEN -1 ELSE 1 END ELSE 0 END AS amount FROM ranked r JOIN classified c USING(i))\r\n" +
+      '  SELECT coalesce(sum(amount),0),coalesce(bool_or(estimates>1 OR confirmed>1),false)                       FROM totals',
+    where: 'PL/pgSQL function validate_tca_decision_fact_source(uuid,uuid,text,jsonb,timestamp with time zone) line 47 at SQL statement\n' +
+      'SQL statement "SELECT validate_tca_decision_fact_source(boundary_id,org_id,mode,line,at_time)"\n' +
+      'PL/pgSQL function validate_tca_fixed_evidence(uuid,uuid,text,jsonb,timestamp with time zone) line 5 at PERFORM\n' +
+      'SQL statement "SELECT validate_tca_fixed_evidence(NEW.boundary_revision_id,NEW.organization_id,NEW.data_mode,p,NEW.created_at)"\n' +
+      'PL/pgSQL function validate_tca_revision_payload() line 29 at PERFORM',
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'pl_comp.c',
+    line: '1046',
+    routine: 'plpgsql_post_column_ref',
+    query: 'insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)',
+    params: [
+      '1fab2def-ee6d-5e9a-a9a9-33684ba209f4',
+      '00000000-0000-4000-8000-000000000201',
+      'demo',
+      '8de197c7-3b70-5362-aca3-517a787d814c',
+      1,
+      null,
+      3,
+      'eccd5e18b454ab1e9728aee3c7972095a552ddf92468afca95b617c64690d777',
+      '{"id":"1fab2def-ee6d-5e9a-a9a9-33684ba209f4","entityId":"8de197c7-3b70-5362-aca3-517a787d814c","revisionNo":1,"parentRevisionId":null,"schemaVersion":3,"payloadHash":"eccd5e18b454ab1e9728aee3c7972095a552ddf92468afca95b617c64690d777","createdAt":"2026-10-10T00:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","sourceDecisionFact":{"policyVersion":"decision-fact-costs/2","inputFingerprint":"e9b1c22bd329a8ae7909a7b60945bacfec7b3da671069b4ce1062d47caa1d928","fact":{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592","recordId":"49284222-b920-4f4a-8ecb-2952cae64f7f"},"mapping":{"revisionId":"9c5cb8c5-00c5-4e3a-b86c-10cecfb950db","payloadHash":"2d3ad5f0e9c71ebfff62f9bc2e241717d4c090f4e6fcebe8702e60e5cca35a52"},"dependencies":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"usage-1","sourceRevision":"1","payloadHash":"789eb42e142a29b229cac0ce78bb4f0b62cd6204ac22facd73918538b2971f11","recordId":"c5a25559-5600-47c8-9eb2-79709bf5b35f"}],"history":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"1","payloadHash":"46683ec74143f391bb6832980179855e2086f6a05be8b0f3424875dfc3a530f8"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"2","payloadHash":"a376e2f71fd7ea39914818bed929723794ec053dd83d8ed740ff4386a1fdd56c"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592"}],"limitations":[],"reconciliation":{"policyVersion":"decision-cost-reconciliation/1","inputs":[{"fact":{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592","recordId":"49284222-b920-4f4a-8ecb-2952cae64f7f"},"mapping":{"revisionId":"9c5cb8c5-00c5-4e3a-b86c-10cecfb950db","payloadHash":"2d3ad5f0e9c71ebfff62f9bc2e241717d4c090f4e6fcebe8702e60e5cca35a52"},"history":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"1","payloadHash":"46683ec74143f391bb6832980179855e2086f6a05be8b0f3424875dfc3a530f8"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"2","payloadHash":"a376e2f71fd7ea39914818bed929723794ec053dd83d8ed740ff4386a1fdd56c"},{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"bill-1","sourceRevision":"3","payloadHash":"65f1761408ad6130c3b1929843c827cd1ceb09ebd17fb462b33f71bad5869592"}],"limitations":[]},{"fact":{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"confirmed","sourceRevision":"1","payloadHash":"7553620bb664a25aa7f6bc6d6bd5940bac22b036767b8af917b7219d703c0ce5","recordId":"118f86ee-e78f-48eb-8fe0-5ec8e441907d"},"mapping":{"revisionId":"9c5cb8c5-00c5-4e3a-b86c-10cecfb950db","payloadHash":"2d3ad5f0e9c71ebfff62f9bc2e241717d4c090f4e6fcebe8702e60e5cca35a52"},"history":[{"sourceId":"synthetic-40c35039-b4ba-4ddd-aea6-d48387497b7b","sourceRecordKey":"confirmed","sourceRevision":"1","payloadHash":"7553620bb664a25aa7f6bc6d6bd5940bac22b036767b8af917b7219d703c0ce5"}],"limitations":[]}],"resultHash":"19a2c323e188567ac7ec484c3d2ddd28c1b4e59fb49188ec3e75b1e2ee465399"}},"boundaryRevisionId":"0fa83588-b4bb-5c0b-a9dd-cda3f7acb348","economicEventId":"478bec91-d599-515e-a8eb-e83e8532e143","sourceLineKey":"decision-fact:870b9cc505f18c0241af7af433b551ed87433d086a870956f160d69f2edff665","categoryId":"model_api","legacyComponent":"compute","tags":["decision-fact-costs/2"],"origin":"organization_record","provenance":{"sourceKind":"synthetic_fixture","syntheticDependency":true},"evidenceLevel":"assumed","chargeType":"adjustment","originalAmount":{"status":"calculated","value":{"amount":"67","currency":"KRW"}},"fx":null,"quantity":null,"rate":null,"rateUnitQuantity":null,"servicePeriod":{"start":"2026-09-01T00:00:00.000Z","end":"2026-10-01T00:00:00.000Z","timeZone":"Asia/Seoul"},"cashDate":null,"recognitionPolicy":"as_reported","recurrence":"metered","inclusion":"separate","includedInLineId":null,"scope":{"kind":"unallocated"},"ownerRole":"원가 담당자","taxRecoverable":null,"evidence":[],"assumptions":["합성 시연 원천과 고정 서비스 배부를 사용합니다. 전체 비용이나 실제 고객 실측을 뜻하지 않습니다."]}',
+      '00000000-0000-4000-8000-000000000101',
+      2026-10-10T00:00:00.000Z,
+      '0fa83588-b4bb-5c0b-a9dd-cda3f7acb348',
+      '478bec91-d599-515e-a8eb-e83e8532e143',
+      'decision-fact:870b9cc505f18c0241af7af433b551ed87433d086a870956f160d69f2edff665',
+      'model_api',
+      'separate',
+      null,
+      'calculated',
+      '67',
+      'KRW',
+      null,
+      null
+    ],
+    queryOptions: { rowMode: 'object', parsers: [Object] }
+  }
+}
+
+ ❯ |db| test/integration/http/enterprise/decision-native-reconciliation.test.ts (2 tests | 1 failed | 1 skipped) 5167ms
+   ❯ 명시 coverage 대사부터 native TCA·workflow까지 실제 SQL·HTTP (2)
+     × 100건 중60건 확정·40건 잔여를 서비스 배부 뒤67원으로 native/TCA/workflow에 고정한다 5165ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-native-reconciliation.test.ts > 명시 coverage 대사부터 native TCA·workflow까지 실제 SQL·HTTP > 100건 중60건 확정·40건 잔여를 서비스 배부 뒤67원으로 native/TCA/workflow에 고정한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-3"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/decision-native-reconciliation.test.ts:296:54
+    294|     await coverage()
+    295|     const saved = await run()
+    296|     expect(saved.status, JSON.stringify(saved.body)).toBe(201)
+       |                                                      ^
+    297|     const fixed = saved.body as StoredDecisionWorkflowEvaluation
+    298|     expect(baseline(fixed).totalCost).toMatchObject({ status: 'unknown…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  03:10:16
+   Duration  11.35s (tests 46%, transform 40%, import 14%)
+

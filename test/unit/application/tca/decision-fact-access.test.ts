@@ -304,6 +304,19 @@ describe('고정 fact 비용의 현재 권한과 파생 검토 경로', () => {
         ).toBe(false)
     },
   )
+  it('대사 v2 비용은 실제 snapshot 부재도 구 원장으로 허용하지 않는다', async () => {
+    const f = setup()
+    const line = {
+      ...f.line,
+      sourceDecisionFact: {
+        ...f.line.sourceDecisionFact!,
+        policyVersion: 'decision-fact-costs/2' as const,
+      },
+    }
+    await expect(
+      requireTcaEvidenceAccess(f.common, f.context, f.boundary, [line], 'read'),
+    ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+  })
   it('native snapshot reader가 없으면 허용하지 않는다', async () => {
     const f = setup()
     delete (f.common as { inputSnapshots?: unknown }).inputSnapshots

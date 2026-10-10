@@ -72,6 +72,9 @@ export async function decisionWorkspaceScreenFixture(): Promise<DecisionWorkspac
       headChanged: false,
       dataThrough: null,
       sourceStatus: 'not_checked',
+      sourceCount: null,
+      hasMore: null,
+      collectionBasis: null,
       reasonCodes: ['SOURCE_FRESHNESS_NOT_CONNECTED'],
     },
     summary: {

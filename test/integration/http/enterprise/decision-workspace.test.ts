@@ -162,7 +162,7 @@ describe('D02 고정 workspace·graph 상세 실제 SQL·HTTP', () => {
     vi.restoreAllMocks()
     await f.database.close()
   })
-  async function ingest(records: readonly DecisionFact[], hasMore = false) {
+  async function ingest(records: readonly DecisionFact[], hasMore = false, dataThrough = at) {
     const next = randomUUID()
     const receipt = await collector.ingestBatch(context, {
       scope,
@@ -175,7 +175,7 @@ describe('D02 고정 workspace·graph 상세 실제 SQL·HTTP', () => {
         cursor,
         nextCursor: next,
         watermark: at,
-        dataThrough: at,
+        dataThrough,
         hasMore,
         records,
       },
@@ -304,6 +304,83 @@ describe('D02 고정 workspace·graph 상세 실제 SQL·HTTP', () => {
       f.request(`${path()}/graphs/${graphId}/details?${query()}&pointId=${pointId}${extra}`),
       { ...params(), graphId },
     )
+  it('현재 수집 범위를 고정 평가와 분리하고 추가 수집 상태가 바뀌어도 과거 금액을 유지한다', async () => {
+    const before = (await read()).body as DecisionWorkspaceDto
+    expect(before.freshness).toMatchObject({
+      dataThrough: at,
+      sourceStatus: 'reported',
+      sourceCount: 1,
+      hasMore: false,
+      collectionBasis: 'fixed_evaluation_sources_current_checkpoints',
+    })
+    await ingest([bill], true)
+    const after = (await read()).body as DecisionWorkspaceDto
+    expect(after.freshness).toMatchObject({ dataThrough: at, hasMore: true })
+    expect(after.freshness.reasonCodes).toContain('SOURCE_BACKLOG_PRESENT')
+    expect(after.basis).toEqual(before.basis)
+    expect(after.table).toEqual(before.table)
+  })
+  it('새 원천은 새 평가부터 수집 범위에 포함하고 가장 늦게 따라온 원천의 기준일을 표시한다', async () => {
+    sourceId = `synthetic-${randomUUID()}`
+    cursor = null
+    const second = makeDecisionFact({
+      sourceId,
+      sourceRecordKey: 'second-bill',
+      kind: 'billing',
+      data: {
+        economicEventKey: 'second-bill',
+        usageRecordKey: null,
+        amount: '20',
+        currency: 'KRW',
+        recognitionBasis: 'period_cost',
+        chargeType: 'usage',
+        estimated: false,
+        paidAt: null,
+      },
+    })
+    await ingest([second], false, '2026-10-05T00:00:00.000Z')
+    await mappings.save(context, {
+      scope,
+      sourceId,
+      serviceKey: second.serviceKey,
+      commandId: randomUUID(),
+      expectedRevisionId: null,
+      expectedGeneration: 0,
+      fields: {
+        reason: '추가 원천 연결',
+        syntheticDependency: true,
+        segments: [
+          {
+            period,
+            moneyMinorUnit: '1',
+            quantityMinorUnit: '1',
+            recipients: [
+              { serviceId: service.service.id, serviceRevisionId: service.revision.id, share: '1' },
+            ],
+          },
+        ],
+      },
+    })
+    expect(((await read()).body as DecisionWorkspaceDto).freshness).toMatchObject({
+      sourceCount: 1,
+      dataThrough: at,
+    })
+    const response = await callRoute(
+      automatic.decisionWorkflowAutomaticFreeze,
+      f.request(
+        `/api/organizations/${ORG_ID}/enterprise/decision-cases/${view.decisionCase.id}/evaluations/workflow/automatic`,
+        'POST',
+        { dataMode: 'demo', expectedCaseRevisionId: view.revision.id },
+      ),
+      params(),
+    )
+    expect(response.status).toBe(201)
+    fixed = response.body as StoredDecisionWorkflowEvaluation
+    expect(((await read()).body as DecisionWorkspaceDto).freshness).toMatchObject({
+      sourceCount: 2,
+      dataThrough: '2026-10-05T00:00:00.000Z',
+    })
+  })
   it('공통 응답은 고정 기준안·그래프·표·상세 값과 근거를 공유하고 GET은 업무 행을 쓰지 않는다', async () => {
     const counts = async () => {
       const snapshots = []
@@ -359,8 +436,8 @@ describe('D02 고정 workspace·graph 상세 실제 SQL·HTTP', () => {
     }
     expect(payload.freshness).toMatchObject({
       headChanged: false,
-      dataThrough: null,
-      sourceStatus: 'not_checked',
+      dataThrough: at,
+      sourceStatus: 'reported',
     })
     expect(
       payload.actions.find((action) => action.actionId === 'evaluate_automatic'),

@@ -92,6 +92,17 @@ export function DecisionWorkspaceScreen({
   const evaluate = view.actions.find((a) => a.actionId === 'evaluate_automatic')
   const ranked = Boolean(view.summary.fullTcaRanking?.length)
   const period = view.comparisonScope.period
+  const collectionTime = view.freshness.dataThrough
+    ? new Intl.DateTimeFormat('sv-SE', {
+        timeZone: period.timeZone,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+      }).format(new Date(view.freshness.dataThrough))
+    : null
   return (
     <div className={styles.workspace}>
       <div className={styles.context}>
@@ -272,9 +283,21 @@ export function DecisionWorkspaceScreen({
       </div>
       <ScreenPanel title="아직 확인되지 않은 정보">
         <p>비용 추이·변화 요인·전환 조건은 아직 제공하지 않습니다.</p>
+        {view.freshness.sourceStatus === 'reported' ? (
+          <p>
+            {collectionTime
+              ? `평가에 사용한 ${view.freshness.sourceCount}개 원천의 공통 수집 기준 시각은 ${collectionTime} (${period.timeZone})입니다.`
+              : '수집 기준일이 확인되지 않은 원천이 있습니다.'}{' '}
+            각 원천의 마지막 정상 수집 기록입니다.
+            {view.freshness.hasMore && ' 추가로 수집할 자료가 남아 있습니다.'} 수집 실패·지연 상태는
+            추가 확인이 필요합니다.
+          </p>
+        ) : (
+          <p>평가에 사용한 원천의 수집 기준일은 아직 확인되지 않았습니다.</p>
+        )}
         <p>
-          새 자료의 수집 기준일도 확인되지 않았습니다. 이 화면은{' '}
-          {view.freshness.evaluationCreatedAt.slice(0, 10)}에 고정한 평가입니다.
+          이 화면은 {view.freshness.evaluationCreatedAt.slice(0, 10)}에 고정한 평가입니다. 새로
+          수집한 자료를 비용에 적용하려면 새 평가가 필요합니다.
         </p>
         <p>다른 대안의 자동 계산과 비용 범위·품질 근거를 연결한 뒤 비교 범위를 넓힙니다.</p>
       </ScreenPanel>

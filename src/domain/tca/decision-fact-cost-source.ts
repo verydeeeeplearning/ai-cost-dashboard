@@ -9,13 +9,23 @@ export interface DecisionFactCostPin {
   readonly payloadHash: string
 }
 export interface DecisionFactCostSource {
-  readonly policyVersion: 'decision-fact-costs/1'
+  readonly policyVersion: 'decision-fact-costs/1' | 'decision-fact-costs/2'
   readonly inputFingerprint: string
   readonly fact: DecisionFactCostPin & { readonly recordId: string }
   readonly mapping: { readonly revisionId: string; readonly payloadHash: string }
   readonly dependencies: readonly (DecisionFactCostPin & { readonly recordId: string })[]
   readonly history: readonly DecisionFactCostPin[]
   readonly limitations: readonly string[]
+  readonly reconciliation?: {
+    readonly policyVersion: 'decision-cost-reconciliation/1'
+    readonly inputs: readonly {
+      readonly fact: DecisionFactCostPin & { readonly recordId: string }
+      readonly mapping: { readonly revisionId: string; readonly payloadHash: string }
+      readonly history: readonly DecisionFactCostPin[]
+      readonly limitations: readonly string[]
+    }[]
+    readonly resultHash: string
+  }
 }
 export function assertDecisionFactCostSource(source: DecisionFactCostSource) {
   const hash = (value: string) => {
@@ -23,7 +33,8 @@ export function assertDecisionFactCostSource(source: DecisionFactCostSource) {
       throw new InvalidInputError('sourceDecisionFact', '고정 원천 해시가 필요합니다.')
   }
   if (
-    source.policyVersion !== 'decision-fact-costs/1' ||
+    !['decision-fact-costs/1', 'decision-fact-costs/2'].includes(source.policyVersion) ||
+    (source.policyVersion === 'decision-fact-costs/2') !== (source.reconciliation !== undefined) ||
     source.dependencies.length > 1000 ||
     source.history.length < 1 ||
     source.history.length > 256 ||
@@ -33,6 +44,26 @@ export function assertDecisionFactCostSource(source: DecisionFactCostSource) {
       'sourceDecisionFact',
       '지원하는 정책과 원천 참조 범위가 필요합니다.',
     )
+  if (source.reconciliation) {
+    const reconciliation = source.reconciliation
+    if (
+      reconciliation.policyVersion !== 'decision-cost-reconciliation/1' ||
+      reconciliation.inputs.length < 1 ||
+      reconciliation.inputs.length > 256
+    )
+      throw new InvalidInputError('reconciliation', '고정 대사 정책과 참여 원천이 필요합니다.')
+    hash(reconciliation.resultHash)
+    const ids = new Set(reconciliation.inputs.map((input) => input.fact.recordId))
+    if (ids.size !== reconciliation.inputs.length || !ids.has(source.fact.recordId))
+      throw new InvalidInputError('reconciliation', '중복 없는 참여 원천과 주 원천이 필요합니다.')
+    for (const input of reconciliation.inputs)
+      assertDecisionFactCostSource({
+        ...input,
+        policyVersion: 'decision-fact-costs/1',
+        inputFingerprint: source.inputFingerprint,
+        dependencies: source.dependencies,
+      })
+  }
   hash(source.inputFingerprint)
   hash(source.mapping.payloadHash)
   assertEnterpriseUuid(source.mapping.revisionId)

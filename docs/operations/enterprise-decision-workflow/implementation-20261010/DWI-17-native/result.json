@@ -1,0 +1,169 @@
+{
+  "task": "DWI-17-native",
+  "baseline": "170823d9",
+  "status": "verified_native_local",
+  "overallDWI17": "in_progress",
+  "versions": {
+    "legacyCostProjection": "decision-fact-costs/1",
+    "explicitCoverageCostProjection": "decision-fact-costs/2",
+    "nativeCostLine": 3,
+    "snapshotVersions": [
+      1,
+      2
+    ],
+    "reconciliation": "decision-cost-reconciliation/1",
+    "oldTcaArtifact": "e2b887b09c54fe6b3ace2cfcc1fbff32588d161740f7054df4046612ff924ff5",
+    "newTcaArtifactBeforeFinalFormat": "e6cf5ab799f3c5f673980f9b10cecfd48bb94862cfc1ad57c627bf7be94aac24"
+  },
+  "red": {
+    "run": "dwi17-native-red",
+    "failed": 2,
+    "actual": "HTTP409 VALIDATION_REQUIRED because v1 estimate/confirmed conflict produced no native rows"
+  },
+  "green": {
+    "run": "dwi17-native-final-regression",
+    "passed": 50,
+    "failed": 0,
+    "files": [
+      "test/integration/http/enterprise/decision-native-reconciliation.test.ts",
+      "test/integration/http/enterprise/automatic-decision-workflow.test.ts",
+      "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+      "test/integration/http/enterprise/decision-cost-reconciliation.test.ts",
+      "test/unit/application/tca/decision-fact-access.test.ts"
+    ]
+  },
+  "expectedActual": {
+    "quantityRanges": [
+      [
+        "0",
+        "60",
+        "covered"
+      ],
+      [
+        "60",
+        "100",
+        "uncovered"
+      ]
+    ],
+    "serviceAllocation": "0.6",
+    "sourceEstimate": "100",
+    "sourceConfirmed": "72",
+    "serviceRemainingEstimate": "24",
+    "serviceConfirmed": "43",
+    "nativeTcaWorkflowKnownSubtotal": "67",
+    "overlap": "unknown without knownPartial; fullTcaRanking null",
+    "correctionAndCredit": "remaining24 + confirmed48 + credit(-3) = 69",
+    "forgedNativeAmount68": "SQL23514 exact reconciled coverage amount required",
+    "currentRoleRevocationReplay": "HTTP403 no knownPartial",
+    "historicV1SnapshotLedgerTca": "exact hashes/document unchanged after v2 fixed evaluation"
+  },
+  "migration": "0064_decision_reconciled_costs",
+  "remaining": [
+    "root full type/lint/format/arch/db checks",
+    "G01/G03/G07 and D02/D04 consumer integration/final UI verification"
+  ],
+  "notPerformed": [
+    "actual customer connection",
+    "environment changes",
+    "production DB",
+    "deploy",
+    "stage",
+    "commit",
+    "push",
+    "demonstration server changes"
+  ],
+  "workerSourceHashesBeforeRootFormat": [
+    {
+      "path": "src/application/enterprise/decision-service-costs.ts",
+      "sha256": "6bb81e79bc2c9f7da6b946d64265fba1ce0c0f0437a98dc04a0fde815e3b805a"
+    },
+    {
+      "path": "src/application/enterprise/decision-service-costs-v1.ts",
+      "sha256": "7c77c39871d3c5ecf508568a4c5fe7ba92ba59ca59fbe64f0365a7b4fe8aaf2a"
+    },
+    {
+      "path": "src/application/enterprise/decision-reconciled-inputs.ts",
+      "sha256": "e3281b793bd17f713fe2e7daea7691b2c255b17df3bb343824c387e668d12708"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-cost-reconciliation.ts",
+      "sha256": "32cc971ee74646cc738ed21cc4f9d8d081bcab70bd5463f06cd0854688448f0e"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-service-input-snapshots.ts",
+      "sha256": "859fb02ade0c5815dbd280674e93264a814997a4c090f4447866dc11f76c8ed5"
+    },
+    {
+      "path": "src/application/enterprise/decision-service-input-snapshot.ts",
+      "sha256": "c71794617586525c02ef24ed28d0e17db7c3b053843153e1b040620e0757a9d5"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+      "sha256": "e8b3e3efc170da4cb637d221855fe9275577f8a9dfd92c1b037c307e3c3f29c5"
+    },
+    {
+      "path": "src/application/tca/decision-input-access.ts",
+      "sha256": "f9b09cabb300c4313b15f54542049d24cc73447cfbcc94b1e52f1995c5173173"
+    },
+    {
+      "path": "src/domain/tca/decision-fact-cost-source.ts",
+      "sha256": "5d79327cac2228b9e00f688a86acdd6227fa192c5bf53976251bfe5d2ed7ee12"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-ledger-schema.ts",
+      "sha256": "fd6d53123c89e6233406c31dcd83328d0f9fcc100077e90147808204c7ec1978"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-service-input-snapshot-schema.ts",
+      "sha256": "05000af1ec9e6a03c93ed0afd6b07e30ee32992cd9dea26a869b05906ea1f932"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-service-input-snapshots.ts",
+      "sha256": "3f80e56e39e14a23bc16f8c36b25cb1b646040bff5460076180caeac3a7b8a8f"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts",
+      "sha256": "d1d3f73a860e917b1e9701b25af95e1cca771f8068f322ead4684e235bec5f84"
+    },
+    {
+      "path": "drizzle/0064_decision_reconciled_costs.sql",
+      "sha256": "e1720d228e0fc04beee3a1f7fc92af84fdc6cc2cfb01b65422090c9a5c0d3765"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "b7a314f9aaa09d718ecb78285190be15a725b5d5c52bc3ab640b1022d598db6b"
+    },
+    {
+      "path": "drizzle/meta/0064_snapshot.json",
+      "sha256": "fcfce2a4bb38fba1a8017e38dd71b4654d9a79574864e230a9f09ea7615d37be"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-native-reconciliation.test.ts",
+      "sha256": "e2cab67ffed0429d5a6176bf38bf73b9aef4ec6468b0f0a05a2069e695021252"
+    },
+    {
+      "path": "test/unit/application/tca/decision-fact-access.test.ts",
+      "sha256": "7a19164b06b27c7518242f0506354a2d1a25ff9134c844b00fb064fa1719e0ae"
+    }
+  ],
+  "edgeRegression": {
+    "run": "dwi17-native-edge-green",
+    "passed": 2,
+    "skippedUnselected": 3,
+    "failed": 0,
+    "command": [
+      "exec",
+      "vitest",
+      "run",
+      "test/integration/http/enterprise/decision-native-reconciliation.test.ts",
+      "-t",
+      "credit-only|최소단위10원"
+    ],
+    "cases": [
+      "separate credit-only event stores unknown in SQL/workflow; explicit0 SQL amount rejected",
+      "source100 at coverage minor10 with mapping share0.01 gives service1; TS projection and raw SQL0 both rejected"
+    ],
+    "productSourceChanged": false,
+    "testSourceHashBeforeRootFinalFormat": "dfa55b00dcf71c621969ff7e6104e7f61f48a854bab436f0db4d4eadaa228ede"
+  }
+}

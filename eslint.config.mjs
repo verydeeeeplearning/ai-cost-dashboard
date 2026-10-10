@@ -40,6 +40,7 @@ const eslintConfig = defineConfig([
     'docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-review-final/**',
     'docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-verified/**',
     'docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-theme/**',
+    'docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi17-browser-reconciliation/**',
     'docs/operations/enterprise-ai-economics/customer-review-production/next-build-followup/native/validator.ts',
     'docs/operations/enterprise-ai-economics/evidence-contract-correction/evidence/native-next/compile-proof/compiled-route.js',
     'docs/operations/enterprise-ai-economics/evidence-contract-correction/evidence/provider/run-provider.cjs',

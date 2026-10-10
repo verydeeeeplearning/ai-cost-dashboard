@@ -1,0 +1,47 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/http/enterprise/decision-workspace.test.ts" "-t" "현재 수집 범위를"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workspace.test.ts (8 tests | 1 failed | 7 skipped) 8415ms
+   ❯ D02 고정 workspace·graph 상세 실제 SQL·HTTP (8)
+     × 현재 수집 범위를 고정 평가와 분리하고 추가 수집 상태가 바뀌어도 과거 금액을 유지한다 8412ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts > D02 고정 workspace·graph 상세 실제 SQL·HTTP > 현재 수집 범위를 고정 평가와 분리하고 추가 수집 상태가 바뀌어도 과거 금액을 유지한다
+AssertionError: expected { …(7) } to match object { …(5) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "collectionBasis": "fixed_evaluation_sources_current_checkpoints",
+-   "dataThrough": "2026-10-10T00:00:00.000Z",
+-   "hasMore": false,
+-   "sourceCount": 1,
+-   "sourceStatus": "reported",
++   "dataThrough": null,
++   "sourceStatus": "not_checked",
+  }
+
+ ❯ test/integration/http/enterprise/decision-workspace.test.ts:309:30
+    307|   it('현재 수집 범위를 고정 평가와 분리하고 추가 수집 상태가 바뀌어도 과거 금액을 유지한다', async () => {
+    308|     const before = (await read()).body as DecisionWorkspaceDto
+    309|     expect(before.freshness).toMatchObject({ dataThrough: at, sourceSt…
+       |                              ^
+    310|     await ingest([], true)
+    311|     const after = (await read()).body as DecisionWorkspaceDto
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  03:09:24
+   Duration  17.19s (tests 50%, transform 37%, import 14%)
+
+ ELIFECYCLE  Test failed. See above for more details.

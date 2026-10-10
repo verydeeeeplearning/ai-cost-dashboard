@@ -1,0 +1,30 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts [ test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/evaluate-decision-sensitivity' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts
+ ❯ test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts:6:1
+      4| import { evaluateInvestmentCashFlow } from '@/domain/enterprise/invest…
+      5| import { evaluateDecisionEstimation } from '@/application/enterprise/u…
+      6| import { DecisionDemandScenarioEvaluator, evaluateDecisionSensitivity …
+       | ^
+      7| import { sensitivityAlternative, sensitivityModel, sensitivityPolicy, …
+      8|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:05:26
+   Duration  371ms (worker 96%, environment 4%)
+
+ ELIFECYCLE  Test failed. See above for more details.

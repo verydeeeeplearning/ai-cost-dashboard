@@ -8,7 +8,7 @@ import type {
 
 export interface DecisionServiceInputSnapshot extends EnterpriseScope {
   readonly format: 'ai-cost-dashboard/decision-service-input-snapshot'
-  readonly version: 1
+  readonly version: 1 | 2
   readonly ledgerRevisionId: string
   readonly boundaryRevisionId: string
   readonly inputManifest: DecisionServiceInputManifest
@@ -16,7 +16,7 @@ export interface DecisionServiceInputSnapshot extends EnterpriseScope {
   readonly sourceResultHash: string
   readonly sourceFingerprint: string
   readonly costSelection: DecisionServiceCostSelection
-  readonly costPolicyVersion: 'decision-fact-costs/1'
+  readonly costPolicyVersion: 'decision-fact-costs/1' | 'decision-fact-costs/2'
   readonly costEngineArtifactHash: string
   readonly inputHash: string
   readonly lineageIssues: readonly DecisionServiceInputEntry['lineage']['issues'][]

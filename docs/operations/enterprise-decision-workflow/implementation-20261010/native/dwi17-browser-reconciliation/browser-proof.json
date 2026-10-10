@@ -1,0 +1,64 @@
+{
+  "scope": "React production UI + actual HTTP factories + isolated PGlite, not Next/Clerk runtime",
+  "fixture": {
+    "synthetic": true,
+    "sourceQuantity": "100000",
+    "estimatedAmount": "11000000",
+    "confirmedQuantity": "60000",
+    "confirmedAmount": "7920000",
+    "remainingEstimate": "4400000",
+    "expectedKnownAmount": "12320000",
+    "currency": "KRW",
+    "serviceShare": "1",
+    "snapshotVersion": 2,
+    "costPolicyVersion": "decision-fact-costs/2"
+  },
+  "desktop": {
+    "width": 1280,
+    "documentWidth": 1265,
+    "observedTheme": "light"
+  },
+  "mobile": {
+    "width": 390,
+    "documentWidth": 375
+  },
+  "verified": {
+    "graphTableDetailExactAmount": "12320000",
+    "fullTcaUnknown": true,
+    "qualityUnknown": true,
+    "comparisonRestrictionVisible": true,
+    "manualDataInputs": 0,
+    "collectionTime": "2026-10-10 09:00 (Asia/Seoul)",
+    "collectionBasis": "last successful checkpoints of fixed evaluation sources",
+    "getDomainWrites": 0,
+    "escapeRestoresBarFocus": true,
+    "newEvaluationId": "1015270f-226d-823e-8683-a86207103a3c",
+    "reloadKeepsEvaluation": true,
+    "consoleWarningsErrors": 0
+  },
+  "before": {
+    "enterprise_decision_evaluations": 1,
+    "tca_evaluations": 1,
+    "audit_events": 7
+  },
+  "afterEvaluationAndReload": {
+    "enterprise_decision_evaluations": 2,
+    "tca_evaluations": 1,
+    "audit_events": 8
+  },
+  "bundleHashes": {
+    "entry.js": "a2e32b3927a67e37d2b412bf6eb5918a1aee3c836b8d583ec5ad38af530f286f",
+    "entry.css": "15581f05e2c9020c60347744fe6c0ad9eed3dd6d9e58357a4a35bfbfb1be03e3",
+    "server.mjs": "20767953f3ea2cf07b681d081d0f411924d2b5e7749231554351e890f7975911"
+  },
+  "screenshots": "Viewed with cua_repl, no disk screenshot copy",
+  "notVerified": [
+    "actual Next/Clerk runtime",
+    "G01/G02/G05 product screens",
+    "numeric G04",
+    "all source health/delays",
+    "real PostgreSQL concurrency",
+    "customer systems",
+    "production deployment"
+  ]
+}

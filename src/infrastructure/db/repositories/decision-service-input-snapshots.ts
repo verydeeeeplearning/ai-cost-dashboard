@@ -1,3 +1,4 @@
+import { calculateDecisionServiceCostsV1 } from '@/application/enterprise/decision-service-costs-v1'
 import { calculateDecisionServiceCosts } from '@/application/enterprise/decision-service-costs'
 import { evaluateDecisionFeedMapping } from '@/domain/enterprise/decision-feed-mapping'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
@@ -240,7 +241,9 @@ export class DrizzleDecisionServiceInputSnapshotRepository implements DecisionSe
       })),
       warnings: [],
     }
-    const costs = await calculateDecisionServiceCosts(
+    const costs = await (
+      value.version === 1 ? calculateDecisionServiceCostsV1 : calculateDecisionServiceCosts
+    )(
       rebuiltSources,
       value.costSelection,
       {
@@ -255,7 +258,15 @@ export class DrizzleDecisionServiceInputSnapshotRepository implements DecisionSe
         now: new Date(value.capturedAt),
       },
       new NodeSha256Hasher(),
+      value.costEngineArtifactHash,
     )
+    if (
+      value.version === 2 &&
+      (costs.view.version !== 2 ||
+        canonicalJson(costs.ledger) !== canonicalJson(ledger) ||
+        canonicalJson(costs.boundary) !== canonicalJson(boundary))
+    )
+      fail()
     if (canonicalJson(costs.view.exclusions) !== canonicalJson(value.costExclusions)) fail()
     return { value, references: decisionFactDataReferences(value, [...kinds]) }
   }

@@ -1,0 +1,55 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts (4 tests | 1 failed) 153ms
+   ❯ 같은 경제 계산기의 수요 구간과 비용 교차 (4)
+     × 임의 세 지점과 증설 oracle를 실제 추정 포트의 직접 계산과 일치시킵니다 46ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts > 같은 경제 계산기의 수요 구간과 비용 교차 > 임의 세 지점과 증설 oracle를 실제 추정 포트의 직접 계산과 일치시킵니다
+AssertionError: expected [ [ '431400000', '376400000' ], …(2) ] to deeply equal [ [ '305400000', '340400000' ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "305400000",
+-     "340400000",
+-   ],
+-   [
+      "431400000",
+      "376400000",
+    ],
+    [
+      "431402520",
+      "452400720",
++   ],
++   [
++     "305400000",
++     "340400000",
+    ],
+  ]
+
+ ❯ test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts:27:7
+     25|         v.alternatives.map((a) => (a.cost?.status === 'calculated' ? a…
+     26|       ),
+     27|     ).toEqual([
+       |       ^
+     28|       ['305400000', '340400000'],
+     29|       ['431400000', '376400000'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  03:08:15
+   Duration  674ms (transform 55%, tests 29%, import 14%, worker 1%)
+
+ ELIFECYCLE  Test failed. See above for more details.

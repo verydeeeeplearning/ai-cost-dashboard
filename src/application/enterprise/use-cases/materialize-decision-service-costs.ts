@@ -207,8 +207,9 @@ export class MaterializeDecisionServiceCosts {
         }))
       )
         throw new PlatformError('STALE_REVISION')
+      const snapshot = view.version === 2 ? await capture() : null
       await requireTcaLedgerReadAccess(tx, context, boundary, ledger, this.deps.hasher)
-      const snapshot = await capture()
+      const captured = snapshot ?? (await capture())
       await recordAuditEvent(
         { ...context, actor },
         {
@@ -227,7 +228,7 @@ export class MaterializeDecisionServiceCosts {
         },
         tx.audit,
       )
-      return response(boundary, ledger, snapshot)
+      return response(boundary, ledger, captured)
     } catch {
       // 변경 route의 4xx 응답 저장 경로를 타지 않고 전체 원장·감사를 롤백합니다.
       throw new PlatformError('INTEGRITY_VIOLATION')

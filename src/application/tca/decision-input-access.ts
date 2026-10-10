@@ -17,7 +17,11 @@ export async function tcaDecisionInputReferences(
   const references = await tx.costLedgers.validateDecisionFactInputs(boundary, lines)
   const snapshot = await tx.inputSnapshots.getByBoundary(boundary, boundary.id)
   // 전체 snapshot 도입 전에 고정한 원장은 실제 저장소에서 부재를 확인한 뒤 호환합니다.
-  if (snapshot === null) return references
+  if (snapshot === null) {
+    if (native.some((line) => line.sourceDecisionFact!.policyVersion === 'decision-fact-costs/2'))
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return references
+  }
   if (
     snapshot.organizationId !== boundary.organizationId ||
     snapshot.dataMode !== boundary.dataMode ||

@@ -20,7 +20,7 @@ import type { DecisionCaseViewDto } from '@/application/enterprise/dtos/decision
 import type { StoredDecisionWorkflowEvaluation } from '@/application/enterprise/ports/enterprise-evaluation-repository'
 
 /** 합성 원천을 실제 격리 SQL·HTTP 명령으로 저장합니다. 운영 고객·외부 feed는 연결하지 않습니다. */
-export async function createDecisionWorkspaceBrowserFixture() {
+export async function createDecisionWorkspaceBrowserFixture(reconcilePartialInvoice = false) {
   const f = await createProjectHttpFixture()
   try {
     const scope = { organizationId: ORG_ID, dataMode: 'demo' as const }
@@ -92,10 +92,46 @@ export async function createDecisionWorkspaceBrowserFixture() {
         currency: 'KRW',
         recognitionBasis: 'period_cost',
         chargeType: 'usage',
-        estimated: false,
+        estimated: reconcilePartialInvoice,
         paidAt: null,
+        ...(reconcilePartialInvoice
+          ? {
+              coverage: {
+                policy: 'uniform_quantity/1' as const,
+                populationKey: 'support',
+                unit: 'request' as const,
+                start: '0',
+                end: '100000',
+                moneyMinorUnit: '1',
+                usage: {
+                  sourceId,
+                  sourceRecordKey: usage.sourceRecordKey,
+                  sourceRevision: usage.sourceRevision,
+                  payloadHash: usage.payloadHash,
+                },
+              },
+            }
+          : {}),
       },
     })
+    assert.equal(bill.kind, 'billing')
+    const records = [usage, bill]
+    if (reconcilePartialInvoice && bill.kind === 'billing') {
+      records.push(
+        makeDecisionFact({
+          sourceId,
+          sourceRecordKey: 'confirmed-bill',
+          kind: 'billing',
+          provenanceRefs: bill.provenanceRefs,
+          data: {
+            ...bill.data,
+            estimated: false,
+            amount: '7920000',
+            coverage: { ...bill.data.coverage!, end: '60000' },
+          },
+        }),
+      )
+    }
     const collector = new IngestDecisionFacts({
       unitOfWork,
       ids: deps.ids,
@@ -132,7 +168,7 @@ export async function createDecisionWorkspaceBrowserFixture() {
         watermark: at,
         dataThrough: at,
         hasMore: false,
-        records: [usage, bill],
+        records,
       },
     })
     assert.equal(ingested.receipt.status, 'applied')
@@ -225,15 +261,28 @@ export async function createDecisionWorkspaceBrowserFixture() {
     assert.equal(baseline.totalCost.status, 'unknown')
     assert.equal(
       baseline.totalCost.status === 'unknown' && baseline.totalCost.knownPartial?.amount,
-      '11000000',
+      reconcilePartialInvoice ? '12320000' : '11000000',
     )
+    if (reconcilePartialInvoice) {
+      const input = evaluation.document.result.inputManifest.tcaInputs[0]!
+      const snapshot = await unitOfWork.readSnapshot((tx) =>
+        tx.inputSnapshots!.getByBoundary(scope, input.boundaryRevisionId),
+      )
+      assert.equal(snapshot?.version, 2)
+      assert.equal(snapshot?.costPolicyVersion, 'decision-fact-costs/2')
+    }
     return {
       f,
       workspaceRoutes,
       autoRoutes,
       caseRoutes,
       close: () => f.database.close(),
-      bootstrap: { scope, caseId: view.decisionCase.id, evaluationRunId: evaluation.id },
+      bootstrap: {
+        scope,
+        caseId: view.decisionCase.id,
+        evaluationRunId: evaluation.id,
+        reconciliation: reconcilePartialInvoice,
+      },
     }
   } catch (error) {
     await f.database.close()

@@ -385,3 +385,5 @@ bounded retry·격리 오류·마지막 허용 결과를 제공하고 자료 없
 - 2026-10-10 DWI-10 HTTP 후속: `DecisionFeedSyncRuns`·서버 합성 실행기·Route Handler/Next wrapper 4개와 0060 명령 저장을 연결했습니다. 신규 HTTP/SQL12개·Date2개 포함69개 회귀와 타입·변경 lint/format·계층·DB 정합성이 통과했습니다. 명령·감사는 먼저 저장하고 수집은 transaction 밖에서 실행합니다. 120초 lease·세대·최대3회·시도 소진 종료·조회 경합과 현재 권한을 확인했습니다. [HTTP 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-10-http.md)과 [증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-10-http/result.json)를 따릅니다. 실제 주기 호출·평가·화면과 PG 다중 연결 검증은 남아 있습니다.
 
 - 2026-10-11 DWI-10: [자동 tick·로컬 호출기](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-10-tick.md)를 연결하고 37개 시험을 통과했습니다. 저장 실행·lease·checkpoint·재시도를 재사용하며 새 평가/화면과 실제 PG 경합은 남아 in_progress입니다.
+
+- 2026-10-11 후속: 고정 평가가 사용한 원천의 현재 checkpoint를 읽어 공통 수집 시각과 잔여 수집을 D02에 표시합니다. 새 원천은 새 평가부터 포함하고 과거 금액·hash를 유지합니다. 수집 실패·지연의 종합 상태와 자동 갱신은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json).

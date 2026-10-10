@@ -292,9 +292,11 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 
 - 2026-10-11 후속: 합성 feed의 명시적 청구 수량 범위를 SQL로 저장하고 실제 대사 HTTP에 연결했습니다. 원천100 중 청구60·잔여40과 서비스 배부를 구분합니다. 이 대사 결과의 native 원장·TCA·안건 비용 연결은 남았습니다. [통합 증거](../../operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json)를 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 후속: 동일 사건의 잔여 추정·확정 청구·credit을 native 원장과 TCA·자동 안건 평가로 연결했습니다. v1 원장·snapshot·TCA의 보관 엔진 재현과 현재 권한, TypeScript·SQL의 금액 일치를 확인했습니다. G03 금액은 실제 합성 브라우저에서도 확인했습니다. G01·G07 및 상세 대사 범위의 전체 화면 연결은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json).
+
 ## DWI-18 비용 추이와 변화 워터폴
 
-- [ ] 완료 — 상태: `planned`. 단계: M3 공통 계산·그래프. 책임: 분석·도메인 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 분석·도메인 담당.
 - 착수 선행: DWI-10, DWI-17
 - 연결: 기존 E03-4, E06-3 / 요구 R08, R14 / 주 수용 기준 DBE-18, DBE-19.
 - 화면: D01, D02. 그래프: G01, G02.
@@ -327,6 +329,8 @@ opening+기여 합+residual=closing이 정확합니다. 막대 선택 시 해당
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-11 후속: 기존 API 계산기로 처리량·모델 구성·재시도·cache를 고정 순서로 재계산하고 잔차·부분합·구간별 근거를 반환합니다. 실제 source artifact를 고정했습니다. 서버 원천 조회·현재 권한·저장·G01/G02 화면은 아직 연결하지 않았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json).
 
 ## DWI-19 대안 비용 범위와 품질 그래프
 
@@ -369,7 +373,7 @@ G03의 비용 범위와 비용 범주·누락·시나리오를 연결합니다. 
 
 ## DWI-20 민감도와 불연속·복수 교차
 
-- [ ] 완료 — 상태: `planned`. 단계: M3 공통 계산·그래프. 책임: 계산 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 계산 담당.
 - 착수 선행: DWI-15, DWI-16
 - 연결: 기존 E03-6, E04-3, E05-7 / 요구 R08, R11 / 주 수용 기준 DBE-23, DBE-24, DBE-25.
 - 화면: D02, X01, X02. 그래프: G05.
@@ -402,6 +406,8 @@ G03의 비용 범위와 비용 범주·누락·시나리오를 연결합니다. 
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-11 후속: 기존 운영·현금·자원 계산기를 시나리오 포트에 연결해 직접비 민감도·증설·접점·복수 교차와 용량 초과를 검증했습니다. 지점·분석의 실제 code artifact와 고정 입력 지문을 연결했습니다. 전체 TCA·다른 축·분석 job·현재 권한·G05 화면은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json).
 
 ## DWI-21 분석 작업의 저장·lease·재시도
 

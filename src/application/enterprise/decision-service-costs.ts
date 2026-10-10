@@ -11,11 +11,12 @@ import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
 import { isCurrencyCode, Money } from '@/domain/value-objects/money'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { sameEnterprisePeriod } from '@/domain/enterprise/alternative'
-import { sumDecisionFeedCosts } from '@/domain/enterprise/decision-feed-mapping'
-import { InvalidInputError } from '@/domain/errors/domain-error'
 import type { DecisionFact } from '@/domain/enterprise/decision-fact'
 import { enterpriseRevisionHash } from './revision-hash'
 import type { ReadDecisionServiceInputs } from './use-cases/read-decision-service-inputs'
+
+import { calculateDecisionServiceCostsV1 } from './decision-service-costs-v1'
+import { reconcileDecisionServiceInputs } from './decision-reconciled-inputs'
 
 type Inputs = Awaited<ReturnType<ReadDecisionServiceInputs['execute']>>
 import type { DecisionServiceCostSelection } from './dtos/decision-service-inputs'
@@ -69,7 +70,10 @@ export async function calculateDecisionServiceCosts(
   selection: DecisionServiceCostSelection,
   context: RequestContext,
   hasher: Hasher,
+  engineArtifactHash = TCA_ENGINE_ARTIFACT_HASH,
 ) {
+  if (!inputs.entries.some((entry) => entry.fact?.kind === 'billing' && entry.fact.data.coverage))
+    return calculateDecisionServiceCostsV1(inputs, selection, context, hasher, engineArtifactHash)
   if (context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
   if (
     !isCurrencyCode(selection.currency) ||
@@ -77,8 +81,8 @@ export async function calculateDecisionServiceCosts(
   )
     throw new PlatformError('VALIDATION_FAILED')
   const inputManifest = {
-    policyVersion: 'decision-fact-costs/1',
-    engineArtifactHash: TCA_ENGINE_ARTIFACT_HASH,
+    policyVersion: 'decision-fact-costs/2' as const,
+    engineArtifactHash,
     sourceFingerprint: inputs.fingerprint,
     sourceManifestHash: inputs.inputManifestHash,
     ...selection,
@@ -185,52 +189,47 @@ export async function calculateDecisionServiceCosts(
     usageIds: string[]
   }[] = []
   for (const [key, rows] of groups) {
-    let conflict = false
-    try {
-      sumDecisionFeedCosts(
-        rows.map((row) => row.entry.allocation!),
-        { kind: 'services', serviceIds: [inputs.service.id] },
-      )
-    } catch (error) {
-      if (!(error instanceof InvalidInputError)) throw error
-      conflict = true
-    }
-    const signatures = new Set(
-      rows.map((row) => {
-        const fact = row.entry.fact!
-        if (fact.kind !== 'billing') throw new PlatformError('INTEGRITY_VIOLATION')
-        return canonicalJson({
-          amount: row.amount,
-          category: row.categoryId,
-          period: fact.effectivePeriod,
-          chargeType: fact.data.chargeType,
-          paidAt: fact.data.paidAt,
-          estimated: fact.data.estimated,
-        })
-      }),
-    )
-    if (conflict || signatures.size !== 1) {
-      for (const { entry } of rows)
-        exclusions.push({
-          sourceId: entry.fact!.sourceId,
-          sourceRecordKey: entry.fact!.sourceRecordKey,
-          reason: 'ECONOMIC_EVENT_CONFLICT',
-        })
-      continue
-    }
-    const { entry, categoryId, amount } = rows[0]!
+    const eligibleIds = new Set(rows.map((row) => row.entry.capturedId))
+    const reconciliation = reconcileDecisionServiceInputs(
+      { ...inputs, entries: inputs.entries.filter((entry) => eligibleIds.has(entry.capturedId)) },
+      true,
+    ).result
+    if (reconciliation.groups.length !== 1) throw new PlatformError('INTEGRITY_VIOLATION')
+    const reconciled = reconciliation.groups[0]!
+    const { entry, categoryId } = rows[0]!
     const fact = entry.fact!
     if (fact.kind !== 'billing') throw new PlatformError('INTEGRITY_VIOLATION')
-    const value = Money.of(Decimal.parse(amount), fact.data.currency)
-    const issues = [...new Set(rows.flatMap((row) => row.entry.issues))]
+    const value =
+      reconciled.knownAmount === null
+        ? null
+        : Money.of(Decimal.parse(reconciled.knownAmount), fact.data.currency)
+    const issues = [...new Set([...rows.flatMap((row) => row.entry.issues), ...reconciled.reasons])]
+    const reconciliationPins = rows.map(({ entry: input }) => ({
+      fact: {
+        sourceId: input.fact!.sourceId,
+        sourceRecordKey: input.fact!.sourceRecordKey,
+        sourceRevision: input.fact!.sourceRevision,
+        payloadHash: input.fact!.payloadHash,
+        recordId: input.capturedId!,
+      },
+      mapping: { revisionId: input.mapping!.id, payloadHash: input.mapping!.payloadHash },
+      history: input.lineage.revisions,
+      limitations: input.issues,
+    }))
+
     const line: CostLineRevision = {
       ...(await metadata(key)),
       schemaVersion: 3,
       boundaryRevisionId: boundary.id,
       economicEventId: await decisionFactEconomicEventId(scope, fact, hasher),
       sourceDecisionFact: {
-        policyVersion: 'decision-fact-costs/1',
+        policyVersion: 'decision-fact-costs/2',
         inputFingerprint: inputs.fingerprint,
+        reconciliation: {
+          policyVersion: 'decision-cost-reconciliation/1',
+          inputs: reconciliationPins,
+          resultHash: await hasher.sha256Hex(canonicalJson(reconciled)),
+        },
         fact: {
           sourceId: fact.sourceId,
           sourceRecordKey: fact.sourceRecordKey,
@@ -241,11 +240,13 @@ export async function calculateDecisionServiceCosts(
         mapping: { revisionId: entry.mapping!.id, payloadHash: entry.mapping!.payloadHash },
         dependencies: inputs.dependencies
           .filter(({ fact: dep }) =>
-            fact.provenanceRefs.some(
-              (ref) =>
-                ref.sourceId === dep.sourceId &&
-                ref.sourceRecordKey === dep.sourceRecordKey &&
-                ref.sourceRevision === dep.sourceRevision,
+            rows.some(({ entry: other }) =>
+              other.fact!.provenanceRefs.some(
+                (ref) =>
+                  ref.sourceId === dep.sourceId &&
+                  ref.sourceRecordKey === dep.sourceRecordKey &&
+                  ref.sourceRevision === dep.sourceRevision,
+              ),
             ),
           )
           .map(({ id: recordId, fact: dep }) => ({
@@ -261,17 +262,15 @@ export async function calculateDecisionServiceCosts(
       sourceLineKey: `decision-fact:${await hasher.sha256Hex(key)}`,
       categoryId,
       legacyComponent: 'compute',
-      tags: ['decision-fact-costs/1'],
+      tags: ['decision-fact-costs/2'],
       origin: 'organization_record',
       provenance: { sourceKind: fact.sourceKind, syntheticDependency: inputs.syntheticDependency },
-      evidenceLevel: fact.data.estimated || inputs.syntheticDependency ? 'assumed' : 'reported',
-      chargeType:
-        fact.data.chargeType === 'credit' || fact.data.chargeType === 'refund'
-          ? fact.data.chargeType
-          : 'charge',
-      originalAmount: issues.length
-        ? unknownCost('FACT_INPUT_PARTIAL', issues, value)
-        : calculatedCost(value),
+      evidenceLevel: inputs.syntheticDependency ? 'assumed' : 'mixed',
+      chargeType: 'adjustment',
+      originalAmount:
+        issues.length || value === null
+          ? unknownCost('FACT_INPUT_PARTIAL', issues, value ?? undefined)
+          : calculatedCost(value),
       fx: null,
       quantity: null,
       rate: null,
@@ -332,11 +331,15 @@ export async function calculateDecisionServiceCosts(
     })),
     sources,
     exclusions,
+    reconciliation: reconcileDecisionServiceInputs(
+      { ...inputs, entries: candidates.map((row) => row.entry) },
+      true,
+    ).result,
   }
   const resultHash = await hasher.sha256Hex(canonicalJson(result))
   const view = {
     format: 'ai-cost-dashboard/decision-service-costs' as const,
-    version: 1 as const,
+    version: 2 as const,
     ...scope,
     service: inputs.service,
     period: inputs.period,

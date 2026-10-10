@@ -1,0 +1,37 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/http/enterprise/decision-workspace.test.ts" "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx" "test/unit/presentation/enterprise/decision-workspace-client.test.tsx"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workspace.test.ts (9 tests | 1 failed) 35378ms
+   ❯ D02 고정 workspace·graph 상세 실제 SQL·HTTP (9)
+     × 현재 수집 범위를 고정 평가와 분리하고 추가 수집 상태가 바뀌어도 과거 금액을 유지한다 6200ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts > D02 고정 workspace·graph 상세 실제 SQL·HTTP > 현재 수집 범위를 고정 평가와 분리하고 추가 수집 상태가 바뀌어도 과거 금액을 유지한다
+AssertionError: expected 'rejected' to be 'applied' // Object.is equality
+
+Expected: "applied"
+Received: "rejected"
+
+ ❯ ingest test/integration/http/enterprise/decision-workspace.test.ts:183:36
+    181|       },
+    182|     })
+    183|     expect(receipt.receipt.status).toBe('applied')
+       |                                    ^
+    184|     cursor = next
+    185|     return receipt
+ ❯ test/integration/http/enterprise/decision-workspace.test.ts:310:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 17 passed (18)
+   Start at  03:11:24
+   Duration  67.38s (environment 42%, tests 39%, setup 9%, transform 7%, import 3%)
+
+ ELIFECYCLE  Test failed. See above for more details.

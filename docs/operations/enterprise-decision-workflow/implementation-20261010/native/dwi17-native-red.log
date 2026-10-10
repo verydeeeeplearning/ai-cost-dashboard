@@ -1,0 +1,54 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-native-reconciliation.test.ts (2 tests | 2 failed) 5746ms
+   ❯ 명시 coverage 대사부터 native TCA·workflow까지 실제 SQL·HTTP (2)
+     × 100건 중60건 확정·40건 잔여를 서비스 배부 뒤67원으로 native/TCA/workflow에 고정한다 4769ms
+     × overlap은 unknown을 유지하고 정정·credit은 새67→69에만 반영하며 과거hash는 보존한다 975ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-native-reconciliation.test.ts > 명시 coverage 대사부터 native TCA·workflow까지 실제 SQL·HTTP > 100건 중60건 확정·40건 잔여를 서비스 배부 뒤67원으로 native/TCA/workflow에 고정한다
+AssertionError: {"code":"VALIDATION_REQUIRED","message":"현재 개정을 먼저 검증해야 한다.","retryable":false,"requestId":"project-http-3"}: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ test/integration/http/enterprise/decision-native-reconciliation.test.ts:286:54
+    284|     await coverage()
+    285|     const saved = await run()
+    286|     expect(saved.status, JSON.stringify(saved.body)).toBe(201)
+       |                                                      ^
+    287|     const fixed = saved.body as StoredDecisionWorkflowEvaluation
+    288|     expect(baseline(fixed).totalCost).toMatchObject({ status: 'unknown…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-native-reconciliation.test.ts > 명시 coverage 대사부터 native TCA·workflow까지 실제 SQL·HTTP > overlap은 unknown을 유지하고 정정·credit은 새67→69에만 반영하며 과거hash는 보존한다
+AssertionError: {"code":"VALIDATION_REQUIRED","message":"현재 개정을 먼저 검증해야 한다.","retryable":false,"requestId":"project-http-3"}: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ test/integration/http/enterprise/decision-native-reconciliation.test.ts:297:54
+    295|     if (confirmed.kind !== 'billing') throw new Error('billing fixture…
+    296|     const first = await run()
+    297|     expect(first.status, JSON.stringify(first.body)).toBe(201)
+       |                                                      ^
+    298|     const oldFixed = first.body as StoredDecisionWorkflowEvaluation
+    299|     const oldSnapshot = await f.database.client.query('select document…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  03:03:48
+   Duration  13.30s (tests 44%, transform 41%, import 16%)
+

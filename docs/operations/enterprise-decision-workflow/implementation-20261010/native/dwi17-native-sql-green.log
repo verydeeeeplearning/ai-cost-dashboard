@@ -1,0 +1,49 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/enterprise/decision-native-reconciliation.test.ts > 명시 coverage 대사부터 native TCA·workflow까지 실제 SQL·HTTP > overlap은 unknown을 유지하고 정정·credit은 새67→69에만 반영하며 과거hash는 보존한다
+insertCostLineRevision PlatformError: INTEGRITY_VIOLATION
+    at fail (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts:31:39)
+    at DrizzleTcaDecisionFactInputReader.validateReconciled (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts:73:226)
+    at DrizzleTcaDecisionFactInputReader.validate (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts:101:29)
+    at DrizzleCostLedgerRepository.evidenceReferences (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/repositories/tca-ledger-store.ts:182:5)
+    at DrizzleCostLedgerRepository.insertCostLineRevision (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/repositories/tca-ledger-store.ts:515:5)
+    at DrizzleCostLedgerRepository.<anonymous> (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/decision-native-reconciliation.test.ts:276:22) {
+  code: 'INTEGRITY_VIOLATION',
+  publicMessage: null,
+  fieldErrors: [],
+  details: null,
+  status: null
+}
+
+ ❯ |db| test/integration/http/enterprise/decision-native-reconciliation.test.ts (2 tests | 1 failed) 9830ms
+   ❯ 명시 coverage 대사부터 native TCA·workflow까지 실제 SQL·HTTP (2)
+     × overlap은 unknown을 유지하고 정정·credit은 새67→69에만 반영하며 과거hash는 보존한다 2711ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-native-reconciliation.test.ts > 명시 coverage 대사부터 native TCA·workflow까지 실제 SQL·HTTP > overlap은 unknown을 유지하고 정정·credit은 새67→69에만 반영하며 과거hash는 보존한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-4"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/decision-native-reconciliation.test.ts:313:58
+    311|     await ingest([overlap])
+    312|     const blocked = await run()
+    313|     expect(blocked.status, JSON.stringify(blocked.body)).toBe(201)
+       |                                                          ^
+    314|     const blockedFixed = blocked.body as StoredDecisionWorkflowEvaluat…
+    315|     expect(baseline(blockedFixed).totalCost).toMatchObject({ status: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  03:11:21
+   Duration  16.67s (tests 59%, transform 30%, import 10%)
+

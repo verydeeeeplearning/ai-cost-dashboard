@@ -28,8 +28,11 @@ export interface DecisionWorkspaceDto {
     readonly evaluationCreatedAt: string
     readonly currentCaseRevisionId: string | null
     readonly headChanged: boolean
-    readonly dataThrough: null
-    readonly sourceStatus: 'not_checked'
+    readonly dataThrough: string | null
+    readonly sourceStatus: 'not_checked' | 'reported'
+    readonly sourceCount: number | null
+    readonly hasMore: boolean | null
+    readonly collectionBasis: 'fixed_evaluation_sources_current_checkpoints' | null
     readonly reasonCodes: readonly string[]
   }
   readonly summary: {

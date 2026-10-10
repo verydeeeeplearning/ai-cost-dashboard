@@ -147,7 +147,7 @@ export const costLineRevisionSchema = z
     schemaVersion: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     sourceDecisionFact: z
       .strictObject({
-        policyVersion: z.literal('decision-fact-costs/1'),
+        policyVersion: z.enum(['decision-fact-costs/1', 'decision-fact-costs/2']),
         inputFingerprint: z.string().regex(/^[a-f0-9]{64}$/),
         fact: factCostPinSchema.extend({ recordId: enterpriseUuidSchema }),
         mapping: z.strictObject({
@@ -159,6 +159,26 @@ export const costLineRevisionSchema = z
           .max(1000),
         history: z.array(factCostPinSchema).min(1).max(256),
         limitations: z.array(z.string().regex(/^[A-Z][A-Z0-9_]{0,99}$/)).max(100),
+        reconciliation: z
+          .strictObject({
+            policyVersion: z.literal('decision-cost-reconciliation/1'),
+            inputs: z
+              .array(
+                z.strictObject({
+                  fact: factCostPinSchema.extend({ recordId: enterpriseUuidSchema }),
+                  mapping: z.strictObject({
+                    revisionId: enterpriseUuidSchema,
+                    payloadHash: z.string().regex(/^[a-f0-9]{64}$/),
+                  }),
+                  history: z.array(factCostPinSchema).min(1).max(256),
+                  limitations: z.array(z.string().regex(/^[A-Z][A-Z0-9_]{0,99}$/)).max(100),
+                }),
+              )
+              .min(1)
+              .max(256),
+            resultHash: z.string().regex(/^[a-f0-9]{64}$/),
+          })
+          .optional(),
       })
       .optional(),
     unitCharge: unitChargeLineSchema.optional(),

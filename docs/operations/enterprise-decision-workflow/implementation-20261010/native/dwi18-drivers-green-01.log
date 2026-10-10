@@ -1,0 +1,154 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-cost-drivers.test.ts (11 tests | 7 failed) 34ms
+   ❯ 고정 API 입력의 비용 변화 분해 (9)
+     × 공통 API 산식의 순차 대체로 독립 oracle과 보존식을 계산한다 9ms
+     × 고정 입력 수요를 바꾸면 oracle 외의 값도 실제로 재계산한다 1ms
+     × 원천이 없는 요인은 null이며 그 미설명 차이는 잔차에 남는다 1ms
+     × 모델 구성에 포함한 cache를 별도로 중복 계산하지 않는다 1ms
+     × 처리량에 포함한 재시도를 다시 과금하지 않는다 1ms
+     × 부분 총액은 부분합을 보존하고 전체 잔차를 꾸미지 않는다 0ms
+     × 미산정 총액과 미확인 단가는 0으로 채우지 않는다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-cost-drivers.test.ts > 고정 API 입력의 비용 변화 분해 > 공통 API 산식의 순차 대체로 독립 oracle과 보존식을 계산한다
+TypeError: Cannot read properties of undefined (reading 'isNegative')
+ ❯ requireNonNegative src/domain/shared/input-guards.ts:7:13
+      5|
+      6| export function requireNonNegative(value: Decimal, field: string): voi…
+      7|   if (value.isNegative()) {
+       |             ^
+      8|     throw new InvalidInputError(field, `${field} 값은 0 이상이어야 한다: ${valu…
+      9|   }
+ ❯ validateTokenPricing src/domain/entities/deployment-option.ts:625:5
+ ❯ calculateApiCost src/domain/services/api-cost.ts:83:3
+ ❯ cost src/domain/enterprise/decision-cost-drivers.ts:92:27
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:123:22
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:110:33
+ ❯ decomposeDecisionCostDrivers src/domain/enterprise/decision-cost-drivers.ts:109:44
+ ❯ test/unit/domain/enterprise/decision-cost-drivers.test.ts:31:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-cost-drivers.test.ts > 고정 API 입력의 비용 변화 분해 > 고정 입력 수요를 바꾸면 oracle 외의 값도 실제로 재계산한다
+TypeError: Cannot read properties of undefined (reading 'isNegative')
+ ❯ requireNonNegative src/domain/shared/input-guards.ts:7:13
+      5|
+      6| export function requireNonNegative(value: Decimal, field: string): voi…
+      7|   if (value.isNegative()) {
+       |             ^
+      8|     throw new InvalidInputError(field, `${field} 값은 0 이상이어야 한다: ${valu…
+      9|   }
+ ❯ validateTokenPricing src/domain/entities/deployment-option.ts:625:5
+ ❯ calculateApiCost src/domain/services/api-cost.ts:83:3
+ ❯ cost src/domain/enterprise/decision-cost-drivers.ts:92:27
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:123:22
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:110:33
+ ❯ decomposeDecisionCostDrivers src/domain/enterprise/decision-cost-drivers.ts:109:44
+ ❯ test/unit/domain/enterprise/decision-cost-drivers.test.ts:40:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-cost-drivers.test.ts > 고정 API 입력의 비용 변화 분해 > 원천이 없는 요인은 null이며 그 미설명 차이는 잔차에 남는다
+TypeError: Cannot read properties of undefined (reading 'isNegative')
+ ❯ requireNonNegative src/domain/shared/input-guards.ts:7:13
+      5|
+      6| export function requireNonNegative(value: Decimal, field: string): voi…
+      7|   if (value.isNegative()) {
+       |             ^
+      8|     throw new InvalidInputError(field, `${field} 값은 0 이상이어야 한다: ${valu…
+      9|   }
+ ❯ validateTokenPricing src/domain/entities/deployment-option.ts:625:5
+ ❯ calculateApiCost src/domain/services/api-cost.ts:83:3
+ ❯ cost src/domain/enterprise/decision-cost-drivers.ts:92:27
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:123:22
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:110:33
+ ❯ decomposeDecisionCostDrivers src/domain/enterprise/decision-cost-drivers.ts:109:44
+ ❯ test/unit/domain/enterprise/decision-cost-drivers.test.ts:46:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-cost-drivers.test.ts > 고정 API 입력의 비용 변화 분해 > 모델 구성에 포함한 cache를 별도로 중복 계산하지 않는다
+TypeError: Cannot read properties of undefined (reading 'isNegative')
+ ❯ requireNonNegative src/domain/shared/input-guards.ts:7:13
+      5|
+      6| export function requireNonNegative(value: Decimal, field: string): voi…
+      7|   if (value.isNegative()) {
+       |             ^
+      8|     throw new InvalidInputError(field, `${field} 값은 0 이상이어야 한다: ${valu…
+      9|   }
+ ❯ validateTokenPricing src/domain/entities/deployment-option.ts:625:5
+ ❯ calculateApiCost src/domain/services/api-cost.ts:83:3
+ ❯ cost src/domain/enterprise/decision-cost-drivers.ts:92:27
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:123:22
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:110:33
+ ❯ decomposeDecisionCostDrivers src/domain/enterprise/decision-cost-drivers.ts:109:44
+ ❯ test/unit/domain/enterprise/decision-cost-drivers.test.ts:54:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-cost-drivers.test.ts > 고정 API 입력의 비용 변화 분해 > 처리량에 포함한 재시도를 다시 과금하지 않는다
+TypeError: Cannot read properties of undefined (reading 'isNegative')
+ ❯ requireNonNegative src/domain/shared/input-guards.ts:7:13
+      5|
+      6| export function requireNonNegative(value: Decimal, field: string): voi…
+      7|   if (value.isNegative()) {
+       |             ^
+      8|     throw new InvalidInputError(field, `${field} 값은 0 이상이어야 한다: ${valu…
+      9|   }
+ ❯ validateTokenPricing src/domain/entities/deployment-option.ts:625:5
+ ❯ calculateApiCost src/domain/services/api-cost.ts:83:3
+ ❯ cost src/domain/enterprise/decision-cost-drivers.ts:92:27
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:123:22
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:110:33
+ ❯ decomposeDecisionCostDrivers src/domain/enterprise/decision-cost-drivers.ts:109:44
+ ❯ test/unit/domain/enterprise/decision-cost-drivers.test.ts:62:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-cost-drivers.test.ts > 고정 API 입력의 비용 변화 분해 > 부분 총액은 부분합을 보존하고 전체 잔차를 꾸미지 않는다
+TypeError: Cannot read properties of undefined (reading 'isNegative')
+ ❯ requireNonNegative src/domain/shared/input-guards.ts:7:13
+      5|
+      6| export function requireNonNegative(value: Decimal, field: string): voi…
+      7|   if (value.isNegative()) {
+       |             ^
+      8|     throw new InvalidInputError(field, `${field} 값은 0 이상이어야 한다: ${valu…
+      9|   }
+ ❯ validateTokenPricing src/domain/entities/deployment-option.ts:625:5
+ ❯ calculateApiCost src/domain/services/api-cost.ts:83:3
+ ❯ cost src/domain/enterprise/decision-cost-drivers.ts:92:27
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:123:22
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:110:33
+ ❯ decomposeDecisionCostDrivers src/domain/enterprise/decision-cost-drivers.ts:109:44
+ ❯ test/unit/domain/enterprise/decision-cost-drivers.test.ts:68:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-cost-drivers.test.ts > 고정 API 입력의 비용 변화 분해 > 미산정 총액과 미확인 단가는 0으로 채우지 않는다
+TypeError: Cannot read properties of undefined (reading 'isNegative')
+ ❯ requireNonNegative src/domain/shared/input-guards.ts:7:13
+      5|
+      6| export function requireNonNegative(value: Decimal, field: string): voi…
+      7|   if (value.isNegative()) {
+       |             ^
+      8|     throw new InvalidInputError(field, `${field} 값은 0 이상이어야 한다: ${valu…
+      9|   }
+ ❯ validateTokenPricing src/domain/entities/deployment-option.ts:625:5
+ ❯ calculateApiCost src/domain/services/api-cost.ts:83:3
+ ❯ cost src/domain/enterprise/decision-cost-drivers.ts:92:27
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:123:22
+ ❯ src/domain/enterprise/decision-cost-drivers.ts:110:33
+ ❯ decomposeDecisionCostDrivers src/domain/enterprise/decision-cost-drivers.ts:109:44
+ ❯ test/unit/domain/enterprise/decision-cost-drivers.test.ts:75:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 4 passed (11)
+   Start at  03:05:10
+   Duration  502ms (transform 70%, import 19%, tests 10%, worker 2%)
+

@@ -25,7 +25,7 @@ export async function createDecisionServiceInputSnapshot(
   )
   const value = {
     format: 'ai-cost-dashboard/decision-service-input-snapshot' as const,
-    version: 1 as const,
+    version: costs.view.version,
     organizationId: sources.organizationId,
     dataMode: sources.dataMode,
     ledgerRevisionId: costs.ledger.id,
@@ -35,7 +35,7 @@ export async function createDecisionServiceInputSnapshot(
     sourceResultHash: sources.resultHash,
     sourceFingerprint: sources.fingerprint,
     costSelection: { currency: costs.view.currency, recognitionBasis: costs.view.recognitionBasis },
-    costPolicyVersion: 'decision-fact-costs/1' as const,
+    costPolicyVersion: costs.view.inputManifest.policyVersion,
     costEngineArtifactHash: costs.view.inputManifest.engineArtifactHash,
     inputHash: costs.view.inputHash,
     lineageIssues: sources.entries.map((v) => v.lineage.issues),

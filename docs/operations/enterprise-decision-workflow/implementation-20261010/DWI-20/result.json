@@ -1,0 +1,88 @@
+{
+  "taskId": "DWI-20",
+  "status": "in_progress",
+  "baseSha": "170823d9",
+  "fixture": "design synthetic 36-month nominal-cash oracle; no actual customer/public prices",
+  "engine": {
+    "scenario": "decision-demand-sensitivity/1",
+    "search": "decision-sensitivity-search/1",
+    "engineArtifactHash": "b03f0e7f62405e224888fb751ea330f655775572bc863b31ed85d16296ea085c",
+    "components": [
+      "evaluateOperatingSensitivity",
+      "evaluateInvestmentCashFlow",
+      "summarizeResourceUsage"
+    ],
+    "legacyPinnedSourcesChanged": false
+  },
+  "red": {
+    "result": "../native/dwi20-sensitivity-red-01-result.json",
+    "meaning": "new concrete scenario evaluator module absent; suite failed at import before implementation"
+  },
+  "green": {
+    "result": "../native/dwi20-sensitivity-green-final-2-result.json",
+    "command": [
+      "node",
+      "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+      "test",
+      "test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts",
+      "test/unit/domain/enterprise/sensitivity.test.ts",
+      "test/unit/domain/enterprise/investment-cash-flow.test.ts",
+      "test/unit/domain/enterprise/shared-resource-portfolio.test.ts",
+      "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+      "test/unit/application/enterprise/evaluate-decision-estimation.test.ts"
+    ],
+    "passed": 63,
+    "failed": 0,
+    "files": 6,
+    "newTests": 7,
+    "meaning": "actual DWI15 evaluator/estimation path plus operating/cash/resource/estimation regressions"
+  },
+  "expectedActual": {
+    "Q150000Gpu": "376400000",
+    "Q150001Gpu": "452400720",
+    "Q150001Api": "431402520",
+    "firstCrossingExactReference": "215000000/1800",
+    "secondCrossingExactReference": "291000000/1800",
+    "crossingSearchResolution": "0.000001",
+    "displayValueFirstCrossing": "119444.44",
+    "capacityOverflow": "unknown/CAPACITY_EXCEEDED",
+    "recommendation": false
+  },
+  "checks": {
+    "lint": "../native/dwi20-sensitivity-lint-final-result.json",
+    "format": "Prettier check passed on owned source/test/doc paths",
+    "typecheck": "../native/dwi20-sensitivity-type-01-result.json",
+    "typecheckMeaning": "initial nullable search errors repaired; other parallel lane errors reported to root; final whole typecheck is root responsibility"
+  },
+  "limits": {
+    "maxAlternatives": 16,
+    "maxSegments": 32,
+    "maxEvaluations": 1024,
+    "maxSearchIterations": 96,
+    "maxCashEventsPerAlternative": 128
+  },
+  "guard": {
+    "maxObservedBytes": 7726403748,
+    "cleanup": false,
+    "realCustomerAuthOrDB": false
+  },
+  "sourceHashes": {
+    "src/domain/enterprise/decision-sensitivity-economics.ts": "4ed0460d1f0b626a0fb54b9f767ed3b18643da030bc8d7ea1248c37301ed1b1b",
+    "src/domain/enterprise/decision-sensitivity.ts": "6913534d003dedfcf9ba493c12d9a8d0974fb04e15822b6c0e42a448bc116276",
+    "src/application/enterprise/use-cases/evaluate-decision-sensitivity.ts": "eff6706206502115b0d7fd85da43c15417c4082715881206beae8a1a404e6b32",
+    "test/support/decision-sensitivity.ts": "6cc6185806432e8641342c8bfd80a959aef914c74d0dd919f0985b3bfc2674a6",
+    "test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts": "bace433b12db1c15eac6be303a99332bc1c404d3492ac6fa26f04e1a1e696707",
+    "src/application/enterprise/decision-analysis-engine-artifact.ts": "f730aa0828b684157d928121d03dd3c2978608e84edfc00f53e2869aa1a782d6",
+    "src/application/enterprise/decision-analysis-engine-artifact.json": "5213ad1ce8de6759e93d59fe73999b5ee085ff9d0c039e142bda35b304dcb617"
+  },
+  "remaining": [
+    "full TCA point integration",
+    "wage/GPU-utilization axes",
+    "analysis job persistence/lease/API/UI",
+    "current source access validation at caller",
+    "5-second runtime benchmarking",
+    "actual Next/Clerk and production checks",
+    "net-refund fixed-cost support"
+  ],
+  "finalUtc": "2026-10-10T18:18:35Z"
+}

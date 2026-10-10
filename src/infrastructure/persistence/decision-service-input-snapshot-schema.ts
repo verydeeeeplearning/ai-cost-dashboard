@@ -26,7 +26,7 @@ const mapping = z.strictObject({ id: enterpriseUuidSchema, payloadHash: hash })
 const timestamp = z.iso.datetime({ offset: true })
 export const decisionServiceInputSnapshotSchema = z.strictObject({
   format: z.literal('ai-cost-dashboard/decision-service-input-snapshot'),
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   organizationId: enterpriseUuidSchema,
   dataMode: enterpriseDataModeSchema,
   ledgerRevisionId: enterpriseUuidSchema,
@@ -67,7 +67,7 @@ export const decisionServiceInputSnapshotSchema = z.strictObject({
     currency: z.string().regex(/^[A-Z]{3}$/),
     recognitionBasis: z.enum(['nominal_cash', 'period_cost']),
   }),
-  costPolicyVersion: z.literal('decision-fact-costs/1'),
+  costPolicyVersion: z.enum(['decision-fact-costs/1', 'decision-fact-costs/2']),
   costEngineArtifactHash: hash,
   inputHash: hash,
   lineageIssues: z
@@ -117,6 +117,7 @@ export async function parseDecisionServiceInputSnapshot(
     ...value.costSelection,
   }
   if (
+    (value.version === 1) !== (value.costPolicyVersion === 'decision-fact-costs/1') ||
     value.lineageIssues.length !== manifest.lineages.length ||
     sha(body) !== payloadHash ||
     sha(manifest) !== value.sourceManifestHash ||

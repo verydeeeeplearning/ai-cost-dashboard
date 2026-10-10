@@ -4,7 +4,7 @@ import type { Clock } from '@/application/ports/clock'
 import type { RequestContext } from '@/application/platform/request-context'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
-import type { EnterpriseUnitOfWork } from '../ports/enterprise-unit-of-work'
+import type { EnterpriseReadPorts, EnterpriseUnitOfWork } from '../ports/enterprise-unit-of-work'
 import type { EnterpriseCapabilities } from '../capabilities'
 import type { EnterprisePublicObservationReader } from '../ports/public-evidence-observation-reader'
 import type {
@@ -18,6 +18,76 @@ export interface DecisionWorkspaceInput {
   readonly scope: EnterpriseScope
   readonly caseId: string
   readonly evaluationRunId: string
+}
+
+async function sourceFreshness(
+  tx: EnterpriseReadPorts,
+  context: RequestContext,
+  scope: EnterpriseScope,
+  boundaryIds: readonly string[],
+): Promise<
+  Pick<
+    DecisionWorkspaceDto['freshness'],
+    'dataThrough' | 'sourceStatus' | 'sourceCount' | 'hasMore' | 'collectionBasis' | 'reasonCodes'
+  >
+> {
+  const unknown = (reason: string) => ({
+    dataThrough: null,
+    sourceStatus: 'not_checked' as const,
+    sourceCount: null,
+    hasMore: null,
+    collectionBasis: null,
+    reasonCodes: [reason],
+  })
+  if (!tx.inputSnapshots || !tx.facts || boundaryIds.length === 0)
+    return unknown('FIXED_SOURCE_COLLECTION_NOT_AVAILABLE')
+  const sourceIds = new Set<string>()
+  for (const boundaryId of new Set(boundaryIds)) {
+    const snapshot = await tx.inputSnapshots.getByBoundary(scope, boundaryId)
+    if (!snapshot) return unknown('FIXED_INPUT_SNAPSHOT_NOT_STORED')
+    await tx.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: scope.organizationId,
+      action: 'enterprise.read',
+      references: await tx.inputSnapshots.requiredReferences(snapshot),
+    })
+    for (const source of snapshot.inputManifest.backlog) sourceIds.add(source.sourceId)
+    for (const lineage of snapshot.inputManifest.lineages)
+      for (const ref of lineage.revisions) sourceIds.add(ref.sourceId)
+    for (const ref of snapshot.inputManifest.dependencies) sourceIds.add(ref.sourceId)
+    for (const ref of snapshot.missingDependencies) sourceIds.add(ref.sourceId)
+    if (sourceIds.size > 64) return unknown('SOURCE_COLLECTION_SCOPE_LIMIT')
+  }
+  if (sourceIds.size === 0) return unknown('FIXED_SOURCE_COLLECTION_NOT_AVAILABLE')
+  const dates: string[] = []
+  let hasMore = false
+  for (const sourceId of sourceIds) {
+    const checkpoint = await tx.facts.getCheckpoint(scope, sourceId)
+    const receipt = checkpoint?.lastBatchId
+      ? await tx.facts.getReceipt(scope, sourceId, checkpoint.lastBatchId)
+      : null
+    if (!checkpoint || !receipt) return unknown('SOURCE_COLLECTION_CHECKPOINT_MISSING')
+    if (receipt.status !== 'applied' || receipt.generation !== checkpoint.generation)
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    if (checkpoint.dataThrough) dates.push(checkpoint.dataThrough)
+    hasMore ||= receipt.hasMore
+  }
+  const dataThrough =
+    dates.length === sourceIds.size
+      ? dates.reduce((oldest, v) => (Date.parse(v) < Date.parse(oldest) ? v : oldest))
+      : null
+  return {
+    dataThrough,
+    sourceStatus: 'reported',
+    sourceCount: sourceIds.size,
+    hasMore,
+    collectionBasis: 'fixed_evaluation_sources_current_checkpoints',
+    reasonCodes: [
+      'SOURCE_HEALTH_NOT_ASSESSED',
+      ...(dataThrough === null ? ['SOURCE_DATA_THROUGH_UNKNOWN'] : []),
+      ...(hasMore ? ['SOURCE_BACKLOG_PRESENT'] : []),
+    ],
+  }
 }
 export class ReadDecisionWorkspace {
   constructor(
@@ -58,7 +128,13 @@ export class ReadDecisionWorkspace {
         fixedCase.revision.targets.length === 1 ? fixedCase.revision.targets[0] : undefined
       const service =
         target?.type === 'service' ? await tx.services.getById(input.scope, target.serviceId) : null
-      return { identity, canWrite, service }
+      const collection = await sourceFreshness(
+        tx,
+        context,
+        input.scope,
+        record.document.result.inputManifest.tcaInputs.map((v) => v.boundaryRevisionId),
+      )
+      return { identity, canWrite, service, collection }
     })
     const checked = await decisions.readWorkflowEvaluation(context, input, clock)
     if (checked.document.fingerprint !== record.document.fingerprint)
@@ -105,9 +181,7 @@ export class ReadDecisionWorkspace {
         evaluationCreatedAt: record.createdAt,
         currentCaseRevisionId: current.identity.currentRevisionId,
         headChanged: current.identity.currentRevisionId !== record.caseRevisionId,
-        dataThrough: null,
-        sourceStatus: 'not_checked',
-        reasonCodes: ['SOURCE_FRESHNESS_NOT_CONNECTED'],
+        ...current.collection,
       },
       summary: {
         baselineAlternativeRevisionId:

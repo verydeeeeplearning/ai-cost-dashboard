@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/enterprise/decision-native-reconciliation.test.ts(502,48): error TS2345: Argument of type '{ unitOfWork: DrizzleEnterpriseUnitOfWork; currentAccess: EnterpriseCurrentReadAccessReader; config: PlatformConfig; ... 11 more ...; json: JsonResultExporter; }' is not assignable to parameter of type 'TcaEvaluationDependencies'.
+  Property 'capabilities' is missing in type '{ unitOfWork: DrizzleEnterpriseUnitOfWork; currentAccess: EnterpriseCurrentReadAccessReader; config: PlatformConfig; ... 11 more ...; json: JsonResultExporter; }' but required in type 'TcaEvaluationDependencies'.
+ ELIFECYCLE  Command failed with exit code 2.
