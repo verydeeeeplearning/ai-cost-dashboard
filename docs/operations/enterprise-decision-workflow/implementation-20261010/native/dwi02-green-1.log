@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-view-contracts.test.ts (18 tests | 1 failed) 35ms
+   ❯ 같은 평가를 표시하는 비교 계약 (6)
+     × period가 다른 대안은 전체 순위를 허용하지 않는다 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-view-contracts.test.ts > 같은 평가를 표시하는 비교 계약 > period가 다른 대안은 전체 순위를 허용하지 않는다
+InvalidInputError: 결과는 같은 정의·기간과 명시적 완료 정책을 사용해야 한다.
+ ❯ assertAlternativeRevision src/domain/enterprise/alternative.ts:208:13
+    206|       !['assumed', 'observed'].includes(outcome.confidence)
+    207|     )
+    208|       throw new InvalidInputError(
+       |             ^
+    209|         'outcome',
+    210|         '결과는 같은 정의·기간과 명시적 완료 정책을 사용해야 한다.',
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:245:5
+ ❯ test/unit/application/enterprise/decision-view-contracts.test.ts:97:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 31 passed (32)
+   Start at  13:13:36
+   Duration  671ms (transform 63%, import 20%, tests 15%, worker 2%)
+

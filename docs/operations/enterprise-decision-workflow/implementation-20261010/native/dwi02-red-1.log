@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-view-contracts.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-view-contracts.test.ts [ test/unit/application/enterprise/decision-view-contracts.test.ts ]
+Error: Cannot find package '@/application/enterprise/mappers/decision-views' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/application/enterprise/decision-view-contracts.test.ts
+ ❯ test/unit/application/enterprise/decision-view-contracts.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import {
+       | ^
+      3|   decisionAlternativeView,
+      4|   decisionComparisonScope,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  13:12:06
+   Duration  611ms (worker 99%, environment 1%)
+

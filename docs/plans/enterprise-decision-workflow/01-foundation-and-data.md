@@ -43,7 +43,7 @@ baseline.json에 SHA·원장 해시·실행 위치·시험별 적용 범위가 �
 
 ## DWI-02 비교 문맥과 화면 응답 계약
 
-- [ ] 완료 — 상태: `planned`. 단계: M0 기준선·계약. 책임: 애플리케이션 담당.
+- [x] 완료 — 상태: `verified_local`. 단계: M0 기준선·계약. 책임: 애플리케이션 담당.
 - 착수 선행: DWI-01
 - 연결: 기존 E01-2, E03-1, E07-1 / 요구 R07, R09, R10 / 주 수용 기준 DBE-01, DBE-02.
 - 화면: D01, D02, D03, D04, X01, X02. 그래프: 해당 없음 또는 공통 계약.
@@ -76,7 +76,7 @@ summary/charts/evidenceNeeds/actions/notices/requestId와 format/version을 정�
 
 **Notes & Learnings**
 
-- 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+- 2026-10-10: 공통 DTO·값/비교 mapper와20개 신규 시험을 구현했습니다. 기존14개 포함34개 시험, typecheck·변경 lint/format·계층 검사 통과. [계약·한계](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-02-contract.md)에 기록했으며 실제 API·화면 연결은 DWI-22/23에서 진행합니다.
 
 ## DWI-03 현재 권한과 파생값 접근 계약
 

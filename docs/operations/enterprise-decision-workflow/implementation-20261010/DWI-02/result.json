@@ -1,0 +1,101 @@
+{
+  "taskId": "DWI-02",
+  "status": "verified_local",
+  "scope": "공통 화면 DTO·변환의 국소 구현; 아직 HTTP/화면 소비자 연결 전",
+  "runs": [
+    {
+      "name": "dwi02-red-1",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 8.153979778289795,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi02-red-1.log",
+      "logSha256": "1af4f712bc1df9ec6cf78b8ad43d0c826b8b2d9cabda572a09091e687395dbd9"
+    },
+    {
+      "name": "dwi02-green-1",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 8.585764646530151,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi02-green-1.log",
+      "logSha256": "6cf644b038098be175156f0faa94600282426be97a49170b45e4204ca136ac3d"
+    },
+    {
+      "name": "dwi02-green-2",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 4.733709335327148,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi02-green-2.log",
+      "logSha256": "90143a1646ceeeccc133c7ce76f0148d05d6ca0381a04f482e5e70f550949c0f"
+    },
+    {
+      "name": "dwi02-final-1",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 4.67064356803894,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi02-final-1.log",
+      "logSha256": "4a34e31fae0a6c84d1d87fddeab6971c7f1029b1f2a69adfe2b8caecb4b5c805"
+    },
+    {
+      "name": "dwi02-type-final",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 16.744563341140747,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi02-type-final.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d"
+    },
+    {
+      "name": "dwi02-lint-final",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 7.738683700561523,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi02-lint-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi02-format-final",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 0.6848225593566895,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi02-format-final.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "name": "dwi02-arch-1",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 17.670026540756226,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi02-arch-1.log",
+      "logSha256": "a4b775b31aae9ee45e603be42be70321d7b2812d4d0771209b122b917dc177d0"
+    }
+  ],
+  "tests": {
+    "new": 20,
+    "regression": 14,
+    "total": 34
+  },
+  "sourceFiles": [
+    {
+      "path": "src/application/enterprise/dtos/decision-views.ts",
+      "sha256": "689c1e91e2d656b5d68106427de7696e3c3db3a58c2be5def5339c0f1602c630"
+    },
+    {
+      "path": "src/application/enterprise/mappers/decision-views.ts",
+      "sha256": "6a2c4c316c74cddc04a31f50e62ad2ae01bbeeb79622004b58f48cc260e91084"
+    },
+    {
+      "path": "test/unit/application/enterprise/decision-view-contracts.test.ts",
+      "sha256": "187ac7c5a38a1e3691f17f761156b9683df35023626ddbd91e9884f475a7ff6b"
+    }
+  ],
+  "criteria": {
+    "DBE-01": "unit_verified; actual HTTP/browser pending",
+    "DBE-02": "unit_verified; actual HTTP/browser pending"
+  },
+  "limitations": [
+    "DWI-22/23 API·화면 연결 전",
+    "전체 품질/180기준 미완료",
+    "DWI-03 현재 권한 투영 후속"
+  ],
+  "customerConnection": "held",
+  "productionRelease": "not_requested"
+}
