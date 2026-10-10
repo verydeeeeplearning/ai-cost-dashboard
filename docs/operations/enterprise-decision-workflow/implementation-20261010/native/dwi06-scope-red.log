@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts (8 tests | 1 failed) 391ms
+   ❯ 같은 입력 포트의 합성 기업 원천 공급 (8)
+     × 호출자의 scope 객체 변경이 생성한 원천의 조직을 바꾸지 않는다 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts > 같은 입력 포트의 합성 기업 원천 공급 > 호출자의 scope 객체 변경이 생성한 원천의 조직을 바꾸지 않는다
+AssertionError: promise rejected "InvalidInputError: 다른 조직의 내부 자료를 참조할 수 없다. { …(2) }" instead of resolving
+ ❯ test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts:105:52
+
+
+Caused by: InvalidInputError: 다른 조직의 내부 자료를 참조할 수 없다.
+ ❯ assertSameEnterpriseScope src/domain/enterprise/context.ts:106:11
+ ❯ SyntheticDecisionFactFeed.describe src/infrastructure/enterprise/synthetic-decision-fact-feed.ts:29:5
+ ❯ test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts:105:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'INVALID_INPUT', field: 'organizationId' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  14:26:27
+   Duration  1.00s (tests 46%, transform 28%, import 25%, worker 1%)
+

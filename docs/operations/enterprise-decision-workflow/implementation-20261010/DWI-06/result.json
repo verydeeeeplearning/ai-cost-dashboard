@@ -1,0 +1,150 @@
+{
+  "taskId": "DWI-06",
+  "status": "implemented_local",
+  "previousGoalTurn": "progress: DWI-04 SQL/UoW 구현·검증·commit a6c85e69",
+  "scope": "연동 프로필·정규화 포트·합성 공급; 아직 수집 SQL/HTTP/CSV 미연결",
+  "runs": [
+    {
+      "name": "dwi05-red-1",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 7.068801164627075,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi05-red-1.log",
+      "logSha256": "62d4c99dd1c456700eb3a43e0df18936b0c54d3872b86e44aebe45d17c5206d4"
+    },
+    {
+      "name": "dwi06-red-1",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 2.8883438110351562,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi06-red-1.log",
+      "logSha256": "bdbdf3fcd5a17ecf18432be569c99793d8773610c53c872033e7699957216a88"
+    },
+    {
+      "name": "dwi06-scope-red",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 3.8509633541107178,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi06-scope-red.log",
+      "logSha256": "12fc1085993c6e22b4e86ab550215f355ba34705466e70e0582bcd34b6d18fb5"
+    },
+    {
+      "name": "dwi06-execution-red",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 3.41192626953125,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi06-execution-red.log",
+      "logSha256": "3cf2b9b605a35e2cb854e97de9d0df308bc0151111ca2bcc8745a494b9f3cbb6"
+    },
+    {
+      "name": "dwi06-key-red",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 2.8005688190460205,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi06-key-red.log",
+      "logSha256": "9df085912f58cf34cd13b4d2ea9620a22c6fc0ecbfe357fbe1a9409bdbe0517d"
+    },
+    {
+      "name": "dwi05-06-final-2",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 4.238886833190918,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi05-06-final-2.log",
+      "logSha256": "3edfd0256c76478915e12e9ff0f9c73a71e7597a7910c75202d11903f471c98e"
+    },
+    {
+      "name": "dwi05-06-type-3",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 11.206566572189331,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi05-06-type-3.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d"
+    },
+    {
+      "name": "dwi05-06-lint-final",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 35.450244188308716,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi05-06-lint-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi05-06-lint-3",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 4.848622798919678,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi05-06-lint-3.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi05-06-format-final",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 0.8544216156005859,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi05-06-format-final.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "name": "dwi05-06-arch-final",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 14.214708805084229,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi05-06-arch-final.log",
+      "logSha256": "1d0ebce922d953e114208b086dd3903f7104f90190af118270a3fbffedff4fb5"
+    }
+  ],
+  "tests": {
+    "profile": 12,
+    "syntheticFeed": 8,
+    "normalization": 7,
+    "previousContracts": 41,
+    "total": 68
+  },
+  "sourceFiles": [
+    {
+      "path": "src/domain/enterprise/decision-fact.ts",
+      "sha256": "aae78899cb7296152bb8e0b3ee4a265ca31a270f18d90a6e9fa696fe0f2bc89f"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-fact-feed.ts",
+      "sha256": "9a767a01ecf4d266888692ab50da3a1a3e2b3f0f32426d45cfc09c6752deebf0"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-fact-feed.ts",
+      "sha256": "40fc6fe2bc59c97fa27f4cc2b3176e7afc27f28aca7d045d6fcaf710c36256c4"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/plan-decision-fact-feeds.ts",
+      "sha256": "92a93b2d2bb179eb6d0426c8c37ff2f99cb101a06619e609f23e4509e7ce4d69"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-fact-schema.ts",
+      "sha256": "791fa761af0983d30908eb55a3de16a5deaf781c713a6708304a4ec7210247d4"
+    },
+    {
+      "path": "src/infrastructure/enterprise/synthetic-decision-fact-feed.ts",
+      "sha256": "c06c6db2c42afbc211ffe8c83c267ece266598187d22fa9f169dfdb175921984"
+    },
+    {
+      "path": "test/unit/application/enterprise/decision-feed-profile.test.ts",
+      "sha256": "b1a30d0a546e1b610493df759416469e3a5821f09c59eeeeb2d91a6cba647871"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts",
+      "sha256": "35af892fad7806d5296d7fbef3907505992e7c7ddbe4012eccadab07fb250229"
+    },
+    {
+      "path": "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+      "sha256": "0388fb833a67f44210138db0d5d2447b5822cb5cce3fabb8cba0875e7a4ad899"
+    }
+  ],
+  "customerEndpointCalls": 0,
+  "customerConnection": "held",
+  "productionRelease": "not_requested",
+  "remainingVerification": [
+    "DWI-07 SQL 수집·재시작",
+    "DWI-09 업무/모델 외부키 매핑",
+    "DWI-22 실제 조회 API",
+    "DWI-39 실제 CSV의 합성 의존 보존"
+  ]
+}

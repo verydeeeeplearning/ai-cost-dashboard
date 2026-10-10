@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/persistence/decision-fact-schema.test.ts (7 tests | 1 failed) 146ms
+   ❯ 연동 사실의 단위·범위·정정 형식 (7)
+     × 원천의 불투명 식별자를 공백 정리로 합치지 않는다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/decision-fact-schema.test.ts > 연동 사실의 단위·범위·정정 형식 > 원천의 불투명 식별자를 공백 정리로 합치지 않는다
+AssertionError: expected 'synthetic-commerce-ca410a8bfad9a0c8:c…' to be 'synthetic-commerce-ca410a8bfad9a0c8:c…' // Object.is equality
+
+Expected: "synthetic-commerce-ca410a8bfad9a0c8:customer-support:2026-04:usage "
+Received: "synthetic-commerce-ca410a8bfad9a0c8:customer-support:2026-04:usage"
+
+ ❯ test/unit/infrastructure/persistence/decision-fact-schema.test.ts:56:64
+     54|     const value = fact('usage')
+     55|     const distinct = { ...value, sourceRecordKey: `${value.sourceRecor…
+     56|     expect(decisionFactSchema.parse(distinct).sourceRecordKey).toBe(di…
+       |                                                                ^
+     57|     expect(decisionFactHash(distinct)).not.toBe(decisionFactHash(value…
+     58|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  14:43:48
+   Duration  522ms (tests 38%, transform 31%, import 29%, worker 1%)
+

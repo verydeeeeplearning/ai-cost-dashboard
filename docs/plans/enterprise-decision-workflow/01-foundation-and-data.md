@@ -154,7 +154,7 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 
 ## DWI-05 최소 자동 연동 프로필과 정규화 포트
 
-- [ ] 완료 — 상태: `planned`. 단계: M1 최소 자동 연동. 책임: 연동 담당.
+- [x] 완료 — 상태: `verified_local`. 단계: M1 최소 자동 연동. 책임: 연동 담당.
 - 착수 선행: DWI-02, DWI-03
 - 연결: 기존 E02-4, E02-6, E03-1 / 요구 R02, R03, R06 / 주 수용 기준 DBE-06.
 - 화면: D01, D02, D04. 그래프: 해당 없음 또는 공통 계약.
@@ -188,11 +188,11 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 
 **Notes & Learnings**
 
-- 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+- 2026-10-10: 최소 자동 연동 프로필·물리 연결 단위 공수 비교·정규화 포트를 구현했습니다. 통합 원천과 품질 분리 원천을 같은 포트에서 확인했습니다. 관련68개 시험·타입·변경 lint/format·계층 검사 통과. [계약과 검증 범위](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-05-contract.md)를 따릅니다.
 
 ## DWI-06 가상 기업의 재현 가능한 원천 생성기
 
-- [ ] 완료 — 상태: `planned`. 단계: M1 최소 자동 연동. 책임: 데이터·QA 담당.
+- [ ] 완료 — 상태: `implemented_local`. 단계: M1 최소 자동 연동. 책임: 데이터·QA 담당.
 - 착수 선행: DWI-05
 - 연결: 기존 E02-4, E08-1 / 요구 R06, R07 / 주 수용 기준 DBE-03, DBE-04.
 - 화면: D01, D02, D03, D04, X01, X02. 그래프: 해당 없음 또는 공통 계약.
@@ -226,12 +226,12 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 
 **Notes & Learnings**
 
-- 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+- 2026-10-10: 3개 업무의 합성 사실·지연/정정·실행/롤백·고정 공개 참조를 구현했습니다. 단위 시험은 통과했으며 실제 SQL 수집과 화면/CSV의 합성 의존 검증은 DWI-07/39 이후에 완료합니다. 관련68개 시험·타입·변경 lint/format·계층 검사 통과. [계약과 검증 범위](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-06-contract.md)를 따릅니다.
 
 ## DWI-07 증분 수집과 재전송 처리
 
 - [ ] 완료 — 상태: `planned`. 단계: M1 최소 자동 연동. 책임: 연동·DB 담당.
-- 착수 선행: DWI-04, DWI-06
+- 착수 선행: DWI-04의 저장 계약과 DWI-06의 생성기·포트·단위 검증입니다. DWI-06의 최종 SQL/CSV 검증 완료를 기다리는 순환 조건이 아닙니다.
 - 연결: 기존 E02-2, E06-1 / 요구 R02, R14 / 주 수용 기준 DBE-07.
 - 화면: D01, D02, D04. 그래프: 해당 없음 또는 공통 계약.
 

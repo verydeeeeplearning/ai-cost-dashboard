@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-feed-profile.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-feed-profile.test.ts [ test/unit/application/enterprise/decision-feed-profile.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/plan-decision-fact-feeds' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/application/enterprise/decision-feed-profile.test.ts
+ ❯ test/unit/application/enterprise/decision-feed-profile.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import { planDecisionFactFeeds } from '@/application/enterprise/use-ca…
+       | ^
+      3| import type { DecisionFeedCatalog } from '@/application/enterprise/dto…
+      4| import { decisionScope as scope } from '../../domain/enterprise/decisi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  14:11:47
+   Duration  588ms (worker 100%)
+

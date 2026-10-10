@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts (8 tests | 1 failed) 358ms
+   ❯ 같은 입력 포트의 합성 기업 원천 공급 (8)
+     × 늦은 청구·정정과 다음 기간은 cursor를 이어서 수신하고 과거 hash를 유지한다 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts > 같은 입력 포트의 합성 기업 원천 공급 > 늦은 청구·정정과 다음 기간은 cursor를 이어서 수신하고 과거 hash를 유지한다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts:140:92
+    138|     })
+    139|     expect(next.records.some((v) => v.operation === 'correct')).toBe(t…
+    140|     expect(next.records.some((v) => v.kind === 'execution' && v.data.s…
+       |                                                                                            ^
+    141|     expect(next.records.some((v) => v.kind === 'execution' && v.data.s…
+    142|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  14:36:17
+   Duration  821ms (tests 52%, transform 30%, import 17%, worker 1%)
+
