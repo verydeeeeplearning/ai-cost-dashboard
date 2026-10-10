@@ -6,7 +6,7 @@
 
 최초 요청의 산출물은 구현계획입니다. 아래 작업 체크박스는 새 계획의 실행 여부이며 기존 기능이 모두 미구현이라는 뜻이 아닙니다. 이미 완료한 기능은 재사용하고 필요한 차이만 구현합니다. 이 문서를 작성하면서 제품 코드·DB·배포를 변경하지 않았습니다.
 
-2026-10-10 계획 상세화 요청에 따라 [개발 착수 순서와 기능별 인계 기준](enterprise-decision-workflow/07-development-sequence-and-handoff.md)을 보완했습니다. 현재 HEAD `5685b6c0`의 구현 기록과 DWI-07 미커밋 초안을 구분하고, 다음 수집 작업의 세부 순서·화면/그래프 인계·최소 연동·Main 재사용·제거 조건을 연결합니다. 기존 작업 상태와 제품 파일은 이번 문서 작업에서 변경하지 않습니다.
+2026-10-10 이번 상세화에서는 [개발 착수 순서](enterprise-decision-workflow/07-development-sequence-and-handoff.md)를 현재 HEAD `e218b6ee`와 DWI-09 stage 상태에 맞춰 갱신하고, [실행 단위와 검증 인계](enterprise-decision-workflow/08-execution-units-and-verification.md)를 추가했습니다. 자동 갱신·공개 추정·평가·6개 화면·정리·최종 검증을 실제 제출물과 실패 조건으로 나눕니다. 앞선 `5685b6c0` 시점의 상세화 기록은 보존하며, 이번 문서 작업은 기존 작업 상태와 제품 파일을 변경하지 않습니다.
 
 ## 1 계획의 기준과 범위
 
@@ -50,7 +50,9 @@
 | [05 계약·파일·화면 연결](enterprise-decision-workflow/05-contracts-and-reuse.md) | API 도입 순서, DB 책임, Main 재사용, 기존 화면·그래프 연결 |
 | [06 검증·이행·운영](enterprise-decision-workflow/06-verification-and-rollout.md) | 시험 계층·산술 oracle·전체 여정·저장 제약·위험·복원·완료 판정 |
 | [07 개발 착수 순서·인계](enterprise-decision-workflow/07-development-sequence-and-handoff.md) | 다음 작업의 세부 순서, 필요한 선행 산출물, 화면·그래프별 인계, 최소 연동·재사용·제거 기준 |
+| [08 실행 단위·검증 인계](enterprise-decision-workflow/08-execution-units-and-verification.md) | 현재 위치에서의 변경 순서, 작업별 제출물·실패 조건, 첫 D02 구현 절차, 후속 소비자에서 마칠 검증 |
 | [48개 실행 원장](enterprise-decision-workflow/execution-ledger.csv) | 책임·선행/완료 의존·기존 파일/제안 파일·R/DBE·상태·증거 |
+| [검증 인계 원장](enterprise-decision-workflow/delivery-handoffs.csv) | 생산 계약·소비 작업·검증 책임·필요 산출물·남은 연결 시험. 기존 작업 상태와 별도로 추적 |
 | [DBE40 연결표](enterprise-decision-workflow/acceptance-map.csv) | 설계의 입력·기대 결과 원문, 유일한 주 책임 작업, 검증 상태 |
 | [기존55 작업 연결표](enterprise-decision-workflow/existing-task-map.csv) | 기존 E 작업별 후속 작업과 기존 주 수용 기준 |
 | [기존180 기준 대사표](enterprise-decision-workflow/existing-acceptance-map.csv) | 기존 주 책임 작업을 통한 후속 후보와 DWI-42 대사 책임 |
@@ -151,6 +153,7 @@ DWI-08의 원천 사슬 조회는 DWI-07 다음에 구현하며, 영향 안건·
 
 ## 10 계획 자체의 검증과 Notes & Learnings
 
+- 2026-10-10: 현재 구현 위치에서 남은 개발을 진행할 수 있도록 부속 07의 과거 DWI-07 초안 설명을 갱신했습니다. 부속 08과 검증 인계 14건을 추가해 DWI-06의 UI/CSV, DWI-08의 고정 평가·영향 추적, DWI-10의 화면 상태, DWI-30의 실제 PG 경합 검증을 후속 책임과 연결합니다. 기존 48개 상태·40/55/180 연결표와 제품 파일·stage 변경을 보존합니다. [이번 문서 검증 기록](../operations/enterprise-decision-workflow/plan-execution-detail-20261010/README.md)을 따릅니다.
 - 2026-10-10: 개발 순서·화면별 인계·그래프별 확인 행동·최소 연동 비용·legacy 제거 절차를 부속 07에 상세화했습니다. DWI-06의 후속 SQL/CSV 검증과 DWI-07 착수 조건을 분리해 순환 대기를 방지합니다. 미커밋 DWI-07 초안은 보존하며 완료 상태를 올리지 않았습니다. [상세화 검증 기록](../operations/enterprise-decision-workflow/plan-detail-20261010/README.md)에 현재 상태를 반영한 문서 검사와 보존 확인을 기록합니다.
 - 2026-10-10: 48개 작업의 의존 관계, 기존55/180 연결, DBE40 주 책임, R01~R16·D01~D04·X01/X02·G01~G10 포함 여부를 기계적으로 검사하도록 구성했습니다.
 - 2026-10-10: Main 재사용은 완료 기준선으로 두고, 현재 계획의 새 화면·전체 Next 회귀와 분리했습니다.

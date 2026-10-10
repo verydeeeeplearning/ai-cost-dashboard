@@ -2,7 +2,7 @@
 
 [상세 구현계획](../PLAN_enterprise-decision-workflow-implementation.md)의 48개 작업을 실제 개발 순서로 연결합니다. 작업을 추가하거나 기존 완료 상태를 초기화하는 문서는 아닙니다. 개발자는 이 문서에서 다음 작업과 인계 자료를 확인한 뒤, 01~04의 해당 작업 카드에서 수정 파일·RED/GREEN·완료 조건을 읽습니다.
 
-2026-10-10 문서 보완 시 확인한 통합 HEAD는 `5685b6c0`입니다. 원장의 DWI-01~05는 `verified_local`, DWI-06은 `implemented_local`입니다. DWI-07은 원장상 `planned`이지만 수집 use-case·저장소·시험·0056 migration의 미커밋 초안이 존재합니다. 해당 초안을 보존하고 확인해야 하며, 파일 존재나 migration 생성만으로 구현·검증 완료를 인정하지 않습니다. 실제 완료 근거는 [구현 기록](../../operations/enterprise-decision-workflow/implementation-20261010/README.md)을 따릅니다.
+2026-10-10 이번 상세화에서 확인한 통합 HEAD는 `e218b6ee`입니다. 현재 원장에는 DWI-01~05·07·09가 `verified_local`, DWI-06이 `implemented_local`, DWI-08이 `in_progress`, 나머지 39개가 `planned`로 기록되어 있습니다. DWI-09의 코드·시험·기록은 stage 상태이며 아직 commit되지 않았습니다. 이번 문서 작업에서는 해당 변경과 원장 상태를 보존합니다. 실제 구현 근거와 한계는 [구현 기록](../../operations/enterprise-decision-workflow/implementation-20261010/README.md)을 따릅니다. 이전 `5685b6c0` 시점의 DWI-07 초안 설명은 [당시 상세화 기록](../../operations/enterprise-decision-workflow/plan-detail-20261010/README.md)에 보존되어 있습니다.
 
 ## 1 개발 순서를 결정하는 기준
 
@@ -42,11 +42,13 @@
 
 DWI-06의 최종 합성 의존 검증은 DWI-07의 SQL 저장과 DWI-39의 CSV 검증이 끝난 뒤 보완합니다. DWI-06의 국소 생성기 시험을 DWI-07의 착수 근거로 쓰는 것과, DWI-06 전체 완료를 주장하는 것은 구분합니다. 작업 상태 외에도 `필요 산출물 / 근거 경로 / 남은 검증 / 후속 책임`을 작업별 Notes에 남깁니다.
 
+작업 번호상 뒤에 있는 소비자의 시험이 필요한 경우는 [검증 인계 원장](delivery-handoffs.csv)에 따로 기록합니다. 특히 DWI-08의 영향 추적은 DWI-16의 고정 입력 참조를, DWI-10의 최종 화면 검증은 DWI-23·26을, DWI-30의 다중 연결 경합 검증은 DWI-44를 필요로 합니다. 이 검증을 소비자의 착수 조건으로 다시 요구하지 않습니다. 생산 계약이 준비됐다는 근거로 다음 작업을 진행하고, 최종 검증 전까지 남은 항목을 추적합니다.
+
 ## 3 다음 작업의 세부 실행 순서
 
-### 3.1 DWI-07 수집 저장 마무리
+### 3.1 DWI-07 수집 저장의 인계 기준
 
-현재 미커밋 초안은 [수집 use-case](../../../src/application/enterprise/use-cases/ingest-decision-facts.ts), [저장소 포트](../../../src/application/enterprise/ports/decision-fact-repository.ts), [DB 저장소](../../../src/infrastructure/db/repositories/decision-fact-repository.ts), [통합 시험](../../../test/integration/db/enterprise/decision-fact-ingestion.test.ts)에 있습니다. 기존 초안을 검토한 뒤 부족한 부분을 이어서 구현합니다. migration 번호는 실제 journal과 다시 대조하고 기존 migration을 덮어쓰지 않습니다.
+수집 저장의 국소 구현은 [수집 use-case](../../../src/application/enterprise/use-cases/ingest-decision-facts.ts), [저장소 포트](../../../src/application/enterprise/ports/decision-fact-repository.ts), [DB 저장소](../../../src/infrastructure/db/repositories/decision-fact-repository.ts), [통합 시험](../../../test/integration/db/enterprise/decision-fact-ingestion.test.ts)에 있습니다. DWI-07은 `25f213ff`에서 기록됐습니다. 다음 항목은 새로 전부 작성할 목록이 아니라, 후속 작업에서 유지할 수집 계약입니다. 새로운 migration이 필요할 때는 실제 journal과 대조하고 기존 migration을 덮어쓰지 않습니다.
 
 1. 원천 batch의 조직·mode·source·cursor·내용 hash를 검증합니다. 다른 조직의 내용은 격리 저장에도 남기지 않습니다.
 2. 외부 feed 호출은 DB transaction 밖에서 수행합니다. 현재 역할과 자료 접근은 호출 전, 저장 시, 반환 시에 확인합니다.
@@ -67,6 +69,12 @@ DWI-06의 최종 합성 의존 검증은 DWI-07의 SQL 저장과 DWI-39의 CSV �
 | DWI-10 자동 갱신 | 수집 중단, 원천 지연, 부분 batch, 오래된 결과 | 원천별 상태·재시도·마지막 유효 결과, 합성 시계 전진 | DWI-18 추이, DWI-24 신호, DWI-26 홈 |
 
 자동 갱신은 페이지 GET에 부수 효과로 넣지 않습니다. 시연 제어가 다음 합성 시점의 사건을 공급하면 같은 수집 경로가 실행돼야 합니다. 갱신이 멈추면 마지막 허용 결과와 자료 기준일을 함께 표시하며 최신 결과처럼 보이게 하지 않습니다.
+
+### 3.3 현재 위치에서의 실행 순서
+
+먼저 stage 상태의 DWI-09 변경 범위와 실행 증거를 대조해 로컬 인계 단위를 확정합니다. 이후 DWI-10의 갱신·상태 계약과 DWI-11~15의 공개 참조·추정을 진행합니다. DWI-16에서 사실·매핑·공개 참조를 고정 평가에 연결한 뒤 DWI-08의 영향 추적을 마무리하고, DWI-17~23의 대사·그래프·조회·D02를 연결합니다. DWI-06의 UI/CSV 및 DWI-10의 최종 화면 확인은 해당 소비자에서 보완합니다.
+
+구체적인 작업 분해와 각 변경에서 제출할 결과는 [08 실행 단위와 검증 인계](08-execution-units-and-verification.md)를 따릅니다. 문서 작성만으로 stage 변경을 commit하거나 구현 상태를 올리지 않습니다.
 
 ## 4 최소 연동을 제품에 연결하는 작업
 
