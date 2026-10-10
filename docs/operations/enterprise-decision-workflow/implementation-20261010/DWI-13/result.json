@@ -1,0 +1,534 @@
+{
+  "taskId": "DWI-13",
+  "status": "in_progress",
+  "engineVersion": "korean-electricity/1",
+  "baseCommit": "669c13ac8a8dadda2f01760dd2fa745a76ec1f45",
+  "previousGoalTurn": {
+    "classification": "progress",
+    "evidence": "DWI-12/result.json",
+    "reason": "GPU/API 과금 단위·고정 문서와 219개 시험을 669c13ac에 커밋했습니다."
+  },
+  "scope": "국내 전력 경계·시간대/효력 구간·기본요금/배부·조정/세금·고정 계산과 DWI-12 전력 포함 조건 소비. 공식 요금 고정·권리·안건/화면은 남음",
+  "finalRuns": [
+    "dwi13-tests-final-2",
+    "dwi13-type-final-2",
+    "dwi13-lint-final",
+    "dwi13-format-check",
+    "dwi13-arch"
+  ],
+  "uniqueTestsPassed": 51,
+  "newTests": {
+    "domain": 17,
+    "application": 3
+  },
+  "testFiles": [
+    "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+    "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts",
+    "test/unit/domain/goodput/energy-boundary.test.ts",
+    "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+    "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts",
+    "test/unit/domain/enterprise/capital-plan.test.ts"
+  ],
+  "files": [
+    {
+      "path": "src/domain/enterprise/korean-electricity-cost.ts",
+      "sha256": "c056309858806eb3df1409ed04e078175615c554a44dc86ac2cc870e825b2ab7"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/evaluate-decision-electricity-cost.ts",
+      "sha256": "a711d82f32a6d4e7467775b9fa18c9379e691ca007d77a834cf328424904cbf3"
+    },
+    {
+      "path": "test/support/korean-electricity.ts",
+      "sha256": "27964687bc9d3b88305afea04832a3cbc25a1b9f0e994f2a75c424e79aed2e71"
+    },
+    {
+      "path": "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+      "sha256": "ca8fbfa0f7791fa6fecd93a8c4176d09063797ec68c1725e70944e13b43ed5de"
+    },
+    {
+      "path": "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts",
+      "sha256": "a875a722f41a9eec93957c05d8815c93d619088a180728fb2c016a43c4ae3973"
+    }
+  ],
+  "runs": [
+    {
+      "name": "dwi13-arch",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:52:18Z",
+      "utcEnd": "2026-10-10T11:52:39Z",
+      "seconds": 21.436559677124023,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-arch-result.json",
+      "resultSha256": "f8488f6c34ea28db428b0cf42a927c028345df071a6b70116253d3e852e43e10",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-arch.log",
+      "logSha256": "37d2c692cc262367b45c210082ff30c3e32f7db3fd91cc14bd4d447d3f2f83ae",
+      "maxObservedBytes": 7624115410
+    },
+    {
+      "name": "dwi13-boundaries-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:43:53Z",
+      "utcEnd": "2026-10-10T11:44:01Z",
+      "seconds": 8.190396308898926,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-boundaries-red-result.json",
+      "resultSha256": "f84bb781200929380cd83873b675813ee59546279b083575457db9ccf04bfd1b",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-boundaries-red.log",
+      "logSha256": "b6a3e7a54b0da6ea13bee5a3a1e7b58a9debc782e1f9201b1b467b7a68914f5a",
+      "maxObservedBytes": 7623926334
+    },
+    {
+      "name": "dwi13-format-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/enterprise/korean-electricity-cost.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-electricity-cost.ts",
+        "test/support/korean-electricity.ts",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:52:18Z",
+      "utcEnd": "2026-10-10T11:52:19Z",
+      "seconds": 1.12510085105896,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-format-check-result.json",
+      "resultSha256": "ba6ece9b9c26d2f90fd49d3f9a1cb3339f74a6a47fc451cb5b7e9d7517c0cff6",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-format-check.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "maxObservedBytes": 7624056322
+    },
+    {
+      "name": "dwi13-format-write-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/enterprise/korean-electricity-cost.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-electricity-cost.ts",
+        "test/support/korean-electricity.ts",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:50:24Z",
+      "utcEnd": "2026-10-10T11:50:26Z",
+      "seconds": 1.3033428192138672,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-format-write-2-result.json",
+      "resultSha256": "43e415cd12abfc9ad8454ada8087df3560ae0078c0e8b52b75432c6434c4a7c4",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-format-write-2.log",
+      "logSha256": "ec5980cb80f988b6c3d71a1a3dc2e73c3221f8d4545ebe9e32024974d690045d",
+      "maxObservedBytes": 7624038222
+    },
+    {
+      "name": "dwi13-format-write",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/enterprise/korean-electricity-cost.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-electricity-cost.ts",
+        "test/support/korean-electricity.ts",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:47:14Z",
+      "utcEnd": "2026-10-10T11:47:15Z",
+      "seconds": 1.0345447063446045,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-format-write-result.json",
+      "resultSha256": "198e697e58a2b2140d24b78e8568462268bd886bb44e111eb8df9f7e4224f35a",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-format-write.log",
+      "logSha256": "944dc0a702573b4202568b752c86a15b07e2aead7ab2e337f18c6a02b96a19e5",
+      "maxObservedBytes": 7623955569
+    },
+    {
+      "name": "dwi13-green-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts",
+        "test/unit/domain/goodput/energy-boundary.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:45:00Z",
+      "utcEnd": "2026-10-10T11:45:09Z",
+      "seconds": 9.773154020309448,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-green-2-result.json",
+      "resultSha256": "edc593fbaaf91115b9d5b9f7a392022ff6468ad6a7b3018c1feba1576809f482",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-green-2.log",
+      "logSha256": "215abd1c3b4161ba3e9197e16108cf661639fc7100dba2318bf767820ffa1188",
+      "maxObservedBytes": 7623943092
+    },
+    {
+      "name": "dwi13-green",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/domain/goodput/energy-boundary.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:40:47Z",
+      "utcEnd": "2026-10-10T11:40:57Z",
+      "seconds": 9.696665287017822,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-green-result.json",
+      "resultSha256": "b62e98b672b6287694244230e70ec34dc11760987d1d2a4070bdcc9477d68641",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-green.log",
+      "logSha256": "4619e7b93a85761bd52f0960bc7bf2eb8321ff459148a016f51ecdddc193524c",
+      "maxObservedBytes": 7623893515
+    },
+    {
+      "name": "dwi13-limit-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:49:02Z",
+      "utcEnd": "2026-10-10T11:49:09Z",
+      "seconds": 7.264663934707642,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-limit-red-result.json",
+      "resultSha256": "158538c740e2e235ec5d5d8c35d4f3dbdfc8eafaeff8957eeff2a3e6ede84532",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-limit-red.log",
+      "logSha256": "e3c93a3555af5d4e7c3eb12e9bc787b729f3d0949bed8fad84c23e5f14567e30",
+      "maxObservedBytes": 7624026658
+    },
+    {
+      "name": "dwi13-lint-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/domain/enterprise/korean-electricity-cost.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-electricity-cost.ts",
+        "test/support/korean-electricity.ts",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:52:18Z",
+      "utcEnd": "2026-10-10T11:52:29Z",
+      "seconds": 10.869595527648926,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-lint-final-result.json",
+      "resultSha256": "b6317b43be2bf1eac70cbb0a87db49577c079f53aac0c46acb6b5816ba48c3c1",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-lint-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxObservedBytes": 7624094101
+    },
+    {
+      "name": "dwi13-lint",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/domain/enterprise/korean-electricity-cost.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-electricity-cost.ts",
+        "test/support/korean-electricity.ts",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:47:49Z",
+      "utcEnd": "2026-10-10T11:48:41Z",
+      "seconds": 52.86074113845825,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-lint-result.json",
+      "resultSha256": "0c7d63bfc3a322652584a110539cce43233d4a4ed94a864809e9479988160dc7",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxObservedBytes": 7624010368
+    },
+    {
+      "name": "dwi13-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:37:08Z",
+      "utcEnd": "2026-10-10T11:37:21Z",
+      "seconds": 13.41574740409851,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-red-result.json",
+      "resultSha256": "fb36f1cc6ce72230cea4265069a61e00b86d421616aa7c394f998fa86a95e4ce",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-red.log",
+      "logSha256": "79450dc437bf654ff9e98d26a4e535a87da0e84b0c05068c978c9d556c10b5ca",
+      "maxObservedBytes": 7623868738
+    },
+    {
+      "name": "dwi13-tests-final-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts",
+        "test/unit/domain/goodput/energy-boundary.test.ts",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts",
+        "test/unit/domain/enterprise/capital-plan.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:52:18Z",
+      "utcEnd": "2026-10-10T11:52:28Z",
+      "seconds": 10.31797170639038,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-tests-final-2-result.json",
+      "resultSha256": "bfd25a7b868f176eedcbc2e0b9b1ef43ccf64a77e0d77df267c02835f0745698",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-tests-final-2.log",
+      "logSha256": "0272c23fe06ab91848d742379c08cc9cdc1f8add784f240efdb2bcf5cc19df48",
+      "maxObservedBytes": 7624094101
+    },
+    {
+      "name": "dwi13-tests-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts",
+        "test/unit/domain/goodput/energy-boundary.test.ts",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts",
+        "test/unit/domain/enterprise/capital-plan.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:47:49Z",
+      "utcEnd": "2026-10-10T11:47:58Z",
+      "seconds": 9.175455808639526,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-tests-final-result.json",
+      "resultSha256": "9b3de5df3abc35ec77d730430a8712f79c44d8401dbd8e6f96fd7d40e793db42",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-tests-final.log",
+      "logSha256": "0b14cae4293b736b23a3ce34307f0f9d8d606cc6c859f85e16f3ed3c7d90ba02",
+      "maxObservedBytes": 7623988855
+    },
+    {
+      "name": "dwi13-type-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:40:47Z",
+      "utcEnd": "2026-10-10T11:41:17Z",
+      "seconds": 30.369693994522095,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-type-1-result.json",
+      "resultSha256": "d36ef86bffef7fcde5524a49963afcfa06088ebd4fdbe3fa3c383d88461f9e7e",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-type-1.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7623904250
+    },
+    {
+      "name": "dwi13-type-final-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:52:18Z",
+      "utcEnd": "2026-10-10T11:52:38Z",
+      "seconds": 20.084010124206543,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-type-final-2-result.json",
+      "resultSha256": "deb28b08e9390dabf8aa5cbc2b52cc239f3591e5785714a97d8ddf835f3d8e5b",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-type-final-2.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7624115410
+    },
+    {
+      "name": "dwi13-type-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:47:48Z",
+      "utcEnd": "2026-10-10T11:48:12Z",
+      "seconds": 23.23060417175293,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-type-final-result.json",
+      "resultSha256": "9c890992757fd2aa04c8b5be30c0d831f9243de3e201f0ed0625d1cbc2f88055",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi13-type-final.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7623999753
+    }
+  ],
+  "preservedNormalizedSha256": {
+    "drizzle/meta/_journal.json": "a2a22259ee0cba2d0a528cb9834369a20d2634ac20ed136d2c5b401cd2abf187",
+    "src/domain/enterprise/source-rights.ts": "6d002f16356349a3b62d4009f8505a0a99b754705738ab0187b624ef0c9ed772",
+    "src/domain/goodput/energy-boundary.ts": "c4c5833e2f21511c6a524d2b77d64a0ca27f03ee2c0a1c1f5a0d8e78e11378b7",
+    "src/domain/enterprise/resource-allocation.ts": "8e399384e484f28d12a07fc2c6a2e93e651b1db443b1a79bfe0ddb20ea9eb8e7",
+    "src/domain/enterprise/decision-provider-unit-cost.ts": "1753ff2ee57ff958df4a40c4c90640b1b7a8994cb872dff0471e45ee48b2b42f",
+    "src/domain/enterprise/capital-plan.ts": "74b8a0f2ee2024d251b0eeb7c91721a0a597430368502083930b2d28565a27b9",
+    "src/infrastructure/reference-data/gpu-prices/2026-10.json": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+    "src/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492",
+    "src/infrastructure/reference-data/releases/2026-06-workbook.json": "68caabe8809562c11b4dcec7852f9c78508e99414d837744fe2c45f04cb86754",
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/existing-task-map.csv": "70a5d7252605236019218142f1b962e3554fd9fa1cea2a041864ed47ee7be72f",
+    "docs/plans/enterprise-decision-workflow/existing-acceptance-map.csv": "6b39397fb539b710fe5f7cfd8c082184d7983962085de25fb5c87d2fe86039c1"
+  },
+  "redGreen": {
+    "missingDomain": "dwi13-red",
+    "flatRateAndUnknownRulesAndDocument": "dwi13-boundaries-red",
+    "alreadyPassingBoundary": "dwi13-limit-red passed on first run; name is not a failure claim",
+    "final": "dwi13-tests-final-2"
+  },
+  "oracles": [
+    {
+      "case": "DBE-13 included power",
+      "expected": "not_applicable:POWER_ALREADY_INCLUDED",
+      "actual": "not_applicable:POWER_ALREADY_INCLUDED"
+    },
+    {
+      "case": "DBE-14 usage charge",
+      "formula": "10*24*1.5=360 kWh; 180*100+180*200",
+      "expected": "54000",
+      "actual": "54000",
+      "currency": "KRW"
+    },
+    {
+      "case": "fixture invoice",
+      "formula": "1000+54000+1800+5680",
+      "expected": "62480",
+      "actual": "62480",
+      "currency": "KRW"
+    },
+    {
+      "case": "DBE-15 effective boundary",
+      "formula": "180*100+180*300",
+      "expected": "72000",
+      "actual": "72000",
+      "currency": "KRW"
+    },
+    {
+      "case": "DBE-16 allocation only",
+      "expected": {
+        "allocatedReduction": "300",
+        "billingReduction": "0",
+        "avoidableCash": "0"
+      },
+      "actual": {
+        "allocatedReduction": "300",
+        "billingReduction": "0",
+        "avoidableCash": "0"
+      }
+    },
+    {
+      "case": "negative adjustment and rounding",
+      "formula": "floor((54880.12+5488)/10)*10",
+      "expected": "60360",
+      "actual": "60360",
+      "currency": "KRW"
+    }
+  ],
+  "publicResearch": {
+    "checkedOn": "2026-10-10",
+    "method": "web read-only research",
+    "rawBytesCaptured": false,
+    "officialTariffsPublished": false,
+    "rightsConfirmed": false,
+    "sources": [
+      {
+        "url": "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2566",
+        "publishedAt": "2026-03-16",
+        "scope": "계절·시간대 개편 공지"
+      },
+      {
+        "url": "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2651",
+        "publishedAt": "2026-05-26",
+        "scope": "일반용 선택요금·평일 시간대·한시 비교 안내"
+      },
+      {
+        "url": "https://www.kepco.co.kr/KEPCO_FILE/html/2026_08/issue.html",
+        "publishedMonth": "2026-08",
+        "scope": "계약종별별 시행일·개편 내용 설명"
+      }
+    ],
+    "remaining": "Scrapling 원문 고정, 완전한 요금/세금/기본요금/공휴일 및 적용 범위·현재 권리·후속 개정 확인"
+  },
+  "sourceData": "synthetic arithmetic fixtures; not actual KEPCO tariff or customer invoice",
+  "accessValidation": "required at DWI-16 caller; no current access or source-rights grant from pure calculation",
+  "schemaChanged": false,
+  "httpAdded": false,
+  "browserVerified": false,
+  "storage": {
+    "capBytes": 8589934592,
+    "minimumFreeBytes": 17179869184,
+    "deletedExistingEvidence": false
+  },
+  "customerConnection": "held",
+  "customerEndpointCalls": 0,
+  "productionRelease": "not_requested",
+  "remainingVerification": [
+    "DWI-11/13 공식 요금 고정·발행·현재 권리",
+    "DWI-14 임금/FX·DWI-15 추정",
+    "DWI-16 입력 합성 의존·현재 접근·안건 평가 저장",
+    "DWI-23 화면·DWI-39 내보내기",
+    "DWI-45 실제 성능",
+    "전체 품질·실제 PG·복원·브라우저"
+  ]
+}

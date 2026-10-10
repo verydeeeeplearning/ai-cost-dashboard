@@ -84,7 +84,7 @@ GPU 8개 인스턴스 요금을 8배 또는 1/8로 두 번 바꾸는 반례, 시
 
 ## DWI-13 국내 전기요금과 회피 가능 비용
 
-- [ ] 완료 — 상태: `planned`. 단계: M2 공개 추정. 책임: 전력·도메인 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M2 공개 추정. 책임: 전력·도메인 담당. 구간 요금·전력 경계·기본요금·배부·고정 계산과 공급 가격 연결을 구현했으며 공식 요금 고정·현재 권리·안건/화면 소비는 남아 있습니다.
 - 착수 선행: DWI-11
 - 연결: 기존 E02-5, E03-3, E04-3, E04-8 / 요구 R04, R05, R14 / 주 수용 기준 DBE-13, DBE-14, DBE-15, DBE-16.
 - 화면: D02, X01. 그래프: G03, G05, G06.
@@ -95,6 +95,7 @@ GPU 8개 인스턴스 요금을 8배 또는 1/8로 두 번 바꾸는 반례, 시
 - 기존: [src/domain/enterprise/resource-allocation.ts](../../../src/domain/enterprise/resource-allocation.ts)
 - 제안: `src/domain/enterprise/korean-electricity-cost.ts`
 - 제안: `test/unit/domain/enterprise/korean-electricity-cost.test.ts`
+- 구현: [국내 전력 계산 계약과 공식 자료 확인 범위](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-13-electricity.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-13/result.json).
 
 **작업·계약 영향**
 
@@ -117,6 +118,8 @@ DBE-13~16 oracle이 통과하고 효력일·시간대별 내역을 조회할 수
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-10 DWI-13: 기존 시설 에너지·Decimal·Money·유리수·DTO를 재사용해 효력일/시간대 분할, PUE 중복 차단, 조정/세금, 기본요금과 배부 차이, 분포 미확인 범위를 구현했습니다. DWI-12의 고정 공급 문서에서 전력 포함 조건을 검증해 소비합니다. 신규 20개 포함 51개 회귀와 정적 검사 증거는 위 실행 기록을 따릅니다. 공식 2026년 개편 공지는 확인했지만 원문 고정·완전한 요금표·사용권 발행·안건 저장·화면 검증은 남아 in_progress입니다.
 
 ## DWI-14 임금·환율·거시 가정 연결
 

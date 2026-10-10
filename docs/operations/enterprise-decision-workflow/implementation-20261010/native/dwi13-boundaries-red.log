@@ -1,0 +1,85 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/korean-electricity-cost.test.ts (16 tests | 2 failed) 50ms
+   ❯ 국내 전력 비용과 회피 가능한 기본요금 (16)
+     × 요금 규칙이 빠지면 계산 가능한 항목을 실제 청구 부분합으로 확정하지 않습니다 9ms
+     × 달력상 여러 날이어도 전 구간 단가가 같으면 총량만으로 전력량 비용을 계산합니다 7ms
+ ❯ |node| test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts [ test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/evaluate-decision-electricity-cost' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts
+ ❯ test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts:3:1
+      1| import { createHash } from 'node:crypto'
+      2| import { describe,expect,it } from 'vitest'
+      3| import { evaluateDecisionElectricityCost } from '@/application/enterpr…
+       | ^
+      4| import { evaluateDecisionProviderCost } from '@/application/enterprise…
+      5| import { electricityInput } from '../../../support/korean-electricity'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/korean-electricity-cost.test.ts > 국내 전력 비용과 회피 가능한 기본요금 > 요금 규칙이 빠지면 계산 가능한 항목을 실제 청구 부분합으로 확정하지 않습니다
+AssertionError: expected { status: 'unknown', …(3) } to not have property "knownPartial"
+
+- Expected:
+undefined
+
++ Received:
+Money {
+  "amount": Decimal {
+    "units": 62480000000000000n,
+  },
+  "currency": "KRW",
+}
+
+ ❯ test/unit/domain/enterprise/korean-electricity-cost.test.ts:113:30
+    111|     expect(result.energy).toEqual(krw('54000'))
+    112|     expect(result.total).toMatchObject({ status:'unknown',reasonCode:'…
+    113|     expect(result.total).not.toHaveProperty('knownPartial')
+       |                              ^
+    114|   })
+    115|   it('달력상 여러 날이어도 전 구간 단가가 같으면 총량만으로 전력량 비용을 계산합니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/korean-electricity-cost.test.ts > 국내 전력 비용과 회피 가능한 기본요금 > 달력상 여러 날이어도 전 구간 단가가 같으면 총량만으로 전력량 비용을 계산합니다
+AssertionError: expected { status: 'unknown', …(2) } to deeply equal { status: 'calculated', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "status": "calculated",
+-   "value": Money {
+-     "amount": "36000",
+-     "currency": "KRW",
+-   },
++   "missingFields": [
++     "ENERGY_DISTRIBUTION_UNCONFIRMED",
++   ],
++   "reasonCode": "ENERGY_DISTRIBUTION_UNCONFIRMED",
++   "status": "unknown",
+  }
+
+ ❯ test/unit/domain/enterprise/korean-electricity-cost.test.ts:120:27
+    118|       reading:{ kind:'kwh',value:'360',basis:'metered' },distribution:…
+    119|       tariffs:[{ ...electricityTariff(),bands:[{ ...electricityTariff(…
+    120|     expect(result.energy).toEqual(krw('36000'))
+       |                           ^
+    121|     expect(result.readings[0]).toMatchObject({ readingId:'meter-1',fac…
+    122|     expect(result.segments.every((v)=>v.facilityKwh===null)).toBe(true)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 14 passed (16)
+   Start at  20:43:57
+   Duration  979ms (transform 61%, import 26%, tests 10%, worker 3%)
+
