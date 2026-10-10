@@ -1,0 +1,145 @@
+{
+  "checkedAt": "2026-10-10T04:06:19.486943+00:00",
+  "kind": "implementation-plan-document-validation",
+  "productTestsRun": false,
+  "checks": {
+    "tasks": {
+      "count": 48,
+      "stages": 8,
+      "acyclic": true,
+      "topologicalOrder": [
+        "DWI-01",
+        "DWI-02",
+        "DWI-03",
+        "DWI-04",
+        "DWI-05",
+        "DWI-06",
+        "DWI-07",
+        "DWI-08",
+        "DWI-09",
+        "DWI-10",
+        "DWI-11",
+        "DWI-12",
+        "DWI-13",
+        "DWI-14",
+        "DWI-15",
+        "DWI-16",
+        "DWI-17",
+        "DWI-18",
+        "DWI-19",
+        "DWI-20",
+        "DWI-21",
+        "DWI-22",
+        "DWI-23",
+        "DWI-24",
+        "DWI-25",
+        "DWI-26",
+        "DWI-27",
+        "DWI-28",
+        "DWI-29",
+        "DWI-30",
+        "DWI-31",
+        "DWI-32",
+        "DWI-33",
+        "DWI-34",
+        "DWI-35",
+        "DWI-36",
+        "DWI-37",
+        "DWI-38",
+        "DWI-39",
+        "DWI-40",
+        "DWI-41",
+        "DWI-42",
+        "DWI-43",
+        "DWI-44",
+        "DWI-45",
+        "DWI-46",
+        "DWI-47",
+        "DWI-48"
+      ]
+    },
+    "coverageOfDesign": {
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16"
+      ],
+      "screens": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "X01",
+        "X02"
+      ],
+      "graphs": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10"
+      ]
+    },
+    "files": {
+      "existingUnique": 80,
+      "proposedUnique": 85,
+      "proposedExistingCollisions": []
+    },
+    "newAcceptance": {
+      "count": 40,
+      "uniquePrimaryOwner": true,
+      "designTextPreserved": true,
+      "testFileProposedForEach": true
+    },
+    "existingScope": {
+      "tasks": 55,
+      "criteria": 180,
+      "unchangedLedgers": [
+        {
+          "path": "docs/plans/enterprise-ai-economics/execution-ledger.csv",
+          "sha256": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+          "sameAsHeadIgnoringLineEndings": true
+        },
+        {
+          "path": "docs/plans/enterprise-ai-economics/acceptance-task-map.csv",
+          "sha256": "d4508f6282a93ae9859c675cd7dd60476480a48c42b75dc24bd067605ca33fcd",
+          "sameAsHeadIgnoringLineEndings": true
+        }
+      ]
+    },
+    "documents": {
+      "markdownFiles": 8,
+      "localLinks": 185,
+      "jsonBlocksParsed": 1,
+      "mermaidSources": 1,
+      "mermaidRendered": false,
+      "lines": 2286
+    },
+    "arithmetic": {
+      "baseCosts": true,
+      "capacityStep": true,
+      "waterfall": true,
+      "scope": "독립 문서 산술; 제품 엔진 시험 아님"
+    }
+  },
+  "errors": [],
+  "passed": true
+}

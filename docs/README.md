@@ -13,6 +13,8 @@
 
 | 문서 | 역할 |
 | --- | --- |
+| [Enterprise 의사결정 시스템 상세 구현계획](plans/PLAN_enterprise-decision-workflow-implementation.md) | 2026-10-10 상세 설계와 Main 재사용 기준의 8개 단계·48개 작업입니다. 수정 파일·API/DB·RED/GREEN·완료 증거와 신규40/기존180 기준을 연결합니다. 계획 작성이며 신규 구현 완료 기록이 아닙니다. |
+| [Enterprise 의사결정 화면과 백엔드 상세 설계](design/DESIGN_enterprise-decision-backend.md) | 2026-10-10 후속 설계 제안입니다. 네 화면·최소 자동 연동·공개 추정·그래프·API·저장·검증을 연결하며 기존 55개 작업·180개 기준과 고객 연결 보류를 유지합니다. |
 | [2차 개발 로드맵](plans/PLAN_phase2-roadmap.md), [2A](plans/PLAN_phase2a-wide-dashboard.md) | 개발 순서와 앞선 화면·계산 구현 기록이다. |
 | [2B](plans/PLAN_phase2b-platform.md) | DB, 인증·권한, 프로젝트, 시나리오, 승인 예산의 계획이다. |
 | [2C](plans/PLAN_phase2c-data-integration.md) | 가격·성능·환율·실적 데이터 연동의 계획이다. |

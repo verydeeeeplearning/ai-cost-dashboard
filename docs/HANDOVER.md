@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-10 Enterprise 상세 구현계획:** [8개 단계·48개 작업 계획](plans/PLAN_enterprise-decision-workflow-implementation.md)을 작성했습니다. 상세 설계와 Main 재사용 commit `51567fc9`를 기준으로 최소 합성 자동 연동·공개 추정·네 화면·그래프·선택/승인·실행/성과를 연결합니다. 신규40개와 기존180개 기준의 연결표, 기존55개 작업의 후속 책임을 포함합니다. 이번 변경은 계획 작성이며 제품 코드·DB·운영 설정을 변경하지 않았습니다. 기존 coverage·P06·전체 검증의 미완료 상태와 고객 연결 보류는 유지합니다.
+
 **2026-10-10 Main 공통 UI 재사용:** 사용자 지시에 따라 Enterprise의 별도 화면 틀·탭 제어·중복 표시와 스타일을 정리하고 Main AppShell·PlatformTabs·디자인 토큰을 재사용했습니다. [정리 결과](operations/enterprise-ai-economics/main-reuse-20261010/README.md)와 [계획](plans/PLAN_enterprise-main-reuse.md)을 확인합니다. 관련 회귀 297개·타입·변경 파일 lint/format·계층 검사는 통과했으며 브라우저는 컴포넌트 harness 범위입니다. 전체 Next E2E·빌드·coverage 완료를 뜻하지 않습니다. Main 계산 연결·고정 결과 재현·저장·권한 계약과 사용자 시연 서버를 유지합니다.
 
 **2026-10-10 Enterprise 구현 재개:** 실제 작업 폴더는 `C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration`입니다. 사용자가 구현 재개와 시험 저장 상한 8GiB를 승인했습니다. 공급 가격·상품 조건·승인 한도·TC 복원 수정과 실제 브라우저 5개 여정, 격리 webpack 빌드 결과는 [재개 기록](operations/enterprise-ai-economics/resume-20261010/README.md)에 있습니다. 전체 시험은 8,245 PASS/실패 0/보류 48이지만 분기 커버리지 기준 미달입니다. P06 공급 입력→승인 연결과 11화면·55개 작업·180개 기준 최종 검증은 남아 있으며 운영 반영은 하지 않았습니다.
