@@ -1,0 +1,18 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow/[evaluationRunId]/comparison-graphs/route.ts(1,10): error TS2305: Module '"@/infrastructure/http/routes/enterprise-composition"' has no exported member 'enterpriseDecisionComparisonGraphRoute'.
+src/app/api/organizations/[organizationId]/enterprise/facts/impacts/route.ts(1,10): error TS2305: Module '"@/infrastructure/http/routes/enterprise-composition"' has no exported member 'decisionFactImpactRoute'.
+src/application/enterprise/use-cases/read-decision-fact-impacts.ts(68,28): error TS2339: Property 'factImpacts' does not exist on type 'EnterpriseReadPorts'.
+src/application/enterprise/use-cases/read-decision-fact-impacts.ts(82,32): error TS2339: Property 'factImpacts' does not exist on type 'EnterpriseReadPorts'.
+test/integration/http/enterprise/decision-fact-impacts.test.ts(310,67): error TS2322: Type '{ amount: string; economicEventKey: string; usageRecordKey: string | null; currency: string; recognitionBasis: "cash" | "period_cost" | "commitment" | "incremental" | "avoidable"; chargeType: "usage" | ... 2 more ... | "refund"; estimated: boolean; paidAt: string | null; } | ... 7 more ... | { ...; }' is not assignable to type '{ readonly transactionKey: string; readonly productKey: string; readonly segmentKey: string; readonly grossAmount: string; readonly discountAmount: string; readonly refundAmount: string; readonly currency: string; readonly units: string; } | undefined'.
+  Object literal may only specify known properties, and 'amount' does not exist in type '{ readonly transactionKey: string; readonly productKey: string; readonly segmentKey: string; readonly grossAmount: string; readonly discountAmount: string; readonly refundAmount: string; readonly currency: string; readonly units: string; }'.
+test/integration/http/enterprise/decision-fact-impacts.test.ts(324,39): error TS7006: Parameter 'v' implicitly has an 'any' type.
+test/integration/http/enterprise/decision-fact-impacts.test.ts(341,32): error TS2345: Argument of type 'DecisionFactCostPin & { readonly recordId: string; }' is not assignable to parameter of type 'DecisionFact | undefined'.
+  Type 'DecisionFactCostPin & { readonly recordId: string; }' is not assignable to type 'DecisionFactEnvelope & { readonly kind: "revenue"; readonly data: { readonly transactionKey: string; readonly productKey: string; readonly segmentKey: string; readonly grossAmount: string; readonly discountAmount: string; readonly refundAmount: string; readonly currency: string; readonly units: string; }; }'.
+    Type 'DecisionFactCostPin & { readonly recordId: string; }' is missing the following properties from type 'DecisionFactEnvelope': schemaVersion, serviceKey, eventTime, observedAt, and 10 more.
+test/unit/domain/enterprise/decision-cost-reconciliation.test.ts(2,76): error TS2307: Cannot find module '@/domain/enterprise/decision-cost-reconciliation' or its corresponding type declarations.
+test/unit/domain/enterprise/decision-cost-reconciliation.test.ts(12,41): error TS7006: Parameter 'r' implicitly has an 'any' type.
+test/unit/domain/enterprise/decision-cost-reconciliation.test.ts(17,41): error TS7006: Parameter 'r' implicitly has an 'any' type.
+ ELIFECYCLE  Command failed with exit code 2.

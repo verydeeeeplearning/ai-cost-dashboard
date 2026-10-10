@@ -1,0 +1,77 @@
+{
+  "task": "DWI-17",
+  "status": "in_progress",
+  "head": "db53e364930ee23061552a8f28b81b4e81ad13de",
+  "policyVersion": "decision-cost-reconciliation/1",
+  "fixtureVersion": "explicit-uniform-quantity-oracle/1 + current-billing-fact-v1-http/1",
+  "engineReuse": [
+    "allocateResourceCost",
+    "ReadDecisionServiceInputs",
+    "resolveDecisionFactLineage"
+  ],
+  "red": {
+    "run": "dwi17-reconcile-red-01",
+    "exitCode": 1,
+    "reason": "new reconciliation module absent"
+  },
+  "green": { "run": "dwi17-reconcile-green-02", "exitCode": 0, "files": 2, "tests": 13 },
+  "typecheck": { "run": "dwi17-reconcile-typecheck-02", "exitCode": 0 },
+  "changedLint": { "run": "dwi17-reconcile-lint-02", "exitCode": 0 },
+  "changedFormat": { "run": "dwi17-reconcile-format-check-02", "exitCode": 0 },
+  "regression": {
+    "run": "dwi17-reconcile-regression-01",
+    "exitCode": 0,
+    "files": 4,
+    "tests": 51,
+    "note": "before uppercase UUID regression was added; final new tests independently rerun"
+  },
+  "expectedActual": [
+    {
+      "scope": "explicit oracle",
+      "expected": {
+        "estimateQuantity": "100",
+        "confirmedQuantity": "60",
+        "remainingQuantity": "40",
+        "remainingEstimateAmount": "40",
+        "confirmedAmount": "72",
+        "knownAmount": "112"
+      },
+      "actual": "matched by unit test"
+    },
+    {
+      "scope": "overlap",
+      "expected": "common range ambiguous; knownAmount null",
+      "actual": "matched by unit test"
+    },
+    {
+      "scope": "current fact HTTP",
+      "expected": "60% service allocation: source100->60, source60->36, correction72->43; coverage unknown; all derived reconciliation totals null",
+      "actual": "matched by isolated SQL/HTTP test"
+    },
+    {
+      "scope": "current fact credit-only HTTP",
+      "expected": "source-5->service-3, knownAmount null",
+      "actual": "matched by isolated SQL/HTTP test"
+    }
+  ],
+  "commands": [
+    "python -X utf8 output/enterprise-decision-implementation-20261010/run.py dwi17-reconcile-red-01 test test/unit/domain/enterprise/decision-cost-reconciliation.test.ts",
+    "python -X utf8 output/enterprise-decision-implementation-20261010/run.py dwi17-reconcile-green-02 test test/unit/domain/enterprise/decision-cost-reconciliation.test.ts test/integration/http/enterprise/decision-cost-reconciliation.test.ts",
+    "python -X utf8 output/enterprise-decision-implementation-20261010/run.py dwi17-reconcile-regression-01 test test/unit/domain/enterprise/decision-cost-reconciliation.test.ts test/integration/http/enterprise/decision-cost-reconciliation.test.ts test/integration/http/enterprise/decision-service-inputs.test.ts test/unit/domain/enterprise/decision-fact-lineage.test.ts"
+  ],
+  "fileHashes": {
+    "src/domain/enterprise/decision-cost-reconciliation.ts": "6f879d2d1628050901a881218a7cd0cea8c4cba8e0ffa495f67ce16b8ce72167",
+    "src/application/enterprise/use-cases/read-decision-cost-reconciliation.ts": "4d23a0ec7d44da5dcb29bf3fb2a0b57fd80998db424216039f7c8f47b961b090",
+    "src/infrastructure/http/routes/enterprise-decision-cost-reconciliation-api.ts": "c1d07ad1c9fc3ea6ed7bc85be22ae56ec8ec47d6e65f3d8f1ebe637812afae17",
+    "test/unit/domain/enterprise/decision-cost-reconciliation.test.ts": "47cef61e629175e44458d748b1fdd3e522dd42d8ecc5e2c5f030e4849351704b",
+    "test/integration/http/enterprise/decision-cost-reconciliation.test.ts": "4bca44fddeaa2099fb736b2e1e337c8ba0a492e74508d8fed17b897a1add3d72"
+  },
+  "remaining": [
+    "stored explicit quantity coverage and integrity/access reader",
+    "synthetic feed coverage producer",
+    "ledger/evaluation persistence consuming reconciliation",
+    "D02 D04 G01 G03 G07 consumption with same policy",
+    "browser and actual PostgreSQL verification"
+  ],
+  "boundary": "No existing fact-schema or fixed engine changes. No customer connection, deployment, production DB change, push, or full build. HTTP does not claim successful 100->60->40 reconciliation from stored facts."
+}

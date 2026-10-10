@@ -1,0 +1,8 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/enterprise/decision-fact-impacts.test.ts(345,32): error TS2345: Argument of type 'DecisionFactCostPin & { readonly recordId: string; }' is not assignable to parameter of type 'DecisionFact | undefined'.
+  Type 'DecisionFactCostPin & { readonly recordId: string; }' is not assignable to type 'DecisionFactEnvelope & { readonly kind: "revenue"; readonly data: { readonly transactionKey: string; readonly productKey: string; readonly segmentKey: string; readonly grossAmount: string; readonly discountAmount: string; readonly refundAmount: string; readonly currency: string; readonly units: string; }; }'.
+    Type 'DecisionFactCostPin & { readonly recordId: string; }' is missing the following properties from type 'DecisionFactEnvelope': schemaVersion, serviceKey, eventTime, observedAt, and 10 more.
+ ELIFECYCLE  Command failed with exit code 2.

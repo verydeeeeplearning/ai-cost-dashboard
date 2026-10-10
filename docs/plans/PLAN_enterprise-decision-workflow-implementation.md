@@ -19,7 +19,7 @@
 | 작업 브랜치 | `codex/windows-enterprise-integration`. 원본 바탕화면의 dirty 코드·과거 브랜치를 바꾸지 않습니다. |
 | 기존 범위 | [기존 계획](PLAN_enterprise-ai-economics-implementation.md)의 55개 작업·S01~S11·180개 수용 기준 유지 |
 | 완료된 재사용 | Main AppShell·PlatformTabs·디자인 토큰, 중복 셸·탭·표시 코드 정리. [실행 기록](../operations/enterprise-ai-economics/main-reuse-20261010/README.md) |
-| 최신 실행 상태 | DWI-01~05·07·09의 7개는 `verified_local`, DWI-06은 `implemented_local`, DWI-08·10~16의 8개는 `in_progress`, 나머지 32개는 `planned`입니다. DWI-10 자동 tick, DWI-11 고정 공개 입력, DWI-16 자동 원천 비용 계산·native 원장 저장과 기존 TCA 소비를 연결했습니다. 실제 공개 출처/권리 발행·자동 안건 평가·나머지 비용 기준·설계 oracle·전체 manifest/영향 추적·화면은 남아 있습니다. 각 작업의 실제 범위·한계는 실행 원장을 따릅니다. |
+| 최신 실행 상태 | verified_local 7개, implemented_local 1개, in_progress 10개, planned 30개입니다. 정정 영향 조회·부분 청구 대사·고정 평가 그래프 API와 서비스 기준안의 자동 원장→TCA→안건 평가를 연결했습니다. 통합 110개 시험과 정적·아티팩트 검사가 통과했습니다. 청구 수량 범위 저장·전체 입력 manifest·공개 추정 연결·다른 대안 자동 계산·정량 품질/추정 범위·화면·전체 검증은 남아 있습니다. |
 | 실제 고객 연결 | [현재 범위](enterprise-ai-economics/05-current-delivery-scope.md)의 CUSTOMER-01~05 보류. 합성 자동 feed로 제품 기능 구현 |
 | 운영 반영 | 계획·로컬 구현과 별도입니다. push·운영 migration·환경/연동 설정·태그는 사용자 지시를 별도로 확인합니다. |
 
@@ -159,3 +159,5 @@ DWI-08의 원천 사슬 조회는 DWI-07 다음에 구현하며, 영향 안건·
 - 2026-10-10: Main 재사용은 완료 기준선으로 두고, 현재 계획의 새 화면·전체 Next 회귀와 분리했습니다.
 - 2026-10-10: 과거 J01~J10과 신규 설계 J01~J08의 충돌을 피하려고 실행 증거에 DWJ01~DWJ08을 사용합니다.
 - 2026-10-10: 검증 스크립트와 결과는 [계획 검증 기록](../operations/enterprise-decision-workflow/plan-20261010/README.md)에 연결합니다. 문서 검사 통과는 제품 구현이나 제품 시험 통과가 아닙니다.
+
+- 2026-10-11 병렬 통합: 정정 영향 조회·부분 청구 대사·고정 평가 그래프 API와 서비스 기준안의 자동 원장→TCA→안건 평가를 연결했습니다. 통합 110개 시험과 정적·아티팩트 검사가 통과했습니다. 청구 수량 범위 저장·전체 입력 manifest·공개 추정 연결·다른 대안 자동 계산·정량 품질/추정 범위·화면·전체 검증은 남아 있습니다. [검증 증거](../operations/enterprise-decision-workflow/implementation-20261010/parallel-20261011/result.json). 새 병렬 세션 모델은 사용자 지시에 따라 `gpt-6.1-sol`로 고정합니다.

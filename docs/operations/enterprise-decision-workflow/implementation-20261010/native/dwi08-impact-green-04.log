@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-fact-impacts.test.ts (6 tests | 1 failed) 15192ms
+   ❯ 저장 원천 정정의 원장·TCA 영향 HTTP (6)
+     × 실제 고정 workflow 입력에서 현재 안건까지 찾으며 고정 평가 hash를 바꾸지 않는다 1556ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-fact-impacts.test.ts > 저장 원천 정정의 원장·TCA 영향 HTTP > 실제 고정 workflow 입력에서 현재 안건까지 찾으며 고정 평가 hash를 바꾸지 않는다
+AssertionError: {"code":"VALIDATION_FAILED","message":"입력 항목을 확인한다.","retryable":false,"requestId":"project-http-5","fieldErrors":[{"path":"costs","code":"INVALID_INPUT","message":"입력 값의 범위·단위·참조 관계를 확인합니다."}]}: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ test/integration/http/enterprise/decision-fact-impacts.test.ts:511:58
+    509|       params,
+    510|     )
+    511|     expect(preview.status, JSON.stringify(preview.body)).toBe(200)
+       |                                                          ^
+    512|     const saved = await callRoute(
+    513|       decisions.decisionWorkflowFreeze,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed (7)
+   Start at  01:25:15
+   Duration  24.16s (tests 64%, transform 27%, import 10%)
+

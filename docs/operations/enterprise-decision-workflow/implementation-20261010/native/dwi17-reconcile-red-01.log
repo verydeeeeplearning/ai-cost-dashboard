@@ -1,0 +1,29 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/domain/enterprise/decision-cost-reconciliation.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-cost-reconciliation.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-cost-reconciliation.test.ts [ test/unit/domain/enterprise/decision-cost-reconciliation.test.ts ]
+Error: Cannot find package '@/domain/enterprise/decision-cost-reconciliation' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/enterprise/decision-cost-reconciliation.test.ts
+ ❯ test/unit/domain/enterprise/decision-cost-reconciliation.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import { reconcileDecisionCosts, type DecisionCostReconciliationRow } …
+       | ^
+      3|
+      4| const period = { start: '2026-09-01T00:00:00.000Z', end: '2026-10-01T0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  01:20:05
+   Duration  313ms (worker 97%, environment 3%)
+
+ ELIFECYCLE  Test failed. See above for more details.

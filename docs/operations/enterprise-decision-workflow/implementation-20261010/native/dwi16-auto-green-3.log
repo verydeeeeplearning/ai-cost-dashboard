@@ -1,0 +1,59 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "--run" "test/integration/http/enterprise/automatic-decision-workflow.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts (7 tests | 2 failed) 34281ms
+   ❯ 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP (7)
+     × 자동·수동 고정은 같은 키와 automatic 접두어 키에서도 별도 평가 사건을 저장한다 3965ms
+     × 안건 head 변경과 보관은 새 명령을 막고 과거 명령 재전송은 원래 평가를 유지한다 3907ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > 자동·수동 고정은 같은 키와 automatic 접두어 키에서도 별도 평가 사건을 저장한다
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ test/integration/http/enterprise/automatic-decision-workflow.test.ts:335:31
+    334|       }),
+    335|     }
+    336|     const manual = createEnterpriseDecisionRoutes(deps)
+       |                         ^
+    337|     for (const key of [randomUUID(), `automatic:${randomUUID()}`]) {
+    338|       const response = await run(key)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > 안건 head 변경과 보관은 새 명령을 막고 과거 명령 재전송은 원래 평가를 유지한다
+AssertionError: expected 409 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 409
+
+ ❯ test/integration/http/enterprise/automatic-decision-workflow.test.ts:442:106
+    442|   it('안건 head 변경과 보관은 새 명령을 막고 과거 명령 재전송은 원래 평가를 유지한다', async () => {
+    443|     const key = randomUUID()
+    444|     const saved = await run(key)
+       |       ^
+    445|     expect(saved.status).toBe(201)
+    446|     const deps = {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  01:36:46
+   Duration  48.47s (tests 71%, transform 21%, import 8%)
+
+ ELIFECYCLE  Test failed. See above for more details.

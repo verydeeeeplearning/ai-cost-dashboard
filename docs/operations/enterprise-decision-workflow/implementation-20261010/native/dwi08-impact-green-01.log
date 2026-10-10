@@ -1,0 +1,40 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-fact-impacts.test.ts (5 tests | 5 failed) 12576ms
+   ❯ 저장 원천 정정의 원장·TCA 영향 HTTP (5)
+     × 청구 정정 전 원장·TCA를 새 개정에서 찾고 고정 hash와 감사 수를 보존한다 6440ms
+     × 정정 이력과 고정 사용량 근거에서 같은 원장을 찾으며 다른 mode·조직은 섞지 않는다 1600ms
+     × 현재 청구 권한을 회수하면 저장 영향과 고정 파생값을 반환하지 않는다 1576ms
+     × 반환 직전 새 snapshot의 권한 회수도 거부한다 1566ms
+     × 한도 초과는 일부 영향으로 성공하지 않는다 1390ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-fact-impacts.test.ts > 저장 원천 정정의 원장·TCA 영향 HTTP > 청구 정정 전 원장·TCA를 새 개정에서 찾고 고정 hash와 감사 수를 보존한다
+ FAIL  |db| test/integration/http/enterprise/decision-fact-impacts.test.ts > 저장 원천 정정의 원장·TCA 영향 HTTP > 정정 이력과 고정 사용량 근거에서 같은 원장을 찾으며 다른 mode·조직은 섞지 않는다
+ FAIL  |db| test/integration/http/enterprise/decision-fact-impacts.test.ts > 저장 원천 정정의 원장·TCA 영향 HTTP > 현재 청구 권한을 회수하면 저장 영향과 고정 파생값을 반환하지 않는다
+ FAIL  |db| test/integration/http/enterprise/decision-fact-impacts.test.ts > 저장 원천 정정의 원장·TCA 영향 HTTP > 반환 직전 새 snapshot의 권한 회수도 거부한다
+ FAIL  |db| test/integration/http/enterprise/decision-fact-impacts.test.ts > 저장 원천 정정의 원장·TCA 영향 HTTP > 한도 초과는 일부 영향으로 성공하지 않는다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ parseTcaResultDocument src/infrastructure/persistence/tca-result-schema.ts:156:30
+    154| export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
+    155|   const parsed = tcaResultDocumentSchema.safeParse(raw)
+    156|   if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+       |                              ^
+    157|   const document = parsed.data
+    158|   const refs = document.inputManifest.costLineRevisions
+ ❯ parseEnterpriseStoredDocument src/infrastructure/persistence/enterprise-document-registry.ts:65:38
+ ❯ DrizzleTcaEvaluationRepository.verify src/infrastructure/db/repositories/tca-evaluation-repository.ts:54:22
+ ❯ DrizzleTcaEvaluationRepository.insert src/infrastructure/db/repositories/tca-evaluation-repository.ts:182:67
+ ❯ TcaEvaluations.freeze src/application/tca/evaluations.ts:275:29
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 1 passed (6)
+   Start at  01:18:51
+   Duration  20.50s (tests 62%, transform 28%, import 10%)
+

@@ -1,6 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createEnterpriseDecisionRoutes } from '@/infrastructure/http/routes/enterprise-decisions-api'
+import { createDecisionComparisonGraphRoutes } from '@/infrastructure/http/routes/enterprise-decision-comparison-graphs-api'
+import {
+  decisionComparisonGraphs,
+  type DecisionComparisonGraphsDto,
+} from '@/application/enterprise/mappers/decision-comparison-graphs'
 import { createEnterpriseServiceRoutes } from '@/infrastructure/http/routes/enterprise-services-api'
 import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enterprise-unit-of-work'
 import { DrizzleEnterpriseEvaluationRepository } from '@/infrastructure/db/repositories/enterprise-evaluation-repository'
@@ -31,6 +36,7 @@ describe('고정 TCA에서 안건 비교까지 실제 SQL·HTTP', () => {
   let f: Awaited<ReturnType<typeof createProjectHttpFixture>>
   let uow: DrizzleEnterpriseUnitOfWork
   let routes: ReturnType<typeof createEnterpriseDecisionRoutes>
+  let graphRoutes: ReturnType<typeof createDecisionComparisonGraphRoutes>
   let view: DecisionCaseViewDto
   let target: { type: 'service'; serviceId: string; serviceRevisionId: string }
   let fields: DecisionCaseFieldsDto
@@ -52,6 +58,7 @@ describe('고정 TCA에서 안건 비교까지 실제 SQL·HTTP', () => {
       }),
     }
     routes = createEnterpriseDecisionRoutes(deps)
+    graphRoutes = createDecisionComparisonGraphRoutes(deps)
     const service = await callRoute(
       createEnterpriseServiceRoutes(deps).servicesCreate,
       f.request(`/api/organizations/${ORG_ID}/enterprise/services`, 'POST', {
@@ -225,6 +232,129 @@ describe('고정 TCA에서 안건 비교까지 실제 SQL·HTTP', () => {
     expect(saved.status).toBe(201)
     return { command, key, url, record: saved.body as StoredDecisionWorkflowEvaluation }
   }
+  it('저장 평가의 그래프·표·상세는 같은 정밀 금액과 고정 근거를 읽고 권한 철회를 재검사한다', async () => {
+    const saved = await freezeStored()
+    const readParams = { ...params(), evaluationRunId: saved.record.id }
+    const url = `${saved.url}/${saved.record.id}/comparison-graphs?dataMode=demo`
+    const before = await f.database.client.query(
+      'select payload::text from enterprise_decision_evaluations order by id',
+    )
+    const read = await callRoute(
+      graphRoutes.decisionComparisonGraphsRead,
+      f.request(url),
+      readParams,
+    )
+    expect(read.status).toBe(200)
+    expect(read.headers.get('Cache-Control')).toBe('private, no-store')
+    const payload = read.body as DecisionComparisonGraphsDto
+    expect(payload.table[0]?.cost).toEqual(
+      saved.record.document.result.alternativeResults[0]?.totalCost,
+    )
+    expect(payload.table[0]?.costs.period_cost).toMatchObject({
+      status: 'calculated',
+      value: { amount: '54500000', currency: 'KRW' },
+    })
+    expect(
+      payload.graphs.every(
+        (graph) => JSON.stringify(graph.points) === JSON.stringify(payload.table),
+      ),
+    ).toBe(true)
+    expect(payload.basis.inputManifest).toEqual(saved.record.document.result.inputManifest)
+    expect(payload.fullTcaRanking).toBeNull()
+    expect(payload.table[0]?.scenarioRange).toBeNull()
+    expect(payload.table[0]?.quality.value).toBeNull()
+    const limited = decisionComparisonGraphs({
+      ...saved.record,
+      document: {
+        ...saved.record.document,
+        result: {
+          ...saved.record.document.result,
+          alternativeResults: saved.record.document.result.alternativeResults.map((row) => ({
+            ...row,
+            totalCost: {
+              status: 'unknown',
+              reasonCode: 'MISSING_COST',
+              missingFields: ['facility'],
+              knownPartial: { amount: '123.4567890123456789', currency: 'KRW' },
+            },
+            comparability: {
+              status: 'different',
+              differences: [
+                'CURRENCY_DIFFERENT',
+                'PERIOD_DIFFERENT',
+                'DENOMINATOR_QUANTITY_DIFFERENT',
+                'TCA_BOUNDARY_SCOPE_DIFFERENT',
+              ],
+            },
+            constraintResults: [
+              { constraintId: randomUUID(), status: 'undetermined', required: true },
+            ],
+          })),
+        },
+      },
+    })
+    expect(limited.table[0]?.cost).toMatchObject({
+      status: 'unknown',
+      knownPartial: { amount: '123.4567890123456789' },
+    })
+    expect(limited.table[0]?.comparability.differences).toHaveLength(4)
+    expect(limited.table[0]?.quality.constraintResults[0]?.status).toBe('undetermined')
+    expect(limited.fullTcaRanking).toBeNull()
+    const pointId = payload.table[0]!.pointId
+    const detail = await callRoute(
+      graphRoutes.decisionComparisonGraphsRead,
+      f.request(`${url}&pointId=${pointId}`),
+      readParams,
+    )
+    expect((detail.body as DecisionComparisonGraphsDto).table).toEqual([payload.table[0]])
+    expect(
+      (
+        await callRoute(
+          graphRoutes.decisionComparisonGraphsRead,
+          f.request(`${url}&pointId=${randomUUID()}`),
+          readParams,
+        )
+      ).status,
+    ).toBe(404)
+    expect(
+      (
+        await callRoute(
+          graphRoutes.decisionComparisonGraphsRead,
+          f.request(`${url}&dataMode=demo`),
+          readParams,
+        )
+      ).status,
+    ).toBe(400)
+    expect(
+      (
+        await callRoute(
+          graphRoutes.decisionComparisonGraphsRead,
+          f.request(url.replace('demo', 'customer')),
+          readParams,
+        )
+      ).status,
+    ).toBe(404)
+    expect(
+      (
+        await f.database.client.query(
+          'select payload::text from enterprise_decision_evaluations order by id',
+        )
+      ).rows,
+    ).toEqual(before.rows)
+    await f.database.client.query(
+      "update memberships set status='removed', removed_at='2026-10-07T00:00:00Z' where organization_id=$1 and user_id=$2",
+      [ORG_ID, USER_ID],
+    )
+    for (const path of [url, `${url}&pointId=${pointId}`]) {
+      const denied = await callRoute(
+        graphRoutes.decisionComparisonGraphsRead,
+        f.request(path),
+        readParams,
+      )
+      expect(denied.status).toBe(404)
+      expect(JSON.stringify(denied.body)).not.toContain('54500000')
+    }
+  })
   it('실제 고정 원장의 현금·기간 원가를 분리하고 반복 해시·원본 행을 보존한다', async () => {
     const costs = [await seedTca(), await seedTca('nominal_cash')]
     const before = await f.database.client.query(

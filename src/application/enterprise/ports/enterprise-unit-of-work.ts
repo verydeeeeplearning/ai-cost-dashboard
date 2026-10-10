@@ -30,6 +30,7 @@ import type {
   DecisionWorkflowRepository,
 } from './decision-workflow-repository'
 import type { DecisionFactReader, DecisionFactRepository } from './decision-fact-repository'
+import type { DecisionFactImpactReader } from './decision-fact-impact-reader'
 import type {
   DecisionFeedMappingReader,
   DecisionFeedMappingRepository,
@@ -41,6 +42,7 @@ import type {
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly factImpacts?: DecisionFactImpactReader
   readonly feedSyncRuns?: DecisionFeedSyncRunReader
   readonly feedMappings?: DecisionFeedMappingReader
   readonly facts?: DecisionFactReader

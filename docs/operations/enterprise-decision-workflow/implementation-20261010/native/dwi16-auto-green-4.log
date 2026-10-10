@@ -1,0 +1,59 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "--run" "test/integration/http/enterprise/automatic-decision-workflow.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts (7 tests | 2 failed) 37334ms
+   ❯ 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP (7)
+     × 기본 시나리오 공급이 없거나 고정 참조가 위조되면 업무 저장 없이 거부한다 2758ms
+     × 안건 head 변경과 보관은 새 명령을 막고 과거 명령 재전송은 원래 평가를 유지한다 3774ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > 기본 시나리오 공급이 없거나 고정 참조가 위조되면 업무 저장 없이 거부한다
+AssertionError: expected 422 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 422
+
+ ❯ test/integration/http/enterprise/automatic-decision-workflow.test.ts:414:7
+    412|         )
+    413|       ).status,
+    414|     ).toBe(422)
+       |       ^
+    415|     const candidate = view.alternatives.find(
+    416|       (row) => row.id !== view.revision.baselineAlternativeRevisionId,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > 안건 head 변경과 보관은 새 명령을 막고 과거 명령 재전송은 원래 평가를 유지한다
+AssertionError: expected 409 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 409
+
+ ❯ test/integration/http/enterprise/automatic-decision-workflow.test.ts:477:7
+    475|     expect(
+    476|       (await run(randomUUID(), { ...body(), expectedCaseRevisionId: cu…
+    477|     ).toBe(409)
+       |       ^
+    478|     expect((await run(key)).body).toEqual(saved.body)
+    479|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  01:39:24
+   Duration  48.98s (tests 77%, transform 17%, import 6%)
+
+ ELIFECYCLE  Test failed. See above for more details.

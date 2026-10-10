@@ -1,0 +1,74 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "--run" "test/integration/http/enterprise/automatic-decision-workflow.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts (3 tests | 3 failed) 9242ms
+   ❯ 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP (3)
+     × 자동 기준안만 저장하고 다른 대안은 미확인으로 남기며 정정 뒤 재전송은 원래 고정을 반환한다 6557ms
+     × TCA 뒤 감사가 실패하면 원장·TCA·평가를 모두 롤백한다 1362ms
+     × 기준안 중복 참조와 다른 모드를 저장 전에 거부한다 1320ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > 자동 기준안만 저장하고 다른 대안은 미확인으로 남기며 정정 뒤 재전송은 원래 고정을 반환한다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/automatic-decision-workflow.test.ts:210:26
+    208|     const key = randomUUID()
+    209|     const first = await run(key)
+    210|     expect(first.status).toBe(201)
+       |                          ^
+    211|     const fixed = first.body as StoredDecisionWorkflowEvaluation
+    212|     const baseline = fixed.document.result.alternativeResults.find((ro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > TCA 뒤 감사가 실패하면 원장·TCA·평가를 모두 롤백한다
+AssertionError: expected 500 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 500
+
+ ❯ test/integration/http/enterprise/automatic-decision-workflow.test.ts:239:34
+    237|       return original.call(this, event)
+    238|     })
+    239|     expect((await run()).status).toBe(409)
+       |                                  ^
+    240|     for (const table of ['tca_ledgers', 'tca_evaluations', 'enterprise…
+    241|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > 기준안 중복 참조와 다른 모드를 저장 전에 거부한다
+AssertionError: expected 422 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 422
+
+ ❯ test/integration/http/enterprise/automatic-decision-workflow.test.ts:245:83
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  01:28:58
+   Duration  20.10s (tests 47%, transform 39%, import 14%)
+
+ ELIFECYCLE  Test failed. See above for more details.

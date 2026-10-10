@@ -248,9 +248,11 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 
 - 2026-10-11 DWI-16: [자동 비용 원장 저장](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-costs.md)을 기존 TCA에 연결했습니다. native source v3·현재 권한·SQL 배부/위조 거부와 과거 엔진 보관을 포함한 115개 통합 회귀를 통과했습니다. 전체 manifest/영향 추적·공개 입력·자동 안건 평가·나머지 비용/화면은 남아 in_progress입니다.
 
+- 2026-10-11 진행: 현재 서비스 비용을 status quo 기준안의 고정 TCA와 안건 평가에 자동 연결합니다. 다른 대안의 비용은 동일 기준안 수치로 채우지 않습니다. 전체 manifest·공개 추정·나머지 비용 기준·설계 oracle·화면 연결은 남았습니다. [현재 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-auto-baseline.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-auto/result.json)를 따르며 상태는 in_progress입니다.
+
 ## DWI-17 계획 비용과 확정 청구의 대사
 
-- [ ] 완료 — 상태: `planned`. 단계: M3 공통 계산·그래프. 책임: 원가·백엔드 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 원가·백엔드 담당.
 - 착수 선행: DWI-08, DWI-09, DWI-16
 - 연결: 기존 E03-4, E06-1, E06-2 / 요구 R14 / 주 수용 기준 DBE-10.
 - 화면: D02, D04. 그래프: G01, G03, G07.
@@ -283,6 +285,8 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-11 진행: 명시된 균등 수량 범위의 100→60→40과 금액 보존을 검증했습니다. 현재 저장 fact에는 청구 수량 범위가 없어 실제 HTTP의 대사 금액은 null입니다. 서비스 배부와 원천 총액을 구분하며 coverage 저장·평가·그래프 소비는 남았습니다. [현재 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-17-reconciliation.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-17/result.json)를 따르며 상태는 in_progress입니다.
 
 ## DWI-18 비용 추이와 변화 워터폴
 
@@ -322,7 +326,7 @@ opening+기여 합+residual=closing이 정확합니다. 막대 선택 시 해당
 
 ## DWI-19 대안 비용 범위와 품질 그래프
 
-- [ ] 완료 — 상태: `planned`. 단계: M3 공통 계산·그래프. 책임: 도메인·차트 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 도메인·차트 담당.
 - 착수 선행: DWI-16, DWI-17
 - 연결: 기존 E03-4, E03-7 / 요구 R08, R09, R10, R11 / 주 수용 기준 DBE-22.
 - 화면: D02. 그래프: G03, G04.
@@ -356,6 +360,8 @@ G03의 비용 범위와 비용 범주·누락·시나리오를 연결합니다. 
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-11 진행: 실제 고정 평가의 G03/G04·표·상세가 같은 값·평가·정책·근거를 반환합니다. 저장되지 않은 품질 점수/추정 범위는 null이며 정량 품질 고정·브라우저·UI·대사 소비는 남았습니다. [현재 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-19-graphs.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-19/result.json)를 따르며 상태는 in_progress입니다.
 
 ## DWI-20 민감도와 불연속·복수 교차
 

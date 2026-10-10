@@ -32,6 +32,7 @@ import { DrizzleSupportChargeRepository } from './repositories/support-charge-re
 import { classifyDatabaseError } from './errors'
 import { DrizzleDecisionWorkflowRepository } from './repositories/decision-workflow-repository'
 import { DrizzleDecisionFactRepository } from './repositories/decision-fact-repository'
+import { DrizzleDecisionFactImpactReader } from './repositories/decision-fact-impact-reader'
 import { DrizzleDecisionFeedMappingRepository } from './repositories/decision-feed-mapping-repository'
 import { DrizzleDecisionFeedSyncRunRepository } from './repositories/decision-feed-sync-run-repository'
 
@@ -59,6 +60,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const recognition = new DrizzleContractRecognitionPolicyRepository(db)
   const providers = new DrizzleProviderOfferingRepository(db)
   return {
+    factImpacts: new DrizzleDecisionFactImpactReader(db),
     feedSyncRuns: {
       get: feedSyncRuns.get.bind(feedSyncRuns),
       findCommand: feedSyncRuns.findCommand.bind(feedSyncRuns),

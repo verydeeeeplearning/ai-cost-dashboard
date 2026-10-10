@@ -234,14 +234,20 @@ export class TcaEvaluations {
     const fixed = await this.fixed(tx, context, record.document.scenario, purpose)
     return { record, boundary: fixed.boundary }
   }
-  async preview(context: RequestContext, scenario: ScenarioInput7) {
-    const document = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+  async preview(
+    context: RequestContext,
+    scenario: ScenarioInput7,
+    transaction?: EnterpriseReadPorts,
+  ) {
+    const work = async (tx: EnterpriseReadPorts) => {
       await tx.currentAccess.requireReadAccess(
         this.request(context, scenario.tca, 'enterprise.read'),
       )
       const fixed = await this.fixed(tx, context, scenario, 'process')
       return evaluateTca({ input: scenario, ...fixed }, this.dependencies.hasher)
-    })
+    }
+    if (transaction) return work(transaction)
+    const document = await this.dependencies.unitOfWork.readSnapshot(work)
     await this.dependencies.currentAccess.requireReadAccess(
       this.request(context, scenario.tca, 'enterprise.read'),
     )

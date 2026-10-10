@@ -1,0 +1,42 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "--run" "test/integration/http/enterprise/automatic-decision-workflow.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > 자동 기준안만 저장하고 다른 대안은 미확인으로 남기며 정정 뒤 재전송은 원래 고정을 반환한다
+AUTO_TEST_DIAGNOSTIC STALE_REVISION
+
+ ❯ |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts (3 tests | 1 failed) 9438ms
+   ❯ 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP (3)
+     × 자동 기준안만 저장하고 다른 대안은 미확인으로 남기며 정정 뒤 재전송은 원래 고정을 반환한다 6374ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > 자동 기준안만 저장하고 다른 대안은 미확인으로 남기며 정정 뒤 재전송은 원래 고정을 반환한다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/automatic-decision-workflow.test.ts:210:26
+    208|     const key = randomUUID()
+    209|     const first = await run(key)
+    210|     expect(first.status).toBe(201)
+       |                          ^
+    211|     const fixed = first.body as StoredDecisionWorkflowEvaluation
+    212|     const baseline = fixed.document.result.alternativeResults.find((ro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  01:30:43
+   Duration  18.19s (tests 52%, transform 36%, import 12%)
+
+ ELIFECYCLE  Test failed. See above for more details.

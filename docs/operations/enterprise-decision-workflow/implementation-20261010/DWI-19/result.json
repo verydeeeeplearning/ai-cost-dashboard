@@ -1,0 +1,32 @@
+{
+  "taskId": "DWI-19",
+  "status": "in_progress",
+  "baseSha": "db53e364930ee23061552a8f28b81b4e81ad13de",
+  "fixture": "existing synthetic TCA SQL ledger fixture",
+  "engine": "decision-workflow/1; pinned document engine artifact unchanged",
+  "red": "../native/dwi19-graphs-red-result.json",
+  "green": "../native/dwi19-graphs-green-2-result.json",
+  "tests": {
+    "file": "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+    "passed": 15,
+    "failed": 0,
+    "added": 1,
+    "existingRegression": 14,
+    "expected": "SQL-fixed period cost 54500000 KRW equals chart/table/detail; immutable manifest and storage; membership withdrawal blocks both reads",
+    "actual": "all assertions passed; unknown range and quality remain null; precision and comparison restrictions preserved"
+  },
+  "checks": {
+    "lint": "../native/dwi19-graphs-lint-result.json",
+    "architecture": "../native/dwi19-graphs-arch-result.json",
+    "format": "../native/dwi19-graphs-format-final-result.json",
+    "typecheck": "../native/dwi19-graphs-type-result.json",
+    "typecheckLimitation": "another parallel change: decision-fact-impacts.test.ts:345 DecisionFactCostPin versus DecisionFact; no graph file diagnostics"
+  },
+  "remaining": [
+    "G04 quantitative quality evidence must be fixed in the evaluation document",
+    "G03 scenario bounds require fixed scenario results",
+    "UI tooltip/chart consumption and real Next browser verification",
+    "DWI17 reconciliation completion and future fixed-evaluation consumption",
+    "full quality gate and production rollout"
+  ]
+}

@@ -1,0 +1,70 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-fact-impacts.test.ts (6 tests | 3 failed) 22427ms
+   ❯ 저장 원천 정정의 원장·TCA 영향 HTTP (6)
+     × 청구 정정 전 원장·TCA를 새 개정에서 찾고 고정 hash와 감사 수를 보존한다 10589ms
+     × 현재 청구 권한을 회수하면 저장 영향과 고정 파생값을 반환하지 않는다 1981ms
+     × 반환 직전 새 snapshot의 권한 회수도 거부한다 2004ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-fact-impacts.test.ts > 저장 원천 정정의 원장·TCA 영향 HTTP > 청구 정정 전 원장·TCA를 새 개정에서 찾고 고정 hash와 감사 수를 보존한다
+error: relation "audit_logs" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-fact-impacts.test.ts > 저장 원천 정정의 원장·TCA 영향 HTTP > 현재 청구 권한을 회수하면 저장 영향과 고정 파생값을 반환하지 않는다
+AssertionError: expected 403 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 403
+
+ ❯ test/integration/http/enterprise/decision-fact-impacts.test.ts:357:37
+    355|       [ORG_ID, USER_ID],
+    356|     )
+    357|     expect((await impact()).status).toBe(404)
+       |                                     ^
+    358|   })
+    359|   it('반환 직전 새 snapshot의 권한 회수도 거부한다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-fact-impacts.test.ts > 저장 원천 정정의 원장·TCA 영향 HTTP > 반환 직전 새 snapshot의 권한 회수도 거부한다
+AssertionError: expected 403 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 403
+
+ ❯ test/integration/http/enterprise/decision-fact-impacts.test.ts:372:37
+    370|       return readSnapshot(work)
+    371|     })
+    372|     expect((await impact()).status).toBe(404)
+       |                                     ^
+    373|   })
+    374|   it('실제 고정 workflow 입력에서 현재 안건까지 찾으며 고정 평가 hash를 바꾸지 않는다', async () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 4 passed (7)
+   Start at  01:21:06
+   Duration  32.32s (tests 70%, transform 22%, import 8%)
+

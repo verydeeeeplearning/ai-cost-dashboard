@@ -79,6 +79,7 @@ interface WorkflowEvaluationCommand extends EvaluationCommand {
   }[]
 }
 interface WorkflowFreezeCommand extends WorkflowEvaluationCommand {
+  readonly commandOrigin?: 'automatic'
   readonly previewFingerprint: string
   readonly logicalCommandId: string
 }
@@ -1037,14 +1038,23 @@ export class EnterpriseDecisions {
     }
     return { caseRevision: loaded.revision, alternatives: loaded.alternatives, tcaInputs }
   }
-  async previewWorkflow(context: RequestContext, input: WorkflowEvaluationCommand, clock: Clock) {
+  async previewWorkflow(
+    context: RequestContext,
+    input: WorkflowEvaluationCommand,
+    clock: Clock,
+    transaction?: EnterpriseReadPorts,
+  ) {
     const work = async (tx: EnterpriseReadPorts) =>
       evaluateFixedDecisionWorkflow(
         await this.workflowInputs(tx, context, input, clock, true, 'process'),
         this.dependencies.hasher,
       )
-    const document = await this.dependencies.unitOfWork.readSnapshot(work)
-    const checked = await this.dependencies.unitOfWork.readSnapshot(work)
+    const document = transaction
+      ? await work(transaction)
+      : await this.dependencies.unitOfWork.readSnapshot(work)
+    const checked = transaction
+      ? await work(transaction)
+      : await this.dependencies.unitOfWork.readSnapshot(work)
     if (checked.fingerprint !== document.fingerprint) throw new PlatformError('FINGERPRINT_CHANGED')
     return {
       caseRevisionId: input.expectedCaseRevisionId,
@@ -1080,7 +1090,10 @@ export class EnterpriseDecisions {
         action: 'enterprise.write',
       })
       const id = await this.uuid({
-        action: 'decision.workflow.freeze',
+        action:
+          input.commandOrigin === 'automatic'
+            ? 'decision.workflow.automatic'
+            : 'decision.workflow.freeze',
         actor: actor.userId,
         scope: input.scope,
         caseId: input.caseId,

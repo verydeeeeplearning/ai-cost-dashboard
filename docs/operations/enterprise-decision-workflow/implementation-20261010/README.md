@@ -1,5 +1,7 @@
 # 의사결정 구현 실행 기록
 
+**2026-10-11 병렬 통합:** 정정 영향 조회·부분 청구 대사·고정 평가 그래프 API와 서비스 기준안의 자동 원장→TCA→안건 평가를 연결했습니다. 통합 110개 시험과 정적·아티팩트 검사가 통과했습니다. 청구 수량 범위 저장·전체 입력 manifest·공개 추정 연결·다른 대안 자동 계산·정량 품질/추정 범위·화면·전체 검증은 남아 있습니다. [통합 증거](parallel-20261011/result.json). 현재 상태는 verified_local 7개, implemented_local 1개, in_progress 10개, planned 30개이며 아래 기록은 각 구현 시점의 이력입니다.
+
 2026-10-10 사용자가 [48개 작업 계획](../../../plans/PLAN_enterprise-decision-workflow-implementation.md)에 따른 구현을 지시했습니다. 통합 worktree와 `codex/windows-enterprise-integration`에서 진행합니다. 목표는 전체 계획의 구현·검증이며 아래 국소 완료를 전체 완료로 해석하지 않습니다.
 
 ## DWI-01 기준선

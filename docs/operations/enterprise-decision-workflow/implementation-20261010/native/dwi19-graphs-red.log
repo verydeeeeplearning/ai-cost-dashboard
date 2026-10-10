@@ -1,0 +1,30 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "--run" "test/integration/http/enterprise/decision-workflow-evaluation.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts [ test/integration/http/enterprise/decision-workflow-evaluation.test.ts ]
+Error: Cannot find package '@/infrastructure/http/routes/enterprise-decision-comparison-graphs-api' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/decision-workflow-evaluation.test.ts
+ ❯ test/integration/http/enterprise/decision-workflow-evaluation.test.ts:4:1
+      2| import { afterEach, beforeEach, describe, expect, it, vi } from 'vites…
+      3| import { createEnterpriseDecisionRoutes } from '@/infrastructure/http/…
+      4| import { createDecisionComparisonGraphRoutes } from '@/infrastructure/…
+       | ^
+      5| import type { DecisionComparisonGraphsDto } from '@/application/enterp…
+      6| import { createEnterpriseServiceRoutes } from '@/infrastructure/http/r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  01:18:37
+   Duration  1.58s (worker 97%, environment 3%)
+
+ ELIFECYCLE  Test failed. See above for more details.

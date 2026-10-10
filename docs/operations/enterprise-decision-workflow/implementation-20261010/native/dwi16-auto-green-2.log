@@ -1,0 +1,59 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "--run" "test/integration/http/enterprise/automatic-decision-workflow.test.ts" "test/integration/http/enterprise/decision-workflow-evaluation.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts (7 tests | 2 failed) 27067ms
+   ❯ 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP (7)
+     × 자동·수동 고정은 같은 키와 automatic 접두어 키에서도 별도 평가 사건을 저장한다 2482ms
+     × 안건 head 변경과 보관은 새 명령을 막고 과거 명령 재전송은 원래 평가를 유지한다 5530ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > 자동·수동 고정은 같은 키와 automatic 접두어 키에서도 별도 평가 사건을 저장한다
+AssertionError: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ test/integration/http/enterprise/automatic-decision-workflow.test.ts:352:28
+    350|         params(),
+    351|       )
+    352|       expect(saved.status).toBe(201)
+       |                            ^
+    353|       expect((saved.body as StoredDecisionWorkflowEvaluation).id).not.…
+    354|       expect((saved.body as StoredDecisionWorkflowEvaluation).document…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/automatic-decision-workflow.test.ts > 서비스 자동 원장부터 기준안 고정 평가까지 실제 SQL·HTTP > 안건 head 변경과 보관은 새 명령을 막고 과거 명령 재전송은 원래 평가를 유지한다
+AssertionError: expected 409 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 409
+
+ ❯ test/integration/http/enterprise/automatic-decision-workflow.test.ts:442:106
+    440|     await f.database.client.query("update enterprise_decision_cases se…
+    441|     const current = revised.body as DecisionCaseViewDto
+    442|     expect((await run(randomUUID(), { ...body(), expectedCaseRevisionI…
+       |                                                                                                          ^
+    443|     expect((await run(key)).body).toEqual(saved.body)
+    444|     expect((await f.database.client.query('select id from enterprise_d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 20 passed (22)
+   Start at  01:34:29
+   Duration  62.69s (tests 84%, transform 12%, import 4%)
+
+ ELIFECYCLE  Test failed. See above for more details.

@@ -1,0 +1,49 @@
+{
+  "taskId": "DWI-16-auto-baseline",
+  "status": "in_progress",
+  "baseSha": "db53e364930ee23061552a8f28b81b4e81ad13de",
+  "fixture": "synthetic decision facts and feed mapping in isolated PGlite; mock CreateDefaultScenario only in tests; production wiring uses Main catalog",
+  "engine": "decision-workflow/1 and tca-1.0.0; pinned engine artifacts unchanged",
+  "red": "../native/dwi16-auto-red-result.json",
+  "green": "../native/dwi16-auto-green-5-result.json",
+  "tests": {
+    "file": "test/integration/http/enterprise/automatic-decision-workflow.test.ts",
+    "passed": 7,
+    "failed": 0,
+    "expected": [
+      "baseline knownPartial 60 KRW, other alternative unknown without baseline copy",
+      "correction new command 72 KRW; original command replay preserves 60 KRW",
+      "current membership withdrawal blocks replay amounts",
+      "post-TCA decision audit failure rolls back ledger, TCA, workflow evaluation",
+      "baseline duplicate, forged fixed ref, customer mode and missing default scenario fail before business storage",
+      "uppercase UUID normalization",
+      "head change and archive block new commands but preserve original replay",
+      "same key HTTP 409 and colon key HTTP 400 preserve existing policy; direct automatic/manual fixed IDs differ"
+    ],
+    "actual": "all assertions passed"
+  },
+  "regression": "../native/dwi16-auto-green-2-result.json: existing decision-workflow-evaluation 15/15 passed; initial automatic test expectation failures preserved separately",
+  "checks": {
+    "typecheck": "../native/dwi-parallel-connect-type-final-2-result.json",
+    "lint": "../native/dwi-parallel-connect-lint-final-result.json",
+    "format": "../native/dwi-parallel-connect-format-final-result.json",
+    "architecture": "../native/dwi-parallel-connect-arch-final-result.json"
+  },
+  "sourceHashes": {
+    "src/application/tca/evaluations.ts": "8b137ff3dde232ff93222f0de5cf98e86f32045f72115d5e73f3a8721afad6d2",
+    "src/application/enterprise/use-cases/decisions.ts": "ef3e2f5c7cb3e3312ed9e5ccf17e3e1e9f87fff1abebac6dd04fed29132c0f60",
+    "src/application/enterprise/use-cases/automatic-decision-workflow.ts": "eb74190770670ac7a54cf2c70826a825f3bda2149f928d419cea63bdf277e9c8",
+    "src/infrastructure/http/routes/enterprise-automatic-decision-workflow-api.ts": "e1f3b85c7ffcf15220a47122a912384398d0a036bc516f863d847488286292e0",
+    "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow/automatic/route.ts": "47ae8674092aa964f866884e25e53a63ab676bbece2d599f2b9e3403ca483fbf",
+    "test/integration/http/enterprise/automatic-decision-workflow.test.ts": "f6dd15d8bfd5bc27c1b3fdd1feb85314e377a901fc96d79dd7628c4a91574ce1"
+  },
+  "remaining": [
+    "root unified final regression",
+    "real PostgreSQL simultaneous transaction races",
+    "Main catalog HTTP runtime and actual Next browser",
+    "other alternatives automatic source assembly",
+    "quantitative quality and fixed scenario range",
+    "full economic oracle and full quality gate",
+    "production rollout"
+  ]
+}

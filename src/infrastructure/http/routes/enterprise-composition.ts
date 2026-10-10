@@ -78,6 +78,11 @@ import { EnterpriseRevenueParser } from '@/infrastructure/enterprise/revenue-par
 import { recordEnterpriseObservationAudit } from '@/infrastructure/enterprise/observation-audit-recorder'
 import type { EnterpriseObservationUnitOfWork } from '@/application/enterprise/ports/observation-unit-of-work'
 import { createEnterpriseTcaRoutes } from './enterprise-tca-api'
+import { CreateDefaultScenario } from '@/application/use-cases/create-default-scenario'
+import { createDecisionFactImpactRoutes } from './enterprise-decision-fact-impacts-api'
+import { createDecisionCostReconciliationRoutes } from './enterprise-decision-cost-reconciliation-api'
+import { createDecisionComparisonGraphRoutes } from './enterprise-decision-comparison-graphs-api'
+import { createAutomaticDecisionWorkflowRoutes } from './enterprise-automatic-decision-workflow-api'
 import { createEnterpriseTcaLedgerRoutes } from './enterprise-tca-ledgers-api'
 import { createEnterpriseSupportChargeRoutes } from './enterprise-support-charges-api'
 import { createEvidenceRetentionRoutes } from './enterprise-evidence-retention-api'
@@ -142,6 +147,9 @@ export function enterpriseDependencies() {
       ? new DrizzleEnterpriseCurrentAccessReader(database.db)
       : { requireReadAccess: unavailable },
     publicObservations: new FixedEnterprisePublicObservationReader(),
+    ...(container.catalog
+      ? { createDefaultScenario: new CreateDefaultScenario(container.catalog) }
+      : {}),
     capabilities: getEnterpriseCapabilities(),
     ...(database.ok
       ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }
@@ -363,6 +371,47 @@ export function enterpriseServiceRoute(
 }
 
 let decisionRoutes: ReturnType<typeof createEnterpriseDecisionRoutes> | null = null
+let factImpactRoutes: ReturnType<typeof createDecisionFactImpactRoutes> | null = null
+let costReconciliationRoutes: ReturnType<typeof createDecisionCostReconciliationRoutes> | null =
+  null
+export function decisionCostReconciliationRoute(
+  id: keyof ReturnType<typeof createDecisionCostReconciliationRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    costReconciliationRoutes ??= createDecisionCostReconciliationRoutes(enterpriseDependencies())
+    return costReconciliationRoutes[id](request, context)
+  }
+}
+
+export function decisionFactImpactRoute(
+  id: keyof ReturnType<typeof createDecisionFactImpactRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    factImpactRoutes ??= createDecisionFactImpactRoutes(enterpriseDependencies())
+    return factImpactRoutes[id](request, context)
+  }
+}
+
+let comparisonGraphRoutes: ReturnType<typeof createDecisionComparisonGraphRoutes> | null = null
+let automaticWorkflowRoutes: ReturnType<typeof createAutomaticDecisionWorkflowRoutes> | null = null
+export function enterpriseAutomaticDecisionWorkflowRoute(
+  id: keyof ReturnType<typeof createAutomaticDecisionWorkflowRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    automaticWorkflowRoutes ??= createAutomaticDecisionWorkflowRoutes(enterpriseDependencies())
+    return automaticWorkflowRoutes[id](request, context)
+  }
+}
+
+export function enterpriseDecisionComparisonGraphRoute(
+  id: keyof ReturnType<typeof createDecisionComparisonGraphRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    comparisonGraphRoutes ??= createDecisionComparisonGraphRoutes(enterpriseDependencies())
+    return comparisonGraphRoutes[id](request, context)
+  }
+}
+
 export function enterpriseDecisionRoute(
   id: keyof ReturnType<typeof createEnterpriseDecisionRoutes>,
 ): NextRouteHandler {
