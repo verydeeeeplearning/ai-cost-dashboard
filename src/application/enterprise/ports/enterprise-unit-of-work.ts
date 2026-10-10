@@ -34,9 +34,14 @@ import type {
   DecisionFeedMappingReader,
   DecisionFeedMappingRepository,
 } from './decision-feed-mapping-repository'
+import type {
+  DecisionFeedSyncRunReader,
+  DecisionFeedSyncRunRepository,
+} from './decision-feed-sync-runs'
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly feedSyncRuns?: DecisionFeedSyncRunReader
   readonly feedMappings?: DecisionFeedMappingReader
   readonly facts?: DecisionFactReader
   readonly workflow?: DecisionWorkflowReader
@@ -117,6 +122,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly feedSyncRuns?: DecisionFeedSyncRunRepository
   readonly feedMappings?: DecisionFeedMappingRepository
   readonly facts?: DecisionFactRepository
   readonly workflow?: DecisionWorkflowRepository

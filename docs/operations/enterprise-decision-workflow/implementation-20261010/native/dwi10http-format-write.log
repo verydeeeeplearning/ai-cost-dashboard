@@ -1,0 +1,21 @@
+src/app/api/organizations/[organizationId]/enterprise/fact-feeds/route.ts 57ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/[runId]/resume/route.ts 3ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/[runId]/route.ts 5ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/route.ts 3ms (unchanged)
+src/application/enterprise/ports/decision-feed-sync-runs.ts 17ms
+src/application/enterprise/ports/enterprise-unit-of-work.ts 23ms
+src/application/enterprise/use-cases/decision-feed-sync-runs.ts 95ms
+src/domain/enterprise/decision-feed-sync-run.ts 5ms (unchanged)
+src/domain/platform/audit/audit-action.ts 112ms
+src/infrastructure/db/enterprise-unit-of-work.ts 33ms
+src/infrastructure/db/repositories/decision-fact-repository.ts 66ms
+src/infrastructure/db/repositories/decision-feed-sync-run-repository.ts 12ms
+src/infrastructure/db/schema/enterprise-feed-sync-runs.ts 12ms
+src/infrastructure/db/schema/index.ts 10ms (unchanged)
+src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts 10ms
+src/infrastructure/http/routes/enterprise-composition.ts 62ms
+src/infrastructure/http/routes/enterprise-decision-feed-sync-api.ts 14ms
+src/presentation/copy.ts 173ms (unchanged)
+test/integration/http/enterprise/decision-feed-sync-api.test.ts 43ms
+test/unit/domain/platform/audit/audit-action.test.ts 28ms
+test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts 6ms

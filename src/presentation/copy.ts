@@ -30,6 +30,8 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 
 export const AUDIT_ACTION_LABELS = {
   'enterprise.feed_mapping_revised': '원천 업무 배부 매핑 개정',
+  'enterprise.feed_sync_requested': '합성 원천 갱신 요청',
+  'enterprise.feed_sync_transitioned': '합성 원천 갱신 처리',
   'enterprise.fact_batch_recorded': '원천 자료 수집 결과 기록',
   'provider.offering.created': '공급상품 등록',
   'provider.offering.revised': '공급상품 개정',

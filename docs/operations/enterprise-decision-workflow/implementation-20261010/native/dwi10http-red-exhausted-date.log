@@ -1,0 +1,90 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts (11 tests | 1 failed) 8816ms
+   ❯ 합성 자동 갱신 실행 HTTP와 저장된 재개 (11)
+     × 세 번 중단된 실행은 만료 후 실패로 종료해 다음 갱신을 막지 않는다 58ms
+ ❯ |node| test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts (2 tests | 2 failed) 22ms
+   ❯ PostgreSQL Date 값의 수집 시각 정밀도 (2)
+     × 실행 요청의 through·생성·완료 시각에서 밀리초를 보존한다 19ms
+     × 수집 receipt의 관측·확인·요청 경계에서 밀리초를 보존한다 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 세 번 중단된 실행은 만료 후 실패로 종료해 다음 갱신을 막지 않는다
+AssertionError: expected 202 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 202
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:186:28
+    184|     }
+    185|     const resumed = await callRoute(h.routes.syncResume, f.request(bas…
+    186|     expect(resumed.status).toBe(200)
+       |                            ^
+    187|     expect(resumed.body).toMatchObject({ state: 'failed', attempt: 3, …
+    188|     expect((await create(h.routes, randomUUID(), '2026-12-12T00:00:00.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts > PostgreSQL Date 값의 수집 시각 정밀도 > 실행 요청의 through·생성·완료 시각에서 밀리초를 보존한다
+AssertionError: expected { …(21) } to match object { …(3) }
+(18 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "createdAt": "2026-10-10T00:00:00.123Z",
+-   "finishedAt": "2026-10-10T00:00:00.123Z",
+-   "through": "2026-10-10T00:00:00.123Z",
++   "createdAt": "2026-10-10T00:00:00.000Z",
++   "finishedAt": "2026-10-10T00:00:00.000Z",
++   "through": "2026-10-10T00:00:00.000Z",
+  }
+
+ ❯ test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts:18:79
+     16|       state: 'completed', attempt: 1, lease_generation: 1, lease_owner…
+     17|       finished_at: date, outcome: 'checked', receipt_ids: [], error_co…
+     18|     expect(await new DrizzleDecisionFeedSyncRunRepository(db).get(scop…
+       |                                                                               ^
+     19|   })
+     20|   it('수집 receipt의 관측·확인·요청 경계에서 밀리초를 보존한다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts > PostgreSQL Date 값의 수집 시각 정밀도 > 수집 receipt의 관측·확인·요청 경계에서 밀리초를 보존한다
+AssertionError: expected { …(19) } to match object { …(3) }
+(16 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "receivedAt": "2026-10-10T00:00:00.123Z",
+-   "requestedThrough": "2026-10-10T00:00:00.123Z",
+-   "watermark": "2026-10-10T00:00:00.123Z",
++   "receivedAt": "2026-10-10T00:00:00.000Z",
++   "requestedThrough": "2026-10-10T00:00:00.000Z",
++   "watermark": "2026-10-10T00:00:00.000Z",
+  }
+
+ ❯ test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts:25:92
+     23|       rejected_count: 0, input_cursor: null, next_cursor: null, waterm…
+     24|       received_at: date, rejection_code: null, retry_after: null, requ…
+     25|     expect(await new DrizzleDecisionFactRepository(db).getReceipt(scop…
+       |                                                                                            ^
+     26|   })
+     27| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 10 passed (13)
+   Start at  19:06:19
+   Duration  19.26s (tests 47%, transform 38%, import 14%)
+

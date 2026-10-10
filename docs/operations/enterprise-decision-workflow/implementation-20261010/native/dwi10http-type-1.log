@@ -1,0 +1,19 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/domain/platform/audit/audit-action.ts(749,12): error TS1360: Type '{ readonly 'enterprise.feed_mapping_revised': { readonly dataMode: (value: unknown) => value is "demo" | "customer"; readonly revisionId: (value: unknown) => boolean; readonly generation: (value: unknown) => boolean; }; ... 64 more ...; readonly 'enterprise.contract_consumption_revised': { ...; }; }' does not satisfy the expected type 'Readonly<Record<"enterprise.feed_sync_requested" | "enterprise.feed_sync_transitioned" | "enterprise.feed_mapping_revised" | "enterprise.fact_batch_recorded" | "provider.offering.created" | ... 62 more ... | "enterprise.contract_consumption_revised", Readonly<...>>>'.
+  Type '{ readonly 'enterprise.feed_mapping_revised': { readonly dataMode: (value: unknown) => value is "demo" | "customer"; readonly revisionId: (value: unknown) => boolean; readonly generation: (value: unknown) => boolean; }; ... 64 more ...; readonly 'enterprise.contract_consumption_revised': { ...; }; }' is missing the following properties from type 'Readonly<Record<"enterprise.feed_sync_requested" | "enterprise.feed_sync_transitioned" | "enterprise.feed_mapping_revised" | "enterprise.fact_batch_recorded" | "provider.offering.created" | ... 62 more ... | "enterprise.contract_consumption_revised", Readonly<...>>>': "enterprise.feed_sync_requested", "enterprise.feed_sync_transitioned"
+test/integration/http/enterprise/decision-feed-sync-api.test.ts(26,65): error TS2345: Argument of type '{ unitOfWork: DrizzleEnterpriseUnitOfWork; clock: { now: () => string; }; requestNow: () => Date; runner: SyntheticDecisionFeedSyncRunner; ... 12 more ...; json: JsonResultExporter; }' is not assignable to parameter of type 'DecisionFeedSyncApiDependencies'.
+  The types of 'idempotency.unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (tx: BillingTransactionalPorts) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (tx: EnterpriseTransactionalPorts) => Promise<T>) => Promise<T>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'tx' and 'tx' are incompatible.
+          Type 'BillingTransactionalPorts' is missing the following properties from type 'EnterpriseTransactionalPorts': tcaEvaluations, costLedgers, fixedReferences, measurements, and 13 more.
+test/integration/http/enterprise/decision-feed-sync-api.test.ts(123,51): error TS2345: Argument of type '{ writerEnabled: false; unitOfWork: DrizzleEnterpriseUnitOfWork; clock: { now: () => string; }; requestNow: () => Date; runner: SyntheticDecisionFeedSyncRunner; ... 11 more ...; json: JsonResultExporter; }' is not assignable to parameter of type 'DecisionFeedSyncApiDependencies'.
+  The types of 'idempotency.unitOfWork.run' are incompatible between these types.
+    Type '<T>(work: (tx: BillingTransactionalPorts) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (tx: EnterpriseTransactionalPorts) => Promise<T>) => Promise<T>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'tx' and 'tx' are incompatible.
+          Type 'BillingTransactionalPorts' is missing the following properties from type 'EnterpriseTransactionalPorts': tcaEvaluations, costLedgers, fixedReferences, measurements, and 13 more.
+ ELIFECYCLE  Command failed with exit code 2.

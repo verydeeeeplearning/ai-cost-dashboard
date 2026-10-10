@@ -1,0 +1,123 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts (6 tests | 6 failed) 39088ms
+   ❯ 합성 자동 갱신 실행 HTTP와 저장된 재개 (6)
+     × 명령을 먼저 저장하고 transaction 밖에서 수집하며 같은 key는 같은 실행을 반환한다 51ms
+     × 재생성한 서버 구성으로 다음 합성 시점부터 이어받고 GET은 수집하지 않는다 3ms
+     × 현재 권한을 재검사해 완료 명령의 replay와 조회도 제한한다 2ms
+     × 실행 도중 중단돼도 저장한 실행을 다시 읽고 재개한다 2ms
+     × 같은 실행의 유효 lease는 중복 처리하지 않고 만료 뒤 새 세대만 완료한다 30011ms
+     × 다른 조직·customer·원천 URL·중복 query·잘못된 origin과 미활성 쓰기를 거부한다 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 명령을 먼저 저장하고 transaction 밖에서 수집하며 같은 key는 같은 실행을 반환한다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:35:26
+     33|     const run = vi.spyOn(h.runner, 'run')
+     34|     const first = await create(h.routes, key)
+     35|     expect(first.status).toBe(201)
+       |                          ^
+     36|     const job = first.body as { id: string; state: string; outcome: st…
+     37|     expect(job).toMatchObject({ state: 'completed', outcome: 'checked'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 재생성한 서버 구성으로 다음 합성 시점부터 이어받고 GET은 수집하지 않는다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:52:26
+     50|     const h = fixture()
+     51|     const first = await create(h.routes, randomUUID(), '2026-10-27T00:…
+     52|     expect(first.status).toBe(201)
+       |                          ^
+     53|     const restarted = fixture(), run = vi.spyOn(restarted.runner, 'run…
+     54|     const state = await callRoute(restarted.routes.feedsRead, f.reques…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 현재 권한을 재검사해 완료 명령의 replay와 조회도 제한한다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:65:26
+     63|     const h = fixture(), key = randomUUID()
+     64|     const first = await create(h.routes, key, '2026-10-28T00:00:00.000…
+     65|     expect(first.status).toBe(201)
+       |                          ^
+     66|     const job = first.body as { id: string }
+     67|     await f.database.client.query("update memberships set roles=array[…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 실행 도중 중단돼도 저장한 실행을 다시 읽고 재개한다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:79:26
+     77|     const fail = vi.spyOn(h.runner, 'run').mockRejectedValueOnce(new E…
+     78|     const first = await create(h.routes, key, '2026-10-29T00:00:00.000…
+     79|     expect(first.status).toBe(201)
+       |                          ^
+     80|     expect(first.body).toMatchObject({ state: 'failed', errorCode: 'FE…
+     81|     expect(JSON.stringify(first.body)).not.toContain('private-secret')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 같은 실행의 유효 lease는 중복 처리하지 않고 만료 뒤 새 세대만 완료한다
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:90:3
+     88|   })
+     89|
+     90|   it('같은 실행의 유효 lease는 중복 처리하지 않고 만료 뒤 새 세대만 완료한다', async () => {
+       |   ^
+     91|     const h = fixture(), key = randomUUID()
+     92|     let release!: () => void
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 다른 조직·customer·원천 URL·중복 query·잘못된 origin과 미활성 쓰기를 거부한다
+AssertionError: expected 422 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 422
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:124:45
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 2 passed (8)
+   Start at  18:57:14
+   Duration  51.96s (tests 77%, transform 13%, import 10%)
+

@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts (12 tests | 1 failed) 9248ms
+   ❯ 합성 자동 갱신 실행 HTTP와 저장된 재개 (12)
+     × 상태 조회 중 합성 시점이 전진하면 새 실행 경계로 한 번 재조회한다 207ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 상태 조회 중 합성 시점이 전진하면 새 실행 경계로 한 번 재조회한다
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:198:29
+    196|     })
+    197|     const response = await callRoute(h.routes.feedsRead, f.request(bas…
+    198|     expect(response.status).toBe(200)
+       |                             ^
+    199|     expect(response.body).toMatchObject({ latestRun: { through: '2026-…
+    200|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 13 passed (14)
+   Start at  19:09:08
+   Duration  18.68s (tests 51%, transform 34%, import 15%)
+

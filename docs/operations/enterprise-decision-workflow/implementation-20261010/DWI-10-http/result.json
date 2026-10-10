@@ -1,0 +1,567 @@
+{
+  "taskId": "DWI-10",
+  "status": "in_progress",
+  "baseCommit": "e32781bb893050a55b4a15422a5ef0aea5b3bedd",
+  "previousGoalTurn": {
+    "classification": "progress",
+    "evidence": "DWI-10/result.json",
+    "reason": "갱신 서비스·자료군별 상태·0059와 53개 회귀를 구현하고 e32781bb에 커밋했습니다."
+  },
+  "scope": "합성 실행기 서버 구성, 실행 요청·lease·재개 SQL, Route Handler 및 Next wrapper 4개. 주기 호출·평가·화면은 남음",
+  "finalRuns": [
+    "dwi10http-tests-final",
+    "dwi10http-type-2",
+    "dwi10http-lint",
+    "dwi10http-format-check",
+    "dwi10http-arch",
+    "dwi10http-db"
+  ],
+  "uniqueTestsPassed": 69,
+  "newHttpSqlTests": 12,
+  "newAdapterDateTests": 2,
+  "testFiles": [
+    "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+    "test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts",
+    "test/unit/domain/platform/audit/audit-action.test.ts",
+    "test/integration/db/enterprise/decision-feed-schedule.test.ts",
+    "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+    "test/integration/db/enterprise/decision-feed-mapping.test.ts",
+    "test/integration/db/enterprise/decision-fact-lineage.test.ts"
+  ],
+  "files": [
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/route.ts",
+      "sha256": "3a52c7440630f0e7d6d4daf6b76e46804e1940cafb8cfd267929bcc4f98ca9ca"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/[runId]/resume/route.ts",
+      "sha256": "9d6cf38901203eb2660e52bb875eecfa727f324a9499a3bac52732b9597219f2"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/[runId]/route.ts",
+      "sha256": "3eac3900baca58ede5df22a38b807a74ed3121828f0bd75e814b074bc749042b"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/route.ts",
+      "sha256": "c98f6076edf952b9976d3082b4635c1650c9ab8f2eb8382e2326499bd0158774"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-feed-sync-runs.ts",
+      "sha256": "3a51ed112d502deb70f1e768e09c6ee413c6c13c9cc19d8ded0fcc3d67d0e00c"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "sha256": "01a48f2448b491e47a2dd521026dd286b049db43b10d441c5136fc60d0dbc811"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decision-feed-sync-runs.ts",
+      "sha256": "149f61a2f1609e2c0734dcd8b4542c562bcb3eb3249dec046980fb3cef953f83"
+    },
+    {
+      "path": "src/domain/enterprise/decision-feed-sync-run.ts",
+      "sha256": "53418bef10ea973c3553e07be60bcac31a1c5a56f13a7f24130c25d0a90b22f7"
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "sha256": "81fea4847bbe6e13c9a0d3e6db2f812a26892f0c96ba11a1f88b58571ecb5f0b"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "sha256": "d470c9eb9fcf6fff2dea5b389fe1e0625f7dc9dea09c822b0917b7f1b7735e58"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-fact-repository.ts",
+      "sha256": "39a4ba432346e2a7b93df11c2b6034f28f44ae6b8ce7d1b7979f4156f21d85f3"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-feed-sync-run-repository.ts",
+      "sha256": "28f6e5cf2ae369de52c2085039343bfc1f20954cc3b5f9f0d5b7ab44c9bf7e8c"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-feed-sync-runs.ts",
+      "sha256": "ffe11a14e858f0cfa56aa62a3ecc9adb6a34a5ec73cee3d942bad57a7763bbdd"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "sha256": "32b2b6adeeb5c90e4e64e19548884fe46aa9e27daf57f5888b9eac17999726a7"
+    },
+    {
+      "path": "src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts",
+      "sha256": "650d507571e695a73ad90e8136f4d857d821b14d9bc37e07cd30280da5defb1c"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "sha256": "14095daf59cdf052b8925a1eee8f86fe6ec9be53b4187b8f39f9b024efbd79da"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-feed-sync-api.ts",
+      "sha256": "e65ba9a7877d458745b5889201ab5b7fd4c0db6ccdfeb9376b98b11b239becb1"
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "sha256": "6f031c9fd8adef0e68943f8602ba0be20091476b815c108b77f8d691580ede73"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+      "sha256": "e7bed74110532a2c3debc8f86a3dbdc9f76abda2dcb684b4eab9ec75ea1ef6b5"
+    },
+    {
+      "path": "test/unit/domain/platform/audit/audit-action.test.ts",
+      "sha256": "b7e5afbbeaa12461c16efb6faaea0d756e21c1015ed16b1fd4a1902724295c97"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts",
+      "sha256": "e77c1615434e543b2a526165104fe453f64fb44f5cf77856193956f6dee4cc8c"
+    },
+    {
+      "path": "drizzle/0060_decision_feed_sync_runs.sql",
+      "sha256": "7131f7f2ea2d913fbf1adec07cbdc5d520d8a37c6d112cc0cbd5aafad511ac0d"
+    },
+    {
+      "path": "drizzle/meta/0060_snapshot.json",
+      "sha256": "b9bade82a7ce4c2c45eba19aa036ec7f423c3496a2a26a2e78af99693d658ba0"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "a2a22259ee0cba2d0a528cb9834369a20d2634ac20ed136d2c5b401cd2abf187"
+    }
+  ],
+  "runs": [
+    {
+      "name": "dwi10http-arch",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:14:28Z",
+      "utcEnd": "2026-10-10T10:14:56Z",
+      "seconds": 27.53315305709839,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-arch-result.json",
+      "resultSha256": "da41023ecd86b330de1f3bd06c55acf32fbfa437bee92caa8215044f47cb32d7",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-arch.log",
+      "logSha256": "74088ddc1ceec00ede34990660439c82b2f9ff1c51913d96c6f6dbe28267700d",
+      "maxObservedBytes": 7623302042
+    },
+    {
+      "name": "dwi10http-db",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "db:check"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:14:28Z",
+      "utcEnd": "2026-10-10T10:14:38Z",
+      "seconds": 9.219034433364868,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-db-result.json",
+      "resultSha256": "c0204e4681d344805ca8f3e85ef6b6b2d48eac77fbfc04ce682581c44b326c55",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-db.log",
+      "logSha256": "f022cc92bfa53cf348d56c2d0d6a059c5a02a2e79f8071f5a74e9639a6009ea0",
+      "maxObservedBytes": 7659127301
+    },
+    {
+      "name": "dwi10http-format-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/[runId]/resume/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/[runId]/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/route.ts",
+        "src/application/enterprise/ports/decision-feed-sync-runs.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/decision-feed-sync-runs.ts",
+        "src/domain/enterprise/decision-feed-sync-run.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/db/repositories/decision-feed-sync-run-repository.ts",
+        "src/infrastructure/db/schema/enterprise-feed-sync-runs.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-decision-feed-sync-api.ts",
+        "src/presentation/copy.ts",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:14:29Z",
+      "utcEnd": "2026-10-10T10:14:30Z",
+      "seconds": 1.6870887279510498,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-format-check-result.json",
+      "resultSha256": "07515bebacd45719e56a445abf99c37ecd8f846ae77acc7b6eaf4e05937239cc",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-format-check.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "maxObservedBytes": 7623252136
+    },
+    {
+      "name": "dwi10http-format-write",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/[runId]/resume/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/[runId]/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/route.ts",
+        "src/application/enterprise/ports/decision-feed-sync-runs.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/decision-feed-sync-runs.ts",
+        "src/domain/enterprise/decision-feed-sync-run.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/db/repositories/decision-feed-sync-run-repository.ts",
+        "src/infrastructure/db/schema/enterprise-feed-sync-runs.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-decision-feed-sync-api.ts",
+        "src/presentation/copy.ts",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:10:26Z",
+      "utcEnd": "2026-10-10T10:10:28Z",
+      "seconds": 1.7960357666015625,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-format-write-result.json",
+      "resultSha256": "7123451cdfb4020cd6c6867e0fb4fc253abb5f335d5f00663fd04dbc6277a734",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-format-write.log",
+      "logSha256": "722b9cf38f91ac940d8f86a4928a7074b0b55e9644c8b14f521986119b21ce13",
+      "maxObservedBytes": 7623178909
+    },
+    {
+      "name": "dwi10http-generate",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "db:generate",
+        "--name",
+        "decision_feed_sync_runs"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T09:55:11Z",
+      "utcEnd": "2026-10-10T09:55:18Z",
+      "seconds": 7.577369213104248,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-generate-result.json",
+      "resultSha256": "3ba9936e784a4e144f118ace9d5113da3a131f2e0907194e8766bb84fa226578",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-generate.log",
+      "logSha256": "328bd802d6cd76ae28a4b6a6f14a7f07288823185cb57a862832e15c7fc551f4",
+      "maxObservedBytes": 7623009042
+    },
+    {
+      "name": "dwi10http-green-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T09:57:06Z",
+      "utcEnd": "2026-10-10T09:58:06Z",
+      "seconds": 60.771669149398804,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-green-1-result.json",
+      "resultSha256": "8fdc3b3af5782f7485e2788b5d293ddfa55e10ba61cae35f18a4445bff475960",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-green-1.log",
+      "logSha256": "b0924b0fac989b9744ae7afaf2cec7ee19c9643703ec987a39ced333be3372ee",
+      "maxObservedBytes": 7623042196
+    },
+    {
+      "name": "dwi10http-green-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T09:59:10Z",
+      "utcEnd": "2026-10-10T09:59:59Z",
+      "seconds": 48.83099317550659,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-green-2-result.json",
+      "resultSha256": "8453eb470f6f880c1b9f688bb91257d49a1efd764e0a6659e18cfee5f631fd45",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-green-2.log",
+      "logSha256": "18f1e5c217859f71cc5ad68a20f256d0ece9dd8a4b36a2aab3e9b816a108eb12",
+      "maxObservedBytes": 7623078711
+    },
+    {
+      "name": "dwi10http-green-3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:01:17Z",
+      "utcEnd": "2026-10-10T10:01:40Z",
+      "seconds": 22.709109783172607,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-green-3-result.json",
+      "resultSha256": "8d3fd79628dce05eec799dbeff17daf176644fdac141030b7178d603423d1bc8",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-green-3.log",
+      "logSha256": "76e96f1c3f17d1bd069a4aee32a20b93ca5128afc8760ed84209040447c6c85f",
+      "maxObservedBytes": 7623100711
+    },
+    {
+      "name": "dwi10http-lint",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/[runId]/resume/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/[runId]/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/route.ts",
+        "src/application/enterprise/ports/decision-feed-sync-runs.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/decision-feed-sync-runs.ts",
+        "src/domain/enterprise/decision-feed-sync-run.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/db/repositories/decision-feed-sync-run-repository.ts",
+        "src/infrastructure/db/schema/enterprise-feed-sync-runs.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-decision-feed-sync-api.ts",
+        "src/presentation/copy.ts",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:12:36Z",
+      "utcEnd": "2026-10-10T10:13:45Z",
+      "seconds": 68.29853391647339,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-lint-result.json",
+      "resultSha256": "ff7bbb15c3cde953fd6520bab2fb2494a015fb298983f17ca5c295481dc2efa1",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxObservedBytes": 7623229143
+    },
+    {
+      "name": "dwi10http-red-boundaries",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:03:34Z",
+      "utcEnd": "2026-10-10T10:03:58Z",
+      "seconds": 24.41574740409851,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-red-boundaries-result.json",
+      "resultSha256": "1c55649e3686e80b81b9392cc5049340ccf2ece0b1d8ea5a5a3259248d0b2dd6",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-red-boundaries.log",
+      "logSha256": "18f9843b87168d47de517ef809b58a07f855ac8d8b3d1c10eaf13f9c58895d05",
+      "maxObservedBytes": 7623120222
+    },
+    {
+      "name": "dwi10http-red-exhausted-date",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:06:14Z",
+      "utcEnd": "2026-10-10T10:06:43Z",
+      "seconds": 28.630252361297607,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-red-exhausted-date-result.json",
+      "resultSha256": "f1c477dde9ad225bf21c0146154d538c24f9a8600f9e2cf947e5bf62b6fed60b",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-red-exhausted-date.log",
+      "logSha256": "41e8646c7b4a9e165f94b8426d0acc89008c5cae022148a3897f4d625e7abfc2",
+      "maxObservedBytes": 7623148210
+    },
+    {
+      "name": "dwi10http-red-query-race",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:09:03Z",
+      "utcEnd": "2026-10-10T10:09:29Z",
+      "seconds": 25.944175004959106,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-red-query-race-result.json",
+      "resultSha256": "59a0406cc44f05e03a61faa549136c98c346f598b6230902a02a1e3751393916",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-red-query-race.log",
+      "logSha256": "d1bc16e329cb074536026ea81e7baf63df753f143d6b77e6a3cc1d35dad0519d",
+      "maxObservedBytes": 7623166408
+    },
+    {
+      "name": "dwi10http-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T09:49:36Z",
+      "utcEnd": "2026-10-10T09:49:43Z",
+      "seconds": 7.199791431427002,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-red-result.json",
+      "resultSha256": "5f70efc514060a33a63e85d8dfd3def9112909ffdeab6d273ffe39a33a826a13",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-red.log",
+      "logSha256": "a7088281bfe7e37077333689e706ed9bcd2215e136c77b1399b8dcc20935d400",
+      "maxObservedBytes": 7622988094
+    },
+    {
+      "name": "dwi10http-tests-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/integration/db/enterprise/decision-feed-schedule.test.ts",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/integration/db/enterprise/decision-feed-mapping.test.ts",
+        "test/integration/db/enterprise/decision-fact-lineage.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:12:36Z",
+      "utcEnd": "2026-10-10T10:14:07Z",
+      "seconds": 90.92978715896606,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-tests-final-result.json",
+      "resultSha256": "2773c189acb7f6da221d09146740f7a464c53aea19d492d7476e4207e39170cf",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-tests-final.log",
+      "logSha256": "4e49e79a6a2567231ab5cc3db167b752b3a8107f8e26d4407cc443af2231f38d",
+      "maxObservedBytes": 7623241113
+    },
+    {
+      "name": "dwi10http-type-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 2,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T09:57:06Z",
+      "utcEnd": "2026-10-10T09:58:17Z",
+      "seconds": 71.3117618560791,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-type-1-result.json",
+      "resultSha256": "3dca096a130578f516958c498ffd9d04306425ef565ca044af877e492cfa503b",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-type-1.log",
+      "logSha256": "343627da72b884f14e2822f04d2143131ebdd7441c16da2a84b787a9c074083d",
+      "maxObservedBytes": 7623058160
+    },
+    {
+      "name": "dwi10http-type-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:12:36Z",
+      "utcEnd": "2026-10-10T10:13:13Z",
+      "seconds": 37.079710483551025,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-type-2-result.json",
+      "resultSha256": "80a305c43951c452891cdcede65c57735d9832c0b93cb5441c17c052bd7efd69",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10http-type-2.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7623218665
+    }
+  ],
+  "preservedNormalizedSha256": {
+    "src/domain/enterprise/resource-allocation.ts": "8e399384e484f28d12a07fc2c6a2e93e651b1db443b1a79bfe0ddb20ea9eb8e7",
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/existing-task-map.csv": "70a5d7252605236019218142f1b962e3554fd9fa1cea2a041864ed47ee7be72f",
+    "docs/plans/enterprise-decision-workflow/existing-acceptance-map.csv": "6b39397fb539b710fe5f7cfd8c082184d7983962085de25fb5c87d2fe86039c1"
+  },
+  "migration": {
+    "tag": "0060_decision_feed_sync_runs",
+    "tables": 176,
+    "previousEntriesPreserved": 60,
+    "database": "isolated PGlite",
+    "productionApplied": false
+  },
+  "http": {
+    "scope": "Request/Response Route Handler + SQL integration; no listening Next server/browser",
+    "mode": "demo only",
+    "writerFlag": "ENTERPRISE_SYNTHETIC_FEED_WRITES_ENABLED",
+    "flagDefault": false,
+    "actualEnvironmentChanged": false
+  },
+  "storage": {
+    "capBytes": 8589934592,
+    "minimumFreeBytes": 17179869184,
+    "deletedExistingEvidence": false
+  },
+  "customerConnection": "held",
+  "customerEndpointCalls": 0,
+  "productionRelease": "not_requested",
+  "remainingVerification": [
+    "자동 주기 호출·합성 시연 제어 연결",
+    "DWI-16 고정 평가·DWI-08/24 영향 안건·신호",
+    "DWI-23/26 실제 Next 화면·H09/H10",
+    "DWI-39 CSV/보고 소비",
+    "DWI-44 실제 PostgreSQL 다중 연결 경합",
+    "전체 coverage·build·브라우저·복원"
+  ]
+}

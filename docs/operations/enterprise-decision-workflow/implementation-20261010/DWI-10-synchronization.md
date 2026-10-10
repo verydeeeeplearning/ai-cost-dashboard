@@ -2,6 +2,8 @@
 
 2026-10-10 DWI-10의 합성 갱신 서비스·원천별 상태 조회·수집 확인 시점 저장을 구현했습니다. 상태는 `in_progress`입니다. 실제 실행기 등록, HTTP·D02/D01 화면, 새 평가 연결은 남아 있으며 로컬 서비스·SQL 검증을 전체 작업 완료로 표시하지 않습니다. [결과](DWI-10/result.json)와 [실행 원장](../../../plans/enterprise-decision-workflow/execution-ledger.csv)을 함께 확인합니다.
 
+후속 구현에서 [실행기 클래스·HTTP·저장된 재개](DWI-10-http.md)를 연결했습니다. 아래 내용은 `e32781bb` 시점의 서비스·SQL 범위 기록입니다. 현재 남은 주기 호출·평가·화면 연결과 최신 검증은 후속 문서를 따릅니다.
+
 ## 구현한 경로
 
 `SyncDecisionFactFeeds`는 같은 조직·mode에 등록된 합성 어댑터를 사용합니다. 원천·자료군·정책은 서버 구성에서 전달하며 요청에서 고객 URL이나 자격증명을 받지 않습니다. 기존 `IngestDecisionFacts`를 호출하므로 저장·정정 원문 보존·현재 권한·receipt·audit·checkpoint의 트랜잭션 경계를 유지합니다.

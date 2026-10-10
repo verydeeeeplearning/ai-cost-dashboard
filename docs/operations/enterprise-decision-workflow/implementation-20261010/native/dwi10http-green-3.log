@@ -1,0 +1,41 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts (6 tests | 1 failed) 7697ms
+   ❯ 합성 자동 갱신 실행 HTTP와 저장된 재개 (6)
+     × 명령을 먼저 저장하고 transaction 밖에서 수집하며 같은 key는 같은 실행을 반환한다 1085ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 명령을 먼저 저장하고 transaction 밖에서 수집하며 같은 key는 같은 실행을 반환한다
+AssertionError: expected { Object (code, message, ...) } to match object { Object (error) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+    "code": "IDEMPOTENCY_KEY_REUSED",
+-   },
++   "message": "요청을 처리하지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.",
++   "requestId": "project-http-3",
++   "retryable": false,
+  }
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:45:26
+     43|     const changed = await create(h.routes, key, '2026-10-11T00:00:00.0…
+     44|     expect(changed.status).toBe(409)
+     45|     expect(changed.body).toMatchObject({ error: { code: 'IDEMPOTENCY_K…
+       |                          ^
+     46|     expect((await f.database.client.query<{ n: number }>('select count…
+     47|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  19:01:23
+   Duration  16.45s (tests 47%, transform 38%, import 14%)
+

@@ -1,0 +1,148 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts (10 tests | 2 failed) 9259ms
+   ❯ 합성 자동 갱신 실행 HTTP와 저장된 재개 (10)
+     × 요청·실행 시각의 밀리초를 보존하고 실행 소유 토큰은 응답에서 제외한다 143ms
+     × 실제 시간이 진행해도 GET은 새 수집 없이 자료의 오래됨만 갱신한다 70ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 요청·실행 시각의 밀리초를 보존하고 실행 소유 토큰은 응답에서 제외한다
+AssertionError: expected { …(22) } to not have property "leaseOwner"
+
+- Expected:
+undefined
+
++ Received:
+null
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:143:29
+    141|     expect(result.status).toBe(201)
+    142|     expect(result.body).toMatchObject({ through: target, createdAt: at…
+    143|     expect(result.body).not.toHaveProperty('leaseOwner')
+       |                             ^
+    144|     expect(result.body).not.toHaveProperty('requestHash')
+    145|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 실제 시간이 진행해도 GET은 새 수집 없이 자료의 오래됨만 갱신한다
+AssertionError: expected { scope: { …(2) }, …(3) } to match object { …(2) }
+(26 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "generatedAt": "2026-12-10T00:00:00.000Z",
++   "generatedAt": "2026-10-31T00:00:00.123Z",
+    "sources": [
+      {
++       "acceptedTotal": "129",
++       "availability": "ready",
+        "checkedThrough": "2026-10-31T00:00:00.123Z",
+-       "freshness": "stale",
++       "checkpointGeneration": 6,
++       "collection": "caught_up",
++       "connectionId": "synthetic-commerce-bc5566e4ee741787:integrated",
++       "coverage": [
++         {
++           "freshness": "current",
++           "kind": "billing",
++           "latestEventAt": "2026-09-30T15:00:00.000Z",
++           "latestObservedAt": "2026-10-20T15:00:00.000Z",
++           "recordCount": "24",
++         },
++         {
++           "freshness": "current",
++           "kind": "budget",
++           "latestEventAt": "2026-09-30T15:00:00.000Z",
++           "latestObservedAt": "2026-10-01T15:00:00.000Z",
++           "recordCount": "18",
++         },
++         {
++           "freshness": "current",
++           "kind": "contract",
++           "latestEventAt": "2026-09-30T15:00:00.000Z",
++           "latestObservedAt": "2026-10-01T15:00:00.000Z",
++           "recordCount": "18",
++         },
++         {
++           "freshness": "current",
++           "kind": "execution",
++           "latestEventAt": "2026-10-24T15:00:00.000Z",
++           "latestObservedAt": "2026-10-25T15:00:00.000Z",
++           "recordCount": "3",
++         },
++         {
++           "freshness": "current",
++           "kind": "labor",
++           "latestEventAt": "2026-09-30T15:00:00.000Z",
++           "latestObservedAt": "2026-10-01T15:00:00.000Z",
++           "recordCount": "18",
++         },
++         {
++           "freshness": "current",
++           "kind": "outcome",
++           "latestEventAt": "2026-09-30T15:00:00.000Z",
++           "latestObservedAt": "2026-10-01T15:00:00.000Z",
++           "recordCount": "18",
++         },
++         {
++           "freshness": "current",
++           "kind": "resource",
++           "latestEventAt": "2026-09-30T15:00:00.000Z",
++           "latestObservedAt": "2026-10-01T15:00:00.000Z",
++           "recordCount": "6",
++         },
++         {
++           "freshness": "current",
++           "kind": "revenue",
++           "latestEventAt": "2026-09-30T15:00:00.000Z",
++           "latestObservedAt": "2026-10-01T15:00:00.000Z",
++           "recordCount": "6",
++         },
++         {
++           "freshness": "current",
++           "kind": "usage",
++           "latestEventAt": "2026-09-30T15:00:00.000Z",
++           "latestObservedAt": "2026-10-01T15:00:00.000Z",
++           "recordCount": "18",
++         },
++       ],
++       "dataThrough": "2026-10-24T15:00:00.000Z",
++       "duplicateTotal": "0",
++       "freshness": "current",
++       "generatedAt": "2026-10-31T00:00:00.123Z",
++       "lastCheckedAt": "2026-10-31T00:00:00.123Z",
++       "lastErrorCode": null,
++       "lastSuccessfulCheckAt": "2026-10-31T00:00:00.123Z",
++       "latestReceiptId": "5e3edcc1-1c30-408a-b12d-87ce00cf5094",
++       "nextAttemptAt": "2026-10-31T00:01:00.123Z",
++       "policyVersion": "synthetic-monthly-feed/1",
++       "rejectedTotal": "0",
++       "retryAfter": null,
++       "sourceId": "synthetic-commerce-bc5566e4ee741787:integrated",
++       "syntheticDependency": true,
++       "watermark": "2026-10-25T15:00:00.000Z",
+      },
+    ],
+  }
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:152:25
+    150|     const result = await callRoute(h.routes.feedsRead, f.request(base …
+    151|     expect(result.status).toBe(200)
+    152|     expect(result.body).toMatchObject({ generatedAt: at.toISOString(),…
+       |                         ^
+    153|     expect(run).not.toHaveBeenCalled()
+    154|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  19:03:38
+   Duration  17.93s (tests 52%, transform 36%, import 12%)
+

@@ -59,6 +59,8 @@ import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-s
 import type { NextRouteHandler } from '../route'
 import { createEnterpriseServiceRoutes } from './enterprise-services-api'
 import { createEnterpriseDecisionRoutes } from './enterprise-decisions-api'
+import { createDecisionFeedSyncRoutes } from './enterprise-decision-feed-sync-api'
+import { SyntheticDecisionFeedSyncRunner } from '@/infrastructure/enterprise/synthetic-decision-feed-sync-runner'
 import { createEnterpriseEvidenceRoutes } from './enterprise-evidence-api'
 import { createEnterpriseObservationRoutes } from './enterprise-observations-api'
 import { createEnterpriseInvestmentRoutes } from './enterprise-investments-api'
@@ -141,6 +143,23 @@ export function enterpriseDependencies() {
     ...(database.ok
       ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }
       : {}),
+  }
+}
+
+let decisionFeedSyncRoutes: ReturnType<typeof createDecisionFeedSyncRoutes> | null = null
+export function enterpriseDecisionFeedSyncRoute(
+  id: keyof ReturnType<typeof createDecisionFeedSyncRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!decisionFeedSyncRoutes) {
+      const common = enterpriseDependencies()
+      decisionFeedSyncRoutes = createDecisionFeedSyncRoutes({
+        ...common,
+        runner: new SyntheticDecisionFeedSyncRunner(common),
+        writerEnabled: process.env.ENTERPRISE_SYNTHETIC_FEED_WRITES_ENABLED === 'true',
+      })
+    }
+    return decisionFeedSyncRoutes[id](request, context)
   }
 }
 

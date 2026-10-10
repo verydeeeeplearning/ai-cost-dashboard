@@ -24,7 +24,8 @@ import {
 } from '@/domain/enterprise/decision-fact-lineage'
 import type { PlatformDatabase } from './platform-database'
 
-const iso = (value: unknown) => new Date(String(value)).toISOString()
+const iso = (value: unknown) =>
+  value instanceof Date ? value.toISOString() : new Date(String(value)).toISOString()
 const date = (value: unknown) => (value === null ? null : iso(value))
 const identity = (key: string, revision: string) =>
   createHash('sha256')

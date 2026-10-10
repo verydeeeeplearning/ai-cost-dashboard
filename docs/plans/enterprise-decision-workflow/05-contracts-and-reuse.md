@@ -47,6 +47,12 @@ Next 코드 수정 전에 현재 설치 버전의 `node_modules/next/dist/docs/`
 
 ## 4 신규 조회 API 도입 순서
 
+### 합성 원천 갱신 API의 현재 연결
+
+DWI-10에서 `/fact-feeds`의 GET 상태 조회, `/fact-feeds/sync-runs`의 POST 실행 요청, `/fact-feeds/sync-runs/{runId}`의 GET 실행 조회, `/fact-feeds/sync-runs/{runId}/resume`의 POST 재개를 연결했습니다. 현재는 demo만 허용하고 새 writer의 기본값은 비활성입니다. 생성 요청은 UUID 명령 키·through·retryFailed를 저장하며 수집은 짧은 transaction으로 확정한 실행 ID 밖에서 수행합니다. [현재 HTTP·저장 계약과 미완료 범위](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-10-http.md)를 따릅니다. 다음 표의 화면 view 구현을 완료했다는 의미는 아닙니다.
+
+### 화면 view 도입 순서
+
 | API | query 계약에서 고정할 것 | 응답·참조 | 책임 |
 | --- | --- | --- | --- |
 | GET `/views/decision-cases/{caseId}` | dataMode, evaluationId 또는 head | D02 공통 문맥·G01~G05·확인 목록·actions | DWI-22 |
@@ -87,6 +93,7 @@ validation/forbidden/not found/conflict/현재 근거 접근 불가/계산 불�
 | 논리 책임 | 최소 필드/제약 | 우선 재사용·조회 대상 | 새 저장이 필요할 조건 |
 | --- | --- | --- | --- |
 | Fact ingestion receipt | org/mode/source/natural key/source revision/hash, 상태, watermark | evidence·observation revision과 기존 멱등 | batch 단위 cursor/receipt가 기존 저장에 없는 경우 |
+| Feed sync run | org/demo/actor/command key·through·생성기/정책·상태·lease/세대·시도·receipt 참조 | 기존 batch 수집과 UoW·audit | 외부 수집 중 transaction을 유지하지 않고 명령 재전송·중단 후 재개를 보장하기 위해 0060에 추가. 실제 고객 연결과 별도 |
 | DecisionWorkItem | scope, case/signal 참조, 상태, 담당, 기한, reason, generation | review condition·후속 신호·배정 정보 | 개인 배정·보류/재개·동시 수정 책임이 독립적으로 필요한 경우 |
 | DecisionReviewRequest | fixed evaluation, requester/assignee, status, expected revision, supersedes | decision record·현재 검토 저장 | 의견·수정 요청 수명주기를 기존 결정과 구분해야 하는 경우 |
 | ExecutionPlan/revisions | 결정·대안·대상·예정일·기준·head | 현재 운영/관측·고정 decision | 적용 계획과 실제 적용 관측의 고정 관계가 없는 경우 |

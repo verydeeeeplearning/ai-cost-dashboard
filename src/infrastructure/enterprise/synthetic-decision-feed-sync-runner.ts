@@ -1,0 +1,87 @@
+import 'server-only'
+import type { Hasher } from '@/application/ports/hasher'
+import type { IdGenerator } from '@/application/ports/id-generator'
+import type { RequestContext } from '@/application/platform/request-context'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type { EnterpriseUnitOfWork } from '@/application/enterprise/ports/enterprise-unit-of-work'
+import type { DecisionFeedSyncRunner } from '@/application/enterprise/ports/decision-feed-sync-runs'
+import { SyncDecisionFactFeeds } from '@/application/enterprise/use-cases/sync-decision-fact-feeds'
+import type { EnterpriseScope } from '@/domain/enterprise/context'
+import type { DecisionFeedSyncRun } from '@/domain/enterprise/decision-feed-sync-run'
+import { parseDecisionFact } from '@/infrastructure/persistence/decision-fact-schema'
+import {
+  createSyntheticDecisionFeeds,
+  SYNTHETIC_DECISION_GENERATOR_VERSION,
+} from './synthetic-decision-fact-feed'
+
+export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
+  readonly configuration = Object.freeze({
+    generatorVersion: SYNTHETIC_DECISION_GENERATOR_VERSION,
+    policyVersion: 'synthetic-monthly-feed/1',
+    minimumThrough: '2026-04-01T00:00:00.000Z',
+    maximumThrough: '2027-04-30T00:00:00.000Z',
+  })
+  constructor(
+    private readonly deps: {
+      readonly unitOfWork: EnterpriseUnitOfWork
+      readonly ids: IdGenerator
+      readonly hasher: Hasher
+    },
+  ) {}
+  private async scheduler(scope: EnterpriseScope, through: string) {
+    if (scope.dataMode !== 'demo') throw new PlatformError('VALIDATION_BLOCKED')
+    const clock = { now: () => through }
+    const company = await createSyntheticDecisionFeeds({
+      scope,
+      seed: 'server-decision-demo/1',
+      profile: 'integrated',
+      clock,
+      publicReader: { readFixed: async () => null },
+      publicRequests: [],
+    })
+    const registrations = await Promise.all(
+      company.feeds.map(async (feed) => ({
+        feed,
+        source: (await feed.describe(scope)).source,
+        policy: {
+          version: this.configuration.policyVersion,
+          intervalMs: 60000,
+          maxDataLagMs: 35 * 86400000,
+          batchSize: 500,
+        },
+      })),
+    )
+    return {
+      registrations,
+      scheduler: new SyncDecisionFactFeeds({
+        ...this.deps,
+        scope,
+        registrations,
+        clock,
+        codec: { parse: parseDecisionFact },
+        delay: {
+          wait: (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds)),
+        },
+      }),
+    }
+  }
+  async run(context: RequestContext, run: DecisionFeedSyncRun) {
+    if (
+      run.generatorVersion !== this.configuration.generatorVersion ||
+      run.policyVersion !== this.configuration.policyVersion
+    )
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    const scope = { organizationId: run.organizationId, dataMode: run.dataMode }
+    const { scheduler, registrations } = await this.scheduler(scope, run.through)
+    return scheduler.sync(context, {
+      scope,
+      maxBatches: 8,
+      ...(run.retryFailed
+        ? { retryFailedSourceIds: registrations.map(({ source }) => source.id) }
+        : {}),
+    })
+  }
+  async read(context: RequestContext, scope: EnterpriseScope, through: string) {
+    return (await this.scheduler(scope, through)).scheduler.read(context, scope)
+  }
+}
