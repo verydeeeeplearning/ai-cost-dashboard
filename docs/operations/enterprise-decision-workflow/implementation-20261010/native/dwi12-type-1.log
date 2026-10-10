@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/unit/domain/enterprise/decision-provider-unit-cost.test.ts(174,86): error TS2322: Type '{ units: string; kind: "gpu"; gpusPerUnit: number; billingPeriod: "hour" | "month"; months: string; hoursPerMonth: string | null; pricingCondition: "on_demand" | "spot" | "reserved_1_year" | "reserved_3_year"; } | { ...; }' is not assignable to type '{ readonly kind: "gpu"; readonly units: string; readonly gpusPerUnit: number; readonly billingPeriod: "hour" | "month"; readonly months: string; readonly hoursPerMonth: string | null; readonly pricingCondition: "on_demand" | ... 2 more ... | "reserved_3_year"; } | { ...; }'.
+  Object literal may only specify known properties, and 'units' does not exist in type '{ readonly kind: "api"; readonly tokens: Readonly<Record<"input_token" | "output_token" | "cache_read" | "cache_write", string | null>>; readonly requests: string | null; readonly batch: boolean; readonly contextTokens: number | null; readonly cacheTtlSeconds: number | null; }'.
+ ELIFECYCLE  Command failed with exit code 2.

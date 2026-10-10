@@ -9,7 +9,7 @@ DBE-07,R14 연동,같은 sourceRecord 재전송 10회,논리 사건·확정 금�
 DBE-08,R13 연동,같은 키의 명시적 청구 정정,"새 개정, 이전 source·평가 hash 보존",DWI-08,DWI-42;DWI-47,test/integration/infrastructure/decision-fact-corrections.test.ts,partial,docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-08/result.json; 원천 사슬/이전 사실 SQL 보존; 영향 안건/새 사실 평가/승인/공개 가격/신호 연결 pending
 DBE-09,R14 연동,100건을 60·30·미배부10으로 분할,"합계100, 미배부분 표시",DWI-09,DWI-42;DWI-47,test/unit/domain/enterprise/decision-feed-allocation.test.ts;test/integration/db/enterprise/decision-feed-mapping.test.ts,sql_verified,docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-09/result.json; 100건/100원=60+30+미배부10 및 정책 자동 재사용 SQL; HTTP/UI/CSV pending
 DBE-10,R14 D02,추정 원가 뒤 같은 범위 실제 청구 도착,"대사·교체, 두 금액 이중 합산 없음",DWI-17,DWI-42;DWI-47,test/unit/domain/enterprise/decision-cost-reconciliation.test.ts,planned,
-DBE-11,R09 D02,GPU 8개 인스턴스 시간 가격,과금 단위·GPU 수 변환 1회,DWI-12,DWI-42;DWI-47,test/unit/domain/enterprise/decision-provider-unit-cost.test.ts,planned,
+DBE-11,R09 D02,GPU 8개 인스턴스 시간 가격,과금 단위·GPU 수 변환 1회,DWI-12,DWI-42;DWI-47,test/unit/domain/enterprise/decision-provider-unit-cost.test.ts;test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts,partial,docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-12/result.json;단위·고정 문서 산술 통과. 공개 출처/권리·안건 평가·화면 소비는 남음
 DBE-12,R09 D02,"USD와 KRW, FX 없음","보고통화 총액 미산정, 원통화 보존",DWI-14,DWI-42;DWI-47,test/unit/domain/enterprise/labor-and-fx-reference.test.ts,planned,
 DBE-13,R05 D02,전력 포함 임대 대안,국내 전기료 추가 합산 없음,DWI-13,DWI-42;DWI-47,test/unit/domain/enterprise/korean-electricity-cost.test.ts,planned,
 DBE-14,R05 D02,국내 자체 운영의 두 시간대 사용량,해당 효력·시간대 단가 적용,DWI-13,DWI-42;DWI-47,test/unit/domain/enterprise/korean-electricity-cost.test.ts,planned,

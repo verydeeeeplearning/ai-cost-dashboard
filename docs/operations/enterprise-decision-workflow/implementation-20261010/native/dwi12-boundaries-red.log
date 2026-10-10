@@ -1,0 +1,58 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-provider-unit-cost.test.ts (15 tests | 2 failed) 104ms
+   ❯ 의사결정의 GPU·API 원문 과금 단위 (15)
+     × 요청 요금의 조건을 맞추지 못해도 부가 요금이 없는 것으로 처리하지 않습니다 16ms
+     × 속성 순서와 숫자 표기만 다른 동일 사용량은 비교를 막지 않습니다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-provider-unit-cost.test.ts > 의사결정의 GPU·API 원문 과금 단위 > 요청 요금의 조건을 맞추지 못해도 부가 요금이 없는 것으로 처리하지 않습니다
+AssertionError: expected { status: 'calculated', …(1) } to match object { status: 'unknown', …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "knownPartial": Money {
+-     "amount": "3.7",
+-     "currency": "USD",
+-   },
+-   "status": "unknown",
++   "status": "calculated",
+  }
+
+ ❯ test/unit/domain/enterprise/decision-provider-unit-cost.test.ts:130:59
+    128|       id:'request', dimension:'request', rate:'1', conditions:{ contex…
+    129|     })]
+    130|     expect(calculateDecisionProviderCost(input).subtotal).toMatchObjec…
+       |                                                           ^
+    131|   })
+    132|   it('평가 기간 중 끝나는 효력일과 스냅숏 추정 정책을 구분합니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-provider-unit-cost.test.ts > 의사결정의 GPU·API 원문 과금 단위 > 속성 순서와 숫자 표기만 다른 동일 사용량은 비교를 막지 않습니다
+AssertionError: expected 'different' to be 'same' // Object.is equality
+
+Expected: "same"
+Received: "different"
+
+ ❯ test/unit/domain/enterprise/decision-provider-unit-cost.test.ts:168:129
+    166|     if (input.usage.kind !== 'api') throw new Error('fixture')
+    167|     input.usage = { ...input.usage, tokens:{ cache_write:'100000.0',ca…
+    168|     expect(compareDecisionProviderCostScopes(calculateDecisionProvider…
+       |                                                                                                                                 ^
+    169|   })
+    170|   it('음수·과도한 수량·무효 구성과 원문 변환 정밀도 손실을 거부합니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+   Start at  20:21:57
+   Duration  1.06s (transform 69%, import 16%, tests 14%, worker 1%)
+

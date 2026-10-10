@@ -46,7 +46,7 @@ GPU·API·전력·임금·FX·macro별 제공 항목, 효력일, 조회일, hash
 
 ## DWI-12 GPU·API 과금 단위 정규화
 
-- [ ] 완료 — 상태: `planned`. 단계: M2 공개 추정. 책임: 가격·계산 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M2 공개 추정. 책임: 가격·계산 담당. 원문 단위 계산·조건 비교·고정 계산 문서를 구현했으며 출처·현재 권리·안건 평가 소비는 남아 있습니다.
 - 착수 선행: DWI-11
 - 연결: 기존 E02-5, E03-3, E03-4 / 요구 R04, R09 / 주 수용 기준 DBE-11.
 - 화면: D02. 그래프: G03, G05.
@@ -56,6 +56,7 @@ GPU·API·전력·임금·FX·macro별 제공 항목, 효력일, 조회일, hash
 - 기존: [src/domain/enterprise/public-evidence-observation.ts](../../../src/domain/enterprise/public-evidence-observation.ts)
 - 기존: [src/application/enterprise/use-cases/evaluate-decision.ts](../../../src/application/enterprise/use-cases/evaluate-decision.ts)
 - 제안: `test/unit/domain/enterprise/decision-provider-unit-cost.test.ts`
+- 구현: [계산 계약과 독립 산술](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-12-unit-cost.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-12/result.json).
 
 **작업·계약 영향**
 
@@ -78,6 +79,8 @@ GPU 8개 인스턴스 요금을 8배 또는 1/8로 두 번 바꾸는 반례, 시
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-10 DWI-12: Main의 가격 선택·단위 정규화·API 산식을 재사용해 GPU 개당/구성당 시간·월 요금, 토큰·캐시·배치·요청 요금을 계산했습니다. 원통화·부분합·원문 단위·변환 근거를 보존하고 고정 계산 문서의 hash를 재현했습니다. 신규 22개를 포함한 219개 회귀와 타입 검사가 통과했습니다. 최종 정적 검사 증거는 위 기록을 따릅니다. 현재 권리 확인은 호출자 책임이며 DWI-11 출처와 DWI-16 안건 평가·DWI-23 화면 소비가 남아 in_progress입니다.
 
 ## DWI-13 국내 전기요금과 회피 가능 비용
 

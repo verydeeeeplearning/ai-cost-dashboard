@@ -113,7 +113,7 @@ export function validatePriceSelectionOwner(
 function incomplete(
   code: PriceResolutionCode,
   candidates: readonly PriceRevision[],
-): PriceResolution {
+): Extract<PriceResolution, { readonly status: 'incomplete' }> {
   return Object.freeze({
     status: 'incomplete',
     code,
@@ -126,6 +126,27 @@ export function resolvePrice(
   query: PriceQuery,
   revisions: readonly PriceRevision[],
 ): PriceResolution {
+  const selected = resolvePriceRevision(query, revisions)
+  if (selected.status === 'incomplete') return selected
+  const normalized = normalizePriceRevision(selected.price, query.conversionRates)
+  return normalized.status === 'resolved'
+    ? Object.freeze({ ...normalized, usedPublicFallback: selected.usedPublicFallback })
+    : normalized
+}
+
+export type PriceRevisionSelection =
+  | {
+      readonly status: 'selected'
+      readonly price: PriceRevision
+      readonly usedPublicFallback: boolean
+    }
+  | Extract<PriceResolution, { readonly status: 'incomplete' }>
+
+/** 원통화 계산도 Main과 같은 시장·효력·계약 선택을 사용하고 환율 적용은 별도로 수행합니다. */
+export function resolvePriceRevision(
+  query: PriceQuery,
+  revisions: readonly PriceRevision[],
+): PriceRevisionSelection {
   validateQuery(query)
   const matching = revisions.filter(
     (price) =>
@@ -218,7 +239,7 @@ function selectPrice(
   query: PriceQuery,
   candidates: readonly PriceRevision[],
   usedPublicFallback: boolean,
-): PriceResolution {
+): PriceRevisionSelection {
   const eligible = candidates.filter(
     (price) =>
       (price.effectiveFrom === null || price.effectiveFrom <= query.valuationDate) &&
@@ -231,11 +252,7 @@ function selectPrice(
   if (eligible.some(({ conditions }) => conditionMatch(query, conditions) === 'unsupported'))
     return incomplete('PRICE_CONDITION_UNSUPPORTED', eligible)
   if (eligible.length !== 1) return incomplete('PRICE_AMBIGUOUS', eligible)
-  const price = eligible[0]!
-  const normalized = normalizePriceRevision(price, query.conversionRates)
-  return normalized.status === 'resolved'
-    ? Object.freeze({ ...normalized, usedPublicFallback })
-    : normalized
+  return Object.freeze({ status: 'selected', price: eligible[0]!, usedPublicFallback })
 }
 
 /** 가격 ID를 이미 고정한 목록 검사와 조건 선택이 같은 단위·고정 환율 환산을 사용한다. */

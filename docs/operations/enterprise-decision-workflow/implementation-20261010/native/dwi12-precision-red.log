@@ -1,0 +1,55 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-provider-unit-cost.test.ts (19 tests | 2 failed) 61ms
+   ❯ 의사결정의 GPU·API 원문 과금 단위 (19)
+     × 양수 사용료가 정밀도 밖에서 0으로 사라지면 무료로 표시하지 않습니다 10ms
+     × 미확인 지원 문구와 GPU 상품 구성이 다른 경우에 동일 비교로 표시하지 않습니다 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-provider-unit-cost.test.ts > 의사결정의 GPU·API 원문 과금 단위 > 양수 사용료가 정밀도 밖에서 0으로 사라지면 무료로 표시하지 않습니다
+AssertionError: expected { status: 'calculated', …(1) } to match object { status: 'unknown', …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "reasonCode": "PRICE_PRECISION_UNSUPPORTED",
+-   "status": "unknown",
++   "status": "calculated",
+  }
+
+ ❯ test/unit/domain/enterprise/decision-provider-unit-cost.test.ts:183:59
+    181|     input.usage = { ...input.usage, tokens:{ input_token:'1',output_to…
+    182|     input.selection.revisions = [priceRevisionInput({ id:'tiny',rate:'…
+    183|     expect(calculateDecisionProviderCost(input).subtotal).toMatchObjec…
+       |                                                           ^
+    184|   })
+    185|   it('미확인 지원 문구와 GPU 상품 구성이 다른 경우에 동일 비교로 표시하지 않습니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-provider-unit-cost.test.ts > 의사결정의 GPU·API 원문 과금 단위 > 미확인 지원 문구와 GPU 상품 구성이 다른 경우에 동일 비교로 표시하지 않습니다
+AssertionError: expected 'different' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "different"
+
+ ❯ test/unit/domain/enterprise/decision-provider-unit-cost.test.ts:188:132
+    186|     const baseline = gpu(), input = gpu()
+    187|     input.scope = { ...scope,supportPlan:'unknown' }
+    188|     expect(compareDecisionProviderCostScopes(calculateDecisionProvider…
+       |                                                                                                                                    ^
+    189|     input.scope = scope
+    190|     input.selection.query = { ...input.selection.query,optionId:'diffe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  20:25:33
+   Duration  751ms (transform 75%, import 13%, tests 11%, worker 1%)
+

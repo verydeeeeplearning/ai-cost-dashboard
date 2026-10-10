@@ -1,0 +1,425 @@
+{
+  "taskId": "DWI-12",
+  "status": "in_progress",
+  "baseCommit": "e74bf9497fdedae09e031eb21f7f3e31bc26a757",
+  "previousGoalTurn": {
+    "classification": "progress",
+    "evidence": "DWI-11/result.json",
+    "reason": "공개 자료 등록부·현재 이용권·HTTP와 64개 시험을 e74bf949에 커밋했습니다."
+  },
+  "scope": "Main 선택·단위·API 계산 재사용, GPU/API 원통화 사용료·조건 비교·고정 계산 문서. 공개 출처/현재 권리·안건 평가·화면 소비는 남음",
+  "engineVersion": "decision-provider-unit-cost/1",
+  "finalRuns": [
+    "dwi12-tests-final",
+    "dwi12-type-final",
+    "dwi12-lint",
+    "dwi12-format-check",
+    "dwi12-arch"
+  ],
+  "uniqueTestsPassed": 219,
+  "newTests": {
+    "domain": 19,
+    "application": 3
+  },
+  "testFiles": [
+    "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+    "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts",
+    "test/unit/domain/platform/catalog/resolve-price.test.ts",
+    "test/unit/domain/platform/catalog/price-revision.test.ts",
+    "test/unit/domain/services/gpu-price-revision-cost.test.ts",
+    "test/unit/domain/services/api-cost.test.ts",
+    "test/unit/domain/services/api-price-revision-cost.test.ts",
+    "test/unit/domain/services/self-host-cost.test.ts"
+  ],
+  "files": [
+    {
+      "path": "src/domain/platform/catalog/resolve-price.ts",
+      "sha256": "44919cc84e6f44090992916e62c4ec61661e1b14433969a096cb38c59e08c984"
+    },
+    {
+      "path": "src/domain/enterprise/decision-provider-unit-cost.ts",
+      "sha256": "1753ff2ee57ff958df4a40c4c90640b1b7a8994cb872dff0471e45ee48b2b42f"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/evaluate-decision-provider-cost.ts",
+      "sha256": "9b6c9be8efe6c4c2774d27cd290e35df5350d6328d710d4c26ea4bb05e2d8db7"
+    },
+    {
+      "path": "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+      "sha256": "15db3d20d27bac6826cec6118d6136786fcca7a94979b2d6f5b17edc64ca3bcc"
+    },
+    {
+      "path": "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts",
+      "sha256": "5ee787acb815f226e072a754ee2c5958d01b0284e15eafb66e323afc8a8f4ed8"
+    }
+  ],
+  "runs": [
+    {
+      "name": "dwi12-arch",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:28:13Z",
+      "utcEnd": "2026-10-10T11:28:39Z",
+      "seconds": 26.629029035568237,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-arch-result.json",
+      "resultSha256": "7b53f92c45c568ff57d4ffc34b3185e4e7c8f32de031bf14d0524bbb314be5c9",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-arch.log",
+      "logSha256": "fdd3b6c46222e393568ea926575b189ff7e41eb6bca633c5239000173b8481f2",
+      "maxObservedBytes": 7623845901
+    },
+    {
+      "name": "dwi12-boundaries-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:21:51Z",
+      "utcEnd": "2026-10-10T11:22:00Z",
+      "seconds": 9.12420105934143,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-boundaries-red-result.json",
+      "resultSha256": "d76222425ae588a6fe0698c57d82bf188a1334cbfd42c0347643ba914364dd6c",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-boundaries-red.log",
+      "logSha256": "d7073e41daceffce686b5a3913ef190ba9e79c549ba86a6f1039b8bafdcf7c67",
+      "maxObservedBytes": 7623674203
+    },
+    {
+      "name": "dwi12-document-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:23:07Z",
+      "utcEnd": "2026-10-10T11:23:12Z",
+      "seconds": 4.59232234954834,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-document-red-result.json",
+      "resultSha256": "a3e63e0f3a4c8d36f54e2b2f2c55c5207ab32bbd3a6545e3823773f1c7b2bd8f",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-document-red.log",
+      "logSha256": "54ad75f3f66b3a90a64436693d7575463dcb0e4a1077406cbd26738740dc4edd",
+      "maxObservedBytes": 7623688266
+    },
+    {
+      "name": "dwi12-format-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/platform/catalog/resolve-price.ts",
+        "src/domain/enterprise/decision-provider-unit-cost.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-provider-cost.ts",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:28:13Z",
+      "utcEnd": "2026-10-10T11:28:14Z",
+      "seconds": 1.1318869590759277,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-format-check-result.json",
+      "resultSha256": "f0b0197a67223fc7b1f4eb9cc171b26cd738eb9af0a8719f77ab996343aa5a38",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-format-check.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "maxObservedBytes": 7623813898
+    },
+    {
+      "name": "dwi12-format-write",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/platform/catalog/resolve-price.ts",
+        "src/domain/enterprise/decision-provider-unit-cost.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-provider-cost.ts",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:26:17Z",
+      "utcEnd": "2026-10-10T11:26:19Z",
+      "seconds": 1.2147727012634277,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-format-write-result.json",
+      "resultSha256": "d0894a7b56867f982f9bbf52cbce4a3c83803b06ba1eced2cc4166310a79f634",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-format-write.log",
+      "logSha256": "608d0fd886f1345550878c09943cabe3f566d4fcdcba9cda80ad6f929db803e0",
+      "maxObservedBytes": 7623758563
+    },
+    {
+      "name": "dwi12-green-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts",
+        "test/unit/domain/platform/catalog/resolve-price.test.ts",
+        "test/unit/domain/services/gpu-price-revision-cost.test.ts",
+        "test/unit/domain/services/api-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:23:55Z",
+      "utcEnd": "2026-10-10T11:24:04Z",
+      "seconds": 9.296151399612427,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-green-2-result.json",
+      "resultSha256": "48de9d6154d04092c74156ac8143f68601db1650cc0ecbf11a5ade611fc4edfc",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-green-2.log",
+      "logSha256": "98be5b10efe5b6441903efa7272565f039733463cbae2aa0f387c516a1d0b1e0",
+      "maxObservedBytes": 7623716624
+    },
+    {
+      "name": "dwi12-green",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "test/unit/domain/platform/catalog/resolve-price.test.ts",
+        "test/unit/domain/services/gpu-price-revision-cost.test.ts",
+        "test/unit/domain/services/api-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:20:51Z",
+      "utcEnd": "2026-10-10T11:20:55Z",
+      "seconds": 4.442320823669434,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-green-result.json",
+      "resultSha256": "fc169c0792dd0700284fb4bd57dac575321d62a8266a0db5420a0240846ac31b",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-green.log",
+      "logSha256": "1f31cd114bad4c3b9036810c62c22918fa5485dd916051d79241b8f193a19142",
+      "maxObservedBytes": 7623651681
+    },
+    {
+      "name": "dwi12-lint",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/domain/platform/catalog/resolve-price.ts",
+        "src/domain/enterprise/decision-provider-unit-cost.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-provider-cost.ts",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:27:12Z",
+      "utcEnd": "2026-10-10T11:28:08Z",
+      "seconds": 56.14004564285278,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-lint-result.json",
+      "resultSha256": "09ae0baa9ab592f83e82716bc00af775c68d85aeeed2a083a457664ce1e921ab",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxObservedBytes": 7623813760
+    },
+    {
+      "name": "dwi12-precision-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:25:27Z",
+      "utcEnd": "2026-10-10T11:25:34Z",
+      "seconds": 7.715401649475098,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-precision-red-result.json",
+      "resultSha256": "3814d6cd2f358ab2e778d45a6035059ebf638e793e9f60d9995d4f1e32141e87",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-precision-red.log",
+      "logSha256": "1d850af6b3f54f0ff1231cf32274de6643f16c86763faa0b3c0ffdb7ff092a7b",
+      "maxObservedBytes": 7623745032
+    },
+    {
+      "name": "dwi12-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:17:59Z",
+      "utcEnd": "2026-10-10T11:18:04Z",
+      "seconds": 4.763517618179321,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-red-result.json",
+      "resultSha256": "5f479a68d72b61e9b0e86484a20f4c6f62d22da12c7a5183d34c247fb85479c7",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-red.log",
+      "logSha256": "a47ab0748afdb68d0032de2adee67665d5019acd1118fa286ac7aa689ed32511",
+      "maxObservedBytes": 7623632175
+    },
+    {
+      "name": "dwi12-tests-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts",
+        "test/unit/domain/platform/catalog/resolve-price.test.ts",
+        "test/unit/domain/platform/catalog/price-revision.test.ts",
+        "test/unit/domain/services/gpu-price-revision-cost.test.ts",
+        "test/unit/domain/services/api-cost.test.ts",
+        "test/unit/domain/services/api-price-revision-cost.test.ts",
+        "test/unit/domain/services/self-host-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:27:12Z",
+      "utcEnd": "2026-10-10T11:27:24Z",
+      "seconds": 12.491270303726196,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-tests-final-result.json",
+      "resultSha256": "cf59ec1ab3ef5d1eaa898c20dbdcfc21d2d98148b3db6be5fad0da209c5868b2",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-tests-final.log",
+      "logSha256": "d68f4d2d4f43132212e6f8636168ac2d1bc1570d1d8837eb422a2e0a18045da1",
+      "maxObservedBytes": 7623792140
+    },
+    {
+      "name": "dwi12-type-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 2,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:23:55Z",
+      "utcEnd": "2026-10-10T11:25:21Z",
+      "seconds": 85.69608902931213,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-type-1-result.json",
+      "resultSha256": "3b78c119d7fb1808a6899982c17fb4a0f330a336fbc806eaf67a8de403eada05",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-type-1.log",
+      "logSha256": "3ddf43df9921703ac6008b72ef71f638b94afba37d31986517441e6acc4a4ba4",
+      "maxObservedBytes": 7623728399
+    },
+    {
+      "name": "dwi12-type-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:27:12Z",
+      "utcEnd": "2026-10-10T11:27:36Z",
+      "seconds": 24.341301202774048,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-type-final-result.json",
+      "resultSha256": "3c4e39a3bcff99671eaf42fd43c0e4186a0af1e8c70a18992f6f96dbb5f7659d",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-type-final.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7623792512
+    }
+  ],
+  "preservedNormalizedSha256": {
+    "drizzle/meta/_journal.json": "a2a22259ee0cba2d0a528cb9834369a20d2634ac20ed136d2c5b401cd2abf187",
+    "src/domain/enterprise/source-rights.ts": "6d002f16356349a3b62d4009f8505a0a99b754705738ab0187b624ef0c9ed772",
+    "src/domain/services/api-cost.ts": "4f15020144a068e1e0c19082fddc7648506b46174555c42e4db60e1e500f3a3d",
+    "src/domain/services/self-host-cost.ts": "e1099f1e9f128f2735676a956efd1c338c5652c030e9bc2a29c8f4fc477f693e",
+    "src/infrastructure/reference-data/gpu-prices/2026-10.json": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+    "src/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492",
+    "src/infrastructure/reference-data/releases/2026-06-workbook.json": "68caabe8809562c11b4dcec7852f9c78508e99414d837744fe2c45f04cb86754",
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/existing-task-map.csv": "70a5d7252605236019218142f1b962e3554fd9fa1cea2a041864ed47ee7be72f",
+    "docs/plans/enterprise-decision-workflow/existing-acceptance-map.csv": "6b39397fb539b710fe5f7cfd8c082184d7983962085de25fb5c87d2fe86039c1"
+  },
+  "redGreen": {
+    "missingDomain": "dwi12-red",
+    "requestAndComparison": "dwi12-boundaries-red",
+    "missingDocument": "dwi12-document-red",
+    "precisionAndUnknownScope": "dwi12-precision-red",
+    "typeFixtureRepair": "dwi12-type-1 failed on callback narrowing; captured narrowed usage before callback",
+    "final": "dwi12-tests-final"
+  },
+  "oracles": [
+    {
+      "case": "DBE-11 instance/hour",
+      "formula": "2 * 24 * 744",
+      "expected": "35712",
+      "actual": "35712",
+      "currency": "USD"
+    },
+    {
+      "case": "per-GPU/hour",
+      "formula": "2 * 8 * 3 * 744",
+      "expected": "35712",
+      "actual": "35712",
+      "currency": "USD"
+    },
+    {
+      "case": "instance/month",
+      "formula": "2 * 2000 * 3",
+      "expected": "12000",
+      "actual": "12000",
+      "currency": "USD"
+    },
+    {
+      "case": "API separate token buckets",
+      "formula": "1000000/1000*.002 + 200000/1000*.006 + 500000/1000*.0005 + 100000/1000*.0025",
+      "expected": "3.7",
+      "actual": "3.7",
+      "currency": "USD"
+    }
+  ],
+  "sourceData": "synthetic arithmetic fixtures only; no new official rates or rights confirmation",
+  "accessValidation": "pure computation; current access and applicability must be checked by DWI-16 caller",
+  "schemaChanged": false,
+  "httpAdded": false,
+  "browserVerified": false,
+  "storage": {
+    "capBytes": 8589934592,
+    "minimumFreeBytes": 17179869184,
+    "deletedExistingEvidence": false
+  },
+  "customerConnection": "held",
+  "customerEndpointCalls": 0,
+  "productionRelease": "not_requested",
+  "remainingVerification": [
+    "DWI-11 공개 출처·고정 가격·현재 이용권 연결",
+    "DWI-13 전력·DWI-14 환율/임금·DWI-15 추정",
+    "DWI-16 안건 평가 저장·소비",
+    "DWI-23 화면·DWI-39 내보내기",
+    "전체 품질·실제 PG·복원·브라우저"
+  ]
+}
