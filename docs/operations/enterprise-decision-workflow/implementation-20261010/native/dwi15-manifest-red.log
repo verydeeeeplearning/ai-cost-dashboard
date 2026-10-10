@@ -1,0 +1,484 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/evaluate-decision-estimation.test.ts (6 tests | 1 failed) 46ms
+   ❯ 공통 엔진의 추정 시나리오 실행 (6)
+     × 요청한 지점의 값과 결합하지 않은 결과 hash를 거부합니다 11ms
+ ❯ |node| test/unit/domain/enterprise/decision-estimation-policy.test.ts (13 tests | 1 failed) 37ms
+   ❯ 추정 범위와 추가 확인 우선순위 (13)
+     × 필수 조건을 하나도 정의하지 않은 상태를 검토 준비 완료로 표시하지 않습니다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/evaluate-decision-estimation.test.ts > 공통 엔진의 추정 시나리오 실행 > 요청한 지점의 값과 결합하지 않은 결과 hash를 거부합니다
+AssertionError: promise resolved "{ …(9) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "accessValidation": "required_at_caller",
++   "engineVersion": "decision-estimation-policy/1",
++   "fingerprint": "d2567b08cc05997f07fd152c92b31ebadcf6259ca0de9a4d5e98c46fb6d86e28",
++   "format": "ai-cost-dashboard/decision-estimation",
++   "inputManifest": {
++     "engineVersion": "decision-estimation-policy/1",
++     "evaluationEngineVersion": "operating-sensitivity/1",
++     "fixedInputManifestHash": "7283f11f0312662acaf06e33a921f7855397a1b2a7c1ee91487a66923e4409c4",
++     "parameterRangesAreCostConfidenceIntervals": false,
++     "points": [
++       {
++         "inputManifestHash": "8ee887a1d6ebe2b289119c932bc7a60a09bd669c017560de10cd7e42c282d135",
++         "scenarioId": "base",
++       },
++       {
++         "inputManifestHash": "c78674035aa526d359bc51065a301a72b0ca2235bc527105c9732e0b01c136ab",
++         "scenarioId": "high",
++       },
++       {
++         "inputManifestHash": "0000000000000000000000000000000000000000000000000000000000000000",
++         "scenarioId": "low",
++       },
++     ],
++     "policy": {
++       "alternativeIds": [
++         "baseline",
++         "candidate",
++       ],
++       "baselineAlternativeId": "baseline",
++       "checks": [
++         {
++           "category": "cost_input",
++           "effort": {
++             "cost": "0",
++             "days": "1",
++           },
++           "id": "demand-check",
++           "mandatory": false,
++           "method": "자동 집계 갱신",
++           "ownerRole": "업무 책임자",
++           "parameterIds": [
++             "demand",
++           ],
++           "question": "자동 수요 집계로 가정을 확인합니다.",
++           "resolution": "unconfirmed",
++         },
++         {
++           "category": "quality",
++           "effort": {
++             "cost": "100",
++             "days": "2",
++           },
++           "id": "quality-check",
++           "mandatory": true,
++           "method": "고정 표본 검증",
++           "ownerRole": "품질 담당자",
++           "parameterIds": [],
++           "question": "최소 품질 조건을 확인합니다.",
++           "resolution": "unconfirmed",
++         },
++       ],
++       "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++       "costScope": "direct_only",
++       "couplingRules": [],
++       "currency": "USD",
++       "dataMode": "demo",
++       "id": "estimation-policy-v1",
++       "organizationId": "11111111-1111-4111-8111-111111111111",
++       "parameters": [
++         {
++           "basis": {
++             "kind": "scenario_range",
++             "referenceHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++             "referenceId": "demand-range-v1",
++             "sourceRef": "synthetic://demand/range",
++           },
++           "id": "demand",
++           "label": "월 수요",
++           "reason": "합성 수요 시나리오",
++           "unit": "item",
++           "validDomain": {
++             "max": "1000000",
++             "min": "0",
++           },
++           "values": {
++             "base": "20000",
++             "high": "40000",
++             "low": "10000",
++           },
++         },
++         {
++           "basis": {
++             "kind": "scenario_range",
++             "referenceHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++             "referenceId": "demand-range-v1",
++             "sourceRef": "synthetic://demand/range",
++           },
++           "id": "fx",
++           "label": "환율",
++           "reason": "합성 수요 시나리오",
++           "unit": "USD/USD",
++           "validDomain": {
++             "max": "1",
++             "min": "1",
++           },
++           "values": {
++             "base": "1",
++             "high": "1",
++             "low": "1",
++           },
++         },
++       ],
++       "period": {
++         "end": "2026-10-01T00:00:00Z",
++         "start": "2026-09-01T00:00:00Z",
++         "timeZone": "UTC",
++       },
++       "scenarios": [
++         {
++           "id": "low",
++           "selections": {
++             "demand": "low",
++             "fx": "base",
++           },
++         },
++         {
++           "id": "base",
++           "selections": {
++             "demand": "base",
++             "fx": "base",
++           },
++         },
++         {
++           "id": "high",
++           "selections": {
++             "demand": "high",
++             "fx": "base",
++           },
++         },
++       ],
++       "syntheticDependency": true,
++     },
++   },
++   "inputManifestHash": "43a8cc6b3ffcdafe635c4471477950b1f823b98175c27a930adcc664aa2fb3cb",
++   "result": {
++     "differenceRanges": [
++       {
++         "alternativeId": "candidate",
++         "currency": "USD",
++         "interpretation": "scenario_range",
++         "maximum": "56",
++         "minimum": "-76",
++       },
++     ],
++     "engineVersion": "decision-estimation-policy/1",
++     "expectedInformationValue": null,
++     "parameterInfluence": [
++       {
++         "isolatedSwitch": true,
++         "jointSwitch": false,
++         "maximumDifferenceChange": "132",
++         "parameterId": "demand",
++       },
++       {
++         "isolatedSwitch": false,
++         "jointSwitch": false,
++         "maximumDifferenceChange": null,
++         "parameterId": "fx",
++       },
++     ],
++     "policyHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++     "policyId": "estimation-policy-v1",
++     "requiredConditionsReady": false,
++     "scenarios": [
++       {
++         "alternatives": [
++           {
++             "cost": {
++               "status": "calculated",
++               "value": {
++                 "amount": "176",
++                 "currency": "USD",
++               },
++             },
++             "costComparison": "comparable",
++             "costScope": "direct_only",
++             "id": "baseline",
++           },
++           {
++             "cost": {
++               "status": "calculated",
++               "value": {
++                 "amount": "188",
++                 "currency": "USD",
++               },
++             },
++             "costComparison": "comparable",
++             "costScope": "direct_only",
++             "id": "candidate",
++           },
++         ],
++         "differences": [
++           {
++             "alternativeId": "candidate",
++             "value": {
++               "amount": "12",
++               "currency": "USD",
++             },
++           },
++         ],
++         "id": "base",
++         "inputManifestHash": "8ee887a1d6ebe2b289119c932bc7a60a09bd669c017560de10cd7e42c282d135",
++         "leaderIds": [
++           "baseline",
++         ],
++         "missingParameterIds": [],
++         "ranking": [
++           {
++             "alternativeId": "baseline",
++             "rank": 1,
++           },
++           {
++             "alternativeId": "candidate",
++             "rank": 2,
++           },
++         ],
++         "state": "ready",
++         "values": {
++           "demand": "20000",
++           "fx": "1",
++         },
++       },
++       {
++         "alternatives": [
++           {
++             "cost": {
++               "status": "calculated",
++               "value": {
++                 "amount": "352",
++                 "currency": "USD",
++               },
++             },
++             "costComparison": "comparable",
++             "costScope": "direct_only",
++             "id": "baseline",
++           },
++           {
++             "cost": {
++               "status": "calculated",
++               "value": {
++                 "amount": "276",
++                 "currency": "USD",
++               },
++             },
++             "costComparison": "comparable",
++             "costScope": "direct_only",
++             "id": "candidate",
++           },
++         ],
++         "differences": [
++           {
++             "alternativeId": "candidate",
++             "value": {
++               "amount": "-76",
++               "currency": "USD",
++             },
++           },
++         ],
++         "id": "high",
++         "inputManifestHash": "c78674035aa526d359bc51065a301a72b0ca2235bc527105c9732e0b01c136ab",
++         "leaderIds": [
++           "candidate",
++         ],
++         "missingParameterIds": [],
++         "ranking": [
++           {
++             "alternativeId": "candidate",
++             "rank": 1,
++           },
++           {
++             "alternativeId": "baseline",
++             "rank": 2,
++           },
++         ],
++         "state": "ready",
++         "values": {
++           "demand": "40000",
++           "fx": "1",
++         },
++       },
++       {
++         "alternatives": [
++           {
++             "cost": {
++               "status": "calculated",
++               "value": {
++                 "amount": "88",
++                 "currency": "USD",
++               },
++             },
++             "costComparison": "comparable",
++             "costScope": "direct_only",
++             "id": "baseline",
++           },
++           {
++             "cost": {
++               "status": "calculated",
++               "value": {
++                 "amount": "144",
++                 "currency": "USD",
++               },
++             },
++             "costComparison": "comparable",
++             "costScope": "direct_only",
++             "id": "candidate",
++           },
++         ],
++         "differences": [
++           {
++             "alternativeId": "candidate",
++             "value": {
++               "amount": "56",
++               "currency": "USD",
++             },
++           },
++         ],
++         "id": "low",
++         "inputManifestHash": "0000000000000000000000000000000000000000000000000000000000000000",
++         "leaderIds": [
++           "baseline",
++         ],
++         "missingParameterIds": [],
++         "ranking": [
++           {
++             "alternativeId": "baseline",
++             "rank": 1,
++           },
++           {
++             "alternativeId": "candidate",
++             "rank": 2,
++           },
++         ],
++         "state": "ready",
++         "values": {
++           "demand": "10000",
++           "fx": "1",
++         },
++       },
++     ],
++     "selectionRecommended": false,
++     "stability": {
++       "leaderIds": [],
++       "scope": "configured_scenarios_only",
++       "status": "changes_at_evaluated_points",
++     },
++     "switches": [
++       {
++         "fromLeaderIds": [
++           "baseline",
++         ],
++         "kind": "observed_scenario_change",
++         "parameterIds": [
++           "demand",
++         ],
++         "scenarioIds": [
++           "base",
++           "high",
++         ],
++         "toLeaderIds": [
++           "candidate",
++         ],
++       },
++       {
++         "fromLeaderIds": [
++           "candidate",
++         ],
++         "kind": "observed_scenario_change",
++         "parameterIds": [
++           "demand",
++         ],
++         "scenarioIds": [
++           "high",
++           "low",
++         ],
++         "toLeaderIds": [
++           "baseline",
++         ],
++       },
++     ],
++     "syntheticDependency": true,
++     "verificationPriority": [
++       {
++         "category": "quality",
++         "currency": "USD",
++         "effort": {
++           "cost": "100",
++           "days": "2",
++         },
++         "id": "quality-check",
++         "mandatory": true,
++         "maximumDifferenceChange": null,
++         "method": "고정 표본 검증",
++         "ownerRole": "품질 담당자",
++         "parameterIds": [],
++         "priorityReason": "mandatory_condition",
++         "question": "최소 품질 조건을 확인합니다.",
++         "resolution": "unconfirmed",
++       },
++       {
++         "category": "cost_input",
++         "currency": "USD",
++         "effort": {
++           "cost": "0",
++           "days": "1",
++         },
++         "id": "demand-check",
++         "mandatory": false,
++         "maximumDifferenceChange": "132",
++         "method": "자동 집계 갱신",
++         "ownerRole": "업무 책임자",
++         "parameterIds": [
++           "demand",
++         ],
++         "priorityReason": "isolated_rank_change",
++         "question": "자동 수요 집계로 가정을 확인합니다.",
++         "resolution": "unconfirmed",
++       },
++     ],
++   },
++   "resultHash": "555fd156be564b72fe7801d922bb55e445962758d45eb0d789eab60348d8effc",
++   "version": 1,
+  }
+
+ ❯ test/unit/application/enterprise/evaluate-decision-estimation.test.ts:64:203
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-estimation-policy.test.ts > 추정 범위와 추가 확인 우선순위 > 필수 조건을 하나도 정의하지 않은 상태를 검토 준비 완료로 표시하지 않습니다
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/unit/domain/enterprise/decision-estimation-policy.test.ts:95:44
+     93|   it('필수 조건을 하나도 정의하지 않은 상태를 검토 준비 완료로 표시하지 않습니다',()=>{
+     94|     const result=assessDecisionEstimation(prepareDecisionEstimation({ …
+     95|     expect(result.requiredConditionsReady).toBe(false)
+       |                                            ^
+     96|     expect(result.requiredConditionsStatus).toBe('not_configured')
+     97|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 17 passed (19)
+   Start at  21:46:19
+   Duration  623ms (transform 52%, tests 24%, import 22%, worker 3%)
+

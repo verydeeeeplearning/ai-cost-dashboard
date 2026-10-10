@@ -163,7 +163,7 @@ FX가 없으면 원통화 값을 보존하고 환산 합계는 null로 반환합
 
 ## DWI-15 추정 범위와 추가 확인 우선순위
 
-- [ ] 완료 — 상태: `planned`. 단계: M2 공개 추정. 책임: 분석·도메인 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M2 공개 추정. 책임: 분석·도메인 담당. 범위·조합·우위 전환·확인 우선순위와 기존 운영 엔진 실행을 연결했으며 전체 평가·현재 접근·저장·화면 소비는 남아 있습니다.
 - 착수 선행: DWI-12, DWI-13, DWI-14
 - 연결: 기존 E02-6, E03-4, E03-6 / 요구 R04, R10, R11 / 주 수용 기준 DBE-21.
 - 화면: D02. 그래프: G03, G05.
@@ -175,6 +175,7 @@ FX가 없으면 원통화 값을 보존하고 환산 합계는 null로 반환합
 - 기존: [src/application/enterprise/use-cases/list-required-evidence.ts](../../../src/application/enterprise/use-cases/list-required-evidence.ts)
 - 제안: `src/domain/enterprise/decision-estimation-policy.ts`
 - 제안: `test/unit/domain/enterprise/decision-estimation-policy.test.ts`
+- 구현: [추정 정책·실행기·고정 문서](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-15-estimation.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-15/result.json).
 
 **작업·계약 영향**
 
@@ -197,6 +198,8 @@ FX가 없으면 원통화 값을 보존하고 환산 합계는 null로 반환합
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-10 DWI-15: 근거 있는 범위·허용 조합만 계산하고, 지점별 비용 우위·단일/공동 변수·필수 확인을 구분했습니다. 기존 운영 민감도 엔진으로 수요/FX를 재계산하며 지점·고정 입력·정책의 hash를 검증합니다. 신규 19개 포함 67개 시험과 정적 검사 증거는 위 기록을 따릅니다. 기존 기준안 준비도와 필요 자료 조회를 전체 조건 충족으로 확대하지 않았습니다. 전체 비용 엔진·현재 접근·저장·다른 축·화면은 남아 in_progress입니다.
 
 ## DWI-16 공통 평가 엔진과 비교 범위
 

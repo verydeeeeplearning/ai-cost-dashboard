@@ -1,0 +1,488 @@
+{
+  "taskId": "DWI-15",
+  "status": "in_progress",
+  "engineVersion": "decision-estimation-policy/1",
+  "componentVersions": [
+    "operating-sensitivity/1",
+    "decision-scenario-input/1"
+  ],
+  "baseCommit": "4416985f8ce03b7ac073de3134050e695a64da30",
+  "previousGoalTurn": {
+    "classification": "progress",
+    "evidence": "DWI-14/result.json",
+    "reason": "임금·FX·거시 가정·고정 비용 문서와 81개 시험을 4416985f에 커밋했습니다."
+  },
+  "scope": "근거 범위·허용 조합·조건부 비용 우위·필수 확인 우선순위·고정 분석 문서. 기존 운영 엔진 수요/FX 실행. 전체 평가·현재 접근·저장·다른 축·화면은 남음",
+  "finalRuns": [
+    "dwi15-tests-final",
+    "dwi15-type-final",
+    "dwi15-lint",
+    "dwi15-format-check",
+    "dwi15-arch"
+  ],
+  "uniqueTestsPassed": 67,
+  "newTests": {
+    "domain": 13,
+    "application": 6
+  },
+  "testFiles": [
+    "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+    "test/unit/application/enterprise/evaluate-decision-estimation.test.ts",
+    "test/unit/domain/enterprise/sensitivity.test.ts",
+    "test/unit/domain/enterprise/operating-time.test.ts",
+    "test/unit/domain/enterprise/acceptance-variable-cost.test.ts",
+    "test/unit/domain/enterprise/decision-readiness.test.ts",
+    "test/unit/domain/enterprise/decision-readiness-fixed-contract.test.ts"
+  ],
+  "files": [
+    {
+      "path": "src/domain/enterprise/decision-estimation-policy.ts",
+      "sha256": "e26f83398ae9502076f60d7c41b6781b861605fcaf029a3ae8d0e5859a369d37"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-scenario-evaluator.ts",
+      "sha256": "6cbc71ce8a2066630365366d7a0f6680556bf326878c39e42d7728cb26b687e0"
+    },
+    {
+      "path": "src/application/enterprise/decision-scenario-manifest.ts",
+      "sha256": "d33edc5b30df6789014baf6cc1867637e4570ae53856e543f109e0d89dab3b2b"
+    },
+    {
+      "path": "src/application/enterprise/operating-decision-scenario-evaluator.ts",
+      "sha256": "de5843751524c0147aae97b92f938eb280a69b9469935f8f2e8ddc430e0c372f"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/evaluate-decision-estimation.ts",
+      "sha256": "d1e0e92c1673784522abe5c10f75033b3fdb3494acefc6801a6bfaeb4611c273"
+    },
+    {
+      "path": "test/support/decision-estimation.ts",
+      "sha256": "ab144d6421c5683d45ab949e54cfeda12c07c89479c16d302c10ed420706296e"
+    },
+    {
+      "path": "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+      "sha256": "542222bea9a1a75fc510c34ba502e7a133464e0cb54728f2b502a2cb854364c9"
+    },
+    {
+      "path": "test/unit/application/enterprise/evaluate-decision-estimation.test.ts",
+      "sha256": "ef4840f70b42d433b0e9fb87f6ff49188dbac0330ef3615732b30acc94080182"
+    }
+  ],
+  "runs": [
+    {
+      "name": "dwi15-application-green",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/application/enterprise/evaluate-decision-estimation.test.ts",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+        "test/unit/domain/enterprise/sensitivity.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:41:10Z",
+      "utcEnd": "2026-10-10T12:41:14Z",
+      "seconds": 3.5126233100891113,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-application-green-result.json",
+      "resultSha256": "f368a757dc45f7df226eef3f23b8be74a39a5c7debe1efbac52228e3d84e4a7e",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-application-green.log",
+      "logSha256": "31f20e96e9ec30b04a0d8e77cbc35b09af93bd3135b8ee50774d56e1e67928bd",
+      "maxObservedBytes": 7624439984
+    },
+    {
+      "name": "dwi15-arch",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:54:15Z",
+      "utcEnd": "2026-10-10T12:54:39Z",
+      "seconds": 24.154236316680908,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-arch-result.json",
+      "resultSha256": "b3ea48c737b3428fdc9f109adff534857d1d413e6659bc71e636abc872adeda8",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-arch.log",
+      "logSha256": "d40e8f1f644df9790a61659030745cfd51e93a4f5fc9a440d086489c781205a5",
+      "maxObservedBytes": 7624634842
+    },
+    {
+      "name": "dwi15-boundary-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:42:56Z",
+      "utcEnd": "2026-10-10T12:42:59Z",
+      "seconds": 3.0081188678741455,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-boundary-red-result.json",
+      "resultSha256": "f7555ff412fc201c7a30a11d9b53151c816c834a842e6bae603bfee5ceb4e5f3",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-boundary-red.log",
+      "logSha256": "f94d050147f557ccfd9d25b9a8a6732e9d80481fb5d4506a1d6becd526961a45",
+      "maxObservedBytes": 7624457865
+    },
+    {
+      "name": "dwi15-domain-green",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:38:56Z",
+      "utcEnd": "2026-10-10T12:39:05Z",
+      "seconds": 8.84618616104126,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-domain-green-result.json",
+      "resultSha256": "63a8c4c3eeea766270b0e2208ebeb0d1c7694dd5fc4550d4be62b16031abc56c",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-domain-green.log",
+      "logSha256": "ee52cfb8862092b93098ba44be39bc15b09eab363f3d92e1d2c21351aaaff8a6",
+      "maxObservedBytes": 7624427501
+    },
+    {
+      "name": "dwi15-format-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/enterprise/decision-estimation-policy.ts",
+        "src/application/enterprise/ports/decision-scenario-evaluator.ts",
+        "src/application/enterprise/decision-scenario-manifest.ts",
+        "src/application/enterprise/operating-decision-scenario-evaluator.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-estimation.ts",
+        "test/support/decision-estimation.ts",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-estimation.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:54:15Z",
+      "utcEnd": "2026-10-10T12:54:16Z",
+      "seconds": 1.0480413436889648,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-format-check-result.json",
+      "resultSha256": "c1221e82de7d99dc82ffda7eaf11b6b3546cfef41095f782df2a7a11244ffe11",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-format-check.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "maxObservedBytes": 7624612723
+    },
+    {
+      "name": "dwi15-format-write",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/enterprise/decision-estimation-policy.ts",
+        "src/application/enterprise/ports/decision-scenario-evaluator.ts",
+        "src/application/enterprise/decision-scenario-manifest.ts",
+        "src/application/enterprise/operating-decision-scenario-evaluator.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-estimation.ts",
+        "test/support/decision-estimation.ts",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-estimation.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:47:43Z",
+      "utcEnd": "2026-10-10T12:47:44Z",
+      "seconds": 0.7906615734100342,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-format-write-result.json",
+      "resultSha256": "706b0e01d9f71ea4882081a1c1c6766330f86c61297f6ef9a55b3a6b60a96c60",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-format-write.log",
+      "logSha256": "0e6bd81c40152813d831ddb562399f62f03c42ef41be50229bef8d88fdbba26b",
+      "maxObservedBytes": 7624541827
+    },
+    {
+      "name": "dwi15-green-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-estimation.test.ts",
+        "test/unit/domain/enterprise/sensitivity.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:43:41Z",
+      "utcEnd": "2026-10-10T12:43:45Z",
+      "seconds": 3.5815374851226807,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-green-2-result.json",
+      "resultSha256": "5718a9820b27981246764fc2ba03c4ebb8cb9d58df5df5c7e83f8424704b62a1",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-green-2.log",
+      "logSha256": "dc91bdac82e33c62cf63ab14a89c58d4acf83be985193938404d35d878432a73",
+      "maxObservedBytes": 7624475755
+    },
+    {
+      "name": "dwi15-lint",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/domain/enterprise/decision-estimation-policy.ts",
+        "src/application/enterprise/ports/decision-scenario-evaluator.ts",
+        "src/application/enterprise/decision-scenario-manifest.ts",
+        "src/application/enterprise/operating-decision-scenario-evaluator.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-estimation.ts",
+        "test/support/decision-estimation.ts",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-estimation.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:49:27Z",
+      "utcEnd": "2026-10-10T12:49:47Z",
+      "seconds": 19.962733507156372,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-lint-result.json",
+      "resultSha256": "65be82a59891ab7f52cf60ed0ad5b4fa6094bb1215cb0c0ea6bc3479c0eab218",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxObservedBytes": 7624587632
+    },
+    {
+      "name": "dwi15-manifest-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/application/enterprise/evaluate-decision-estimation.test.ts",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:46:17Z",
+      "utcEnd": "2026-10-10T12:46:20Z",
+      "seconds": 3.18734073638916,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-manifest-red-result.json",
+      "resultSha256": "ab55e30ab8d0958de315de506b942deaa17d59ae81d47aa6c69407c43bceb310",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-manifest-red.log",
+      "logSha256": "07a5b5b3d5efc843afe6746fb689d03fc4e3d07f5ca94128e98b8c0b87d6d312",
+      "maxObservedBytes": 7624509900
+    },
+    {
+      "name": "dwi15-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:33:15Z",
+      "utcEnd": "2026-10-10T12:33:26Z",
+      "seconds": 10.524863958358765,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-red-result.json",
+      "resultSha256": "6976902e151f20fff08e60a8dfe1b10fda43417f88b19516b1c9e03c02e4525a",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-red.log",
+      "logSha256": "418a7d39eaca32a14b66d6060fc18710288cd0a18304354a8e81cc4242ed40e9",
+      "maxObservedBytes": 7624405516
+    },
+    {
+      "name": "dwi15-tests-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-estimation-policy.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-estimation.test.ts",
+        "test/unit/domain/enterprise/sensitivity.test.ts",
+        "test/unit/domain/enterprise/operating-time.test.ts",
+        "test/unit/domain/enterprise/acceptance-variable-cost.test.ts",
+        "test/unit/domain/enterprise/decision-readiness.test.ts",
+        "test/unit/domain/enterprise/decision-readiness-fixed-contract.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:49:27Z",
+      "utcEnd": "2026-10-10T12:49:36Z",
+      "seconds": 8.739249229431152,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-tests-final-result.json",
+      "resultSha256": "c78c8e825929f55ae12a991399e8f16c093fecdcd188911b45e15213805cf34d",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-tests-final.log",
+      "logSha256": "492362594d93e148d57ac5f9c506833bd00e1d028d1a218af7cdda635fad275e",
+      "maxObservedBytes": 7624576764
+    },
+    {
+      "name": "dwi15-type-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:43:41Z",
+      "utcEnd": "2026-10-10T12:43:59Z",
+      "seconds": 17.784565448760986,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-type-1-result.json",
+      "resultSha256": "868189855f1d0bbc3c929918dbc94991b4b53e27d849c586e54f7518bac56d5b",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-type-1.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7624497218
+    },
+    {
+      "name": "dwi15-type-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:49:27Z",
+      "utcEnd": "2026-10-10T12:49:44Z",
+      "seconds": 16.701743364334106,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-type-final-result.json",
+      "resultSha256": "404fe5f90fca79c321dbfc7d8fad3548620168e49bfc4073257324b2c7f53f1b",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi15-type-final.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7624587632
+    }
+  ],
+  "preservedNormalizedSha256": {
+    "drizzle/meta/_journal.json": "a2a22259ee0cba2d0a528cb9834369a20d2634ac20ed136d2c5b401cd2abf187",
+    "src/domain/enterprise/sensitivity.ts": "52c029782139d9cf1649854b782a5ebe836d6328d6020a7fe78c87f4bdcca9a0",
+    "src/domain/enterprise/operating-time.ts": "1294cf48605d5df72996210697c3f76f93f103281e0c858af7d5eb747b067089",
+    "src/domain/enterprise/decision-readiness.ts": "cefaee108e635b0232d53d7d1329fc8326eb3797434276e6c98d8453e890e7de",
+    "src/application/enterprise/use-cases/list-required-evidence.ts": "68b85745bedc1d151422a1dffacc1b271aece90e5d16c0d226c0775402024158",
+    "src/application/enterprise/use-cases/enterprise-operations.ts": "deaef295987f0ce4d0ec7a52713541bc27ee684cf1063f561acb684b761b500a",
+    "src/infrastructure/reference-data/gpu-prices/2026-10.json": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+    "src/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492",
+    "src/infrastructure/reference-data/releases/2026-06-workbook.json": "68caabe8809562c11b4dcec7852f9c78508e99414d837744fe2c45f04cb86754",
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/existing-task-map.csv": "70a5d7252605236019218142f1b962e3554fd9fa1cea2a041864ed47ee7be72f",
+    "docs/plans/enterprise-decision-workflow/existing-acceptance-map.csv": "6b39397fb539b710fe5f7cfd8c082184d7983962085de25fb5c87d2fe86039c1"
+  },
+  "redGreen": {
+    "missingDomain": "dwi15-red",
+    "samePointInconsistency": "dwi15-boundary-red",
+    "emptyRequirementsAndPointHash": "dwi15-manifest-red",
+    "final": "dwi15-tests-final"
+  },
+  "oracles": [
+    {
+      "case": "DBE-21 declared scenario reversal",
+      "expected": {
+        "lowWinner": "candidate",
+        "highWinner": "baseline",
+        "differenceRange": [
+          "-20",
+          "20"
+        ],
+        "variable": "demand"
+      },
+      "actual": {
+        "lowWinner": "candidate",
+        "highWinner": "baseline",
+        "differenceRange": [
+          "-20",
+          "20"
+        ],
+        "variable": "demand"
+      }
+    },
+    {
+      "case": "existing operating engine low demand",
+      "expected": {
+        "baseline": "88",
+        "candidate": "144"
+      },
+      "actual": {
+        "baseline": "88",
+        "candidate": "144"
+      },
+      "currency": "USD"
+    },
+    {
+      "case": "existing operating engine high demand",
+      "expected": {
+        "baseline": "352",
+        "candidate": "276"
+      },
+      "actual": {
+        "baseline": "352",
+        "candidate": "276"
+      },
+      "currency": "USD"
+    },
+    {
+      "case": "paired difference range",
+      "expected": [
+        "-76",
+        "56"
+      ],
+      "actual": [
+        "-76",
+        "56"
+      ],
+      "currency": "USD"
+    },
+    {
+      "case": "mandatory conditions",
+      "expected": "quality/security remain before monetary sensitivity; empty list is not_configured",
+      "actual": "assertions passed"
+    }
+  ],
+  "interpretation": {
+    "stability": "configured scenarios only",
+    "switches": "observed scenario changes, not exact roots",
+    "jointChanges": "no invented individual effects",
+    "readiness": "declared conditions only",
+    "expectedInformationValue": null,
+    "selectionRecommended": false
+  },
+  "accessValidation": "restricted check input rejected before evaluation; real current access and evidence checks remain at DWI-16 caller",
+  "schemaChanged": false,
+  "httpAdded": false,
+  "browserVerified": false,
+  "fixtures": "synthetic cost/effort/range fixtures; no actual customer or market outcome validation",
+  "storage": {
+    "capBytes": 8589934592,
+    "minimumFreeBytes": 17179869184,
+    "deletedExistingEvidence": false
+  },
+  "customerConnection": "held",
+  "customerEndpointCalls": 0,
+  "productionRelease": "not_requested",
+  "remainingVerification": [
+    "DWI-16 공통 전체 비용 평가·고정 입력·현재 접근·저장",
+    "DWI-19 제약·측정과 확인 상태 연결",
+    "DWI-20 GPU 계단·다른 축·전환 구간",
+    "DWI-23 화면·DWI-39 내보내기",
+    "전체 품질·실제 PG·복원·브라우저"
+  ]
+}
