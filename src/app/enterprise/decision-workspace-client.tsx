@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { DecisionWorkspaceAnalysis } from './decision-workspace-analysis'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type {
   DecisionWorkspaceDto,
@@ -99,12 +100,12 @@ function WorkspaceTarget({
       mutation.current?.abort()
     }
   }, [client, cases, scope.organizationId, scope.dataMode, caseId, evaluationRunId, attempt])
-  const clearForDenied = (error: unknown) => {
+  const clearForDenied = useCallback((error: unknown) => {
     if (error instanceof PlatformApiError && [401, 403, 404].includes(error.status)) {
       setState({ status: 'error', message: platformScreenError(error).message })
       setDetail(null)
     }
-  }
+  }, [])
   const readAgain = () => {
     setState({ status: 'loading' })
     setDetail(null)
@@ -245,6 +246,14 @@ function WorkspaceTarget({
       {view && (
         <DecisionWorkspaceScreen
           view={view}
+          analysis={
+            <DecisionWorkspaceAnalysis
+              api={api}
+              view={view}
+              canEvaluate={canEvaluate}
+              onDenied={clearForDenied}
+            />
+          }
           onDetails={(graph, point) => void openDetails(graph, point)}
           onEvaluate={() => void evaluate()}
           busy={busy}

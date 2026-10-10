@@ -1,6 +1,6 @@
 ﻿handoff_id,producer_task,consumer_task,release_owner,required_artifact,verification,observed_status,evidence
 H01,DWI-06,DWI-07,DWI-06,재현 가능한 합성 원천과 syntheticDependency,실제 SQL 저장·재조회에서도 합성 의존과 고정 식별 유지,observed_local,docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-07/result.json
-H02,DWI-06,DWI-23,DWI-06,동일 seed의 원천과 공개 참조 결합,브라우저 요약·차트·상세에서 합성 의존 표시,partial,docs/operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json;docs/operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json
+H02,DWI-06,DWI-23,DWI-06,동일 seed의 원천과 공개 참조 결합,브라우저 요약·차트·상세에서 합성 의존 표시,partial,docs/operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json;docs/operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json;docs/operations/enterprise-decision-workflow/implementation-20261010/jobs-20261011/result.json
 H03,DWI-06,DWI-39,DWI-06,서버 저장 결과의 합성 의존과 원천 참조,CSV·보고·공유에서도 합성 의존 보존,pending,
 H04,DWI-08,DWI-16,DWI-08,현재 원천 사슬 판정과 고정 source revision/hash,평가 manifest에 정확한 원천 참조 저장 및 정정 후 과거 hash 보존,partial,docs/operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json;docs/operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json
 H05,DWI-08,DWI-24,DWI-24,정정으로 영향받는 평가·안건 관계,같은 정정의 신호 중복 방지와 재검토 근거 연결,pending,
@@ -9,7 +9,7 @@ H07,DWI-09,DWI-16,DWI-16,고정 매핑 개정·배부·미배부·출처 상태,
 H08,DWI-09,DWI-36,DWI-36,공유 원천의 고정 사건과 업무별 배부,조합에서 공유 원천 1회 및 배부와 미배부의 보존,pending,
 H09,DWI-10,DWI-23,DWI-10,새 사실과 원천별 dataThrough·지연·실패 상태,자동 공급 후 D02 자료 상태와 새 평가 가능 상태 갱신,partial,docs/operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json
 H10,DWI-10,DWI-26,DWI-26,원천별 마지막 성공·미완료 범위와 변경 참조,D01이 지연과 부분 자료를 최신 전체 자료로 표시하지 않음,pending,
-H11,DWI-21,DWI-44,DWI-44,고정 입력 job·lease generation·receipt,실제 PG 동시 worker의 완료 발행 1회와 stale lease 거부,pending,
+H11,DWI-21,DWI-44,DWI-44,고정 입력 job·lease generation·receipt,실제 PG 동시 worker의 완료 발행 1회와 stale lease 거부,partial,docs/operations/enterprise-decision-workflow/implementation-20261010/jobs-20261011/result.json
 H12,DWI-30,DWI-44,DWI-30,양수 승인·예산 링크·잔액·멱등과 audit,실제 PG 동시 배정에서도 한도 보존과 실패 전체 rollback,pending,
 H13,DWI-39,DWI-42,DWI-42,화면·상세·CSV·보고·공유·캐시의 현재 접근,DBE34와 기존 관련 기준에서 권한 회수 후 파생값 노출 없음,partial,docs/operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json;docs/operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json
 H14,DWI-40,DWI-46,DWI-46,제거 목록·보존 reader·고정 형식·복원 commit,복원 후 과거 평가 재현과 명령 재전송 중복 없음,pending,

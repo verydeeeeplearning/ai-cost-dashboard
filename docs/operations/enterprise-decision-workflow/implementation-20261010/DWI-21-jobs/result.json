@@ -1,0 +1,77 @@
+{
+  "task": "DWI-21-jobs",
+  "baseline": "88f9f102",
+  "status": "verified_local_cost_graph_jobs",
+  "overallDWI21": "in_progress",
+  "storage": "existing workflow records/revisions schemaVersion2 plus immutable result receipt",
+  "migration": "0065_decision_analysis_jobs.sql",
+  "engineArtifactHash": "f411bb7041a360d53e017bc5c2f7becc0036b573dd048d585bc7204e6fd499f4",
+  "green": [
+    {
+      "run": "dwi21-jobs-db-green",
+      "passed": 6,
+      "storage": "PGlite real SQL",
+      "calculation": "actual G01/G02 cost graphs"
+    },
+    {
+      "run": "dwi21-jobs-math-final",
+      "passed": 1,
+      "assertion": "rehash of incorrect amount rejected by actual preserved engine replay"
+    }
+  ],
+  "earlierEvidence": [
+    {
+      "run": "dwi21-jobs-sql-red",
+      "status": "aborted_same_client_concurrency_not_feature_red"
+    },
+    {
+      "run": "dwi21-jobs-sql-green",
+      "passed": 5,
+      "failed": 1,
+      "failure": "default 5-second timeout before moving to DB suite"
+    }
+  ],
+  "rootReportedIntegration": [
+    "dwi21-http-green-05",
+    "browser enqueue/completed/reload with GET writes0"
+  ],
+  "invariants": [
+    "fixed primary evaluation and case revision",
+    "server hydrated full source manifest",
+    "current read/process rights rechecked",
+    "calculation outside transaction",
+    "lease owner/generation/expiry CAS",
+    "bounded attempts and backoff",
+    "cancel and stale completion rejected",
+    "immutable result and receipt once",
+    "same transaction audit and completion rollback",
+    "strict document and actual engine reproduction"
+  ],
+  "remaining": [
+    "actual PostgreSQL multi-client verification",
+    "autonomous server consumer/cron",
+    "sensitivity fixed economic model activation",
+    "whole-stage validation by root",
+    "customer integration and production release"
+  ],
+  "sourceHashStatus": "captured_after_root_source_format",
+  "sourceHashes": {
+    "src/domain/enterprise/analysis-job.ts": "e37a8724b2412b68d368787e1b6b3c756ef11d3cf547a2378dc8ba8b1a171c03",
+    "src/domain/enterprise/decision-workflow.ts": "f63d1257f1ec2295565dc42159cf41ce325d4f327d16de7cc0384855ae851884",
+    "src/application/enterprise/dtos/decision-analysis-jobs.ts": "34193a3a44cc6ab0c1ca8a70ae3fc5762518f61139d0210f3b8b1d42f5be0520",
+    "src/application/enterprise/ports/decision-analysis-jobs.ts": "0e1ebc585e65e35a0a9ea5c7b4f00bbcd35e703f7fa0789e87432a6643e07894",
+    "src/application/enterprise/ports/decision-analysis-executor.ts": "b0cdb57f68a3685def10cc7555f9e18b7507f36ab693de650c020044cce30284",
+    "src/application/enterprise/use-cases/run-decision-analysis-job.ts": "ed1ef6960c4d65db4bda0cbb3147099bf8a397099dc17ebb00d10179b0044d1b",
+    "src/infrastructure/persistence/decision-analysis-job-schema.ts": "3cacced2e131bf55b504521028f18c718238836d8a4d3a97df6043a59964f16f",
+    "src/infrastructure/persistence/decision-cost-graph-document-schema.ts": "efee1cfed245cbf82b4541fa971f9f61113f1d260faa007b2119825a0dfed188",
+    "src/infrastructure/persistence/decision-workflow-schema.ts": "a2b0939f0c8897718f44fe45a35ab881a69de6ed08120013e298123ac11d8938",
+    "src/infrastructure/db/schema/enterprise-analysis-jobs.ts": "dc55498452267584d09c9368d5303b7dd8f4eebd3e7a63213d0d12f07ba4f3e3",
+    "src/infrastructure/db/schema/enterprise-decision-workflow.ts": "1913aa002e95a3eb88a16ef025e915a296279de2d63419df7718f429645b41d2",
+    "src/infrastructure/db/repositories/decision-analysis-job-repository.ts": "c50fc0d35201e4ba213ef4cff168ab42dd2fcba9ffb60975e32e48d4fc48bbeb",
+    "drizzle/0065_decision_analysis_jobs.sql": "2d316450ec510f1c760517086651a7814326c0dfa5dbb958e6098e901257a611",
+    "test/integration/db/enterprise/decision-analysis-jobs.test.ts": "72b27b1b76492902c76508d789e518fdb11db0145fef1d8b12da72723790dd65",
+    "test/unit/infrastructure/db/repositories/decision-analysis-job-repository.test.ts": "050dccd9d839f4e57daf1650fa9a046c981931210096a53e5dce994333d2fb4a",
+    "test/integration/db/enterprise/decision-workflow-references.test.ts": "374fb00abddb56d55dd649697ddba41f5e7e8b1d5f4ca3cf0f86b38ae420dc9c",
+    "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts": "ed6ab67adc1ba933d084e8a3a2d58c0eff2ae2457893d56c567718697ab8c0f7"
+  }
+}

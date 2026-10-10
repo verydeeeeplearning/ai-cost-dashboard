@@ -1,0 +1,4805 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 민감도 SVG 지점에서 Enter로 근거를 열고 Escape로 같은 지점에 초점을 돌립니다
+g: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx (9 tests | 1 failed) 1858ms
+   ❯ D02 고정 분석 그래프와 작업 상태 (9)
+     × 민감도 SVG 지점에서 Enter로 근거를 열고 Escape로 같은 지점에 초점을 돌립니다 312ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 민감도 SVG 지점에서 Enter로 근거를 열고 Escape로 같은 지점에 초점을 돌립니다
+AssertionError: expected <body style><div>…(1)</div></body> to be SVGGElement{ …(2), [Symbol(SameObject caches)]: { …(2) } } // Object.is equality
+
+- Expected
++ Received
+
+@@ -1,5 +1,708 @@
++ <body
++   style=""
++ >
++   <div>
++     <div
++       class="_analysis_800e0a"
++     >
++       <section
++         aria-label="분석 상태"
++         class="_panel_ab6d17 "
++       >
++         <h2>
++           분석 상태
++         </h2>
++         <div
++           class="_actions_800e0a"
++         >
++           <button
++             class="_button_ab6d17"
++             type="button"
++           >
++             비용 추이·변화 분석
++           </button>
++           <button
++             class="_button_ab6d17"
++             type="button"
++           >
++             수요 전환 조건 분석
++           </button>
++         </div>
++         <p>
++           수집 자료와 고정 가정을 사용합니다. 원천 금액이나 식별자를 다시 입력할 필요가 없습니다.
++         </p>
++       </section>
++       <section>
++         <section
++           aria-label="비용 추이"
++           class="_panel_ab6d17 "
++         >
++           <h2>
++             비용 추이
++           </h2>
++           <p>
++             관측·전망·예산을 합산하지 않습니다. 점선 막대는 확인된 부분이며 전체 비용이 아닙니다.
++           </p>
++           <figure
++             class="_figure_546195"
++           >
++             <figcaption
++               class="_caption_546195"
++             >
++               <span
++                 aria-label="비용 추이 표시 방식"
++                 class="_toggle_546195"
++                 role="group"
++               >
++                 <button
++                   aria-pressed="true"
++                   class="_toggleButton_546195"
++                   type="button"
++                 >
++                   그래프로 보기
++                 </button>
++                 <button
++                   aria-pressed="false"
++                   class="_toggleButton_546195"
++                   type="button"
++                 >
++                   표로 보기
++                 </button>
++               </span>
++             </figcaption>
++             <div
++               class="_bars_6f8a34"
++             >
++               <button
++                 aria-description="9,007,199,254,740,993.125 KRW · 확인된 부분"
++                 aria-label="관측 청구 비용 근거"
++                 class="_costRow_6f8a34"
++                 data-point="observed-partial"
++                 type="button"
++               >
++                 <span
++                   class="_rowTitle_6f8a34"
++                 >
++                   관측 청구
++                    · 
++                   2026-09-01
++                    ~
++                    
++                   2026-09-15
++                   <small>
++                     부분 기간
++                   </small>
++                 </span>
++                 <span
++                   aria-hidden="true"
++                   class="_plot_6f8a34"
++                 >
++                   <span
++                     class="_zero_6f8a34"
++                     style="left: 0%;"
++                   />
++                   <span
++                     class="_bar_6f8a34"
++                     data-bar="true"
++                     data-partial="true"
++                     data-zero="false"
++                     style="left: 0%; width: 100%;"
++                   />
++                 </span>
++                 <span
++                   class="_amount_800e0a"
++                 >
++                   <span
++                     class="_value_331e76"
++                     data-status="unknown"
++                   >
++                     <span
++                       class="_state_331e76"
++                     >
++                       <span
++                         aria-hidden="true"
++                         class="_icon_331e76"
++                         data-icon="unknown"
++                       >
++                         <svg
++                           aria-hidden="true"
++                           class="_icon_a9a990"
++                           focusable="false"
++                           viewBox="0 0 16 16"
++                         >
++                           <path
++                             d="M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"
++                           />
++                         </svg>
++                       </span>
++                       <span
++                         title="전체 금액을 확인하지 못했습니다."
++                       >
++                         미산정
++                       </span>
++                     </span>
++                   </span>
++                   <span>
++                     9,007,199,254,740,993.125
++                      
++                     KRW
++                   </span>
++                   <small>
++                     확인된 부분 · 전체 비용 미확인
++                   </small>
++                 </span>
++               </button>
++               <button
++                 aria-description="비용 미확인"
++                 aria-label="전망 비용 근거"
++                 class="_costRow_6f8a34"
++                 data-point="remaining-forecast"
++                 type="button"
++               >
++                 <span
++                   class="_rowTitle_6f8a34"
++                 >
++                   전망
++                    · 
++                   2026-09-15
++                    ~
++                    
++                   2026-10-01
++                   <small>
++                     부분 기간
++                   </small>
++                 </span>
++                 <span
++                   aria-hidden="true"
++                   class="_plot_6f8a34"
++                 >
++                   <span
++                     class="_zero_6f8a34"
++                     style="left: 0%;"
++                   />
++                 </span>
++                 <span
++                   class="_amount_800e0a"
++                 >
++                   <span
++                     class="_value_331e76"
++                     data-status="unknown"
++                   >
++                     <span
++                       class="_state_331e76"
++                     >
++                       <span
++                         aria-hidden="true"
++                         class="_icon_331e76"
++                         data-icon="unknown"
++                       >
++                         <svg
++                           aria-hidden="true"
++                           class="_icon_a9a990"
++                           focusable="false"
++                           viewBox="0 0 16 16"
++                         >
++                           <path
++                             d="M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"
++                           />
++                         </svg>
++                       </span>
++                       <span
++                         title="전체 금액을 확인하지 못했습니다."
++                       >
++                         미산정
++                       </span>
++                     </span>
++                   </span>
++                   <span>
++                     비용 미확인
++                   </span>
++                 </span>
++               </button>
++               <button
++                 aria-description="0 KRW"
++                 aria-label="예산 비용 근거"
++                 class="_costRow_6f8a34"
++                 data-point="budget"
++                 type="button"
++               >
++                 <span
++                   class="_rowTitle_6f8a34"
++                 >
++                   예산
++                    · 
++                   2026-09-01
++                    ~
++                    
++                   2026-10-01
++                 </span>
++                 <span
++                   aria-hidden="true"
++                   class="_plot_6f8a34"
++                 >
++                   <span
++                     class="_zero_6f8a34"
++                     style="left: 0%;"
++                   />
++                   <span
++                     class="_bar_6f8a34"
++                     data-bar="true"
++                     data-partial="false"
++                     data-zero="true"
++                     style="left: 0%; width: 2px;"
++                   />
++                 </span>
++                 <span
++                   class="_amount_800e0a"
++                 >
++                   <span>
++                     0
++                      
++                     KRW
++                   </span>
++                 </span>
++               </button>
++               <p
++                 class="_axis_6f8a34"
++               >
++                 0에서 시작하는 동일 금액 축
++                  ·
++                  
++                 KRW
++               </p>
++             </div>
++           </figure>
++         </section>
++       </section>
++       <section>
++         <section
++           aria-label="비용 변화 요인"
++           class="_panel_ab6d17 "
++         >
++           <h2>
++             비용 변화 요인
++           </h2>
++           <p>
++             고정 순서로 설명한 변화이며 검증된 인과 효과가 아닙니다. 확인하지 못한 변화는 미설명 차이로 남습니다.
++           </p>
++           <figure
++             class="_figure_546195"
++           >
++             <figcaption
++               class="_caption_546195"
++             >
++               <span
++                 aria-label="비용 변화 요인 표시 방식"
++                 class="_toggle_546195"
++                 role="group"
++               >
++                 <button
++                   aria-pressed="true"
++                   class="_toggleButton_546195"
++                   type="button"
++                 >
++                   그래프로 보기
++                 </button>
++                 <button
++                   aria-pressed="false"
++                   class="_toggleButton_546195"
++                   type="button"
++                 >
++                   표로 보기
++                 </button>
++               </span>
++             </figcaption>
++             <div
++               class="_bars_6f8a34"
++             >
++               <button
++                 aria-description="9,000,000 KRW"
++                 aria-label="시작 비용 근거"
++                 class="_costRow_6f8a34"
++                 data-point="opening"
++                 type="button"
++               >
++                 <span
++                   class="_rowTitle_6f8a34"
++                 >
++                   시작 비용
++                 </span>
++                 <span
++                   aria-hidden="true"
++                   class="_plot_6f8a34"
++                 >
++                   <span
++                     class="_zero_6f8a34"
++                     style="left: 0%;"
++                   />
++                   <span
++                     class="_bar_6f8a34"
++                     data-bar="true"
++                     data-partial="false"
++                     data-zero="false"
++                     style="left: 0%; width: 76.9230769231%;"
++                   />
++                 </span>
++                 <span
++                   class="_amount_800e0a"
++                 >
++                   <span>
++                     9,000,000
++                      
++                     KRW
++                   </span>
++                 </span>
++               </button>
++               <button
++                 aria-description="2,000,000 KRW"
++                 aria-label="처리량 근거"
++                 class="_costRow_6f8a34"
++                 data-point="throughput"
++                 type="button"
++               >
++                 <span
++                   class="_rowTitle_6f8a34"
++                 >
++                   처리량
++                 </span>
++                 <span
++                   aria-hidden="true"
++                   class="_plot_6f8a34"
++                 >
++                   <span
++                     class="_zero_6f8a34"
++                     style="left: 0%;"
++                   />
++                   <span
++                     class="_bar_6f8a34"
++                     data-bar="true"
++                     data-partial="false"
++                     data-zero="false"
++                     style="left: 76.9230769231%; width: 17.09401709400001%;"
++                   />
++                 </span>
++                 <span
++                   class="_amount_800e0a"
++                 >
++                   <span>
++                     2,000,000
++                      
++                     KRW
++                   </span>
++                 </span>
++               </button>
++               <button
++                 aria-description="400,000 KRW"
++                 aria-label="모델 구성 근거"
++                 class="_costRow_6f8a34"
++                 data-point="model_mix"
++                 type="button"
++               >
++                 <span
++                   class="_rowTitle_6f8a34"
++                 >
++                   모델 구성
++                 </span>
++                 <span
++                   aria-hidden="true"
++                   class="_plot_6f8a34"
++                 >
++                   <span
++                     class="_zero_6f8a34"
++                     style="left: 0%;"
++                   />
++                   <span
++                     class="_bar_6f8a34"
++                     data-bar="true"
++                     data-partial="false"
++                     data-zero="false"
++                     style="left: 94.0170940171%; width: 3.418803418799996%;"
++                   />
++                 </span>
++                 <span
++                   class="_amount_800e0a"
++                 >
++                   <span>
++                     400,000
++                      
++                     KRW
++                   </span>
++                 </span>
++               </button>
++               <button
++                 aria-description="300,000 KRW"
++                 aria-label="재시도 근거"
++                 class="_costRow_6f8a34"
++                 data-point="retry"
++                 type="button"
++               >
++                 <span
++                   class="_rowTitle_6f8a34"
++                 >
++                   재시도
++                 </span>
++                 <span
++                   aria-hidden="true"
++                   class="_plot_6f8a34"
++                 >
++                   <span
++                     class="_zero_6f8a34"
++                     style="left: 0%;"
++                   />
++                   <span
++                     class="_bar_6f8a34"
++                     data-bar="true"
++                     data-partial="false"
++                     data-zero="false"
++                     style="left: 97.4358974359%; width: 2.564102564099997%;"
++                   />
++                 </span>
++                 <span
++                   class="_amount_800e0a"
++                 >
++                   <span>
++                     300,000
++                      
++                     KRW
++                   </span>
++                 </span>
++               </button>
++               <button
++                 aria-description="-700,000 KRW"
++                 aria-label="캐시 근거"
++                 class="_costRow_6f8a34"
++                 data-point="cache"
++                 type="button"
++               >
++                 <span
++                   class="_rowTitle_6f8a34"
++                 >
++                   캐시
++                 </span>
++                 <span
++                   aria-hidden="true"
++                   class="_plot_6f8a34"
++                 >
++                   <span
++                     class="_zero_6f8a34"
++                     style="left: 0%;"
++                   />
++                   <span
++                     class="_bar_6f8a34"
++                     data-bar="true"
++                     data-partial="false"
++                     data-zero="false"
++                     style="left: 94.0170940171%; width: 5.982905982899993%;"
++                   />
++                 </span>
++                 <span
++                   class="_amount_800e0a"
++                 >
++                   <span>
++                     -700,000
++                      
++                     KRW
++                   </span>
++                 </span>
++               </button>
++               <button
++                 aria-description="0 KRW"
++                 aria-label="미설명 차이 근거"
++                 class="_costRow_6f8a34"
++                 data-point="residual"
++                 type="button"
++               >
++                 <span
++                   class="_rowTitle_6f8a34"
++                 >
++                   미설명 차이
++                 </span>
++                 <span
++                   aria-hidden="true"
++                   class="_plot_6f8a34"
++                 >
++                   <span
++                     class="_zero_6f8a34"
++                     style="left: 0%;"
++                   />
++                   <span
++                     class="_bar_6f8a34"
++                     data-bar="true"
++                     data-partial="false"
++                     data-zero="true"
++                     style="left: 94.0170940171%; width: 2px;"
++                   />
++                 </span>
++                 <span
++                   class="_amount_800e0a"
++                 >
++                   <span>
++                     0
++                      
++                     KRW
++                   </span>
++                 </span>
++               </button>
++               <button
++                 aria-description="11,000,000 KRW"
++                 aria-label="종료 비용 근거"
++                 class="_costRow_6f8a34"
++                 data-point="closing"
++                 type="button"
++               >
++                 <span
++                   class="_rowTitle_6f8a34"
++                 >
++                   종료 비용
++                 </span>
++                 <span
++                   aria-hidden="true"
++                   class="_plot_6f8a34"
++                 >
++                   <span
++                     class="_zero_6f8a34"
++                     style="left: 0%;"
++                   />
++                   <span
++                     class="_bar_6f8a34"
++                     data-bar="true"
++                     data-partial="false"
++                     data-zero="false"
++                     style="left: 0%; width: 94.0170940171%;"
++                   />
++                 </span>
++                 <span
++                   class="_amount_800e0a"
++                 >
++                   <span>
++                     11,000,000
++                      
++                     KRW
++                   </span>
++                 </span>
++               </button>
++             </div>
++           </figure>
++         </section>
++       </section>
++       <section>
++         <section
++           aria-label="수요별 전환 조건"
++           class="_panel_ab6d17 "
++         >
++           <h2>
++             수요별 전환 조건
++           </h2>
++           <p>
++             직접비의 조건부 비교입니다. 전체 TCA·품질 통과·구매 추천을 확정하지 않습니다. 구간 경계에서 선을 연결하지 않습니다.
++           </p>
++           <ul
++             class="_legend_546195"
++           >
++             <li>
++               <span
++                 aria-hidden="true"
++                 class="_swatch_546195"
++                 style="background: var(--series-1);"
++               />
++               API 구성 개선
++             </li>
++             <li>
++               <span
++                 aria-hidden="true"
++                 class="_swatch_546195"
++                 style="background: var(--series-2);"
++               />
++               자체 GPU
++             </li>
++           </ul>
++           <figure
++             class="_figure_546195"
++           >
++             <figcaption
++               class="_caption_546195"
++             >
++               <span
++                 aria-label="수요별 전환 조건 표시 방식"
++                 class="_toggle_546195"
++                 role="group"
++               >
++                 <button
++                   aria-pressed="true"
++                   class="_toggleButton_546195"
++                   type="button"
++                 >
++                   그래프로 보기
++                 </button>
++                 <button
++                   aria-pressed="false"
++                   class="_toggleButton_546195"
++                   type="button"
++                 >
++                   표로 보기
++                 </button>
++               </span>
++             </figcaption>
++             <div
++               aria-label="수요별 고정 비용 곡선 가로 스크롤"
++               class="_plotScroll_800e0a"
++               role="region"
++               tabindex="0"
++             >
++               <svg
++                 aria-label="수요별 고정 비용 곡선"
++                 class="_svg_546195 _curve_800e0a"
++                 role="group"
++                 viewBox="0 0 700 300"
++               >
++                 <line
++                   class="_grid_546195"
++                   x1="60"
++                   x2="640"
++                   y1="245"
++                   y2="245"
++                 />
++                 <text
++                   x="10"
++                   y="239"
++                 >
++                   0 
++                   KRW
++                 </text>
++                 <polyline
++                   data-alternative="baseline"
++                   data-segment="original-capacity"
++                   fill="none"
++                   points="60,227.4284304048 60,227.4284304048 257.72727272722,165.2369200394 323.6363636361,144.5064165844 356.59090909112,134.1411648568 368.9488636361,130.25419545900002 372.03835227278,129.2824531096 373.58309659112,128.7965819348 374.35546875,128.5536463474 374.74165482944,128.4321785538 374.8382013493,128.40181160539998 374.88647460952,128.38662813119998 374.89854292414,128.3828322626 374.89892005928,128.3827136418 374.8989672011,128.3826988142 374.8989789867,128.3826951072 374.8989848795,128.3826932538 374.8989878259,128.382692327 374.89898929852,128.3826918636 374.89898966682,128.38269174779998 374.89898985126,128.38269169 374.89898989708,128.3826916754 374.89898989882,128.382691675 374.8989898994,128.38269167480001 374.89898989998,128.38269167459998 374.89898990288,128.3826916736 374.89898990868,128.3826916718 374.89898992028,128.38269166819998 374.89898994348,128.382691661 374.89899003512,128.382691632 374.89899077172,128.3826914004 374.89901434292,128.3826839866 374.89910862656,128.3826543312 374.89929719384,128.3825950208 374.90005146354,128.38235777900002 374.90156000294,128.3818832954 374.90457708174,128.3809343284 374.91061123934,128.379036394 374.93474786916,128.37144465699998 375.12784090888,128.31071076019998 381.30681818166,126.3672260612 406.02272727278,118.5932872656 455.45454545444,103.04540967419999 455.45454545444,103.04540967419999"
++                   stroke="var(--series-1)"
++                   stroke-width="2"
++                 />
++                 <polyline
++                   data-alternative="candidate"
++                   data-segment="original-capacity"
++                   fill="none"
++                   points="60,156.6814741692 60,156.6814741692 257.72727272722,138.9124712076 323.6363636361,132.9894702204 356.59090909112,130.0279697268 368.9488636361,128.9174070418 372.03835227278,128.6397663706 373.58309659112,128.5009460348 374.35546875,128.43153586699998 374.74165482944,128.39683078320002 374.8382013493,128.3881545122 374.88647460952,128.3838163766 374.89854292414,128.3827318428 374.89892005928,128.3826979512 374.8989672011,128.3826937146 374.8989789867,128.3826926556 374.8989848795,128.382692126 374.8989878259,128.3826918612 374.89898929852,128.3826917288 374.89898966682,128.38269169580002 374.89898985126,128.38269167919998 374.89898989708,128.382691675 374.89898989882,128.382691675 374.8989898994,128.38269167480001 374.89898989998,128.38269167480001 374.89898990288,128.38269167459998 374.89898990868,128.382691674 374.89898992028,128.382691673 374.89898994348,128.382691671 374.89899003512,128.3826916626 374.89899077172,128.38269159639998 374.89901434292,128.3826894782 374.89910862656,128.3826810052 374.89929719384,128.38266405939999 374.90005146354,128.38259627600002 374.90156000294,128.3824607094 374.90457708174,128.3821895758 374.91061123934,128.38164730900002 374.93474786916,128.3794782412 375.12784090888,128.36212569920002 381.30681818166,127.8068443566 406.02272727278,125.5857189866 455.45454545444,121.1434682462 455.45454545444,121.1434682462"
++                   stroke="var(--series-2)"
++                   stroke-width="2"
++                 />
++                 <polyline
++                   data-alternative="baseline"
++                   data-segment="expanded-capacity"
++                   fill="none"
++                   points="455.45454545444,103.04540967419999 455.45718181834,103.044580454 478.52272727278,95.78973346500001 484.28977272722,93.97581441259999 485.73153409112,93.5223346496 486.09197443166,93.4089647088 486.18208451694,93.3806222236 486.20461203826,93.3735366022 486.21024391888,93.371765197 486.2116518886,93.37132234559999 486.21200388132,93.3712116328 486.2120918795,93.37118395460001 486.2121138789,93.37117703499999 486.21211937904,93.37117530520001 486.21212075364,93.3711748726 486.21212109758,93.3711747646 486.21212118342,93.3711747376 486.21212120488,93.37117473079999 486.2121212101,93.37117472899999 486.21212121184,93.37117472860001 486.21212121242,93.3711747284 486.212121213,93.3711747282 486.2121212159,93.37117472739999 486.21212122634,93.37117472400001 486.21212126926,93.3711747106 486.21212144152,93.3711746564 486.21212212882,93.37117444020001 486.2121248786,93.3711735752 486.2121358783,93.37117011539999 486.21217987768,93.3711562764 486.21235587404,93.37110092 486.2130598589,93.37087949439999 486.21587579892,93.3699937916 486.22713955958,93.36645098100001 486.27219460222,93.3522797384 486.45241477278,93.295594768 487.17329545444,93.0688548864 490.05681818166,92.1618953604 501.59090909112,88.5340572556 547.72727272722,74.0227048372 587.27272727278,61.584402764000004 640,45 640,45"
++                   stroke="var(--series-1)"
++                   stroke-width="2"
++                 />
++                 <polyline
++                   data-alternative="candidate"
++                   data-segment="expanded-capacity"
++                   fill="none"
++                   points="455.45454545444,96.13524185579999 455.45718181834,96.1350049358 478.52272727278,94.0621915104 484.28977272722,93.543928924 485.73153409112,93.41436327740001 486.09197443166,93.38197186580001 486.18208451694,93.3738740128 486.20461203826,93.3718495496 486.21024391888,93.3713434338 486.2116518886,93.37121690480001 486.21200388132,93.3711852726 486.2120918795,93.37117736459999 486.2121138789,93.3711753876 486.21211937904,93.37117489319999 486.21212075364,93.3711747698 486.21212109758,93.3711747388 486.21212118342,93.3711747312 486.21212120488,93.37117472919999 486.2121212101,93.37117472860001 486.21212121184,93.37117472860001 486.21212121242,93.37117472860001 486.212121213,93.3711747284 486.2121212159,93.3711747282 486.21212122634,93.37117472720001 486.21212126926,93.3711747234 486.21212144152,93.37117470800001 486.21212212882,93.37117464619999 486.2121248786,93.37117439900001 486.2121358783,93.3711734106 486.21217987768,93.3711694564 486.21235587404,93.3711536404 486.2130598589,93.37109037580001 486.21587579892,93.37083731800001 486.22713955958,93.3698250864 486.27219460222,93.36577616 486.45241477278,93.349580454 487.17329545444,93.2847976308 490.05681818166,93.0256663376 501.59090909112,91.9891411648 547.72727272722,87.84304047379999 587.27272727278,84.2892398816 640,79.55083909179999 640,79.55083909179999"
++                   stroke="var(--series-2)"
++                   stroke-width="2"
++                 />
+                  <g
+                    aria-description="305,400,000 KRW"
+                    aria-label="API 구성 개선 수요 100,000 비용 근거"
+                    class="_point_800e0a"
+                    data-point-kind="scenario"
+@@ -15,9 +718,4055 @@
+                      stroke="var(--series-1)"
+                      stroke-width="2"
+                    />
+                    <title>
+                      305,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="340,400,000 KRW"
++                   aria-label="자체 GPU 수요 100,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="100000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="323.6363636361"
++                     cy="132.9894702204"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     340,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="431,400,000 KRW"
++                   aria-label="API 구성 개선 수요 150,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="150000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="455.45454545444"
++                     cy="103.04540967419999"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     431,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="376,400,000 KRW"
++                   aria-label="자체 GPU 수요 150,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="150000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="455.45454545444"
++                     cy="121.1434682462"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     376,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="431,402,520 KRW"
++                   aria-label="API 구성 개선 수요 150,001 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="150001"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="455.45718181834"
++                     cy="103.044580454"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     431,402,520
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="452,400,720 KRW"
++                   aria-label="자체 GPU 수요 150,001 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="150001"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="455.45718181834"
++                     cy="96.1350049358"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     452,400,720
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="557,400,000 KRW"
++                   aria-label="API 구성 개선 수요 200,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="200000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="587.27272727278"
++                     cy="61.584402764000004"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     557,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="488,400,000 KRW"
++                   aria-label="자체 GPU 수요 200,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="200000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="587.27272727278"
++                     cy="84.2892398816"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     488,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="242,400,000 KRW"
++                   aria-label="API 구성 개선 수요 75,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="75000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="257.72727272722"
++                     cy="165.2369200394"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     242,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="322,400,000 KRW"
++                   aria-label="자체 GPU 수요 75,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="75000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="257.72727272722"
++                     cy="138.9124712076"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     322,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="519,600,000 KRW"
++                   aria-label="API 구성 개선 수요 185,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="185000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="547.72727272722"
++                     cy="74.0227048372"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     519,600,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="477,600,000 KRW"
++                   aria-label="자체 GPU 수요 185,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="185000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="547.72727272722"
++                     cy="87.84304047379999"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     477,600,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="431,400,000 KRW · 경계 한계값 · 실제 적용값 아님"
++                   aria-label="API 구성 개선 수요 150,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="boundary_limit"
++                   data-value="150000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="455.45454545444"
++                     cy="103.04540967419999"
++                     fill="var(--surface)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     431,400,000
++                      
++                     KRW
++                      · 경계 한계값
++                   </title>
++                 </g>
++                 <g
++                   aria-description="376,400,000 KRW · 경계 한계값 · 실제 적용값 아님"
++                   aria-label="자체 GPU 수요 150,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="boundary_limit"
++                   data-value="150000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="455.45454545444"
++                     cy="121.1434682462"
++                     fill="var(--surface)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     376,400,000
++                      
++                     KRW
++                      · 경계 한계값
++                   </title>
++                 </g>
++                 <g
++                   aria-description="431,400,000 KRW · 경계 한계값 · 실제 적용값 아님"
++                   aria-label="API 구성 개선 수요 150,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="boundary_limit"
++                   data-value="150000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="455.45454545444"
++                     cy="103.04540967419999"
++                     fill="var(--surface)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     431,400,000
++                      
++                     KRW
++                      · 경계 한계값
++                   </title>
++                 </g>
++                 <g
++                   aria-description="452,400,000 KRW · 경계 한계값 · 실제 적용값 아님"
++                   aria-label="자체 GPU 수요 150,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="boundary_limit"
++                   data-value="150000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="455.45454545444"
++                     cy="96.13524185579999"
++                     fill="var(--surface)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     452,400,000
++                      
++                     KRW
++                      · 경계 한계값
++                   </title>
++                 </g>
++                 <g
++                   aria-description="53,400,000 KRW · 경계 한계값 · 실제 적용값 아님"
++                   aria-label="API 구성 개선 수요 0 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="boundary_limit"
++                   data-value="0"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="60"
++                     cy="227.4284304048"
++                     fill="var(--surface)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     53,400,000
++                      
++                     KRW
++                      · 경계 한계값
++                   </title>
++                 </g>
++                 <g
++                   aria-description="268,400,000 KRW · 경계 한계값 · 실제 적용값 아님"
++                   aria-label="자체 GPU 수요 0 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="boundary_limit"
++                   data-value="0"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="60"
++                     cy="156.6814741692"
++                     fill="var(--surface)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     268,400,000
++                      
++                     KRW
++                      · 경계 한계값
++                   </title>
++                 </g>
++                 <g
++                   aria-description="336,900,000 KRW"
++                   aria-label="API 구성 개선 수요 112,500 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="112500"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="356.59090909112"
++                     cy="134.1411648568"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     336,900,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="349,400,000 KRW"
++                   aria-label="자체 GPU 수요 112,500 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="112500"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="356.59090909112"
++                     cy="130.0279697268"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     349,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="384,150,000 KRW"
++                   aria-label="API 구성 개선 수요 131,250 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="131250"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="406.02272727278"
++                     cy="118.5932872656"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     384,150,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="362,900,000 KRW"
++                   aria-label="자체 GPU 수요 131,250 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="131250"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="406.02272727278"
++                     cy="125.5857189866"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     362,900,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="360,525,000 KRW"
++                   aria-label="API 구성 개선 수요 121,875 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="121875"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="381.30681818166"
++                     cy="126.3672260612"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     360,525,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="356,150,000 KRW"
++                   aria-label="자체 GPU 수요 121,875 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="121875"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="381.30681818166"
++                     cy="127.8068443566"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     356,150,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="348,712,500 KRW"
++                   aria-label="API 구성 개선 수요 117,187.5 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="117187.5"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="368.9488636361"
++                     cy="130.25419545900002"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     348,712,500
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="352,775,000 KRW"
++                   aria-label="자체 GPU 수요 117,187.5 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="117187.5"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="368.9488636361"
++                     cy="128.9174070418"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     352,775,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,618,750 KRW"
++                   aria-label="API 구성 개선 수요 119,531.25 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119531.25"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="375.12784090888"
++                     cy="128.31071076019998"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,618,750
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,462,500 KRW"
++                   aria-label="자체 GPU 수요 119,531.25 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119531.25"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="375.12784090888"
++                     cy="128.36212569920002"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,462,500
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="351,665,625 KRW"
++                   aria-label="API 구성 개선 수요 118,359.375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="118359.375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="372.03835227278"
++                     cy="129.2824531096"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     351,665,625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="353,618,750 KRW"
++                   aria-label="자체 GPU 수요 118,359.375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="118359.375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="372.03835227278"
++                     cy="128.6397663706"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     353,618,750
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="353,142,187.5 KRW"
++                   aria-label="API 구성 개선 수요 118,945.3125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="118945.3125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="373.58309659112"
++                     cy="128.7965819348"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     353,142,187.5
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,040,625 KRW"
++                   aria-label="자체 GPU 수요 118,945.3125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="118945.3125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="373.58309659112"
++                     cy="128.5009460348"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,040,625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="353,880,468.75 KRW"
++                   aria-label="API 구성 개선 수요 119,238.28125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119238.28125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.35546875"
++                     cy="128.5536463474"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     353,880,468.75
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,251,562.5 KRW"
++                   aria-label="자체 GPU 수요 119,238.28125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119238.28125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.35546875"
++                     cy="128.43153586699998"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,251,562.5
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,249,609.375 KRW"
++                   aria-label="API 구성 개선 수요 119,384.765625 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119384.765625"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.74165482944"
++                     cy="128.4321785538"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,249,609.375
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,357,031.25 KRW"
++                   aria-label="자체 GPU 수요 119,384.765625 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119384.765625"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.74165482944"
++                     cy="128.39683078320002"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,357,031.25
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,434,179.6875 KRW"
++                   aria-label="API 구성 개선 수요 119,458.0078125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119458.0078125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.93474786916"
++                     cy="128.37144465699998"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,434,179.6875
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,409,765.625 KRW"
++                   aria-label="자체 GPU 수요 119,458.0078125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119458.0078125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.93474786916"
++                     cy="128.3794782412"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,409,765.625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,341,894.53125 KRW"
++                   aria-label="API 구성 개선 수요 119,421.38671875 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119421.38671875"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8382013493"
++                     cy="128.40181160539998"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,341,894.53125
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,383,398.4375 KRW"
++                   aria-label="자체 GPU 수요 119,421.38671875 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119421.38671875"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8382013493"
++                     cy="128.3881545122"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,383,398.4375
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,388,037.109375 KRW"
++                   aria-label="API 구성 개선 수요 119,439.697265625 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119439.697265625"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.88647460952"
++                     cy="128.38662813119998"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,388,037.109375
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,396,582.03125 KRW"
++                   aria-label="자체 GPU 수요 119,439.697265625 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119439.697265625"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.88647460952"
++                     cy="128.3838163766"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,396,582.03125
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,411,108.3984375 KRW"
++                   aria-label="API 구성 개선 수요 119,448.8525390625 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119448.8525390625"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.91061123934"
++                     cy="128.379036394"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,411,108.3984375
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,403,173.828125 KRW"
++                   aria-label="자체 GPU 수요 119,448.8525390625 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119448.8525390625"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.91061123934"
++                     cy="128.38164730900002"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,403,173.828125
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,572.75390625 KRW"
++                   aria-label="API 구성 개선 수요 119,444.27490234375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.27490234375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89854292414"
++                     cy="128.3828322626"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,572.75390625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,877.9296875 KRW"
++                   aria-label="자체 GPU 수요 119,444.27490234375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.27490234375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89854292414"
++                     cy="128.3827318428"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,877.9296875
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,405,340.576171875 KRW"
++                   aria-label="API 구성 개선 수요 119,446.563720703125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119446.563720703125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.90457708174"
++                     cy="128.3809343284"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,405,340.576171875
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,401,525.87890625 KRW"
++                   aria-label="자체 GPU 수요 119,446.563720703125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119446.563720703125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.90457708174"
++                     cy="128.3821895758"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,401,525.87890625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,402,456.66503906376 KRW"
++                   aria-label="API 구성 개선 수요 119,445.419311523438 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119445.419311523438"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.90156000294"
++                     cy="128.3818832954"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,402,456.66503906376
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,701.90429687536 KRW"
++                   aria-label="자체 GPU 수요 119,445.419311523438 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119445.419311523438"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.90156000294"
++                     cy="128.3824607094"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,701.90429687536
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,401,014.70947265688 KRW"
++                   aria-label="API 구성 개선 수요 119,444.847106933594 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.847106933594"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.90005146354"
++                     cy="128.38235777900002"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,401,014.70947265688
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,289.91699218768 KRW"
++                   aria-label="자체 GPU 수요 119,444.847106933594 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.847106933594"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.90005146354"
++                     cy="128.38259627600002"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,289.91699218768
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,293.73168945344 KRW"
++                   aria-label="API 구성 개선 수요 119,444.561004638672 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.561004638672"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89929719384"
++                     cy="128.3825950208"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,293.73168945344
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,083.92333984384 KRW"
++                   aria-label="자체 GPU 수요 119,444.561004638672 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.561004638672"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89929719384"
++                     cy="128.38266405939999"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,083.92333984384
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,933.24279785172 KRW"
++                   aria-label="API 구성 개선 수요 119,444.417953491211 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.417953491211"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89892005928"
++                     cy="128.3827136418"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,933.24279785172
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,980.92651367192 KRW"
++                   aria-label="자체 GPU 수요 119,444.417953491211 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.417953491211"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89892005928"
++                     cy="128.3826979512"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,980.92651367192
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,113.48724365384 KRW"
++                   aria-label="API 구성 개선 수요 119,444.489479064942 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.489479064942"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89910862656"
++                     cy="128.3826543312"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,113.48724365384
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,032.42492675824 KRW"
++                   aria-label="자체 GPU 수요 119,444.489479064942 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.489479064942"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89910862656"
++                     cy="128.3826810052"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,032.42492675824
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,023.36502075152 KRW"
++                   aria-label="API 구성 개선 수요 119,444.453716278076 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.453716278076"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89901434292"
++                     cy="128.3826839866"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,023.36502075152
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,006.67572021472 KRW"
++                   aria-label="자체 GPU 수요 119,444.453716278076 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.453716278076"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89901434292"
++                     cy="128.3826894782"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,006.67572021472
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,978.30390930288 KRW"
++                   aria-label="API 구성 개선 수요 119,444.435834884644 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.435834884644"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8989672011"
++                     cy="128.3826988142"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,978.30390930288
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,993.80111694368 KRW"
++                   aria-label="자체 GPU 수요 119,444.435834884644 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.435834884644"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8989672011"
++                     cy="128.3826937146"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,993.80111694368
+                       
+                      KRW
+                    </title>
+                  </g>
++                 <g
++                   aria-description="354,400,000.8344650272 KRW"
++                   aria-label="API 구성 개선 수요 119,444.44477558136 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.44477558136"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89899077172"
++                     cy="128.3826914004"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.8344650272
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.2384185792 KRW"
++                   aria-label="자체 GPU 수요 119,444.44477558136 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.44477558136"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89899077172"
++                     cy="128.38269159639998"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.2384185792
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,989.56918716504 KRW"
++                   aria-label="API 구성 개선 수요 119,444.440305233002 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.440305233002"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8989789867"
++                     cy="128.3826951072"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,989.56918716504
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,997.01976776144 KRW"
++                   aria-label="자체 GPU 수요 119,444.440305233002 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.440305233002"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8989789867"
++                     cy="128.3826926556"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,997.01976776144
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,995.20182609612 KRW"
++                   aria-label="API 구성 개선 수요 119,444.442540407181 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.442540407181"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8989848795"
++                     cy="128.3826932538"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,995.20182609612
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,998.62909317032 KRW"
++                   aria-label="자체 GPU 수요 119,444.442540407181 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.442540407181"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8989848795"
++                     cy="128.382692126"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,998.62909317032
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,998.0181455604 KRW"
++                   aria-label="API 구성 개선 수요 119,444.44365799427 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.44365799427"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8989878259"
++                     cy="128.382692327"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,998.0181455604
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.4337558744 KRW"
++                   aria-label="자체 GPU 수요 119,444.44365799427 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.44365799427"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8989878259"
++                     cy="128.3826918612"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.4337558744
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.4263052938 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444216787815 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444216787815"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898929852"
++                     cy="128.3826918636"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.4263052938
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.8360872268 KRW"
++                   aria-label="자체 GPU 수요 119,444.444216787815 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444216787815"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898929852"
++                     cy="128.3826917288"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.8360872268
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.13038516176 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444496184588 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444496184588"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89899003512"
++                     cy="128.382691632"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.13038516176
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.03725290336 KRW"
++                   aria-label="자체 GPU 수요 119,444.444496184588 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444496184588"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89899003512"
++                     cy="128.3826916626"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.03725290336
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.77834522904 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444356486202 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444356486202"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898966682"
++                     cy="128.38269174779998"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.77834522904
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.93667006544 KRW"
++                   aria-label="자체 GPU 수요 119,444.444356486202 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444356486202"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898966682"
++                     cy="128.38269169580002"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.93667006544
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.9543651954 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444426335395 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444426335395"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898985126"
++                     cy="128.38269169"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.9543651954
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.9869614844 KRW"
++                   aria-label="자체 GPU 수요 119,444.444426335395 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444426335395"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898985126"
++                     cy="128.38269167919998"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.9869614844
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.04237517984 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444461259992 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444461259992"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898994348"
++                     cy="128.382691661"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.04237517984
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.01210719424 KRW"
++                   aria-label="자체 GPU 수요 119,444.444461259992 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444461259992"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898994348"
++                     cy="128.382691671"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.01210719424
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.99837018888 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444443797694 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444443797694"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898989708"
++                     cy="128.3826916754"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.99837018888
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.99953433968 KRW"
++                   aria-label="자체 GPU 수요 119,444.444443797694 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444443797694"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898989708"
++                     cy="128.382691675"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.99953433968
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.02037268436 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444452528843 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444452528843"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898992028"
++                     cy="128.38269166819998"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.02037268436
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.00582076696 KRW"
++                   aria-label="자체 GPU 수요 119,444.444452528843 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444452528843"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898992028"
++                     cy="128.382691673"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.00582076696
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.00937143536 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444448163268 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444448163268"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898990868"
++                     cy="128.3826916718"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.00937143536
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.00267755296 KRW"
++                   aria-label="자체 GPU 수요 119,444.444448163268 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444448163268"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898990868"
++                     cy="128.382691674"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.00267755296
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.00387081212 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444445980481 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444445980481"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898990288"
++                     cy="128.3826916736"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.00387081212
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.00110594632 KRW"
++                   aria-label="자체 GPU 수요 119,444.444445980481 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444445980481"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898990288"
++                     cy="128.38269167459998"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.00110594632
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.00112050176 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444444889088 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444444889088"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898989998"
++                     cy="128.38269167459998"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.00112050176
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.00032014336 KRW"
++                   aria-label="자체 GPU 수요 119,444.444444889088 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444444889088"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898989998"
++                     cy="128.38269167480001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.00032014336
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.99974534532 KRW"
++                   aria-label="API 구성 개선 수요 119,444.444444343391 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444444343391"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898989882"
++                     cy="128.382691675"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.99974534532
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,399,999.99992724152 KRW"
++                   aria-label="자체 GPU 수요 119,444.444444343391 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.444444343391"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.89898989882"
++                     cy="128.382691675"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,399,999.99992724152
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.0004329248 KRW"
++                   aria-label="API 구성 개선 수요 119,444.44444461624 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.44444461624"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8989898994"
++                     cy="128.38269167480001"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.0004329248
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="354,400,000.0001236928 KRW"
++                   aria-label="자체 GPU 수요 119,444.44444461624 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="119444.44444461624"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="374.8989898994"
++                     cy="128.38269167480001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     354,400,000.0001236928
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="607,800,000 KRW · 경계 한계값 · 실제 적용값 아님"
++                   aria-label="API 구성 개선 수요 220,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="boundary_limit"
++                   data-value="220000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="640"
++                     cy="45"
++                     fill="var(--surface)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     607,800,000
++                      
++                     KRW
++                      · 경계 한계값
++                   </title>
++                 </g>
++                 <g
++                   aria-description="502,800,000 KRW · 경계 한계값 · 실제 적용값 아님"
++                   aria-label="자체 GPU 수요 220,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="boundary_limit"
++                   data-value="220000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="640"
++                     cy="79.55083909179999"
++                     fill="var(--surface)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     502,800,000
++                      
++                     KRW
++                      · 경계 한계값
++                   </title>
++                 </g>
++                 <g
++                   aria-description="475,500,000 KRW"
++                   aria-label="API 구성 개선 수요 167,500 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="167500"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="501.59090909112"
++                     cy="88.5340572556"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     475,500,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="465,000,000 KRW"
++                   aria-label="자체 GPU 수요 167,500 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="167500"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="501.59090909112"
++                     cy="91.9891411648"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     465,000,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="453,450,000 KRW"
++                   aria-label="API 구성 개선 수요 158,750 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="158750"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="478.52272727278"
++                     cy="95.78973346500001"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     453,450,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="458,700,000 KRW"
++                   aria-label="자체 GPU 수요 158,750 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="158750"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="478.52272727278"
++                     cy="94.0621915104"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     458,700,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="464,475,000 KRW"
++                   aria-label="API 구성 개선 수요 163,125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="163125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="490.05681818166"
++                     cy="92.1618953604"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     464,475,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="461,850,000 KRW"
++                   aria-label="자체 GPU 수요 163,125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="163125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="490.05681818166"
++                     cy="93.0256663376"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     461,850,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="458,962,500 KRW"
++                   aria-label="API 구성 개선 수요 160,937.5 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="160937.5"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="484.28977272722"
++                     cy="93.97581441259999"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     458,962,500
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,275,000 KRW"
++                   aria-label="자체 GPU 수요 160,937.5 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="160937.5"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="484.28977272722"
++                     cy="93.543928924"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,275,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="461,718,750 KRW"
++                   aria-label="API 구성 개선 수요 162,031.25 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="162031.25"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="487.17329545444"
++                     cy="93.0688548864"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     461,718,750
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="461,062,500 KRW"
++                   aria-label="자체 GPU 수요 162,031.25 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="162031.25"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="487.17329545444"
++                     cy="93.2847976308"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     461,062,500
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,340,625 KRW"
++                   aria-label="API 구성 개선 수요 161,484.375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161484.375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="485.73153409112"
++                     cy="93.5223346496"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,340,625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,668,750 KRW"
++                   aria-label="자체 GPU 수요 161,484.375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161484.375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="485.73153409112"
++                     cy="93.41436327740001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,668,750
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="461,029,687.5 KRW"
++                   aria-label="API 구성 개선 수요 161,757.8125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161757.8125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.45241477278"
++                     cy="93.295594768"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     461,029,687.5
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,865,625 KRW"
++                   aria-label="자체 GPU 수요 161,757.8125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161757.8125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.45241477278"
++                     cy="93.349580454"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,865,625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,685,156.25 KRW"
++                   aria-label="API 구성 개선 수요 161,621.09375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161621.09375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.09197443166"
++                     cy="93.4089647088"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,685,156.25
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,767,187.5 KRW"
++                   aria-label="자체 GPU 수요 161,621.09375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161621.09375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.09197443166"
++                     cy="93.38197186580001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,767,187.5
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,857,421.875 KRW"
++                   aria-label="API 구성 개선 수요 161,689.453125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161689.453125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.27219460222"
++                     cy="93.3522797384"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,857,421.875
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,816,406.25 KRW"
++                   aria-label="자체 GPU 수요 161,689.453125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161689.453125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.27219460222"
++                     cy="93.36577616"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,816,406.25
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,771,289.0625 KRW"
++                   aria-label="API 구성 개선 수요 161,655.2734375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161655.2734375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.18208451694"
++                     cy="93.3806222236"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,771,289.0625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,791,796.875 KRW"
++                   aria-label="자체 GPU 수요 161,655.2734375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161655.2734375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.18208451694"
++                     cy="93.3738740128"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,791,796.875
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,814,355.46875 KRW"
++                   aria-label="API 구성 개선 수요 161,672.36328125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161672.36328125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.22713955958"
++                     cy="93.36645098100001"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,814,355.46875
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,804,101.5625 KRW"
++                   aria-label="자체 GPU 수요 161,672.36328125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161672.36328125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.22713955958"
++                     cy="93.3698250864"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,804,101.5625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,792,822.265625 KRW"
++                   aria-label="API 구성 개선 수요 161,663.818359375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161663.818359375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.20461203826"
++                     cy="93.3735366022"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,792,822.265625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,797,949.21875 KRW"
++                   aria-label="자체 GPU 수요 161,663.818359375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161663.818359375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.20461203826"
++                     cy="93.3718495496"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,797,949.21875
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,803,588.8671875 KRW"
++                   aria-label="API 구성 개선 수요 161,668.0908203125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161668.0908203125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21587579892"
++                     cy="93.3699937916"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,803,588.8671875
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,801,025.390625 KRW"
++                   aria-label="자체 GPU 수요 161,668.0908203125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161668.0908203125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21587579892"
++                     cy="93.37083731800001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,801,025.390625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,798,205.56640625 KRW"
++                   aria-label="API 구성 개선 수요 161,665.95458984375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161665.95458984375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21024391888"
++                     cy="93.371765197"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,798,205.56640625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,487.3046875 KRW"
++                   aria-label="자체 GPU 수요 161,665.95458984375 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161665.95458984375"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21024391888"
++                     cy="93.3713434338"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,487.3046875
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,897.216796875 KRW"
++                   aria-label="API 구성 개선 수요 161,667.022705078125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161667.022705078125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2130598589"
++                     cy="93.37087949439999"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,897.216796875
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,256.34765625 KRW"
++                   aria-label="자체 GPU 수요 161,667.022705078125 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161667.022705078125"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2130598589"
++                     cy="93.37109037580001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,256.34765625
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,551.39160156376 KRW"
++                   aria-label="API 구성 개선 수요 161,666.488647460938 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.488647460938"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2116518886"
++                     cy="93.37132234559999"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,551.39160156376
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,871.82617187536 KRW"
++                   aria-label="자체 GPU 수요 161,666.488647460938 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.488647460938"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2116518886"
++                     cy="93.37121690480001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,871.82617187536
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,224.30419922064 KRW"
++                   aria-label="API 구성 개선 수요 161,666.755676269532 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.755676269532"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21235587404"
++                     cy="93.37110092"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,224.30419922064
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,064.08691406304 KRW"
++                   aria-label="자체 GPU 수요 161,666.755676269532 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.755676269532"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21235587404"
++                     cy="93.3711536404"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,064.08691406304
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,887.8479003922 KRW"
++                   aria-label="API 구성 개선 수요 161,666.622161865235 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.622161865235"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21200388132"
++                     cy="93.3712116328"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,887.8479003922
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,967.9565429692 KRW"
++                   aria-label="자체 GPU 수요 161,666.622161865235 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.622161865235"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21200388132"
++                     cy="93.3711852726"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,967.9565429692
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,056.07604980768 KRW"
++                   aria-label="API 구성 개선 수요 161,666.688919067384 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.688919067384"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21217987768"
++                     cy="93.3711562764"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,056.07604980768
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,016.02172851648 KRW"
++                   aria-label="자체 GPU 수요 161,666.688919067384 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.688919067384"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21217987768"
++                     cy="93.3711694564"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,016.02172851648
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,971.9619751012 KRW"
++                   aria-label="API 구성 개선 수요 161,666.65554046631 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.65554046631"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2120918795"
++                     cy="93.37118395460001"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,971.9619751012
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,991.9891357432 KRW"
++                   aria-label="자체 GPU 수요 161,666.65554046631 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.65554046631"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2120918795"
++                     cy="93.37117736459999"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,991.9891357432
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,014.01901245444 KRW"
++                   aria-label="API 구성 개선 수요 161,666.672229766847 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.672229766847"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2121358783"
++                     cy="93.37117011539999"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,014.01901245444
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,004.00543212984 KRW"
++                   aria-label="자체 GPU 수요 161,666.672229766847 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.672229766847"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2121358783"
++                     cy="93.3711734106"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,004.00543212984
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,992.99049377656 KRW"
++                   aria-label="API 구성 개선 수요 161,666.663885116578 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.663885116578"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2121138789"
++                     cy="93.37117703499999"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,992.99049377656
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,997.99728393616 KRW"
++                   aria-label="자체 GPU 수요 161,666.663885116578 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.663885116578"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2121138789"
++                     cy="93.3711753876"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,997.99728393616
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,003.50475311424 KRW"
++                   aria-label="API 구성 개선 수요 161,666.668057441712 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.668057441712"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2121248786"
++                     cy="93.3711735752"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,003.50475311424
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,001.00135803264 KRW"
++                   aria-label="자체 GPU 수요 161,666.668057441712 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.668057441712"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2121248786"
++                     cy="93.37117439900001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,001.00135803264
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,998.2476234454 KRW"
++                   aria-label="API 구성 개선 수요 161,666.665971279145 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.665971279145"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21211937904"
++                     cy="93.37117530520001"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,998.2476234454
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.4993209844 KRW"
++                   aria-label="자체 GPU 수요 161,666.665971279145 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.665971279145"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21211937904"
++                     cy="93.37117489319999"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.4993209844
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.87618827856 KRW"
++                   aria-label="API 구성 개선 수요 161,666.667014360428 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.667014360428"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212212882"
++                     cy="93.37117444020001"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.87618827856
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.25033950816 KRW"
++                   aria-label="자체 GPU 수요 161,666.667014360428 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.667014360428"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212212882"
++                     cy="93.37117464619999"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.25033950816
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.56190586072 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666492819786 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666492819786"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212075364"
++                     cy="93.3711748726"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.56190586072
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.87483024592 KRW"
++                   aria-label="자체 GPU 수요 161,666.666492819786 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666492819786"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212075364"
++                     cy="93.3711747698"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.87483024592
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.21904706964 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666753590107 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666753590107"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212144152"
++                     cy="93.3711746564"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.21904706964
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.06258487704 KRW"
++                   aria-label="자체 GPU 수요 161,666.666753590107 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666753590107"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212144152"
++                     cy="93.37117470800001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.06258487704
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.89047646392 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666623204946 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666623204946"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212109758"
++                     cy="93.3711747646"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.89047646392
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.96870756112 KRW"
++                   aria-label="자체 GPU 수요 161,666.666623204946 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666623204946"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212109758"
++                     cy="93.3711747388"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.96870756112
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.05476176552 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666688397526 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666688397526"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212126926"
++                     cy="93.3711747106"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.05476176552
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.01564621872 KRW"
++                   aria-label="자체 GPU 수요 161,666.666688397526 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666688397526"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212126926"
++                     cy="93.3711747234"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.01564621872
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.97261911472 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666655801236 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666655801236"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212118342"
++                     cy="93.3711747376"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.97261911472
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.99217688992 KRW"
++                   aria-label="자체 GPU 수요 161,666.666655801236 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666655801236"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212118342"
++                     cy="93.3711747312"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.99217688992
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.01369044012 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666672099381 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666672099381"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212122634"
++                     cy="93.37117472400001"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.01369044012
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.00391155432 KRW"
++                   aria-label="자체 GPU 수요 161,666.666672099381 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666672099381"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212122634"
++                     cy="93.37117472720001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.00391155432
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.99315477616 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666663950308 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666663950308"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212120488"
++                     cy="93.37117473079999"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.99315477616
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.99804422176 KRW"
++                   aria-label="자체 GPU 수요 161,666.666663950308 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666663950308"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212120488"
++                     cy="93.37117472919999"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.99804422176
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.00342260688 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666668024844 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666668024844"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2121212159"
++                     cy="93.37117472739999"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.00342260688
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.00097788768 KRW"
++                   aria-label="자체 GPU 수요 161,666.666668024844 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666668024844"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2121212159"
++                     cy="93.3711747282"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.00097788768
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.99828869152 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666665987576 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666665987576"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2121212101"
++                     cy="93.37117472899999"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.99828869152
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.99951105472 KRW"
++                   aria-label="자체 GPU 수요 161,666.666665987576 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666665987576"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.2121212101"
++                     cy="93.37117472860001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.99951105472
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.0008556492 KRW"
++                   aria-label="API 구성 개선 수요 161,666.66666700621 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.66666700621"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.212121213"
++                     cy="93.3711747282"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.0008556492
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.0002444712 KRW"
++                   aria-label="자체 GPU 수요 161,666.66666700621 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.66666700621"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.212121213"
++                     cy="93.3711747284"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.0002444712
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.99957217036 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666666496893 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666666496893"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212121184"
++                     cy="93.37117472860001"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.99957217036
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,799,999.99987776296 KRW"
++                   aria-label="자체 GPU 수요 161,666.666666496893 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666666496893"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212121184"
++                     cy="93.37117472860001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,799,999.99987776296
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.00021391104 KRW"
++                   aria-label="API 구성 개선 수요 161,666.666666751552 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666666751552"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212121242"
++                     cy="93.3711747284"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.00021391104
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="460,800,000.00006111744 KRW"
++                   aria-label="자체 GPU 수요 161,666.666666751552 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="161666.666666751552"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="486.21212121242"
++                     cy="93.37117472860001"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     460,800,000.00006111744
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="53,400,000 KRW"
++                   aria-label="API 구성 개선 수요 0 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="0"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="60"
++                     cy="227.4284304048"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     53,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="268,400,000 KRW"
++                   aria-label="자체 GPU 수요 0 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="0"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="60"
++                     cy="156.6814741692"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     268,400,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="607,800,000 KRW"
++                   aria-label="API 구성 개선 수요 220,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="220000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="640"
++                     cy="45"
++                     fill="var(--series-1)"
++                     r="4"
++                     stroke="var(--series-1)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     607,800,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <g
++                   aria-description="502,800,000 KRW"
++                   aria-label="자체 GPU 수요 220,000 비용 근거"
++                   class="_point_800e0a"
++                   data-point-kind="scenario"
++                   data-value="220000"
++                   role="button"
++                   tabindex="0"
++                 >
++                   <circle
++                     cx="640"
++                     cy="79.55083909179999"
++                     fill="var(--series-2)"
++                     r="4"
++                     stroke="var(--series-2)"
++                     stroke-width="2"
++                   />
++                   <title>
++                     502,800,000
++                      
++                     KRW
++                   </title>
++                 </g>
++                 <text
++                   x="60"
++                   y="282"
++                 >
++                   0
++                 </text>
++                 <text
++                   text-anchor="end"
++                   x="640"
++                   y="282"
++                 >
++                   220,000
++                 </text>
++               </svg>
++             </div>
++           </figure>
++           <p>
++             가로축은 월 수요, 세로축은 
++             KRW
++             입니다. 빈 원은 경계 한계값입니다. 미확인 금액은 0점으로 그리지 않습니다.
++           </p>
++           <ul
++             class="_events_800e0a"
++           >
++             <li>
++               <strong>
++                 자체 GPU
++               </strong>
++               <span>
++                 여러 비용 교차 구간 확인
++               </span>
++               <span>
++                 비용 교차 구간
++                 : 
++                 119,444.444444343391
++                  ~ 
++                 119,444.444444889088
++               </span>
++               <span>
++                 구간 경계의 우위 전환
++                 : 
++                 150,000
++                  ~ 
++                 150,000
++               </span>
++               <span>
++                 비용 교차 구간
++                 : 
++                 161,666.666666496893
++                  ~ 
++                 161,666.66666700621
++               </span>
++             </li>
++           </ul>
++         </section>
++       </section>
++     </div>
++   </div>
++ </body>
+
+ ❯ test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx:227:36
+    225|     fireEvent.keyDown(document, { key: 'Escape' })
+    226|     expect(screen.queryByRole('dialog')).toBeNull()
+    227|     expect(document.activeElement).toBe(point)
+       |                                    ^
+    228|   })
+    229| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  04:03:57
+   Duration  4.39s (tests 44%, environment 27%, transform 17%, setup 7%, import 5%)
+
+ ELIFECYCLE  Test failed. See above for more details.

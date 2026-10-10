@@ -1,0 +1,132 @@
+{
+  "taskId": "DWI-23",
+  "scope": "pure fixed G01/G02/G05 + job status view and workspace slot",
+  "status": "in_progress",
+  "baseSha": "88f9f102",
+  "fixture": "actual createDecisionCostGraphs / evaluateDecisionSensitivity documents; synthetic arithmetic and view-edge variants",
+  "red": {
+    "result": "../native/dwi23-analysis-red-01-result.json",
+    "meaning": "new pure view module absent"
+  },
+  "svgFocusRed": {
+    "result": "../native/dwi23-analysis-focus-red-01-result.json",
+    "passed": 8,
+    "failed": 1,
+    "meaning": "shared drawer restored HTMLElement only; SVG point focus lost on Escape"
+  },
+  "green": {
+    "result": "../native/dwi23-analysis-a11y-green-result.json",
+    "command": [
+      "node",
+      "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+      "test",
+      "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx",
+      "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx",
+      "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+      "test/unit/presentation/components/side-drawer.test.tsx",
+      "test/unit/presentation/components/evidence-drawer.test.tsx",
+      "test/unit/presentation/components/option-conditions-drawer.test.tsx"
+    ],
+    "files": 6,
+    "passed": 55,
+    "failed": 0,
+    "newTests": 10,
+    "meaning": "owned G01/G02/G05 + existing workspace and side/evidence/conditions drawer regressions"
+  },
+  "checks": {
+    "lint": "../native/dwi23-analysis-a11y-lint-result.json",
+    "format": "Prettier check on owned paths and result",
+    "impeccableDetect": {
+      "result": [],
+      "exitCode": 0,
+      "targets": [
+        "src/presentation/enterprise/decision-analysis-graphs.tsx",
+        "src/presentation/enterprise/decision-analysis-graphs.module.css",
+        "src/presentation/enterprise/decision-workspace-screen.tsx"
+      ]
+    },
+    "wholeTypeAndArchitecture": "root finish gates; no presentation domain imports",
+    "lintWarnings": 0,
+    "lintCommand": [
+      "node",
+      "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+      "exec",
+      "eslint",
+      "--max-warnings",
+      "0",
+      "src/presentation/enterprise/decision-analysis-graphs.tsx",
+      "src/presentation/enterprise/decision-workspace-screen.tsx",
+      "src/application/enterprise/mappers/decision-analysis-chart.ts",
+      "test/support/decision-analysis-graphs.ts",
+      "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx"
+    ]
+  },
+  "contracts": {
+    "documents": "actual DTO/function return types; no fabricated page totals",
+    "jobStates": ["queued", "running", "completed", "failed", "cancelled"],
+    "access": "required onCheckAccess before local drawer; key/reset on job id + fixed fingerprint",
+    "analysisSlot": "optional ReactNode",
+    "startKinds": ["cost_graphs", "sensitivity"],
+    "progressPercent": false,
+    "dateDisplay": "Intl ko-KR in each fixed period.timeZone; ISO kept in collapsed detail"
+  },
+  "verified": [
+    "precise amount over Number-safe integer with fractional digits",
+    "observed/forecast/budget distinct; null has no bar; exact zero has marker",
+    "partial/unknown/mismatched waterfall with visible residual; negative contribution",
+    "G05 segment and unknown curve breaks, raw cost and point input hash",
+    "denied detail never opens; late access response discarded after target switch",
+    "job states with supported start kinds and no money/UUID form inputs",
+    "SVG Enter detail and Escape focus restoration after root shared component fix",
+    "missing observed cutoff stays partial",
+    "UTC timestamp converted to Seoul date boundary with raw ISO preserved",
+    "aria-describedby references actual precise/partial amount nodes and SVG boundary desc; accessible-description assertions passed"
+  ],
+  "ownedFiles": [
+    "src/presentation/enterprise/decision-analysis-graphs.tsx",
+    "src/presentation/enterprise/decision-analysis-graphs.module.css",
+    "src/application/enterprise/mappers/decision-analysis-chart.ts",
+    "src/presentation/enterprise/decision-workspace-screen.tsx",
+    "test/support/decision-analysis-graphs.ts",
+    "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx"
+  ],
+  "sourceHashes": {
+    "src/presentation/enterprise/decision-analysis-graphs.tsx": "b7a6208921c6953e41de2b7b6af1cccd496bd2eacacdedcbe4446d58682b1c0a",
+    "src/presentation/enterprise/decision-analysis-graphs.module.css": "49f1ddc77a77b83cd025e498188b8f2d4906941f3e4444710da439ef76147911",
+    "src/application/enterprise/mappers/decision-analysis-chart.ts": "bd1dbe30ac6f2b2147b67ddaadf7d2ac86ca4ce7cbf9e5b4d101b8c1d4d529e5",
+    "src/presentation/enterprise/decision-workspace-screen.tsx": "bad7fc6aefb26ad6b9b9ab9678710ef47780300db1a72f75ae66f00e25695e47",
+    "test/support/decision-analysis-graphs.ts": "6570815dd5157f7cc62ac1dbc8bd3477258d06f9f1b80019a9e2b48d951c719f",
+    "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx": "fd1430f50f63a724c43823a945b51e7bf46cdf119e58df005379d8b2fbc83706"
+  },
+  "sharedRootFix": {
+    "file": "src/presentation/components/side-drawer.tsx",
+    "sourceHash": "0ab329777ed3aadea9de1cd429798068d5b869f791a90c7d3625604e51b4556f",
+    "meaning": "SVGElement focus restoration; root edited"
+  },
+  "controllerReview": {
+    "mode": "read_only",
+    "findings": [
+      "busy retry cancellation lock",
+      "poll/cancel late response race",
+      "500 status retry changed selected comparison/key"
+    ],
+    "rootReportedFixes": [
+      "retry disabled while busy",
+      "abort polling before cancel",
+      "retain comparison for unresolved enqueue command"
+    ],
+    "apiClientAdditionalDefects": 0
+  },
+  "remaining": [
+    "root controller/server integration finish gates",
+    "updated actual browser layout/timezone proof",
+    "actual Next/Clerk",
+    "production deployment"
+  ],
+  "guard": {
+    "maxObservedBytes": 7759227896,
+    "cleanup": false,
+    "realCustomerAuthOrDB": false
+  },
+  "finalUtc": "2026-10-10T19:14:38Z"
+}

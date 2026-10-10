@@ -1,5 +1,9 @@
 import type { ContractRecognitionPolicyRepository } from './contract-recognition-policy-repository'
 import type {
+  DecisionAnalysisJobReader,
+  DecisionAnalysisJobRepository,
+} from './decision-analysis-jobs'
+import type {
   ProviderOfferingReader,
   ProviderOfferingRepository,
 } from '@/application/providers/ports/provider-offering-repository'
@@ -46,6 +50,7 @@ import type {
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly analysisJobs?: DecisionAnalysisJobReader
   readonly inputSnapshots?: DecisionServiceInputSnapshotReader
   readonly factImpacts?: DecisionFactImpactReader
   readonly feedSyncRuns?: DecisionFeedSyncRunReader
@@ -114,6 +119,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
     EnterpriseEvaluationRepository,
     | 'getById'
     | 'getWorkflowById'
+    | 'listWorkflowByCase'
     | 'listByCaseRevision'
     | 'getDecisionRecord'
     | 'getCurrentDecisionRecord'
@@ -134,6 +140,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly analysisJobs?: DecisionAnalysisJobRepository
   readonly inputSnapshots?: DecisionServiceInputSnapshotRepository
   readonly feedSyncRuns?: DecisionFeedSyncRunRepository
   readonly feedMappings?: DecisionFeedMappingRepository

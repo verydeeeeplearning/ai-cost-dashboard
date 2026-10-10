@@ -1165,32 +1165,45 @@ export class EnterpriseDecisions {
     },
     clock: Clock,
   ): Promise<StoredDecisionWorkflowEvaluation> {
-    const work = async (tx: EnterpriseReadPorts) => {
-      await tx.currentAccess.requireReadAccess({
-        actor: context.actor,
-        organizationId: input.scope.organizationId,
-        action: 'enterprise.read',
-      })
-      const record = await tx.evaluations.getWorkflowById(input.scope, input.evaluationRunId)
-      if (!record) throw new PlatformError('NOT_FOUND')
-      await this.workflowInputs(
-        tx,
-        context,
-        {
-          ...input,
-          expectedCaseRevisionId: record.caseRevisionId,
-          tcaEvaluations: record.document.result.inputManifest.tcaInputs,
-        },
-        clock,
-        false,
-        'read',
-      )
-      return record
-    }
+    const work = (tx: EnterpriseReadPorts) =>
+      this.readWorkflowEvaluationInSnapshot(context, input, clock, tx)
     const record = await this.dependencies.unitOfWork.readSnapshot(work)
     const checked = await this.dependencies.unitOfWork.readSnapshot(work)
     if (record.document.fingerprint !== checked.document.fingerprint)
       throw new PlatformError('INTEGRITY_VIOLATION')
+    return record
+  }
+  /** 작업 완료 트랜잭션에서도 같은 원천·권한 검사를 재사용합니다. */
+  async readWorkflowEvaluationInSnapshot(
+    context: RequestContext,
+    input: {
+      readonly scope: EnterpriseScope
+      readonly caseId: string
+      readonly evaluationRunId: string
+    },
+    clock: Clock,
+    tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process' = 'read',
+  ): Promise<StoredDecisionWorkflowEvaluation> {
+    await tx.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: input.scope.organizationId,
+      action: 'enterprise.read',
+    })
+    const record = await tx.evaluations.getWorkflowById(input.scope, input.evaluationRunId)
+    if (!record) throw new PlatformError('NOT_FOUND')
+    await this.workflowInputs(
+      tx,
+      context,
+      {
+        ...input,
+        expectedCaseRevisionId: record.caseRevisionId,
+        tcaEvaluations: record.document.result.inputManifest.tcaInputs,
+      },
+      clock,
+      false,
+      purpose,
+    )
     return record
   }
   async freeze(

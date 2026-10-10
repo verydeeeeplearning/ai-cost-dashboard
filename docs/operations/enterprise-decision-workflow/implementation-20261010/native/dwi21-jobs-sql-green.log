@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-analysis-jobs.test.ts (6 tests | 1 failed) 39981ms
+   ❯ 고정 SQL 평가의 analysis job lease·재시도·불변 receipt (6)
+     × 동일 명령은 같은 job에 수렴하고 실제 G01/G02 계산을 한 receipt에 저장하며 GET은 쓰지 않는다 12107ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-analysis-jobs.test.ts > 고정 SQL 평가의 analysis job lease·재시도·불변 receipt > 동일 명령은 같은 job에 수렴하고 실제 G01/G02 계산을 한 receipt에 저장하며 GET은 쓰지 않는다
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/application/enterprise/decision-analysis-jobs.test.ts:55:3
+     53|     return value.rows[0]!
+     54|   }
+     55|   it('동일 명령은 같은 job에 수렴하고 실제 G01/G02 계산을 한 receipt에 저장하며 GET은 쓰지 않는다',…
+       |   ^
+     56|     const first=await jobs.enqueue(context,input),second=await jobs.en…
+     57|     expect(second.job.jobId).toBe(first.job.jobId)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  04:08:23
+   Duration  46.57s (tests 86%, transform 10%, import 3%)
+

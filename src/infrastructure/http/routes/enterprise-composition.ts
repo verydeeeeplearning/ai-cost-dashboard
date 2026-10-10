@@ -84,6 +84,7 @@ import { createDecisionCostReconciliationRoutes } from './enterprise-decision-co
 import { createDecisionComparisonGraphRoutes } from './enterprise-decision-comparison-graphs-api'
 import { createAutomaticDecisionWorkflowRoutes } from './enterprise-automatic-decision-workflow-api'
 import { createEnterpriseDecisionViewRoutes } from './enterprise-decision-views-api'
+import { createDecisionAnalysisJobRoutes } from './enterprise-decision-analysis-jobs-api'
 import { createDecisionServiceInputSnapshotRoutes } from './enterprise-decision-input-snapshots-api'
 import { createEnterpriseTcaLedgerRoutes } from './enterprise-tca-ledgers-api'
 import { createEnterpriseSupportChargeRoutes } from './enterprise-support-charges-api'
@@ -374,6 +375,15 @@ export function enterpriseServiceRoute(
 
 let decisionRoutes: ReturnType<typeof createEnterpriseDecisionRoutes> | null = null
 let decisionViewRoutes: ReturnType<typeof createEnterpriseDecisionViewRoutes> | null = null
+let analysisJobRoutes: ReturnType<typeof createDecisionAnalysisJobRoutes> | null = null
+export function enterpriseDecisionAnalysisJobRoute(
+  id: keyof ReturnType<typeof createDecisionAnalysisJobRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    analysisJobRoutes ??= createDecisionAnalysisJobRoutes(enterpriseDependencies())
+    return analysisJobRoutes[id](request, context)
+  }
+}
 let inputSnapshotRoutes: ReturnType<typeof createDecisionServiceInputSnapshotRoutes> | null = null
 export function decisionServiceInputSnapshotRoute(
   id: keyof ReturnType<typeof createDecisionServiceInputSnapshotRoutes>,

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type {
   DecisionWorkspaceDto,
   DecisionWorkspaceGraphDetailDto,
@@ -79,11 +79,13 @@ export function DecisionWorkspaceScreen({
   onDetails,
   onEvaluate,
   busy,
+  analysis,
 }: {
   readonly view: DecisionWorkspaceDto
   readonly onDetails: (graphId: 'G03' | 'G04', pointId: string) => void
   readonly onEvaluate: () => void
   readonly busy: boolean
+  readonly analysis?: ReactNode
 }) {
   const [display, setDisplay] = useState<'chart' | 'table'>('chart')
   const name = (id: string) =>
@@ -282,7 +284,7 @@ export function DecisionWorkspaceScreen({
         </ScreenPanel>
       </div>
       <ScreenPanel title="아직 확인되지 않은 정보">
-        <p>비용 추이·변화 요인·전환 조건은 아직 제공하지 않습니다.</p>
+        {!analysis && <p>비용 추이·변화 요인·전환 조건은 아직 제공하지 않습니다.</p>}
         {view.freshness.sourceStatus === 'reported' ? (
           <p>
             {collectionTime
@@ -301,6 +303,7 @@ export function DecisionWorkspaceScreen({
         </p>
         <p>다른 대안의 자동 계산과 비용 범위·품질 근거를 연결한 뒤 비교 범위를 넓힙니다.</p>
       </ScreenPanel>
+      {analysis}
     </div>
   )
 }

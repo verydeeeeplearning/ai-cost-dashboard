@@ -332,6 +332,8 @@ opening+기여 합+residual=closing이 정확합니다. 막대 선택 시 해당
 
 - 2026-10-11 후속: 기존 API 계산기로 처리량·모델 구성·재시도·cache를 고정 순서로 재계산하고 잔차·부분합·구간별 근거를 반환합니다. 실제 source artifact를 고정했습니다. 서버 원천 조회·현재 권한·저장·G01/G02 화면은 아직 연결하지 않았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json).
 
+- 2026-10-11 저장·화면 연결: 고정 workflow·TCA·전체 입력을 G01/G02 저장 결과와 화면에 연결했습니다. 관측 완료 시각이 없으면 null을 유지하고 혼합 자료는 관측 합계로 만들지 않습니다. 모델별 단가·비율·재시도 구조의 실제 원천 연결과 여러 기간 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/jobs-20261011/result.json).
+
 ## DWI-19 대안 비용 범위와 품질 그래프
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 도메인·차트 담당.
@@ -411,7 +413,7 @@ G03의 비용 범위와 비용 범주·누락·시나리오를 연결합니다. 
 
 ## DWI-21 분석 작업의 저장·lease·재시도
 
-- [ ] 완료 — 상태: `planned`. 단계: M3 공통 계산·그래프. 책임: 백엔드·운영 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 백엔드·운영 담당.
 - 착수 선행: DWI-04, DWI-16, DWI-20
 - 연결: 기존 E01-5, E03-7, E08-5 / 요구 R12, R13, R15 / 주 수용 기준 DBE-38.
 - 화면: D02, D03. 그래프: G05.
@@ -445,3 +447,5 @@ lease 소유자와 generation을 CAS로 확인하고 결과 발행은 한 번만
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-11 저장·화면 연결: 기존 workflow 저장소의 schemaVersion 2로 작업·lease·재시도·취소·불변 결과·감사를 저장합니다. 중복 접수와 오래된 완료·결과 변조를 차단하고 GET은 저장하지 않습니다. 실제 PostgreSQL 다중 client 경쟁, 자율 작업 소비자, G05 활성화와 운영 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/jobs-20261011/result.json).

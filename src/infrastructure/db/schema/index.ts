@@ -190,3 +190,4 @@ export * from './enterprise-feed-sync-runs'
 
 export * from './enterprise-decision-evaluation-inputs'
 export * from './enterprise-decision-input-snapshots'
+export * from './enterprise-analysis-jobs'

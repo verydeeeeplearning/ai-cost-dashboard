@@ -273,6 +273,7 @@ export async function createDecisionWorkspaceBrowserFixture(reconcilePartialInvo
     }
     return {
       f,
+      deps,
       workspaceRoutes,
       autoRoutes,
       caseRoutes,

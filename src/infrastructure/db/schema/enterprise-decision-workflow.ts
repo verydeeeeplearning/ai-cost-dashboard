@@ -153,7 +153,7 @@ export const enterpriseWorkflowRevisions = pgTable(
     }).onDelete('restrict'),
     check(
       'ck_workflow_revision',
-      sql`${t.schemaVersion}=1 and ${t.revisionNo}>0 and (${t.parentRevisionId} is null)=(${t.revisionNo}=1) and ${t.id}<>${t.entityId} and ${t.id} is distinct from ${t.parentRevisionId}`,
+      sql`(${t.schemaVersion}=1 or (${t.schemaVersion}=2 and ${t.kind}='analysis_job')) and ${t.revisionNo}>0 and (${t.parentRevisionId} is null)=(${t.revisionNo}=1) and ${t.id}<>${t.entityId} and ${t.id} is distinct from ${t.parentRevisionId}`,
     ),
     check(
       'ck_workflow_hash',

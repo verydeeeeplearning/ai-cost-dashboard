@@ -19,6 +19,11 @@ export interface StoredDecisionWorkflowEvaluation extends Omit<
 
 /** 현재 head와 별개인 고정 평가·선택 사건이다. 저장·감사·멱등 완료는 같은 UoW에서 실행한다. */
 export interface EnterpriseEvaluationRepository {
+  listWorkflowByCase(
+    scope: EnterpriseScope,
+    caseId: string,
+    limit: number,
+  ): Promise<readonly StoredDecisionWorkflowEvaluation[]>
   insertWorkflow(evaluation: StoredDecisionWorkflowEvaluation): Promise<void>
   getWorkflowById(
     scope: EnterpriseScope,

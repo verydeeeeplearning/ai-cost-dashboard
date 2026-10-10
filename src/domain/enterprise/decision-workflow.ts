@@ -1,3 +1,4 @@
+import type { DecisionAnalysisJobRevision } from './analysis-job'
 import type { EnterpriseScope } from './context'
 import type { EnterpriseRevision } from './revision'
 
@@ -46,13 +47,14 @@ export interface DecisionWorkflowIdentity extends EnterpriseScope {
 }
 
 interface WorkflowRevision extends EnterpriseScope, EnterpriseRevision {
+  readonly schemaVersion: 1
   readonly caseRevisionId: string | null
   readonly evaluationRunId: string | null
   readonly decisionRecordId: string | null
   readonly syntheticDependency: boolean
 }
 
-export type DecisionWorkflowRevision = WorkflowRevision &
+export type LegacyDecisionWorkflowRevision = WorkflowRevision &
   (
     | {
         readonly kind: 'work_item'
@@ -111,3 +113,5 @@ export type DecisionWorkflowRevision = WorkflowRevision &
         }
       }
   )
+
+export type DecisionWorkflowRevision = LegacyDecisionWorkflowRevision | DecisionAnalysisJobRevision

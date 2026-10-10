@@ -114,7 +114,7 @@ describe('기존 평가·선택을 참조하는 작업 저장', () => {
       },
     ]
     const job = values.at(-1)!
-    if (job.kind === 'analysis_job')
+    if (job.kind === 'analysis_job' && job.schemaVersion === 1)
       values.push({
         ...job,
         id: randomUUID(),

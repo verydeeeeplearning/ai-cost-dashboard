@@ -1,0 +1,91 @@
+import { reproduceDecisionCostGraphs } from '@/infrastructure/enterprise/decision-analysis-engine-registry'
+import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
+import 'server-only'
+import { sql } from 'drizzle-orm'
+import { PlatformError } from '@/application/platform/platform-errors'
+import {
+  assertEnterpriseScope,
+  assertEnterpriseUuid,
+  type EnterpriseScope,
+} from '@/domain/enterprise/context'
+import type { DecisionAnalysisJobRevision } from '@/domain/enterprise/analysis-job'
+import type { DecisionAnalysisJobResult } from '@/application/enterprise/dtos/decision-analysis-jobs'
+import type { DecisionAnalysisJobRepository } from '@/application/enterprise/ports/decision-analysis-jobs'
+import { parseDecisionAnalysisJobResult } from '@/infrastructure/persistence/decision-analysis-job-schema'
+import { DrizzleDecisionWorkflowRepository } from './decision-workflow-repository'
+import type { PlatformDatabase } from './platform-database'
+
+export class DrizzleDecisionAnalysisJobRepository implements DecisionAnalysisJobRepository {
+  constructor(
+    private readonly database: PlatformDatabase,
+    private readonly writable = false,
+  ) {}
+  async latest(
+    scope: EnterpriseScope,
+    input: Parameters<DecisionAnalysisJobRepository['latest']>[1],
+  ) {
+    assertEnterpriseScope(scope)
+    assertEnterpriseUuid(input.caseId)
+    assertEnterpriseUuid(input.evaluationRunId)
+    const rows = await this.database.execute(
+      sql`select w.id from enterprise_workflow_records w join enterprise_workflow_revisions r on (r.organization_id,r.data_mode,r.entity_id,r.id)=(w.organization_id,w.data_mode,w.id,w.current_revision_id) where w.organization_id=${scope.organizationId}::uuid and w.data_mode=${scope.dataMode} and w.kind='analysis_job' and r.schema_version=2 and r.evaluation_run_id=${input.evaluationRunId}::uuid and r.payload->'fields'->'input'->>'caseId'=${input.caseId} and r.payload->'fields'->'input'->>'analysisKind'=${input.analysisKind} order by w.created_at desc,w.id desc limit 1`,
+    )
+    return rows.rows[0] ? String(rows.rows[0].id) : null
+  }
+  async getResult(scope: EnterpriseScope, jobId: string) {
+    assertEnterpriseScope(scope)
+    assertEnterpriseUuid(jobId)
+    const rows = await this.database.execute(
+      sql`select * from enterprise_analysis_job_results where organization_id=${scope.organizationId}::uuid and data_mode=${scope.dataMode} and job_id=${jobId}::uuid`,
+    )
+    const row = rows.rows[0]
+    if (!row) return null
+    const result = parseDecisionAnalysisJobResult(row.document)
+    if (result.output.analysisKind !== 'cost_graphs')
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    await reproduceDecisionCostGraphs(result.output.document, new NodeSha256Hasher())
+    const revision = await new DrizzleDecisionWorkflowRepository(this.database).getRevision(
+      scope,
+      String(row.completed_revision_id),
+    )
+    if (
+      !revision ||
+      revision.kind !== 'analysis_job' ||
+      revision.schemaVersion !== 2 ||
+      revision.fields.state !== 'completed' ||
+      revision.entityId !== jobId ||
+      revision.fields.inputHash !== result.inputHash ||
+      revision.fields.input.engineArtifactHash !== result.engineArtifactHash ||
+      revision.fields.resultRef?.id !== result.id ||
+      revision.fields.resultRef.payloadHash !== result.payloadHash ||
+      result.organizationId !== scope.organizationId ||
+      result.dataMode !== scope.dataMode ||
+      result.jobId !== jobId ||
+      row.id !== result.id ||
+      row.input_hash !== result.inputHash ||
+      row.payload_hash !== result.payloadHash ||
+      row.created_by !== result.createdBy ||
+      new Date(row.created_at as string | Date).toISOString() !== result.createdAt
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return result
+  }
+  async insertResult(raw: DecisionAnalysisJobResult, completed: DecisionAnalysisJobRevision) {
+    if (!this.writable) throw new PlatformError('INTEGRITY_VIOLATION')
+    const result = parseDecisionAnalysisJobResult(raw)
+    if (result.output.analysisKind !== 'cost_graphs')
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    await reproduceDecisionCostGraphs(result.output.document, new NodeSha256Hasher())
+    if (
+      completed.fields.state !== 'completed' ||
+      completed.entityId !== result.jobId ||
+      completed.fields.inputHash !== result.inputHash ||
+      completed.fields.resultRef?.id !== result.id ||
+      completed.fields.resultRef.payloadHash !== result.payloadHash
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    await this.database.execute(
+      sql`insert into enterprise_analysis_job_results(job_id,id,organization_id,data_mode,kind,completed_revision_id,input_hash,payload_hash,document,created_by,created_at) values(${result.jobId}::uuid,${result.id}::uuid,${result.organizationId}::uuid,${result.dataMode},'analysis_job',${completed.id}::uuid,${result.inputHash},${result.payloadHash},${JSON.stringify(result)}::jsonb,${result.createdBy}::uuid,${new Date(result.createdAt)})`,
+    )
+  }
+}

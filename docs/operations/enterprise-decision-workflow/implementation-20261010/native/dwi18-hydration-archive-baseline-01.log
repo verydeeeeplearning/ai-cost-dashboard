@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/decision-analysis-archive.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/decision-analysis-archive.test.ts [ test/unit/infrastructure/decision-analysis-archive.test.ts ]
+Error: Cannot find module '../../../../scripts/archive-decision-analysis-b03f-engine.mjs' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/decision-analysis-archive.test.ts
+ ❯ test/unit/infrastructure/decision-analysis-archive.test.ts:3:1
+      1| import { readFile } from 'node:fs/promises'
+      2| import { describe, expect, it } from 'vitest'
+      3| import { verifyDecisionAnalysisArchive } from '../../../../scripts/arc…
+       | ^
+      4| import { createArchivedDecisionCostGraphs, ArchivedDecisionDemandScena…
+      5| import { createDecisionCostGraphs } from '@/application/enterprise/dec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:56:08
+   Duration  179ms (worker 96%, environment 4%)
+

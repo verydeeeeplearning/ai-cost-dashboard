@@ -1,0 +1,488 @@
+{
+  "task": "DWI-18",
+  "status": "in_progress",
+  "date": "2026-10-11",
+  "baselineHead": "88f9f1025f163fe41ec03b39ae31aa7bfa84777f",
+  "scope": "실제 고정 workflow/TCA/전체 입력 원천 hydration, 현재 권한, workflow 목록과 analysis 보관 재현",
+  "sourceHashes": {
+    "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts": "a7a174c8cec288ce213fcb53f6a00e8caaa1ef0e402e127cff0632c197149a0a",
+    "src/application/enterprise/ports/enterprise-evaluation-repository.ts": "c700d31f4ef67fd1f08aad9fa9f5a5b19dc5225da64e90d862f23166b1d1fb7c",
+    "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts": "c0ceb282b350363c75192b4f1b1e0a9b862672cabf134721eae675f021c946dd",
+    "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts": "6801300188ec2e4d6dd1916071150fefc7b0722ce648dadae792b51f62ffca77",
+    "src/domain/enterprise/decision-cost-drivers.ts": "edd486224bda18776382a6ecf5f333ec1ca4bc12a4e91991c67aae3a5a6c3da1",
+    "test/unit/domain/enterprise/decision-cost-drivers.test.ts": "312cdbccf580d0fd196bf0c23323091710a88f5e22284e4753e3ce1b1f4a7176",
+    "scripts/archive-decision-analysis-b03f-engine.mjs": "ae3851b779217da43998c28a03244be9838bec7bf1dfebbb083cdc63a43f2a20",
+    "scripts/archive-decision-analysis-b03f-engine.d.mts": "cc87728849a55d0f3d9cdf5bcd4a86594506bb1f413197e03bb35ca8b7d5f580",
+    "src/infrastructure/enterprise/archives/decision-analysis-b03f.json": "b9c34da9ccc67bf6913dd52bf12c2559b1effc5be91914e8fd4a279ecd4255b3",
+    "src/infrastructure/enterprise/archives/decision-analysis-b03f.mjs": "3d3137333399d532d4644d07ffadb3f830153264e70edd4eba2051a6e3d362a2",
+    "src/infrastructure/enterprise/archives/decision-analysis-b03f.d.mts": "6f682dd5b0e17c2a8e2a8ec2c361d06b53059975900f26c92562ac7a08bafde2",
+    "src/infrastructure/enterprise/decision-analysis-engine-registry.ts": "1537af7452188bf101edfa42584e1545cd26d65e0ef9c0ff31f4c85b8c25e6af",
+    "test/unit/infrastructure/decision-analysis-archive.test.ts": "d23f99aa1b988865f460ce5af3bdce94d053858b7f52b148aec84cf363788743",
+    "src/application/enterprise/decision-analysis-engine-artifact.ts": "47737c971bb3fc243bee11b0577000b69b82f6e1d0427b65b94257a8a106b3c8",
+    "src/application/enterprise/decision-analysis-engine-artifact.json": "5a8a870019da571d5fded26091f4f6aafe5167511dc43360e5b31f8821653056",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-18-hydration.md": "f5c83c7cc2ede8460fc6b748c530cbf16e69a9335826ec5f753aa10c96f65621"
+  },
+  "consumedSourceHashes": {
+    "src/application/enterprise/use-cases/decisions.ts": "04dfb8bec11a19098e5c5fe9b881b4c5253d66c5c4d7df6a56bd8f8b5608c36d",
+    "src/application/tca/ledger-read-access.ts": "19a93dbd955583c7601f99609063d3ae5069a5c08317b42901207648919690d2",
+    "src/application/tca/decision-input-access.ts": "f9b09cabb300c4313b15f54542049d24cc73447cfbcc94b1e52f1995c5173173",
+    "src/infrastructure/db/repositories/decision-service-input-snapshots.ts": "3f80e56e39e14a23bc16f8c36b25cb1b646040bff5460076180caeac3a7b8a8f",
+    "src/application/enterprise/decision-reconciled-inputs.ts": "e3281b793bd17f713fe2e7daea7691b2c255b17df3bb343824c387e668d12708",
+    "src/application/enterprise/decision-cost-graphs.ts": "51bef9c0f62491d8bf716985643a7fa296f539c1ac089b676ece3b0d8d376b1d",
+    "src/application/enterprise/use-cases/evaluate-decision-sensitivity.ts": "eff6706206502115b0d7fd85da43c15417c4082715881206beae8a1a404e6b32"
+  },
+  "runs": [
+    {
+      "name": "dwi18-hydration-archive-baseline-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-archive-baseline-01-result.json",
+      "recordSha256": "b297e4b2fc99e8b8b58a860260180330177a446616ea02c6eddc85609585b0f0",
+      "logSha256": "f1a4088f0ec481664429ec3e87e03d0851dc648ec1c5806e91f8d4dd9649b865",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/infrastructure/decision-analysis-archive.test.ts"
+      ],
+      "exitCode": 1
+    },
+    {
+      "name": "dwi18-hydration-archive-baseline-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-archive-baseline-02-result.json",
+      "recordSha256": "90fadf653e0af69ff42c44299bfb3a3a264dbd6811475af05c3189a3c3ceb6b6",
+      "logSha256": "47a819f4180919decd548bcba6f57e590987bda374fba9ad71d40c4615e3fcec",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/infrastructure/decision-analysis-archive.test.ts"
+      ],
+      "exitCode": 1
+    },
+    {
+      "name": "dwi18-hydration-archive-check-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-archive-check-01-result.json",
+      "recordSha256": "3ec1d992a01e6a6322366bf1a81ad11768b12e27906f8bdcabf7d16dcdd404ea",
+      "logSha256": "243409ac91baba0f2a9c4b339a7f1255da8f95294ab9a1da25c1fe0e64e54dd7",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "scripts/archive-decision-analysis-b03f-engine.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-archive-final-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-archive-final-01-result.json",
+      "recordSha256": "cf2a50cb5f70a6b869b62cd17aec0d3dfc2301c21f6fd2b6eb30680e6367be45",
+      "logSha256": "1fd5d3f437870e46b1d309f7f9ed9f4e3a44a12714ba5ca86b95b5694319697a",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/infrastructure/decision-analysis-archive.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-archive-write-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-archive-write-01-result.json",
+      "recordSha256": "7ea49c229115e0d00bce1b3b44dcf0e423c8cddd84ce1d91fd6a0ff6075c3b54",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "scripts/archive-decision-analysis-b03f-engine.mjs",
+        "--write"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-artifacts-final",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-artifacts-final-result.json",
+      "recordSha256": "c00b02f58e95dc72cded6f48c31eea24343ede39fcbfcdd9c87fc133bab63437",
+      "logSha256": "86ca1e3e83adba462c976a189b0366827492d00a54cc4602ee31189d3cb73527",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "-e",
+        "const fs=require('node:fs');const cp=require('node:child_process');const assert=require('node:assert/strict');for(const script of ['scripts/decision-analysis-artifact.mjs','scripts/archive-decision-analysis-b03f-engine.mjs','scripts/tca-engine-artifact.mjs','scripts/legacy-plan-projection-artifact.mjs'])cp.execFileSync(process.execPath,[script],{stdio:'inherit'});for(const path of ['src/application/tca/engine-artifact.ts','src/application/tca/engine-artifact.json','src/application/tca/legacy-plan-projection-artifact.ts','src/application/tca/legacy-plan-projection-artifact.json']){const old=cp.execFileSync('git',['-c','safe.directory='+process.cwd().replaceAll('\\\\','/'),'show','88f9f102:'+path],{encoding:'utf8'});assert.equal(fs.readFileSync(path,'utf8').replace(/\\r\\n?/g,'\\n'),old.replace(/\\r\\n?/g,'\\n'));}process.stdout.write('TCA and legacy identities unchanged from 88f9f102\\n');"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-final-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-final-01-result.json",
+      "recordSha256": "08b40020b3cb5e5b5955e7c23a8f9f69d2a609312e834aac313f84c2e0e1caba",
+      "logSha256": "1f06950bd987d9d8342529a7e048e6ab88c3ff585e14b5b74eb8c2df0d439ebe",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/application/enterprise/decision-cost-graphs.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-final-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-final-02-result.json",
+      "recordSha256": "36f8ae9915c61cb39c671006e5921622954298bfa109b81bdc26d68c2a997c19",
+      "logSha256": "0889e93d0a490c9215718b32142dca2134d4a8364341ee4c23bdac1943f882a8",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/application/enterprise/decision-cost-graphs.test.ts",
+        "test/unit/infrastructure/decision-analysis-archive.test.ts",
+        "test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-format-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-format-01-result.json",
+      "recordSha256": "12a97f43ed58c96ed2771322ba82a9037c66dc89a89c872f92d1cfbe1e86408c",
+      "logSha256": "8ea30181f74cac605de21f035202846cd75271ad252a635117160e0574029e70",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+        "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-format-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-format-02-result.json",
+      "recordSha256": "736bfd5425a800a372f8920e44c25467d98247e5cce066043a499909a087899f",
+      "logSha256": "c8b9b414290ce91ff6971fdb07cb98acfd8cd81f00bc2b6f462bdce17588c29f",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+        "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-18-hydration.md"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-format-03",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-format-03-result.json",
+      "recordSha256": "7cd4947a1b60cf734b86cfc71283c11cc9bc744be2fa9fd4af91d687da6131c5",
+      "logSha256": "fffc7193cf878c6149b1aedad8c4f34e6d20001e76ce1d88b82a9559b42d8561",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/enterprise/decision-cost-drivers.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "scripts/archive-decision-analysis-b03f-engine.mjs",
+        "scripts/archive-decision-analysis-b03f-engine.d.mts",
+        "src/infrastructure/enterprise/archives/decision-analysis-b03f.d.mts",
+        "src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+        "test/unit/infrastructure/decision-analysis-archive.test.ts",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-18-hydration.md"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-format-final-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-format-final-02-result.json",
+      "recordSha256": "aac8e9df690c50ca0feecb62d15f068edb572b4a60a3b839e02c78be3874c0b2",
+      "logSha256": "8903355dffc12cb537b43261b42f99b74868820cc3c56d77b54d31d9aae5cee3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "scripts/archive-decision-analysis-b03f-engine.mjs",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-18-hydration.md"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-format-final",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-format-final-result.json",
+      "recordSha256": "09e96bcf7b925a6929e1077b3a7fbb5946fc9f11a8d2414601f3d2d58227faf1",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+        "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-18-hydration.md"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-green-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-green-01-result.json",
+      "recordSha256": "f86430e4a4614010faa6a122799252d8063cfdc12056f9f9137f781249b8a92f",
+      "logSha256": "b4fdba5f9685f82a1584dd4a72d229066ab0b701e9234b3dde836a83ea8d4773",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-green-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-green-02-result.json",
+      "recordSha256": "20b37d81e937234faf37c00c66d8629a1126fddc4f70de1cf003f4f2e053bcfc",
+      "logSha256": "5ba172ae189429c19ed6a4b0659c85e6006d444ef86b4c41e4fbc450f36f77ad",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-identity-write-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-identity-write-01-result.json",
+      "recordSha256": "2e6c019117868c14827d41bce4cc52bed9b380fb6d1a0bd50996751aa08e0f96",
+      "logSha256": "1a644076b01e3d97296d1796a6b71bd53fb469bd7b75dfafb9a22f5982f33677",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "scripts/decision-analysis-artifact.mjs",
+        "--write"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-identity-write-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-identity-write-02-result.json",
+      "recordSha256": "5ac9e4de36b3b8f228115efc55dad2296b024bd063d5857a95dcffc9e050fb58",
+      "logSha256": "1a644076b01e3d97296d1796a6b71bd53fb469bd7b75dfafb9a22f5982f33677",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "scripts/decision-analysis-artifact.mjs",
+        "--write"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-last-lint",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-last-lint-result.json",
+      "recordSha256": "b909f3941008fea3a17b8cd963d663b039997618d1f5b38926a71fdd351327c2",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "scripts/archive-decision-analysis-b03f-engine.mjs",
+        "src/infrastructure/enterprise/decision-analysis-engine-registry.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-lint-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-lint-01-result.json",
+      "recordSha256": "a4089182906efe75848a62a4114551b420db5ad4b6ddca47b1a8ea0c5995ab7b",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+        "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-lint-final",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-lint-final-result.json",
+      "recordSha256": "f8d03c15112594908f8c9a9d4bfb9c0e61810c65ffa3a2c83e4002240cb92a5e",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+        "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+        "src/domain/enterprise/decision-cost-drivers.ts",
+        "src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+        "scripts/archive-decision-analysis-b03f-engine.mjs",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/infrastructure/decision-analysis-archive.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-mixed-origin-final",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-mixed-origin-final-result.json",
+      "recordSha256": "e707839fa854cca24c8c0d49952f62cc837a8c85b48b765abaa37c2f7147e393",
+      "logSha256": "f9e4b1d6b61c55691d40a734082b0c08287c1c7e3570a897d0361f060f27050a",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-owned-format-final",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-owned-format-final-result.json",
+      "recordSha256": "342d439947182b19058bd130479a26350160110ae29ffc145bbfef2af37ce810",
+      "logSha256": "d12afc9118937b7e8088efd5f8338a0c45d1439e65355f221fe1f1698b6c92c6",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-18-hydration.md"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "dwi18-hydration-red-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi18-hydration-red-01-result.json",
+      "recordSha256": "4ce00a9b54e676363c16e0b781cdedab05c5fc84377fba9a47eebe299f227562",
+      "logSha256": "5711ad7ff1392ddd9851c9ecc07f81008605bbcef2446f012fb0ff87039eb6ca",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts"
+      ],
+      "exitCode": 1
+    }
+  ],
+  "verified": {
+    "finalTestFiles": 5,
+    "finalTests": 32,
+    "hydrationSqlApplicationTests": 6,
+    "archiveTests": 3,
+    "failures": 0,
+    "mixedOriginRecheck": {
+      "files": 1,
+      "tests": 6,
+      "failed": 0
+    },
+    "newCurrentRights": "실제 DB memberships 역할 회수 뒤 private 파생 그래프 replay FORBIDDEN",
+    "oldFactCorrectionReplayUnchanged": true,
+    "organizationModeCaseListFilters": true,
+    "samePeriodRevisionNotDoubleCounted": true,
+    "nullDataThroughPreserved": true,
+    "captureTimeNotUsedAsDataThrough": true,
+    "mixedActualForecastNoObservedTotal": true,
+    "mutationContextFunctionsNotCloned": true,
+    "unknownHydrationPolicyFailClosed": true,
+    "scopedLintPass": true,
+    "formatApplied": true,
+    "syntheticOnly": true
+  },
+  "contracts": {
+    "selection": "DecisionCostGraphSelection: scope/caseId/evaluationRunId/comparisonEvaluationRunId?",
+    "hydrator": "HydrateDecisionCostGraphs.execute",
+    "replay": "HydrateDecisionCostGraphs.replay",
+    "output": "DecisionCostGraphHydration",
+    "sourceManifestHash": "hydration.inputManifestHash, separate from graphs.inputManifestHash",
+    "hydrationPolicyVersion": "decision-cost-graph-hydration/1",
+    "graphDto": "hydration.graphs",
+    "workflowList": "EnterpriseEvaluationRepository.listWorkflowByCase(scope,caseId,limit 1..100)",
+    "currentRights": "checked_at_hydration_and_return",
+    "persisted": false,
+    "groupStatus": "API_DRIVER_STRUCTURE_UNAVAILABLE: groups[] 유지, 금액에서 가짜 단가를 만들지 않음"
+  },
+  "archive": {
+    "oldArtifactHash": "b03f0e7f62405e224888fb751ea330f655775572bc863b31ed85d16296ea085c",
+    "sourceFiles": 48,
+    "bundleHash": "3d3137333399d532d4644d07ffadb3f830153264e70edd4eba2051a6e3d362a2",
+    "oldGraphFingerprint": "7a6b2261c9d8439e659ed31ec73144c86d757cad132feef1148d9fe44f59cc43",
+    "oldSensitivityFingerprint": "ea2076112ffe6ee16d9e967865259650ff40952837c608bdf0bfac62815b80b6",
+    "newArtifactHash": "f411bb7041a360d53e017bc5c2f7becc0036b573dd048d585bc7204e6fd499f4",
+    "oldDocumentInputManifestReplay": true,
+    "explicitModelMoneyBridge": true,
+    "unknownArtifactAndTamperingRejected": true,
+    "originalArchivesOverwritten": false,
+    "registry": "src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+    "baselineCaptureNote": "archive-baseline-02의 live/보관 문서 전체 일치 검사를 통과한 뒤 임시 expected 지문을 확정했습니다. 해당 실패를 기존 계산 결함으로 기록하지 않습니다."
+  },
+  "unchangedIdentities": {
+    "tca": "c613be657d102d873a4a080caa21adfda831a82f3627e0df09d0168ea0aef48f",
+    "legacyProjection": "789f16eae67dfa507cdb3848c103968cb094b35242ffa27dd2a67f27efae795b",
+    "identityFilesMatchBaselineHead": true
+  },
+  "remaining": [
+    "공통 UoW·analysis job·HTTP·UI 통합은 부모 작업",
+    "다른 기간의 실제 SQL 평가 선택과 화면 검증",
+    "고정 공개 단가·모델 구성·별도 재시도의 G02 분해 근거 연결",
+    "전체 타입·Quality Gate·브라우저·운영 반영"
+  ],
+  "storagePolicy": "기존 8GiB 상한 wrapper와 기존 증거 보존 유지",
+  "customerConnection": "보류 유지",
+  "environmentOrOperationsChanged": false,
+  "stageCommitPush": false
+}

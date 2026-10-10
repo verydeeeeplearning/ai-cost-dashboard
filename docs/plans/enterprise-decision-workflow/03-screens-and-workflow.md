@@ -85,6 +85,8 @@ route/query는 안건·고정 평가·필터를 유지합니다. 표시 토글�
 
 - 2026-10-11 후속: Main 공통 UI로 G03 비용·G04 확인 범위·표·drawer와 새 기준안 평가를 연결했습니다. 합성 실제 HTTP/PGlite 브라우저에서 같은 금액·저장·재조회·모바일·초점을 확인했습니다. 실제 Next 로그인 환경과 전체 G01~G05 여정은 남았습니다. [통합 증거](../../operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json)를 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 저장·화면 연결: 수동 금액 입력 없이 고정 평가와 비교 평가를 선택해 비용 추이·변화 분석을 저장·복원합니다. 현재 권한 검사 뒤 같은 근거를 열며 한국 시각·키보드 초점·모바일을 검증했습니다. G05 실제 모델 연결, 정량 품질, 공개 추정·다른 대안과 실제 Next·Clerk 전체 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/jobs-20261011/result.json).
+
 ## DWI-24 변화 신호 묶음과 재발 정책
 
 - [ ] 완료 — 상태: `planned`. 단계: M4 안건 검토·홈. 책임: 도메인·운영 담당.

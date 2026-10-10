@@ -1,0 +1,48 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/decision-analysis-archive.test.ts (3 tests | 2 failed) 158ms
+   ❯ b03f analysis 원본과 독립 보관 실행 (3)
+     × G01·G02의 기존 고정 문서와 지문을 재현한다 21ms
+     × live Money를 보관 엔진으로 변환해 G05 문서를 재현한다 128ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/decision-analysis-archive.test.ts > b03f analysis 원본과 독립 보관 실행 > G01·G02의 기존 고정 문서와 지문을 재현한다
+AssertionError: expected '7a6b2261c9d8439e659ed31ec73144c86d757…' to be 'PENDING_GRAPH_FINGERPRINT' // Object.is equality
+
+Expected: "PENDING_GRAPH_FINGERPRINT"
+Received: "7a6b2261c9d8439e659ed31ec73144c86d757cad132feef1148d9fe44f59cc43"
+
+ ❯ test/unit/infrastructure/decision-analysis-archive.test.ts:28:34
+     26|     expect(document.engineArtifactHash).toBe(frozenHash)
+     27|     expect(document.result.waterfall.residual).toBe('2')
+     28|     expect(document.fingerprint).toBe('PENDING_GRAPH_FINGERPRINT')
+       |                                  ^
+     29|   })
+     30|   it('live Money를 보관 엔진으로 변환해 G05 문서를 재현한다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/decision-analysis-archive.test.ts > b03f analysis 원본과 독립 보관 실행 > live Money를 보관 엔진으로 변환해 G05 문서를 재현한다
+AssertionError: expected 'ea2076112ffe6ee16d9e967865259650ff409…' to be 'PENDING_SENSITIVITY_FINGERPRINT' // Object.is equality
+
+Expected: "PENDING_SENSITIVITY_FINGERPRINT"
+Received: "ea2076112ffe6ee16d9e967865259650ff40952837c608bdf0bfac62815b80b6"
+
+ ❯ test/unit/infrastructure/decision-analysis-archive.test.ts:36:34
+     34|     expect(document).toEqual(await evaluateDecisionSensitivity(policy,…
+     35|     expect(document.engineArtifactHash).toBe(frozenHash)
+     36|     expect(document.fingerprint).toBe('PENDING_SENSITIVITY_FINGERPRINT…
+       |                                  ^
+     37|   })
+     38| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  03:56:27
+   Duration  770ms (transform 60%, tests 25%, import 15%, worker 1%)
+

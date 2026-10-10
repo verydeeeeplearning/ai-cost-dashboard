@@ -1,0 +1,1974 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx (6 tests | 3 failed) 1035ms
+   ❯ D02 고정 분석 그래프와 작업 상태 (6)
+     × 실제 문서의 관측 부분합·전망 미확인·예산 0과 변화 기여·잔차를 표에도 그대로 표시합니다 369ms
+     × 민감도 선은 증설 구간에서 끊고 미산정 대안은 0점이나 용량 밖 곡선으로 그리지 않습니다 87ms
+     × 총액 부분합과 비교 범위 불일치에서 완전한 변화·0원 잔차를 만들지 않습니다 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 실제 문서의 관측 부분합·전망 미확인·예산 0과 변화 기여·잔차를 표에도 그대로 표시합니다
+TestingLibraryElementError: Found multiple elements with the role "region" and name "비용 추이"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"비용 추이"[39m
+[36m>[39m
+  [36m<section[39m
+    [33maria-label[39m=[32m"비용 추이"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m>[39m
+    [36m<h2>[39m
+      [0m비용 추이[0m
+    [36m</h2>[39m
+    [36m<p>[39m
+      [0m관측·전망·예산을 합산하지 않습니다. 점선 막대는 확인된 부분이며 전체 비용이 아닙니다.[0m
+    [36m</p>[39m
+    [36m<figure[39m
+      [33mclass[39m=[32m"_figure_546195"[39m
+    [36m>[39m
+      [36m<figcaption[39m
+        [33mclass[39m=[32m"_caption_546195"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"비용 추이 표시 방식"[39m
+          [33mclass[39m=[32m"_toggle_546195"[39m
+          [33mrole[39m=[32m"group"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_toggleButton_546195"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m그래프로 보기[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mclass[39m=[32m"_toggleButton_546195"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m표로 보기[0m
+          [36m</button>[39m
+        [36m</span>[39m
+      [36m</figcaption>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_bars_6f8a34"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"관측 청구 비용 근거"[39m
+          [33mclass[39m=[32m"_costRow_6f8a34"[39m
+          [33mdata-point[39m=[32m"observed-partial"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+          [36m>[39m
+            [0m관측 청구[0m
+            [0m · [0m
+            [0m2026-09-01[0m
+            [0m ~[0m
+            [0m [0m
+            [0m2026-09-15[0m
+            [36m<small>[39m
+              [0m부분 기간[0m
+            [36m</small>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_plot_6f8a34"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_zero_6f8a34"[39m
+              [33mstyle[39m=[32m"left: 0%;"[39m
+            [36m/>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_bar_6f8a34"[39m
+              [33mdata-bar[39m=[32m"true"[39m
+              [33mdata-partial[39m=[32m"true"[39m
+              [33mdata-zero[39m=[32m"false"[39m
+              [33mstyle[39m=[32m"left: 0%; width: 100%;"[39m
+            [36m/>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_amount_800e0a"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"unknown"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_state_331e76"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_331e76"[39m
+                  [33mdata-icon[39m=[32m"unknown"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"_icon_a9a990"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mviewBox[39m=[32m"0 0 16 16"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                [36m>[39m
+                  [0m미산정[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0m9,007,199,254,740,993.125[0m
+              [0m [0m
+              [0mKRW[0m
+            [36m</span>[39m
+            [36m<small>[39m
+              [0m확인된 부분 · 전체 비용 미확인[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"전망 비용 근거"[39m
+          [33mclass[39m=[32m"_costRow_6f8a34"[39m
+          [33mdata-point[39m=[32m"remaining-forecast"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+          [36m>[39m
+            [0m전망[0m
+            [0m · [0m
+            [0m2026-09-15[0m
+            [0m ~[0m
+            [0m [0m
+            [0m2026-10-01[0m
+            [36m<small>[39m
+              [0m부분 기간[0m
+            [36m</small>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_plot_6f8a34"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_zero_6f8a34"[39m
+              [33mstyle[39m=[32m"left: 0%;"[39m
+            [36m/>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_amount_800e0a"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"unknown"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_state_331e76"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_331e76"[39m
+                  [33mdata-icon[39m=[32m"unknown"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"_icon_a9a990"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mviewBox[39m=[32m"0 0 16 16"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                [36m>[39m
+                  [0m미산정[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0m비용 미확인[0m
+            [36m</span>[39m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"예산 비용 근거"[39m
+          [33mclass[39m=[32m"_costRow_6f8a34"[39m
+          [33mdata-point[39m=[32m"budget"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+          [36m>[39m
+            [0m예산[0m
+            [0m · [0m
+            [0m2026-09-01[0m
+            [0m ~[0m
+            [0m [0m
+            [0m2026-10-01[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_plot_6f8a34"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_zero_6f8a34"[39m
+              [33mstyle[39m=[32m"left: 0%;"[39m
+            [36m/>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_bar_6f8a34"[39m
+              [33mdata-bar[39m=[32m"true"[39m
+              [33mdata-partial[39m=[32m"false"[39m
+              [33mdata-zero[39m=[32m"true"[39m
+              [33mstyle[39m=[32m"left: 0%; width: 2px;"[39m
+            [36m/>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_amount_800e0a"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m0[0m
+              [0m [0m
+              [0mKRW[0m
+            [36m</span>[39m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_axis_6f8a34"[39m
+        [36m>[39m
+          [0m0에서 시작하는 동일 금액 축[0m
+          [0m ·[0m
+          [0m [0m
+          [0mKRW[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</figure>[39m
+  [36m</section>[39m
+[36m</section>[39m
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"비용 추이"[39m
+  [33mclass[39m=[32m"_panel_ab6d17 "[39m
+[36m>[39m
+  [36m<h2>[39m
+    [0m비용 추이[0m
+  [36m</h2>[39m
+  [36m<p>[39m
+    [0m관측·전망·예산을 합산하지 않습니다. 점선 막대는 확인된 부분이며 전체 비용이 아닙니다.[0m
+  [36m</p>[39m
+  [36m<figure[39m
+    [33mclass[39m=[32m"_figure_546195"[39m
+  [36m>[39m
+    [36m<figcaption[39m
+      [33mclass[39m=[32m"_caption_546195"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33maria-label[39m=[32m"비용 추이 표시 방식"[39m
+        [33mclass[39m=[32m"_toggle_546195"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_toggleButton_546195"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m그래프로 보기[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"false"[39m
+          [33mclass[39m=[32m"_toggleButton_546195"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m표로 보기[0m
+        [36m</button>[39m
+      [36m</span>[39m
+    [36m</figcaption>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_bars_6f8a34"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33maria-label[39m=[32m"관측 청구 비용 근거"[39m
+        [33mclass[39m=[32m"_costRow_6f8a34"[39m
+        [33mdata-point[39m=[32m"observed-partial"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+        [36m>[39m
+          [0m관측 청구[0m
+          [0m · [0m
+          [0m2026-09-01[0m
+          [0m ~[0m
+          [0m [0m
+          [0m2026-09-15[0m
+          [36m<small>[39m
+            [0m부분 기간[0m
+          [36m</small>[39m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_plot_6f8a34"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_zero_6f8a34"[39m
+            [33mstyle[39m=[32m"left: 0%;"[39m
+          [36m/>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_bar_6f8a34"[39m
+            [33mdata-bar[39m=[32m"true"[39m
+            [33mdata-partial[39m=[32m"true"[39m
+            [33mdata-zero[39m=[32m"false"[39m
+            [33mstyle[39m=[32m"left: 0%; width: 100%;"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_amount_800e0a"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_value_331e76"[39m
+            [33mdata-status[39m=[32m"unknown"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_state_331e76"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_icon_331e76"[39m
+                [33mdata-icon[39m=[32m"unknown"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_a9a990"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mviewBox[39m=[32m"0 0 16 16"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+              [36m>[39m
+                [0m미산정[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0m9,007,199,254,740,993.125[0m
+            [0m [0m
+            [0mKRW[0m
+          [36m</span>[39m
+          [36m<small>[39m
+            [0m확인된 부분 · 전체 비용 미확인[0m
+          [36m</small>[39m
+        [36m</span>[39m
+      [36m</button>[39m
+      [36m<button[39m
+        [33maria-label[39m=[32m"전망 비용 근거"[39m
+        [33mclass[39m=[32m"_costRow_6f8a34"[39m
+        [33mdata-point[39m=[32m"remaining-forecast"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+        [36m>[39m
+          [0m전망[0m
+          [0m · [0m
+          [0m2026-09-15[0m
+          [0m ~[0m
+          [0m [0m
+          [0m2026-10-01[0m
+          [36m<small>[39m
+            [0m부분 기간[0m
+          [36m</small>[39m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_plot_6f8a34"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_zero_6f8a34"[39m
+            [33mstyle[39m=[32m"left: 0%;"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_amount_800e0a"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_value_331e76"[39m
+            [33mdata-status[39m=[32m"unknown"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_state_331e76"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_icon_331e76"[39m
+                [33mdata-icon[39m=[32m"unknown"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_a9a990"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mviewBox[39m=[32m"0 0 16 16"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+              [36m>[39m
+                [0m미산정[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0m비용 미확인[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</button>[39m
+      [36m<button[39m
+        [33maria-label[39m=[32m"예산 비용 근거"[39m
+        [33mclass[39m=[32m"_costRow_6f8a34"[39m
+        [33mdata-point[39m=[32m"budget"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+        [36m>[39m
+          [0m예산[0m
+          [0m · [0m
+          [0m2026-09-01[0m
+          [0m ~[0m
+          [0m [0m
+          [0m2026-10-01[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_plot_6f8a34"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_zero_6f8a34"[39m
+            [33mstyle[39m=[32m"left: 0%;"[39m
+          [36m/>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_bar_6f8a34"[39m
+            [33mdata-bar[39m=[32m"true"[39m
+            [33mdata-partial[39m=[32m"false"[39m
+            [33mdata-zero[39m=[32m"true"[39m
+            [33mstyle[39m=[32m"left: 0%; width: 2px;"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_amount_800e0a"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m0[0m
+            [0m [0m
+            [0mKRW[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</button>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"_axis_6f8a34"[39m
+      [36m>[39m
+        [0m0에서 시작하는 동일 금액 축[0m
+        [0m ·[0m
+        [0m [0m
+        [0mKRW[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</figure>[39m
+[36m</section>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_analysis_800e0a"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"분석 상태"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m분석 상태[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_actions_800e0a"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m비용 추이·변화 분석[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m수요 전환 조건 분석[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m수집 자료와 고정 가정을 사용합니다. 원천 금액이나 식별자를 다시 입력할 필요가 없습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비용 추이"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"비용 추이"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m비용 추이[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m관측·전망·예산을 합산하지 않습니다. 점선 막대는 확인된 부분이며 전체 비용이 아닙니다.[0m
+          [36m</p>[39m
+          [36m<figure[39m
+            [33mclass[39m=[32m"_figure_546195"[39m
+          [36m>[39m
+            [36m<figcaption[39m
+              [33mclass[39m=[32m"_caption_546195"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"비용 추이 표시 방식"[39m
+                [33mclass[39m=[32m"_toggle_546195"[39m
+                [33mrole[39m=[32m"group"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_toggleButton_546195"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m그래프로 보기[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"_toggleButton_546195"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m표로 보기[0m
+                [36m</button>[39m
+              [36m</span>[39m
+            [36m</figcaption>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_bars_6f8a34"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"관측 청구 비용 근거"[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mdata-point[39m=[32m"observed-partial"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+                [36m>[39m
+                  [0m관측 청구[0m
+                  [0m · [0m
+                  [0m2026-09-01[0m
+                  [0m ~[0m
+                  [0m [0m
+                  [0m2026-09-15[0m
+                  [36m<small>[39m
+                    [0m부분 기간[0m
+                  [36m</small>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_plot_6f8a34"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_zero_6f8a34"[39m
+                    [33mstyle[39m=[32m"left: 0%;"[39m
+                  [36m/>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_bar_6f8a34"[39m
+                    [33mdata-bar[39m=[32m"true"[39m
+                    [33mdata-partial[39m=[32m"true"[39m
+                    [33mdata-zero[39m=[32m"false"[39m
+                    [33mstyle[39m=[32m"left: 0%; width: 100%;"[39m
+                  [36m/>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_amount_800e0a"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_value_331e76"[39m
+                    [33mdata-status[39m=[32m"unknown"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"_state_331e76"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"_icon_331e76"[39m
+                        [33mdata-icon[39m=[32m"unknown"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"_icon_a9a990"[39m
+                          [33mfocusable[39m=[32m"false"[39m
+                          [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                      [36m>[39m
+                        [0m미산정[0m
+                      [36m</span>[39m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m9,007,199,254,740,993.125[0m
+                    [0m [0m
+                    [0mKRW[0m
+                  [36m</span>[39m
+                  [36m<small>[39m
+                    [0m확인된 부분 · 전체 비용 미확인[0m
+                  [36m</small>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"전망 비용 근거"[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mdata-point[39m=[32m"remaining-forecast"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+                [36m>[39m
+                  [0m전망[0m
+                  [0m · [0m
+                  [0m2026-09-15[0m
+                  [0m ~[0m
+                  [0m [0m
+                  [0m2026-10-01[0m
+                  [36m<small>[39m
+                    [0m부분 기간[0m
+                  [36m</small>[39m
+                [36m</span>[39m
+      ...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx:22:26
+     20|     const docs = await decisionAnalysisGraphsFixture()
+     21|     render(<DecisionAnalysisGraphs {...actions()} {...docs} />)
+     22|     const trend = screen.getByRole('region', { name: '비용 추이' })
+       |                          ^
+     23|     expect(within(trend).getByText('9,007,199,254,740,993.125 KRW')).t…
+     24|     expect(within(trend).getByText(/확인된 부분/)).toBeTruthy()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 민감도 선은 증설 구간에서 끊고 미산정 대안은 0점이나 용량 밖 곡선으로 그리지 않습니다
+TestingLibraryElementError: Found multiple elements with the role "region" and name "수요별 전환 조건"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"수요별 전환 조건"[39m
+[36m>[39m
+  [36m<section[39m
+    [33maria-label[39m=[32m"수요별 전환 조건"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m>[39m
+    [36m<h2>[39m
+      [0m수요별 전환 조건[0m
+    [36m</h2>[39m
+    [36m<p>[39m
+      [0m직접비의 조건부 비교입니다. 전체 TCA·품질 통과·구매 추천을 확정하지 않습니다. 구간 경계에서 선을 연결하지 않습니다.[0m
+    [36m</p>[39m
+    [36m<ul[39m
+      [33mclass[39m=[32m"_legend_546195"[39m
+    [36m>[39m
+      [36m<li>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_swatch_546195"[39m
+          [33mstyle[39m=[32m"background: var(--series-1);"[39m
+        [36m/>[39m
+        [0mAPI 구성 개선[0m
+      [36m</li>[39m
+      [36m<li>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_swatch_546195"[39m
+          [33mstyle[39m=[32m"background: var(--series-2);"[39m
+        [36m/>[39m
+        [0m자체 GPU[0m
+      [36m</li>[39m
+    [36m</ul>[39m
+    [36m<figure[39m
+      [33mclass[39m=[32m"_figure_546195"[39m
+    [36m>[39m
+      [36m<figcaption[39m
+        [33mclass[39m=[32m"_caption_546195"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"수요별 전환 조건 표시 방식"[39m
+          [33mclass[39m=[32m"_toggle_546195"[39m
+          [33mrole[39m=[32m"group"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_toggleButton_546195"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m그래프로 보기[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mclass[39m=[32m"_toggleButton_546195"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m표로 보기[0m
+          [36m</button>[39m
+        [36m</span>[39m
+      [36m</figcaption>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"수요별 고정 비용 곡선 가로 스크롤"[39m
+        [33mclass[39m=[32m"_plotScroll_800e0a"[39m
+        [33mrole[39m=[32m"region"[39m
+        [33mtabindex[39m=[32m"0"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-label[39m=[32m"수요별 고정 비용 곡선"[39m
+          [33mclass[39m=[32m"_svg_546195 _curve_800e0a"[39m
+          [33mrole[39m=[32m"group"[39m
+          [33mviewBox[39m=[32m"0 0 700 300"[39m
+        [36m>[39m
+          [36m<line[39m
+            [33mclass[39m=[32m"_grid_546195"[39m
+            [33mx1[39m=[32m"60"[39m
+            [33mx2[39m=[32m"640"[39m
+            [33my1[39m=[32m"245"[39m
+            [33my2[39m=[32m"245"[39m
+          [36m/>[39m
+          [36m<text[39m
+            [33mx[39m=[32m"10"[39m
+            [33my[39m=[32m"239"[39m
+          [36m>[39m
+            [0m0 [0m
+            [0mKRW[0m
+          [36m</text>[39m
+          [36m<polyline[39m
+            [33mdata-alternative[39m=[32m"baseline"[39m
+            [33mdata-segment[39m=[32m"original-capacity"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mpoints[39m=[32m"60,227.4284304048 60,227.4284304048 257.72727272722,165.2369200394 323.6363636361,144.5064165844 356.59090909112,134.1411648568 368.9488636361,130.25419545900002 372.03835227278,129.2824531096 373.58309659112,128.7965819348 374.35546875,128.5536463474 374.74165482944,128.4321785538 374.8382013493,128.40181160539998 374.88647460952,128.38662813119998 374.89854292414,128.3828322626 374.89892005928,128.3827136418 374.8989672011,128.3826988142 374.8989789867,128.3826951072 374.8989848795,128.3826932538 374.8989878259,128.382692327 374.89898929852,128.3826918636 374.89898966682,128.38269174779998 374.89898985126,128.38269169 374.89898989708,128.3826916754 374.89898989882,128.382691675 374.8989898994,128.38269167480001 374.89898989998,128.38269167459998 374.89898990288,128.3826916736 374.89898990868,128.3826916718 374.89898992028,128.38269166819998 374.89898994348,128.382691661 374.89899003512,128.382691632 374.89899077172,128.3826914004 374.89901434292,128.3826839866 374.89910862656,128.3826543312 374.89929719384,128.3825950208 374.90005146354,128.38235777900002 374.90156000294,128.3818832954 374.90457708174,128.3809343284 374.91061123934,128.379036394 374.93474786916,128.37144465699998 375.12784090888,128.31071076019998 381.30681818166,126.3672260612 406.02272727278,118.5932872656 455.45454545444,103.04540967419999 455.45454545444,103.04540967419999"[39m
+            [33mstroke[39m=[32m"var(--series-1)"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+          [36m/>[39m
+          [36m<polyline[39m
+            [33mdata-alternative[39m=[32m"candidate"[39m
+            [33mdata-segment[39m=[32m"original-capacity"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mpoints[39m=[32m"60,156.6814741692 60,156.6814741692 257.72727272722,138.9124712076 323.6363636361,132.9894702204 356.59090909112,130.0279697268 368.9488636361,128.9174070418 372.03835227278,128.6397663706 373.58309659112,128.5009460348 374.35546875,128.43153586699998 374.74165482944,128.39683078320002 374.8382013493,128.3881545122 374.88647460952,128.3838163766 374.89854292414,128.3827318428 374.89892005928,128.3826979512 374.8989672011,128.3826937146 374.8989789867,128.3826926556 374.8989848795,128.382692126 374.8989878259,128.3826918612 374.89898929852,128.3826917288 374.89898966682,128.38269169580002 374.89898985126,128.38269167919998 374.89898989708,128.382691675 374.89898989882,128.382691675 374.8989898994,128.38269167480001 374.89898989998,128.38269167480001 374.89898990288,128.38269167459998 374.89898990868,128.382691674 374.89898992028,128.382691673 374.89898994348,128.382691671 374.89899003512,128.3826916626 374.89899077172,128.38269159639998 374.89901434292,128.3826894782 374.89910862656,128.3826810052 374.89929719384,128.38266405939999 374.90005146354,128.38259627600002 374.90156000294,128.3824607094 374.90457708174,128.3821895758 374.91061123934,128.38164730900002 374.93474786916,128.3794782412 375.12784090888,128.36212569920002 381.30681818166,127.8068443566 406.02272727278,125.5857189866 455.45454545444,121.1434682462 455.45454545444,121.1434682462"[39m
+            [33mstroke[39m=[32m"var(--series-2)"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+          [36m/>[39m
+          [36m<polyline[39m
+            [33mdata-alternative[39m=[32m"baseline"[39m
+            [33mdata-segment[39m=[32m"expanded-capacity"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mpoints[39m=[32m"455.45454545444,103.04540967419999 455.45718181834,103.044580454 547.72727272722,74.0227048372 587.27272727278,61.584402764000004 640,45"[39m
+            [33mstroke[39m=[32m"var(--series-1)"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+          [36m/>[39m
+          [36m<g[39m
+     ...
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"수요별 전환 조건"[39m
+  [33mclass[39m=[32m"_panel_ab6d17 "[39m
+[36m>[39m
+  [36m<h2>[39m
+    [0m수요별 전환 조건[0m
+  [36m</h2>[39m
+  [36m<p>[39m
+    [0m직접비의 조건부 비교입니다. 전체 TCA·품질 통과·구매 추천을 확정하지 않습니다. 구간 경계에서 선을 연결하지 않습니다.[0m
+  [36m</p>[39m
+  [36m<ul[39m
+    [33mclass[39m=[32m"_legend_546195"[39m
+  [36m>[39m
+    [36m<li>[39m
+      [36m<span[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"_swatch_546195"[39m
+        [33mstyle[39m=[32m"background: var(--series-1);"[39m
+      [36m/>[39m
+      [0mAPI 구성 개선[0m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<span[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"_swatch_546195"[39m
+        [33mstyle[39m=[32m"background: var(--series-2);"[39m
+      [36m/>[39m
+      [0m자체 GPU[0m
+    [36m</li>[39m
+  [36m</ul>[39m
+  [36m<figure[39m
+    [33mclass[39m=[32m"_figure_546195"[39m
+  [36m>[39m
+    [36m<figcaption[39m
+      [33mclass[39m=[32m"_caption_546195"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33maria-label[39m=[32m"수요별 전환 조건 표시 방식"[39m
+        [33mclass[39m=[32m"_toggle_546195"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_toggleButton_546195"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m그래프로 보기[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"false"[39m
+          [33mclass[39m=[32m"_toggleButton_546195"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m표로 보기[0m
+        [36m</button>[39m
+      [36m</span>[39m
+    [36m</figcaption>[39m
+    [36m<div[39m
+      [33maria-label[39m=[32m"수요별 고정 비용 곡선 가로 스크롤"[39m
+      [33mclass[39m=[32m"_plotScroll_800e0a"[39m
+      [33mrole[39m=[32m"region"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-label[39m=[32m"수요별 고정 비용 곡선"[39m
+        [33mclass[39m=[32m"_svg_546195 _curve_800e0a"[39m
+        [33mrole[39m=[32m"group"[39m
+        [33mviewBox[39m=[32m"0 0 700 300"[39m
+      [36m>[39m
+        [36m<line[39m
+          [33mclass[39m=[32m"_grid_546195"[39m
+          [33mx1[39m=[32m"60"[39m
+          [33mx2[39m=[32m"640"[39m
+          [33my1[39m=[32m"245"[39m
+          [33my2[39m=[32m"245"[39m
+        [36m/>[39m
+        [36m<text[39m
+          [33mx[39m=[32m"10"[39m
+          [33my[39m=[32m"239"[39m
+        [36m>[39m
+          [0m0 [0m
+          [0mKRW[0m
+        [36m</text>[39m
+        [36m<polyline[39m
+          [33mdata-alternative[39m=[32m"baseline"[39m
+          [33mdata-segment[39m=[32m"original-capacity"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mpoints[39m=[32m"60,227.4284304048 60,227.4284304048 257.72727272722,165.2369200394 323.6363636361,144.5064165844 356.59090909112,134.1411648568 368.9488636361,130.25419545900002 372.03835227278,129.2824531096 373.58309659112,128.7965819348 374.35546875,128.5536463474 374.74165482944,128.4321785538 374.8382013493,128.40181160539998 374.88647460952,128.38662813119998 374.89854292414,128.3828322626 374.89892005928,128.3827136418 374.8989672011,128.3826988142 374.8989789867,128.3826951072 374.8989848795,128.3826932538 374.8989878259,128.382692327 374.89898929852,128.3826918636 374.89898966682,128.38269174779998 374.89898985126,128.38269169 374.89898989708,128.3826916754 374.89898989882,128.382691675 374.8989898994,128.38269167480001 374.89898989998,128.38269167459998 374.89898990288,128.3826916736 374.89898990868,128.3826916718 374.89898992028,128.38269166819998 374.89898994348,128.382691661 374.89899003512,128.382691632 374.89899077172,128.3826914004 374.89901434292,128.3826839866 374.89910862656,128.3826543312 374.89929719384,128.3825950208 374.90005146354,128.38235777900002 374.90156000294,128.3818832954 374.90457708174,128.3809343284 374.91061123934,128.379036394 374.93474786916,128.37144465699998 375.12784090888,128.31071076019998 381.30681818166,126.3672260612 406.02272727278,118.5932872656 455.45454545444,103.04540967419999 455.45454545444,103.04540967419999"[39m
+          [33mstroke[39m=[32m"var(--series-1)"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+        [36m/>[39m
+        [36m<polyline[39m
+          [33mdata-alternative[39m=[32m"candidate"[39m
+          [33mdata-segment[39m=[32m"original-capacity"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mpoints[39m=[32m"60,156.6814741692 60,156.6814741692 257.72727272722,138.9124712076 323.6363636361,132.9894702204 356.59090909112,130.0279697268 368.9488636361,128.9174070418 372.03835227278,128.6397663706 373.58309659112,128.5009460348 374.35546875,128.43153586699998 374.74165482944,128.39683078320002 374.8382013493,128.3881545122 374.88647460952,128.3838163766 374.89854292414,128.3827318428 374.89892005928,128.3826979512 374.8989672011,128.3826937146 374.8989789867,128.3826926556 374.8989848795,128.382692126 374.8989878259,128.3826918612 374.89898929852,128.3826917288 374.89898966682,128.38269169580002 374.89898985126,128.38269167919998 374.89898989708,128.382691675 374.89898989882,128.382691675 374.8989898994,128.38269167480001 374.89898989998,128.38269167480001 374.89898990288,128.38269167459998 374.89898990868,128.382691674 374.89898992028,128.382691673 374.89898994348,128.382691671 374.89899003512,128.3826916626 374.89899077172,128.38269159639998 374.89901434292,128.3826894782 374.89910862656,128.3826810052 374.89929719384,128.38266405939999 374.90005146354,128.38259627600002 374.90156000294,128.3824607094 374.90457708174,128.3821895758 374.91061123934,128.38164730900002 374.93474786916,128.3794782412 375.12784090888,128.36212569920002 381.30681818166,127.8068443566 406.02272727278,125.5857189866 455.45454545444,121.1434682462 455.45454545444,121.1434682462"[39m
+          [33mstroke[39m=[32m"var(--series-2)"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+        [36m/>[39m
+        [36m<polyline[39m
+          [33mdata-alternative[39m=[32m"baseline"[39m
+          [33mdata-segment[39m=[32m"expanded-capacity"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mpoints[39m=[32m"455.45454545444,103.04540967419999 455.45718181834,103.044580454 547.72727272722,74.0227048372 587.27272727278,61.584402764000004 640,45"[39m
+          [33mstroke[39m=[32m"var(--series-1)"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+        [36m/>[39m
+        [36m<g[39m
+          [33maria-label[39m=[32m"API 구성 개선 수요 100,000 비용 근거"[39m
+          [33mclass[39m=[32m"_point_800e0a"[39m
+          [33mdata-point-kind[39m=[32m"scenario"[39m
+          [33mdata-value[39m=[32m"100000"[39m
+          [33mrole[39m=[32m"button"[39m
+          [33mtabindex...
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m""[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_analysis_800e0a"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"분석 상태"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m분석 상태[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_actions_800e0a"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m비용 추이·변화 분석[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m수요 전환 조건 분석[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m수집 자료와 고정 가정을 사용합니다. 원천 금액이나 식별자를 다시 입력할 필요가 없습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비용 추이"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"비용 추이"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m비용 추이[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m관측·전망·예산을 합산하지 않습니다. 점선 막대는 확인된 부분이며 전체 비용이 아닙니다.[0m
+          [36m</p>[39m
+          [36m<figure[39m
+            [33mclass[39m=[32m"_figure_546195"[39m
+          [36m>[39m
+            [36m<figcaption[39m
+              [33mclass[39m=[32m"_caption_546195"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"비용 추이 표시 방식"[39m
+                [33mclass[39m=[32m"_toggle_546195"[39m
+                [33mrole[39m=[32m"group"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_toggleButton_546195"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m그래프로 보기[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"_toggleButton_546195"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m표로 보기[0m
+                [36m</button>[39m
+              [36m</span>[39m
+            [36m</figcaption>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_bars_6f8a34"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"관측 청구 비용 근거"[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mdata-point[39m=[32m"observed-partial"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+                [36m>[39m
+                  [0m관측 청구[0m
+                  [0m · [0m
+                  [0m2026-09-01[0m
+                  [0m ~[0m
+                  [0m [0m
+                  [0m2026-09-15[0m
+                  [36m<small>[39m
+                    [0m부분 기간[0m
+                  [36m</small>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_plot_6f8a34"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_zero_6f8a34"[39m
+                    [33mstyle[39m=[32m"left: 0%;"[39m
+                  [36m/>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_bar_6f8a34"[39m
+                    [33mdata-bar[39m=[32m"true"[39m
+                    [33mdata-partial[39m=[32m"true"[39m
+                    [33mdata-zero[39m=[32m"false"[39m
+                    [33mstyle[39m=[32m"left: 0%; width: 100%;"[39m
+                  [36m/>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_amount_800e0a"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_value_331e76"[39m
+                    [33mdata-status[39m=[32m"unknown"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"_state_331e76"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"_icon_331e76"[39m
+                        [33mdata-icon[39m=[32m"unknown"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"_icon_a9a990"[39m
+                          [33mfocusable[39m=[32m"false"[39m
+                          [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                      [36m>[39m
+                        [0m미산정[0m
+                      [36m</span>[39m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m9,007,199,254,740,993.125[0m
+                    [0m [0m
+                    [0mKRW[0m
+                  [36m</span>[39m
+                  [36m<small>[39m
+                    [0m확인된 부분 · 전체 비용 미확인[0m
+                  [36m</small>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"전망 비용 근거"[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mdata-point[39m=[32m"remaining-forecast"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+                [36m>[39m
+                  [0m전망[0m
+                  [0m · [0m
+                  [0m2026-09-15[0m
+                  [0m ~[0m
+                  [0m [0m
+                  [0m2026-10-01[0m
+                  [36m<small>[39m
+                    [0m부분 기간[0m
+                  [36m</small>[39...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx:73:32
+     71|     const docs = await decisionAnalysisGraphsFixture(true)
+     72|     render(<DecisionAnalysisGraphs {...actions()} {...docs} />)
+     73|     const sensitivity = screen.getByRole('region', { name: '수요별 전환 조건'…
+       |                                ^
+     74|     expect(within(sensitivity).getByText(/직접비/)).toBeTruthy()
+     75|     expect(within(sensitivity).getByText(/구매 추천/)).toBeTruthy()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 총액 부분합과 비교 범위 불일치에서 완전한 변화·0원 잔차를 만들지 않습니다
+TestingLibraryElementError: Found multiple elements with the role "region" and name "비용 변화 요인"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"비용 변화 요인"[39m
+[36m>[39m
+  [36m<section[39m
+    [33maria-label[39m=[32m"비용 변화 요인"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m>[39m
+    [36m<h2>[39m
+      [0m비용 변화 요인[0m
+    [36m</h2>[39m
+    [36m<p[39m
+      [33mrole[39m=[32m"note"[39m
+    [36m>[39m
+      [0m비교 범위가 달라 비용 변화 요인을 비교할 수 없습니다.[0m
+    [36m</p>[39m
+    [36m<p>[39m
+      [0m고정 순서로 설명한 변화이며 검증된 인과 효과가 아닙니다. 확인하지 못한 변화는 미설명 차이로 남습니다.[0m
+    [36m</p>[39m
+    [36m<p>[39m
+      [0m전체 총액이 확인되지 않아 미설명 차이를 계산할 수 없습니다. 알려진 부분을 전체 누적 비용으로 읽지 않습니다.[0m
+    [36m</p>[39m
+    [36m<figure[39m
+      [33mclass[39m=[32m"_figure_546195"[39m
+    [36m>[39m
+      [36m<figcaption[39m
+        [33mclass[39m=[32m"_caption_546195"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33maria-label[39m=[32m"비용 변화 요인 표시 방식"[39m
+          [33mclass[39m=[32m"_toggle_546195"[39m
+          [33mrole[39m=[32m"group"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_toggleButton_546195"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m그래프로 보기[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mclass[39m=[32m"_toggleButton_546195"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m표로 보기[0m
+          [36m</button>[39m
+        [36m</span>[39m
+      [36m</figcaption>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_bars_6f8a34"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"시작 비용 근거"[39m
+          [33mclass[39m=[32m"_costRow_6f8a34"[39m
+          [33mdata-point[39m=[32m"opening"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+          [36m>[39m
+            [0m시작 비용[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_plot_6f8a34"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_zero_6f8a34"[39m
+              [33mstyle[39m=[32m"left: 0%;"[39m
+            [36m/>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_bar_6f8a34"[39m
+              [33mdata-bar[39m=[32m"true"[39m
+              [33mdata-partial[39m=[32m"true"[39m
+              [33mdata-zero[39m=[32m"false"[39m
+              [33mstyle[39m=[32m"left: 0%; width: 81.8181818182%;"[39m
+            [36m/>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_amount_800e0a"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"unknown"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_state_331e76"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_331e76"[39m
+                  [33mdata-icon[39m=[32m"unknown"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"_icon_a9a990"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mviewBox[39m=[32m"0 0 16 16"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                [36m>[39m
+                  [0m미산정[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0m9,000,000[0m
+              [0m [0m
+              [0mKRW[0m
+            [36m</span>[39m
+            [36m<small>[39m
+              [0m확인된 부분 · 전체 비용 미확인[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"미설명 차이 근거"[39m
+          [33mclass[39m=[32m"_costRow_6f8a34"[39m
+          [33mdata-point[39m=[32m"residual"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+          [36m>[39m
+            [0m미설명 차이[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_plot_6f8a34"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_zero_6f8a34"[39m
+              [33mstyle[39m=[32m"left: 0%;"[39m
+            [36m/>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_amount_800e0a"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"unknown"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_state_331e76"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_331e76"[39m
+                  [33mdata-icon[39m=[32m"unknown"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"_icon_a9a990"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mviewBox[39m=[32m"0 0 16 16"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                [36m>[39m
+                  [0m미산정[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0m비용 미확인[0m
+            [36m</span>[39m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"종료 비용 근거"[39m
+          [33mclass[39m=[32m"_costRow_6f8a34"[39m
+          [33mdata-point[39m=[32m"closing"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+          [36m>[39m
+            [0m종료 비용[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_plot_6f8a34"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_zero_6f8a34"[39m
+              [33mstyle[39m=[32m"left: 0%;"[39m
+            [36m/>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_bar_6f8a34"[39m
+              [33mdata-bar[39m=[32m"true"[39m
+              [33mdata-partial[39m=[32m"true"[39m
+              [33mdata-zero[39m=[32m"false"[39m
+              [33mstyle[39m=[32m"left: 0%; width: 100%;"[39m
+            [36m/>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_amount_800e0a"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"unknown"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_state_331e76"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_331e76"[39m
+                  [33mdata-icon[39m=[32m"unknown"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"_icon_a9a990"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mviewBox[39m=[32m"0 0 16 16"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                [36m>[39m
+                  [0m미산정[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0m11,000,000[0m
+              [0m [0m
+              [0mKRW[0m
+            [36m</span>[39m
+            [36m<small>[39m
+              [0m확인된 부분 · 전체 비용 미확인[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</figure>[39m
+  [36m</section>[39m
+[36m</section>[39m
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"비용 변화 요인"[39m
+  [33mclass[39m=[32m"_panel_ab6d17 "[39m
+[36m>[39m
+  [36m<h2>[39m
+    [0m비용 변화 요인[0m
+  [36m</h2>[39m
+  [36m<p[39m
+    [33mrole[39m=[32m"note"[39m
+  [36m>[39m
+    [0m비교 범위가 달라 비용 변화 요인을 비교할 수 없습니다.[0m
+  [36m</p>[39m
+  [36m<p>[39m
+    [0m고정 순서로 설명한 변화이며 검증된 인과 효과가 아닙니다. 확인하지 못한 변화는 미설명 차이로 남습니다.[0m
+  [36m</p>[39m
+  [36m<p>[39m
+    [0m전체 총액이 확인되지 않아 미설명 차이를 계산할 수 없습니다. 알려진 부분을 전체 누적 비용으로 읽지 않습니다.[0m
+  [36m</p>[39m
+  [36m<figure[39m
+    [33mclass[39m=[32m"_figure_546195"[39m
+  [36m>[39m
+    [36m<figcaption[39m
+      [33mclass[39m=[32m"_caption_546195"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33maria-label[39m=[32m"비용 변화 요인 표시 방식"[39m
+        [33mclass[39m=[32m"_toggle_546195"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_toggleButton_546195"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m그래프로 보기[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"false"[39m
+          [33mclass[39m=[32m"_toggleButton_546195"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m표로 보기[0m
+        [36m</button>[39m
+      [36m</span>[39m
+    [36m</figcaption>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_bars_6f8a34"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33maria-label[39m=[32m"시작 비용 근거"[39m
+        [33mclass[39m=[32m"_costRow_6f8a34"[39m
+        [33mdata-point[39m=[32m"opening"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+        [36m>[39m
+          [0m시작 비용[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_plot_6f8a34"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_zero_6f8a34"[39m
+            [33mstyle[39m=[32m"left: 0%;"[39m
+          [36m/>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_bar_6f8a34"[39m
+            [33mdata-bar[39m=[32m"true"[39m
+            [33mdata-partial[39m=[32m"true"[39m
+            [33mdata-zero[39m=[32m"false"[39m
+            [33mstyle[39m=[32m"left: 0%; width: 81.8181818182%;"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_amount_800e0a"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_value_331e76"[39m
+            [33mdata-status[39m=[32m"unknown"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_state_331e76"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_icon_331e76"[39m
+                [33mdata-icon[39m=[32m"unknown"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_a9a990"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mviewBox[39m=[32m"0 0 16 16"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+              [36m>[39m
+                [0m미산정[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0m9,000,000[0m
+            [0m [0m
+            [0mKRW[0m
+          [36m</span>[39m
+          [36m<small>[39m
+            [0m확인된 부분 · 전체 비용 미확인[0m
+          [36m</small>[39m
+        [36m</span>[39m
+      [36m</button>[39m
+      [36m<button[39m
+        [33maria-label[39m=[32m"미설명 차이 근거"[39m
+        [33mclass[39m=[32m"_costRow_6f8a34"[39m
+        [33mdata-point[39m=[32m"residual"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+        [36m>[39m
+          [0m미설명 차이[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_plot_6f8a34"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_zero_6f8a34"[39m
+            [33mstyle[39m=[32m"left: 0%;"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_amount_800e0a"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_value_331e76"[39m
+            [33mdata-status[39m=[32m"unknown"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_state_331e76"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_icon_331e76"[39m
+                [33mdata-icon[39m=[32m"unknown"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_a9a990"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mviewBox[39m=[32m"0 0 16 16"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+              [36m>[39m
+                [0m미산정[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0m비용 미확인[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</button>[39m
+      [36m<button[39m
+        [33maria-label[39m=[32m"종료 비용 근거"[39m
+        [33mclass[39m=[32m"_costRow_6f8a34"[39m
+        [33mdata-point[39m=[32m"closing"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+        [36m>[39m
+          [0m종료 비용[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_plot_6f8a34"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_zero_6f8a34"[39m
+            [33mstyle[39m=[32m"left: 0%;"[39m
+          [36m/>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_bar_6f8a34"[39m
+            [33mdata-bar[39m=[32m"true"[39m
+            [33mdata-partial[39m=[32m"true"[39m
+            [33mdata-zero[39m=[32m"false"[39m
+            [33mstyle[39m=[32m"left: 0%; width: 100%;"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_amount_800e0a"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_value_331e76"[39m
+            [33mdata-status[39m=[32m"unknown"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_state_331e76"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_icon_331e76"[39m
+                [33mdata-icon[39m=[32m"unknown"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_a9a990"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mviewBox[39m=[32m"0 0 16 16"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+              [36m>[39m
+                [0m미산정[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0m11,000,000[0m
+            [0m [0m
+            [0mKRW[0m
+          [36m</span>[39m
+          [36m<small>[39m
+            [0m확인된 부분 · 전체 비용 미확인[0m
+          [36m</small>[39m
+        [36m</span>[39m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</figure>[39m
+[36m</section>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m""[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_analysis_800e0a"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"분석 상태"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m분석 상태[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_actions_800e0a"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m비용 추이·변화 분석[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m수요 전환 조건 분석[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m수집 자료와 고정 가정을 사용합니다. 원천 금액이나 식별자를 다시 입력할 필요가 없습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비용 추이"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"비용 추이"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m비용 추이[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m관측·전망·예산을 합산하지 않습니다. 점선 막대는 확인된 부분이며 전체 비용이 아닙니다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m고정 분석에 기간별 관측·전망·예산 지점이 없습니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비용 변화 요인"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"비용 변화 요인"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m비용 변화 요인[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mrole[39m=[32m"note"[39m
+          [36m>[39m
+            [0m비교 범위가 달라 비용 변화 요인을 비교할 수 없습니다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m고정 순서로 설명한 변화이며 검증된 인과 효과가 아닙니다. 확인하지 못한 변화는 미설명 차이로 남습니다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m전체 총액이 확인되지 않아 미설명 차이를 계산할 수 없습니다. 알려진 부분을 전체 누적 비용으로 읽지 않습니다.[0m
+          [36m</p>[39m
+          [36m<figure[39m
+            [33mclass[39m=[32m"_figure_546195"[39m
+          [36m>[39m
+            [36m<figcaption[39m
+              [33mclass[39m=[32m"_caption_546195"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"비용 변화 요인 표시 방식"[39m
+                [33mclass[39m=[32m"_toggle_546195"[39m
+                [33mrole[39m=[32m"group"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_toggleButton_546195"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m그래프로 보기[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"_toggleButton_546195"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m표로 보기[0m
+                [36m</button>[39m
+              [36m</span>[39m
+            [36m</figcaption>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_bars_6f8a34"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"시작 비용 근거"[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mdata-point[39m=[32m"opening"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+                [36m>[39m
+                  [0m시작 비용[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_plot_6f8a34"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_zero_6f8a34"[39m
+                    [33mstyle[39m=[32m"left: 0%;"[39m
+                  [36m/>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_bar_6f8a34"[39m
+                    [33mdata-bar[39m=[32m"true"[39m
+                    [33mdata-partial[39m=[32m"true"[39m
+                    [33mdata-zero[39m=[32m"false"[39m
+                    [33mstyle[39m=[32m"left: 0%; width: 81.8181818182%;"[39m
+                  [36m/>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_amount_800e0a"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_value_331e76"[39m
+                    [33mdata-status[39m=[32m"unknown"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"_state_331e76"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"_icon_331e76"[39m
+                        [33mdata-icon[39m=[32m"unknown"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"_icon_a9a990"[39m
+                          [33mfocusable[39m=[32m"false"[39m
+                          [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                      [36m>[39m
+                        [0m미산정[0m
+                      [36m</span>[39m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m9,000,000[0m
+                    [0m [0m
+                    [0mKRW[0m
+                  [36m</span>[39m
+                  [36m<small>[39m
+                    [0m확인된 부분 · 전체 비용 미확인[0m
+                  [36m</small>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"미설명 차이 근거"[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mdata-point[39m=[32m"residual"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+                [36m>[39m
+                  [0m미설명 차이[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_plot_6f8a34"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_zero_6f8a34"[39m
+                    [33mstyle[39m=[32m"left: 0%;"[39m
+                  [36m/>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_amount_800e0a"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_value_331e76"[39m
+                    [33mdata-status[39m=[32m"unknown"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"_state_331e76"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"_icon_331e76"[39m
+                        [33mdata-icon[39m=[32m"unknown"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"_icon_a9a990"[39m
+                          [33mfocusable[39m=[32m"false"[39m
+                          [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                      [36m>[39m
+                        [0m미산정[0m
+                      [36m</span>[39m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m비용 미확인[0m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"종료 비용 근거"[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mdata-point[39m=[32m"closing"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+                [36m>[39m
+                  [0m종료 비용[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_plot_6f8a34"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_zero_6f8a34"[39m
+                    [33mstyle[39m=[32m"left: 0%;"[39m
+                  [36m/>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_bar_6f8a34"[39m
+                    [33mdata-bar[39m=[32m"true"[39m
+                    [33mdata-partial[39m=[32m"true"[39m
+                    [33mdata-zero[39m=[32m"false"[39m
+                    [33mstyle[39m=[32m"left: 0%; width: 100%;"[39m
+                  [36m/>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_amount_800e0a"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_value_331e76"[39m
+                    [33mdata-status[39m=[32m"unknown"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"_state_331e76"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"_icon_331e76"[39m
+                        [33mdata-icon[39m=[32m"unknown"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"_icon_a9a990"[39m
+                          [33mfocusable[39m=[32m"false"[39m
+                          [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                      [36m>[39m
+                        [0m미산정[0m
+                      [36m</span>[39m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m11,000,000[0m
+                    [0m [0m
+                    [0mKRW[0m
+                  [36m</span>[39m
+                  [36m<small>[39m
+                    [0m확인된 부분 · 전체 비용 미확인[0m
+                  [36m</small>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</figure>[39m
+        [36m</section>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"전환 조건 자료 대기"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m전환 조건 자료 대기[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m현재 안건에 사용할 수요별 비용 모델과 고정 분석이 필요합니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx:96:30
+     94|     const costGraphs = await createDecisionCostGraphs(input, sensitivi…
+     95|     render(<DecisionAnalysisGraphs {...actions()} costGraphs={costGrap…
+     96|     const waterfall = screen.getByRole('region', { name: '비용 변화 요인' })
+       |                              ^
+     97|     expect(within(waterfall).getByText(/비교 범위가 달라/)).toBeTruthy()
+     98|     expect(within(waterfall).getByText(/미설명 차이를 계산할 수 없습니다/)).toBeTrut…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  03:45:14
+   Duration  3.89s (environment 34%, tests 28%, transform 21%, setup 11%, import 6%)
+
+ ELIFECYCLE  Test failed. See above for more details.

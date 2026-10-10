@@ -1,3 +1,4 @@
+import { decisionAnalysisJobRevisionSchema } from './decision-analysis-job-schema'
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -57,7 +58,7 @@ export const decisionWorkflowIdentitySchema: z.ZodType<DecisionWorkflowIdentity>
       Date.parse(value.updatedAt) >= Date.parse(value.createdAt),
   )
 
-export const decisionWorkflowRevisionSchema: z.ZodType<DecisionWorkflowRevision> = z
+const decisionWorkflowRevisionV1Schema = z
   .discriminatedUnion('kind', [
     z.strictObject({
       ...base,
@@ -198,6 +199,11 @@ export const decisionWorkflowRevisionSchema: z.ZodType<DecisionWorkflowRevision>
         fail('완료 작업은 결과 평가를 참조해야 합니다.')
     }
   })
+
+export const decisionWorkflowRevisionSchema: z.ZodType<DecisionWorkflowRevision> = z.union([
+  decisionWorkflowRevisionV1Schema,
+  decisionAnalysisJobRevisionSchema,
+])
 
 export function decisionWorkflowRevisionHash(value: DecisionWorkflowRevision): string {
   const { payloadHash: omitted, ...payload } = decisionWorkflowRevisionSchema.parse(value)

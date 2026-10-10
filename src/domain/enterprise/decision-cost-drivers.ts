@@ -318,10 +318,12 @@ export function decisionCostTrend(raw: readonly DecisionCostTrendPoint[]) {
     )
       fail('period', '관측·전망 구간은 고정 기간 안에 있어야 합니다.')
     if (point.kind === 'observed') {
-      if (point.dataThrough === null) fail('dataThrough', '관측 자료의 도착 기준시각이 필요합니다.')
-      assertEnterpriseTimestamp(point.dataThrough!, 'dataThrough')
-      if (Date.parse(point.dataThrough!) < Date.parse(point.coveredPeriod.end))
-        fail('dataThrough', '도착 기준 이후의 기간을 관측으로 표시할 수 없습니다.')
+      // 고정 원천 기간과 수집 범위 끝은 별개이며, 미확인 수집 끝을 캡처 시각으로 채우지 않습니다.
+      if (point.dataThrough !== null) {
+        assertEnterpriseTimestamp(point.dataThrough, 'dataThrough')
+        if (Date.parse(point.dataThrough) < Date.parse(point.coveredPeriod.end))
+          fail('dataThrough', '도착 기준 이후의 기간을 관측으로 표시할 수 없습니다.')
+      }
     } else if (point.dataThrough !== null)
       fail('dataThrough', '전망·예산에는 관측 도착시각을 붙이지 않습니다.')
     if (

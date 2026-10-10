@@ -181,4 +181,11 @@ describe('관측·전망·부분 기간 비용 추이', () => {
       decisionCostTrend([{ ...observed(), dataThrough: '2026-09-10T00:00:00Z' }]),
     ).toThrow()
   })
+  it('미확인 수집 범위 끝은 null로 유지하고 고정 원천 기간을 바꾸지 않는다', () => {
+    const point = { ...observed(), dataThrough: null }
+    const result = decisionCostTrend([point])[0]!
+    expect(result.dataThrough).toBeNull()
+    expect(result.coveredPeriod).toEqual(point.coveredPeriod)
+    expect(result.knownPartial).toBe('100')
+  })
 })

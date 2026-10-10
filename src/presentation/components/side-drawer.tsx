@@ -71,7 +71,7 @@ export function SideDrawer({ title, onClose, children }: SideDrawerProps) {
     return () => {
       document.removeEventListener('keydown', onKeyDown)
       unlockScroll()
-      if (previous instanceof HTMLElement) {
+      if (previous instanceof HTMLElement || previous instanceof SVGElement) {
         previous.focus()
       }
     }

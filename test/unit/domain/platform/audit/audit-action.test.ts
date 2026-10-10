@@ -2,6 +2,18 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.cost_input_snapshot_captured': {
+    target: 'cost_ledger',
+    details: ['ledgerRevisionId', 'snapshotHash', 'dataMode'],
+  },
+  'enterprise.analysis_job_requested': {
+    target: 'enterprise_analysis_job',
+    details: ['dataMode', 'generation', 'statusCode'],
+  },
+  'enterprise.analysis_job_transitioned': {
+    target: 'enterprise_analysis_job',
+    details: ['dataMode', 'generation', 'statusCode'],
+  },
   'enterprise.feed_sync_requested': {
     target: 'enterprise_feed_sync_run',
     details: ['dataMode', 'generation', 'statusCode'],
@@ -458,6 +470,7 @@ const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
     ].map((action) => [`enterprise.evidence.${action}`, [false, true] as const]),
   ),
   'enterprise.service.created': [false, true],
+  'enterprise.cost_input_snapshot_captured': [false, true],
   'enterprise.service.revised': [true, true],
   'enterprise.revenue_import_confirmed': [false, true],
   'enterprise.revenue_import_replaced': [true, true],

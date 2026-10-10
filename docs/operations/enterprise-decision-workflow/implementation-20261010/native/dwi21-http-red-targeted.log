@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-analysis-jobs.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-analysis-jobs.test.ts [ test/integration/http/enterprise/decision-analysis-jobs.test.ts ]
+Error: Cannot find package '@/infrastructure/http/routes/enterprise-decision-analysis-jobs-api' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/decision-analysis-jobs.test.ts
+ ❯ test/integration/http/enterprise/decision-analysis-jobs.test.ts:3:1
+      1| import { randomUUID } from 'node:crypto'
+      2| import { afterEach, describe, expect, it } from 'vitest'
+      3| import { createDecisionAnalysisJobRoutes } from '@/infrastructure/http…
+       | ^
+      4| import { createDecisionWorkspaceBrowserFixture } from '../../../suppor…
+      5| import { callRoute } from '../../../support/http'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:45:06
+   Duration  213ms (worker 94%, environment 6%)
+

@@ -1,0 +1,14 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/persistence/decision-cost-graph-document-schema.ts(22,14): error TS2322: Type 'ZodObject<{ format: ZodLiteral<"ai-cost-dashboard/decision-cost-graphs">; version: ZodLiteral<1>; engineVersion: ZodLiteral<"decision-cost-graphs/1">; ... 7 more ...; persisted: ZodLiteral<...>; }, $strict>' is not assignable to type 'ZodType<{ format: "ai-cost-dashboard/decision-cost-graphs"; version: 1; engineVersion: string; engineArtifactHash: string; inputManifest: { engineVersion: string; engineArtifactHash: string; ... 11 more ...; waterfall: DecisionCostDriverInput; }; ... 5 more ...; persisted: false; }, unknown, $ZodTypeInternals<...>>'.
+  The types of '_output.result.waterfall' are incompatible between these types.
+    Type '{ policyVersion: "decision-cost-drivers/sequential-api/1"; order: ["throughput", "model_mix", "retry", "cache"]; currency: string; opening: string | null; closing: string | null; ... 8 more ...; comparisonAvailable: boolean; }' is not assignable to type '{ policyVersion: string; order: readonly ["throughput", "model_mix", "retry", "cache"]; currency: string; opening: string | null; closing: string | null; openingKnownPartial: string | null; ... 7 more ...; comparisonAvailable: boolean; } | { ...; }'.
+      Type '{ policyVersion: "decision-cost-drivers/sequential-api/1"; order: ["throughput", "model_mix", "retry", "cache"]; currency: string; opening: string | null; closing: string | null; ... 8 more ...; comparisonAvailable: boolean; }' is not assignable to type '{ opening: null; closing: null; openingKnownPartial: string | null; closingKnownPartial: string | null; steps: never[]; knownContribution: null; residual: null; reconstructedClosing: null; ... 5 more ...; causalAttribution: false; }'.
+        Types of property 'opening' are incompatible.
+          Type 'string | null' is not assignable to type 'null'.
+            Type 'string' is not assignable to type 'null'.
+src/presentation/components/platform/audit-log.tsx(134,24): error TS7053: Element implicitly has an 'any' type because expression of type 'ActivityAction' can't be used to index type '{ readonly 'enterprise.feed_mapping_revised': "원천 업무 배부 매핑 개정"; readonly 'enterprise.feed_sync_requested': "합성 원천 갱신 요청"; readonly 'enterprise.feed_sync_transitioned': "합성 원천 갱신 처리"; ... 124 more ...; readonly 'comparison.created': "저장 비교 생성"; }'.
+  Property 'enterprise.analysis_job_requested' does not exist on type '{ readonly 'enterprise.feed_mapping_revised': "원천 업무 배부 매핑 개정"; readonly 'enterprise.feed_sync_requested': "합성 원천 갱신 요청"; readonly 'enterprise.feed_sync_transitioned': "합성 원천 갱신 처리"; ... 124 more ...; readonly 'comparison.created': "저장 비교 생성"; }'.
+ ELIFECYCLE  Command failed with exit code 2.

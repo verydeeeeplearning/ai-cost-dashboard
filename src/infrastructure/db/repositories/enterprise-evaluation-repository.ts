@@ -287,6 +287,25 @@ export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluati
     )
     return result.rows[0] === undefined ? null : this.read(result.rows[0])
   }
+  async listWorkflowByCase(scope: EnterpriseScope, caseId: string, limit: number) {
+    assertEnterpriseScope(scope)
+    assertEnterpriseUuid(caseId)
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100)
+      throw new PlatformError('VALIDATION_FAILED')
+    const result = await this.database.execute(sql`
+      select e.id from enterprise_decision_evaluations e
+      join enterprise_decision_case_revisions r on r.id=e.case_revision_id
+        and r.organization_id=e.organization_id and r.data_mode=e.data_mode
+      where e.organization_id=${scope.organizationId} and e.data_mode=${scope.dataMode}
+        and r.case_id=${caseId} and e.format='ai-cost-dashboard/decision-workflow-evaluation'
+      order by e.created_at desc,e.id desc limit ${limit}
+    `)
+    const records = await Promise.all(
+      result.rows.map((row) => this.getWorkflowById(scope, String(row.id))),
+    )
+    if (records.some((record) => record === null)) throw new PlatformError('INTEGRITY_VIOLATION')
+    return records.map((record) => record!)
+  }
   async listByCaseRevision(
     scope: EnterpriseScope,
     caseRevisionId: string,

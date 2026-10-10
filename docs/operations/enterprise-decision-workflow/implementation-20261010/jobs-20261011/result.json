@@ -1,0 +1,786 @@
+{
+  "baseCommit": "88f9f1025f163fe41ec03b39ae31aa7bfa84777f",
+  "goalTurn": "progress",
+  "parallelModel": "gpt-6.1-sol",
+  "scope": "48 DWI + original 55 tasks/180 criteria + final gates",
+  "statusCounts": {
+    "verified_local": 7,
+    "implemented_local": 1,
+    "in_progress": 15,
+    "planned": 25
+  },
+  "tests": [
+    {
+      "run": "dwi21-final-backend-tests",
+      "files": 17,
+      "tests": 103
+    },
+    {
+      "run": "dwi21-final-ui-tests",
+      "files": 9,
+      "tests": 68
+    },
+    {
+      "run": "dwi21-jobs-math-final",
+      "files": 1,
+      "tests": 1
+    }
+  ],
+  "distinctTestsPassed": 172,
+  "distinctTestFiles": 27,
+  "testCountPolicy": "worker 국소 재실행은 합산하지 않습니다. 세 최종 시험 묶음의 파일은 겹치지 않습니다.",
+  "finalRuns": [
+    {
+      "name": "dwi21-final-backend-tests",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-analysis-jobs.test.ts",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts",
+        "test/integration/db/enterprise/decision-workflow-references.test.ts",
+        "test/integration/http/enterprise/decision-analysis-jobs.test.ts",
+        "test/integration/http/enterprise/decision-workspace.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/automatic-decision-workflow.test.ts",
+        "test/integration/http/enterprise/decision-native-reconciliation.test.ts",
+        "test/integration/http/enterprise/decision-snapshot-derived-access.test.ts",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "test/unit/application/enterprise/decision-cost-graphs.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-estimation.test.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/unit/infrastructure/decision-analysis-archive.test.ts",
+        "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 135.0111358165741,
+      "maxObservedBytes": 7759276626,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-final-backend-tests-result.json",
+      "sha256": "f785ef211de687d9775ab397d604e6c929f869b4da34d19a7071353c74087445"
+    },
+    {
+      "name": "dwi21-final-ui-tests",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-page.test.tsx",
+        "test/unit/presentation/enterprise/main-ui-reuse.test.tsx",
+        "test/unit/presentation/components/side-drawer.test.tsx",
+        "test/unit/presentation/components/evidence-drawer.test.tsx",
+        "test/unit/presentation/components/option-conditions-drawer.test.tsx"
+      ],
+      "exitCode": 0,
+      "seconds": 10.945994138717651,
+      "maxObservedBytes": 7759308523,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-final-ui-tests-result.json",
+      "sha256": "f5f8a3028a1010dca59218630ab852b783f58c782a0d8ce8510ea871bb8444ab"
+    },
+    {
+      "name": "dwi21-jobs-math-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/infrastructure/db/repositories/decision-analysis-job-repository.test.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 3.8237509727478027,
+      "maxObservedBytes": 7769575862,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-jobs-math-final-result.json",
+      "sha256": "fe45464d5f7c1a6e5016fb676a4f74055ab3c5f1560018f4c9dc58b0e435917f"
+    },
+    {
+      "name": "dwi21-final-typecheck-verified",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 10.738134622573853,
+      "maxObservedBytes": 7769618986,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-final-typecheck-verified-result.json",
+      "sha256": "606b1f03ec4ae93afbe5ce2a8a714dfc3a8037a14053e992a049c6e948cf83e0"
+    },
+    {
+      "name": "dwi21-final-lint-verified",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "--no-warn-ignored",
+        "--max-warnings",
+        "0",
+        "eslint.config.mjs",
+        "scripts/archive-decision-analysis-b03f-engine.d.mts",
+        "scripts/archive-decision-analysis-b03f-engine.mjs",
+        "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/[jobId]/cancel/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/[jobId]/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/[jobId]/run/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/analysis-jobs/route.ts",
+        "src/app/enterprise/decision-workspace-analysis.tsx",
+        "src/app/enterprise/decision-workspace-client.tsx",
+        "src/application/enterprise/decision-analysis-engine-artifact.ts",
+        "src/application/enterprise/dtos/decision-analysis-jobs.ts",
+        "src/application/enterprise/dtos/decision-analysis-status.ts",
+        "src/application/enterprise/mappers/decision-analysis-chart.ts",
+        "src/application/enterprise/ports/decision-analysis-executor.ts",
+        "src/application/enterprise/ports/decision-analysis-jobs.ts",
+        "src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "src/application/enterprise/use-cases/read-decision-analysis-status.ts",
+        "src/application/enterprise/use-cases/resolve-decision-analysis-job.ts",
+        "src/application/enterprise/use-cases/run-decision-analysis-job.ts",
+        "src/domain/enterprise/analysis-job.ts",
+        "src/domain/enterprise/decision-cost-drivers.ts",
+        "src/domain/enterprise/decision-workflow.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/api-client/decision-analysis-api-client.ts",
+        "src/infrastructure/api-client/enterprise-path.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-analysis-job-repository.ts",
+        "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+        "src/infrastructure/db/schema/enterprise-analysis-jobs.ts",
+        "src/infrastructure/db/schema/enterprise-decision-workflow.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/enterprise/archives/decision-analysis-b03f.d.mts",
+        "src/infrastructure/enterprise/archives/decision-analysis-b03f.mjs",
+        "src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts",
+        "src/infrastructure/persistence/decision-analysis-job-schema.ts",
+        "src/infrastructure/persistence/decision-cost-graph-document-schema.ts",
+        "src/infrastructure/persistence/decision-workflow-schema.ts",
+        "src/presentation/components/side-drawer.tsx",
+        "src/presentation/copy.ts",
+        "src/presentation/enterprise/decision-analysis-graphs.tsx",
+        "src/presentation/enterprise/decision-workspace-screen.tsx",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "test/integration/db/enterprise/decision-analysis-jobs.test.ts",
+        "test/integration/db/enterprise/decision-workflow-references.test.ts",
+        "test/integration/http/enterprise/decision-analysis-jobs.test.ts",
+        "test/support/decision-analysis-graphs.ts",
+        "test/support/decision-workspace-browser-fixture.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/unit/infrastructure/decision-analysis-archive.test.ts",
+        "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx"
+      ],
+      "exitCode": 0,
+      "seconds": 7.185817718505859,
+      "maxObservedBytes": 7769561432,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-final-lint-verified-result.json",
+      "sha256": "b3fa6757a994e5cd33ed4b84e912ad5d4feceb97f0eb08e25e36366a558893db"
+    },
+    {
+      "name": "dwi21-math-test-lint",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "--max-warnings",
+        "0",
+        "test/unit/infrastructure/db/repositories/decision-analysis-job-repository.test.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 4.0908613204956055,
+      "maxObservedBytes": 7769597562,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-math-test-lint-result.json",
+      "sha256": "4743604da99ecae999515fbcfb923e93016f057f4129aeaea1c8b726c0761f23"
+    },
+    {
+      "name": "dwi21-final-format-verified",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "eslint.config.mjs",
+        "package.json",
+        "scripts/archive-decision-analysis-b03f-engine.d.mts",
+        "scripts/archive-decision-analysis-b03f-engine.mjs",
+        "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/[jobId]/cancel/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/[jobId]/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/[jobId]/run/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/analysis-jobs/route.ts",
+        "src/app/enterprise/decision-workspace-analysis.tsx",
+        "src/app/enterprise/decision-workspace-client.tsx",
+        "src/application/enterprise/decision-analysis-engine-artifact.json",
+        "src/application/enterprise/decision-analysis-engine-artifact.ts",
+        "src/application/enterprise/dtos/decision-analysis-jobs.ts",
+        "src/application/enterprise/dtos/decision-analysis-status.ts",
+        "src/application/enterprise/mappers/decision-analysis-chart.ts",
+        "src/application/enterprise/ports/decision-analysis-executor.ts",
+        "src/application/enterprise/ports/decision-analysis-jobs.ts",
+        "src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+        "src/application/enterprise/use-cases/read-decision-analysis-status.ts",
+        "src/application/enterprise/use-cases/resolve-decision-analysis-job.ts",
+        "src/application/enterprise/use-cases/run-decision-analysis-job.ts",
+        "src/domain/enterprise/analysis-job.ts",
+        "src/domain/enterprise/decision-cost-drivers.ts",
+        "src/domain/enterprise/decision-workflow.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/api-client/decision-analysis-api-client.ts",
+        "src/infrastructure/api-client/enterprise-path.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-analysis-job-repository.ts",
+        "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+        "src/infrastructure/db/schema/enterprise-analysis-jobs.ts",
+        "src/infrastructure/db/schema/enterprise-decision-workflow.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/enterprise/archives/decision-analysis-b03f.d.mts",
+        "src/infrastructure/enterprise/archives/decision-analysis-b03f.json",
+        "src/infrastructure/enterprise/archives/decision-analysis-b03f.mjs",
+        "src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts",
+        "src/infrastructure/persistence/decision-analysis-job-schema.ts",
+        "src/infrastructure/persistence/decision-cost-graph-document-schema.ts",
+        "src/infrastructure/persistence/decision-workflow-schema.ts",
+        "src/presentation/components/side-drawer.tsx",
+        "src/presentation/copy.ts",
+        "src/presentation/enterprise/decision-analysis-graphs.module.css",
+        "src/presentation/enterprise/decision-analysis-graphs.tsx",
+        "src/presentation/enterprise/decision-workspace-screen.tsx",
+        "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+        "test/integration/db/enterprise/decision-analysis-jobs.test.ts",
+        "test/integration/db/enterprise/decision-workflow-references.test.ts",
+        "test/integration/http/enterprise/decision-analysis-jobs.test.ts",
+        "test/support/decision-analysis-graphs.ts",
+        "test/support/decision-workspace-browser-fixture.ts",
+        "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/unit/infrastructure/decision-analysis-archive.test.ts",
+        "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx"
+      ],
+      "exitCode": 0,
+      "seconds": 1.783987283706665,
+      "maxObservedBytes": 7769527860,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-final-format-verified-result.json",
+      "sha256": "b5011f5e9f2412ab53453438c97ae60b12904f730a0ee3cba525691a524f2622"
+    },
+    {
+      "name": "dwi21-math-test-format",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "test/unit/infrastructure/db/repositories/decision-analysis-job-repository.test.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 0.6196651458740234,
+      "maxObservedBytes": 7769592041,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-math-test-format-result.json",
+      "sha256": "95425e14883edbad7c132e78ffbdcf402b54128b6a8cc1097e67fe412f818c54"
+    },
+    {
+      "name": "dwi21-final-arch",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "seconds": 12.611570358276367,
+      "maxObservedBytes": 7748866452,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-final-arch-result.json",
+      "sha256": "b59555fd83aa4d43d1582f35befd9957d74efb10d8a14176d0e13e451f09ed34"
+    },
+    {
+      "name": "dwi21-db-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "db:check"
+      ],
+      "exitCode": 0,
+      "seconds": 8.340126752853394,
+      "maxObservedBytes": 7790215546,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-db-check-result.json",
+      "sha256": "a8d54a4db38ab7c0595394249d9c897244cf207ca820a9c86e6b5338a19002b9"
+    },
+    {
+      "name": "dwi21-final-engine-checks",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "tca:artifact:check"
+      ],
+      "exitCode": 0,
+      "seconds": 2.7176547050476074,
+      "maxObservedBytes": 7759288458,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-final-engine-checks-result.json",
+      "sha256": "19274499f5a92d7ecd255547ad30c89865d032632d527f3fde925b79c8b4ccc2"
+    },
+    {
+      "name": "dwi21-analysis-identity",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "decision:analysis:artifact:check"
+      ],
+      "exitCode": 0,
+      "seconds": 0.9815664291381836,
+      "maxObservedBytes": 7738244736,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-analysis-identity-result.json",
+      "sha256": "4a2ac8f280ce094ccfdbc7bb27b5f2e903d6e4846f5e04f6e9afc67f8d7cb7ce"
+    },
+    {
+      "name": "dwi21-final-static-routes",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "scripts/check-static-routes.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 1.8196167945861816,
+      "maxObservedBytes": 7769639949,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-final-static-routes-result.json",
+      "sha256": "9a6ea09f50c65321b35a98cca7228d64a3261c157b8ee2ad535c7711a8d0e7d3"
+    },
+    {
+      "name": "dwi21-browser-analysis-build",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "output/dwi23-workspace-20261011/build-analysis.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.7300777435302734,
+      "maxObservedBytes": 7738615606,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis-build-result.json",
+      "sha256": "af070e129e49c9f4c57da5a022fb52d044783266ffcdf7edd0047623dad309d0"
+    },
+    {
+      "name": "dwi21-browser-analysis-live",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis/server.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 227.6576566696167,
+      "maxObservedBytes": 7748909817,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis-live-result.json",
+      "sha256": "f1f77a7814f047553000d68e89c81ab7a48772dabbf70a061b12e5214f946dea"
+    },
+    {
+      "name": "dwi21-browser-analysis-final-build",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "output/dwi23-workspace-20261011/build-analysis.cjs",
+        "dwi21-browser-analysis-final"
+      ],
+      "exitCode": 0,
+      "seconds": 0.6811404228210449,
+      "maxObservedBytes": 7748938166,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis-final-build-result.json",
+      "sha256": "38bec1d15e2a0114678ebd8af7a656fc1f59fa920d4f6e97b773e407ae3e41e5"
+    },
+    {
+      "name": "dwi21-browser-analysis-final-live",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis-final/server.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 247.12188506126404,
+      "maxObservedBytes": 7759265854,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis-final-live-result.json",
+      "sha256": "6ffdf2acf5dd09b8db2f55b8d580bbd01c1089ac6daf812955d46b1951623490"
+    },
+    {
+      "name": "dwi21-browser-analysis-verified-build",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "output/dwi23-workspace-20261011/build-analysis.cjs",
+        "dwi21-browser-analysis-verified"
+      ],
+      "exitCode": 0,
+      "seconds": 0.6353375911712646,
+      "maxObservedBytes": 7759330194,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis-verified-build-result.json",
+      "sha256": "baaacd647557d4996e82b53038008bc6749e2a4dad4b033e844a2e9811374b06"
+    },
+    {
+      "name": "dwi21-browser-analysis-verified-live",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "node",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis-verified/server.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 176.00009322166443,
+      "maxObservedBytes": 7769655890,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis-verified-live-result.json",
+      "sha256": "ae3f8080ea892f87b6c5cfc63c699e41035e604d700ed8c4c1ef54013f5bb566"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": ".prettierignore",
+      "sha256": "a857a8a490338f01ee24eee41c7f1a1a7629dc2b8d33fd2a3aea684f494759e4"
+    },
+    {
+      "path": "drizzle/0065_decision_analysis_jobs.sql",
+      "sha256": "af56f7bc872f5bafc5a56b1e4e0fcc3c3b57ac1d9e39d1f3dc72253da8788a75"
+    },
+    {
+      "path": "drizzle/meta/0065_snapshot.json",
+      "sha256": "2338437f346b80f83cc550114e1d503168c4ea3ba629a4403b58137bfb14cbdb"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "e694a12f4587e5b3b8b43b7bec330fc805d26a205f7bc66d420fa94e9c179ae2"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "47bb2d7f8b76408cd8dad5f5cbb886542c0fc43c05004c5c94e9847b40cdbbc5"
+    },
+    {
+      "path": "package.json",
+      "sha256": "dddc13f98d89ebd161987e0d411b28865ca24a40480564629ed65d67f826bc08"
+    },
+    {
+      "path": "scripts/archive-decision-analysis-b03f-engine.d.mts",
+      "sha256": "cc87728849a55d0f3d9cdf5bcd4a86594506bb1f413197e03bb35ca8b7d5f580"
+    },
+    {
+      "path": "scripts/archive-decision-analysis-b03f-engine.mjs",
+      "sha256": "ae3851b779217da43998c28a03244be9838bec7bf1dfebbb083cdc63a43f2a20"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/[jobId]/cancel/route.ts",
+      "sha256": "cbf0163a734537b810ce96b99b86b4e72d52eb0025de30e8ce9187084b2f132b"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/[jobId]/route.ts",
+      "sha256": "9f2530a9663b5e9721fde52bafe2d26350370bcb55c830603a3272724b998570"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/[jobId]/run/route.ts",
+      "sha256": "03df7c1d6a3f8b459d69e422ca6e48b5ee2203aaf4195b918e540745e85bc043"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/analysis-jobs/route.ts",
+      "sha256": "9d11ad95c4c1c7957f01c27cb290c09107e18dbf0451c95bd0bf7def1e162d5a"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-analysis.tsx",
+      "sha256": "40b31bafdc34adb39ac46ae0a76aff2104b2d3e49f1459577f34178ebe3e24d0"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-client.tsx",
+      "sha256": "b3522dd36a28ba0ab4939dd0487245954e95ed7e58077500121999c2d48895ce"
+    },
+    {
+      "path": "src/application/enterprise/decision-analysis-engine-artifact.json",
+      "sha256": "5a8a870019da571d5fded26091f4f6aafe5167511dc43360e5b31f8821653056"
+    },
+    {
+      "path": "src/application/enterprise/decision-analysis-engine-artifact.ts",
+      "sha256": "47737c971bb3fc243bee11b0577000b69b82f6e1d0427b65b94257a8a106b3c8"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-analysis-jobs.ts",
+      "sha256": "34193a3a44cc6ab0c1ca8a70ae3fc5762518f61139d0210f3b8b1d42f5be0520"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-analysis-status.ts",
+      "sha256": "79231f2dcd28be817892fdfce7ef3d44675c8d794c88e46fedc6d648c403ed95"
+    },
+    {
+      "path": "src/application/enterprise/mappers/decision-analysis-chart.ts",
+      "sha256": "bd1dbe30ac6f2b2147b67ddaadf7d2ac86ca4ce7cbf9e5b4d101b8c1d4d529e5"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-analysis-executor.ts",
+      "sha256": "b0cdb57f68a3685def10cc7555f9e18b7507f36ab693de650c020044cce30284"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-analysis-jobs.ts",
+      "sha256": "0e1ebc585e65e35a0a9ea5c7b4f00bbcd35e703f7fa0789e87432a6643e07894"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+      "sha256": "c700d31f4ef67fd1f08aad9fa9f5a5b19dc5225da64e90d862f23166b1d1fb7c"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "sha256": "532c3c139560d334a37f15ebe27c79806509e6133c1aebeebba7a6a74c4edfba"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decisions.ts",
+      "sha256": "04dfb8bec11a19098e5c5fe9b881b4c5253d66c5c4d7df6a56bd8f8b5608c36d"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+      "sha256": "a7a174c8cec288ce213fcb53f6a00e8caaa1ef0e402e127cff0632c197149a0a"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-analysis-status.ts",
+      "sha256": "5ca49a9384d59cdd84c76afe44e0e1bf35c3222b19e92af772490161de8e47c5"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/resolve-decision-analysis-job.ts",
+      "sha256": "9fefabfbeb6e360b2c19a2190331b68528f1ac69e573d2e8c7443dc345b77260"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/run-decision-analysis-job.ts",
+      "sha256": "ed1ef6960c4d65db4bda0cbb3147099bf8a397099dc17ebb00d10179b0044d1b"
+    },
+    {
+      "path": "src/domain/enterprise/analysis-job.ts",
+      "sha256": "e37a8724b2412b68d368787e1b6b3c756ef11d3cf547a2378dc8ba8b1a171c03"
+    },
+    {
+      "path": "src/domain/enterprise/decision-cost-drivers.ts",
+      "sha256": "edd486224bda18776382a6ecf5f333ec1ca4bc12a4e91991c67aae3a5a6c3da1"
+    },
+    {
+      "path": "src/domain/enterprise/decision-workflow.ts",
+      "sha256": "f63d1257f1ec2295565dc42159cf41ce325d4f327d16de7cc0384855ae851884"
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "sha256": "f163c6b6a80c0fe42725405596edde6963794a683b845060ed942eedec82687a"
+    },
+    {
+      "path": "src/infrastructure/api-client/decision-analysis-api-client.ts",
+      "sha256": "84861fe61cc9f42e7375d63d510a72e2790dca06c7703b7843576a7e34d8849f"
+    },
+    {
+      "path": "src/infrastructure/api-client/enterprise-path.ts",
+      "sha256": "81262b88fc699b9645bc20019cd415c003c0414bb2aabfd4b3655aea452db3ec"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "sha256": "e4b46c0aa092c2b32187ae7eaecc440bd5c4033d06af752504ece757c81444e0"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-analysis-job-repository.ts",
+      "sha256": "c50fc0d35201e4ba213ef4cff168ab42dd2fcba9ffb60975e32e48d4fc48bbeb"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+      "sha256": "c0ceb282b350363c75192b4f1b1e0a9b862672cabf134721eae675f021c946dd"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-analysis-jobs.ts",
+      "sha256": "dc55498452267584d09c9368d5303b7dd8f4eebd3e7a63213d0d12f07ba4f3e3"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-decision-workflow.ts",
+      "sha256": "1913aa002e95a3eb88a16ef025e915a296279de2d63419df7718f429645b41d2"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "sha256": "82f7f0ebbab86e7f15b20852256249d47bc9fe4bfbda7d896554c10d8b0032b9"
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.d.mts",
+      "sha256": "6f682dd5b0e17c2a8e2a8ec2c361d06b53059975900f26c92562ac7a08bafde2"
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.json",
+      "sha256": "b9c34da9ccc67bf6913dd52bf12c2559b1effc5be91914e8fd4a279ecd4255b3"
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.mjs",
+      "sha256": "3d3137333399d532d4644d07ffadb3f830153264e70edd4eba2051a6e3d362a2"
+    },
+    {
+      "path": "src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+      "sha256": "1537af7452188bf101edfa42584e1545cd26d65e0ef9c0ff31f4c85b8c25e6af"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "sha256": "5fe5c6f547de99806c5ddaf06426a4b18ca8cc7fb80846de1812141c49148265"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts",
+      "sha256": "9a4a9b93b8c14b78e7ca21e684c32e2e331eeafdc5c86d2846b66e5a81fb313f"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-analysis-job-schema.ts",
+      "sha256": "3cacced2e131bf55b504521028f18c718238836d8a4d3a97df6043a59964f16f"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-cost-graph-document-schema.ts",
+      "sha256": "efee1cfed245cbf82b4541fa971f9f61113f1d260faa007b2119825a0dfed188"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-workflow-schema.ts",
+      "sha256": "a2b0939f0c8897718f44fe45a35ab881a69de6ed08120013e298123ac11d8938"
+    },
+    {
+      "path": "src/presentation/components/side-drawer.tsx",
+      "sha256": "0ab329777ed3aadea9de1cd429798068d5b869f791a90c7d3625604e51b4556f"
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "sha256": "9153b6dc33d4fe7fc16d80292f3d19f4572247dffad84f1ced9de646e1b4928f"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-analysis-graphs.module.css",
+      "sha256": "49f1ddc77a77b83cd025e498188b8f2d4906941f3e4444710da439ef76147911"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-analysis-graphs.tsx",
+      "sha256": "b7a6208921c6953e41de2b7b6af1cccd496bd2eacacdedcbe4446d58682b1c0a"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-workspace-screen.tsx",
+      "sha256": "bad7fc6aefb26ad6b9b9ab9678710ef47780300db1a72f75ae66f00e25695e47"
+    },
+    {
+      "path": "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+      "sha256": "6801300188ec2e4d6dd1916071150fefc7b0722ce648dadae792b51f62ffca77"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-analysis-jobs.test.ts",
+      "sha256": "72b27b1b76492902c76508d789e518fdb11db0145fef1d8b12da72723790dd65"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-workflow-references.test.ts",
+      "sha256": "374fb00abddb56d55dd649697ddba41f5e7e8b1d5f4ca3cf0f86b38ae420dc9c"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-analysis-jobs.test.ts",
+      "sha256": "bc05c15d0ab813f168c60fee66a467f1b3dfe664d623d11bb7ba667803406274"
+    },
+    {
+      "path": "test/support/decision-analysis-graphs.ts",
+      "sha256": "6570815dd5157f7cc62ac1dbc8bd3477258d06f9f1b80019a9e2b48d951c719f"
+    },
+    {
+      "path": "test/support/decision-workspace-browser-fixture.ts",
+      "sha256": "fa985215b678524beab17b2c130fea76a1ab0297cb0ab1d9305a06f6c4f3f2ca"
+    },
+    {
+      "path": "test/unit/domain/enterprise/decision-cost-drivers.test.ts",
+      "sha256": "312cdbccf580d0fd196bf0c23323091710a88f5e22284e4753e3ce1b1f4a7176"
+    },
+    {
+      "path": "test/unit/domain/platform/audit/audit-action.test.ts",
+      "sha256": "2e7a061c4163ecc89173fba57c674674d977fffd028776350bb9c2a9553cb20a"
+    },
+    {
+      "path": "test/unit/infrastructure/db/repositories/decision-analysis-job-repository.test.ts",
+      "sha256": "050dccd9d839f4e57daf1650fa9a046c981931210096a53e5dce994333d2fb4a"
+    },
+    {
+      "path": "test/unit/infrastructure/decision-analysis-archive.test.ts",
+      "sha256": "d23f99aa1b988865f460ce5af3bdce94d053858b7f52b148aec84cf363788743"
+    },
+    {
+      "path": "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts",
+      "sha256": "ed6ab67adc1ba933d084e8a3a2d58c0eff2ae2457893d56c567718697ab8c0f7"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx",
+      "sha256": "fd1430f50f63a724c43823a945b51e7bf46cdf119e58df005379d8b2fbc83706"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx",
+      "sha256": "46d36b3a0f6318041513dc7c2c41a3ddf85b777dc2a51796b636333ebd873146"
+    }
+  ],
+  "preservedFiles": {
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/existing-task-map.csv": "70a5d7252605236019218142f1b962e3554fd9fa1cea2a041864ed47ee7be72f",
+    "docs/plans/enterprise-decision-workflow/existing-acceptance-map.csv": "6b39397fb539b710fe5f7cfd8c082184d7983962085de25fb5c87d2fe86039c1",
+    "src/application/tca/engine-artifact.json": "269e2c78323dbe82a5fee0044d74b9479b7d9d7e18eb84446e9562a7ad77de7b",
+    "src/application/tca/legacy-plan-projection-artifact.json": "5c32479690834ccb89544782805609ffdf1dfcda3c77bf446b6023dab4597b49",
+    "src/application/enterprise/decision-workflow-engine-artifact.json": "5e181747333c7bcaa54dfffffa39e4a4ba42d313e11ea56a247a7da19deb2e0b",
+    "drizzle/0055_enterprise_decision_workflow.sql": "1abc479d46c3da4489daee176abf5ae1360824365d30652162dd1b149c81aa15",
+    "drizzle/0064_decision_reconciled_costs.sql": "45c018f7a9f5f9903f9858a6477a0b6acf1c069c5487b184e7830b1596581e16"
+  },
+  "tasks": {
+    "DWI-18": [
+      "DWI-18-hydration.md",
+      "DWI-18-hydration/result.json"
+    ],
+    "DWI-21": [
+      "DWI-21-jobs.md",
+      "DWI-21-jobs/result.json"
+    ],
+    "DWI-23": [
+      "DWI-23-analysis-graphs.md",
+      "DWI-23-analysis/result.json"
+    ]
+  },
+  "remaining": {
+    "DWI-18": "고정 workflow·TCA·전체 입력을 G01/G02 저장 결과와 화면에 연결했습니다. 관측 완료 시각이 없으면 null을 유지하고 혼합 자료는 관측 합계로 만들지 않습니다. 모델별 단가·비율·재시도 구조의 실제 원천 연결과 여러 기간 검증은 남았습니다.",
+    "DWI-21": "기존 workflow 저장소의 schemaVersion 2로 작업·lease·재시도·취소·불변 결과·감사를 저장합니다. 중복 접수와 오래된 완료·결과 변조를 차단하고 GET은 저장하지 않습니다. 실제 PostgreSQL 다중 client 경쟁, 자율 작업 소비자, G05 활성화와 운영 검증은 남았습니다.",
+    "DWI-23": "수동 금액 입력 없이 고정 평가와 비교 평가를 선택해 비용 추이·변화 분석을 저장·복원합니다. 현재 권한 검사 뒤 같은 근거를 열며 한국 시각·키보드 초점·모바일을 검증했습니다. G05 실제 모델 연결, 정량 품질, 공개 추정·다른 대안과 실제 Next·Clerk 전체 검증은 남았습니다."
+  },
+  "browserProof": "browser-proof.json",
+  "engineArtifact": "f411bb7041a360d53e017bc5c2f7becc0036b573dd048d585bc7204e6fd499f4",
+  "preservedAnalysisArtifact": "b03f0e7f62405e224888fb751ea330f655775572bc863b31ed85d16296ea085c",
+  "migration": "0065_decision_analysis_jobs",
+  "tables": 179,
+  "appliedOnlyToIsolatedPGlite": true,
+  "storage": {
+    "capBytes": 8589934592,
+    "maxObservedBytes": 7790215546,
+    "deletedExistingEvidence": false
+  },
+  "productionApplied": false,
+  "fullBuildVerified": false,
+  "actualNextClerkVerified": false,
+  "realPostgresVerified": false,
+  "autonomousConsumerVerified": false,
+  "customerConnection": "held",
+  "goalComplete": false,
+  "notes": [
+    "초기 HTTP RED 명령의 잘못된 -- 필터로 전체 시험이 시작되어 해당 프로세스만 중단했습니다. 대상 시험으로 다시 RED를 확인했습니다.",
+    "같은 PGlite client에 겹친 트랜잭션을 실제 PostgreSQL 경쟁 검증으로 계산하지 않았습니다.",
+    "브라우저 각 빌드와 이전 검증 자료를 덮어쓰거나 삭제하지 않았습니다."
+  ]
+}

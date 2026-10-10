@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-analysis-jobs.test.ts (1 test | 1 failed) 6137ms
+   ❯ 고정 평가 분석 작업 실제 SQL·HTTP 연결 (1)
+     × 202 접수 → 계산 → 새 GET 결과와 재전송이 같고 GET은 저장하지 않습니다 6136ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-analysis-jobs.test.ts > 고정 평가 분석 작업 실제 SQL·HTTP 연결 > 202 접수 → 계산 → 새 GET 결과와 재전송이 같고 GET은 저장하지 않습니다
+AssertionError: expected 500 to be 202 // Object.is equality
+
+- Expected
++ Received
+
+- 202
++ 500
+
+ ❯ test/integration/http/enterprise/decision-analysis-jobs.test.ts:37:27
+     35|       params,
+     36|     )
+     37|     expect(queued.status).toBe(202)
+       |                           ^
+     38|     const job = queued.body as DecisionAnalysisJobView
+     39|     expect(job.state).toBe('queued')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:57:40
+   Duration  11.88s (tests 52%, transform 35%, import 12%)
+

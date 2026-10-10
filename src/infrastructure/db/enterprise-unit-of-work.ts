@@ -36,9 +36,11 @@ import { DrizzleDecisionFactImpactReader } from './repositories/decision-fact-im
 import { DrizzleDecisionServiceInputSnapshotRepository } from './repositories/decision-service-input-snapshots'
 import { DrizzleDecisionFeedMappingRepository } from './repositories/decision-feed-mapping-repository'
 import { DrizzleDecisionFeedSyncRunRepository } from './repositories/decision-feed-sync-run-repository'
+import { DrizzleDecisionAnalysisJobRepository } from './repositories/decision-analysis-job-repository'
 
 /** 호출자가 연 transaction에 포트를 결합한다. 이 함수는 새 transaction을 열지 않는다. */
 export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadPorts {
+  const analysisJobs = new DrizzleDecisionAnalysisJobRepository(db)
   const feedSyncRuns = new DrizzleDecisionFeedSyncRunRepository(db)
   const feedMappings = new DrizzleDecisionFeedMappingRepository(db)
   const facts = new DrizzleDecisionFactRepository(db)
@@ -61,6 +63,10 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const recognition = new DrizzleContractRecognitionPolicyRepository(db)
   const providers = new DrizzleProviderOfferingRepository(db)
   return {
+    analysisJobs: {
+      getResult: analysisJobs.getResult.bind(analysisJobs),
+      latest: analysisJobs.latest.bind(analysisJobs),
+    },
     factImpacts: new DrizzleDecisionFactImpactReader(db),
     inputSnapshots: new DrizzleDecisionServiceInputSnapshotRepository(db),
     feedSyncRuns: {
@@ -197,6 +203,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
     evaluations: {
       getById: evaluations.getById.bind(evaluations),
       getWorkflowById: evaluations.getWorkflowById.bind(evaluations),
+      listWorkflowByCase: evaluations.listWorkflowByCase.bind(evaluations),
       listByCaseRevision: evaluations.listByCaseRevision.bind(evaluations),
       getDecisionRecord: evaluations.getDecisionRecord.bind(evaluations),
       getCurrentDecisionRecord: evaluations.getCurrentDecisionRecord.bind(evaluations),
@@ -223,6 +230,7 @@ export function createEnterpriseTransactionalPorts(
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
   const supportCharges = new DrizzleSupportChargeRepository(db, true)
   return {
+    analysisJobs: new DrizzleDecisionAnalysisJobRepository(db, true),
     inputSnapshots: new DrizzleDecisionServiceInputSnapshotRepository(db, true),
     feedMappings: new DrizzleDecisionFeedMappingRepository(db, true),
     feedSyncRuns: new DrizzleDecisionFeedSyncRunRepository(db, true),

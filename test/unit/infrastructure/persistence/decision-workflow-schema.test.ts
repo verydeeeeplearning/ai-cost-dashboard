@@ -132,7 +132,8 @@ describe('의사결정 작업의 고정 저장 형식', () => {
         parameters: { axis: 'monthly_demand', values: ['-0', '001.00'] },
       },
     })
-    if (normalized.kind !== 'analysis_job') throw new Error('분석 작업이 필요합니다.')
+    if (normalized.kind !== 'analysis_job' || normalized.schemaVersion !== 1)
+      throw new Error('분석 작업이 필요합니다.')
     expect(normalized.fields.parameters.values).toEqual(['0', '1'])
     const { parameters: omitted, ...withoutParameters } = job.fields
     void omitted
