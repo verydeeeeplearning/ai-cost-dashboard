@@ -1,0 +1,41 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-feed-mapping.test.ts (6 tests | 1 failed) 6939ms
+   ❯ 원천 업무 매핑의 저장·자동 재사용 (6)
+     × 매핑 개정은 SQL 직접 수정·삭제와 메타데이터 위조를 거부한다 80ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-feed-mapping.test.ts > 원천 업무 매핑의 저장·자동 재사용 > 매핑 개정은 SQL 직접 수정·삭제와 메타데이터 위조를 거부한다
+AssertionError: promise resolved "{ rows: [], fields: [], …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "affectedRows": 1,
++   "command": "UPDATE",
++   "fields": [],
++   "rowCount": 1,
++   "rows": [],
+  }
+
+ ❯ test/integration/db/enterprise/decision-feed-mapping.test.ts:88:61
+     86|     const f=await fixture(), saved=await f.mappings.save(context,f.com…
+     87|     for(const statement of ['update enterprise_feed_mapping_revisions …
+     88|       await expect(db.client.query(statement,[revision.id])).rejects.t…
+       |                                                             ^
+     89|     await expect(db.client.query(`insert into enterprise_feed_mapping_…
+     90|       (id,organization_id,data_mode,entity_id,source_id,service_key,re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  17:06:07
+   Duration  13.04s (tests 54%, transform 34%, import 12%)
+

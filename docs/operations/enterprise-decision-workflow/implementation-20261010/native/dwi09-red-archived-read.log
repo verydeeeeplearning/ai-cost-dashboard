@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-feed-mapping.test.ts (10 tests | 1 failed) 7278ms
+   ❯ 원천 업무 매핑의 저장·자동 재사용 (10)
+     × 서비스 보관 뒤에도 기존 매핑의 과거 원가는 유지하고 새 매핑 변경은 막는다 102ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-feed-mapping.test.ts > 원천 업무 매핑의 저장·자동 재사용 > 서비스 보관 뒤에도 기존 매핑의 과거 원가는 유지하고 새 매핑 변경은 막는다
+PlatformError: VALIDATION_BLOCKED
+ ❯ DecisionFeedMappings.targets src/application/enterprise/use-cases/decision-feed-mappings.ts:57:19
+     55|           const identity = await tx.services.getById(revision, recipie…
+     56|           if (!identity || identity.archivedAt !== null || service.lif…
+     57|             throw new PlatformError('VALIDATION_BLOCKED')
+       |                   ^
+     58|         }
+     59|       }
+ ❯ src/application/enterprise/use-cases/decision-feed-mappings.ts:230:20
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  17:22:21
+   Duration  13.69s (tests 54%, transform 33%, import 13%)
+

@@ -36,6 +36,11 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.feed_mapping_revised': spec('decision_feed_mapping', [
+    'dataMode',
+    'revisionId',
+    'generation',
+  ]),
   'enterprise.fact_batch_recorded': spec('enterprise_fact_batch', [
     'dataMode',
     'acceptedCount',
@@ -530,6 +535,11 @@ const observationDetails = {
 }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.feed_mapping_revised': {
+    dataMode: revisionDetails.dataMode,
+    revisionId: revisionDetails.revisionId,
+    generation: revisionDetails.generation,
+  },
   'enterprise.fact_batch_recorded': {
     dataMode: revisionDetails.dataMode,
     acceptedCount: count,

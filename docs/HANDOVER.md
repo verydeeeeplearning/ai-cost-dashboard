@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-10 원천 업무 매핑·배부 구현:** DWI-09의 유효기간별 외부 업무 키 매핑과 배부·미배부, 고정 개정 재현을 구현했습니다. 새 도메인10개·SQL11개를 포함한75개 회귀와 타입·변경 lint/format·계층·DB 정합성이 통과했습니다. [매핑 계약](operations/enterprise-decision-workflow/implementation-20261010/DWI-09-contract.md)과 [실행 기록](operations/enterprise-decision-workflow/implementation-20261010/README.md)을 따릅니다.0058은 로컬 시험에만 적용했습니다. 다음은 DWI-10 자동 갱신과 DWI-11~15 공개 추정이며, DWI-16의 고정 평가 입력으로 DWI-08 영향 추적을 연결합니다. 전체7개 작업이 verified_local이고 실제 고객 연결·운영 반영·전체 제품 검증은 남아 있습니다.
+
 **2026-10-10 정정 사슬 조회 구현:** DWI-08의 현재 원천 개정 판정과 SQL 조회를 구현했습니다. 명시적 정정·취소, 원본 미도착, 분기·순환·연결 없는 개정, 현재 자료 권한과 조회 한도를 구분합니다. [구현 범위와 남은 연결](operations/enterprise-decision-workflow/implementation-20261010/DWI-08-lineage.md)을 따릅니다. DWI-08 전체는 in_progress이며, 영향 안건·신호·평가/승인 불변 검증에는 DWI-09·16의 고정 입력 참조가 필요합니다. 다음은 DWI-09 매핑·배부입니다.0057은 조회 인덱스 추가이며 운영에는 적용하지 않았습니다. 전체 목표·고객 연결 보류·사용자 시연 자료 보존을 유지합니다.
 
 **2026-10-10 증분 수집·재전송 저장 구현:** DWI-07의 원천 사실·처리 결과·수집 위치와 감사 기록을 같은 transaction에 연결했습니다. 격리 PGlite의 수집 SQL24개를 포함한74개 시험, 타입·변경 lint/format·계층·DB 정합성 검사를 통과했습니다. [수집 저장 계약](operations/enterprise-decision-workflow/implementation-20261010/DWI-07-contract.md)과 [실행 기록](operations/enterprise-decision-workflow/implementation-20261010/README.md)을 따릅니다.0056은 로컬 시험에만 적용했으며 원천 수집과 경제 원장 반영을 구분합니다. 다음은 DWI-08 정정·영향 추적과 DWI-09 매핑·배부입니다. DWI-06은 SQL 증거를 추가했지만 화면/CSV가 남아 implemented_local입니다. 나머지41개 작업·제품 통합 검증은 미완료이며 고객 연결·운영 반영은 보류입니다.

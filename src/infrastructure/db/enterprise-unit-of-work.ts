@@ -32,9 +32,11 @@ import { DrizzleSupportChargeRepository } from './repositories/support-charge-re
 import { classifyDatabaseError } from './errors'
 import { DrizzleDecisionWorkflowRepository } from './repositories/decision-workflow-repository'
 import { DrizzleDecisionFactRepository } from './repositories/decision-fact-repository'
+import { DrizzleDecisionFeedMappingRepository } from './repositories/decision-feed-mapping-repository'
 
 /** 호출자가 연 transaction에 포트를 결합한다. 이 함수는 새 transaction을 열지 않는다. */
 export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadPorts {
+  const feedMappings = new DrizzleDecisionFeedMappingRepository(db)
   const facts = new DrizzleDecisionFactRepository(db)
   const workflow = new DrizzleDecisionWorkflowRepository(db)
   const supportCharges = new DrizzleSupportChargeRepository(db)
@@ -55,6 +57,11 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const recognition = new DrizzleContractRecognitionPolicyRepository(db)
   const providers = new DrizzleProviderOfferingRepository(db)
   return {
+    feedMappings: {
+      current: feedMappings.current.bind(feedMappings),
+      getRevision: feedMappings.getRevision.bind(feedMappings),
+      findCommand: feedMappings.findCommand.bind(feedMappings),
+    },
     facts: {
       readLineage: facts.readLineage.bind(facts),
       getCheckpoint: facts.getCheckpoint.bind(facts),
@@ -199,6 +206,7 @@ export function createEnterpriseTransactionalPorts(
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
   const supportCharges = new DrizzleSupportChargeRepository(db, true)
   return {
+    feedMappings: new DrizzleDecisionFeedMappingRepository(db, true),
     facts: new DrizzleDecisionFactRepository(db, true),
     workflow: new DrizzleDecisionWorkflowRepository(db, true),
     contractRecognitionPolicies: new DrizzleContractRecognitionPolicyRepository(db, true),

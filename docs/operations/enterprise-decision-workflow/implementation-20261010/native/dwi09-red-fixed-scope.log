@@ -1,0 +1,40 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-feed-mapping.test.ts (7 tests | 2 failed) 7464ms
+   ❯ 원천 업무 매핑의 저장·자동 재사용 (7)
+     × 매핑 변경 뒤에도 고정 개정으로 재현하며 같은 명령은 감사1회다 182ms
+     × 같은 UUID의 대소문자를 다른 매핑 개정으로 처리하지 않는다 97ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-feed-mapping.test.ts > 원천 업무 매핑의 저장·자동 재사용 > 매핑 변경 뒤에도 고정 개정으로 재현하며 같은 명령은 감사1회다
+AssertionError: expected 'current' to be 'fixed' // Object.is equality
+
+Expected: "fixed"
+Received: "current"
+
+ ❯ test/integration/db/enterprise/decision-feed-mapping.test.ts:57:31
+     55|     const fixed=await f.mappings.resolve(context,{scope,sourceId:f.sou…
+     56|     expect(fixed.allocation?.unallocatedValue).toBe('10')
+     57|     expect(fixed.sourceState).toBe('fixed')
+       |                               ^
+     58|     expect((await db.client.query<{n:number}>("select count(*)::int n …
+     59|     await expect(f.mappings.save(context,{...f.command,fields:{...f.fi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-feed-mapping.test.ts > 원천 업무 매핑의 저장·자동 재사용 > 같은 UUID의 대소문자를 다른 매핑 개정으로 처리하지 않는다
+PlatformError: STALE_REVISION
+ ❯ src/application/enterprise/use-cases/decision-feed-mappings.ts:40:118
+
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  17:11:49
+   Duration  39.55s (import 43%, transform 37%, tests 19%)
+

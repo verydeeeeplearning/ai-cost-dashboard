@@ -1,0 +1,103 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-feed-mapping.test.ts (9 tests | 1 failed) 7657ms
+   ❯ 원천 업무 매핑의 저장·자동 재사용 (9)
+     × DB의 중복 명령 충돌은 재시도 가능한 업무 충돌로 반환한다 119ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-feed-mapping.test.ts > 원천 업무 매핑의 저장·자동 재사용 > DB의 중복 명령 충돌은 재시도 가능한 업무 충돌로 반환한다
+AssertionError: expected Error: Failed query: insert into enterpri… { …(2) } to match object { code: 'REVISION_CONFLICT' }
+(24 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "REVISION_CONFLICT",
++ DrizzleQueryError {
++   "message": "Failed query: insert into enterprise_feed_mapping_revisions (id,organization_id,data_mode,entity_id,source_id,service_key,revision_no,parent_revision_id,payload_hash,payload,created_at,created_by,command_id,request_hash) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14)
++ params: 532f0709-93c6-46c5-95ed-19e093fc4ad4,00000000-0000-4000-8000-000000000201,demo,3822c27b-e425-4ff0-93e9-0509da1d2019,synthetic-5c4175a6-0cd9-459a-8f1b-08e3056dc7df,other-service,1,,b4320eade22bf4a57d0ed6ab2d36d764413b7f322ef350f5a9b9d25266a3c962,{\"segments\":[{\"period\":{\"start\":\"2026-01-01T00:00:00.000Z\",\"end\":\"2027-01-01T00:00:00.000Z\",\"timeZone\":\"Asia/Seoul\"},\"moneyMinorUnit\":\"1\",\"quantityMinorUnit\":\"1\",\"recipients\":[{\"serviceId\":\"920d4cec-20f6-45a8-a214-289297bed0c6\",\"serviceRevisionId\":\"a44d4af9-b208-4916-aa25-75d811a23868\",\"share\":\"0.6\"},{\"serviceId\":\"f9d62f19-b0b4-4b40-aaf5-ea4f5581d028\",\"serviceRevisionId\":\"8f68a5ac-59e8-4b47-9c2f-e8a713469684\",\"share\":\"0.3\"}]}],\"reason\":\"공유 원천 배부\",\"syntheticDependency\":true,\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"532f0709-93c6-46c5-95ed-19e093fc4ad4\",\"entityId\":\"3822c27b-e425-4ff0-93e9-0509da1d2019\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"b4320eade22bf4a57d0ed6ab2d36d764413b7f322ef350f5a9b9d25266a3c962\",\"createdAt\":\"2026-10-10T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"sourceId\":\"synthetic-5c4175a6-0cd9-459a-8f1b-08e3056dc7df\",\"serviceKey\":\"other-service\"},Sat Oct 10 2026 09:00:00 GMT+0900 (대한민국 표준시),00000000-0000-4000-8000-000000000101,09a9290d-49ab-4725-957e-a256049da495,84ca61732a584a37c94f195ca95c2ca16fdbe8bf2e63d455955fe4645ca453c5",
++   "cause": error {
++     "message": "duplicate key value violates unique constraint \"ux_feed_mapping_command\"",
++     "length": 399,
++     "name": "error",
++     "severity": "ERROR",
++     "code": "23505",
++     "detail": "Key (organization_id, data_mode, created_by, command_id)=(00000000-0000-4000-8000-000000000201, demo, 00000000-0000-4000-8000-000000000101, 09a9290d-49ab-4725-957e-a256049da495) already exists.",
++     "hint": undefined,
++     "position": undefined,
++     "internalPosition": undefined,
++     "internalQuery": undefined,
++     "where": undefined,
++     "schema": "public",
++     "table": "enterprise_feed_mapping_revisions",
++     "column": undefined,
++     "dataType": undefined,
++     "constraint": "ux_feed_mapping_command",
++     "file": "nbtinsert.c",
++     "line": "673",
++     "routine": "_bt_check_unique",
++     "query": "insert into enterprise_feed_mapping_revisions (id,organization_id,data_mode,entity_id,source_id,service_key,revision_no,parent_revision_id,payload_hash,payload,created_at,created_by,command_id,request_hash) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14)",
++     "params": [
++       "532f0709-93c6-46c5-95ed-19e093fc4ad4",
++       "00000000-0000-4000-8000-000000000201",
++       "demo",
++       "3822c27b-e425-4ff0-93e9-0509da1d2019",
++       "synthetic-5c4175a6-0cd9-459a-8f1b-08e3056dc7df",
++       "other-service",
++       1,
++       null,
++       "b4320eade22bf4a57d0ed6ab2d36d764413b7f322ef350f5a9b9d25266a3c962",
++       "{\"segments\":[{\"period\":{\"start\":\"2026-01-01T00:00:00.000Z\",\"end\":\"2027-01-01T00:00:00.000Z\",\"timeZone\":\"Asia/Seoul\"},\"moneyMinorUnit\":\"1\",\"quantityMinorUnit\":\"1\",\"recipients\":[{\"serviceId\":\"920d4cec-20f6-45a8-a214-289297bed0c6\",\"serviceRevisionId\":\"a44d4af9-b208-4916-aa25-75d811a23868\",\"share\":\"0.6\"},{\"serviceId\":\"f9d62f19-b0b4-4b40-aaf5-ea4f5581d028\",\"serviceRevisionId\":\"8f68a5ac-59e8-4b47-9c2f-e8a713469684\",\"share\":\"0.3\"}]}],\"reason\":\"공유 원천 배부\",\"syntheticDependency\":true,\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"532f0709-93c6-46c5-95ed-19e093fc4ad4\",\"entityId\":\"3822c27b-e425-4ff0-93e9-0509da1d2019\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"b4320eade22bf4a57d0ed6ab2d36d764413b7f322ef350f5a9b9d25266a3c962\",\"createdAt\":\"2026-10-10T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"sourceId\":\"synthetic-5c4175a6-0cd9-459a-8f1b-08e3056dc7df\",\"serviceKey\":\"other-service\"}",
++       2026-10-10T00:00:00.000Z,
++       "00000000-0000-4000-8000-000000000101",
++       "09a9290d-49ab-4725-957e-a256049da495",
++       "84ca61732a584a37c94f195ca95c2ca16fdbe8bf2e63d455955fe4645ca453c5",
++     ],
++     "queryOptions": {
++       "parsers": {
++         "1082": [Function 1082],
++         "1114": [Function 1114],
++         "1115": [Function 1115],
++         "1182": [Function 1182],
++         "1184": [Function 1184],
++         "1185": [Function 1185],
++         "1186": [Function 1186],
++         "1187": [Function 1187],
++         "1231": [Function 1231],
++       },
++       "rowMode": "object",
++     },
++   },
++   "query": "insert into enterprise_feed_mapping_revisions (id,organization_id,data_mode,entity_id,source_id,service_key,revision_no,parent_revision_id,payload_hash,payload,created_at,created_by,command_id,request_hash) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14)",
++   "params": [
++     "532f0709-93c6-46c5-95ed-19e093fc4ad4",
++     "00000000-0000-4000-8000-000000000201",
++     "demo",
++     "3822c27b-e425-4ff0-93e9-0509da1d2019",
++     "synthetic-5c4175a6-0cd9-459a-8f1b-08e3056dc7df",
++     "other-service",
++     1,
++     null,
++     "b4320eade22bf4a57d0ed6ab2d36d764413b7f322ef350f5a9b9d25266a3c962",
++     "{\"segments\":[{\"period\":{\"start\":\"2026-01-01T00:00:00.000Z\",\"end\":\"2027-01-01T00:00:00.000Z\",\"timeZone\":\"Asia/Seoul\"},\"moneyMinorUnit\":\"1\",\"quantityMinorUnit\":\"1\",\"recipients\":[{\"serviceId\":\"920d4cec-20f6-45a8-a214-289297bed0c6\",\"serviceRevisionId\":\"a44d4af9-b208-4916-aa25-75d811a23868\",\"share\":\"0.6\"},{\"serviceId\":\"f9d62f19-b0b4-4b40-aaf5-ea4f5581d028\",\"serviceRevisionId\":\"8f68a5ac-59e8-4b47-9c2f-e8a713469684\",\"share\":\"0.3\"}]}],\"reason\":\"공유 원천 배부\",\"syntheticDependency\":true,\"organizationId\":\"00000000-0000-4000-8000-000000000201\",\"dataMode\":\"demo\",\"id\":\"532f0709-93c6-46c5-95ed-19e093fc4ad4\",\"entityId\":\"3822c27b-e425-4ff0-93e9-0509da1d2019\",\"revisionNo\":1,\"parentRevisionId\":null,\"schemaVersion\":1,\"payloadHash\":\"b4320eade22bf4a57d0ed6ab2d36d764413b7f322ef350f5a9b9d25266a3c962\",\"createdAt\":\"2026-10-10T00:00:00.000Z\",\"createdBy\":\"00000000-0000-4000-8000-000000000101\",\"sourceId\":\"synthetic-5c4175a6-0cd9-459a-8f1b-08e3056dc7df\",\"serviceKey\":\"other-service\"}",
++     2026-10-10T00:00:00.000Z,
++     "00000000-0000-4000-8000-000000000101",
++     "09a9290d-49ab-4725-957e-a256049da495",
++     "84ca61732a584a37c94f195ca95c2ca16fdbe8bf2e63d455955fe4645ca453c5",
++   ],
+  }
+
+ ❯ test/integration/db/enterprise/decision-feed-mapping.test.ts:372:166
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  17:18:59
+   Duration  14.62s (tests 53%, transform 35%, import 12%)
+

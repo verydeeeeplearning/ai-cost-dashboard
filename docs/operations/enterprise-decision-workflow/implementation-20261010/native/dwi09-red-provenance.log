@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-feed-allocation.test.ts (10 tests | 1 failed) 89ms
+   ❯ 자동 연동 업무 매핑·배부 (10)
+     × 배부 결과에도 원천 종류와 추정 청구 여부를 유지한다 73ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-feed-allocation.test.ts > 자동 연동 업무 매핑·배부 > 배부 결과에도 원천 종류와 추정 청구 여부를 유지한다
+AssertionError: expected { …(17) } to match object { …(3) }
+(20 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "sourceEstimated": true,
+-   "sourceKind": "synthetic_fixture",
+    "syntheticDependency": true,
+  }
+
+ ❯ test/unit/domain/enterprise/decision-feed-allocation.test.ts:61:59
+     59|     if(fact.kind!=='billing')throw new Error('청구 fixture가 필요합니다.')
+     60|     const estimate={...fact,data:{...fact.data,estimated:true}}
+     61|     expect(evaluateDecisionFeedMapping(estimate,mapping)).toMatchObjec…
+       |                                                           ^
+     62|     expect(evaluateDecisionFeedMapping(fact,mapping)).toMatchObject({s…
+     63|     expect(evaluateDecisionFeedMapping(makeDecisionFact(),mapping)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  17:32:46
+   Duration  1.12s (transform 55%, tests 20%, import 16%, worker 9%)
+

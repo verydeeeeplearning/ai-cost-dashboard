@@ -303,7 +303,7 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 
 ## DWI-09 업무 매핑과 원천 비용 배부
 
-- [ ] 완료 — 상태: `planned`. 단계: M1 최소 자동 연동. 책임: 원가·도메인 담당.
+- [x] 완료 — 상태: `verified_local`. 단계: M1 최소 자동 연동. 책임: 원가·도메인 담당.
 - 착수 선행: DWI-07
 - 연결: 기존 E03-1, E04-1, E04-2, E06-1 / 요구 R03, R14 / 주 수용 기준 DBE-09.
 - 화면: D02, X01. 그래프: G09.
@@ -313,7 +313,9 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 - 기존: [src/domain/enterprise/workload-mapping.ts](../../../src/domain/enterprise/workload-mapping.ts)
 - 기존: [src/domain/enterprise/resource-allocation.ts](../../../src/domain/enterprise/resource-allocation.ts)
 - 기존: [src/domain/enterprise/resource-usage-source.ts](../../../src/domain/enterprise/resource-usage-source.ts)
-- 제안: `test/unit/domain/enterprise/decision-feed-allocation.test.ts`
+- 구현: `src/domain/enterprise/decision-feed-mapping.ts`, `src/application/enterprise/use-cases/decision-feed-mappings.ts`
+- 저장: `src/infrastructure/db/repositories/decision-feed-mapping-repository.ts`, `drizzle/0058_decision_feed_mappings.sql`
+- 시험: `test/unit/domain/enterprise/decision-feed-allocation.test.ts`, `test/integration/db/enterprise/decision-feed-mapping.test.ts`
 
 **작업·계약 영향**
 
@@ -335,7 +337,7 @@ source 업무 key와 지속 업무의 매핑 개정을 사용합니다. 유효 �
 
 **Notes & Learnings**
 
-- 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+- 2026-10-10: 기간별 원천 키 매핑·배부·미배부, 현재/고정 재현·재전송·감사 rollback·SQL 보호를 구현했습니다. 새21개를 포함한75개 회귀, 타입·변경 lint/format·계층·DB 정합성이 통과했습니다. 기존 Enterprise 비용 배부 함수를 보존했습니다. [계약·한계](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-09-contract.md), [증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-09/result.json)를 따릅니다. HTTP/화면/CSV·경제 원장·평가 연결·실제 PG 경합은 후속 작업입니다.
 
 ## DWI-10 합성 자동 갱신과 자료 상태 운영
 
