@@ -1,0 +1,126 @@
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 19ms
+UI_NEXT_WEBPACK true nodejs
+UI_CANONICAL_MEMORY_CACHE
+UI_NEXT_WEBPACK true edge
+UI_CANONICAL_MEMORY_CACHE
+UI_NEXT_WEBPACK false undefined
+UI_CANONICAL_MEMORY_CACHE
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/0fc6a04a-0677-4303-980d-69327dc62204/next/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/0fc6a04a-0677-4303-980d-69327dc62204/next/dev/types/**/*.ts'
+
+UI_NEXT_CONFIG_INJECTED
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3194
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+○ Compiling /api/organizations/[organizationId]/enterprise/tca-ledgers ...
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers 201 in 10.8s (next.js: 9.8s, proxy.ts: 370ms, application-code: 596ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers"}
+○ Compiling /enterprise/synthetic-server/screens/[screenId] ...
+ GET /enterprise/synthetic-server/screens/economics?editableLedger=d959539e-e3fc-4e09-9f1d-c818d3edf08c 200 in 12.8s (next.js: 12.3s, application-code: 549ms)
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+○ Compiling /api/organizations/[organizationId]/enterprise/tca-ledgers/[ledgerId] ...
+ GET /api/catalog/releases/j01-fixed-public-api-test/prices 200 in 10.1s (next.js: 9.4s, application-code: 763ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/catalog/releases/j01-fixed-public-api-test/prices"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100 200 in 10.4s (next.js: 10.1s, proxy.ts: 157ms, application-code: 163ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers/d959539e-e3fc-4e09-9f1d-c818d3edf08c?dataMode=demo 200 in 10.4s (next.js: 10.2s, proxy.ts: 157ms, application-code: 51ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100"}
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers/d959539e-e3fc-4e09-9f1d-c818d3edf08c?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings 201 in 51ms (next.js: 13ms, proxy.ts: 9ms, application-code: 29ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728 200 in 3.7s (next.js: 3.0s, proxy.ts: 5ms, application-code: 665ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/prices?dataMode=demo&offeringRevisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728 200 in 3.5s (next.js: 3.1s, proxy.ts: 11ms, application-code: 464ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/prices?dataMode=demo&offeringRevisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100 200 in 162ms (next.js: 137ms, proxy.ts: 9ms, application-code: 17ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo 200 in 186ms (next.js: 145ms, proxy.ts: 7ms, application-code: 34ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/prices 201 in 259ms (next.js: 25ms, proxy.ts: 10ms, application-code: 225ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/prices"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/prices?dataMode=demo&offeringRevisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728 200 in 270ms (next.js: 11ms, proxy.ts: 9ms, application-code: 250ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/prices?dataMode=demo&offeringRevisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/applications 201 in 4.2s (next.js: 3.5s, proxy.ts: 12ms, application-code: 665ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/applications"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728 200 in 329ms (next.js: 122ms, proxy.ts: 7ms, application-code: 201ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs 201 in 4.0s (next.js: 3.2s, proxy.ts: 6ms, application-code: 826ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-input-consumers/preview 200 in 4.2s (next.js: 3.1s, proxy.ts: 7ms, application-code: 1073ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-input-consumers/preview"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-input-consumers/ledgers 201 in 4.8s (next.js: 3.5s, proxy.ts: 7ms, application-code: 1300ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-input-consumers/ledgers"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers/9dde91c0-aaac-4b2f-b42b-9667822080fe?dataMode=demo&revisionId=1dfcd1a4-5446-4b83-b5af-ebf3dd22c23a 200 in 633ms (next.js: 110ms, proxy.ts: 6ms, application-code: 517ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers/9dde91c0-aaac-4b2f-b42b-9667822080fe?dataMode=demo&revisionId=1dfcd1a4-5446-4b83-b5af-ebf3dd22c23a"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview 200 in 4.0s (next.js: 2.9s, proxy.ts: 10ms, application-code: 1118ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations 201 in 4.5s (next.js: 3.0s, proxy.ts: 6ms, application-code: 1454ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/2013ce3d-d5c5-459e-a579-b3f449a8e360?dataMode=demo 200 in 4.8s (next.js: 3.6s, proxy.ts: 6ms, application-code: 1212ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/2013ce3d-d5c5-459e-a579-b3f449a8e360?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers/9dde91c0-aaac-4b2f-b42b-9667822080fe?dataMode=demo&revisionId=1dfcd1a4-5446-4b83-b5af-ebf3dd22c23a 200 in 696ms (next.js: 124ms, proxy.ts: 10ms, application-code: 562ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers/9dde91c0-aaac-4b2f-b42b-9667822080fe?dataMode=demo&revisionId=1dfcd1a4-5446-4b83-b5af-ebf3dd22c23a"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/2013ce3d-d5c5-459e-a579-b3f449a8e360?dataMode=demo 200 in 878ms (next.js: 23ms, proxy.ts: 6ms, application-code: 849ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/2013ce3d-d5c5-459e-a579-b3f449a8e360?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/applications 201 in 429ms (next.js: 230ms, proxy.ts: 12ms, application-code: 186ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/applications"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728 200 in 796ms (next.js: 210ms, proxy.ts: 10ms, application-code: 576ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo 200 in 1354ms (next.js: 786ms, proxy.ts: 12ms, application-code: 556ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/2013ce3d-d5c5-459e-a579-b3f449a8e360?dataMode=demo 200 in 1063ms (next.js: 19ms, proxy.ts: 8ms, application-code: 1035ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/2013ce3d-d5c5-459e-a579-b3f449a8e360?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs/d1db729e-2ff5-8b1a-8586-119fe63bc0db?dataMode=demo 200 in 4.2s (next.js: 3.3s, proxy.ts: 7ms, application-code: 926ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs/d1db729e-2ff5-8b1a-8586-119fe63bc0db?dataMode=demo"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs 201 in 786ms (next.js: 170ms, proxy.ts: 7ms, application-code: 608ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs"}
+ GET /enterprise/synthetic-server/screens/economics?editableLedger=9dde91c0-aaac-4b2f-b42b-9667822080fe&provider-00000000-0000-4000-8000-000000000201-demo-offering=3263616d-25eb-817a-8065-57b5906f3dd0&tcaRun=2013ce3d-d5c5-459e-a579-b3f449a8e360&provider-00000000-0000-4000-8000-000000000201-demo-input=3dd7471d-f999-8138-8d54-e5554ad2aaea 200 in 857ms (next.js: 209ms, application-code: 648ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100 200 in 207ms (next.js: 179ms, proxy.ts: 10ms, application-code: 17ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers/9dde91c0-aaac-4b2f-b42b-9667822080fe?dataMode=demo 200 in 1140ms (next.js: 404ms, proxy.ts: 10ms, application-code: 725ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100"}
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers/9dde91c0-aaac-4b2f-b42b-9667822080fe?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo 200 in 782ms (next.js: 237ms, proxy.ts: 7ms, application-code: 538ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/2013ce3d-d5c5-459e-a579-b3f449a8e360?dataMode=demo 200 in 1790ms (next.js: 970ms, proxy.ts: 7ms, application-code: 812ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo"}
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/2013ce3d-d5c5-459e-a579-b3f449a8e360?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs/3dd7471d-f999-8138-8d54-e5554ad2aaea?dataMode=demo 200 in 1192ms (next.js: 22ms, proxy.ts: 9ms, application-code: 1161ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers/9dde91c0-aaac-4b2f-b42b-9667822080fe?dataMode=demo&revisionId=1dfcd1a4-5446-4b83-b5af-ebf3dd22c23a 200 in 1970ms (next.js: 1200ms, proxy.ts: 9ms, application-code: 761ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs/3dd7471d-f999-8138-8d54-e5554ad2aaea?dataMode=demo"}
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledgers/9dde91c0-aaac-4b2f-b42b-9667822080fe?dataMode=demo&revisionId=1dfcd1a4-5446-4b83-b5af-ebf3dd22c23a"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728 200 in 574ms (next.js: 16ms, proxy.ts: 7ms, application-code: 551ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/prices?dataMode=demo&offeringRevisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728 200 in 441ms (next.js: 202ms, proxy.ts: 8ms, application-code: 230ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/prices?dataMode=demo&offeringRevisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728"}
+ GET /enterprise/synthetic-server/screens/product 200 in 92ms (next.js: 15ms, application-code: 77ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100 200 in 44ms (next.js: 18ms, proxy.ts: 9ms, application-code: 17ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo 200 in 547ms (next.js: 18ms, proxy.ts: 7ms, application-code: 522ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs/3dd7471d-f999-8138-8d54-e5554ad2aaea?dataMode=demo 200 in 992ms (next.js: 23ms, proxy.ts: 9ms, application-code: 960ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs/3dd7471d-f999-8138-8d54-e5554ad2aaea?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728 200 in 1579ms (next.js: 191ms, proxy.ts: 304ms, application-code: 1083ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/prices?dataMode=demo&offeringRevisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728 200 in 370ms (next.js: 179ms, proxy.ts: 7ms, application-code: 184ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/prices?dataMode=demo&offeringRevisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/observations 201 in 5.5s (next.js: 5.4s, proxy.ts: 9ms, application-code: 43ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/observations"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/observations 201 in 78ms (next.js: 16ms, proxy.ts: 11ms, application-code: 50ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/observations"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-input-consumers/commercial-plans/73ef6ccb-1212-4f90-a2e5-882f99cfb901/revisions 201 in 4.4s (next.js: 3.2s, proxy.ts: 8ms, application-code: 1214ms)
+{"uiNextOrigin":"http://localhost:3194","nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-input-consumers/commercial-plans/73ef6ccb-1212-4f90-a2e5-882f99cfb901/revisions"}
+ GET /enterprise/synthetic-server/screens/product?provider-00000000-0000-4000-8000-000000000201-demo-offering=3263616d-25eb-817a-8065-57b5906f3dd0&segmentRevision=2bd513f8-7f21-414a-abae-16c071ee7b14&commercialPlan=73ef6ccb-1212-4f90-a2e5-882f99cfb901 200 in 309ms (next.js: 85ms, application-code: 224ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100 200 in 144ms (next.js: 121ms, proxy.ts: 8ms, application-code: 15ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo 200 in 1312ms (next.js: 187ms, proxy.ts: 285ms, application-code: 840ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs/3dd7471d-f999-8138-8d54-e5554ad2aaea?dataMode=demo 200 in 1224ms (next.js: 207ms, proxy.ts: 6ms, application-code: 1011ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/observations/commercial_plan/73ef6ccb-1212-4f90-a2e5-882f99cfb901?dataMode=demo 200 in 5.3s (next.js: 4.7s, proxy.ts: 8ms, application-code: 587ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0/frozen-inputs/3dd7471d-f999-8138-8d54-e5554ad2aaea?dataMode=demo"}
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/observations/commercial_plan/73ef6ccb-1212-4f90-a2e5-882f99cfb901?dataMode=demo"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728 200 in 531ms (next.js: 16ms, proxy.ts: 6ms, application-code: 509ms)
+{"nextInitUrl":"http://127.0.0.1:3194/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings/3263616d-25eb-817a-8065-57b5906f3dd0?dataMode=demo&revisionId=cf1cc5df-cc04-88eb-8422-5f4be1a59728"}

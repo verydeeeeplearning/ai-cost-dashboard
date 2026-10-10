@@ -1,0 +1,2971 @@
+{
+  "scope": "actual canonical Next/API and new memory SQL; declared whole mapping / synthetic planning; no actual savings/approval",
+  "draft": {
+    "dataMode": "demo",
+    "sourceRunId": "337c8386-76c7-4eaf-8f7e-bbaa6fbdba46",
+    "selection": "selected",
+    "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+    "periods": [
+      {
+        "periodId": "Y1",
+        "nativeMonths": "12",
+        "servicePeriod": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "Asia/Seoul"
+        },
+        "cashDate": null,
+        "mappingPolicy": "explicit_assumption",
+        "mappingReason": "원래 합성 계획의 명시적 연간 비용 연결 가정"
+      },
+      {
+        "periodId": "Y2",
+        "nativeMonths": "12",
+        "servicePeriod": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "Asia/Seoul"
+        },
+        "cashDate": null,
+        "mappingPolicy": "explicit_assumption",
+        "mappingReason": "원래 합성 계획의 명시적 연간 비용 연결 가정"
+      },
+      {
+        "periodId": "Y3",
+        "nativeMonths": "12",
+        "servicePeriod": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "Asia/Seoul"
+        },
+        "cashDate": null,
+        "mappingPolicy": "explicit_assumption",
+        "mappingReason": "원래 합성 계획의 명시적 연간 비용 연결 가정"
+      }
+    ],
+    "periodIds": [
+      "Y1"
+    ],
+    "serviceBindingRevisionIds": [
+      "986f3168-2eae-4283-bf8a-97206aeebfff",
+      "fd110d9f-eb4c-4f08-afa2-0e7402347d2c",
+      "ff816ce2-fe94-47d6-87e3-f1ad028d0812",
+      "34d523d3-df36-423e-8956-97182cf80340"
+    ]
+  },
+  "bindings": [
+    {
+      "binding": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "e93c5da5-ea39-44ed-9bcd-f66bccfa9668",
+        "currentRevisionId": "986f3168-2eae-4283-bf8a-97206aeebfff",
+        "generation": 1,
+        "createdAt": "2026-10-09T22:18:08.984Z",
+        "updatedAt": "2026-10-09T22:18:08.984Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null,
+        "projectId": "184aae24-dee2-456d-aed4-77e1c08f922e",
+        "projectWorkloadId": "3494db59-8fc8-4485-a579-bfc41dfed21e",
+        "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51"
+      },
+      "revision": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "986f3168-2eae-4283-bf8a-97206aeebfff",
+        "entityId": "e93c5da5-ea39-44ed-9bcd-f66bccfa9668",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "aba704b564f4d8c9cf241d58a1c0bb91fe4f5b5b61033330c74131c84ca5a8fb",
+        "createdAt": "2026-10-09T22:18:08.984Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "projectId": "184aae24-dee2-456d-aed4-77e1c08f922e",
+        "projectWorkloadId": "3494db59-8fc8-4485-a579-bfc41dfed21e",
+        "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51",
+        "templateWorkloadId": "agentic",
+        "sourceQuantity": {
+          "value": "100",
+          "unit": "request",
+          "period": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "populationId": "declared-cohort"
+        },
+        "allocations": [
+          {
+            "serviceId": "7f30ba7a-731a-437d-a582-6bc57f90869f",
+            "serviceRevisionId": "7ad3bb33-b236-4380-9569-63326e3e7947",
+            "quantity": "100",
+            "share": "1",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo"
+          }
+        ],
+        "unallocatedQuantity": "0",
+        "unallocatedShare": "0",
+        "evidence": [
+          {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "telemetry",
+            "revisionId": "89724826-ce03-4319-9d86-2bfc39adefb6",
+            "applicabilityRevisionId": "38988d5c-c978-409a-9422-2121048c74b0"
+          }
+        ],
+        "splitPolicyRevisionId": null
+      },
+      "splitPolicy": null,
+      "quantityBasis": "declared_assumption",
+      "syntheticDependency": true
+    },
+    {
+      "binding": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "3b4ec37c-1f19-45d7-93f1-d605116cc335",
+        "currentRevisionId": "fd110d9f-eb4c-4f08-afa2-0e7402347d2c",
+        "generation": 1,
+        "createdAt": "2026-10-09T22:18:09.238Z",
+        "updatedAt": "2026-10-09T22:18:09.238Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null,
+        "projectId": "184aae24-dee2-456d-aed4-77e1c08f922e",
+        "projectWorkloadId": "8c693cac-6325-4d7b-9919-238876b3caca",
+        "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51"
+      },
+      "revision": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "fd110d9f-eb4c-4f08-afa2-0e7402347d2c",
+        "entityId": "3b4ec37c-1f19-45d7-93f1-d605116cc335",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "f193043d1d2c487ec71d81157b40f525d56b86181f19ffd963ff5cf4758e225d",
+        "createdAt": "2026-10-09T22:18:09.238Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "projectId": "184aae24-dee2-456d-aed4-77e1c08f922e",
+        "projectWorkloadId": "8c693cac-6325-4d7b-9919-238876b3caca",
+        "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51",
+        "templateWorkloadId": "data-analysis",
+        "sourceQuantity": {
+          "value": "100",
+          "unit": "request",
+          "period": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "populationId": "declared-cohort"
+        },
+        "allocations": [
+          {
+            "serviceId": "7f30ba7a-731a-437d-a582-6bc57f90869f",
+            "serviceRevisionId": "7ad3bb33-b236-4380-9569-63326e3e7947",
+            "quantity": "100",
+            "share": "1",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo"
+          }
+        ],
+        "unallocatedQuantity": "0",
+        "unallocatedShare": "0",
+        "evidence": [
+          {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "telemetry",
+            "revisionId": "89724826-ce03-4319-9d86-2bfc39adefb6",
+            "applicabilityRevisionId": "38988d5c-c978-409a-9422-2121048c74b0"
+          }
+        ],
+        "splitPolicyRevisionId": null
+      },
+      "splitPolicy": null,
+      "quantityBasis": "declared_assumption",
+      "syntheticDependency": true
+    },
+    {
+      "binding": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "7605de62-00f5-4c8a-8766-eb41b111fc91",
+        "currentRevisionId": "ff816ce2-fe94-47d6-87e3-f1ad028d0812",
+        "generation": 1,
+        "createdAt": "2026-10-09T22:18:09.375Z",
+        "updatedAt": "2026-10-09T22:18:09.375Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null,
+        "projectId": "184aae24-dee2-456d-aed4-77e1c08f922e",
+        "projectWorkloadId": "0d682ef1-9e33-432e-be3b-1be2205cb63e",
+        "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51"
+      },
+      "revision": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "ff816ce2-fe94-47d6-87e3-f1ad028d0812",
+        "entityId": "7605de62-00f5-4c8a-8766-eb41b111fc91",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "62322626d7c85a9b5b06f505af1670cb7f6fbf39153a9be618ff5fa21b3aa22a",
+        "createdAt": "2026-10-09T22:18:09.375Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "projectId": "184aae24-dee2-456d-aed4-77e1c08f922e",
+        "projectWorkloadId": "0d682ef1-9e33-432e-be3b-1be2205cb63e",
+        "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51",
+        "templateWorkloadId": "productivity",
+        "sourceQuantity": {
+          "value": "100",
+          "unit": "request",
+          "period": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "populationId": "declared-cohort"
+        },
+        "allocations": [
+          {
+            "serviceId": "7f30ba7a-731a-437d-a582-6bc57f90869f",
+            "serviceRevisionId": "7ad3bb33-b236-4380-9569-63326e3e7947",
+            "quantity": "100",
+            "share": "1",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo"
+          }
+        ],
+        "unallocatedQuantity": "0",
+        "unallocatedShare": "0",
+        "evidence": [
+          {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "telemetry",
+            "revisionId": "89724826-ce03-4319-9d86-2bfc39adefb6",
+            "applicabilityRevisionId": "38988d5c-c978-409a-9422-2121048c74b0"
+          }
+        ],
+        "splitPolicyRevisionId": null
+      },
+      "splitPolicy": null,
+      "quantityBasis": "declared_assumption",
+      "syntheticDependency": true
+    },
+    {
+      "binding": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "c4454378-5056-484e-b235-33c5ce52d00c",
+        "currentRevisionId": "34d523d3-df36-423e-8956-97182cf80340",
+        "generation": 1,
+        "createdAt": "2026-10-09T22:18:09.546Z",
+        "updatedAt": "2026-10-09T22:18:09.546Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null,
+        "projectId": "184aae24-dee2-456d-aed4-77e1c08f922e",
+        "projectWorkloadId": "ee81723b-3d6d-4fd6-b2f0-cd36c9c3a567",
+        "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51"
+      },
+      "revision": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "34d523d3-df36-423e-8956-97182cf80340",
+        "entityId": "c4454378-5056-484e-b235-33c5ce52d00c",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "83a6eaa0764db2310c0d64d13118ce5efe51e49e6f3630825d0fc016d3a28335",
+        "createdAt": "2026-10-09T22:18:09.546Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "projectId": "184aae24-dee2-456d-aed4-77e1c08f922e",
+        "projectWorkloadId": "ee81723b-3d6d-4fd6-b2f0-cd36c9c3a567",
+        "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51",
+        "templateWorkloadId": "research",
+        "sourceQuantity": {
+          "value": "100",
+          "unit": "request",
+          "period": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "populationId": "declared-cohort"
+        },
+        "allocations": [
+          {
+            "serviceId": "7f30ba7a-731a-437d-a582-6bc57f90869f",
+            "serviceRevisionId": "7ad3bb33-b236-4380-9569-63326e3e7947",
+            "quantity": "100",
+            "share": "1",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo"
+          }
+        ],
+        "unallocatedQuantity": "0",
+        "unallocatedShare": "0",
+        "evidence": [
+          {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "telemetry",
+            "revisionId": "89724826-ce03-4319-9d86-2bfc39adefb6",
+            "applicabilityRevisionId": "38988d5c-c978-409a-9422-2121048c74b0"
+          }
+        ],
+        "splitPolicyRevisionId": null
+      },
+      "splitPolicy": null,
+      "quantityBasis": "declared_assumption",
+      "syntheticDependency": true
+    }
+  ],
+  "preview": {
+    "projection": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "projectId": "184aae24-dee2-456d-aed4-77e1c08f922e",
+      "scenarioId": "82fa3ce7-5ac5-4530-921e-c52efc3b3720",
+      "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51",
+      "sourceRunId": "337c8386-76c7-4eaf-8f7e-bbaa6fbdba46",
+      "revisionInputHash": "aaa337b4f8d8d0d1dbb08fcf17a76ef2d1485d2727e2874cfb901eafdf5ef444",
+      "nativeInputHash": "4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f",
+      "sourceResultHash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+      "sourceDocumentHash": "46057d723ae3353c413e630946e6030716b77ba48e3e1f1a6c6084a6303db011",
+      "sourceManifestHash": "2fbcd68b6b23703fa79d582c35ecff6aad98e94b409075c4cc7c7f1a4fc91b28",
+      "sourceEngineVersion": "1.3.0",
+      "sourceEngineArtifactTag": "development",
+      "projectionArtifactHash": "b93c41f9a1e1924a2eb912c48c45b310edeafc79ccc05e8afcfcda469756a066",
+      "referenceSnapshot": {
+        "releaseId": "2026-06-workbook",
+        "contentHash": "160fe2268ada95add0d961b9fcf052e9c2567d617e1a8b9ccc684dc7fcea32cc"
+      },
+      "calculationCurrency": "USD",
+      "selection": "selected",
+      "id": "cf48b4b9-e018-4930-b7c2-d8c7a5eaa39b",
+      "createdAt": "2026-10-09T22:18:39.472Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "format": "ai-cost-dashboard/legacy-plan-projection",
+      "version": 1,
+      "classificationRevisions": [
+        {
+          "id": "d4c27527-eea9-4ff7-b321-f43d08f311d8",
+          "hash": "d833ba7b8baf30fb40d7bb630838448e9b2ce449c18d9ec44de270c7290b7909",
+          "projectWorkloadId": "3494db59-8fc8-4485-a579-bfc41dfed21e",
+          "templateWorkloadId": "agentic"
+        },
+        {
+          "id": "b3eccf15-f4a4-4387-9da9-c69d1883dde4",
+          "hash": "164d357c3ac8bfe1e59215bff1bbe447369f81d23210b8667e53ff335add59c8",
+          "projectWorkloadId": "8c693cac-6325-4d7b-9919-238876b3caca",
+          "templateWorkloadId": "data-analysis"
+        },
+        {
+          "id": "dde1a062-bccf-4e2f-851f-c68c06344956",
+          "hash": "bea68a9965f9f3001cf6b9545861306d6d98a068ead94a98a859d1c7fc1d38b9",
+          "projectWorkloadId": "0d682ef1-9e33-432e-be3b-1be2205cb63e",
+          "templateWorkloadId": "productivity"
+        },
+        {
+          "id": "e7958686-0891-4a83-a665-408d05240b73",
+          "hash": "18526636e6cef6839d8ab571e6043c32230c8b1a3f0262cabc5b58cbec1ea767",
+          "projectWorkloadId": "ee81723b-3d6d-4fd6-b2f0-cd36c9c3a567",
+          "templateWorkloadId": "research"
+        }
+      ],
+      "periods": [
+        {
+          "periodId": "Y1",
+          "nativeMonths": "12",
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null,
+          "mappingPolicy": "explicit_assumption",
+          "mappingReason": "원래 합성 계획의 명시적 연간 비용 연결 가정"
+        },
+        {
+          "periodId": "Y2",
+          "nativeMonths": "12",
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null,
+          "mappingPolicy": "explicit_assumption",
+          "mappingReason": "원래 합성 계획의 명시적 연간 비용 연결 가정"
+        },
+        {
+          "periodId": "Y3",
+          "nativeMonths": "12",
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null,
+          "mappingPolicy": "explicit_assumption",
+          "mappingReason": "원래 합성 계획의 명시적 연간 비용 연결 가정"
+        }
+      ],
+      "rows": [
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y1",
+            "optionId": "open-api-basic",
+            "part": "direct",
+            "workloadKey": "productivity",
+            "component": "compute"
+          },
+          "optionKind": "api",
+          "categoryId": "model_api",
+          "recurrence": "metered",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "productivity"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "4460.544",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "api.token_cost",
+              "inputs": [
+                {
+                  "name": "inputTokens",
+                  "value": "11151360000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "outputTokens",
+                  "value": "16727040000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "inputPrice",
+                  "value": "0.1",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H37:I37"
+                },
+                {
+                  "name": "outputPrice",
+                  "value": "0.2",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H37:I37"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49",
+          "economicEventId": "1cdb5307-2ffa-8c36-8fbb-72b79a5a7f31",
+          "classificationRevisionIds": [
+            "dde1a062-bccf-4e2f-851f-c68c06344956"
+          ],
+          "projectWorkloadIds": [
+            "0d682ef1-9e33-432e-be3b-1be2205cb63e"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y1",
+            "optionId": "open-api-balanced",
+            "part": "direct",
+            "workloadKey": "data-analysis",
+            "component": "compute"
+          },
+          "optionKind": "api",
+          "categoryId": "model_api",
+          "recurrence": "metered",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "data-analysis"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "10977.12",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "api.token_cost",
+              "inputs": [
+                {
+                  "name": "inputTokens",
+                  "value": "24393600000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "outputTokens",
+                  "value": "4878720000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "inputPrice",
+                  "value": "0.3",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H38:I38"
+                },
+                {
+                  "name": "outputPrice",
+                  "value": "0.75",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H38:I38"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "debe3c50665f3740e02fae6a225d5fd13a8a7a84fe8742430a05ef96723999d7",
+          "economicEventId": "b2bdac65-6f58-81b8-8a05-6dc07687c866",
+          "classificationRevisionIds": [
+            "b3eccf15-f4a4-4387-9da9-c69d1883dde4"
+          ],
+          "projectWorkloadIds": [
+            "8c693cac-6325-4d7b-9919-238876b3caca"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y1",
+            "optionId": "open-api-flagship",
+            "part": "direct",
+            "workloadKey": "agentic",
+            "component": "compute"
+          },
+          "optionKind": "api",
+          "categoryId": "model_api",
+          "recurrence": "metered",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "agentic"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "23760",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "api.token_cost",
+              "inputs": [
+                {
+                  "name": "inputTokens",
+                  "value": "5702400000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "outputTokens",
+                  "value": "1900800000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "inputPrice",
+                  "value": "2.5",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H39:I39"
+                },
+                {
+                  "name": "outputPrice",
+                  "value": "5",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H39:I39"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "eb08f086c21dc2a6d1b32743e786d29987dcf35f407d95843ed2529a64478cd2",
+          "economicEventId": "d9106d1b-ce20-8169-8e1a-70087994a38b",
+          "classificationRevisionIds": [
+            "d4c27527-eea9-4ff7-b321-f43d08f311d8"
+          ],
+          "projectWorkloadIds": [
+            "3494db59-8fc8-4485-a579-bfc41dfed21e"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y1",
+            "optionId": "neocloud-a100",
+            "part": "shared",
+            "workloadKey": null,
+            "component": "compute"
+          },
+          "optionKind": "gpu",
+          "categoryId": "compute",
+          "recurrence": "recurring",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "research"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "33638.4",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "self_host.gpu_rent",
+              "inputs": [
+                {
+                  "name": "provisionedGpus",
+                  "value": "3",
+                  "unit": "GPUs"
+                },
+                {
+                  "name": "pricePerGpu",
+                  "value": "1.28",
+                  "unit": "USD/GPU-hour",
+                  "sourceRef": "Infra TCO!AA51"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months"
+                }
+              ],
+              "assumptions": [
+                {
+                  "code": "HOURS_PER_MONTH",
+                  "value": "730"
+                },
+                {
+                  "code": "PRICING_CONDITION",
+                  "value": "reserved_1_year"
+                }
+              ]
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "4fc769342d43d0cc4d7f216db62b7cd71d0315b36662161d02bb8491fac3ea29",
+          "economicEventId": "0adede05-b94b-864b-8756-dacd287d9203",
+          "classificationRevisionIds": [
+            "e7958686-0891-4a83-a665-408d05240b73"
+          ],
+          "projectWorkloadIds": [
+            "ee81723b-3d6d-4fd6-b2f0-cd36c9c3a567"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y2",
+            "optionId": "open-api-basic",
+            "part": "direct",
+            "workloadKey": "productivity",
+            "component": "compute"
+          },
+          "optionKind": "api",
+          "categoryId": "model_api",
+          "recurrence": "metered",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "productivity"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "22302.72",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "api.token_cost",
+              "inputs": [
+                {
+                  "name": "inputTokens",
+                  "value": "55756800000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "outputTokens",
+                  "value": "83635200000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "inputPrice",
+                  "value": "0.1",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H37:I37"
+                },
+                {
+                  "name": "outputPrice",
+                  "value": "0.2",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H37:I37"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "cd46a1a217fff5b83491e398bc28b199b70a56afa9b97ba8de1b05b4553ff056",
+          "economicEventId": "a7408188-2d50-8ead-8b0e-d326f6fce78d",
+          "classificationRevisionIds": [
+            "dde1a062-bccf-4e2f-851f-c68c06344956"
+          ],
+          "projectWorkloadIds": [
+            "0d682ef1-9e33-432e-be3b-1be2205cb63e"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y2",
+            "optionId": "open-api-balanced",
+            "part": "direct",
+            "workloadKey": "data-analysis",
+            "component": "compute"
+          },
+          "optionKind": "api",
+          "categoryId": "model_api",
+          "recurrence": "metered",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "data-analysis"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "54885.6",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "api.token_cost",
+              "inputs": [
+                {
+                  "name": "inputTokens",
+                  "value": "121968000000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "outputTokens",
+                  "value": "24393600000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "inputPrice",
+                  "value": "0.3",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H38:I38"
+                },
+                {
+                  "name": "outputPrice",
+                  "value": "0.75",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H38:I38"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "39b7ba30f6463c7f5c7d7d0a5ed989e4d0347263ab44999ce49a1c0f0939382f",
+          "economicEventId": "c1e77572-1993-8392-8969-e3d919f3329f",
+          "classificationRevisionIds": [
+            "b3eccf15-f4a4-4387-9da9-c69d1883dde4"
+          ],
+          "projectWorkloadIds": [
+            "8c693cac-6325-4d7b-9919-238876b3caca"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y2",
+            "optionId": "open-api-flagship",
+            "part": "direct",
+            "workloadKey": "agentic",
+            "component": "compute"
+          },
+          "optionKind": "api",
+          "categoryId": "model_api",
+          "recurrence": "metered",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "agentic"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "178200",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "api.token_cost",
+              "inputs": [
+                {
+                  "name": "inputTokens",
+                  "value": "42768000000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "outputTokens",
+                  "value": "14256000000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "inputPrice",
+                  "value": "2.5",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H39:I39"
+                },
+                {
+                  "name": "outputPrice",
+                  "value": "5",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H39:I39"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "df486887294217661021c7f0af09b86f0e6a6bf101767402b0934f2ede414ad2",
+          "economicEventId": "7bc6597e-0410-8126-8216-aa8a6997269b",
+          "classificationRevisionIds": [
+            "d4c27527-eea9-4ff7-b321-f43d08f311d8"
+          ],
+          "projectWorkloadIds": [
+            "3494db59-8fc8-4485-a579-bfc41dfed21e"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y2",
+            "optionId": "neocloud-a100",
+            "part": "shared",
+            "workloadKey": null,
+            "component": "compute"
+          },
+          "optionKind": "gpu",
+          "categoryId": "compute",
+          "recurrence": "recurring",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "research"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "168192",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "self_host.gpu_rent",
+              "inputs": [
+                {
+                  "name": "provisionedGpus",
+                  "value": "15",
+                  "unit": "GPUs"
+                },
+                {
+                  "name": "pricePerGpu",
+                  "value": "1.28",
+                  "unit": "USD/GPU-hour",
+                  "sourceRef": "Infra TCO!AA51"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months"
+                }
+              ],
+              "assumptions": [
+                {
+                  "code": "HOURS_PER_MONTH",
+                  "value": "730"
+                },
+                {
+                  "code": "PRICING_CONDITION",
+                  "value": "reserved_1_year"
+                }
+              ]
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "adef066fdf1fabbf66e6adb2561348568418859ca204479404a1cdfdf3d1c571",
+          "economicEventId": "61d9eb7d-8fe8-8f3e-8770-13bebc356b62",
+          "classificationRevisionIds": [
+            "e7958686-0891-4a83-a665-408d05240b73"
+          ],
+          "projectWorkloadIds": [
+            "ee81723b-3d6d-4fd6-b2f0-cd36c9c3a567"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y3",
+            "optionId": "open-api-basic",
+            "part": "direct",
+            "workloadKey": "productivity",
+            "component": "compute"
+          },
+          "optionKind": "api",
+          "categoryId": "model_api",
+          "recurrence": "metered",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "productivity"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "66908.16",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "api.token_cost",
+              "inputs": [
+                {
+                  "name": "inputTokens",
+                  "value": "167270400000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "outputTokens",
+                  "value": "250905600000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "inputPrice",
+                  "value": "0.1",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H37:I37"
+                },
+                {
+                  "name": "outputPrice",
+                  "value": "0.2",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H37:I37"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "edf51ac0425e91846d2abcf6d7d15b30902357b0eda1ef8f3ffdbafb5562d4f5",
+          "economicEventId": "3c034e38-11d2-8bfb-8133-f8d40254a1bb",
+          "classificationRevisionIds": [
+            "dde1a062-bccf-4e2f-851f-c68c06344956"
+          ],
+          "projectWorkloadIds": [
+            "0d682ef1-9e33-432e-be3b-1be2205cb63e"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y3",
+            "optionId": "open-api-balanced",
+            "part": "direct",
+            "workloadKey": "data-analysis",
+            "component": "compute"
+          },
+          "optionKind": "api",
+          "categoryId": "model_api",
+          "recurrence": "metered",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "data-analysis"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "164656.8",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "api.token_cost",
+              "inputs": [
+                {
+                  "name": "inputTokens",
+                  "value": "365904000000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "outputTokens",
+                  "value": "73180800000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "inputPrice",
+                  "value": "0.3",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H38:I38"
+                },
+                {
+                  "name": "outputPrice",
+                  "value": "0.75",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H38:I38"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "efbe98419b4d678b4d180261003ccf0f0717e7169cfad7bd0cf65f7b9ad991f0",
+          "economicEventId": "65b94614-15c5-8847-8703-99da4f538a13",
+          "classificationRevisionIds": [
+            "b3eccf15-f4a4-4387-9da9-c69d1883dde4"
+          ],
+          "projectWorkloadIds": [
+            "8c693cac-6325-4d7b-9919-238876b3caca"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y3",
+            "optionId": "open-api-flagship",
+            "part": "direct",
+            "workloadKey": "agentic",
+            "component": "compute"
+          },
+          "optionKind": "api",
+          "categoryId": "model_api",
+          "recurrence": "metered",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "agentic"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "534600",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "api.token_cost",
+              "inputs": [
+                {
+                  "name": "inputTokens",
+                  "value": "128304000000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "outputTokens",
+                  "value": "42768000000",
+                  "unit": "tokens"
+                },
+                {
+                  "name": "inputPrice",
+                  "value": "2.5",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H39:I39"
+                },
+                {
+                  "name": "outputPrice",
+                  "value": "5",
+                  "unit": "USD/1M tokens",
+                  "sourceRef": "Infra TCO!H39:I39"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "87fb814960d3a500bf91522aed685b0a7bb198e97f43f5839945319ec164cd21",
+          "economicEventId": "ac6412c5-a0b7-8a12-89a6-37bd38cb6d21",
+          "classificationRevisionIds": [
+            "d4c27527-eea9-4ff7-b321-f43d08f311d8"
+          ],
+          "projectWorkloadIds": [
+            "3494db59-8fc8-4485-a579-bfc41dfed21e"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        },
+        {
+          "source": {
+            "selection": "selected",
+            "periodId": "Y3",
+            "optionId": "neocloud-a100",
+            "part": "shared",
+            "workloadKey": null,
+            "component": "compute"
+          },
+          "optionKind": "gpu",
+          "categoryId": "compute",
+          "recurrence": "recurring",
+          "legacyComponent": "compute",
+          "sourceWorkloadKeys": [
+            "research"
+          ],
+          "calculation": {
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "482150.4",
+                "currency": "USD"
+              }
+            },
+            "evidence": {
+              "formulaId": "self_host.gpu_rent",
+              "inputs": [
+                {
+                  "name": "provisionedGpus",
+                  "value": "43",
+                  "unit": "GPUs"
+                },
+                {
+                  "name": "pricePerGpu",
+                  "value": "1.28",
+                  "unit": "USD/GPU-hour",
+                  "sourceRef": "Infra TCO!AA51"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months"
+                }
+              ],
+              "assumptions": [
+                {
+                  "code": "HOURS_PER_MONTH",
+                  "value": "730"
+                },
+                {
+                  "code": "PRICING_CONDITION",
+                  "value": "reserved_1_year"
+                }
+              ]
+            }
+          },
+          "legacySeatCompute": false,
+          "rowKey": "935e09d2ddb720a0c68c6ffd02a1a5fb2d4c681c6c202435446bad1177e0f6dd",
+          "economicEventId": "274c3210-2ca2-84ed-85fd-e880410c427a",
+          "classificationRevisionIds": [
+            "e7958686-0891-4a83-a665-408d05240b73"
+          ],
+          "projectWorkloadIds": [
+            "ee81723b-3d6d-4fd6-b2f0-cd36c9c3a567"
+          ],
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null
+        }
+      ],
+      "declaredScopes": [
+        {
+          "optionId": "open-api-basic",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y1"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y2"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-basic",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-balanced",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "open-api-flagship",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "compute",
+          "status": "calculated",
+          "hasNativeCalculation": true,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "personnel",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "software",
+          "status": "excluded",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "facility",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        },
+        {
+          "optionId": "neocloud-a100",
+          "component": "maintenance",
+          "status": "bundled",
+          "hasNativeCalculation": false,
+          "periodId": "Y3"
+        }
+      ],
+      "quantityBasis": "declared_assumption",
+      "syntheticDependency": true,
+      "payloadHash": "d72d942a68314456cae0a65da55116e53f368e320dc1d84218320e84e15ee9a7"
+    },
+    "boundary": {
+      "id": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+      "entityId": "40d1db3d-bc76-437f-9d63-31af2a7260cc",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "8f7b3efa2b39c13e07b88ff6ed8eba03665a51ee392b3e1925a0cd671287ec00",
+      "createdAt": "2026-10-09T22:18:12.296Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "target": {
+        "type": "service",
+        "serviceId": "7f30ba7a-731a-437d-a582-6bc57f90869f",
+        "serviceRevisionId": "7ad3bb33-b236-4380-9569-63326e3e7947"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "Asia/Seoul"
+      },
+      "reportingCurrency": "USD",
+      "recognitionBasis": "period_cost",
+      "taxonomyVersion": "tca-taxonomy/1",
+      "taxPolicy": "exclude",
+      "fxPolicyRevisionId": null,
+      "allocationPolicyRevisionId": null,
+      "categoryScope": [
+        {
+          "categoryId": "model_api",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "ai_seats",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "compute",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "facility_energy",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "data_search",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "platform",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "personnel",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "security_controls",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "model_development",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "change_management",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "maintenance_support",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        }
+      ],
+      "expectedInputs": []
+    },
+    "lines": [
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "f0a3a1c4-2cc4-4f5a-8f17-672c3075c081",
+        "entityId": "eef54b5e-9691-4b81-9a7b-cc06a4d34535",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "349bd564acd97424843491259f9939e808e95661df913acc67714e8710e29d3f",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-10-09T22:18:39.472Z",
+        "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+        "economicEventId": "1cdb5307-2ffa-8c36-8fbb-72b79a5a7f31",
+        "sourceLineKey": "legacy:b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49",
+        "categoryId": "model_api",
+        "legacyComponent": "compute",
+        "tags": [
+          "legacy_plan",
+          "api",
+          "direct",
+          "legacy-service-bindings/1",
+          "legacy-service-share/1",
+          "legacy-service-binding/ff816ce2-fe94-47d6-87e3-f1ad028d0812/62322626d7c85a9b5b06f505af1670cb7f6fbf39153a9be618ff5fa21b3aa22a"
+        ],
+        "origin": "engine_projection",
+        "provenance": {
+          "sourceKind": "user_assumption",
+          "syntheticDependency": true
+        },
+        "evidenceLevel": "assumed",
+        "chargeType": "charge",
+        "originalAmount": {
+          "status": "calculated",
+          "value": {
+            "amount": "4460.544",
+            "currency": "USD"
+          }
+        },
+        "fx": null,
+        "quantity": null,
+        "rate": null,
+        "rateUnitQuantity": null,
+        "servicePeriod": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "Asia/Seoul"
+        },
+        "cashDate": null,
+        "recognitionPolicy": "as_reported",
+        "recurrence": "metered",
+        "inclusion": "separate",
+        "includedInLineId": null,
+        "scope": {
+          "kind": "direct_workload",
+          "projectWorkloadId": "0d682ef1-9e33-432e-be3b-1be2205cb63e"
+        },
+        "ownerRole": "plan_owner",
+        "taxRecoverable": null,
+        "evidence": [],
+        "assumptions": [
+          "명시적 업무 등록에 연결한 합성 계획 비용이며 실측 청구가 아닙니다.",
+          "금액은 원래 산식의 기간 비용이며 구매 현금 총액으로 환산하지 않았습니다.",
+          "원래 합성 계획의 명시적 연간 비용 연결 가정",
+          "고정 업무 매핑의 동일 서비스 비중을 적용했으며 실제 청구·절감액이 아닙니다."
+        ],
+        "sourceProjection": {
+          "projectionId": "cf48b4b9-e018-4930-b7c2-d8c7a5eaa39b",
+          "rowKey": "b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49"
+        }
+      },
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "ead537de-28db-4e23-9689-ff0877f3a20b",
+        "entityId": "5a72b33c-4dfd-4a42-b89f-d0552a34aef0",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "16338ccf1bfed1da8da0b3bfcff9187ea2e2b634169790e56997115f2863a13b",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-10-09T22:18:39.472Z",
+        "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+        "economicEventId": "b2bdac65-6f58-81b8-8a05-6dc07687c866",
+        "sourceLineKey": "legacy:debe3c50665f3740e02fae6a225d5fd13a8a7a84fe8742430a05ef96723999d7",
+        "categoryId": "model_api",
+        "legacyComponent": "compute",
+        "tags": [
+          "legacy_plan",
+          "api",
+          "direct",
+          "legacy-service-bindings/1",
+          "legacy-service-share/1",
+          "legacy-service-binding/fd110d9f-eb4c-4f08-afa2-0e7402347d2c/f193043d1d2c487ec71d81157b40f525d56b86181f19ffd963ff5cf4758e225d"
+        ],
+        "origin": "engine_projection",
+        "provenance": {
+          "sourceKind": "user_assumption",
+          "syntheticDependency": true
+        },
+        "evidenceLevel": "assumed",
+        "chargeType": "charge",
+        "originalAmount": {
+          "status": "calculated",
+          "value": {
+            "amount": "10977.12",
+            "currency": "USD"
+          }
+        },
+        "fx": null,
+        "quantity": null,
+        "rate": null,
+        "rateUnitQuantity": null,
+        "servicePeriod": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "Asia/Seoul"
+        },
+        "cashDate": null,
+        "recognitionPolicy": "as_reported",
+        "recurrence": "metered",
+        "inclusion": "separate",
+        "includedInLineId": null,
+        "scope": {
+          "kind": "direct_workload",
+          "projectWorkloadId": "8c693cac-6325-4d7b-9919-238876b3caca"
+        },
+        "ownerRole": "plan_owner",
+        "taxRecoverable": null,
+        "evidence": [],
+        "assumptions": [
+          "명시적 업무 등록에 연결한 합성 계획 비용이며 실측 청구가 아닙니다.",
+          "금액은 원래 산식의 기간 비용이며 구매 현금 총액으로 환산하지 않았습니다.",
+          "원래 합성 계획의 명시적 연간 비용 연결 가정",
+          "고정 업무 매핑의 동일 서비스 비중을 적용했으며 실제 청구·절감액이 아닙니다."
+        ],
+        "sourceProjection": {
+          "projectionId": "cf48b4b9-e018-4930-b7c2-d8c7a5eaa39b",
+          "rowKey": "debe3c50665f3740e02fae6a225d5fd13a8a7a84fe8742430a05ef96723999d7"
+        }
+      },
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "e93549ea-b8a7-4b20-b789-f72389ab6bee",
+        "entityId": "f153a33b-d899-4d28-99fc-61d165272aa7",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "25de9cb886e33331c18704f47affbceec7c78ca9b0f2c20c1f35a77b0d5dda46",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-10-09T22:18:39.472Z",
+        "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+        "economicEventId": "d9106d1b-ce20-8169-8e1a-70087994a38b",
+        "sourceLineKey": "legacy:eb08f086c21dc2a6d1b32743e786d29987dcf35f407d95843ed2529a64478cd2",
+        "categoryId": "model_api",
+        "legacyComponent": "compute",
+        "tags": [
+          "legacy_plan",
+          "api",
+          "direct",
+          "legacy-service-bindings/1",
+          "legacy-service-share/1",
+          "legacy-service-binding/986f3168-2eae-4283-bf8a-97206aeebfff/aba704b564f4d8c9cf241d58a1c0bb91fe4f5b5b61033330c74131c84ca5a8fb"
+        ],
+        "origin": "engine_projection",
+        "provenance": {
+          "sourceKind": "user_assumption",
+          "syntheticDependency": true
+        },
+        "evidenceLevel": "assumed",
+        "chargeType": "charge",
+        "originalAmount": {
+          "status": "calculated",
+          "value": {
+            "amount": "23760",
+            "currency": "USD"
+          }
+        },
+        "fx": null,
+        "quantity": null,
+        "rate": null,
+        "rateUnitQuantity": null,
+        "servicePeriod": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "Asia/Seoul"
+        },
+        "cashDate": null,
+        "recognitionPolicy": "as_reported",
+        "recurrence": "metered",
+        "inclusion": "separate",
+        "includedInLineId": null,
+        "scope": {
+          "kind": "direct_workload",
+          "projectWorkloadId": "3494db59-8fc8-4485-a579-bfc41dfed21e"
+        },
+        "ownerRole": "plan_owner",
+        "taxRecoverable": null,
+        "evidence": [],
+        "assumptions": [
+          "명시적 업무 등록에 연결한 합성 계획 비용이며 실측 청구가 아닙니다.",
+          "금액은 원래 산식의 기간 비용이며 구매 현금 총액으로 환산하지 않았습니다.",
+          "원래 합성 계획의 명시적 연간 비용 연결 가정",
+          "고정 업무 매핑의 동일 서비스 비중을 적용했으며 실제 청구·절감액이 아닙니다."
+        ],
+        "sourceProjection": {
+          "projectionId": "cf48b4b9-e018-4930-b7c2-d8c7a5eaa39b",
+          "rowKey": "eb08f086c21dc2a6d1b32743e786d29987dcf35f407d95843ed2529a64478cd2"
+        }
+      },
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "894e0cf3-8b19-4988-a5a0-41a272f6de4b",
+        "entityId": "3d8552e5-ea84-4dbc-84a8-f0a5d4c65ed2",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "9396812a6842526b21bc08cef3b649e45a2278b86e8a1b7367cc8dca6a6241d6",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-10-09T22:18:39.472Z",
+        "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+        "economicEventId": "0adede05-b94b-864b-8756-dacd287d9203",
+        "sourceLineKey": "legacy:4fc769342d43d0cc4d7f216db62b7cd71d0315b36662161d02bb8491fac3ea29",
+        "categoryId": "compute",
+        "legacyComponent": "compute",
+        "tags": [
+          "legacy_plan",
+          "gpu",
+          "shared",
+          "legacy-service-bindings/1",
+          "legacy-service-share/1",
+          "legacy-service-binding/34d523d3-df36-423e-8956-97182cf80340/83a6eaa0764db2310c0d64d13118ce5efe51e49e6f3630825d0fc016d3a28335"
+        ],
+        "origin": "engine_projection",
+        "provenance": {
+          "sourceKind": "user_assumption",
+          "syntheticDependency": true
+        },
+        "evidenceLevel": "assumed",
+        "chargeType": "charge",
+        "originalAmount": {
+          "status": "calculated",
+          "value": {
+            "amount": "33638.4",
+            "currency": "USD"
+          }
+        },
+        "fx": null,
+        "quantity": null,
+        "rate": null,
+        "rateUnitQuantity": null,
+        "servicePeriod": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "Asia/Seoul"
+        },
+        "cashDate": null,
+        "recognitionPolicy": "as_reported",
+        "recurrence": "recurring",
+        "inclusion": "separate",
+        "includedInLineId": null,
+        "scope": {
+          "kind": "unallocated"
+        },
+        "ownerRole": "plan_owner",
+        "taxRecoverable": null,
+        "evidence": [],
+        "assumptions": [
+          "명시적 업무 등록에 연결한 합성 계획 비용이며 실측 청구가 아닙니다.",
+          "금액은 원래 산식의 기간 비용이며 구매 현금 총액으로 환산하지 않았습니다.",
+          "원래 합성 계획의 명시적 연간 비용 연결 가정",
+          "고정 업무 매핑의 동일 서비스 비중을 적용했으며 실제 청구·절감액이 아닙니다."
+        ],
+        "sourceProjection": {
+          "projectionId": "cf48b4b9-e018-4930-b7c2-d8c7a5eaa39b",
+          "rowKey": "4fc769342d43d0cc4d7f216db62b7cd71d0315b36662161d02bb8491fac3ea29"
+        }
+      }
+    ],
+    "total": {
+      "total": {
+        "status": "unknown",
+        "reasonCode": "LEDGER_INPUTS_MISSING",
+        "missingFields": [
+          "category.ai_seats",
+          "category.facility_energy",
+          "category.data_search",
+          "category.platform",
+          "category.personnel",
+          "category.security_controls",
+          "category.model_development",
+          "category.change_management",
+          "category.maintenance_support"
+        ],
+        "knownPartial": {
+          "amount": "72836.064",
+          "currency": "USD"
+        }
+      },
+      "recognitionBasis": "period_cost",
+      "rows": [
+        {
+          "lineRevisionId": "f0a3a1c4-2cc4-4f5a-8f17-672c3075c081",
+          "sourceLineKey": "legacy:b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49",
+          "economicEventId": "1cdb5307-2ffa-8c36-8fbb-72b79a5a7f31",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "4460.544",
+              "currency": "USD"
+            }
+          },
+          "includedInTotal": true
+        },
+        {
+          "lineRevisionId": "ead537de-28db-4e23-9689-ff0877f3a20b",
+          "sourceLineKey": "legacy:debe3c50665f3740e02fae6a225d5fd13a8a7a84fe8742430a05ef96723999d7",
+          "economicEventId": "b2bdac65-6f58-81b8-8a05-6dc07687c866",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "10977.12",
+              "currency": "USD"
+            }
+          },
+          "includedInTotal": true
+        },
+        {
+          "lineRevisionId": "e93549ea-b8a7-4b20-b789-f72389ab6bee",
+          "sourceLineKey": "legacy:eb08f086c21dc2a6d1b32743e786d29987dcf35f407d95843ed2529a64478cd2",
+          "economicEventId": "d9106d1b-ce20-8169-8e1a-70087994a38b",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "23760",
+              "currency": "USD"
+            }
+          },
+          "includedInTotal": true
+        },
+        {
+          "lineRevisionId": "894e0cf3-8b19-4988-a5a0-41a272f6de4b",
+          "sourceLineKey": "legacy:4fc769342d43d0cc4d7f216db62b7cd71d0315b36662161d02bb8491fac3ea29",
+          "economicEventId": "0adede05-b94b-864b-8756-dacd287d9203",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "33638.4",
+              "currency": "USD"
+            }
+          },
+          "includedInTotal": true
+        }
+      ],
+      "completeness": {
+        "status": "partial",
+        "requiredCount": 0,
+        "resolvedCount": 0,
+        "missingFields": [
+          "category.ai_seats",
+          "category.facility_energy",
+          "category.data_search",
+          "category.platform",
+          "category.personnel",
+          "category.security_controls",
+          "category.model_development",
+          "category.change_management",
+          "category.maintenance_support"
+        ]
+      },
+      "syntheticDependency": true,
+      "evidenceLevels": [
+        "assumed"
+      ],
+      "excludedCategories": [],
+      "unallocated": {
+        "status": "calculated",
+        "value": {
+          "amount": "33638.4",
+          "currency": "USD"
+        }
+      },
+      "claimEligibility": {
+        "boundaryTotal": false,
+        "realizedSavings": false
+      }
+    },
+    "previewFingerprint": "06c2546d400fd38e7f760776fbca6f310738ee9bbd953c0882133e5d75f3e9bd",
+    "syntheticDependency": true
+  },
+  "view": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "runId": "81753aac-1001-4035-bef5-d977e79af072",
+    "createdAt": "2026-10-09T22:18:59.386Z",
+    "fingerprint": "8bfe99516b570447ea21ef9c65de0e7166fcfd71e91699b154b7c157be94f66e",
+    "schemaVersion": 3,
+    "projectionPolicyVersion": "enterprise-tca-1",
+    "access": "available",
+    "restrictionCodes": [],
+    "document": {
+      "format": "ai-cost-dashboard/result",
+      "version": 3,
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "a9065b954d6d256d6a8f87edf749da0d70d6f1652f275ce8dc10c659c7050e9c",
+      "policyVersion": "tca-recognition/1",
+      "scenario": {
+        "schemaVersion": 7,
+        "releaseId": "2026-06-workbook",
+        "pricingCondition": "reserved_1_year",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "employees": "6000"
+          },
+          {
+            "periodId": "Y2",
+            "employees": "30000"
+          },
+          {
+            "periodId": "Y3",
+            "employees": "90000"
+          }
+        ],
+        "selection": {
+          "agentic": "open-api-flagship",
+          "research": "neocloud-a100",
+          "productivity": "open-api-basic",
+          "data-analysis": "open-api-balanced"
+        },
+        "baselineSelection": {
+          "agentic": "closed-api-flagship",
+          "research": "closed-api-balanced",
+          "productivity": "closed-api-basic",
+          "data-analysis": "closed-api-balanced"
+        },
+        "workloadSetId": "enterprise",
+        "workloads": [
+          {
+            "workloadId": "agentic",
+            "requiredTier": "flagship",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.02",
+              "Y2": "0.03",
+              "Y3": "0.03"
+            }
+          },
+          {
+            "workloadId": "data-analysis",
+            "requiredTier": "balanced",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.5",
+              "Y2": "0.5",
+              "Y3": "0.5"
+            }
+          },
+          {
+            "workloadId": "productivity",
+            "requiredTier": "basic",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.8",
+              "Y2": "0.8",
+              "Y3": "0.8"
+            }
+          },
+          {
+            "workloadId": "research",
+            "requiredTier": "balanced",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.3",
+              "Y2": "0.3",
+              "Y3": "0.3"
+            }
+          }
+        ],
+        "tca": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+          "boundaryHash": "8f7b3efa2b39c13e07b88ff6ed8eba03665a51ee392b3e1925a0cd671287ec00",
+          "ledgerRevisionId": "81e2e3b7-569e-435e-a525-df927c86523b",
+          "ledgerHash": "4f59d89a617a7b2525576f4a253ca54d16a269503c5d98a7a0a6d966f3f70bae",
+          "policyVersion": "tca-recognition/1",
+          "outcomeDefinitionRevisionId": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_NOT_MEASURED"
+          }
+        }
+      },
+      "inputManifest": {
+        "engineArtifactHash": "a9065b954d6d256d6a8f87edf749da0d70d6f1652f275ce8dc10c659c7050e9c",
+        "scenarioHash": "202f39ddfd24df89b9818762d728f301f5acc98c086af6e9dc7f9abb9332dfce",
+        "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+        "boundaryHash": "8f7b3efa2b39c13e07b88ff6ed8eba03665a51ee392b3e1925a0cd671287ec00",
+        "ledgerRevisionId": "81e2e3b7-569e-435e-a525-df927c86523b",
+        "ledgerHash": "4f59d89a617a7b2525576f4a253ca54d16a269503c5d98a7a0a6d966f3f70bae",
+        "costLineRevisions": [
+          {
+            "id": "265b7ab0-b408-4ae9-99b7-99b28a4c60a8",
+            "hash": "1d45e25153315ef00b8fa4f228695ae6a319fb056385d3e5620402372431652c"
+          },
+          {
+            "id": "df61af0a-32fb-4727-b8fb-aff7507a1247",
+            "hash": "57f41cb9015059808ad3dcb9583262807c19e85a83f46e9c7835103ebbcc53d8"
+          },
+          {
+            "id": "04e945fe-da4b-47a7-8e99-1ad341efaff3",
+            "hash": "d0b7e2b92bb296764b4c39265a9b7332e3ca35b62a61bf1728e355941520df9a"
+          },
+          {
+            "id": "18e6f8f3-2cd3-41ad-b78a-2a08920ea546",
+            "hash": "80c12fcd98739739a20fefa34177b5b065a18e8cb0434ac96b0bc17714d0048c"
+          }
+        ],
+        "evidenceBindings": [],
+        "projectionBindings": [
+          {
+            "lineRevisionId": "265b7ab0-b408-4ae9-99b7-99b28a4c60a8",
+            "projection": {
+              "id": "80a14e12-c3f1-4270-8136-7daa38c0d8c2",
+              "hash": "b719ddf180431c9318225d4761157d3af59ee0e6907c4452f6d9235e52edf49e",
+              "artifactHash": "b93c41f9a1e1924a2eb912c48c45b310edeafc79ccc05e8afcfcda469756a066"
+            },
+            "rowKey": "b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49",
+            "economicEventId": "1cdb5307-2ffa-8c36-8fbb-72b79a5a7f31",
+            "source": {
+              "runId": "337c8386-76c7-4eaf-8f7e-bbaa6fbdba46",
+              "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51",
+              "inputHash": "4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f",
+              "resultHash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+              "documentHash": "46057d723ae3353c413e630946e6030716b77ba48e3e1f1a6c6084a6303db011",
+              "manifestHash": "2fbcd68b6b23703fa79d582c35ecff6aad98e94b409075c4cc7c7f1a4fc91b28"
+            },
+            "classifications": [
+              {
+                "id": "dde1a062-bccf-4e2f-851f-c68c06344956",
+                "hash": "bea68a9965f9f3001cf6b9545861306d6d98a068ead94a98a859d1c7fc1d38b9"
+              }
+            ]
+          },
+          {
+            "lineRevisionId": "df61af0a-32fb-4727-b8fb-aff7507a1247",
+            "projection": {
+              "id": "80a14e12-c3f1-4270-8136-7daa38c0d8c2",
+              "hash": "b719ddf180431c9318225d4761157d3af59ee0e6907c4452f6d9235e52edf49e",
+              "artifactHash": "b93c41f9a1e1924a2eb912c48c45b310edeafc79ccc05e8afcfcda469756a066"
+            },
+            "rowKey": "debe3c50665f3740e02fae6a225d5fd13a8a7a84fe8742430a05ef96723999d7",
+            "economicEventId": "b2bdac65-6f58-81b8-8a05-6dc07687c866",
+            "source": {
+              "runId": "337c8386-76c7-4eaf-8f7e-bbaa6fbdba46",
+              "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51",
+              "inputHash": "4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f",
+              "resultHash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+              "documentHash": "46057d723ae3353c413e630946e6030716b77ba48e3e1f1a6c6084a6303db011",
+              "manifestHash": "2fbcd68b6b23703fa79d582c35ecff6aad98e94b409075c4cc7c7f1a4fc91b28"
+            },
+            "classifications": [
+              {
+                "id": "b3eccf15-f4a4-4387-9da9-c69d1883dde4",
+                "hash": "164d357c3ac8bfe1e59215bff1bbe447369f81d23210b8667e53ff335add59c8"
+              }
+            ]
+          },
+          {
+            "lineRevisionId": "04e945fe-da4b-47a7-8e99-1ad341efaff3",
+            "projection": {
+              "id": "80a14e12-c3f1-4270-8136-7daa38c0d8c2",
+              "hash": "b719ddf180431c9318225d4761157d3af59ee0e6907c4452f6d9235e52edf49e",
+              "artifactHash": "b93c41f9a1e1924a2eb912c48c45b310edeafc79ccc05e8afcfcda469756a066"
+            },
+            "rowKey": "eb08f086c21dc2a6d1b32743e786d29987dcf35f407d95843ed2529a64478cd2",
+            "economicEventId": "d9106d1b-ce20-8169-8e1a-70087994a38b",
+            "source": {
+              "runId": "337c8386-76c7-4eaf-8f7e-bbaa6fbdba46",
+              "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51",
+              "inputHash": "4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f",
+              "resultHash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+              "documentHash": "46057d723ae3353c413e630946e6030716b77ba48e3e1f1a6c6084a6303db011",
+              "manifestHash": "2fbcd68b6b23703fa79d582c35ecff6aad98e94b409075c4cc7c7f1a4fc91b28"
+            },
+            "classifications": [
+              {
+                "id": "d4c27527-eea9-4ff7-b321-f43d08f311d8",
+                "hash": "d833ba7b8baf30fb40d7bb630838448e9b2ce449c18d9ec44de270c7290b7909"
+              }
+            ]
+          },
+          {
+            "lineRevisionId": "18e6f8f3-2cd3-41ad-b78a-2a08920ea546",
+            "projection": {
+              "id": "80a14e12-c3f1-4270-8136-7daa38c0d8c2",
+              "hash": "b719ddf180431c9318225d4761157d3af59ee0e6907c4452f6d9235e52edf49e",
+              "artifactHash": "b93c41f9a1e1924a2eb912c48c45b310edeafc79ccc05e8afcfcda469756a066"
+            },
+            "rowKey": "4fc769342d43d0cc4d7f216db62b7cd71d0315b36662161d02bb8491fac3ea29",
+            "economicEventId": "0adede05-b94b-864b-8756-dacd287d9203",
+            "source": {
+              "runId": "337c8386-76c7-4eaf-8f7e-bbaa6fbdba46",
+              "scenarioRevisionId": "22d971e8-4fa4-4188-9fe8-bfa37717cb51",
+              "inputHash": "4eba08f4b9039d808b723c9c5558d1f3d860b6c295413eb8111f3d9b33d6b51f",
+              "resultHash": "790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7",
+              "documentHash": "46057d723ae3353c413e630946e6030716b77ba48e3e1f1a6c6084a6303db011",
+              "manifestHash": "2fbcd68b6b23703fa79d582c35ecff6aad98e94b409075c4cc7c7f1a4fc91b28"
+            },
+            "classifications": [
+              {
+                "id": "e7958686-0891-4a83-a665-408d05240b73",
+                "hash": "18526636e6cef6839d8ab571e6043c32230c8b1a3f0262cabc5b58cbec1ea767"
+              }
+            ]
+          }
+        ],
+        "outcomeDefinition": null,
+        "policyVersion": "tca-recognition/1"
+      },
+      "inputHash": "423dc320482344162aff8559383b515fda7f1d27b271abd92163058ad2db7d01",
+      "resultHash": "4e3bd68dc77dc206a5ec66d8b310daedbf1043145b0db271335b2ef034710506",
+      "fingerprint": "8bfe99516b570447ea21ef9c65de0e7166fcfd71e91699b154b7c157be94f66e",
+      "result": {
+        "total": {
+          "status": "unknown",
+          "reasonCode": "LEDGER_INPUTS_MISSING",
+          "missingFields": [
+            "category.ai_seats",
+            "category.facility_energy",
+            "category.data_search",
+            "category.platform",
+            "category.personnel",
+            "category.security_controls",
+            "category.model_development",
+            "category.change_management",
+            "category.maintenance_support"
+          ],
+          "knownPartial": {
+            "amount": "72836.064",
+            "currency": "USD"
+          }
+        },
+        "recognitionBasis": "period_cost",
+        "rows": [
+          {
+            "lineRevisionId": "265b7ab0-b408-4ae9-99b7-99b28a4c60a8",
+            "sourceLineKey": "legacy:b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49",
+            "economicEventId": "1cdb5307-2ffa-8c36-8fbb-72b79a5a7f31",
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "4460.544",
+                "currency": "USD"
+              }
+            },
+            "includedInTotal": true
+          },
+          {
+            "lineRevisionId": "df61af0a-32fb-4727-b8fb-aff7507a1247",
+            "sourceLineKey": "legacy:debe3c50665f3740e02fae6a225d5fd13a8a7a84fe8742430a05ef96723999d7",
+            "economicEventId": "b2bdac65-6f58-81b8-8a05-6dc07687c866",
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "10977.12",
+                "currency": "USD"
+              }
+            },
+            "includedInTotal": true
+          },
+          {
+            "lineRevisionId": "04e945fe-da4b-47a7-8e99-1ad341efaff3",
+            "sourceLineKey": "legacy:eb08f086c21dc2a6d1b32743e786d29987dcf35f407d95843ed2529a64478cd2",
+            "economicEventId": "d9106d1b-ce20-8169-8e1a-70087994a38b",
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "23760",
+                "currency": "USD"
+              }
+            },
+            "includedInTotal": true
+          },
+          {
+            "lineRevisionId": "18e6f8f3-2cd3-41ad-b78a-2a08920ea546",
+            "sourceLineKey": "legacy:4fc769342d43d0cc4d7f216db62b7cd71d0315b36662161d02bb8491fac3ea29",
+            "economicEventId": "0adede05-b94b-864b-8756-dacd287d9203",
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "33638.4",
+                "currency": "USD"
+              }
+            },
+            "includedInTotal": true
+          }
+        ],
+        "completeness": {
+          "status": "partial",
+          "requiredCount": 0,
+          "resolvedCount": 0,
+          "missingFields": [
+            "category.ai_seats",
+            "category.facility_energy",
+            "category.data_search",
+            "category.platform",
+            "category.personnel",
+            "category.security_controls",
+            "category.model_development",
+            "category.change_management",
+            "category.maintenance_support"
+          ]
+        },
+        "syntheticDependency": true,
+        "evidenceLevels": [
+          "assumed"
+        ],
+        "excludedCategories": [],
+        "unallocated": {
+          "status": "calculated",
+          "value": {
+            "amount": "33638.4",
+            "currency": "USD"
+          }
+        },
+        "claimEligibility": {
+          "boundaryTotal": false,
+          "realizedSavings": false
+        },
+        "unitCost": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED",
+          "missingFields": [
+            "outcome"
+          ]
+        },
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED"
+        }
+      }
+    },
+    "sourceWarnings": []
+  },
+  "ledger": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "ledgerId": "16145bfa-491e-42cf-bd77-9d686e46aeb4",
+    "generation": 1,
+    "revision": {
+      "id": "81e2e3b7-569e-435e-a525-df927c86523b",
+      "entityId": "16145bfa-491e-42cf-bd77-9d686e46aeb4",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "4f59d89a617a7b2525576f4a253ca54d16a269503c5d98a7a0a6d966f3f70bae",
+      "createdAt": "2026-10-09T22:18:44.914Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+      "lines": [
+        {
+          "id": "265b7ab0-b408-4ae9-99b7-99b28a4c60a8",
+          "entityId": "8e2a703a-12e2-4867-b63e-a1f2b0045e94",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "1d45e25153315ef00b8fa4f228695ae6a319fb056385d3e5620402372431652c",
+          "createdAt": "2026-10-09T22:18:44.914Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+          "economicEventId": "1cdb5307-2ffa-8c36-8fbb-72b79a5a7f31",
+          "sourceLineKey": "legacy:b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [
+            "legacy_plan",
+            "api",
+            "direct",
+            "legacy-service-bindings/1",
+            "legacy-service-share/1",
+            "legacy-service-binding/ff816ce2-fe94-47d6-87e3-f1ad028d0812/62322626d7c85a9b5b06f505af1670cb7f6fbf39153a9be618ff5fa21b3aa22a"
+          ],
+          "origin": "engine_projection",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "4460.544",
+              "currency": "USD"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "metered",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "direct_workload",
+            "projectWorkloadId": "0d682ef1-9e33-432e-be3b-1be2205cb63e"
+          },
+          "ownerRole": "plan_owner",
+          "taxRecoverable": null,
+          "sourceProjection": {
+            "projectionId": "80a14e12-c3f1-4270-8136-7daa38c0d8c2",
+            "rowKey": "b082fb3ffb1403e0efa3e07aa6685fdc795672b75dbf91efe0503d91451f5b49"
+          },
+          "evidence": [],
+          "assumptions": [
+            "명시적 업무 등록에 연결한 합성 계획 비용이며 실측 청구가 아닙니다.",
+            "금액은 원래 산식의 기간 비용이며 구매 현금 총액으로 환산하지 않았습니다.",
+            "원래 합성 계획의 명시적 연간 비용 연결 가정",
+            "고정 업무 매핑의 동일 서비스 비중을 적용했으며 실제 청구·절감액이 아닙니다."
+          ]
+        },
+        {
+          "id": "df61af0a-32fb-4727-b8fb-aff7507a1247",
+          "entityId": "c384fbc1-6da1-4be1-b20f-933d020b772f",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "57f41cb9015059808ad3dcb9583262807c19e85a83f46e9c7835103ebbcc53d8",
+          "createdAt": "2026-10-09T22:18:44.914Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+          "economicEventId": "b2bdac65-6f58-81b8-8a05-6dc07687c866",
+          "sourceLineKey": "legacy:debe3c50665f3740e02fae6a225d5fd13a8a7a84fe8742430a05ef96723999d7",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [
+            "legacy_plan",
+            "api",
+            "direct",
+            "legacy-service-bindings/1",
+            "legacy-service-share/1",
+            "legacy-service-binding/fd110d9f-eb4c-4f08-afa2-0e7402347d2c/f193043d1d2c487ec71d81157b40f525d56b86181f19ffd963ff5cf4758e225d"
+          ],
+          "origin": "engine_projection",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "10977.12",
+              "currency": "USD"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "metered",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "direct_workload",
+            "projectWorkloadId": "8c693cac-6325-4d7b-9919-238876b3caca"
+          },
+          "ownerRole": "plan_owner",
+          "taxRecoverable": null,
+          "sourceProjection": {
+            "projectionId": "80a14e12-c3f1-4270-8136-7daa38c0d8c2",
+            "rowKey": "debe3c50665f3740e02fae6a225d5fd13a8a7a84fe8742430a05ef96723999d7"
+          },
+          "evidence": [],
+          "assumptions": [
+            "명시적 업무 등록에 연결한 합성 계획 비용이며 실측 청구가 아닙니다.",
+            "금액은 원래 산식의 기간 비용이며 구매 현금 총액으로 환산하지 않았습니다.",
+            "원래 합성 계획의 명시적 연간 비용 연결 가정",
+            "고정 업무 매핑의 동일 서비스 비중을 적용했으며 실제 청구·절감액이 아닙니다."
+          ]
+        },
+        {
+          "id": "04e945fe-da4b-47a7-8e99-1ad341efaff3",
+          "entityId": "96f243e5-83fe-4954-b70d-587f0a41de79",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "d0b7e2b92bb296764b4c39265a9b7332e3ca35b62a61bf1728e355941520df9a",
+          "createdAt": "2026-10-09T22:18:44.914Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+          "economicEventId": "d9106d1b-ce20-8169-8e1a-70087994a38b",
+          "sourceLineKey": "legacy:eb08f086c21dc2a6d1b32743e786d29987dcf35f407d95843ed2529a64478cd2",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [
+            "legacy_plan",
+            "api",
+            "direct",
+            "legacy-service-bindings/1",
+            "legacy-service-share/1",
+            "legacy-service-binding/986f3168-2eae-4283-bf8a-97206aeebfff/aba704b564f4d8c9cf241d58a1c0bb91fe4f5b5b61033330c74131c84ca5a8fb"
+          ],
+          "origin": "engine_projection",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "23760",
+              "currency": "USD"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "metered",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "direct_workload",
+            "projectWorkloadId": "3494db59-8fc8-4485-a579-bfc41dfed21e"
+          },
+          "ownerRole": "plan_owner",
+          "taxRecoverable": null,
+          "sourceProjection": {
+            "projectionId": "80a14e12-c3f1-4270-8136-7daa38c0d8c2",
+            "rowKey": "eb08f086c21dc2a6d1b32743e786d29987dcf35f407d95843ed2529a64478cd2"
+          },
+          "evidence": [],
+          "assumptions": [
+            "명시적 업무 등록에 연결한 합성 계획 비용이며 실측 청구가 아닙니다.",
+            "금액은 원래 산식의 기간 비용이며 구매 현금 총액으로 환산하지 않았습니다.",
+            "원래 합성 계획의 명시적 연간 비용 연결 가정",
+            "고정 업무 매핑의 동일 서비스 비중을 적용했으며 실제 청구·절감액이 아닙니다."
+          ]
+        },
+        {
+          "id": "18e6f8f3-2cd3-41ad-b78a-2a08920ea546",
+          "entityId": "cc08d1e5-91dd-47ed-9e44-e28ad47bc573",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "80c12fcd98739739a20fefa34177b5b065a18e8cb0434ac96b0bc17714d0048c",
+          "createdAt": "2026-10-09T22:18:44.914Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+          "economicEventId": "0adede05-b94b-864b-8756-dacd287d9203",
+          "sourceLineKey": "legacy:4fc769342d43d0cc4d7f216db62b7cd71d0315b36662161d02bb8491fac3ea29",
+          "categoryId": "compute",
+          "legacyComponent": "compute",
+          "tags": [
+            "legacy_plan",
+            "gpu",
+            "shared",
+            "legacy-service-bindings/1",
+            "legacy-service-share/1",
+            "legacy-service-binding/34d523d3-df36-423e-8956-97182cf80340/83a6eaa0764db2310c0d64d13118ce5efe51e49e6f3630825d0fc016d3a28335"
+          ],
+          "origin": "engine_projection",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "33638.4",
+              "currency": "USD"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "plan_owner",
+          "taxRecoverable": null,
+          "sourceProjection": {
+            "projectionId": "80a14e12-c3f1-4270-8136-7daa38c0d8c2",
+            "rowKey": "4fc769342d43d0cc4d7f216db62b7cd71d0315b36662161d02bb8491fac3ea29"
+          },
+          "evidence": [],
+          "assumptions": [
+            "명시적 업무 등록에 연결한 합성 계획 비용이며 실측 청구가 아닙니다.",
+            "금액은 원래 산식의 기간 비용이며 구매 현금 총액으로 환산하지 않았습니다.",
+            "원래 합성 계획의 명시적 연간 비용 연결 가정",
+            "고정 업무 매핑의 동일 서비스 비중을 적용했으며 실제 청구·절감액이 아닙니다."
+          ]
+        }
+      ]
+    },
+    "boundary": {
+      "id": "200bb51a-c7a1-4b2e-afa2-41882fd302f7",
+      "entityId": "40d1db3d-bc76-437f-9d63-31af2a7260cc",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "8f7b3efa2b39c13e07b88ff6ed8eba03665a51ee392b3e1925a0cd671287ec00",
+      "createdAt": "2026-10-09T22:18:12.296Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "target": {
+        "type": "service",
+        "serviceId": "7f30ba7a-731a-437d-a582-6bc57f90869f",
+        "serviceRevisionId": "7ad3bb33-b236-4380-9569-63326e3e7947"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "Asia/Seoul"
+      },
+      "reportingCurrency": "USD",
+      "recognitionBasis": "period_cost",
+      "taxonomyVersion": "tca-taxonomy/1",
+      "taxPolicy": "exclude",
+      "fxPolicyRevisionId": null,
+      "allocationPolicyRevisionId": null,
+      "categoryScope": [
+        {
+          "categoryId": "model_api",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "ai_seats",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "compute",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "facility_energy",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "data_search",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "platform",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "personnel",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "security_controls",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "model_development",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "change_management",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "maintenance_support",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        }
+      ],
+      "expectedInputs": []
+    }
+  },
+  "before": {
+    "counts": {
+      "proofs": 0,
+      "ledgers": 2,
+      "tca": 1,
+      "audit": 36
+    },
+    "original": [
+      {
+        "input": "{\"periods\": [{\"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"periodId\": \"Y3\", \"employees\": \"90000\"}], \"releaseId\": \"2026-06-workbook\", \"selection\": {\"agentic\": \"open-api-flagship\", \"research\": \"neocloud-a100\", \"productivity\": \"open-api-basic\", \"data-analysis\": \"open-api-balanced\"}, \"workloads\": [{\"workloadId\": \"agentic\", \"requiredTier\": \"flagship\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.02\", \"Y2\": \"0.03\", \"Y3\": \"0.03\"}}, {\"workloadId\": \"data-analysis\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.5\", \"Y2\": \"0.5\", \"Y3\": \"0.5\"}}, {\"workloadId\": \"productivity\", \"requiredTier\": \"basic\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.8\", \"Y2\": \"0.8\", \"Y3\": \"0.8\"}}, {\"workloadId\": \"research\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.3\", \"Y2\": \"0.3\", \"Y3\": \"0.3\"}}], \"schemaVersion\": 3, \"workloadSetId\": \"enterprise\", \"pricingCondition\": \"reserved_1_year\", \"baselineSelection\": {\"agentic\": \"closed-api-flagship\", \"research\": \"closed-api-balanced\", \"productivity\": \"closed-api-basic\", \"data-analysis\": \"closed-api-balanced\"}}",
+        "input_hash": "aaa337b4f8d8d0d1dbb08fcf17a76ef2d1485d2727e2874cfb901eafdf5ef444"
+      }
+    ]
+  },
+  "adopted": {
+    "counts": {
+      "proofs": 1,
+      "ledgers": 3,
+      "tca": 1,
+      "audit": 37
+    },
+    "original": [
+      {
+        "input": "{\"periods\": [{\"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"periodId\": \"Y3\", \"employees\": \"90000\"}], \"releaseId\": \"2026-06-workbook\", \"selection\": {\"agentic\": \"open-api-flagship\", \"research\": \"neocloud-a100\", \"productivity\": \"open-api-basic\", \"data-analysis\": \"open-api-balanced\"}, \"workloads\": [{\"workloadId\": \"agentic\", \"requiredTier\": \"flagship\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.02\", \"Y2\": \"0.03\", \"Y3\": \"0.03\"}}, {\"workloadId\": \"data-analysis\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.5\", \"Y2\": \"0.5\", \"Y3\": \"0.5\"}}, {\"workloadId\": \"productivity\", \"requiredTier\": \"basic\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.8\", \"Y2\": \"0.8\", \"Y3\": \"0.8\"}}, {\"workloadId\": \"research\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.3\", \"Y2\": \"0.3\", \"Y3\": \"0.3\"}}], \"schemaVersion\": 3, \"workloadSetId\": \"enterprise\", \"pricingCondition\": \"reserved_1_year\", \"baselineSelection\": {\"agentic\": \"closed-api-flagship\", \"research\": \"closed-api-balanced\", \"productivity\": \"closed-api-basic\", \"data-analysis\": \"closed-api-balanced\"}}",
+        "input_hash": "aaa337b4f8d8d0d1dbb08fcf17a76ef2d1485d2727e2874cfb901eafdf5ef444"
+      }
+    ]
+  },
+  "after": {
+    "counts": {
+      "proofs": 1,
+      "ledgers": 3,
+      "tca": 2,
+      "audit": 38
+    },
+    "original": [
+      {
+        "input": "{\"periods\": [{\"periodId\": \"Y1\", \"employees\": \"6000\"}, {\"periodId\": \"Y2\", \"employees\": \"30000\"}, {\"periodId\": \"Y3\", \"employees\": \"90000\"}], \"releaseId\": \"2026-06-workbook\", \"selection\": {\"agentic\": \"open-api-flagship\", \"research\": \"neocloud-a100\", \"productivity\": \"open-api-basic\", \"data-analysis\": \"open-api-balanced\"}, \"workloads\": [{\"workloadId\": \"agentic\", \"requiredTier\": \"flagship\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.02\", \"Y2\": \"0.03\", \"Y3\": \"0.03\"}}, {\"workloadId\": \"data-analysis\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.5\", \"Y2\": \"0.5\", \"Y3\": \"0.5\"}}, {\"workloadId\": \"productivity\", \"requiredTier\": \"basic\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.8\", \"Y2\": \"0.8\", \"Y3\": \"0.8\"}}, {\"workloadId\": \"research\", \"requiredTier\": \"balanced\", \"dataRequirement\": \"any\", \"participationRates\": {\"Y1\": \"0.3\", \"Y2\": \"0.3\", \"Y3\": \"0.3\"}}], \"schemaVersion\": 3, \"workloadSetId\": \"enterprise\", \"pricingCondition\": \"reserved_1_year\", \"baselineSelection\": {\"agentic\": \"closed-api-flagship\", \"research\": \"closed-api-balanced\", \"productivity\": \"closed-api-basic\", \"data-analysis\": \"closed-api-balanced\"}}",
+        "input_hash": "aaa337b4f8d8d0d1dbb08fcf17a76ef2d1485d2727e2874cfb901eafdf5ef444"
+      }
+    ]
+  },
+  "mappingPinUiDisplay": "UNRUN; original immutable engine source proof drawer verified"
+}

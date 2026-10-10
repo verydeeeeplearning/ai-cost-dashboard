@@ -1,0 +1,34 @@
+{
+  "source": "docs/operations/enterprise-ai-economics/resume-20261010/native/quality-01a267dd-0ae3-4547-88b9-9e8d25a34e13/tests.json",
+  "sourceSha256": "d4cc2c0c483f1af204c1b8538e84ab527c215725c6a2d8eb00d2ce87c305c0bb",
+  "commandExitCode": 1,
+  "testReportSuccess": false,
+  "counts": {
+    "numTotalTestSuites": 2002,
+    "numPassedTestSuites": 1998,
+    "numFailedTestSuites": 4,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 8293,
+    "numPassedTests": 8243,
+    "numFailedTests": 2,
+    "numPendingTests": 48,
+    "numTodoTests": 0
+  },
+  "fileCount": 835,
+  "failures": [
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/billing-counterfactual.test.ts",
+      "name": "청구 반사실 production HTTP·동일 엔진·불변 저장 정식0048의 실행·mapping v2·TC를 암호화 백업의 strict reader로 복원한다",
+      "messages": [
+        "AssertionError: expected [ { schema: 'public', …(3) }, …(168) ] to have a length of 162 but got 169\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:2148:20)\n    at Proxy.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:1945:14)\n    at Proxy.methodWrapper (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/chai@6.2.2/node_modules/chai/index.js:1700:25)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/billing-counterfactual.test.ts:482:66\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    },
+    {
+      "file": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/db/enterprise/evidence-provider-full-oracle.test.ts",
+      "name": "P01~P06 현재05범위의 전체 oracle 독립 조사 P02 GAP 실제 DB의 적용target 계약에는 공급상품이 없어 독립 평가/기술 적용을 연결할 수 없다",
+      "messages": [
+        "AssertionError: expected 'CHECK ((((target_type = \\'catalog_ref…' not to contain 'provider_offering'\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/db/enterprise/evidence-provider-full-oracle.test.ts:88:42\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    }
+  ]
+}

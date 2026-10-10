@@ -557,3 +557,11 @@ P02/P03/P06 전체는 TC/안건/승인 실제 consumer 및 canonical 화면/권�
 공급 UUID/hash/priceBasis와 서버 수량×단가를 새 원장·TC에 연결하고 상품조건의 새 부분합 원가 개정을 저장했다. 기존 판매가격·수요·과거 개정과 kernel/Input7/Result3/archive를 보존했다. 명시 공개 고정 FX의 원 USD 보존/보고 KRW 계산, 현재 read/process/internal_report/head와 동일키 replay, 지원료 transitive source 접근·보고 권리, SQL typed-column 자기일치 위조23514, 같은tx 감사 rollback, 암호화 strict backup을 실제 로컬 PGlite/합성 demo로 검증했다.
 
 국소 native14PASS와 기존3파일24회귀PASS이며 타입/변경lint/arch/db169/static/format 결과와 원래 RED/GREEN은 provider-input-consumers 보고/증거에 연결한다. P02/P03/P06의 전체 browser/양의 승인 금액/전체180 판정은 후속으로 유지하며 테스트 수를 기능 완료율로 사용하지 않는다. 상품조건은 동일 기간·통화만 채택하고 FX를 임의 적용하지 않는다. UI 소비 연결과 bridge setup POST422 정확한 payload 검증이 남았다. 사용자3192/3193 고정 session/자료와 output/을 보존했으며 runtime/DB를 바꾸지 않았다. 고객/Clerk/운영/외부발송/유료/main push·merge·deploy를 실행하지 않았다.
+
+### 2026-10-10 구현 재개와 실제 브라우저 연결
+
+사용자가 구현 재개와 시험 저장 상한 8GiB를 승인했습니다. 통합 작업 폴더에서 남겨 둔 동일 범위 seed를 재검증하고 공급 가격 UI·원장/TC·상품 조건·승인 한도 확인을 연결했습니다. 목록/생성 응답 계약, 조직 범위 DTO, 수량 변경의 고정 참조 제거, 조회 실패의 파생값 제거, 상품 일반 정정의 참조 보존을 RED→GREEN으로 수정했습니다. 이전 UI 후보에서 누락된 지급 사건 표시와 TC 재방문 복원도 소유 회귀 시험과 함께 반영했습니다.
+
+실제 Next/정식 SQL/합성 자료의 업무 연결·공급 소비·양의 승인 한도·S07·TC/CSV 5개 여정을 서로 다른 실행에서 확인했습니다. 마지막 S07·TC/CSV·업무 연결 3개 묶음은 모두 PASS입니다. 기존 3192/3193 서버와 원본 cache·DB·보고서를 보존하고 새 3194 실행만 정상 종료했습니다. 결과·명령·소스 해시·실패 이력은 [재개 검증 기록](resume-20261010/README.md)에 연결합니다.
+
+전체 재시험은 8,245 PASS/실패 0/보류 48이며, 애플리케이션 87.32%·인프라 79.37% 분기 커버리지 때문에 명령은 exit 1입니다. 정상 승인 한도 시험은 별도 완전 비용 합성 안건이므로 공급 입력→실제 승인 연결인 P06의 증거를 대체하지 않습니다. P06 typed 연결, 전체 11화면/J01~J10·로컬 PostgreSQL·성능과 원래 55/180의 최종 대사는 남겨 두며 전체 완료로 올리지 않습니다. push·운영 배포·고객 연결은 수행하지 않았습니다.

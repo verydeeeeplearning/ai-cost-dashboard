@@ -1,0 +1,1167 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/unit/presentation/enterprise/server-provider-input-panel.test.tsx > 공급 생성 API의 실제 identity 응답 뒤 상세를 다시 읽고 미평가 상태를 표시합니다
+An error occurred in the <ServerProviderInputPanel> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+ ❯ |dom| test/unit/presentation/enterprise/server-provider-input-panel.test.tsx (4 tests | 4 failed) 2400ms
+   × 공급 생성 API의 실제 identity 응답 뒤 상세를 다시 읽고 미평가 상태를 표시합니다 1249ms
+   × 복원한 고정 입력의 수량을 바꾸면 오래된 입력 기억을 지우고 재조회로 되살리지 않습니다 40ms
+   × 현재 읽기 실패는 고정 금액과 상품 이름을 제거하고 부모의 파생 원가도 비웁니다 1056ms
+   × 조직이 바뀌면 이전 조직의 고정 금액을 즉시 제거합니다 54ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-provider-input-panel.test.tsx > 공급 생성 API의 실제 identity 응답 뒤 상세를 다시 읽고 미평가 상태를 표시합니다
+AssertionError: expected "read" to be called with arguments: [ { …(2) }, …(3) ]
+
+Number of calls: 0
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div />[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ test/unit/presentation/enterprise/server-provider-input-panel.test.tsx:36:42
+     34|   await waitFor(() => expect(save).toBeEnabled())
+     35|   fireEvent.click(save)
+     36|   await waitFor(() => expect(f.api.read).toHaveBeenCalledWith(f.h.scop…
+       |                                          ^
+     37|   expect(await screen.findByTestId('provider-channel-status')).toHaveT…
+     38| })
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-provider-input-panel.test.tsx > 복원한 고정 입력의 수량을 바꾸면 오래된 입력 기억을 지우고 재조회로 되살리지 않습니다
+AssertionError: expected 'b0590338-060d-8455-8223-a9382748dac8' to be null
+
+- Expected:
+null
+
++ Received:
+"b0590338-060d-8455-8223-a9382748dac8"
+
+ ❯ test/unit/presentation/enterprise/server-provider-input-panel.test.tsx:46:77
+     44|   fireEvent.change(screen.getByLabelText('공급 선언 사용량'), { target: { val…
+     45|   expect(screen.queryByTestId('provider-input-subtotal')).not.toBeInTh…
+     46|   expect(sessionStorage.getItem(`enterprise-server-ref:${f.prefix}-inp…
+       |                                                                             ^
+     47|   fireEvent.click(screen.getByRole('button', { name: '현재 권한으로 공급 입력 다시…
+     48|   await waitFor(() => expect(screen.getByRole('button', { name: '공급 입력…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-provider-input-panel.test.tsx > 현재 읽기 실패는 고정 금액과 상품 이름을 제거하고 부모의 파생 원가도 비웁니다
+TestingLibraryElementError: Found multiple elements with the role "alert"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<p[39m
+  [33mrole[39m=[32m"alert"[39m
+[36m>[39m
+  [0m현재 읽기 권한 없음[0m
+[36m</p>[39m
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33maria-busy[39m=[32m"false"[39m
+  [33mdata-enterprise-state[39m=[32m"K09"[39m
+  [33mrole[39m=[32m"alert"[39m
+[36m>[39m
+  [36m<section[39m
+    [33maria-label[39m=[32m"자료 처리를 완료하지 못했습니다"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m>[39m
+    [36m<h2>[39m
+      [0m자료 처리를 완료하지 못했습니다[0m
+    [36m</h2>[39m
+    [36m<p>[39m
+      [0m요청 처리에 실패했습니다. 입력을 보존했습니다. 현재 조회와 같은 요청 재시도를 구분해 사용해 주세요.[0m
+    [36m</p>[39m
+  [36m</section>[39m
+[36m</div>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"공급 상품·고정 가격 입력"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m공급 상품·고정 가격 입력[0m
+      [36m</h2>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_notice_ab6d17"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"1.5"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 11v6m0-10v1"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<div>[39m
+          [36m<strong>[39m
+            [0m가격 부분합과 비용 확인 범위[0m
+          [36m</strong>[39m
+          [36m<p>[39m
+            [0m단가와 선언량으로 가격 부분합을 고정합니다. 공개 평가·기술 측정은 각각의 근거 상태로 표시하며, 미평가 점수·순위는 생성하지 않습니다. 빠진 지원·운영·기타 비용은 미산정으로 남습니다.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [0m현재 읽기 권한 없음[0m
+      [36m</p>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0m공급 상품 선택[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m""[39m
+          [36m>[39m
+            [0m고정 공급 상품 선택[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"c4daa7a8-ddaf-8f49-83de-f927a5a4dea6"[39m
+          [36m>[39m
+            [0mSynthetic supplier fixture[0m
+            [0m · [0m
+            [0mfixture-gpu[0m
+            [0m · [0m
+            [0mfixture-region[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m현재 권한으로 공급 입력 다시 조회[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m공급 선택 기억 지우기[0m
+      [36m</button>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0m공급 선언 사용량[0m
+        [36m<input[39m
+          [33minputmode[39m=[32m"decimal"[39m
+          [33mvalue[39m=[32m"46720"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0m공급 고정 입력 용도[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"calculation_input"[39m
+          [36m>[39m
+            [0m비용 계산 입력[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"approval_input"[39m
+          [36m>[39m
+            [0m승인 검토 입력[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtitle[39m=[32m"현재 조회한 같은 상품·가격 개정과0이상 선언량이 필요합니다."[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m공급 입력 고정 확인[0m
+      [36m</button>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"_r_3_"[39m
+        [33mclass[39m=[32m"_dialog_ab6d17"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"_r_3_"[39m
+        [36m>[39m
+          [0m상품 원가 정정 저장 확인[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m고정 상품·가격·근거의 현재 권리를 서버에서 다시 확인합니다. 가격 부분합과 미확인 비용을 구분하며 과거 고정 결과는 유지합니다.[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공급 저장 취소[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공급 저장 확정[0m
+        [36m</button>[39m
+      [36m</dialog>[39m
+      [36m<details>[39m
+        [36m<summary>[39m
+          [0m공급 상품·가격·평가 정정[0m
+        [36m</summary>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급사 key[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"fixture-provider"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급사 이름[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"Synthetic supplier fixture"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 지역[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"fixture-region"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 SKU[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"fixture-gpu"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0mGPU 모델[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"fixture-model"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 지원 범위[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"unknown"[39m
+            [36m>[39m
+              [0m미확인[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"included"[39m
+            [36m>[39m
+              [0m포함[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"excluded"[39m
+            [36m>[39m
+              [0m별도[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 지원 설명[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m새 합성 공급 상품 저장[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공급 상품 새 개정 저장[0m
+        [36m</button>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 확인 수준[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"hypothesis"[39m
+            [36m>[39m
+              [0m가정[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"reviewed_quote"[39m
+            [36m>[39m
+              [0m검토 견적[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"public_reference"[39m
+            [36m>[39m
+              [0m고정 공개 가격[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 catalog ID[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 새 단가[0m
+          [36m<input[39m
+            [33minputmode[39m=[32m"decimal"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 원 통화[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"USD"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 단위[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"gpu_hour"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 [0m
+          [0m시작 ISO[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"2026-10-01T00:00:00.000Z"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 [0m
+          [0m종료 ISO[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"2026-11-01T00:00:00.000Z"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 [0m
+          [0m시간대[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"UTC"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 근거 범위[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"organization"[39m
+            [36m>[39m
+              [0m현재 조직 자료[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"public"[39m
+            [36m>[39m
+              [0m고정 공개 자료[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 근거 고정 개정 ID[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 적용성 고정 개정 ID[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<p>[39m
+          [0m이미 저장된 고정 원문·권리·해당 상품 적용성 참조가 필요합니다. 공개 가격을 가상 값으로 채우지 않습니다.[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공급 가격 새 고정 개정 저장[0m
+        [36m</button>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 판단 채널[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"public_assessment"[39m
+            [36m>[39m
+              [0m공개 평가[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"technical_measurement"[39m
+            [36m>[39m
+              [0m기술 측정[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 판단 상태[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"unknown"[39m
+            [36m>[39m
+              [0munknown[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"exact"[39m
+            [36m>[39m
+              [0mexact[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"compatible"[39m
+            [36m>[39m
+              [0mcompatible[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"approximate"[39m
+            [36m>[39m
+              [0mapproximate[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"not_applicable"[39m
+            [36m>[39m
+              [0mnot_applicable[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 판단 이유[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"자료 미평가"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 판단 차이 · 줄별[0m
+          [36m<textarea />[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 공개 점수[0m
+          [36m<input[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 공개 등급[0m
+          [36m<input[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공급 독립 판단 개정 저장[0m
+        [36m</button>[39m
+      [36m</details>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"서버 상태 복구"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33mdata-enterprise-state[39m=[32m"K09"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"자료 처리를 완료하지 못했습니다"[39m
+            [33mclass[39m=[32m"_panel_ab6d17 "[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0m자료 처리를 완료하지 못했습니다[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0m요청 처리에 실패했습니다. 입력을 보존했습니다. 현재 조회와 같은 요청 재시도를 구분해 사용해 주세요.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m현재 권한으로 기록 다시 확인[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m같은 요청 재시도 · 입력 유지[0m
+        [36m</button>[39m
+        [36m<dialog[39m
+          [33maria-labelledby[39m=[32m"_r_4_"[39m
+          [33mclass[39m=[32m"_dialog_ab6d17"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mid[39m=[32m"_r_4_"[39m
+          [36m>[39m
+            [0m현재 권한 담당 역할 확인[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m조직 소유자·관리자에게 현재 조직 멤버십과 해당 자료의 read/process 권리를 확인합니다. 이 버튼은 권리를 변경하거나 외부 메시지를 발송하지 않습니다.[0m
+          [36m</p>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m권한 안내 닫기[0m
+          [36m</button>[39m
+        [36m</dialog>[39m
+      [36m</section>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"공급 상품·고정 가격 입력"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m공급 상품·고정 가격 입력[0m
+      [36m</h2>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_notice_ab6d17"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"1.5"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 11v6m0-10v1"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<div>[39m
+          [36m<strong>[39m
+            [0m가격 부분합과 비용 확인 범위[0m
+          [36m</strong>[39m
+          [36m<p>[39m
+            [0m단가와 선언량으로 가격 부분합을 고정합니다. 공개 평가·기술 측정은 각각의 근거 상태로 표시하며, 미평가 점수·순위는 생성하지 않습니다. 빠진 지원·운영·기타 비용은 미산정으로 남습니다.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [0m현재 읽기 권한 없음[0m
+      [36m</p>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0m공급 상품 선택[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m""[39m
+          [36m>[39m
+            [0m고정 공급 상품 선택[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"c4daa7a8-ddaf-8f49-83de-f927a5a4dea6"[39m
+          [36m>[39m
+            [0mSynthetic supplier fixture[0m
+            [0m · [0m
+            [0mfixture-gpu[0m
+            [0m · [0m
+            [0mfixture-region[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m현재 권한으로 공급 입력 다시 조회[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m공급 선택 기억 지우기[0m
+      [36m</button>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0m공급 선언 사용량[0m
+        [36m<input[39m
+          [33minputmode[39m=[32m"decimal"[39m
+          [33mvalue[39m=[32m"46720"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0m공급 고정 입력 용도[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"calculation_input"[39m
+          [36m>[39m
+            [0m비용 계산 입력[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"approval_input"[39m
+          [36m>[39m
+            [0m승인 검토 입력[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtitle[39m=[32m"현재 조회한 같은 상품·가격 개정과0이상 선언량이 필요합니다."[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m공급 입력 고정 확인[0m
+      [36m</button>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"_r_3_"[39m
+        [33mclass[39m=[32m"_dialog_ab6d17"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"_r_3_"[39m
+        [36m>[39m
+          [0m상품 원가 정정 저장 확인[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m고정 상품·가격·근거의 현재 권리를 서버에서 다시 확인합니다. 가격 부분합과 미확인 비용을 구분하며 과거 고정 결과는 유지합니다.[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공급 저장 취소[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공급 저장 확정[0m
+        [36m</button>[39m
+      [36m</dialog>[39m
+      [36m<details>[39m
+        [36m<summary>[39m
+          [0m공급 상품·가격·평가 정정[0m
+        [36m</summary>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급사 key[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"fixture-provider"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급사 이름[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"Synthetic supplier fixture"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 지역[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"fixture-region"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 SKU[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"fixture-gpu"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0mGPU 모델[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"fixture-model"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 지원 범위[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"unknown"[39m
+            [36m>[39m
+              [0m미확인[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"included"[39m
+            [36m>[39m
+              [0m포함[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"excluded"[39m
+            [36m>[39m
+              [0m별도[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 지원 설명[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m새 합성 공급 상품 저장[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공급 상품 새 개정 저장[0m
+        [36m</button>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 확인 수준[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"hypothesis"[39m
+            [36m>[39m
+              [0m가정[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"reviewed_quote"[39m
+            [36m>[39m
+              [0m검토 견적[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"public_reference"[39m
+            [36m>[39m
+              [0m고정 공개 가격[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 catalog ID[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 새 단가[0m
+          [36m<input[39m
+            [33minputmode[39m=[32m"decimal"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 원 통화[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"USD"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 단위[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"gpu_hour"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 [0m
+          [0m시작 ISO[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"2026-10-01T00:00:00.000Z"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 [0m
+          [0m종료 ISO[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"2026-11-01T00:00:00.000Z"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 가격 [0m
+          [0m시간대[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"UTC"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 근거 범위[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"organization"[39m
+            [36m>[39m
+              [0m현재 조직 자료[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"public"[39m
+            [36m>[39m
+              [0m고정 공개 자료[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 근거 고정 개정 ID[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 적용성 고정 개정 ID[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<p>[39m
+          [0m이미 저장된 고정 원문·권리·해당 상품 적용성 참조가 필요합니다. 공개 가격을 가상 값으로 채우지 않습니다.[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공급 가격 새 고정 개정 저장[0m
+        [36m</button>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 판단 채널[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"public_assessment"[39m
+            [36m>[39m
+              [0m공개 평가[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"technical_measurement"[39m
+            [36m>[39m
+              [0m기술 측정[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 판단 상태[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"unknown"[39m
+            [36m>[39m
+              [0munknown[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"exact"[39m
+            [36m>[39m
+              [0mexact[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"compatible"[39m
+            [36m>[39m
+              [0mcompatible[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"approximate"[39m
+            [36m>[39m
+              [0mapproximate[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"not_applicable"[39m
+            [36m>[39m
+              [0mnot_applicable[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 판단 이유[0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"자료 미평가"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 판단 차이 · 줄별[0m
+          [36m<textarea />[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 공개 점수[0m
+          [36m<input[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_form_ab6d17"[39m
+        [36m>[39m
+          [0m공급 공개 등급[0m
+          [36m<input[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공급 독립 판단 개정 저장[0m
+        [36m</button>[39m
+      [36m</details>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"서버 상태 복구"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33mdata-enterprise-state[39m=[32m"K09"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"자료 처리를 완료하지 못했습니다"[39m
+            [33mclass[39m=[32m"_panel_ab6d17 "[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0m자료 처리를 완료하지 못했습니다[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0m요청 처리에 실패했습니다. 입력을 보존했습니다. 현재 조회와 같은 요청 재시도를 구분해 사용해 주세요.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m현재 권한으로 기록 다시 확인[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m같은 요청 재시도 · 입력 유지[0m
+        [36m</button>[39m
+        [36m<dialog[39m
+          [33maria-labelledby[39m=[32m"_r_4_"[39m
+          [33mclass[39m=[32m"_dialog_ab6d17"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mid[39m=[32m"_r_4_"[39m
+          [36m>[39m
+            [0m현재 권한 담당 역할 확인[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m조직 소유자·관리자에게 현재 조직 멤버십과 해당 자료의 read/process 권리를 확인합니다. 이 버튼은 권리를 변경하거나 외부 메시지를 발송하지 않습니다.[0m
+          [36m</p>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m권한 안내 닫기[0m
+          [36m</button>[39m
+        [36m</dialog>[39m
+      [36m</section>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/server-provider-input-panel.test.tsx:59:16
+     57|   vi.mocked(f.api.list).mockRejectedValue(new Error('현재 읽기 권한 없음'))
+     58|   fireEvent.click(screen.getByRole('button', { name: '현재 권한으로 공급 입력 다시…
+     59|   await screen.findByRole('alert')
+       |                ^
+     60|   expect(screen.queryByTestId('provider-input-subtotal')).not.toBeInTh…
+     61|   expect(screen.queryByRole('option', { name: /Synthetic supplier/ }))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-provider-input-panel.test.tsx > 조직이 바뀌면 이전 조직의 고정 금액을 즉시 제거합니다
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <p
+  data-testid="provider-input-subtotal"
+>
+  가격 부분합 
+  321433.6
+   
+  USD
+   · 선언량 
+  46720
+   
+  gpu_hour
+</p> instead
+ ❯ test/unit/presentation/enterprise/server-provider-input-panel.test.tsx:70:63
+     68|   vi.mocked(f.api.list).mockReturnValue(new Promise(() => {}))
+     69|   await act(async () => rendered.rerender(<ServerProviderInputPanel {.…
+     70|   expect(screen.queryByTestId('provider-input-subtotal')).not.toBeInTh…
+       |                                                               ^
+     71| })
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'score')
+ ❯ ServerProviderInputPanel src/app/enterprise/server/server-provider-input-panel.tsx:332:26
+    330|           <p data-testid="provider-channel-status">
+    331|             공개 평가 {view.publicAssessment?.status ?? 'unknown'} · 점수{' …
+    332|             {view.rating.score ?? '미평가'} · 등급 {view.rating.grade ?? '미…
+       |                          ^
+    333|             기술 측정 {view.technicalMeasurement?.status ?? 'unknown'}
+    334|           </p>
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+This error originated in "test/unit/presentation/enterprise/server-provider-input-panel.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "공급 생성 API의 실제 identity 응답 뒤 상세를 다시 읽고 미평가 상태를 표시합니다". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+     Errors  1 error
+   Start at  07:07:52
+   Duration  14.96s (environment 59%, setup 18%, tests 16%, transform 4%, import 3%)
+

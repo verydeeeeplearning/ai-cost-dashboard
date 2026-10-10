@@ -1,0 +1,11 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/enterprise/canonical-bridge-mapping-seed.test.ts(82,44): error TS2345: Argument of type '{ unit: string; value: string; period: EnterprisePeriod; populationId: string; }' is not assignable to parameter of type 'EnterpriseQuantity'.
+  Types of property 'unit' are incompatible.
+    Type 'string' is not assignable to type '"item" | "request" | "token" | "gpu_hour" | "person_minute" | "person_hour"'.
+test/integration/http/enterprise/canonical-bridge-mapping-seed.test.ts(100,33): error TS2339: Property 'list' does not exist on type 'WorkloadMappings'.
+test/support/enterprise-canonical-bridge-seed.ts(118,30): error TS2345: Argument of type '{ id: `${string}-${string}-${string}-${string}-${string}`; currentRevisionId: null; generation: number; createdAt: string; updatedAt: string; createdBy: string; organizationId: string; dataMode: EnterpriseDataMode; }' is not assignable to parameter of type 'BusinessService'.
+  Property 'archivedAt' is missing in type '{ id: `${string}-${string}-${string}-${string}-${string}`; currentRevisionId: null; generation: number; createdAt: string; updatedAt: string; createdBy: string; organizationId: string; dataMode: EnterpriseDataMode; }' but required in type 'BusinessService'.
+ ELIFECYCLE  Command failed with exit code 2.

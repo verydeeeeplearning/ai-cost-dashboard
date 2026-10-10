@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/server-provider-input-panel.test.tsx (5 tests | 1 failed) 524ms
+   × TC 문맥을 받아도 공급 근거에는 조직과 자료 모드만 보냅니다 86ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-provider-input-panel.test.tsx > TC 문맥을 받아도 공급 근거에는 조직과 자료 모드만 보냅니다
+AssertionError: expected { scope: 'organization', …(4) } to deeply equal { scope: 'organization', …(2) }
+
+- Expected
++ Received
+
+  {
++   "boundaryRevisionId": "00000000-0000-4000-8000-000000000777",
+    "dataMode": "demo",
+    "organizationId": "00000000-0000-4000-8000-000000000001",
++   "policyVersion": "tca-recognition/1",
+    "scope": "organization",
+  }
+
+ ❯ test/unit/presentation/enterprise/server-provider-input-panel.test.tsx:118:53
+    116|   fireEvent.click(screen.getByRole('button', { name: '공급 가격 새 고정 개정 저장…
+    117|   await waitFor(() => expect(record).toHaveBeenCalledOnce())
+    118|   expect(record.mock.calls[0]![3].evidence.context).toEqual({ scope: '…
+       |                                                     ^
+    119| })
+    120|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  07:27:42
+   Duration  2.61s (environment 45%, tests 21%, setup 14%, transform 13%, import 6%)
+

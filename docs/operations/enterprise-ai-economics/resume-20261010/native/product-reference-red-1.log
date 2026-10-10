@@ -1,0 +1,64 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/server-product-provider-reference.test.tsx (2 tests | 2 failed) 253ms
+   × 판매가격을 정정해도 공급 원가의 고정 참조와 부분합 상태를 전송합니다 190ms
+   × 현재 상품 조회가 실패하면 파생 원가와 마지막 유효 값 기억을 함께 제거합니다 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-product-provider-reference.test.tsx > 판매가격을 정정해도 공급 원가의 고정 참조와 부분합 상태를 전송합니다
+AssertionError: expected { recordKind: 'commercial_plan', …(5) } to match object { recordKind: 'commercial_plan', …(1) }
+(21 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -3,13 +3,8 @@
+      "cost": {
+        "amount": "68.8",
+        "complete": false,
+      },
+      "price": "1100",
+-     "providerInput": {
+-       "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+-       "inputId": "00000000-0000-4000-8000-000000000005",
+-       "priceBasis": "hypothesis",
+-     },
+    },
+    "recordKind": "commercial_plan",
+  }
+
+ ❯ test/unit/presentation/enterprise/server-product-provider-reference.test.tsx:42:41
+     40|   fireEvent.click(screen.getByRole('button', { name: '상품 조건 개정 저장' }))
+     41|   await waitFor(() => expect(save).toHaveBeenCalledOnce())
+     42|   expect(save.mock.calls[0]![1].fields).toMatchObject({ recordKind: 'c…
+       |                                         ^
+     43| })
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-product-provider-reference.test.tsx > 현재 상품 조회가 실패하면 파생 원가와 마지막 유효 값 기억을 함께 제거합니다
+Error: expect(element).toHaveValue()
+
+Expected the element to have value:
+
+Received:
+  68.8
+ ❯ test/unit/presentation/enterprise/server-product-provider-reference.test.tsx:52:16
+     50|   fireEvent.click(screen.getByRole('button', { name: '현재 권한으로 상품 다시 조회…
+     51|   await screen.findByText('현재 상품 읽기 권한 없음')
+     52|   expect(cost).toHaveValue('')
+       |                ^
+     53|   fireEvent.blur(cost)
+     54|   expect(cost).toHaveValue('')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  09:08:14
+   Duration  2.71s (environment 43%, setup 20%, transform 19%, tests 10%, import 8%)
+

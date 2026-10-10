@@ -1,0 +1,443 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/tca-lineage-canonical-restore.test.tsx (5 tests | 4 failed) 4191ms
+   ❯ canonical host current-read handoff and revisit (5)
+     × restores the previously inspected handed-off ID through fresh current read without invalidating a new parent preview 1051ms
+     × propagates restricted current read to remove the host projection and available cost details 1018ms
+     × an explicit request still clears the host projection while pending after a restored handoff 1016ms
+     × restore failure clears the handed-off projection and never reuses cached amounts 1015ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/tca-lineage-canonical-restore.test.tsx > canonical host current-read handoff and revisit > restores the previously inspected handed-off ID through fresh current read without invalidating a new parent preview
+TestingLibraryElementError: Unable to find role="table" and name "현재 권한의 고정 TC 금액"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<p>[39m
+      [0mNEW_PREVIEW_PENDING_FREEZE[0m
+    [36m</p>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"저장 TC 고정 근거 추적"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m저장 TC 고정 근거 추적[0m
+      [36m</h2>[39m
+      [36m<label>[39m
+        [0m근거 조회 TC 실행 ID[0m
+        [0m [0m
+        [36m<input[39m
+          [33mvalue[39m=[32m"00000000-0000-4000-8000-000000000811"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m현재 권한으로 고정 TC 근거 조회[0m
+      [36m</button>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"_r_0_"[39m
+        [33mclass[39m=[32m"_dialog_ab6d17"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"_r_0_"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h2>[39m
+        [36m<h3[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h3>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m고정 근거 닫기[0m
+        [36m</button>[39m
+      [36m</dialog>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<p>[39m
+      [0mNEW_PREVIEW_PENDING_FREEZE[0m
+    [36m</p>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"저장 TC 고정 근거 추적"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m저장 TC 고정 근거 추적[0m
+      [36m</h2>[39m
+      [36m<label>[39m
+        [0m근거 조회 TC 실행 ID[0m
+        [0m [0m
+        [36m<input[39m
+          [33mvalue[39m=[32m"00000000-0000-4000-8000-000000000811"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m현재 권한으로 고정 TC 근거 조회[0m
+      [36m</button>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"_r_0_"[39m
+        [33mclass[39m=[32m"_dialog_ab6d17"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"_r_0_"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h2>[39m
+        [36m<h3[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h3>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m고정 근거 닫기[0m
+        [36m</button>[39m
+      [36m</dialog>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/tca-lineage-canonical-restore.test.tsx:43:18
+     41|     }
+     42|     render(<Host />)
+     43|     await screen.findByRole('table', { name: '현재 권한의 고정 TC 금액' })
+       |                  ^
+     44|     expect(screen.getByText('NEW_PREVIEW_PENDING_FREEZE')).toBeInTheDo…
+     45|     expect(read).toHaveBeenCalledWith(props.scope, lineageView.runId, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/tca-lineage-canonical-restore.test.tsx > canonical host current-read handoff and revisit > propagates restricted current read to remove the host projection and available cost details
+AssertionError: expected last "vi.fn()" call to have been called with [ { …(11) } ]
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"저장 TC 고정 근거 추적"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m저장 TC 고정 근거 추적[0m
+        [36m</h2>[39m
+        [36m<label>[39m
+          [0m근거 조회 TC 실행 ID[0m
+          [0m [0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"00000000-0000-4000-8000-000000000811"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m현재 권한으로 고정 TC 근거 조회[0m
+        [36m</button>[39m
+        [36m<dialog[39m
+          [33maria-labelledby[39m=[32m"_r_2_"[39m
+          [33mclass[39m=[32m"_dialog_ab6d17"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mid[39m=[32m"_r_2_"[39m
+          [36m>[39m
+            [0m총비용 고정 근거[0m
+          [36m</h2>[39m
+          [36m<h3[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [0m총비용 고정 근거[0m
+          [36m</h3>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m고정 근거 닫기[0m
+          [36m</button>[39m
+        [36m</dialog>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+- Expected:
+[
+  {
+    "access": "restricted",
+    "createdAt": "2026-10-01T00:00:00Z",
+    "dataMode": "demo",
+    "document": null,
+    "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "projectionPolicyVersion": "enterprise-tca-1",
+    "restrictionCodes": [
+      "EVIDENCE_ACCESS_REVOKED",
+    ],
+    "runId": "00000000-0000-4000-8000-000000000811",
+    "schemaVersion": 3,
+    "sourceWarnings": [],
+  },
+]
+
++ Received:
+undefined
+
+ ❯ test/unit/presentation/enterprise/tca-lineage-canonical-restore.test.tsx:67:44
+     65|     const projection = vi.fn()
+     66|     render(<ServerTcaLineagePanel {...props} download={vi.fn()} onProj…
+     67|     await waitFor(() => expect(projection).toHaveBeenLastCalledWith(li…
+       |                                            ^
+     68|     expect(screen.queryByRole('table')).not.toBeInTheDocument()
+     69|     expect(screen.getByRole('button', { name: '고정 TC 전체 CSV 다운로드' })).…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/tca-lineage-canonical-restore.test.tsx > canonical host current-read handoff and revisit > an explicit request still clears the host projection while pending after a restored handoff
+TestingLibraryElementError: Unable to find role="table" and name "현재 권한의 고정 TC 금액"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"저장 TC 고정 근거 추적"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m저장 TC 고정 근거 추적[0m
+      [36m</h2>[39m
+      [36m<label>[39m
+        [0m근거 조회 TC 실행 ID[0m
+        [0m [0m
+        [36m<input[39m
+          [33mvalue[39m=[32m"00000000-0000-4000-8000-000000000811"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m현재 권한으로 고정 TC 근거 조회[0m
+      [36m</button>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"_r_3_"[39m
+        [33mclass[39m=[32m"_dialog_ab6d17"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"_r_3_"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h2>[39m
+        [36m<h3[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h3>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m고정 근거 닫기[0m
+        [36m</button>[39m
+      [36m</dialog>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"저장 TC 고정 근거 추적"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m저장 TC 고정 근거 추적[0m
+      [36m</h2>[39m
+      [36m<label>[39m
+        [0m근거 조회 TC 실행 ID[0m
+        [0m [0m
+        [36m<input[39m
+          [33mvalue[39m=[32m"00000000-0000-4000-8000-000000000811"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m현재 권한으로 고정 TC 근거 조회[0m
+      [36m</button>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"_r_3_"[39m
+        [33mclass[39m=[32m"_dialog_ab6d17"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"_r_3_"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h2>[39m
+        [36m<h3[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h3>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m고정 근거 닫기[0m
+        [36m</button>[39m
+      [36m</dialog>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/tca-lineage-canonical-restore.test.tsx:78:18
+     76|     const projection = vi.fn()
+     77|     render(<ServerTcaLineagePanel {...props} onProjection={projection}…
+     78|     await screen.findByRole('table', { name: '현재 권한의 고정 TC 금액' })
+       |                  ^
+     79|     expect(projection).not.toHaveBeenCalled()
+     80|     let resolve!: (value: TcaLineageSnapshot) => void
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/tca-lineage-canonical-restore.test.tsx > canonical host current-read handoff and revisit > restore failure clears the handed-off projection and never reuses cached amounts
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"저장 TC 고정 근거 추적"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m저장 TC 고정 근거 추적[0m
+      [36m</h2>[39m
+      [36m<label>[39m
+        [0m근거 조회 TC 실행 ID[0m
+        [0m [0m
+        [36m<input[39m
+          [33mvalue[39m=[32m"00000000-0000-4000-8000-000000000811"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m현재 권한으로 고정 TC 근거 조회[0m
+      [36m</button>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"_r_4_"[39m
+        [33mclass[39m=[32m"_dialog_ab6d17"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"_r_4_"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h2>[39m
+        [36m<h3[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h3>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m고정 근거 닫기[0m
+        [36m</button>[39m
+      [36m</dialog>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"저장 TC 고정 근거 추적"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m저장 TC 고정 근거 추적[0m
+      [36m</h2>[39m
+      [36m<label>[39m
+        [0m근거 조회 TC 실행 ID[0m
+        [0m [0m
+        [36m<input[39m
+          [33mvalue[39m=[32m"00000000-0000-4000-8000-000000000811"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m현재 권한으로 고정 TC 근거 조회[0m
+      [36m</button>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"_r_4_"[39m
+        [33mclass[39m=[32m"_dialog_ab6d17"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"_r_4_"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h2>[39m
+        [36m<h3[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0m총비용 고정 근거[0m
+        [36m</h3>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m고정 근거 닫기[0m
+        [36m</button>[39m
+      [36m</dialog>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/tca-lineage-canonical-restore.test.tsx:103:18
+    101|     const projection = vi.fn()
+    102|     render(<ServerTcaLineagePanel {...props} onProjection={projection}…
+    103|     await screen.findByRole('alert')
+       |                  ^
+    104|     expect(projection).toHaveBeenLastCalledWith(null)
+    105|     expect(screen.queryByRole('table')).not.toBeInTheDocument()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  09:17:31
+   Duration  25.82s (environment 62%, tests 17%, setup 12%, import 7%, transform 2%)
+

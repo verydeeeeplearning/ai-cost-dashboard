@@ -1,0 +1,29 @@
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\app\enterprise\server\server-provider-input-panel.tsx
+  503:28  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\app\enterprise\server\server-provider-input-panel.tsx:503:28
+  501 |             공급 가격 원장 미리보기
+  502 |           </ScreenAction>
+> 503 |           {command.busy && previewAbort.current && (
+      |                            ^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  504 |             <ScreenAction
+  505 |               onClick={() => {
+  506 |                 previewAbort.current?.abort()  react-hooks/refs
+  503:28  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\app\enterprise\server\server-provider-input-panel.tsx:503:28
+  501 |             공급 가격 원장 미리보기
+  502 |           </ScreenAction>
+> 503 |           {command.busy && previewAbort.current && (
+      |                            ^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  504 |             <ScreenAction
+  505 |               onClick={() => {
+  506 |                 previewAbort.current?.abort()  react-hooks/refs
+
+✖ 2 problems (2 errors, 0 warnings)
+

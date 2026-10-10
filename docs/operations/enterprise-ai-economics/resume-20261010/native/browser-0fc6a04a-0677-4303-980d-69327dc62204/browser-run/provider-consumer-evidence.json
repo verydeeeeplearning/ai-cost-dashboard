@@ -1,0 +1,1206 @@
+{
+  "scope": "실제 Next API/격리 SQL/Chromium; 합성 가격 가정; 실제 고객·투자 승인 미포함",
+  "offering": {
+    "offering": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "3263616d-25eb-817a-8065-57b5906f3dd0",
+      "currentRevisionId": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+      "generation": 1,
+      "createdAt": "2026-10-09T22:29:34.478Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101"
+    },
+    "revision": {
+      "providerKey": "synthetic-user",
+      "providerName": "합성 공급 가정",
+      "region": "declared-region",
+      "sku": "declared-compute",
+      "gpuModel": "declared-model",
+      "supportScope": "unknown",
+      "supportDetails": null,
+      "provenance": {
+        "sourceKind": "user_assumption",
+        "syntheticDependency": true
+      },
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+      "entityId": "3263616d-25eb-817a-8065-57b5906f3dd0",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-09T22:29:34.478Z",
+      "payloadHash": "3f9c1dacd25e3b6dc0a95307bd4d870d3921f4ccf93c35c78340d7181c3bf234"
+    }
+  },
+  "price": {
+    "priceBasis": "hypothesis",
+    "catalogId": null,
+    "unitPrice": {
+      "amount": "6.88",
+      "currency": "USD",
+      "unit": "gpu_hour"
+    },
+    "period": {
+      "start": "2026-10-01T00:00:00.000Z",
+      "end": "2026-11-01T00:00:00.000Z",
+      "timeZone": "UTC"
+    },
+    "evidence": {
+      "context": {
+        "scope": "organization",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+      "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3"
+    },
+    "offeringId": "3263616d-25eb-817a-8065-57b5906f3dd0",
+    "offeringRevisionId": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+    "binding": {
+      "context": {
+        "scope": "organization",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+      "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3",
+      "role": "price",
+      "source": {
+        "id": "a41ff21e-baac-40ca-adbe-e3d3c6ff2d13",
+        "hash": "37d3bcca7feea9ff25b9627cf972684074d7081efc3882318f579f190d5d1f04"
+      },
+      "capture": {
+        "id": "2b302d63-fa96-459e-9d1d-66eeff57c644",
+        "hash": "fd0eb8e0eaa6c428960d720f6750bc9f6fbd60371d5a99702454f292f223b446",
+        "mode": "stored",
+        "rawBytesHash": "d75ea6465e3369d27d94a6e6082ee89fbc75bb6e0384ffe8b95acda0b94af341"
+      },
+      "captureRights": {
+        "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+        "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+      },
+      "processingRights": {
+        "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+        "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+      },
+      "evidence": {
+        "id": "4061597f-7449-4174-8d77-3b31974f1f1e",
+        "hash": "1fc7bcc84bba771300120e7894d515d68b233573b663befc0b874bb0d5a4212a"
+      },
+      "applicability": {
+        "id": "fe42970b-7768-446e-914f-ad830cfb92b3",
+        "hash": "940dccacdfd323e0ab7e3034da498ca75276b0c41c89639d3f7f8f513fbe4599"
+      },
+      "syntheticDependency": true
+    },
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "430bb14d-26da-8af4-8263-b6f7944eb08c",
+    "entityId": "ef903f28-d599-847c-86ff-5b342a779773",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "createdAt": "2026-10-09T22:29:42.823Z",
+    "payloadHash": "69f656ef768742b25e58a7f59db04ad42c119113139797e3c0d962207886c010"
+  },
+  "technical": {
+    "channel": "technical_measurement",
+    "status": "exact",
+    "reason": "독립 기술 채널의 합성 측정 가정",
+    "differences": [],
+    "evidence": {
+      "context": {
+        "scope": "organization",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+      "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3"
+    },
+    "assessment": null,
+    "measurement": {
+      "name": "synthetic-throughput",
+      "value": "120",
+      "unit": "request/hour"
+    },
+    "offeringId": "3263616d-25eb-817a-8065-57b5906f3dd0",
+    "offeringRevisionId": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+    "binding": {
+      "context": {
+        "scope": "organization",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+      "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3",
+      "role": "technical_measurement",
+      "source": {
+        "id": "a41ff21e-baac-40ca-adbe-e3d3c6ff2d13",
+        "hash": "37d3bcca7feea9ff25b9627cf972684074d7081efc3882318f579f190d5d1f04"
+      },
+      "capture": {
+        "id": "2b302d63-fa96-459e-9d1d-66eeff57c644",
+        "hash": "fd0eb8e0eaa6c428960d720f6750bc9f6fbd60371d5a99702454f292f223b446",
+        "mode": "stored",
+        "rawBytesHash": "d75ea6465e3369d27d94a6e6082ee89fbc75bb6e0384ffe8b95acda0b94af341"
+      },
+      "captureRights": {
+        "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+        "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+      },
+      "processingRights": {
+        "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+        "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+      },
+      "evidence": {
+        "id": "4061597f-7449-4174-8d77-3b31974f1f1e",
+        "hash": "1fc7bcc84bba771300120e7894d515d68b233573b663befc0b874bb0d5a4212a"
+      },
+      "applicability": {
+        "id": "fe42970b-7768-446e-914f-ad830cfb92b3",
+        "hash": "940dccacdfd323e0ab7e3034da498ca75276b0c41c89639d3f7f8f513fbe4599"
+      },
+      "syntheticDependency": true
+    },
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "d15692bd-dab4-80c1-842e-b6f3e91ac2aa",
+    "entityId": "a88d90cb-cad4-8acb-88ba-1e9f715b7004",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "createdAt": "2026-10-09T22:29:47.954Z",
+    "payloadHash": "d6096e99ec43a3920a8500e5c182207e144ce3568c6c4c04639881b026b157ad"
+  },
+  "frozen": {
+    "input": {
+      "offeringId": "3263616d-25eb-817a-8065-57b5906f3dd0",
+      "offeringRevisionId": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+      "purpose": "calculation_input",
+      "quantity": "10",
+      "unit": "gpu_hour",
+      "priceSubtotal": {
+        "amount": "68.8",
+        "currency": "USD"
+      },
+      "inputManifest": {
+        "offering": {
+          "id": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+          "hash": "3f9c1dacd25e3b6dc0a95307bd4d870d3921f4ccf93c35c78340d7181c3bf234"
+        },
+        "price": {
+          "id": "430bb14d-26da-8af4-8263-b6f7944eb08c",
+          "hash": "69f656ef768742b25e58a7f59db04ad42c119113139797e3c0d962207886c010"
+        },
+        "publicAssessment": null,
+        "technicalMeasurement": {
+          "id": "d15692bd-dab4-80c1-842e-b6f3e91ac2aa",
+          "hash": "d6096e99ec43a3920a8500e5c182207e144ce3568c6c4c04639881b026b157ad"
+        },
+        "evidenceBindings": [
+          {
+            "context": {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo"
+            },
+            "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+            "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3",
+            "role": "price",
+            "source": {
+              "id": "a41ff21e-baac-40ca-adbe-e3d3c6ff2d13",
+              "hash": "37d3bcca7feea9ff25b9627cf972684074d7081efc3882318f579f190d5d1f04"
+            },
+            "capture": {
+              "id": "2b302d63-fa96-459e-9d1d-66eeff57c644",
+              "hash": "fd0eb8e0eaa6c428960d720f6750bc9f6fbd60371d5a99702454f292f223b446",
+              "mode": "stored",
+              "rawBytesHash": "d75ea6465e3369d27d94a6e6082ee89fbc75bb6e0384ffe8b95acda0b94af341"
+            },
+            "captureRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "processingRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "evidence": {
+              "id": "4061597f-7449-4174-8d77-3b31974f1f1e",
+              "hash": "1fc7bcc84bba771300120e7894d515d68b233573b663befc0b874bb0d5a4212a"
+            },
+            "applicability": {
+              "id": "fe42970b-7768-446e-914f-ad830cfb92b3",
+              "hash": "940dccacdfd323e0ab7e3034da498ca75276b0c41c89639d3f7f8f513fbe4599"
+            },
+            "syntheticDependency": true
+          },
+          {
+            "context": {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo"
+            },
+            "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+            "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3",
+            "role": "technical_measurement",
+            "source": {
+              "id": "a41ff21e-baac-40ca-adbe-e3d3c6ff2d13",
+              "hash": "37d3bcca7feea9ff25b9627cf972684074d7081efc3882318f579f190d5d1f04"
+            },
+            "capture": {
+              "id": "2b302d63-fa96-459e-9d1d-66eeff57c644",
+              "hash": "fd0eb8e0eaa6c428960d720f6750bc9f6fbd60371d5a99702454f292f223b446",
+              "mode": "stored",
+              "rawBytesHash": "d75ea6465e3369d27d94a6e6082ee89fbc75bb6e0384ffe8b95acda0b94af341"
+            },
+            "captureRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "processingRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "evidence": {
+              "id": "4061597f-7449-4174-8d77-3b31974f1f1e",
+              "hash": "1fc7bcc84bba771300120e7894d515d68b233573b663befc0b874bb0d5a4212a"
+            },
+            "applicability": {
+              "id": "fe42970b-7768-446e-914f-ad830cfb92b3",
+              "hash": "940dccacdfd323e0ab7e3034da498ca75276b0c41c89639d3f7f8f513fbe4599"
+            },
+            "syntheticDependency": true
+          }
+        ]
+      },
+      "inputManifestHash": "d6c334c89792bdc118c97a5a1cff8346fe55330223da893bafb4d92752964e0e",
+      "syntheticDependency": true,
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "d1db729e-2ff5-8b1a-8586-119fe63bc0db",
+      "entityId": "2b26018a-c79b-8bfd-8d8a-262a3308e986",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-09T22:29:52.906Z",
+      "payloadHash": "ce44df296156fd133ea07fb300b9527a6f8a95c8454fc0953df818f730b5b375"
+    },
+    "approvalTarget": {
+      "type": "provider_offering",
+      "offeringId": "3263616d-25eb-817a-8065-57b5906f3dd0",
+      "offeringRevisionId": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+      "priceRevisionId": "430bb14d-26da-8af4-8263-b6f7944eb08c",
+      "frozenInputId": "d1db729e-2ff5-8b1a-8586-119fe63bc0db",
+      "frozenInputHash": "ce44df296156fd133ea07fb300b9527a6f8a95c8454fc0953df818f730b5b375"
+    }
+  },
+  "saved": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "ledgerId": "9dde91c0-aaac-4b2f-b42b-9667822080fe",
+    "generation": 1,
+    "boundary": {
+      "id": "835664d1-1385-4f3e-8feb-669d84c451e6",
+      "entityId": "3ba214ba-c32f-4b62-aeb0-0b633aa3fd78",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "4d65231cbc9fc986f26c81f61e189f847df06847620415a4c5ac8d33d749d661",
+      "createdAt": "2026-10-09T22:29:09.473Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "target": {
+        "type": "service",
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "serviceRevisionId": "34526b71-37b1-4ba9-b888-5ca058469377"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00.000Z",
+        "end": "2026-11-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "reportingCurrency": "USD",
+      "recognitionBasis": "period_cost",
+      "taxonomyVersion": "tca-taxonomy/1",
+      "taxPolicy": "exclude",
+      "fxPolicyRevisionId": null,
+      "allocationPolicyRevisionId": null,
+      "categoryScope": [
+        {
+          "categoryId": "model_api",
+          "status": "unknown",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "ai_seats",
+          "status": "unknown",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "compute",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "facility_energy",
+          "status": "unknown",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "data_search",
+          "status": "unknown",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "platform",
+          "status": "unknown",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "personnel",
+          "status": "unknown",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "security_controls",
+          "status": "unknown",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "model_development",
+          "status": "unknown",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "change_management",
+          "status": "unknown",
+          "reason": null,
+          "ownerRole": "finance"
+        },
+        {
+          "categoryId": "maintenance_support",
+          "status": "unknown",
+          "reason": null,
+          "ownerRole": "finance"
+        }
+      ],
+      "expectedInputs": [
+        {
+          "key": "provider.compute",
+          "categoryId": "compute",
+          "required": true
+        }
+      ]
+    },
+    "revision": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "1dfcd1a4-5446-4b83-b5af-ebf3dd22c23a",
+      "entityId": "9dde91c0-aaac-4b2f-b42b-9667822080fe",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "createdAt": "2026-10-09T22:30:01.840Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "payloadHash": "67ff57ad5b9349d2ea1312f0d369528541b5e74a1b735eafeb8fe5945f17f6ea",
+      "boundaryRevisionId": "835664d1-1385-4f3e-8feb-669d84c451e6",
+      "lines": [
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "efa246f6-dca2-41c5-90ab-17ac730c8471",
+          "entityId": "47e3e73c-9aa9-4d50-a9e2-37c36ee813b0",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "createdAt": "2026-10-09T22:30:01.840Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "payloadHash": "5b1801a03498dfd44a00706928995f7db2539a88aaff4dd96e7aa1af6f6bed15",
+          "boundaryRevisionId": "835664d1-1385-4f3e-8feb-669d84c451e6",
+          "economicEventId": "2b26018a-c79b-8bfd-8d8a-262a3308e986",
+          "sourceLineKey": "provider.compute",
+          "categoryId": "compute",
+          "legacyComponent": "compute",
+          "tags": [
+            "provider-input/1",
+            "provider-input-ref/d1db729e-2ff5-8b1a-8586-119fe63bc0db/ce44df296156fd133ea07fb300b9527a6f8a95c8454fc0953df818f730b5b375",
+            "provider-price-basis/hypothesis"
+          ],
+          "origin": "manual_assumption",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "evidenceLevel": "assumed",
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "68.8",
+              "currency": "USD"
+            }
+          },
+          "fx": null,
+          "quantity": {
+            "value": "10",
+            "unit": "gpu_hour"
+          },
+          "rate": {
+            "amount": "6.88",
+            "currency": "USD"
+          },
+          "rateUnitQuantity": "1",
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "metered",
+          "inclusion": "separate",
+          "includedInLineId": null,
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "finance",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "PROVIDER_PRICE_SUBTOTAL_ONLY",
+            "DECLARED_QUANTITY_NOT_OBSERVED",
+            "SUPPORT_AND_OTHER_COSTS_SEPARATE"
+          ]
+        }
+      ]
+    },
+    "total": {
+      "total": {
+        "status": "unknown",
+        "reasonCode": "LEDGER_INPUTS_MISSING",
+        "missingFields": [
+          "category.model_api",
+          "category.ai_seats",
+          "category.facility_energy",
+          "category.data_search",
+          "category.platform",
+          "category.personnel",
+          "category.security_controls",
+          "category.model_development",
+          "category.change_management",
+          "category.maintenance_support"
+        ],
+        "knownPartial": {
+          "amount": "68.8",
+          "currency": "USD"
+        }
+      },
+      "recognitionBasis": "period_cost",
+      "rows": [
+        {
+          "lineRevisionId": "efa246f6-dca2-41c5-90ab-17ac730c8471",
+          "sourceLineKey": "provider.compute",
+          "economicEventId": "2b26018a-c79b-8bfd-8d8a-262a3308e986",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "68.8",
+              "currency": "USD"
+            }
+          },
+          "includedInTotal": true
+        }
+      ],
+      "completeness": {
+        "status": "partial",
+        "requiredCount": 1,
+        "resolvedCount": 1,
+        "missingFields": [
+          "category.model_api",
+          "category.ai_seats",
+          "category.facility_energy",
+          "category.data_search",
+          "category.platform",
+          "category.personnel",
+          "category.security_controls",
+          "category.model_development",
+          "category.change_management",
+          "category.maintenance_support"
+        ]
+      },
+      "syntheticDependency": true,
+      "evidenceLevels": [
+        "assumed"
+      ],
+      "excludedCategories": [],
+      "unallocated": {
+        "status": "calculated",
+        "value": {
+          "amount": "68.8",
+          "currency": "USD"
+        }
+      },
+      "claimEligibility": {
+        "boundaryTotal": false,
+        "realizedSavings": false
+      }
+    },
+    "providerInput": {
+      "id": "d1db729e-2ff5-8b1a-8586-119fe63bc0db",
+      "entityId": "2b26018a-c79b-8bfd-8d8a-262a3308e986",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "ce44df296156fd133ea07fb300b9527a6f8a95c8454fc0953df818f730b5b375",
+      "createdAt": "2026-10-09T22:29:52.906Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "offeringId": "3263616d-25eb-817a-8065-57b5906f3dd0",
+      "offeringRevisionId": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+      "purpose": "calculation_input",
+      "quantity": "10",
+      "unit": "gpu_hour",
+      "priceSubtotal": {
+        "amount": "68.8",
+        "currency": "USD"
+      },
+      "inputManifest": {
+        "offering": {
+          "id": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+          "hash": "3f9c1dacd25e3b6dc0a95307bd4d870d3921f4ccf93c35c78340d7181c3bf234"
+        },
+        "price": {
+          "id": "430bb14d-26da-8af4-8263-b6f7944eb08c",
+          "hash": "69f656ef768742b25e58a7f59db04ad42c119113139797e3c0d962207886c010"
+        },
+        "publicAssessment": null,
+        "technicalMeasurement": {
+          "id": "d15692bd-dab4-80c1-842e-b6f3e91ac2aa",
+          "hash": "d6096e99ec43a3920a8500e5c182207e144ce3568c6c4c04639881b026b157ad"
+        },
+        "evidenceBindings": [
+          {
+            "context": {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo"
+            },
+            "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+            "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3",
+            "role": "price",
+            "source": {
+              "id": "a41ff21e-baac-40ca-adbe-e3d3c6ff2d13",
+              "hash": "37d3bcca7feea9ff25b9627cf972684074d7081efc3882318f579f190d5d1f04"
+            },
+            "capture": {
+              "id": "2b302d63-fa96-459e-9d1d-66eeff57c644",
+              "hash": "fd0eb8e0eaa6c428960d720f6750bc9f6fbd60371d5a99702454f292f223b446",
+              "mode": "stored",
+              "rawBytesHash": "d75ea6465e3369d27d94a6e6082ee89fbc75bb6e0384ffe8b95acda0b94af341"
+            },
+            "captureRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "processingRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "evidence": {
+              "id": "4061597f-7449-4174-8d77-3b31974f1f1e",
+              "hash": "1fc7bcc84bba771300120e7894d515d68b233573b663befc0b874bb0d5a4212a"
+            },
+            "applicability": {
+              "id": "fe42970b-7768-446e-914f-ad830cfb92b3",
+              "hash": "940dccacdfd323e0ab7e3034da498ca75276b0c41c89639d3f7f8f513fbe4599"
+            },
+            "syntheticDependency": true
+          },
+          {
+            "context": {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo"
+            },
+            "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+            "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3",
+            "role": "technical_measurement",
+            "source": {
+              "id": "a41ff21e-baac-40ca-adbe-e3d3c6ff2d13",
+              "hash": "37d3bcca7feea9ff25b9627cf972684074d7081efc3882318f579f190d5d1f04"
+            },
+            "capture": {
+              "id": "2b302d63-fa96-459e-9d1d-66eeff57c644",
+              "hash": "fd0eb8e0eaa6c428960d720f6750bc9f6fbd60371d5a99702454f292f223b446",
+              "mode": "stored",
+              "rawBytesHash": "d75ea6465e3369d27d94a6e6082ee89fbc75bb6e0384ffe8b95acda0b94af341"
+            },
+            "captureRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "processingRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "evidence": {
+              "id": "4061597f-7449-4174-8d77-3b31974f1f1e",
+              "hash": "1fc7bcc84bba771300120e7894d515d68b233573b663befc0b874bb0d5a4212a"
+            },
+            "applicability": {
+              "id": "fe42970b-7768-446e-914f-ad830cfb92b3",
+              "hash": "940dccacdfd323e0ab7e3034da498ca75276b0c41c89639d3f7f8f513fbe4599"
+            },
+            "syntheticDependency": true
+          }
+        ]
+      },
+      "inputManifestHash": "d6c334c89792bdc118c97a5a1cff8346fe55330223da893bafb4d92752964e0e",
+      "syntheticDependency": true
+    },
+    "previewFingerprint": "8f63c62ee78de566b0bf0e0f3213d8ad73ad9d1e9b5eac53ef4bf04ad772a539",
+    "priceScope": "provider_price_subtotal",
+    "syntheticDependency": true
+  },
+  "fixed": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "runId": "2013ce3d-d5c5-459e-a579-b3f449a8e360",
+    "createdAt": "2026-10-09T22:30:11.431Z",
+    "fingerprint": "3f73c882d9bd3f83052f465600002735ef958605e600589b8f9fed7360c8780c",
+    "schemaVersion": 3,
+    "projectionPolicyVersion": "enterprise-tca-1",
+    "access": "available",
+    "restrictionCodes": [],
+    "document": {
+      "format": "ai-cost-dashboard/result",
+      "version": 3,
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "a9065b954d6d256d6a8f87edf749da0d70d6f1652f275ce8dc10c659c7050e9c",
+      "policyVersion": "tca-recognition/1",
+      "scenario": {
+        "schemaVersion": 7,
+        "releaseId": "synthetic-release",
+        "pricingCondition": "reserved_1_year",
+        "periods": [
+          {
+            "periodId": "Y1",
+            "employees": "1000"
+          },
+          {
+            "periodId": "Y2",
+            "employees": "2000"
+          }
+        ],
+        "selection": {
+          "chat": "api-basic",
+          "agent": "api-flagship",
+          "analysis": "gpu-rental"
+        },
+        "baselineSelection": {
+          "chat": "api-basic",
+          "agent": "api-flagship",
+          "analysis": "api-balanced"
+        },
+        "workloadSetId": "synthetic-set",
+        "workloads": [
+          {
+            "workloadId": "chat",
+            "requiredTier": "basic",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.5",
+              "Y2": "0.5"
+            }
+          },
+          {
+            "workloadId": "analysis",
+            "requiredTier": "balanced",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.2",
+              "Y2": "0.2"
+            }
+          },
+          {
+            "workloadId": "agent",
+            "requiredTier": "flagship",
+            "dataRequirement": "any",
+            "participationRates": {
+              "Y1": "0.1",
+              "Y2": "0.1"
+            }
+          }
+        ],
+        "tca": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "boundaryRevisionId": "835664d1-1385-4f3e-8feb-669d84c451e6",
+          "boundaryHash": "4d65231cbc9fc986f26c81f61e189f847df06847620415a4c5ac8d33d749d661",
+          "ledgerRevisionId": "1dfcd1a4-5446-4b83-b5af-ebf3dd22c23a",
+          "ledgerHash": "67ff57ad5b9349d2ea1312f0d369528541b5e74a1b735eafeb8fe5945f17f6ea",
+          "policyVersion": "tca-recognition/1",
+          "outcomeDefinitionRevisionId": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_NOT_MEASURED"
+          }
+        }
+      },
+      "inputManifest": {
+        "engineArtifactHash": "a9065b954d6d256d6a8f87edf749da0d70d6f1652f275ce8dc10c659c7050e9c",
+        "scenarioHash": "a1840ee307e2597ee542380e4ec1b349333548963b0d1ad35dee018077642dd7",
+        "boundaryRevisionId": "835664d1-1385-4f3e-8feb-669d84c451e6",
+        "boundaryHash": "4d65231cbc9fc986f26c81f61e189f847df06847620415a4c5ac8d33d749d661",
+        "ledgerRevisionId": "1dfcd1a4-5446-4b83-b5af-ebf3dd22c23a",
+        "ledgerHash": "67ff57ad5b9349d2ea1312f0d369528541b5e74a1b735eafeb8fe5945f17f6ea",
+        "costLineRevisions": [
+          {
+            "id": "efa246f6-dca2-41c5-90ab-17ac730c8471",
+            "hash": "5b1801a03498dfd44a00706928995f7db2539a88aaff4dd96e7aa1af6f6bed15"
+          }
+        ],
+        "evidenceBindings": [],
+        "outcomeDefinition": null,
+        "policyVersion": "tca-recognition/1"
+      },
+      "inputHash": "519806272b0e87f27941e0663bb4cef5e320bfcd0ce4919a99610d896974327c",
+      "resultHash": "45ebc8cfc852f765ebc7e384a3c570c74cf5d9f139f0193a0cc1aef405a102f1",
+      "fingerprint": "3f73c882d9bd3f83052f465600002735ef958605e600589b8f9fed7360c8780c",
+      "result": {
+        "total": {
+          "status": "unknown",
+          "reasonCode": "LEDGER_INPUTS_MISSING",
+          "missingFields": [
+            "category.model_api",
+            "category.ai_seats",
+            "category.facility_energy",
+            "category.data_search",
+            "category.platform",
+            "category.personnel",
+            "category.security_controls",
+            "category.model_development",
+            "category.change_management",
+            "category.maintenance_support"
+          ],
+          "knownPartial": {
+            "amount": "68.8",
+            "currency": "USD"
+          }
+        },
+        "recognitionBasis": "period_cost",
+        "rows": [
+          {
+            "lineRevisionId": "efa246f6-dca2-41c5-90ab-17ac730c8471",
+            "sourceLineKey": "provider.compute",
+            "economicEventId": "2b26018a-c79b-8bfd-8d8a-262a3308e986",
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "68.8",
+                "currency": "USD"
+              }
+            },
+            "includedInTotal": true
+          }
+        ],
+        "completeness": {
+          "status": "partial",
+          "requiredCount": 1,
+          "resolvedCount": 1,
+          "missingFields": [
+            "category.model_api",
+            "category.ai_seats",
+            "category.facility_energy",
+            "category.data_search",
+            "category.platform",
+            "category.personnel",
+            "category.security_controls",
+            "category.model_development",
+            "category.change_management",
+            "category.maintenance_support"
+          ]
+        },
+        "syntheticDependency": true,
+        "evidenceLevels": [
+          "assumed"
+        ],
+        "excludedCategories": [],
+        "unallocated": {
+          "status": "calculated",
+          "value": {
+            "amount": "68.8",
+            "currency": "USD"
+          }
+        },
+        "claimEligibility": {
+          "boundaryTotal": false,
+          "realizedSavings": false
+        },
+        "unitCost": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED",
+          "missingFields": [
+            "outcome"
+          ]
+        },
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED"
+        }
+      }
+    },
+    "sourceWarnings": []
+  },
+  "assessment": {
+    "channel": "public_assessment",
+    "status": "exact",
+    "reason": "독립 기술 채널의 합성 측정 가정",
+    "differences": [],
+    "evidence": {
+      "context": {
+        "scope": "organization",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+      "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3"
+    },
+    "assessment": {
+      "score": "8",
+      "grade": "B"
+    },
+    "measurement": null,
+    "offeringId": "3263616d-25eb-817a-8065-57b5906f3dd0",
+    "offeringRevisionId": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+    "binding": {
+      "context": {
+        "scope": "organization",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+      "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3",
+      "role": "public_assessment",
+      "source": {
+        "id": "a41ff21e-baac-40ca-adbe-e3d3c6ff2d13",
+        "hash": "37d3bcca7feea9ff25b9627cf972684074d7081efc3882318f579f190d5d1f04"
+      },
+      "capture": {
+        "id": "2b302d63-fa96-459e-9d1d-66eeff57c644",
+        "hash": "fd0eb8e0eaa6c428960d720f6750bc9f6fbd60371d5a99702454f292f223b446",
+        "mode": "stored",
+        "rawBytesHash": "d75ea6465e3369d27d94a6e6082ee89fbc75bb6e0384ffe8b95acda0b94af341"
+      },
+      "captureRights": {
+        "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+        "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+      },
+      "processingRights": {
+        "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+        "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+      },
+      "evidence": {
+        "id": "4061597f-7449-4174-8d77-3b31974f1f1e",
+        "hash": "1fc7bcc84bba771300120e7894d515d68b233573b663befc0b874bb0d5a4212a"
+      },
+      "applicability": {
+        "id": "fe42970b-7768-446e-914f-ad830cfb92b3",
+        "hash": "940dccacdfd323e0ab7e3034da498ca75276b0c41c89639d3f7f8f513fbe4599"
+      },
+      "syntheticDependency": true
+    },
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "602b4672-e009-8221-82c9-f7e78d867e5c",
+    "entityId": "b767e45a-235e-87b9-832a-531798109e3b",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "createdAt": "2026-10-09T22:30:19.385Z",
+    "payloadHash": "13faf054b122432450e8587514022f5a8ce5cc3b1a591d66c4bc3955438441c4"
+  },
+  "newer": {
+    "input": {
+      "offeringId": "3263616d-25eb-817a-8065-57b5906f3dd0",
+      "offeringRevisionId": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+      "purpose": "calculation_input",
+      "quantity": "10",
+      "unit": "gpu_hour",
+      "priceSubtotal": {
+        "amount": "68.8",
+        "currency": "USD"
+      },
+      "inputManifest": {
+        "offering": {
+          "id": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+          "hash": "3f9c1dacd25e3b6dc0a95307bd4d870d3921f4ccf93c35c78340d7181c3bf234"
+        },
+        "price": {
+          "id": "430bb14d-26da-8af4-8263-b6f7944eb08c",
+          "hash": "69f656ef768742b25e58a7f59db04ad42c119113139797e3c0d962207886c010"
+        },
+        "publicAssessment": {
+          "id": "602b4672-e009-8221-82c9-f7e78d867e5c",
+          "hash": "13faf054b122432450e8587514022f5a8ce5cc3b1a591d66c4bc3955438441c4"
+        },
+        "technicalMeasurement": {
+          "id": "d15692bd-dab4-80c1-842e-b6f3e91ac2aa",
+          "hash": "d6096e99ec43a3920a8500e5c182207e144ce3568c6c4c04639881b026b157ad"
+        },
+        "evidenceBindings": [
+          {
+            "context": {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo"
+            },
+            "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+            "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3",
+            "role": "price",
+            "source": {
+              "id": "a41ff21e-baac-40ca-adbe-e3d3c6ff2d13",
+              "hash": "37d3bcca7feea9ff25b9627cf972684074d7081efc3882318f579f190d5d1f04"
+            },
+            "capture": {
+              "id": "2b302d63-fa96-459e-9d1d-66eeff57c644",
+              "hash": "fd0eb8e0eaa6c428960d720f6750bc9f6fbd60371d5a99702454f292f223b446",
+              "mode": "stored",
+              "rawBytesHash": "d75ea6465e3369d27d94a6e6082ee89fbc75bb6e0384ffe8b95acda0b94af341"
+            },
+            "captureRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "processingRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "evidence": {
+              "id": "4061597f-7449-4174-8d77-3b31974f1f1e",
+              "hash": "1fc7bcc84bba771300120e7894d515d68b233573b663befc0b874bb0d5a4212a"
+            },
+            "applicability": {
+              "id": "fe42970b-7768-446e-914f-ad830cfb92b3",
+              "hash": "940dccacdfd323e0ab7e3034da498ca75276b0c41c89639d3f7f8f513fbe4599"
+            },
+            "syntheticDependency": true
+          },
+          {
+            "context": {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo"
+            },
+            "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+            "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3",
+            "role": "public_assessment",
+            "source": {
+              "id": "a41ff21e-baac-40ca-adbe-e3d3c6ff2d13",
+              "hash": "37d3bcca7feea9ff25b9627cf972684074d7081efc3882318f579f190d5d1f04"
+            },
+            "capture": {
+              "id": "2b302d63-fa96-459e-9d1d-66eeff57c644",
+              "hash": "fd0eb8e0eaa6c428960d720f6750bc9f6fbd60371d5a99702454f292f223b446",
+              "mode": "stored",
+              "rawBytesHash": "d75ea6465e3369d27d94a6e6082ee89fbc75bb6e0384ffe8b95acda0b94af341"
+            },
+            "captureRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "processingRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "evidence": {
+              "id": "4061597f-7449-4174-8d77-3b31974f1f1e",
+              "hash": "1fc7bcc84bba771300120e7894d515d68b233573b663befc0b874bb0d5a4212a"
+            },
+            "applicability": {
+              "id": "fe42970b-7768-446e-914f-ad830cfb92b3",
+              "hash": "940dccacdfd323e0ab7e3034da498ca75276b0c41c89639d3f7f8f513fbe4599"
+            },
+            "syntheticDependency": true
+          },
+          {
+            "context": {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo"
+            },
+            "evidenceRevisionId": "4061597f-7449-4174-8d77-3b31974f1f1e",
+            "applicabilityRevisionId": "fe42970b-7768-446e-914f-ad830cfb92b3",
+            "role": "technical_measurement",
+            "source": {
+              "id": "a41ff21e-baac-40ca-adbe-e3d3c6ff2d13",
+              "hash": "37d3bcca7feea9ff25b9627cf972684074d7081efc3882318f579f190d5d1f04"
+            },
+            "capture": {
+              "id": "2b302d63-fa96-459e-9d1d-66eeff57c644",
+              "hash": "fd0eb8e0eaa6c428960d720f6750bc9f6fbd60371d5a99702454f292f223b446",
+              "mode": "stored",
+              "rawBytesHash": "d75ea6465e3369d27d94a6e6082ee89fbc75bb6e0384ffe8b95acda0b94af341"
+            },
+            "captureRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "processingRights": {
+              "id": "16b2cd4e-cffe-40c7-9399-07cddf287c29",
+              "hash": "a27bf3d717f63ec2d8c3c5fa1569dfeee95461cf37b5f147196f006151e72af8"
+            },
+            "evidence": {
+              "id": "4061597f-7449-4174-8d77-3b31974f1f1e",
+              "hash": "1fc7bcc84bba771300120e7894d515d68b233573b663befc0b874bb0d5a4212a"
+            },
+            "applicability": {
+              "id": "fe42970b-7768-446e-914f-ad830cfb92b3",
+              "hash": "940dccacdfd323e0ab7e3034da498ca75276b0c41c89639d3f7f8f513fbe4599"
+            },
+            "syntheticDependency": true
+          }
+        ]
+      },
+      "inputManifestHash": "7f9c6e56850f9d5452d23d8a5023f1688f8cec54c3d424e3fed90c13a5d31b7e",
+      "syntheticDependency": true,
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "3dd7471d-f999-8138-8d54-e5554ad2aaea",
+      "entityId": "01d55df3-77f6-8c35-8861-747f27d41c2d",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-09T22:30:26.543Z",
+      "payloadHash": "48a1799d27ec191212584d46a2de48c829f9375269ebf2c73cb92f490ec7783d"
+    },
+    "approvalTarget": {
+      "type": "provider_offering",
+      "offeringId": "3263616d-25eb-817a-8065-57b5906f3dd0",
+      "offeringRevisionId": "cf1cc5df-cc04-88eb-8422-5f4be1a59728",
+      "priceRevisionId": "430bb14d-26da-8af4-8263-b6f7944eb08c",
+      "frozenInputId": "3dd7471d-f999-8138-8d54-e5554ad2aaea",
+      "frozenInputHash": "48a1799d27ec191212584d46a2de48c829f9375269ebf2c73cb92f490ec7783d"
+    }
+  },
+  "originalPlan": {
+    "recordKind": "commercial_plan",
+    "revision": {
+      "recordKind": "commercial_plan",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "segmentRevisionId": "2bd513f8-7f21-414a-abae-16c071ee7b14",
+      "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+      "fields": {
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "unit": "effective_completion",
+        "currency": "USD",
+        "demand": "20000",
+        "price": "1000",
+        "priceBasis": "user_assumption",
+        "qualityRate": "0.9",
+        "includedUnits": "1000",
+        "overagePolicy": "block",
+        "unitLimit": "18000",
+        "baseFee": "0",
+        "discount": "0",
+        "refund": "0",
+        "supportCost": null,
+        "cost": {
+          "amount": "20000000",
+          "complete": false,
+          "supportIncluded": false
+        },
+        "incrementalCost": null
+      },
+      "syntheticDependency": true,
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "c622cc5d-699a-40c2-8a89-7beea1b1562f",
+      "entityId": "73ef6ccb-1212-4f90-a2e5-882f99cfb901",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "8cdcce0962130efff15a35c96852b4118eada7b6cf4972117dd9a76badfe6e04",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-09T22:30:43.756Z"
+    },
+    "generation": 1,
+    "sourceMode": "synthetic"
+  },
+  "commercial": {
+    "recordKind": "commercial_plan",
+    "revision": {
+      "recordKind": "commercial_plan",
+      "serviceId": "00000000-0000-4000-8000-000000001001",
+      "segmentRevisionId": "2bd513f8-7f21-414a-abae-16c071ee7b14",
+      "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+      "fields": {
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "unit": "effective_completion",
+        "currency": "USD",
+        "demand": "20000",
+        "price": "1000",
+        "priceBasis": "user_assumption",
+        "qualityRate": "0.9",
+        "includedUnits": "1000",
+        "overagePolicy": "block",
+        "unitLimit": "18000",
+        "baseFee": "0",
+        "discount": "0",
+        "refund": "0",
+        "supportCost": null,
+        "cost": {
+          "amount": "68.8",
+          "complete": false,
+          "supportIncluded": false
+        },
+        "incrementalCost": null,
+        "providerInput": {
+          "inputId": "3dd7471d-f999-8138-8d54-e5554ad2aaea",
+          "inputHash": "48a1799d27ec191212584d46a2de48c829f9375269ebf2c73cb92f490ec7783d",
+          "priceBasis": "hypothesis"
+        }
+      },
+      "syntheticDependency": true,
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "bc83baae-925a-4b3d-a422-057b7b0eb3e8",
+      "entityId": "73ef6ccb-1212-4f90-a2e5-882f99cfb901",
+      "revisionNo": 2,
+      "parentRevisionId": "c622cc5d-699a-40c2-8a89-7beea1b1562f",
+      "schemaVersion": 1,
+      "payloadHash": "cbbc957fd5a4b99c443f03d64e0df59546c40f4d977e5baeee8765a7d6b05c5f",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-09T22:30:47.854Z"
+    },
+    "generation": 2,
+    "sourceMode": "synthetic"
+  }
+}
