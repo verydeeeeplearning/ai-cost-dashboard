@@ -31,7 +31,7 @@ DBE-29,R12 D03,평가에 없는 대안 선택,저장 거부,DWI-29,DWI-42;DWI-47
 DBE-30,R12 D03,선택 기록만 생성,투자 승인·예산·계약·지급 자동 생성 없음,DWI-29,DWI-42;DWI-47,test/integration/http/enterprise/decision-selection-boundary.test.ts,planned,
 DBE-31,R12 D03,같은 잔액에 동시 예산 배정,"한도 초과 거부, 부분 저장·감사 누락 없음",DWI-30,DWI-42;DWI-47,test/integration/http/enterprise/provider-to-authorization.test.ts;test/integration/infrastructure/decision-budget-concurrency.test.ts,planned,
 DBE-32,R13 전체,공개 가격 개정 후 과거 평가 조회,"원래 금액·hash 유지, 현재 변경 안내 별도",DWI-08,DWI-42;DWI-47,test/integration/infrastructure/decision-fact-corrections.test.ts,planned,
-DBE-33,R15 전체,조직·mode 바꾼 ID 요청,다른 범위의 자료·존재 정보 노출 없음,DWI-03,DWI-42;DWI-47,test/unit/application/enterprise/decision-view-access.test.ts,planned,
+DBE-33,R15 전체,조직·mode 바꾼 ID 요청,다른 범위의 자료·존재 정보 노출 없음,DWI-03,DWI-42;DWI-47,test/unit/application/enterprise/decision-view-access.test.ts,unit_verified,docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-03/result.json; SQL/HTTP pending
 DBE-34,R15 전체,조회·캐시 후 권한 회수,값·차액·순위·툴팁·CSV 제한,DWI-39,DWI-42;DWI-47,test/integration/http/enterprise/decision-derived-access.test.ts,planned,
 DBE-35,R12 D04,"승인됨, 실제 변경 증거 없음",실행 완료·성과 달성 표시 없음,DWI-32,DWI-42;DWI-47,test/unit/domain/enterprise/decision-execution-plan.test.ts,planned,
 DBE-36,R07 D04,합성 잠재 인력 가치를 재무 확정 요청,finance_confirmed 거부,DWI-34,DWI-42;DWI-47,test/unit/domain/enterprise/decision-value-followup.test.ts,planned,

@@ -1,0 +1,105 @@
+{
+  "taskId": "DWI-03",
+  "status": "verified_local",
+  "scope": "현재 읽기 권한과 파생값 투영; 모사한 읽기 포트의 단위 시험",
+  "runs": [
+    {
+      "name": "dwi03-red-1",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 3.986767292022705,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi03-red-1.log",
+      "logSha256": "ece651cbe413b7e0a4e8f3739c01641642a7f96250f1f7b931b504235f3d6496"
+    },
+    {
+      "name": "dwi03-green-1",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 7.406988859176636,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi03-green-1.log",
+      "logSha256": "c847081d2a76023ea981720729a0799f1c763b10e88a8e43811c0f9a20d6d252"
+    },
+    {
+      "name": "dwi03-type-1",
+      "exitCode": 2,
+      "guardStopped": false,
+      "seconds": 15.203313112258911,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi03-type-1.log",
+      "logSha256": "7cb3b8e643ba113750fc0919f0675590ab9650656f11c457086f7168bd371a3a"
+    },
+    {
+      "name": "dwi03-expiry-red",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 4.228285551071167,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi03-expiry-red.log",
+      "logSha256": "4ed8e49c66451f1796a13df1aa171aaa62d14d0a3b258281644661f3401d29dc"
+    },
+    {
+      "name": "dwi03-final-2",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 4.257482528686523,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi03-final-2.log",
+      "logSha256": "65db62a334e627e62cf495e337e730bffad63fc89c098b290916e88e4705aca5"
+    },
+    {
+      "name": "dwi03-type-2",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 15.121241807937622,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi03-type-2.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d"
+    },
+    {
+      "name": "dwi03-lint-2",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 7.632894992828369,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi03-lint-2.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi03-format-2",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 0.6033430099487305,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi03-format-2.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "name": "dwi03-arch-2",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 10.14939832687378,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi03-arch-2.log",
+      "logSha256": "009a7ffb5f0de5fa569505aadd5ff562bcb30e7fb2dcc4ce957ab1d94a75f89c"
+    }
+  ],
+  "tests": {
+    "newDwi03": 21,
+    "newDwi02": 20,
+    "existingRegression": 63,
+    "total": 104
+  },
+  "sourceFiles": [
+    {
+      "path": "src/application/enterprise/decision-view-access.ts",
+      "sha256": "0ce47c66f2cb5c402c06ec8fd1eca2f39d1726afe5726f2e6d8827856cb3caba"
+    },
+    {
+      "path": "test/unit/application/enterprise/decision-view-access.test.ts",
+      "sha256": "f4767cdd89938ed14966331a490d9dcebcd6e5a44565d87eca3ec56e93afac55"
+    }
+  ],
+  "criteria": {
+    "DBE-33": "unit_verified; actual SQL/HTTP pending"
+  },
+  "limitations": [
+    "DWI-22/39의 실제 API·그래프·CSV 소비자 연결 전",
+    "DWI-44의 실제 PostgreSQL 검증 전",
+    "전체 품질/180기준 미완료"
+  ],
+  "customerConnection": "held",
+  "productionRelease": "not_requested"
+}

@@ -80,7 +80,7 @@ summary/charts/evidenceNeeds/actions/notices/requestId와 format/version을 정�
 
 ## DWI-03 현재 권한과 파생값 접근 계약
 
-- [ ] 완료 — 상태: `planned`. 단계: M0 기준선·계약. 책임: 권한 담당.
+- [x] 완료 — 상태: `verified_local`. 단계: M0 기준선·계약. 책임: 권한 담당.
 - 착수 선행: DWI-02
 - 연결: 기존 E01-4, E02-3, E08-3 / 요구 R15 / 주 수용 기준 DBE-33.
 - 화면: D01, D02, D03, D04, X01, X02. 그래프: 해당 없음 또는 공통 계약.
@@ -112,7 +112,7 @@ summary/charts/evidenceNeeds/actions/notices/requestId와 format/version을 정�
 
 **Notes & Learnings**
 
-- 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+- 2026-10-10: 현재 역할·원천 이용권·자료 mode·파생 필드 접근을 검사하는 읽기 경계를 구현했습니다. 신규21개 포함104개 시험과 타입·변경 lint/format·계층 검사 통과. [계약·한계](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-03-contract.md)에 실제 SQL/HTTP·출력 연결의 남은 검증을 기록했습니다.
 
 ## DWI-04 추가 저장 책임과 UoW 계약
 

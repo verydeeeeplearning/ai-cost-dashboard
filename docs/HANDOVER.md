@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-10 의사결정 계획 구현 착수:** 사용자 지시로 DWI-01 기준선, DWI-02 공통 화면 DTO·값/비교 변환, DWI-03 현재 권한과 파생값 반환 경계를 구현했습니다. 신규41개와 기존63개를 합친104개 시험, 전체 타입·변경 lint/format·계층 검사를 통과했습니다. [실행 기록](operations/enterprise-decision-workflow/implementation-20261010/README.md)을 따릅니다. 다음은 DWI-04 저장 책임과 UoW 및 DWI-05 최소 자동 연동입니다. 새 조회 API·화면 소비자·전체 품질·나머지45개 작업은 아직 미완료이며 기존 원장·시연 서버·고객 연결 보류를 유지합니다.
+
 **2026-10-10 Enterprise 상세 구현계획:** [8개 단계·48개 작업 계획](plans/PLAN_enterprise-decision-workflow-implementation.md)을 작성했습니다. 상세 설계와 Main 재사용 commit `51567fc9`를 기준으로 최소 합성 자동 연동·공개 추정·네 화면·그래프·선택/승인·실행/성과를 연결합니다. 신규40개와 기존180개 기준의 연결표, 기존55개 작업의 후속 책임을 포함합니다. 이번 변경은 계획 작성이며 제품 코드·DB·운영 설정을 변경하지 않았습니다. 기존 coverage·P06·전체 검증의 미완료 상태와 고객 연결 보류는 유지합니다.
 
 **2026-10-10 Main 공통 UI 재사용:** 사용자 지시에 따라 Enterprise의 별도 화면 틀·탭 제어·중복 표시와 스타일을 정리하고 Main AppShell·PlatformTabs·디자인 토큰을 재사용했습니다. [정리 결과](operations/enterprise-ai-economics/main-reuse-20261010/README.md)와 [계획](plans/PLAN_enterprise-main-reuse.md)을 확인합니다. 관련 회귀 297개·타입·변경 파일 lint/format·계층 검사는 통과했으며 브라우저는 컴포넌트 harness 범위입니다. 전체 Next E2E·빌드·coverage 완료를 뜻하지 않습니다. Main 계산 연결·고정 결과 재현·저장·권한 계약과 사용자 시연 서버를 유지합니다.

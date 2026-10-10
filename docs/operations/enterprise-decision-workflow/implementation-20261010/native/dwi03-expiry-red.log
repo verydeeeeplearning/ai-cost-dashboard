@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-view-access.test.ts (21 tests | 1 failed) 24ms
+   ❯ 화면 파생값의 현재 권한 투영 (21)
+     × 요청 시작 뒤 만료된 이용권은 응답 직전 시각으로 거부한다 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-view-access.test.ts > 화면 파생값의 현재 권한 투영 > 요청 시작 뒤 만료된 이용권은 응답 직전 시각으로 거부한다
+AssertionError: expected 'available' to be 'restricted' // Object.is equality
+
+Expected: "restricted"
+Received: "available"
+
+ ❯ test/unit/application/enterprise/decision-view-access.test.ts:222:33
+    220|       }),
+    221|     })
+    222|     expect(result.price?.state).toBe('restricted')
+       |                                 ^
+    223|   })
+    224|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+   Start at  13:27:32
+   Duration  681ms (transform 62%, import 33%, tests 5%, worker 1%)
+
