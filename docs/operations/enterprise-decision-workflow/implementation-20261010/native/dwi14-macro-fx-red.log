@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-macro-reference.test.ts (0 test)
+ ❯ |node| test/unit/infrastructure/enterprise/decision-fx-reference.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-macro-reference.test.ts [ test/unit/domain/enterprise/decision-macro-reference.test.ts ]
+Error: Cannot find package '@/domain/enterprise/decision-macro-reference' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/enterprise/decision-macro-reference.test.ts
+ ❯ test/unit/domain/enterprise/decision-macro-reference.test.ts:2:1
+      1| import { describe,expect,it } from 'vitest'
+      2| import { applyMacroCostIndex,evaluateMacroInvestment,type MacroDiscoun…
+       | ^
+      3| import type { InvestmentCashFlowInput } from '@/domain/enterprise/inve…
+      4| import { Decimal } from '@/domain/value-objects/decimal'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/decision-fx-reference.test.ts [ test/unit/infrastructure/enterprise/decision-fx-reference.test.ts ]
+Error: Cannot find package '@/application/enterprise/mappers/decision-fx-reference' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/decision-fx-reference.test.ts
+ ❯ test/unit/infrastructure/enterprise/decision-fx-reference.test.ts:3:1
+      1| import { describe,expect,it } from 'vitest'
+      2| import { BundledEnterprisePublicEvidenceReader } from '@/infrastructur…
+      3| import { decisionFxReferenceFromPublicReference } from '@/application/…
+       | ^
+      4| import { convertDecisionCosts } from '@/domain/enterprise/decision-cur…
+      5| import { calculatedCost } from '@/domain/value-objects/cost-value'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  21:06:32
+   Duration  10.90s (worker 99%, environment 1%)
+

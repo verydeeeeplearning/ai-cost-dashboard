@@ -1,0 +1,56 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/labor-and-fx-reference.test.ts (16 tests | 1 failed) 134ms
+   ❯ 고정 기준일의 원통화 비용 환산 (7)
+     × 환율이 실제 자료이거나 필요 없어도 합성 비용의 의존은 보존합니다 17ms
+ ❯ |node| test/unit/domain/enterprise/decision-macro-reference.test.ts (5 tests | 1 failed) 48ms
+   ❯ 거시 참조와 할인 가정의 목적 (5)
+     × customer 모드의 합성 현금 fixture도 실제 현금 검증으로 표시하지 않습니다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-macro-reference.test.ts > 거시 참조와 할인 가정의 목적 > customer 모드의 합성 현금 fixture도 실제 현금 검증으로 표시하지 않습니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/domain/enterprise/decision-macro-reference.test.ts:41:40
+     39|     const source=investment()
+     40|     const result=evaluateMacroInvestment({ ...source,dataMode:'custome…
+     41|     expect(result.syntheticDependency).toBe(true)
+       |                                        ^
+     42|   })
+     43|   it('같은 지수·기준연도·조정 방식의 지수 비율만 비용에 적용합니다',()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/labor-and-fx-reference.test.ts > 고정 기준일의 원통화 비용 환산 > 환율이 실제 자료이거나 필요 없어도 합성 비용의 의존은 보존합니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/domain/enterprise/labor-and-fx-reference.test.ts:76:102
+     74|   const context={ reportingCurrency:'KRW',asOf:'2026-09-25',period:cos…
+     75|   it('환율이 실제 자료이거나 필요 없어도 합성 비용의 의존은 보존합니다',()=>{
+     76|     expect(convertDecisionCosts({ ...context,lines:[lines[1]!],referen…
+       |                                                                                                      ^
+     77|     expect(convertDecisionCosts({ ...context,lines,references:[{ ...fx…
+     78|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 19 passed (21)
+   Start at  21:13:53
+   Duration  2.07s (transform 64%, tests 18%, import 16%, worker 2%)
+

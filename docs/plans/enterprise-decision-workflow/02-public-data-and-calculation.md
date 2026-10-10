@@ -123,7 +123,7 @@ DBE-13~16 oracle이 통과하고 효력일·시간대별 내역을 조회할 수
 
 ## DWI-14 임금·환율·거시 가정 연결
 
-- [ ] 완료 — 상태: `planned`. 단계: M2 공개 추정. 책임: 경제성 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M2 공개 추정. 책임: 경제성 담당. 임금·FX·거시 가정과 공급/전력 비용의 고정 문서를 연결했으며 공식 자료 발행·현재 접근·안건/화면 소비는 남아 있습니다.
 - 착수 선행: DWI-11
 - 연결: 기존 E02-5, E03-3, E03-5, E05-7 / 요구 R04, R09, R10 / 주 수용 기준 DBE-12, DBE-17.
 - 화면: D02, D04. 그래프: G03, G05, G07.
@@ -135,6 +135,7 @@ DBE-13~16 oracle이 통과하고 효력일·시간대별 내역을 조회할 수
 - 기존: [src/domain/enterprise/investment-cash-flow.ts](../../../src/domain/enterprise/investment-cash-flow.ts)
 - 제안: `src/domain/enterprise/labor-cost-reference.ts`
 - 제안: `test/unit/domain/enterprise/labor-and-fx-reference.test.ts`
+- 구현: [임금·FX·거시 가정과 고정 비용 문서](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-14-labor-fx.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-14/result.json).
 
 **작업·계약 영향**
 
@@ -157,6 +158,8 @@ FX가 없으면 원통화 값을 보존하고 환산 합계는 null로 반환합
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-10 DWI-14: 통계 모집단·관측 기간·시간 분모·부담 범위를 확인하고 원통화/환산 부분합과 거시 기준을 보존했습니다. 기존 환율·유리수·할인 엔진을 재사용하고 Main 고정 FX를 실제 reader로 연결했습니다. DWI-12/13 문서의 hash·기간·전력 경계를 검증해 인건비와 연결합니다. 신규 27개를 포함한 81개 시험과 정적 검사 증거는 위 기록을 따릅니다. 임금·거시의 공식 발행과 현재 권리, 안건 평가 저장·화면 소비는 남아 in_progress입니다.
 
 ## DWI-15 추정 범위와 추가 확인 우선순위
 

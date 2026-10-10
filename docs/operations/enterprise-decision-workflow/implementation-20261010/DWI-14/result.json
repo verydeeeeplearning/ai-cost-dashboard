@@ -1,0 +1,538 @@
+{
+  "taskId": "DWI-14",
+  "status": "in_progress",
+  "engineVersion": "decision-reference-costs/1",
+  "componentVersions": [
+    "labor-cost-reference/1",
+    "decision-currency-conversion/1",
+    "decision-macro-reference/1"
+  ],
+  "baseCommit": "167a9748eb391377de4c79d2a31c2bfb89a36317",
+  "previousGoalTurn": {
+    "classification": "progress",
+    "evidence": "DWI-13/result.json",
+    "reason": "국내 전력·공급 경계·고정 계산과 51개 시험을 167a9748에 커밋했습니다."
+  },
+  "scope": "임금 기간·분모·부담·범위, 원통화 환산, 거시 지수/할인 기준, Main 고정 FX 및 DWI-12/13 문서 연결. 현재 권리·공식 임금/거시 발행·안건/화면은 남음",
+  "finalRuns": [
+    "dwi14-tests-final",
+    "dwi14-type-final",
+    "dwi14-lint",
+    "dwi14-format-check",
+    "dwi14-arch"
+  ],
+  "uniqueTestsPassed": 81,
+  "newTests": {
+    "laborAndFx": 16,
+    "macro": 5,
+    "fixedPublicFx": 2,
+    "documentAssembly": 4
+  },
+  "testFiles": [
+    "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+    "test/unit/domain/enterprise/decision-macro-reference.test.ts",
+    "test/unit/infrastructure/enterprise/decision-fx-reference.test.ts",
+    "test/unit/application/enterprise/evaluate-decision-reference-costs.test.ts",
+    "test/unit/domain/services/currency-conversion.test.ts",
+    "test/unit/domain/value-objects/exchange-rate.test.ts",
+    "test/unit/domain/enterprise/investment-cash-flow.test.ts",
+    "test/unit/domain/enterprise/operating-time.test.ts",
+    "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts",
+    "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts"
+  ],
+  "files": [
+    {
+      "path": "src/domain/enterprise/labor-cost-reference.ts",
+      "sha256": "3aafc9c5120d6df4ec4d7e19cebca6933061c79caaaddf71dfbd37e279f9f2b3"
+    },
+    {
+      "path": "src/domain/enterprise/decision-currency-conversion.ts",
+      "sha256": "811cc50c54d874e9c39769fe2b3272f65c8d6f2e316a9fdcfcb996c663081692"
+    },
+    {
+      "path": "src/domain/enterprise/decision-macro-reference.ts",
+      "sha256": "18428a22774fdb56c6fea65740639cfbbc6363f36abfd1175b423851651e6ca8"
+    },
+    {
+      "path": "src/application/enterprise/mappers/decision-fx-reference.ts",
+      "sha256": "90363dc474a4f5a9d208afab92ea6572b9579e77308f726af2e59a198e5a23e5"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/evaluate-decision-reference-costs.ts",
+      "sha256": "41065abe7d1bcfaacd997aedcb1410defa511aaf8d8406a95b358ef167523b3f"
+    },
+    {
+      "path": "test/support/labor-and-fx.ts",
+      "sha256": "b53c4e99d2e4fdd58a2b06d9121128b97c3bb0aafc296855226a73cd283c1426"
+    },
+    {
+      "path": "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+      "sha256": "e081d8914543efc81cd8308fa7c2b0e27378abfef717cca92321574bae5ead82"
+    },
+    {
+      "path": "test/unit/domain/enterprise/decision-macro-reference.test.ts",
+      "sha256": "98770e705d0fdbcf2bcf6cde33593a32f5a591a2a6390b5600e366afede136d0"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/decision-fx-reference.test.ts",
+      "sha256": "29dac5c2c2233dce54f295a261552abb3d6c211aa57eeab80c5aac36441920e9"
+    },
+    {
+      "path": "test/unit/application/enterprise/evaluate-decision-reference-costs.test.ts",
+      "sha256": "7974a4ba14fccdda5f6c74ba263efc2f441fc75333d3f3e5debdda3d37e38c8d"
+    }
+  ],
+  "runs": [
+    {
+      "name": "dwi14-arch",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:19:17Z",
+      "utcEnd": "2026-10-10T12:19:45Z",
+      "seconds": 27.67026138305664,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-arch-result.json",
+      "resultSha256": "703286451f840c78a78593cfcf756b667ed7c35a1c66bb0564831f594cc7396d",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-arch.log",
+      "logSha256": "f55f5d92655396eb52ec58a21a45d3d9f69e381fad4c8ed132e58c3f958c350b",
+      "maxObservedBytes": 7624379364
+    },
+    {
+      "name": "dwi14-assembly-green",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/application/enterprise/evaluate-decision-reference-costs.test.ts",
+        "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+        "test/unit/domain/enterprise/decision-macro-reference.test.ts",
+        "test/unit/infrastructure/enterprise/decision-fx-reference.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:11:23Z",
+      "utcEnd": "2026-10-10T12:11:48Z",
+      "seconds": 25.457712173461914,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-assembly-green-result.json",
+      "resultSha256": "549e0aa86f385e1669e55cf5f5339e7470485512bd961db0a589c5d8ad9ba672",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-assembly-green.log",
+      "logSha256": "10a97b99266763337f3b9cf729ffddfcba7d0c98f0b92b19127710c98ccf1759",
+      "maxObservedBytes": 7624245622
+    },
+    {
+      "name": "dwi14-assembly-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/application/enterprise/evaluate-decision-reference-costs.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:09:42Z",
+      "utcEnd": "2026-10-10T12:09:54Z",
+      "seconds": 12.269968748092651,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-assembly-red-result.json",
+      "resultSha256": "b00ff81296500c90af247fe15ff4e24e9d040b54934cb0069e420b0ed7222cc7",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-assembly-red.log",
+      "logSha256": "8692c84d36d04afc4cc90a35be7ba2ee6df3269cfd204a1397aa59eceeefb105",
+      "maxObservedBytes": 7624221771
+    },
+    {
+      "name": "dwi14-domain-green",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+        "test/unit/domain/enterprise/decision-macro-reference.test.ts",
+        "test/unit/infrastructure/enterprise/decision-fx-reference.test.ts",
+        "test/unit/domain/enterprise/investment-cash-flow.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:08:27Z",
+      "utcEnd": "2026-10-10T12:08:39Z",
+      "seconds": 11.796849250793457,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-domain-green-result.json",
+      "resultSha256": "c3f34ea7fad14dcea75c41d2ebe71b777e636d717d54df810765f03d38250785",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-domain-green.log",
+      "logSha256": "bd861085eff2cff5e21e62683f4f364d38401477069d3912003dbcde1b590954",
+      "maxObservedBytes": 7624204780
+    },
+    {
+      "name": "dwi14-format-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/enterprise/labor-cost-reference.ts",
+        "src/domain/enterprise/decision-currency-conversion.ts",
+        "src/domain/enterprise/decision-macro-reference.ts",
+        "src/application/enterprise/mappers/decision-fx-reference.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-reference-costs.ts",
+        "test/support/labor-and-fx.ts",
+        "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+        "test/unit/domain/enterprise/decision-macro-reference.test.ts",
+        "test/unit/infrastructure/enterprise/decision-fx-reference.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-reference-costs.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:19:17Z",
+      "utcEnd": "2026-10-10T12:19:18Z",
+      "seconds": 1.4747161865234375,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-format-check-result.json",
+      "resultSha256": "c91509f72fe3bfb1bab70e6a3900ef4c4a27a98b095c54273f9c56a76fd3d90f",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-format-check.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "maxObservedBytes": 7624357023
+    },
+    {
+      "name": "dwi14-format-write",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/enterprise/labor-cost-reference.ts",
+        "src/domain/enterprise/decision-currency-conversion.ts",
+        "src/domain/enterprise/decision-macro-reference.ts",
+        "src/application/enterprise/mappers/decision-fx-reference.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-reference-costs.ts",
+        "test/support/labor-and-fx.ts",
+        "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+        "test/unit/domain/enterprise/decision-macro-reference.test.ts",
+        "test/unit/infrastructure/enterprise/decision-fx-reference.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-reference-costs.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:16:34Z",
+      "utcEnd": "2026-10-10T12:16:35Z",
+      "seconds": 1.1461613178253174,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-format-write-result.json",
+      "resultSha256": "9b660b76e88306c21b76cff04b7b8060b990e3c1d9c134fca3c435cbb3ee5adc",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-format-write.log",
+      "logSha256": "b52ccbb54208589b5784b9c853fbc90637717569687ae4b097acbc8a5591b304",
+      "maxObservedBytes": 7624288563
+    },
+    {
+      "name": "dwi14-labor-fx-green",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+        "test/unit/domain/services/currency-conversion.test.ts",
+        "test/unit/domain/value-objects/exchange-rate.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:04:46Z",
+      "utcEnd": "2026-10-10T12:04:57Z",
+      "seconds": 10.973922491073608,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-fx-green-result.json",
+      "resultSha256": "aa6837fa26d4d503783c789e364df9f46f8ed4437797108780833fd483fd0e45",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-fx-green.log",
+      "logSha256": "fb65d4603bc3aa2d90370fd77f30c0f7bea6e21a1c1d01638f5a0f6e148c450d",
+      "maxObservedBytes": 7624169097
+    },
+    {
+      "name": "dwi14-lint",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/domain/enterprise/labor-cost-reference.ts",
+        "src/domain/enterprise/decision-currency-conversion.ts",
+        "src/domain/enterprise/decision-macro-reference.ts",
+        "src/application/enterprise/mappers/decision-fx-reference.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-reference-costs.ts",
+        "test/support/labor-and-fx.ts",
+        "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+        "test/unit/domain/enterprise/decision-macro-reference.test.ts",
+        "test/unit/infrastructure/enterprise/decision-fx-reference.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-reference-costs.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:17:25Z",
+      "utcEnd": "2026-10-10T12:18:10Z",
+      "seconds": 45.297903537750244,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-lint-result.json",
+      "resultSha256": "a6d2f7a1d959d5bb6aeb97144d5f444c25a30936b4e8b74412513e98164f8682",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxObservedBytes": 7624345197
+    },
+    {
+      "name": "dwi14-macro-fx-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-macro-reference.test.ts",
+        "test/unit/infrastructure/enterprise/decision-fx-reference.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:06:20Z",
+      "utcEnd": "2026-10-10T12:06:53Z",
+      "seconds": 33.09421229362488,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-macro-fx-red-result.json",
+      "resultSha256": "b4d4bd8316cbce63c5d3ff10aa0d55689e326056a591658c72143afb73844809",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-macro-fx-red.log",
+      "logSha256": "58b0488d1b19cc47606296faadc519541943aab6a06a173a778954a679b78220",
+      "maxObservedBytes": 7624186508
+    },
+    {
+      "name": "dwi14-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:01:36Z",
+      "utcEnd": "2026-10-10T12:02:01Z",
+      "seconds": 24.449055671691895,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-red-result.json",
+      "resultSha256": "a77ba79c293462afe4a70c4f2ad84e2230d59c570db1c3664fad70bb1ed69e6a",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-red.log",
+      "logSha256": "f00948f84fdb821d09ea2911c79b4b7f518c140240a729038ed835580dec9c3d",
+      "maxObservedBytes": 7624149416
+    },
+    {
+      "name": "dwi14-synthetic-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+        "test/unit/domain/enterprise/decision-macro-reference.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:13:44Z",
+      "utcEnd": "2026-10-10T12:13:55Z",
+      "seconds": 11.052026510238647,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-synthetic-red-result.json",
+      "resultSha256": "db4c0875cd22789fb47d8588f6575fbb4af8347a5981c039e56d0146950f79bb",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-synthetic-red.log",
+      "logSha256": "05951071a5ac132779ae96d7b8bbf8dbea43bd67f4fe9be846e153974a1e9bd8",
+      "maxObservedBytes": 7624273212
+    },
+    {
+      "name": "dwi14-tests-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+        "test/unit/domain/enterprise/decision-macro-reference.test.ts",
+        "test/unit/infrastructure/enterprise/decision-fx-reference.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-reference-costs.test.ts",
+        "test/unit/domain/services/currency-conversion.test.ts",
+        "test/unit/domain/value-objects/exchange-rate.test.ts",
+        "test/unit/domain/enterprise/investment-cash-flow.test.ts",
+        "test/unit/domain/enterprise/operating-time.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:17:25Z",
+      "utcEnd": "2026-10-10T12:17:38Z",
+      "seconds": 12.91744875907898,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-tests-final-result.json",
+      "resultSha256": "840b0f247e8b97457ef0091e1c4d23e1c34714a0a19e4aa6991970d106ed7dca",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-tests-final.log",
+      "logSha256": "1ea5d81ba8b25c997d4596bba8644d82b015c412d2d5b4f2790db98bbba70b32",
+      "maxObservedBytes": 7624323533
+    },
+    {
+      "name": "dwi14-type-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:11:23Z",
+      "utcEnd": "2026-10-10T12:12:00Z",
+      "seconds": 37.27481961250305,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-type-1-result.json",
+      "resultSha256": "a5592df8aa7b120a20a6f2ef03e032e1911b770efbcadbb86d9d0987ca20cd9b",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-type-1.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7624245906
+    },
+    {
+      "name": "dwi14-type-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T12:17:25Z",
+      "utcEnd": "2026-10-10T12:17:45Z",
+      "seconds": 20.401109218597412,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-type-final-result.json",
+      "resultSha256": "186ca43b751944789053067398ecc4ee5926206f7e18f7ae5020422ae8e969fa",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-type-final.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7624323905
+    }
+  ],
+  "preservedNormalizedSha256": {
+    "drizzle/meta/_journal.json": "a2a22259ee0cba2d0a528cb9834369a20d2634ac20ed136d2c5b401cd2abf187",
+    "src/domain/enterprise/source-rights.ts": "6d002f16356349a3b62d4009f8505a0a99b754705738ab0187b624ef0c9ed772",
+    "src/domain/enterprise/operating-time.ts": "1294cf48605d5df72996210697c3f76f93f103281e0c858af7d5eb747b067089",
+    "src/domain/enterprise/discount-factor.ts": "b4e762f448afcc1bb6e89388936801dc7aec83c5f5f97de4cb5369ebcc758d26",
+    "src/domain/enterprise/investment-cash-flow.ts": "091e29f8bf5ffa883e1869047debdb07bd7d7f97ebd30ddba9607e1a1972f9e9",
+    "src/domain/value-objects/exchange-rate.ts": "1aadc70e9612467b7aedd455da8d211eefad4f58e21a53936e42e167f96c2413",
+    "src/domain/services/currency-conversion.ts": "7ff02cb96e0f5a998e290453e58984f192a9882619718bbbf66132ee15528dc3",
+    "src/domain/enterprise/decision-provider-unit-cost.ts": "1753ff2ee57ff958df4a40c4c90640b1b7a8994cb872dff0471e45ee48b2b42f",
+    "src/domain/enterprise/korean-electricity-cost.ts": "c056309858806eb3df1409ed04e078175615c554a44dc86ac2cc870e825b2ab7",
+    "src/infrastructure/reference-data/gpu-prices/2026-10.json": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+    "src/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492",
+    "src/infrastructure/reference-data/releases/2026-06-workbook.json": "68caabe8809562c11b4dcec7852f9c78508e99414d837744fe2c45f04cb86754",
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/existing-task-map.csv": "70a5d7252605236019218142f1b962e3554fd9fa1cea2a041864ed47ee7be72f",
+    "docs/plans/enterprise-decision-workflow/existing-acceptance-map.csv": "6b39397fb539b710fe5f7cfd8c082184d7983962085de25fb5c87d2fe86039c1"
+  },
+  "redGreen": {
+    "missingLaborFx": "dwi14-red",
+    "missingMacroAndFixedFx": "dwi14-macro-fx-red",
+    "missingAssembly": "dwi14-assembly-red",
+    "syntheticPropagation": "dwi14-synthetic-red",
+    "final": "dwi14-tests-final"
+  },
+  "oracles": [
+    {
+      "case": "monthly labor",
+      "formula": "3200000/160*1.25*120/60",
+      "expected": "50000",
+      "actual": "50000",
+      "currency": "KRW"
+    },
+    {
+      "case": "DBE-17 burden included",
+      "formula": "3200000/160*120/60",
+      "expected": "40000",
+      "actual": "40000",
+      "currency": "KRW"
+    },
+    {
+      "case": "productive hours",
+      "formula": "3200000/160*1.25/0.8*120/60",
+      "expected": "62500",
+      "actual": "62500",
+      "currency": "KRW"
+    },
+    {
+      "case": "no display-rounding reuse",
+      "formula": "1/3*180/60",
+      "expected": "1",
+      "actual": "1",
+      "currency": "KRW"
+    },
+    {
+      "case": "DBE-12 missing FX",
+      "expected": {
+        "amount": null,
+        "knownKrwPartial": "50000",
+        "originalUsd": "10"
+      },
+      "actual": {
+        "amount": null,
+        "knownKrwPartial": "50000",
+        "originalUsd": "10"
+      }
+    },
+    {
+      "case": "combined supplier and labor",
+      "formula": "24*1400+50000",
+      "expected": "83600",
+      "actual": "83600",
+      "currency": "KRW"
+    },
+    {
+      "case": "existing public FX snapshot",
+      "formula": "10*1355.05",
+      "expected": "13550.5",
+      "actual": "13550.5",
+      "currency": "KRW",
+      "asOf": "2026-09-25"
+    }
+  ],
+  "publicData": {
+    "existingFxUsed": "2026-06-workbook:KRW",
+    "sourceRights": "unconfirmed; not upgraded",
+    "newOfficialWageOrMacroPublished": false,
+    "newSourceBytesCaptured": false,
+    "researchLocations": [
+      "https://laborstat.moel.go.kr/lsm/bbs/selectBbsList.do?bbsId=LSS106&leftMenuId=0010001100116&menuId=001000110011685264",
+      "https://www.bok.or.kr/portal/submain/submain/sts.do?menuNo=200094&viewType=SUBMAIN"
+    ]
+  },
+  "fixtures": "임금·부담·지수·할인·고객 수량은 합성 산술 fixture. 기존 고정 FX 수치만 별도 실제 번들로 검증",
+  "accessValidation": "required at DWI-16 caller; pure calculations and hashes do not grant current access or source rights",
+  "schemaChanged": false,
+  "httpAdded": false,
+  "browserVerified": false,
+  "storage": {
+    "capBytes": 8589934592,
+    "minimumFreeBytes": 17179869184,
+    "deletedExistingEvidence": false
+  },
+  "customerConnection": "held",
+  "customerEndpointCalls": 0,
+  "productionRelease": "not_requested",
+  "remainingVerification": [
+    "DWI-11/14 공식 임금·거시·FX 발행 및 현재 권리",
+    "DWI-15 추정 범위·확인 우선순위",
+    "DWI-16 입력 합성 의존·현재 접근·안건 평가 저장",
+    "DWI-23 화면·DWI-39 내보내기",
+    "전체 품질·실제 PG·복원·브라우저"
+  ]
+}
