@@ -30,17 +30,17 @@ test('소유 키보드·오류 복원: Goodput 음수/자릿수·작은 양수/�
   await page.getByRole('button', { name: '서버 TC 미리보기', exact: true }).click()
   await expect(page.getByTestId('tc-preview-unit-cost')).toContainText('OUTCOME_NOT_MEASURED')
   await page.goto('/enterprise/synthetic-server')
-  const nav = page.getByRole('navigation', { name: '상세 보기', exact: true }),
-    tc = nav.getByRole('button', { name: 'TC 고정', exact: true }),
-    actual = nav.getByRole('button', { name: '실적·경제성', exact: true })
+  const nav = page.getByRole('tablist', { name: '서버 검토', exact: true }),
+    tc = nav.getByRole('tab', { name: 'TC 고정', exact: true }),
+    actual = nav.getByRole('tab', { name: '실적·경제성', exact: true })
   await tc.focus()
   await tc.press('ArrowRight')
   await expect(actual).toBeFocused()
-  await expect(actual).toHaveAttribute('aria-current', 'page')
+  await expect(actual).toHaveAttribute('aria-selected', 'true')
   await expect.poll(() => new URL(page.url()).searchParams.get('reviewView')).toBe('실적·경제성')
   await actual.press('Home')
   await expect(tc).toBeFocused()
-  await expect(tc).toHaveAttribute('aria-current', 'page')
+  await expect(tc).toHaveAttribute('aria-selected', 'true')
   await tc.press('End')
   await expect(actual).toBeFocused()
   await actual.press('ArrowRight')
@@ -48,7 +48,7 @@ test('소유 키보드·오류 복원: Goodput 음수/자릿수·작은 양수/�
   await tc.press('ArrowLeft')
   await expect(actual).toBeFocused()
   await page.reload()
-  await expect(actual).toHaveAttribute('aria-current', 'page')
+  await expect(actual).toHaveAttribute('aria-selected', 'true')
   const out = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/keyboard-fields`
   await mkdir(out, { recursive: true })
   await page.screenshot({ path: `${out}/review-view.png`, fullPage: true })

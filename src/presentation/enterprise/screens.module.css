@@ -278,35 +278,6 @@
   font-size: 24px;
   line-height: 1.35;
 }
-.localTabs {
-  display: flex;
-  gap: 20px;
-  border-bottom: 1px solid var(--enterprise-line);
-  margin: -4px 0 16px;
-  overflow-x: auto;
-}
-.localTabs button {
-  border: 0;
-  border-bottom: 3px solid transparent;
-  padding: 10px 8px;
-  background: transparent;
-  color: #304a78;
-  font: inherit;
-  font-size: 16px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.localTabs button[aria-current] {
-  border-bottom-color: var(--enterprise-blue);
-  color: var(--enterprise-blue);
-  font-weight: 700;
-}
-.topTabs {
-  min-height: 50px;
-  margin: -14px -15px 0 -12px;
-  padding: 0 25px;
-  background: var(--enterprise-white);
-}
 .empty {
   padding: 38px 20px;
   text-align: center;
@@ -491,10 +462,6 @@
   .table tbody tr small {
     display: block;
   }
-  .topTabs {
-    margin: -12px -12px 0;
-    padding: 0 12px;
-  }
   .form input,
   .form select,
   .form textarea {
@@ -531,9 +498,6 @@
   .branches {
     grid-template-columns: minmax(0, 1fr);
   }
-  .localTabs button {
-    min-height: 44px;
-  }
   .desktopOnly {
     display: none;
   }
@@ -544,7 +508,7 @@
 @media print {
   .actions,
   .filters,
-  .localTabs {
+  .stack [role='tablist'] {
     display: none;
   }
   .panel {

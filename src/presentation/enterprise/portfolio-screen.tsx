@@ -1,18 +1,16 @@
 'use client'
 
-import { useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useId, useState, type CSSProperties } from 'react'
 import type {
   DemoPortfolioCode,
   PortfolioScreenDto,
   PortfolioScreenSummaryDto,
 } from '@/application/enterprise/dtos/portfolio-screen'
 import { EnterpriseIcon } from './enterprise-shell'
+import { PlatformTabs } from '@/presentation/components/platform/platform-tabs'
+import { formatScreenAmount as amount } from './screen-primitives'
 import styles from './portfolio-screen.module.css'
 
-function amount(value: string) {
-  const [integer, fraction] = value.split('.')
-  return `${integer!.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}${fraction ? `.${fraction}` : ''}`
-}
 interface PortfolioScreenProps {
   readonly dto: PortfolioScreenDto
   readonly onToggle: (code: DemoPortfolioCode) => void
@@ -87,6 +85,7 @@ export function PortfolioScreen({
   canSaveReview = false,
   saving = false,
 }: PortfolioScreenProps) {
+  const evidencePanelId = useId()
   const [localQuery, setLocalQuery] = useState('')
   const query = controlledQuery ?? localQuery
   const setQuery = onQueryChange ?? setLocalQuery
@@ -105,20 +104,6 @@ export function PortfolioScreen({
   const qualityEvidenceCount = dto.evidence.filter(
     (item) => item.code === evidenceCode && item.state === 'missing',
   ).length
-  function changeEvidenceTab(event: KeyboardEvent<HTMLButtonElement>) {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
-    event.preventDefault()
-    const next =
-      event.key === 'Home'
-        ? 'cost'
-        : event.key === 'End'
-          ? 'quality'
-          : evidenceTab === 'cost'
-            ? 'quality'
-            : 'cost'
-    setEvidenceTab(next)
-    document.getElementById(`enterprise-evidence-${next}`)?.focus()
-  }
   return (
     <>
       <div className={styles.workspace}>
@@ -448,36 +433,20 @@ export function PortfolioScreen({
                 <span>{evidenceCode}</span>
                 {selectedEvidence.name}
               </h3>
-              <div className={styles.evidenceTabs} role="tablist" aria-label="합성 근거 자료 종류">
-                <button
-                  id="enterprise-evidence-cost"
-                  type="button"
-                  role="tab"
-                  aria-controls="enterprise-evidence-content"
-                  aria-selected={evidenceTab === 'cost'}
-                  tabIndex={evidenceTab === 'cost' ? 0 : -1}
-                  onKeyDown={changeEvidenceTab}
-                  onClick={() => setEvidenceTab('cost')}
-                >
-                  원가·계약 근거 ({selectedEvidence.evidenceCount})
-                </button>
-                <button
-                  id="enterprise-evidence-quality"
-                  type="button"
-                  role="tab"
-                  aria-controls="enterprise-evidence-content"
-                  aria-selected={evidenceTab === 'quality'}
-                  tabIndex={evidenceTab === 'quality' ? 0 : -1}
-                  onKeyDown={changeEvidenceTab}
-                  onClick={() => setEvidenceTab('quality')}
-                >
-                  품질 자료 ({qualityEvidenceCount})
-                </button>
-              </div>
+              <PlatformTabs
+                label="합성 근거 자료 종류"
+                items={[
+                  { id: 'cost', label: `원가·계약 근거 (${selectedEvidence.evidenceCount})` },
+                  { id: 'quality', label: `품질 자료 (${qualityEvidenceCount})` },
+                ]}
+                selected={evidenceTab}
+                onSelect={setEvidenceTab}
+                panelId={evidencePanelId}
+              />
               <div
-                id="enterprise-evidence-content"
+                id={evidencePanelId}
                 role="tabpanel"
-                aria-labelledby={`enterprise-evidence-${evidenceTab}`}
+                aria-labelledby={`${evidencePanelId}-${evidenceTab}`}
                 className={styles.evidenceTableScroll}
               >
                 <table

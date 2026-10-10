@@ -145,12 +145,12 @@ test('V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·
   request,
 }) => {
   await ready(page, 'actuals')
-  await expect(page.getByRole('button', { name: 'TC 고정', exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'TC 고정', exact: true }).click()
+  await expect(page.getByRole('tab', { name: 'TC 고정', exact: true })).toBeVisible()
+  await page.getByRole('tab', { name: 'TC 고정', exact: true }).click()
   await expect(page.getByRole('button', { name: '서버 TC 미리보기', exact: true })).toBeVisible()
   await evidence(page, 'tab-selected-TC')
   await page.reload()
-  await expect(page.getByRole('button', { name: 'TC 고정', exact: true })).toBeVisible()
+  await expect(page.getByRole('tab', { name: 'TC 고정', exact: true })).toBeVisible()
   const restored =
     (await page.getByRole('button', { name: '서버 TC 미리보기', exact: true }).count()) > 0
   await fact(page, 'UX12', 'view-tab-reload-restoration', restored, {
@@ -158,7 +158,7 @@ test('V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·
     afterReload: await page.getByRole('button').allTextContents(),
   })
   await evidence(page, 'tab-reloaded')
-  await page.getByRole('button', { name: '실적·경제성', exact: true }).click()
+  await page.getByRole('tab', { name: '실적·경제성', exact: true }).click()
   await fact(
     page,
     'C10',

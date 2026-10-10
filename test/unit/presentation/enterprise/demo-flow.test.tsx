@@ -57,7 +57,7 @@ describe('승인한 전사 11개 화면의 데모 흐름', () => {
   it('비용 기준 전환은 현금을 기간 원가로 승격하지 않는다', async () => {
     const user = userEvent.setup()
     render(<DemoEconomicsClient />)
-    await user.click(screen.getByRole('button', { name: '기간 원가' }))
+    await user.click(screen.getByRole('tab', { name: '기간 원가' }))
     expect(screen.getByRole('region', { name: '기간 원가 · 미산정' })).toHaveTextContent(
       '기간 원가 미산정',
     )

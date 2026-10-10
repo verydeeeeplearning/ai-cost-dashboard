@@ -150,7 +150,7 @@ test('수리 TC: 900만×6개월·미확인1·0.001·작은 양수·큰 금액·
 })
 test('수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 합성 계획', async ({ page, request }) => {
   await ready(page, 'actuals')
-  await click(page, '실적·경제성')
+  await page.getByRole('tab', { name: '실적·경제성', exact: true }).click()
   for (const kind of ['labor', 'quality']) {
     await page.getByLabel('실적 종류').selectOption(kind)
     await page.getByLabel('실적 코호트 ID').fill(`${kind}-${randomUUID()}`)

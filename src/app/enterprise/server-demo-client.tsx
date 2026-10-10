@@ -1,5 +1,5 @@
 'use client'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { SyntheticServerBootstrap } from '@/application/enterprise/dtos/synthetic-server'
 import type { MeasurementKind } from '@/domain/enterprise/measurement-dataset'
 import type { EnterpriseMeasurement } from '@/domain/enterprise/measurement-record'
@@ -24,12 +24,8 @@ import { ServerTcaPanel } from '@/presentation/enterprise/server-tca-panel'
 import { ServerBillingScopePanel } from './server/server-billing-scope-panel'
 import { localSyntheticToken } from './server/server-workspace-session'
 import { ServerMeasurementPanel } from '@/presentation/enterprise/server-measurement-panel'
-import {
-  ScreenAction,
-  ScreenLink,
-  ScreenNotice,
-  ScreenTabs,
-} from '@/presentation/enterprise/screen-primitives'
+import { ScreenAction, ScreenLink, ScreenNotice } from '@/presentation/enterprise/screen-primitives'
+import { PlatformTabs } from '@/presentation/components/platform/platform-tabs'
 import styles from '@/presentation/enterprise/screens.module.css'
 import { EnterpriseShell } from '@/presentation/enterprise/enterprise-shell'
 const localSession = localSyntheticToken
@@ -50,6 +46,8 @@ export function ServerDemoClient({
   embedded = false,
   initialScreen = 'TC 고정',
 }: { embedded?: boolean; initialScreen?: string } = {}) {
+  const tabPanelId = useId()
+  const tabLabels = ['TC 고정', '실적·경제성']
   const [bootstrap, setBootstrap] = useState<SyntheticServerBootstrap | null>(null),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(true),
@@ -218,11 +216,14 @@ export function ServerDemoClient({
         }}
       />
       {busy && <p role="status">서버에서 현재 권한·고정 입력을 확인 중입니다.</p>}
-      <ScreenTabs
-        labels={['TC 고정', '실적·경제성']}
-        current={screen}
-        onChange={(next) => {
+      <PlatformTabs
+        label="서버 검토"
+        items={tabLabels.map((label, index) => ({ id: String(index), label }))}
+        selected={String(tabLabels.indexOf(screen))}
+        panelId={tabPanelId}
+        onSelect={(index) => {
           if (!busy) {
+            const next = tabLabels[Number(index)]!
             setScreen(next)
             const url = new URL(window.location.href)
             url.searchParams.set('reviewView', next)
@@ -231,235 +232,243 @@ export function ServerDemoClient({
           }
         }}
       />
-      {bootstrap && scope && screen === 'TC 고정' && (
-        <ServerTcaPanel
-          initial={bootstrap.scenario}
-          outcomeContext={bootstrap.measurement.fields}
-          view={view}
-          file={file}
-          busy={busy}
-          preview={preview}
-          actions={{
-            invalidatePreview: () => setPreview(null),
-            preview: (scenario) =>
-              task(async (signal) => {
-                setPreview(null)
-                const fresh = await tca.preview(scope, scenario, signal)
-                setPreview(fresh)
-              }),
-            freeze: (scenario, document) =>
-              task(async (signal) => {
-                const body = { scenario, previewFingerprint: document.fingerprint },
-                  saved = await tca.freeze(scope, body, commandKey('tca-freeze', body), signal)
-                updateIds({ tcaRun: saved.id })
-                setView(await tca.read(scope, saved.id, signal))
-              }),
-            read: (runId) =>
-              task(async (signal) => {
-                setView(null)
-                const fresh = await tca.read(scope, runId, signal)
-                setView(fresh)
-                updateIds({ tcaRun: fresh.runId })
-              }),
-            exportCsv: (projection) =>
-              task(async (signal) => {
-                if (!view) throw new Error('고정 실행을 조회해 주세요.')
-                const received = await tca.exportCsv(
-                  scope,
-                  view.runId,
-                  view.fingerprint,
-                  projection,
-                  signal,
-                )
-                setFile(received)
-                const blob = new Blob([received.content], { type: received.mimeType }),
-                  url = URL.createObjectURL(blob),
-                  anchor = document.createElement('a')
-                anchor.href = url
-                anchor.download = received.fileName
-                anchor.click()
-                URL.revokeObjectURL(url)
-              }),
-          }}
-        />
-      )}
-      {bootstrap && scope && screen === '실적·경제성' && <ServerBillingScopePanel />}
-      {bootstrap && scope && screen === '실적·경제성' && (
-        <SyntheticMeasurementPlan scope={scope} serviceId={bootstrap.serviceId} />
-      )}
-      {bootstrap && scope && screen === '실적·경제성' && (
-        <ServerMeasurementPanel
-          initialKind={measurementKind}
-          examples={measurementExamples(bootstrap)}
-          initialText={measurementExamples(bootstrap)[measurementKind]}
-          initialCohortId={
-            dataset?.revision.cohort.cohortId ?? bootstrap.measurement.fields.cohort.cohortId
-          }
-          imported={imported}
-          dataset={dataset}
-          economic={economic}
-          busy={busy}
-          actions={{
-            invalidateImport: () => {
-              setImported(null)
-              setEconomic(null)
-            },
-            selectKind: (kind) => {
-              setMeasurementKind(kind)
-              setImported(null)
-              setDataset(null)
-              setEconomic(null)
-              const url = new URL(window.location.href)
-              url.searchParams.set('measurementKind', kind)
-              for (const name of ['importId', 'datasetRevision', 'economicRun']) {
-                const current =
-                  url.searchParams.get(name) ??
-                  sessionStorage.getItem(`enterprise-server-ref:${name}`)
-                if (current)
-                  sessionStorage.setItem(
-                    `enterprise-server-ref:${measurementKind}-${name}`,
-                    current,
+      <div
+        id={tabPanelId}
+        role="tabpanel"
+        aria-labelledby={`${tabPanelId}-${tabLabels.indexOf(screen)}`}
+        className={styles.stack}
+      >
+        {bootstrap && scope && screen === 'TC 고정' && (
+          <ServerTcaPanel
+            initial={bootstrap.scenario}
+            outcomeContext={bootstrap.measurement.fields}
+            view={view}
+            file={file}
+            busy={busy}
+            preview={preview}
+            actions={{
+              invalidatePreview: () => setPreview(null),
+              preview: (scenario) =>
+                task(async (signal) => {
+                  setPreview(null)
+                  const fresh = await tca.preview(scope, scenario, signal)
+                  setPreview(fresh)
+                }),
+              freeze: (scenario, document) =>
+                task(async (signal) => {
+                  const body = { scenario, previewFingerprint: document.fingerprint },
+                    saved = await tca.freeze(scope, body, commandKey('tca-freeze', body), signal)
+                  updateIds({ tcaRun: saved.id })
+                  setView(await tca.read(scope, saved.id, signal))
+                }),
+              read: (runId) =>
+                task(async (signal) => {
+                  setView(null)
+                  const fresh = await tca.read(scope, runId, signal)
+                  setView(fresh)
+                  updateIds({ tcaRun: fresh.runId })
+                }),
+              exportCsv: (projection) =>
+                task(async (signal) => {
+                  if (!view) throw new Error('고정 실행을 조회해 주세요.')
+                  const received = await tca.exportCsv(
+                    scope,
+                    view.runId,
+                    view.fingerprint,
+                    projection,
+                    signal,
                   )
-                const next = sessionStorage.getItem(`enterprise-server-ref:${kind}-${name}`)
-                if (next) {
-                  url.searchParams.set(name, next)
-                  sessionStorage.setItem(`enterprise-server-ref:${name}`, next)
-                } else {
-                  url.searchParams.delete(name)
-                  sessionStorage.removeItem(`enterprise-server-ref:${name}`)
-                }
-              }
-              window.history.replaceState(window.history.state, '', url)
-              sessionStorage.setItem('enterprise-server-kind', kind)
-              void task(async (signal) => {
-                const importId = url.searchParams.get('importId'),
-                  datasetId = url.searchParams.get('datasetRevision'),
-                  economicId = url.searchParams.get('economicRun')
-                if (importId) setImported(await measurements.readImport(scope, importId, signal))
-                if (datasetId) setDataset(await measurements.readDataset(scope, datasetId, signal))
-                if (economicId)
-                  setEconomic(await measurements.readEconomic(scope, economicId, signal))
-              }).catch(() => {})
-            },
-            preview: (text, cohortId, kind) =>
-              task(async (signal) => {
-                const input = {
-                  ...bootstrap.measurement,
-                  sourceText: text,
-                  fields: {
-                    ...bootstrap.measurement.fields,
-                    measurementKind: kind,
-                    unit: kind === 'labor' ? 'person_minute' : bootstrap.measurement.fields.unit,
-                    cohort: {
-                      ...bootstrap.measurement.fields.cohort,
-                      cohortId,
-                      expectedPopulationCount:
-                        kind === 'outcome'
-                          ? bootstrap.measurement.fields.cohort.expectedPopulationCount
-                          : null,
-                    },
-                  },
-                }
+                  setFile(received)
+                  const blob = new Blob([received.content], { type: received.mimeType }),
+                    url = URL.createObjectURL(blob),
+                    anchor = document.createElement('a')
+                  anchor.href = url
+                  anchor.download = received.fileName
+                  anchor.click()
+                  URL.revokeObjectURL(url)
+                }),
+            }}
+          />
+        )}
+        {bootstrap && scope && screen === '실적·경제성' && <ServerBillingScopePanel />}
+        {bootstrap && scope && screen === '실적·경제성' && (
+          <SyntheticMeasurementPlan scope={scope} serviceId={bootstrap.serviceId} />
+        )}
+        {bootstrap && scope && screen === '실적·경제성' && (
+          <ServerMeasurementPanel
+            initialKind={measurementKind}
+            examples={measurementExamples(bootstrap)}
+            initialText={measurementExamples(bootstrap)[measurementKind]}
+            initialCohortId={
+              dataset?.revision.cohort.cohortId ?? bootstrap.measurement.fields.cohort.cohortId
+            }
+            imported={imported}
+            dataset={dataset}
+            economic={economic}
+            busy={busy}
+            actions={{
+              invalidateImport: () => {
                 setImported(null)
                 setEconomic(null)
-                const fresh = await measurements.previewMeasurement(
-                  scope,
-                  input,
-                  commandKey('measurement-preview', input),
-                  signal,
-                )
-                setImported(fresh)
-                updateIds({ importId: fresh.import.id, [kind + '-importId']: fresh.import.id })
-              }),
-            validate: () =>
-              task(async (signal) => {
-                if (!imported) throw new Error('import를 먼저 조회해 주세요.')
-                const input = {
-                  expectedGeneration: imported.import.generation,
-                  mappingRevisionId: imported.import.mappingRevisionId,
-                }
-                await measurements.validateMeasurement(
-                  scope,
-                  imported.import.id,
-                  input,
-                  commandKey('measurement-validate', { id: imported.import.id, ...input }),
-                  signal,
-                )
-                setImported(await measurements.readImport(scope, imported.import.id, signal))
-              }),
-            confirm: () =>
-              task(async (signal) => {
-                if (!imported?.import.validationHash) throw new Error('서버 검증이 필요합니다.')
-                const input = {
-                  expectedImportGeneration: imported.import.generation,
-                  validationHash: imported.import.validationHash,
-                  expectedRevisionId: dataset?.revision.id ?? null,
-                  expectedGeneration: dataset?.generation ?? 0,
-                  ...(dataset ? { datasetId: dataset.revision.entityId } : {}),
-                }
-                const saved = await measurements.confirmMeasurement(
-                  scope,
-                  imported.import.id,
-                  input,
-                  commandKey('measurement-confirm', { id: imported.import.id, ...input }),
-                  signal,
-                )
-                updateIds({
-                  datasetRevision: saved.revision.id,
-                  [saved.revision.measurementKind + '-datasetRevision']: saved.revision.id,
-                })
-                setDataset(await measurements.readDataset(scope, saved.revision.id, signal))
-                setImported(await measurements.readImport(scope, imported.import.id, signal))
-                setEconomic(null)
-              }),
-            reject: () =>
-              task(async (signal) => {
-                if (!imported) throw new Error('import가 필요합니다.')
-                await measurements.rejectMeasurement(
-                  scope,
-                  imported.import.id,
-                  imported.import.generation,
-                  commandKey('measurement-reject', {
-                    id: imported.import.id,
-                    generation: imported.import.generation,
-                  }),
-                  signal,
-                )
-                setImported(await measurements.readImport(scope, imported.import.id, signal))
-              }),
-            read: () =>
-              task(async (signal) => {
-                if (!dataset) throw new Error('확정 실적이 필요합니다.')
-                const id = dataset.revision.id
+              },
+              selectKind: (kind) => {
+                setMeasurementKind(kind)
+                setImported(null)
                 setDataset(null)
-                setDataset(await measurements.readDataset(scope, id, signal))
-              }),
-            economic: (investment) =>
-              task(async (signal) => {
-                if (!dataset) throw new Error('확정 실적이 필요합니다.')
-                const input = {
-                  serviceId: bootstrap.serviceId,
-                  costLedgerRevisionId: bootstrap.costLedgerRevisionId,
-                  outcomeDatasetRevisionId: dataset.revision.id,
-                  valueRevisionIds: bootstrap.valueRevisionIds,
-                  investmentAssumption: investment.trim() || null,
-                }
                 setEconomic(null)
-                const saved = await measurements.evaluateEconomic(
-                  scope,
-                  input,
-                  commandKey('economic', input),
-                  signal,
-                )
-                setEconomic(await measurements.readEconomic(scope, saved.id, signal))
-                updateIds({
-                  economicRun: saved.id,
-                  [dataset.revision.measurementKind + '-economicRun']: saved.id,
-                })
-              }),
-          }}
-        />
-      )}
+                const url = new URL(window.location.href)
+                url.searchParams.set('measurementKind', kind)
+                for (const name of ['importId', 'datasetRevision', 'economicRun']) {
+                  const current =
+                    url.searchParams.get(name) ??
+                    sessionStorage.getItem(`enterprise-server-ref:${name}`)
+                  if (current)
+                    sessionStorage.setItem(
+                      `enterprise-server-ref:${measurementKind}-${name}`,
+                      current,
+                    )
+                  const next = sessionStorage.getItem(`enterprise-server-ref:${kind}-${name}`)
+                  if (next) {
+                    url.searchParams.set(name, next)
+                    sessionStorage.setItem(`enterprise-server-ref:${name}`, next)
+                  } else {
+                    url.searchParams.delete(name)
+                    sessionStorage.removeItem(`enterprise-server-ref:${name}`)
+                  }
+                }
+                window.history.replaceState(window.history.state, '', url)
+                sessionStorage.setItem('enterprise-server-kind', kind)
+                void task(async (signal) => {
+                  const importId = url.searchParams.get('importId'),
+                    datasetId = url.searchParams.get('datasetRevision'),
+                    economicId = url.searchParams.get('economicRun')
+                  if (importId) setImported(await measurements.readImport(scope, importId, signal))
+                  if (datasetId)
+                    setDataset(await measurements.readDataset(scope, datasetId, signal))
+                  if (economicId)
+                    setEconomic(await measurements.readEconomic(scope, economicId, signal))
+                }).catch(() => {})
+              },
+              preview: (text, cohortId, kind) =>
+                task(async (signal) => {
+                  const input = {
+                    ...bootstrap.measurement,
+                    sourceText: text,
+                    fields: {
+                      ...bootstrap.measurement.fields,
+                      measurementKind: kind,
+                      unit: kind === 'labor' ? 'person_minute' : bootstrap.measurement.fields.unit,
+                      cohort: {
+                        ...bootstrap.measurement.fields.cohort,
+                        cohortId,
+                        expectedPopulationCount:
+                          kind === 'outcome'
+                            ? bootstrap.measurement.fields.cohort.expectedPopulationCount
+                            : null,
+                      },
+                    },
+                  }
+                  setImported(null)
+                  setEconomic(null)
+                  const fresh = await measurements.previewMeasurement(
+                    scope,
+                    input,
+                    commandKey('measurement-preview', input),
+                    signal,
+                  )
+                  setImported(fresh)
+                  updateIds({ importId: fresh.import.id, [kind + '-importId']: fresh.import.id })
+                }),
+              validate: () =>
+                task(async (signal) => {
+                  if (!imported) throw new Error('import를 먼저 조회해 주세요.')
+                  const input = {
+                    expectedGeneration: imported.import.generation,
+                    mappingRevisionId: imported.import.mappingRevisionId,
+                  }
+                  await measurements.validateMeasurement(
+                    scope,
+                    imported.import.id,
+                    input,
+                    commandKey('measurement-validate', { id: imported.import.id, ...input }),
+                    signal,
+                  )
+                  setImported(await measurements.readImport(scope, imported.import.id, signal))
+                }),
+              confirm: () =>
+                task(async (signal) => {
+                  if (!imported?.import.validationHash) throw new Error('서버 검증이 필요합니다.')
+                  const input = {
+                    expectedImportGeneration: imported.import.generation,
+                    validationHash: imported.import.validationHash,
+                    expectedRevisionId: dataset?.revision.id ?? null,
+                    expectedGeneration: dataset?.generation ?? 0,
+                    ...(dataset ? { datasetId: dataset.revision.entityId } : {}),
+                  }
+                  const saved = await measurements.confirmMeasurement(
+                    scope,
+                    imported.import.id,
+                    input,
+                    commandKey('measurement-confirm', { id: imported.import.id, ...input }),
+                    signal,
+                  )
+                  updateIds({
+                    datasetRevision: saved.revision.id,
+                    [saved.revision.measurementKind + '-datasetRevision']: saved.revision.id,
+                  })
+                  setDataset(await measurements.readDataset(scope, saved.revision.id, signal))
+                  setImported(await measurements.readImport(scope, imported.import.id, signal))
+                  setEconomic(null)
+                }),
+              reject: () =>
+                task(async (signal) => {
+                  if (!imported) throw new Error('import가 필요합니다.')
+                  await measurements.rejectMeasurement(
+                    scope,
+                    imported.import.id,
+                    imported.import.generation,
+                    commandKey('measurement-reject', {
+                      id: imported.import.id,
+                      generation: imported.import.generation,
+                    }),
+                    signal,
+                  )
+                  setImported(await measurements.readImport(scope, imported.import.id, signal))
+                }),
+              read: () =>
+                task(async (signal) => {
+                  if (!dataset) throw new Error('확정 실적이 필요합니다.')
+                  const id = dataset.revision.id
+                  setDataset(null)
+                  setDataset(await measurements.readDataset(scope, id, signal))
+                }),
+              economic: (investment) =>
+                task(async (signal) => {
+                  if (!dataset) throw new Error('확정 실적이 필요합니다.')
+                  const input = {
+                    serviceId: bootstrap.serviceId,
+                    costLedgerRevisionId: bootstrap.costLedgerRevisionId,
+                    outcomeDatasetRevisionId: dataset.revision.id,
+                    valueRevisionIds: bootstrap.valueRevisionIds,
+                    investmentAssumption: investment.trim() || null,
+                  }
+                  setEconomic(null)
+                  const saved = await measurements.evaluateEconomic(
+                    scope,
+                    input,
+                    commandKey('economic', input),
+                    signal,
+                  )
+                  setEconomic(await measurements.readEconomic(scope, saved.id, signal))
+                  updateIds({
+                    economicRun: saved.id,
+                    [dataset.revision.measurementKind + '-economicRun']: saved.id,
+                  })
+                }),
+            }}
+          />
+        )}
+      </div>
     </div>
   )
   if (embedded) return content

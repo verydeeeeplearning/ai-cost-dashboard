@@ -1,17 +1,17 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import type { OperationsScreenDto } from '@/application/enterprise/dtos/demo-screens'
 import {
   ScreenPanel,
   ScreenNotice,
   ScreenTable,
-  ScreenTabs,
   ScreenAction,
   ScreenLink,
   formatScreenAmount as amount,
 } from './screen-primitives'
 import { DEMO_SCREEN_PATHS as paths } from '@/application/enterprise/dtos/screen-context'
+import { PlatformTabs } from '@/presentation/components/platform/platform-tabs'
 import styles from './screens.module.css'
 
 export interface OperationsFields {
@@ -33,6 +33,8 @@ export function OperationsScreen({
   readonly redeploymentPanel?: ReactNode
   readonly error?: string
 }) {
+  const tabPanelId = useId()
+  const tabLabels = ['업무 단계', '수요 정책', '재투입 계획']
   const [values, setValues] = useState<OperationsFields>({
       inquiries: dto.inquiries,
       retryPercent: dto.retryPercent,
@@ -126,52 +128,61 @@ export function OperationsScreen({
         </ScreenPanel>
       </div>
       <ScreenPanel title="월간 운영 흐름">
-        <ScreenTabs
-          labels={['업무 단계', '수요 정책', '재투입 계획']}
-          current={tab}
-          onChange={setTab}
+        <PlatformTabs
+          label="업무 운영"
+          items={tabLabels.map((label, index) => ({ id: String(index), label }))}
+          selected={String(tabLabels.indexOf(tab))}
+          onSelect={(index) => setTab(tabLabels[Number(index)]!)}
+          panelId={tabPanelId}
         />
-        {tab === '업무 단계' ? (
-          <>
-            <div className={styles.workflow}>
-              <div>
-                문의 접수<strong>{amount(dto.inquiries)}건</strong>
+        <div
+          id={tabPanelId}
+          role="tabpanel"
+          aria-labelledby={`${tabPanelId}-${tabLabels.indexOf(tab)}`}
+          className={styles.stack}
+        >
+          {tab === '업무 단계' ? (
+            <>
+              <div className={styles.workflow}>
+                <div>
+                  문의 접수<strong>{amount(dto.inquiries)}건</strong>
+                </div>
+                <div>
+                  AI 초안 생성<strong>{amount(dto.calls)}회</strong>
+                  <span>재시도 {dto.retryPercent}% 포함</span>
+                </div>
+                <div>
+                  초안 검토<strong>3분/건</strong>
+                </div>
               </div>
-              <div>
-                AI 초안 생성<strong>{amount(dto.calls)}회</strong>
-                <span>재시도 {dto.retryPercent}% 포함</span>
+              <div className={styles.branches}>
+                <div>
+                  채택 {dto.acceptancePercent}% · {amount(dto.acceptedItems)}건
+                  <strong>수정 3분/건</strong>
+                </div>
+                <div>
+                  미채택 · {amount(dto.fallbackItems)}건<strong>직접 처리 8분/건</strong>
+                </div>
               </div>
-              <div>
-                초안 검토<strong>3분/건</strong>
-              </div>
-            </div>
-            <div className={styles.branches}>
-              <div>
-                채택 {dto.acceptancePercent}% · {amount(dto.acceptedItems)}건
-                <strong>수정 3분/건</strong>
-              </div>
-              <div>
-                미채택 · {amount(dto.fallbackItems)}건<strong>직접 처리 8분/건</strong>
-              </div>
-            </div>
-            <p>채택 후 수정과 미채택 직접 처리는 상호배타 분기입니다.</p>
-          </>
-        ) : tab === '수요 정책' ? (
-          (demandPanel ?? (
-            <ScreenNotice title="수요 한도·초과 처리 정책 미확인">
-              별도 정책 미리보기 연결이 필요합니다.
-            </ScreenNotice>
-          ))
-        ) : (
-          (redeploymentPanel ?? (
-            <ScreenNotice title="재투입 계획 · 실행 미확인">
-              출발·대상·역할·기간의 저장 연결이 필요합니다.
-            </ScreenNotice>
-          ))
-        )}
-        <div className={styles.actions}>
-          <ScreenLink href={paths.service}>업무 상세로 돌아가기</ScreenLink>
-          <ScreenLink href={paths.actuals}>B 분기 자료 · 다른 범위 확인</ScreenLink>
+              <p>채택 후 수정과 미채택 직접 처리는 상호배타 분기입니다.</p>
+            </>
+          ) : tab === '수요 정책' ? (
+            (demandPanel ?? (
+              <ScreenNotice title="수요 한도·초과 처리 정책 미확인">
+                별도 정책 미리보기 연결이 필요합니다.
+              </ScreenNotice>
+            ))
+          ) : (
+            (redeploymentPanel ?? (
+              <ScreenNotice title="재투입 계획 · 실행 미확인">
+                출발·대상·역할·기간의 저장 연결이 필요합니다.
+              </ScreenNotice>
+            ))
+          )}
+          <div className={styles.actions}>
+            <ScreenLink href={paths.service}>업무 상세로 돌아가기</ScreenLink>
+            <ScreenLink href={paths.actuals}>B 분기 자료 · 다른 범위 확인</ScreenLink>
+          </div>
         </div>
       </ScreenPanel>
     </div>

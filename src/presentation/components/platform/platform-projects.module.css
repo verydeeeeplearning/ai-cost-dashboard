@@ -81,10 +81,14 @@
 }
 .tabs button {
   flex: 0 0 auto;
+  padding: 8px 12px;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
   white-space: nowrap;
 }
 .tabs button[aria-selected='true'] {
@@ -97,6 +101,9 @@
   .tabs {
     flex-wrap: wrap;
     overflow-x: visible;
+  }
+  .tabs button {
+    min-height: 44px;
   }
 }
 .form {

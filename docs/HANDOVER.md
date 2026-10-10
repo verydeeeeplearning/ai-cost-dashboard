@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-10 Main 공통 UI 재사용:** 사용자 지시에 따라 Enterprise의 별도 화면 틀·탭 제어·중복 표시와 스타일을 정리하고 Main AppShell·PlatformTabs·디자인 토큰을 재사용했습니다. [정리 결과](operations/enterprise-ai-economics/main-reuse-20261010/README.md)와 [계획](plans/PLAN_enterprise-main-reuse.md)을 확인합니다. 관련 회귀 297개·타입·변경 파일 lint/format·계층 검사는 통과했으며 브라우저는 컴포넌트 harness 범위입니다. 전체 Next E2E·빌드·coverage 완료를 뜻하지 않습니다. Main 계산 연결·고정 결과 재현·저장·권한 계약과 사용자 시연 서버를 유지합니다.
+
 **2026-10-10 Enterprise 구현 재개:** 실제 작업 폴더는 `C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration`입니다. 사용자가 구현 재개와 시험 저장 상한 8GiB를 승인했습니다. 공급 가격·상품 조건·승인 한도·TC 복원 수정과 실제 브라우저 5개 여정, 격리 webpack 빌드 결과는 [재개 기록](operations/enterprise-ai-economics/resume-20261010/README.md)에 있습니다. 전체 시험은 8,245 PASS/실패 0/보류 48이지만 분기 커버리지 기준 미달입니다. P06 공급 입력→승인 연결과 11화면·55개 작업·180개 기준 최종 검증은 남아 있으며 운영 반영은 하지 않았습니다.
 
 **2026-10-07 Enterprise 구현 실행계획 상세화**: 대표 시안 확인 뒤 사용자가 추천안 유지를 선택하고 아주 상세한 구현계획을 요청했습니다. [실행 자료 안내](plans/enterprise-ai-economics/README.md)에 실제 코드·DB·API 계약, E55 작업별 파일/반례/완료 증거, 11화면 구현, 검증·이행 문서와 실행 원장·180개 개별 기준 연결표를 추가했습니다. 기존 TC52와 선행116개·원본 TC90/EE90은 유지합니다. 계약 준비·국소 구현·통합 검증을 구분해 수집/발행·비교 UI/API의 순환 대기를 방지합니다. 조사 기준 HEAD는 1a2d908, 마지막 로컬 migration은0020이며 실제 착수 때 다시 확인합니다. 이번 작업은 계획 문서이고 제품 코드·DB·배포·구성 검토 receipt는 변경하지 않았습니다.

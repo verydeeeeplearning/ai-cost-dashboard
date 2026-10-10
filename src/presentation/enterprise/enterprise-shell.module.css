@@ -1,22 +1,18 @@
 .shell {
-  --enterprise-navy: #082854;
-  --enterprise-ink: #082044;
-  --enterprise-muted: #455f89;
-  --enterprise-line: #dce5f0;
-  --enterprise-blue: #0057bd;
-  --enterprise-blue-light: #e7f2ff;
-  --enterprise-ground: #f2f5fa;
-  --enterprise-white: #fff;
-  --enterprise-orange: #c54f00;
-  --enterprise-orange-light: #fff3e9;
-  --enterprise-red: #c70019;
-  --enterprise-red-light: #ffe7e9;
-  --enterprise-bar-orange: #f87900;
-  --enterprise-bar-blue: #087de0;
-  --accent: var(--enterprise-blue);
-  display: grid;
-  grid-template-columns: 218px minmax(0, 1fr);
-  min-height: 100vh;
+  --enterprise-navy: var(--rail);
+  --enterprise-ink: var(--ink);
+  --enterprise-muted: var(--muted);
+  --enterprise-line: var(--line);
+  --enterprise-blue: var(--accent);
+  --enterprise-blue-light: var(--accent-weak);
+  --enterprise-ground: var(--bg);
+  --enterprise-white: var(--surface);
+  --enterprise-orange: var(--warn-ink);
+  --enterprise-orange-light: var(--warn-weak);
+  --enterprise-red: var(--crit-ink);
+  --enterprise-red-light: var(--crit-weak);
+  --enterprise-bar-orange: var(--series-3);
+  --enterprise-bar-blue: var(--series-1);
   color: var(--enterprise-ink);
   background: var(--enterprise-ground);
   font-family: var(--font-sans);
@@ -27,7 +23,7 @@
   color-scheme: light;
 }
 .collapsed {
-  grid-template-columns: 72px minmax(0, 1fr);
+  --nav-width: 72px;
 }
 .rail {
   position: sticky;
@@ -114,9 +110,6 @@
 .collapsed .navigation a,
 .collapsed .navigation button {
   padding: 12px;
-}
-.surface {
-  min-width: 0;
 }
 .header {
   position: relative;
@@ -276,23 +269,6 @@
   opacity: 1;
   cursor: not-allowed;
 }
-.main {
-  min-width: 0;
-  padding: 14px 15px 0 12px;
-}
-.skip {
-  position: fixed;
-  z-index: 20;
-  top: 8px;
-  left: 230px;
-  padding: 8px 14px;
-  background: var(--enterprise-white);
-  color: var(--enterprise-blue);
-  transform: translateY(-150%);
-}
-.skip:focus {
-  transform: none;
-}
 @media (hover: hover) and (pointer: fine) {
   .collapse:hover {
     background: #123a6a;
@@ -322,10 +298,6 @@
   }
 }
 @media (max-width: 1023px) {
-  .shell,
-  .collapsed {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .rail {
     position: static;
     height: auto;
@@ -376,16 +348,10 @@
     right: 16px;
     font-size: 13px;
   }
-  .skip {
-    left: 16px;
-  }
   .tabs {
     overflow-x: auto;
     padding-left: 10px;
     gap: 14px;
-  }
-  .main {
-    padding: 12px;
   }
 }
 @media (max-width: 480px) {

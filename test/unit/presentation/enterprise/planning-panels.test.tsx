@@ -102,7 +102,7 @@ describe('독립 계획 패널의 실제 조작 의미', () => {
     await u.type(screen.getByLabelText('TC 교육·전환 월 원가 가정 (원)'), '500000')
     await u.click(screen.getByRole('button', { name: 'TC 원장 미리보기' }))
     expect(screen.getByText(/54,500,000원/)).toBeInTheDocument()
-    await u.click(screen.getByRole('button', { name: 'Goodput·업무 결과' }))
+    await u.click(screen.getByRole('tab', { name: 'Goodput·업무 결과' }))
     await u.clear(screen.getByLabelText('품질·SLO 동시 통과율 (%)'))
     await u.type(screen.getByLabelText('품질·SLO 동시 통과율 (%)'), '0')
     await u.click(screen.getByRole('button', { name: '업무 결과 미리보기' }))

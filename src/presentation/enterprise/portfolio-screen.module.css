@@ -632,27 +632,6 @@
   border: 1px solid #9fc8f3;
   background: #f0f7ff;
 }
-.evidenceTabs {
-  display: flex;
-  align-items: stretch;
-  gap: 25px;
-}
-.evidenceTabs button {
-  border: 0;
-  border-bottom: 3px solid transparent;
-  min-height: 31px;
-  padding: 3px 0;
-  color: var(--enterprise-muted);
-  background: transparent;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.evidenceTabs button[aria-selected='true'] {
-  color: var(--enterprise-blue);
-  border-color: var(--enterprise-blue);
-  font-weight: 700;
-}
 .evidenceTableScroll {
   overflow-x: auto;
 }
@@ -915,9 +894,6 @@
   }
   .evidenceDetail h3 {
     margin-top: 6px;
-  }
-  .evidenceTabs button {
-    min-height: 44px;
   }
   .evidenceTable {
     min-width: 670px;
