@@ -1,6 +1,17 @@
 import type { StoredDecisionWorkflowEvaluation } from '../ports/enterprise-evaluation-repository'
 import type { EnterpriseCostValueDto } from '../dtos/context'
 import { Decimal } from '@/domain/value-objects/decimal'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type { FixedDecisionServiceQualityView } from '../dtos/decision-service-quality'
+
+export function decisionQualityChartPoint(value: string | null) {
+  if (value === null) return null
+  const ratio = Decimal.parse(value)
+  if (ratio.isNegative() || ratio.compare(Decimal.fromInteger(1)) > 0)
+    throw new PlatformError('INTEGRITY_VIOLATION')
+  const percentage = ratio.times(Decimal.fromInteger(100)).toString()
+  return { percentage, width: Number(percentage) }
+}
 
 /** 금액은 그대로 보존하고, 같은 0축에 놓을 막대 비율만 화면 좌표로 바꿉니다. */
 export function decisionCostChartBars(costs: readonly EnterpriseCostValueDto[]) {
@@ -39,9 +50,20 @@ export function decisionCostChartBars(costs: readonly EnterpriseCostValueDto[]) 
 }
 
 /** 고정 문서에 없는 추정 범위와 품질 측정값은 복원하지 않습니다. */
-export function decisionComparisonGraphs(record: StoredDecisionWorkflowEvaluation) {
+export function decisionComparisonGraphs(
+  record: StoredDecisionWorkflowEvaluation,
+  quality?: FixedDecisionServiceQualityView | null,
+) {
   const document = record.document
   const result = document.result
+  if (
+    quality &&
+    (quality.fixedSources.workflowEvaluationId !== record.id ||
+      quality.fixedSources.workflowFingerprint !== document.fingerprint ||
+      quality.result.alternativeRevisionId !==
+        result.inputManifest.caseInput.baselineAlternativeRevisionId)
+  )
+    throw new PlatformError('INTEGRITY_VIOLATION')
   const points = result.alternativeResults.map((row) => ({
     pointId: row.alternativeRevisionId,
     evaluationRunId: record.id,
@@ -55,8 +77,22 @@ export function decisionComparisonGraphs(record: StoredDecisionWorkflowEvaluatio
     scenarioRange: null,
     scenarioRangeUnavailableReason: 'NOT_FIXED_IN_EVALUATION',
     quality: {
-      value: null,
-      numericEvidenceUnavailableReason: 'NOT_FIXED_IN_EVALUATION',
+      value:
+        row.alternativeRevisionId === quality?.result.alternativeRevisionId
+          ? quality.result.value
+          : null,
+      numericEvidenceUnavailableReason:
+        row.alternativeRevisionId === quality?.result.alternativeRevisionId
+          ? quality.result.value === null
+            ? (quality.result.reasonCodes[0] ?? 'QUALITY_NOT_AVAILABLE')
+            : null
+          : 'NOT_FIXED_IN_EVALUATION',
+      measurement:
+        row.alternativeRevisionId === quality?.result.alternativeRevisionId ? quality.result : null,
+      sourceBasis:
+        row.alternativeRevisionId === quality?.result.alternativeRevisionId
+          ? quality.sourceBasis
+          : null,
       constraintResults: row.constraintResults,
     },
     tcaInputs: result.inputManifest.tcaInputs.filter(
@@ -92,7 +128,7 @@ export function decisionComparisonGraphs(record: StoredDecisionWorkflowEvaluatio
         axis: { unit: result.inputManifest.comparisonScope.currency, includeZero: true },
         points,
       },
-      { graphId: 'G04' as const, axis: { unit: null }, points },
+      { graphId: 'G04' as const, axis: { unit: 'percent', includeZero: true }, points },
     ],
     table: points,
   }

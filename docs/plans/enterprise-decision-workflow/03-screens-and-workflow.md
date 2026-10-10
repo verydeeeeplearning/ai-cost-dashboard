@@ -89,6 +89,8 @@ route/query는 안건·고정 평가·필터를 유지합니다. 표시 토글�
 
 - 2026-10-11 공개 가격·고정 운영 모델 연결: D02에서 고정 수요 범위로 G05를 실행하고 G01/G02와 함께 복원합니다. 출처·기준일·이용 조건·환율을 표시하고 처리 불허와 기존 결과의 읽기를 구분합니다. 실제 HTTP/PGlite 데스크톱을 확인했으며 이번 390px 뷰포트 적용은 도구에서 확인하지 못했습니다. 실제 Next·Clerk·모바일·전체 UX 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/planning-20261011/README.md)을 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 품질 그래프·분석 소비자 연결: G04의 기준안 통과율·분모·누락을 그래프·표·상세에 연결했습니다. 근거가 바뀌면 stale 화면 전체를 지우고 재조회를 안내합니다. 실제 HTTP/PGlite 데스크톱은 확인했으며 실제 Next·Clerk·모바일·전체 UX는 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)을 따르며 상태는 in_progress입니다.
+
 ## DWI-24 변화 신호 묶음과 재발 정책
 
 - [ ] 완료 — 상태: `planned`. 단계: M4 안건 검토·홈. 책임: 도메인·운영 담당.

@@ -1,0 +1,2998 @@
+{
+  "baseCommit": "b540282f3ba7d22524203c3622d3c77227dee9e3",
+  "goalTurn": "progress",
+  "parallelModel": "gpt-6.1-sol",
+  "scope": "48 DWI + original 55 tasks/180 criteria + final gates",
+  "statusCounts": {
+    "verified_local": 7,
+    "implemented_local": 1,
+    "in_progress": 15,
+    "planned": 25
+  },
+  "tests": [
+    {
+      "run": "dwi19-integrated-regression",
+      "files": 19,
+      "tests": 75
+    },
+    {
+      "run": "dwi19-native-compat-regression",
+      "files": 4,
+      "tests": 29
+    }
+  ],
+  "distinctTestsPassed": 104,
+  "distinctTestFiles": 23,
+  "countPolicy": "두 최종 묶음의 파일은 겹치지 않습니다. worker 재실행과 RED/보조 검증은 중복 합산하지 않습니다.",
+  "runs": [
+    {
+      "name": "dwi19-integrated-regression",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-integrated-regression-result.json",
+      "sha256": "5b08496de4ad99a1ff01e2cca66585247a0f35629878f36f7d0e895c7ea719ab",
+      "result": {
+        "name": "dwi19-integrated-regression",
+        "command": [
+          "node",
+          "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+          "exec",
+          "vitest",
+          "run",
+          "test/integration/application/enterprise/decision-service-quality-bindings.test.ts",
+          "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts",
+          "test/integration/db/enterprise/decision-model-cost-access.test.ts",
+          "test/integration/db/enterprise/decision-model-cost-reader.test.ts",
+          "test/integration/http/enterprise/decision-analysis-consumer.test.ts",
+          "test/integration/http/enterprise/decision-workspace-quality.test.ts",
+          "test/unit/application/enterprise/consume-decision-analysis-jobs.test.ts",
+          "test/unit/application/enterprise/decision-model-cost-projection.test.ts",
+          "test/unit/application/enterprise/decision-service-quality-binding-replay.test.ts",
+          "test/unit/infrastructure/enterprise/decision-analysis-consumer.test.ts",
+          "test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts",
+          "test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts",
+          "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+          "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx",
+          "test/integration/http/enterprise/decision-workspace.test.ts",
+          "test/integration/http/enterprise/decision-sensitivity-jobs.test.ts",
+          "test/integration/db/enterprise/decision-analysis-models.test.ts",
+          "test/unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts",
+          "test/unit/infrastructure/persistence/support-consumer-archive-replay.test.ts"
+        ],
+        "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+        "utcStart": "2026-10-10T20:56:25Z",
+        "preflight": {
+          "utc": "2026-10-10T20:56:25Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148722640
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818179012,
+          "reservationBytes": 369098752,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203716026368,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        },
+        "reservationArithmeticalOnly": true,
+        "realCustomerAuthOrDB": false,
+        "pid": 67020,
+        "exitCode": 0,
+        "guardStopped": false,
+        "seconds": 120.04614806175232,
+        "utcEnd": "2026-10-10T20:58:25Z",
+        "maxObservedBytes": 7818243967,
+        "postflight": {
+          "utc": "2026-10-10T20:58:27Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148787750
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818244122,
+          "reservationBytes": 0,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203713605632,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        }
+      }
+    },
+    {
+      "name": "dwi19-native-compat-regression",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-native-compat-regression-result.json",
+      "sha256": "ef52bed287092a1c72396c0bba8a41fb599c0d79d1cd0b95cd466078790bb2bf",
+      "result": {
+        "name": "dwi19-native-compat-regression",
+        "command": [
+          "node",
+          "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+          "exec",
+          "vitest",
+          "run",
+          "test/unit/infrastructure/persistence/tca-ledger-schema.test.ts",
+          "test/unit/domain/tca/unit-charge-cost-line.test.ts",
+          "test/integration/db/tca-ledger-repository.test.ts",
+          "test/integration/db/tca-evaluation-repository.test.ts"
+        ],
+        "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+        "utcStart": "2026-10-10T20:59:49Z",
+        "preflight": {
+          "utc": "2026-10-10T20:59:49Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148840051
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818296423,
+          "reservationBytes": 369098752,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203717300224,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        },
+        "reservationArithmeticalOnly": true,
+        "realCustomerAuthOrDB": false,
+        "pid": 44356,
+        "exitCode": 0,
+        "guardStopped": false,
+        "seconds": 19.649178743362427,
+        "utcEnd": "2026-10-10T21:00:08Z",
+        "maxObservedBytes": 7818302105,
+        "postflight": {
+          "utc": "2026-10-10T21:00:11Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148845870
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818302242,
+          "reservationBytes": 0,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203717615616,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        }
+      }
+    },
+    {
+      "name": "dwi19-integrated-type-final-02",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-integrated-type-final-02-result.json",
+      "sha256": "0ae2824aff48bc8f109d638d306a84b85723aea499d809aa97c5a5b099186b2b",
+      "result": {
+        "name": "dwi19-integrated-type-final-02",
+        "command": [
+          "node",
+          "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+          "typecheck"
+        ],
+        "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+        "utcStart": "2026-10-10T20:56:01Z",
+        "preflight": {
+          "utc": "2026-10-10T20:56:01Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 137374888
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7806831260,
+          "reservationBytes": 369098752,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203727507456,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        },
+        "reservationArithmeticalOnly": true,
+        "realCustomerAuthOrDB": false,
+        "pid": 75108,
+        "exitCode": 0,
+        "guardStopped": false,
+        "seconds": 16.43449568748474,
+        "utcEnd": "2026-10-10T20:56:17Z",
+        "maxObservedBytes": 7818168591,
+        "postflight": {
+          "utc": "2026-10-10T20:56:19Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148712219
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818168591,
+          "reservationBytes": 0,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203716018176,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        }
+      }
+    },
+    {
+      "name": "dwi19-integrated-lint",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-integrated-lint-result.json",
+      "sha256": "372fdeb75e659743cd0d574975ce7f67c69435f54a45e8af2c2425a5bb3837fc",
+      "result": {
+        "name": "dwi19-integrated-lint",
+        "command": [
+          "node",
+          "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+          "exec",
+          "eslint",
+          "--max-warnings",
+          "0",
+          "scripts/archive-decision-analysis-f411-engine.d.mts",
+          "scripts/archive-decision-analysis-f411-engine.mjs",
+          "scripts/archive-legacy-projection-789f16.d.mts",
+          "scripts/archive-legacy-projection-789f16.mjs",
+          "scripts/archive-tca-c613be-engine.d.mts",
+          "scripts/archive-tca-c613be-engine.mjs",
+          "scripts/decision-analysis-artifact.mjs",
+          "scripts/decision-analysis-consumer.ts",
+          "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/tick/route.ts",
+          "src/app/api/organizations/[organizationId]/enterprise/service-quality-bindings/[bindingRevisionId]/withdraw/route.ts",
+          "src/app/api/organizations/[organizationId]/enterprise/service-quality-bindings/route.ts",
+          "src/app/enterprise/decision-workspace-client.tsx",
+          "src/application/enterprise/derive-decision-service-quality.ts",
+          "src/application/enterprise/dtos/decision-model-cost-projection.ts",
+          "src/application/enterprise/dtos/decision-service-quality-binding.ts",
+          "src/application/enterprise/dtos/decision-service-quality.ts",
+          "src/application/enterprise/dtos/decision-workspace.ts",
+          "src/application/enterprise/mappers/decision-comparison-graphs.ts",
+          "src/application/enterprise/ports/decision-analysis-jobs.ts",
+          "src/application/enterprise/ports/decision-model-cost-projector.ts",
+          "src/application/enterprise/ports/decision-service-quality-bindings.ts",
+          "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+          "src/application/enterprise/project-decision-model-candidate-costs.ts",
+          "src/application/enterprise/use-cases/consume-decision-analysis-jobs.ts",
+          "src/application/enterprise/use-cases/decision-service-quality-bindings.ts",
+          "src/application/enterprise/use-cases/hydrate-decision-service-quality.ts",
+          "src/application/enterprise/use-cases/read-decision-workspace.ts",
+          "src/application/tca/evidence-access.ts",
+          "src/application/tca/ports/decision-model-cost-access.ts",
+          "src/domain/platform/audit/audit-action.ts",
+          "src/domain/tca/cost-line.ts",
+          "src/domain/tca/decision-model-cost-source.ts",
+          "src/infrastructure/db/enterprise-unit-of-work.ts",
+          "src/infrastructure/db/repositories/decision-analysis-job-repository.ts",
+          "src/infrastructure/db/repositories/decision-service-quality-binding-repository.ts",
+          "src/infrastructure/db/repositories/tca-decision-model-input-reader.ts",
+          "src/infrastructure/db/repositories/tca-ledger-store.ts",
+          "src/infrastructure/db/schema/enterprise-service-quality-bindings.ts",
+          "src/infrastructure/db/schema/index.ts",
+          "src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+          "src/infrastructure/enterprise/decision-model-cost-access.ts",
+          "src/infrastructure/http/routes/enterprise-decision-analysis-consumer-api.ts",
+          "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts",
+          "src/infrastructure/http/routes/enterprise-decision-quality-bindings-api.ts",
+          "src/infrastructure/http/routes/enterprise-decision-views-api.ts",
+          "src/infrastructure/persistence/decision-service-quality-binding-schema.ts",
+          "src/infrastructure/persistence/tca-ledger-schema.ts",
+          "src/infrastructure/tca/engine-artifact-registry.ts",
+          "src/infrastructure/tca/legacy-projection-artifact-registry.ts",
+          "src/presentation/copy.ts",
+          "src/presentation/enterprise/decision-workspace-screen.tsx",
+          "test/integration/application/enterprise/decision-service-quality-bindings.test.ts",
+          "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts",
+          "test/integration/db/enterprise/decision-model-cost-access.test.ts",
+          "test/integration/db/enterprise/decision-model-cost-reader.test.ts",
+          "test/integration/http/enterprise/decision-analysis-consumer.test.ts",
+          "test/integration/http/enterprise/decision-workspace-quality.test.ts",
+          "test/support/decision-workspace-browser-fixture.ts",
+          "test/unit/application/enterprise/consume-decision-analysis-jobs.test.ts",
+          "test/unit/application/enterprise/decision-model-cost-projection.test.ts",
+          "test/unit/application/enterprise/decision-service-quality-binding-replay.test.ts",
+          "test/unit/infrastructure/enterprise/decision-analysis-consumer.test.ts",
+          "test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts",
+          "test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts",
+          "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+          "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx"
+        ],
+        "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+        "utcStart": "2026-10-10T20:56:37Z",
+        "preflight": {
+          "utc": "2026-10-10T20:56:37Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148729583
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818185955,
+          "reservationBytes": 369098752,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203679604736,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        },
+        "reservationArithmeticalOnly": true,
+        "realCustomerAuthOrDB": false,
+        "pid": 40676,
+        "exitCode": 0,
+        "guardStopped": false,
+        "seconds": 7.558626174926758,
+        "utcEnd": "2026-10-10T20:56:44Z",
+        "maxObservedBytes": 7818195958,
+        "postflight": {
+          "utc": "2026-10-10T20:56:47Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148739586
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818195958,
+          "reservationBytes": 0,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203679522816,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        }
+      }
+    },
+    {
+      "name": "dwi19-integrated-format-check",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-integrated-format-check-result.json",
+      "sha256": "1e580820033944e92d06caef20131c69b7f5be73f6109bf5f2bc5038783b6402",
+      "result": {
+        "name": "dwi19-integrated-format-check",
+        "command": [
+          "node",
+          "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+          "exec",
+          "prettier",
+          "--check",
+          "package.json",
+          "scripts/archive-decision-analysis-f411-engine.d.mts",
+          "scripts/archive-decision-analysis-f411-engine.mjs",
+          "scripts/archive-legacy-projection-789f16.d.mts",
+          "scripts/archive-legacy-projection-789f16.mjs",
+          "scripts/archive-tca-c613be-engine.d.mts",
+          "scripts/archive-tca-c613be-engine.mjs",
+          "scripts/decision-analysis-artifact.mjs",
+          "scripts/decision-analysis-consumer.ts",
+          "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/tick/route.ts",
+          "src/app/api/organizations/[organizationId]/enterprise/service-quality-bindings/[bindingRevisionId]/withdraw/route.ts",
+          "src/app/api/organizations/[organizationId]/enterprise/service-quality-bindings/route.ts",
+          "src/app/enterprise/decision-workspace-client.tsx",
+          "src/application/enterprise/derive-decision-service-quality.ts",
+          "src/application/enterprise/dtos/decision-model-cost-projection.ts",
+          "src/application/enterprise/dtos/decision-service-quality-binding.ts",
+          "src/application/enterprise/dtos/decision-service-quality.ts",
+          "src/application/enterprise/dtos/decision-workspace.ts",
+          "src/application/enterprise/mappers/decision-comparison-graphs.ts",
+          "src/application/enterprise/ports/decision-analysis-jobs.ts",
+          "src/application/enterprise/ports/decision-model-cost-projector.ts",
+          "src/application/enterprise/ports/decision-service-quality-bindings.ts",
+          "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+          "src/application/enterprise/project-decision-model-candidate-costs.ts",
+          "src/application/enterprise/use-cases/consume-decision-analysis-jobs.ts",
+          "src/application/enterprise/use-cases/decision-service-quality-bindings.ts",
+          "src/application/enterprise/use-cases/hydrate-decision-service-quality.ts",
+          "src/application/enterprise/use-cases/read-decision-workspace.ts",
+          "src/application/tca/evidence-access.ts",
+          "src/application/tca/ports/decision-model-cost-access.ts",
+          "src/domain/platform/audit/audit-action.ts",
+          "src/domain/tca/cost-line.ts",
+          "src/domain/tca/decision-model-cost-source.ts",
+          "src/infrastructure/db/enterprise-unit-of-work.ts",
+          "src/infrastructure/db/repositories/decision-analysis-job-repository.ts",
+          "src/infrastructure/db/repositories/decision-service-quality-binding-repository.ts",
+          "src/infrastructure/db/repositories/tca-decision-model-input-reader.ts",
+          "src/infrastructure/db/repositories/tca-ledger-store.ts",
+          "src/infrastructure/db/schema/enterprise-service-quality-bindings.ts",
+          "src/infrastructure/db/schema/index.ts",
+          "src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+          "src/infrastructure/enterprise/decision-model-cost-access.ts",
+          "src/infrastructure/http/routes/enterprise-decision-analysis-consumer-api.ts",
+          "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts",
+          "src/infrastructure/http/routes/enterprise-decision-quality-bindings-api.ts",
+          "src/infrastructure/http/routes/enterprise-decision-views-api.ts",
+          "src/infrastructure/persistence/decision-service-quality-binding-schema.ts",
+          "src/infrastructure/persistence/tca-ledger-schema.ts",
+          "src/infrastructure/tca/engine-artifact-registry.ts",
+          "src/infrastructure/tca/legacy-projection-artifact-registry.ts",
+          "src/presentation/copy.ts",
+          "src/presentation/enterprise/decision-workspace-screen.tsx",
+          "test/integration/application/enterprise/decision-service-quality-bindings.test.ts",
+          "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts",
+          "test/integration/db/enterprise/decision-model-cost-access.test.ts",
+          "test/integration/db/enterprise/decision-model-cost-reader.test.ts",
+          "test/integration/http/enterprise/decision-analysis-consumer.test.ts",
+          "test/integration/http/enterprise/decision-workspace-quality.test.ts",
+          "test/support/decision-workspace-browser-fixture.ts",
+          "test/unit/application/enterprise/consume-decision-analysis-jobs.test.ts",
+          "test/unit/application/enterprise/decision-model-cost-projection.test.ts",
+          "test/unit/application/enterprise/decision-service-quality-binding-replay.test.ts",
+          "test/unit/infrastructure/enterprise/decision-analysis-consumer.test.ts",
+          "test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts",
+          "test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts",
+          "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+          "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx"
+        ],
+        "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+        "utcStart": "2026-10-10T20:59:16Z",
+        "preflight": {
+          "utc": "2026-10-10T20:59:16Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148814855
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818271227,
+          "reservationBytes": 369098752,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203715547136,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        },
+        "reservationArithmeticalOnly": true,
+        "realCustomerAuthOrDB": false,
+        "pid": 50196,
+        "exitCode": 0,
+        "guardStopped": false,
+        "seconds": 1.630876064300537,
+        "utcEnd": "2026-10-10T20:59:18Z",
+        "maxObservedBytes": 7818271227,
+        "postflight": {
+          "utc": "2026-10-10T20:59:20Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148824938
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818281310,
+          "reservationBytes": 0,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203716452352,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        }
+      }
+    },
+    {
+      "name": "dwi19-integrated-arch-final",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-integrated-arch-final-result.json",
+      "sha256": "da6009c56af999f39cc935a9622d9af35352532d7d167beb391f575cbcbff758",
+      "result": {
+        "name": "dwi19-integrated-arch-final",
+        "command": [
+          "node",
+          "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+          "lint:arch"
+        ],
+        "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+        "utcStart": "2026-10-10T20:53:42Z",
+        "preflight": {
+          "utc": "2026-10-10T20:53:42Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 137187633
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7806644005,
+          "reservationBytes": 369098752,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203697823744,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        },
+        "reservationArithmeticalOnly": true,
+        "realCustomerAuthOrDB": false,
+        "pid": 63108,
+        "exitCode": 0,
+        "guardStopped": false,
+        "seconds": 16.402522087097168,
+        "utcEnd": "2026-10-10T20:53:59Z",
+        "maxObservedBytes": 7806657379,
+        "postflight": {
+          "utc": "2026-10-10T20:54:01Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 137201090
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7806657462,
+          "reservationBytes": 0,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203697569792,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        }
+      }
+    },
+    {
+      "name": "dwi19-integrated-db",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-integrated-db-result.json",
+      "sha256": "588b2a8494de511e645d56d365a4895c9adf86ae1ea2ced54398af1f3e41d19b",
+      "result": {
+        "name": "dwi19-integrated-db",
+        "command": [
+          "node",
+          "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+          "db:check"
+        ],
+        "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+        "utcStart": "2026-10-10T20:56:47Z",
+        "preflight": {
+          "utc": "2026-10-10T20:56:47Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148739586
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.cache/drizzle-drift",
+              "bytes": 0
+            }
+          ],
+          "totalBytes": 7818195958,
+          "reservationBytes": 369098752,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203679506432,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        },
+        "reservationArithmeticalOnly": true,
+        "realCustomerAuthOrDB": false,
+        "pid": 92696,
+        "exitCode": 0,
+        "guardStopped": false,
+        "seconds": 7.9315025806427,
+        "utcEnd": "2026-10-10T20:56:55Z",
+        "maxObservedBytes": 7861742346,
+        "postflight": {
+          "utc": "2026-10-10T20:56:58Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148770665
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.cache/drizzle-drift",
+              "bytes": 0
+            }
+          ],
+          "totalBytes": 7818227037,
+          "reservationBytes": 0,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203679313920,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        }
+      }
+    },
+    {
+      "name": "dwi19-integrated-static",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-integrated-static-result.json",
+      "sha256": "4b3a7a9dde2be0b663e963465dd3a643214290f21aa8719da3734cb0a30b1f3f",
+      "result": {
+        "name": "dwi19-integrated-static",
+        "command": [
+          "node",
+          "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+          "check:static"
+        ],
+        "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+        "utcStart": "2026-10-10T20:56:01Z",
+        "preflight": {
+          "utc": "2026-10-10T20:56:01Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 137374888
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7806831260,
+          "reservationBytes": 369098752,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203727491072,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        },
+        "reservationArithmeticalOnly": true,
+        "realCustomerAuthOrDB": false,
+        "pid": 68232,
+        "exitCode": 0,
+        "guardStopped": false,
+        "seconds": 7.1347668170928955,
+        "utcEnd": "2026-10-10T20:56:08Z",
+        "maxObservedBytes": 7818157195,
+        "postflight": {
+          "utc": "2026-10-10T20:56:10Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148701801
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818158173,
+          "reservationBytes": 0,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203716087808,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        }
+      }
+    },
+    {
+      "name": "dwi19-quality-final-preview-build",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-quality-final-preview-build-result.json",
+      "sha256": "3e835ddb4357c56f7b0281c0b613880b6bf2098d5abd33ed86b702598b4f7614",
+      "result": {
+        "name": "dwi19-quality-final-preview-build",
+        "command": [
+          "node",
+          "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+          "exec",
+          "node",
+          "output/dwi23-workspace-20261011/build-quality-final.cjs"
+        ],
+        "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+        "utcStart": "2026-10-10T20:56:01Z",
+        "preflight": {
+          "utc": "2026-10-10T20:56:01Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 137374888
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7806831260,
+          "reservationBytes": 369098752,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203727507456,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        },
+        "reservationArithmeticalOnly": true,
+        "realCustomerAuthOrDB": false,
+        "pid": 62900,
+        "exitCode": 0,
+        "guardStopped": false,
+        "seconds": 0.6510252952575684,
+        "utcEnd": "2026-10-10T20:56:02Z",
+        "maxObservedBytes": 7806831260,
+        "postflight": {
+          "utc": "2026-10-10T20:56:04Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148687505
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818143877,
+          "reservationBytes": 0,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203716108288,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        }
+      }
+    },
+    {
+      "name": "dwi19-quality-final-preview-server",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-quality-final-preview-server-result.json",
+      "sha256": "354a3d3396a91980f93ffa3255f8180e9f90b586fb9978c7ad62fc59717a44d1",
+      "result": {
+        "name": "dwi19-quality-final-preview-server",
+        "command": [
+          "node",
+          "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+          "exec",
+          "node",
+          "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-browser-quality-final/server.mjs"
+        ],
+        "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+        "utcStart": "2026-10-10T20:57:10Z",
+        "preflight": {
+          "utc": "2026-10-10T20:57:10Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148781398
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818237770,
+          "reservationBytes": 369098752,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203679088640,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        },
+        "reservationArithmeticalOnly": true,
+        "realCustomerAuthOrDB": false,
+        "pid": 67988,
+        "exitCode": 0,
+        "guardStopped": false,
+        "seconds": 120.41790580749512,
+        "utcEnd": "2026-10-10T20:59:10Z",
+        "maxObservedBytes": 7818256077,
+        "postflight": {
+          "utc": "2026-10-10T20:59:12Z",
+          "roots": [
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+              "bytes": 1164676
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+              "bytes": 19031653
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+              "bytes": 4497945056
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+              "bytes": 1599
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+              "bytes": 149840
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+              "bytes": 2116168635
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+              "bytes": 742883973
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+              "bytes": 27828238
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+              "bytes": 6274112
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+              "bytes": 20866354
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+              "bytes": 188331
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+              "bytes": 3658810
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+              "bytes": 100068426
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+              "bytes": 11926787
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+              "bytes": 748208
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+              "bytes": 22053307
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+              "bytes": 41337
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+              "bytes": 28136
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+              "bytes": 184991
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+              "bytes": 549224
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+              "bytes": 172745
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+              "bytes": 86723933
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+              "bytes": 148804298
+            },
+            {
+              "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+              "bytes": 10798001
+            }
+          ],
+          "totalBytes": 7818260670,
+          "reservationBytes": 0,
+          "maxTotalBytes": 8589934592,
+          "freeBytes": 203715493888,
+          "minFreeBytes": 17179869184,
+          "cleanup": false,
+          "formalNodeGuardMeasurement": true
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": ".prettierignore",
+      "sha256": "2ebfc50ef808e077279a2989bb6784731bf36fc62a2ff2a2364e30e3d78eaeea"
+    },
+    {
+      "path": "drizzle/0067_decision_service_quality_bindings.sql",
+      "sha256": "5fd0842328f50970c8e14675438711f473a7b3ecf9ea92dc4ed5107d336d0400"
+    },
+    {
+      "path": "drizzle/meta/0067_snapshot.json",
+      "sha256": "9a8f55bd41a3b6060ce3429d6cb431668252851c9e34ee55fbb1893b9ef051e3"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "5ae159a7a0469f8d64e978006b0edc1dba58fbb55ffa7a7e6e45aa25ff67ad32"
+    },
+    {
+      "path": "package.json",
+      "sha256": "9c71b1c923959bfb32fd4dd98f754eac601678413a7cd565340f47523ae5380f"
+    },
+    {
+      "path": "scripts/archive-decision-analysis-f411-engine.d.mts",
+      "sha256": "cc87728849a55d0f3d9cdf5bcd4a86594506bb1f413197e03bb35ca8b7d5f580"
+    },
+    {
+      "path": "scripts/archive-decision-analysis-f411-engine.mjs",
+      "sha256": "0308945fe2028c39f3690899131ddc0c5ec54d959e52ba81b9fa75df2746a8a2"
+    },
+    {
+      "path": "scripts/archive-legacy-projection-789f16.d.mts",
+      "sha256": "d34cc51a27ad06469120be7eb8440d913ec72ded4f5dfcfd3ed6a51d990af534"
+    },
+    {
+      "path": "scripts/archive-legacy-projection-789f16.mjs",
+      "sha256": "2aff917b00c8121730602a2f295578cd807e02c227253ba4ccba4fe020e9ab0d"
+    },
+    {
+      "path": "scripts/archive-tca-c613be-engine.d.mts",
+      "sha256": "9e3bc4f0242d1b9eb7a72fa9fa888eea8eccba25135bd33a864b98cf5f35c932"
+    },
+    {
+      "path": "scripts/archive-tca-c613be-engine.mjs",
+      "sha256": "233730098ef1b337b775dbdddcd14209808aaa1fe361f0756eacddaefd000661"
+    },
+    {
+      "path": "scripts/decision-analysis-artifact.mjs",
+      "sha256": "32cd661baf8a7ea1b3cd666def956701b89b541954138443462ff90604d61f2d"
+    },
+    {
+      "path": "scripts/decision-analysis-consumer.ts",
+      "sha256": "25c84bc26b56d2d413b232ee84890bb7c377ba502322768984194e5f00e1ac89"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/tick/route.ts",
+      "sha256": "235fb77ebb7b68ba0af7264f1acc85d753ef8423d08232ee0d406c4af95526cb"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/service-quality-bindings/[bindingRevisionId]/withdraw/route.ts",
+      "sha256": "266402bdf8d3a222e7b1b657fa1a134f9ac6507f86c172ee500fcfc501683920"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/service-quality-bindings/route.ts",
+      "sha256": "ca897fbf696ddc572d68cb321dba2b00380dfb9df24268822158af6f4a5a7668"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-client.tsx",
+      "sha256": "5d27aa7f8c7dd5cd68210f4ba97eb86b09cbdde214967d49b6fbe33144dfebe9"
+    },
+    {
+      "path": "src/application/enterprise/decision-analysis-engine-artifact.json",
+      "sha256": "393b75eceef7f23c3e9231bbb54c9f95993b2fbfb444afa214d28c48f7b22367"
+    },
+    {
+      "path": "src/application/enterprise/decision-analysis-engine-artifact.ts",
+      "sha256": "cc4871b767d747bc84cfd304c4784b06a735a30a97bcaaec3f8fff1bed564cbf"
+    },
+    {
+      "path": "src/application/enterprise/derive-decision-service-quality.ts",
+      "sha256": "a29b3364b07a73e92702928a28c5788c01fa89135b569eec8e7f04811dfddd02"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-model-cost-projection.ts",
+      "sha256": "b06a7e7bbeea697802a94d17c95631a974a677057b5c3642b9296dfb1dc5c02a"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-service-quality-binding.ts",
+      "sha256": "e5cef076bfa5dcb4197be2bb90684aa4c0ddada6e5d387a5a5a2b230abae006a"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-service-quality.ts",
+      "sha256": "3bd7804b994aa5e02443d0d741e7567435a495c2b6ba999895ef3e49c41ca280"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-workspace.ts",
+      "sha256": "5a7c2492a6a12b9643202028837acb6bce1a9a88ca77b23a34dcfd46adb0e105"
+    },
+    {
+      "path": "src/application/enterprise/mappers/decision-comparison-graphs.ts",
+      "sha256": "db23e5927ccfbb906ad6bd9f814a41b31887f7635b4501655603f75bf5dc5575"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-analysis-jobs.ts",
+      "sha256": "38db9cfbbe0c431e71a0ffd9b6cee97a275dcd88258a6dabce08e42524544e87"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-model-cost-projector.ts",
+      "sha256": "95d3c6ff805160d7df7b74430f86fbf5074584a5f2f15335fe64d2015d65fc40"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-service-quality-bindings.ts",
+      "sha256": "3242a8cd052d30bc81c550f445dcee068dda46c96a959eecd4b8b1a646fc2daf"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "sha256": "ad0b3bb121ddd1a70aa89ba3f1c86eedad2d137881429d5c8f624fa640ee0ea1"
+    },
+    {
+      "path": "src/application/enterprise/project-decision-model-candidate-costs.ts",
+      "sha256": "39f9980b2093f3980ab097c257a136b5a106ba96c8b58459cc280d6cb8016eea"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/consume-decision-analysis-jobs.ts",
+      "sha256": "95ffb025fdb70b1ea4864333ff82ca7b43ca6c0ee1436ce4151bc2acb8287ca5"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decision-service-quality-bindings.ts",
+      "sha256": "edea465b8ec5f5e2b4c820978b610e670bfb6933ff7eff0271eeb5093759c762"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/hydrate-decision-service-quality.ts",
+      "sha256": "08bf9ef824d02a36ef0efa8ba3b62a7221933232cced6031c4c86aa063defd9b"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-workspace.ts",
+      "sha256": "ca586feaf482661c16c285d1e792f1c4885ddcab4b602d4a50102c00144c6bdf"
+    },
+    {
+      "path": "src/application/tca/engine-artifact.json",
+      "sha256": "b0fef6ed3fdca0d02c04ee0b4bdd3b475758e5d98685da644f4043171550908a"
+    },
+    {
+      "path": "src/application/tca/engine-artifact.ts",
+      "sha256": "f0de0d374a275a33b84cf206eb258ccda5a9a2e22e20b5256bc34d3531fe27cf"
+    },
+    {
+      "path": "src/application/tca/evidence-access.ts",
+      "sha256": "7777b800bd02b76139d5f25a3ee7348d71a9599c32493ae312e69b04e0dbf13a"
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.json",
+      "sha256": "48ccf06b69b7ecce588f0ff19257e2e524aef53dcd2d6fe1f837b5920903f054"
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.ts",
+      "sha256": "e86c699029bd2f1a60bb2cc477551c3104e9cbf5a01e12ad4f44d58051dc5914"
+    },
+    {
+      "path": "src/application/tca/ports/decision-model-cost-access.ts",
+      "sha256": "83a53e6ed0f6192fbb750b8f7c46dd47bb042a5277f17ab8b5a1a9f38b8a62d3"
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "sha256": "d5008693eb53136e025026398eb4d3473bf7d081a5b4e75c70f9e5bb130f17b7"
+    },
+    {
+      "path": "src/domain/tca/cost-line.ts",
+      "sha256": "f8d4f9a6d73b0ad0befc652c9121ee4c9e76517bda3e90e61eacce602c207c92"
+    },
+    {
+      "path": "src/domain/tca/decision-model-cost-source.ts",
+      "sha256": "9fe6af35edd720f0f7dd7c58311e2f8d67f2da2b0706bedbcb89fa1d016cc777"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "sha256": "ea51caf9b230f713085bd9a69c04ba9674072ec6fff4529c45685348ae5a618f"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-analysis-job-repository.ts",
+      "sha256": "49437f2ec84aff0d0c1faf8a0bf444e3fb0520099065a5caa742c4eab8b9cd29"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-service-quality-binding-repository.ts",
+      "sha256": "9ac4dcafd300fa1f501bcc758179861fbd8dba9c3ebafeeeedb2fcdfa3663fae"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-decision-model-input-reader.ts",
+      "sha256": "9ee0ed316feae74618119e5fd5e074644ade1599b995280f9c7bff944da75561"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-ledger-store.ts",
+      "sha256": "a5116ba20db80f7cc9626a0c26689080254e6ead4ed8a6717aeab77c813bf6e6"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-service-quality-bindings.ts",
+      "sha256": "808de63c8b4d39bc6396fc5d69736e620de69967228619a29c78933ff5abcf80"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "sha256": "4b87a094acb98609fce01681653986cf2445964b9a68b186ff62776744cca6b5"
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-f411.d.mts",
+      "sha256": "4a442c994948d12924e65778b1d6d538e8ece74111ca6cf08e16c96a7ea99942"
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-f411.json",
+      "sha256": "7c4278a768582243712ff87707ebb72e497c04e8bf522caf3407a5c31ebb5176"
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-f411.mjs",
+      "sha256": "4aa9df4894defa2831c450ceb447928c0d920cab5e7413ac5b33be1dfdfc299a"
+    },
+    {
+      "path": "src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+      "sha256": "421c6275ea44c17e8cf0f8efca461b4712048ffc1cdc12b5c505a1d67bc1a0c4"
+    },
+    {
+      "path": "src/infrastructure/enterprise/decision-model-cost-access.ts",
+      "sha256": "1866e2c6318dd45e5e75e8375c5890dcd9b63561e6878d34e36050e0cab194a5"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-analysis-consumer-api.ts",
+      "sha256": "50226cc81fd5bad60dfcf4f787d69c84c2b17d00fd18f1f38875f57add9e5b51"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts",
+      "sha256": "b2e4bce1d558a4b6a3a5800e3cc7dfd26819fa977bc95042f9bbbb8a4de47769"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-quality-bindings-api.ts",
+      "sha256": "78dad33eb65978ac7dff32dda999f2176f6e4be13f9bab22fb3fce3a57b85090"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-views-api.ts",
+      "sha256": "3afa82b5578a4fd661b66b4c758caae8de0f3c0f75a5c487cb0f5f18545518f0"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-service-quality-binding-schema.ts",
+      "sha256": "a944cb81d2ba68a284d440422b097df68771733690a497e73c243bb790272375"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-ledger-schema.ts",
+      "sha256": "78bc81cd8718e24c367bf60770a0dd7a4d82b96c8283caa118215521ad6ca5af"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-789f16.d.mts",
+      "sha256": "fe6d5dbb357d6aac6b7899db07ba39f51dd039ca430e0ac49388d12c792893a7"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-789f16.json",
+      "sha256": "6ff2aa3e8615e661b5b4cc54fc23b290547d25f6915acb1921368889f11839d0"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-789f16.mjs",
+      "sha256": "a46e8e0be507ce079c0aa02315652f2df2280abd83dc9fcc1c70440c43c2e625"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-c613be.d.mts",
+      "sha256": "e21730cd9da55686eec165a4db2b46cf724779bb680bf00a5eaca9c311990ed5"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-c613be.json",
+      "sha256": "8a352d319cfbebbe5981cbde952d258ca31c80c1512f706f5fb857d8938c4a1b"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-c613be.mjs",
+      "sha256": "149e52ebe7aaeaad730963c516eb05d01a06d212f5cbf8920b94b3d3a41a9a61"
+    },
+    {
+      "path": "src/infrastructure/tca/engine-artifact-registry.ts",
+      "sha256": "68d3ad13a240feca33b548911deab63ee6ad6c89fa21f6f34e4f0c8770c24d23"
+    },
+    {
+      "path": "src/infrastructure/tca/legacy-projection-artifact-registry.ts",
+      "sha256": "0495c9a8dc03d0b68e7c53675b421c051fc03bea6bb69d4f57516ea0559821bd"
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "sha256": "05e3a3f37562d3f5473d09da80d4edbed57ebf6a214a425d7104c39410e1febb"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-workspace-screen.tsx",
+      "sha256": "2e2fc100a0c8529d074739f45b93b24f9f521d49d116a0b0d808976ba9d5cd75"
+    },
+    {
+      "path": "test/integration/application/enterprise/decision-service-quality-bindings.test.ts",
+      "sha256": "1720ac51ba8f5cb406fe8f4f4ae65f99393e01c1e3f036c8612276f39075f7cb"
+    },
+    {
+      "path": "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts",
+      "sha256": "c666cd376984c01c37fc05ea2e7144525b50a4f595ecd489273c37cf290e8b01"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-model-cost-access.test.ts",
+      "sha256": "23499dacf8e38009ab8254c6cfc75027a00076023e3b5102d5d103d9bd654bc2"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-model-cost-reader.test.ts",
+      "sha256": "22a8ce9aeaff9f475e041e8c63c42accea2de5f2cb5f51d2737ec656181f65ff"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-analysis-consumer.test.ts",
+      "sha256": "aef33abb5a549b1ad4ca8d51f961d2241360d1ce6b44e4443b635fe7b14b1a72"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-workspace-quality.test.ts",
+      "sha256": "a27aa76a9cf289eb084f5d002e63a2a6e42a4c2373d2bcf4efc5ebcff1e0af10"
+    },
+    {
+      "path": "test/support/decision-workspace-browser-fixture.ts",
+      "sha256": "fab411315cccbd86518d71d2db704d73bd83408061cb6d9fecf76672c1231699"
+    },
+    {
+      "path": "test/unit/application/enterprise/consume-decision-analysis-jobs.test.ts",
+      "sha256": "45cc446b46aec87c12bccb7a08a3569ab745ce261ada74701831c8bf642f098f"
+    },
+    {
+      "path": "test/unit/application/enterprise/decision-model-cost-projection.test.ts",
+      "sha256": "1144a7cf0d88422fb38ab7b54cade64f2a9aa9754cf955c828f2966f6678b622"
+    },
+    {
+      "path": "test/unit/application/enterprise/decision-service-quality-binding-replay.test.ts",
+      "sha256": "c39f52abbeceff780f35ca55494958bab701363b4d4938da3942c9291746c1dd"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/decision-analysis-consumer.test.ts",
+      "sha256": "051a565226f74198c4994ec4442ad386a77160ccb65aa3d072d3926a84540efe"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts",
+      "sha256": "8465486559ca4f31e6b78a0592b0307609dcab400ea10549508e7ca9d267ef24"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts",
+      "sha256": "9c1dba846e3aa00efddf1f4be06f43a217025e91329a2e0f7b32ac25087722f4"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+      "sha256": "a32a831f6cb048601b4f12cac6f0bccaefc9ce998ce0db82ecda6296402227e0"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx",
+      "sha256": "dc89a5366f68da3032af30ddb65eeed7612cd16fd78bc492ced025a48ffd22b3"
+    }
+  ],
+  "workerResults": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-19-quality-binding/result.json",
+      "sha256": "49bb789eb40ba70569d4570beac416b5910c06cbdf590aa6db25ef78c2574f92"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-16-candidate-projection/result.json",
+      "sha256": "72d5c99fe487a914c1353eaecf6dd3c355dde5bb764fea415e8d8f8aca1a6165"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-21-consumer/result.json",
+      "sha256": "4f6ba6106073feb5ba598c67ab7c7c57b80cf1d778e6bb4b69edfcd020458be9"
+    }
+  ],
+  "preserved": [
+    {
+      "path": "docs/plans/enterprise-ai-economics/execution-ledger.csv",
+      "sha256": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+      "unchangedFromBaseNormalizedLf": true
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/acceptance-task-map.csv",
+      "sha256": "d4508f6282a93ae9859c675cd7dd60476480a48c42b75dc24bd067605ca33fcd",
+      "unchangedFromBaseNormalizedLf": true
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/tc-work-package-map.csv",
+      "sha256": "55cd0246170bae311387a705298cd5698b815576300057b611432d069eedac05",
+      "unchangedFromBaseNormalizedLf": true
+    }
+  ],
+  "browser": {
+    "proof": "docs/operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/browser-proof.json",
+    "sha256": "a4e37cb29ae7e7f48508d4cb697a6a8f12becb4693d35de496af8c001c24f465",
+    "finalServer": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi19-browser-quality-final/server-final.json",
+    "finalServerSha256": "6e0dd806e9bb3872c1c50d078e18380b88391cc197f6313fe79ec6444e652c2b"
+  },
+  "nativeV4": {
+    "projectionAndExactSqlReader": true,
+    "currentRightsPortWired": true,
+    "nativeSqlWriteEnabled": false,
+    "followupEvaluationImplemented": false
+  },
+  "notVerified": [
+    "native v4 SQL writer and E1/API/G03 integration",
+    "actual PostgreSQL concurrency and operating scheduler",
+    "Next/Clerk/mobile",
+    "full build and full quality gates",
+    "other DWI and original acceptance criteria"
+  ],
+  "notPerformed": [
+    "actual customer connections",
+    "operating DB or environment changes",
+    "push or deployment",
+    "cleanup or storage-cap change"
+  ]
+}

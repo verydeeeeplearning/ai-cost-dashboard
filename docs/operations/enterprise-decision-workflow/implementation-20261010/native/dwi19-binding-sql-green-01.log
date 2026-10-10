@@ -1,0 +1,32 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/decision-service-quality-bindings.test.ts" "--maxWorkers" "1"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-service-quality-bindings.test.ts (5 tests | 5 skipped) 4007ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-service-quality-bindings.test.ts > 명시적 고정 품질 정책의 실제 SQL 등록·철회
+PlatformError: 감사 기록의 details 항목이 올바르지 않습니다.
+ ❯ recordAuditEvent src/application/platform/audit-recorder.ts:39:11
+     37|     !isValidEnterpriseAuditReferences(input.action, input)
+     38|   ) {
+     39|     throw new PlatformError('VALIDATION_FAILED', '감사 기록의 details 항목이 올…
+       |           ^
+     40|   }
+     41|   const actualKeys = Object.keys(input.details).sort()
+ ❯ work src/application/enterprise/use-cases/decision-service-quality-bindings.ts:99:13
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 skipped (5)
+   Start at  05:46:45
+   Duration  11.34s (transform 48%, tests 36%, import 16%)
+
+ ELIFECYCLE  Test failed. See above for more details.

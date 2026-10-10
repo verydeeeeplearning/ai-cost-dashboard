@@ -18,7 +18,11 @@ import type { DecisionFact } from '@/domain/enterprise/decision-fact'
 import type { EnterpriseDecisions } from './decisions'
 import type { EnterpriseUnitOfWork } from '../ports/enterprise-unit-of-work'
 import type { DecisionServiceInputEntry } from '../dtos/decision-service-inputs'
-import type { DecisionServiceQualityBinding } from '../dtos/decision-service-quality'
+import type {
+  DecisionServiceQualityBinding,
+  FixedDecisionServiceQualityView,
+} from '../dtos/decision-service-quality'
+import { readDecisionServiceQualityBindingInSnapshot } from './decision-service-quality-bindings'
 import { decisionFactDataReferences } from '../decision-fact-access'
 import { deriveDecisionServiceQuality } from '../derive-decision-service-quality'
 
@@ -30,7 +34,7 @@ export interface DecisionServiceQualitySelection {
 interface Dependencies {
   readonly unitOfWork: EnterpriseUnitOfWork
   readonly hasher: Hasher
-  readonly workflowReader: Pick<EnterpriseDecisions, 'readWorkflowEvaluation'>
+  readonly workflowReader: Pick<EnterpriseDecisions, 'readWorkflowEvaluationInSnapshot'>
 }
 const factKey = (ref: { sourceId: string; sourceRecordKey: string; sourceRevision: string }) =>
   canonicalJson([ref.sourceId, ref.sourceRecordKey, ref.sourceRevision])
@@ -44,14 +48,14 @@ export class HydrateDecisionServiceQuality {
     context: RequestContext,
     selection: DecisionServiceQualitySelection,
     evaluationRunId: string,
-    binding: DecisionServiceQualityBinding,
   ) {
-    const workflow = await this.deps.workflowReader.readWorkflowEvaluation(
-      context,
-      { ...selection, evaluationRunId },
-      { now: () => context.now.toISOString() },
-    )
     return this.deps.unitOfWork.readSnapshot(async (tx) => {
+      const workflow = await this.deps.workflowReader.readWorkflowEvaluationInSnapshot(
+        context,
+        { ...selection, evaluationRunId },
+        { now: () => context.now.toISOString() },
+        tx,
+      )
       const access = {
         actor: context.actor,
         organizationId: selection.scope.organizationId,
@@ -214,12 +218,65 @@ export class HydrateDecisionServiceQuality {
           ],
         })
       if (boundary.target.type !== 'service') throw new PlatformError('INTEGRITY_VIOLATION')
+      const definitionKeys = [
+        ...new Set(
+          entries.flatMap((entry) =>
+            entry.fact?.kind === 'outcome' ? [entry.fact.data.definitionKey] : [],
+          ),
+        ),
+      ]
+      const registered =
+        snapshot && definitionId && requirementId && definitionKeys.length === 1
+          ? await readDecisionServiceQualityBindingInSnapshot(
+              context,
+              selection.scope,
+              {
+                serviceRevisionId: snapshot.inputManifest.service.revisionId,
+                definitionRevisionId: definitionId,
+                requirementRevisionId: requirementId,
+                definitionKey: definitionKeys[0]!,
+              },
+              tx,
+            )
+          : null
+      const binding: DecisionServiceQualityBinding | null = registered
+        ? {
+            definitionKey: registered.binding.definitionKey,
+            definitionRevisionId: registered.binding.definitionRevisionId,
+            requirementRevisionId: registered.binding.requirementRevisionId,
+            policyVersion: registered.binding.policyVersion,
+          }
+        : null
+      const scopeMatches =
+        registered &&
+        snapshot &&
+        definition &&
+        requirement &&
+        registered.binding.serviceId === snapshot.inputManifest.service.id &&
+        registered.binding.definitionHash === definition.payloadHash &&
+        registered.binding.requirementHash === requirement.payloadHash &&
+        registered.binding.unit === definition.unit &&
+        registered.binding.unit === requirement.unit &&
+        registered.binding.populationId === definition.populationId &&
+        sameEnterprisePeriod(registered.binding.period, revision.period) &&
+        sameEnterprisePeriod(registered.binding.period, definition.period)
+      const bindingUnavailableReason =
+        definitionKeys.length === 0
+          ? ('OUTCOME_NOT_FIXED' as const)
+          : definitionKeys.length > 1
+            ? ('OUTCOME_SOURCE_AMBIGUOUS' as const)
+            : registered?.state.state === 'withdrawn'
+              ? ('QUALITY_POLICY_WITHDRAWN' as const)
+              : registered && !scopeMatches
+                ? ('QUALITY_POLICY_SCOPE_MISMATCH' as const)
+                : undefined
       const result = deriveDecisionServiceQuality({
         scope: selection.scope,
         baselineAlternativeRevisionId: manifest.caseInput.baselineAlternativeRevisionId,
         fixedDefinitionRevisionId: definitionId,
         fixedRequirementRevisionId: requirementId,
         binding,
+        ...(bindingUnavailableReason ? { bindingUnavailableReason } : {}),
         definition,
         requirement,
         period: revision.period,
@@ -230,18 +287,42 @@ export class HydrateDecisionServiceQuality {
         entries,
         inputSnapshotHash: snapshot?.payloadHash ?? null,
       })
+      const fixedSources = {
+        workflowEvaluationId: workflow.id,
+        workflowFingerprint: workflow.document.fingerprint,
+        tcaEvaluationId: tca.id,
+        tcaFingerprint: tca.document.fingerprint,
+        ledgerRevisionId: ledger!.id,
+        ledgerHash: ledger!.payloadHash,
+        definitionHash: definition?.payloadHash ?? null,
+        requirementHash: requirement?.payloadHash ?? null,
+      }
+      const basis = registered
+        ? {
+            bindingRevisionId: registered.binding.id,
+            bindingHash: registered.binding.payloadHash,
+            stateRevisionId: registered.state.id,
+            stateHash: registered.state.payloadHash,
+            state: registered.state.state,
+          }
+        : null
+      const sourceBasis = basis
+        ? {
+            ...basis,
+            fingerprint: await this.deps.hasher.sha256Hex(
+              canonicalJson({
+                basis,
+                fixedSources,
+                inputSnapshotHash: snapshot?.payloadHash ?? null,
+                measurement: result,
+              }),
+            ),
+          }
+        : null
       return {
         result,
-        fixedSources: {
-          workflowEvaluationId: workflow.id,
-          workflowFingerprint: workflow.document.fingerprint,
-          tcaEvaluationId: tca.id,
-          tcaFingerprint: tca.document.fingerprint,
-          ledgerRevisionId: ledger!.id,
-          ledgerHash: ledger!.payloadHash,
-          definitionHash: definition?.payloadHash ?? null,
-          requirementHash: requirement?.payloadHash ?? null,
-        },
+        sourceBasis,
+        fixedSources,
         persisted: false as const,
       }
     })
@@ -249,10 +330,8 @@ export class HydrateDecisionServiceQuality {
   async execute(
     context: RequestContext,
     raw: DecisionServiceQualitySelection,
-    rawBinding: DecisionServiceQualityBinding,
-  ) {
-    const selection = structuredClone(raw),
-      binding = structuredClone(rawBinding)
+  ): Promise<FixedDecisionServiceQualityView> {
+    const selection = structuredClone(raw)
     const request = {
       ...context,
       actor: structuredClone(context.actor),
@@ -261,13 +340,14 @@ export class HydrateDecisionServiceQuality {
     assertEnterpriseScope(selection.scope)
     assertEnterpriseUuid(selection.caseId)
     assertEnterpriseUuid(selection.evaluationRunId)
-    assertEnterpriseUuid(binding.definitionRevisionId)
-    assertEnterpriseUuid(binding.requirementRevisionId)
-    if (!binding.definitionKey.trim() || !binding.policyVersion.trim())
-      throw new PlatformError('VALIDATION_REQUIRED')
-    const initial = await this.source(request, selection, selection.evaluationRunId, binding)
-    const checked = await this.source(request, selection, selection.evaluationRunId, binding)
-    if (canonicalJson(initial) !== canonicalJson(checked)) integrity()
+    const initial = await this.source(request, selection, selection.evaluationRunId)
+    const checked = await this.source(request, selection, selection.evaluationRunId)
+    if (
+      canonicalJson(initial.fixedSources) !== canonicalJson(checked.fixedSources) ||
+      initial.result.manifest.inputSnapshotHash !== checked.result.manifest.inputSnapshotHash ||
+      canonicalJson(initial.result.manifest.facts) !== canonicalJson(checked.result.manifest.facts)
+    )
+      integrity()
     return checked
   }
 }

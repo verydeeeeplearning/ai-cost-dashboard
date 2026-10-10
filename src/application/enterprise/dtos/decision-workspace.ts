@@ -48,7 +48,7 @@ export interface DecisionWorkspaceDto {
     readonly costReasonCode: string | null
     readonly comparisonDifferences: readonly string[]
     readonly undeterminedRequiredConstraintIds: readonly string[]
-    readonly numericQualityReasonCode: string
+    readonly numericQualityReasonCode: string | null
     readonly scenarioRangeReasonCode: string
   }[]
   readonly actions: readonly {

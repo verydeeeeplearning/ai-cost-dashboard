@@ -7,7 +7,10 @@ import type {
 } from '@/application/enterprise/dtos/decision-workspace'
 import type { EnterpriseCostValueDto } from '@/application/enterprise/dtos/context'
 import type { DecisionCaseViewDto } from '@/application/enterprise/dtos/decisions'
-import { decisionCostChartBars } from '@/application/enterprise/mappers/decision-comparison-graphs'
+import {
+  decisionCostChartBars,
+  decisionQualityChartPoint,
+} from '@/application/enterprise/mappers/decision-comparison-graphs'
 import { SideDrawer } from '@/presentation/components/side-drawer'
 import { CostValueCell } from '@/presentation/components/cost-value-cell'
 import {
@@ -73,6 +76,123 @@ const costExplanation = (cost: EnterpriseCostValueDto) =>
   cost.status === 'not_applicable'
     ? '이 평가 범위에 적용하지 않는 비용입니다.'
     : '확인하지 못한 비용 항목이 있습니다.'
+
+function QualityMeasurement({
+  point,
+  id,
+}: {
+  readonly point: DecisionWorkspaceGraphDetailDto['point']
+  readonly id?: string
+}) {
+  const quality = point.quality,
+    measured = quality.measurement
+  const plot = decisionQualityChartPoint(quality.value)
+  if (!plot || !measured?.counts || measured.counts.jointPassed === null)
+    return <span id={id}>품질 수치 미확인</span>
+  return (
+    <span className={styles.amount} id={id}>
+      <strong>{plot.percentage}%</strong>
+      <small>
+        평가 {formatScreenAmount(measured.counts.evaluated)}건 중{' '}
+        {formatScreenAmount(measured.counts.jointPassed)}건 통과
+      </small>
+      <small>
+        누락 {formatScreenAmount(measured.counts.missing)}건 ·{' '}
+        {measured.syntheticDependency ? '합성 시연' : '측정 자료'} ·{' '}
+        {measured.sampleMethod === 'full_population' ? '전체 조사' : '표본'}
+      </small>
+    </span>
+  )
+}
+
+function QualityFigure({
+  points,
+  name,
+  onDetails,
+}: {
+  readonly points: DecisionWorkspaceDto['table']
+  readonly name: (id: string) => string
+  readonly onDetails: (graphId: 'G03' | 'G04', pointId: string) => void
+}) {
+  const [table, setTable] = useState(false)
+  return (
+    <figure className={chart.figure}>
+      <figcaption className={chart.caption}>
+        <span>
+          품질·SLO를 함께 통과한 비율입니다. 측정한 범위를 표시하며 전체 모집단의 성과나 제약 충족을
+          확정하지 않습니다.
+        </span>
+        <span role="group" aria-label="공동 품질 통과율 표시 방식" className={chart.toggle}>
+          {[false, true].map((value) => (
+            <button
+              key={String(value)}
+              type="button"
+              className={chart.toggleButton}
+              aria-pressed={table === value}
+              onClick={() => setTable(value)}
+            >
+              {value ? '표로 보기' : '그래프로 보기'}
+            </button>
+          ))}
+        </span>
+      </figcaption>
+      {table ? (
+        <ScreenTable
+          label="대안별 공동 품질·SLO 통과율"
+          headings={['대안', '공동 통과율·측정 범위', '근거']}
+        >
+          {points.map((point) => (
+            <tr key={point.pointId}>
+              <th scope="row">{name(point.alternativeRevisionId)}</th>
+              <td>
+                <QualityMeasurement point={point} />
+              </td>
+              <td>
+                <ScreenAction onClick={() => onDetails('G04', point.pointId)}>
+                  품질 근거
+                </ScreenAction>
+              </td>
+            </tr>
+          ))}
+        </ScreenTable>
+      ) : (
+        <div className={styles.bars} aria-label="대안별 공동 품질 통과율 그래프">
+          {points.map((point) => {
+            const plot = decisionQualityChartPoint(point.quality.value)
+            return (
+              <button
+                type="button"
+                key={point.pointId}
+                className={styles.costRow}
+                aria-label={`${name(point.alternativeRevisionId)} 품질 근거`}
+                aria-describedby={`quality-${point.pointId}`}
+                onClick={() => onDetails('G04', point.pointId)}
+              >
+                <span className={styles.rowTitle}>{name(point.alternativeRevisionId)}</span>
+                <span className={styles.plot} aria-hidden="true">
+                  {plot && (
+                    <span
+                      className={styles.bar}
+                      data-partial={
+                        point.quality.measurement?.syntheticDependency ||
+                        point.quality.measurement?.sampleMethod !== 'full_population' ||
+                        point.quality.measurement?.counts?.missing !== '0'
+                      }
+                      data-zero={plot.width === 0}
+                      style={{ left: '0%', width: plot.width === 0 ? '2px' : `${plot.width}%` }}
+                    />
+                  )}
+                </span>
+                <QualityMeasurement point={point} id={`quality-${point.pointId}`} />
+              </button>
+            )
+          })}
+          <p className={styles.axis}>0~100% 동일 축 · 미확인 값은 0%로 그리지 않습니다.</p>
+        </div>
+      )}
+    </figure>
+  )
+}
 
 export function DecisionWorkspaceScreen({
   view,
@@ -241,7 +361,9 @@ export function DecisionWorkspaceScreen({
                         <ComparisonLimit point={point} />
                       </div>
                     </td>
-                    <td>품질 수치 미확인</td>
+                    <td>
+                      <QualityMeasurement point={point} />
+                    </td>
                     <td>
                       <ScreenAction onClick={() => onDetails('G03', point.pointId)}>
                         비용 근거
@@ -254,10 +376,17 @@ export function DecisionWorkspaceScreen({
           </figure>
         </ScreenPanel>
         <ScreenPanel title="선택 전에 확인할 품질·제약 조건">
-          <p>품질 수치 미확인</p>
-          <p>
-            고정 평가에 품질 표본과 측정값이 없습니다. 비용이 낮아도 품질 통과를 뜻하지 않습니다.
-          </p>
+          {view.table.some((point) => point.quality.value !== null) ? (
+            <QualityFigure points={view.table} name={name} onDetails={onDetails} />
+          ) : (
+            <>
+              <p>품질 수치 미확인</p>
+              <p>
+                고정 원천과 품질 정의를 연결하지 못했습니다. 비용이 낮아도 품질 통과를 뜻하지
+                않습니다.
+              </p>
+            </>
+          )}
           <ul className={styles.qualityList}>
             {view.table.map((point) => (
               <li key={point.pointId}>
@@ -350,6 +479,20 @@ export function DecisionWorkspaceDetail({
           <ComparisonLimit point={detail.point} />
           {detail.graphId === 'G04' && (
             <>
+              <h3>고정 원천의 공동 품질·SLO 통과율</h3>
+              <QualityMeasurement point={detail.point} />
+              <p>측정한 범위의 비율입니다. 전체 모집단의 성과나 제약 충족을 확정하지 않습니다.</p>
+              {detail.point.quality.sourceBasis && (
+                <details>
+                  <summary>고정 품질 정의와 정책</summary>
+                  <p>정책 개정: {detail.point.quality.sourceBasis.bindingRevisionId}</p>
+                  <p>
+                    결과 정의:{' '}
+                    {detail.point.quality.measurement?.manifest.binding?.definitionRevisionId}
+                  </p>
+                  <p>정책·원천·측정값 지문: {detail.point.quality.sourceBasis.fingerprint}</p>
+                </details>
+              )}
               <h3>고정 제약 조건의 판정</h3>
               {detail.point.quality.constraintResults.length ? (
                 <ul>
@@ -407,8 +550,12 @@ export function DecisionWorkspaceDetail({
               </ul>
             </>
           )}
-          <h3>정량 품질</h3>
-          <p>측정값·표본·추정 범위가 이 평가에 고정되지 않았습니다.</p>
+          {detail.point.quality.value === null && (
+            <>
+              <h3>정량 품질</h3>
+              <p>측정값·표본·추정 범위가 이 평가에 고정되지 않았습니다.</p>
+            </>
+          )}
           <details>
             <summary>고정 평가 식별 정보</summary>
             <dl>

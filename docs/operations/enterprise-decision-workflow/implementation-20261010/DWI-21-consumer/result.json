@@ -1,0 +1,182 @@
+{
+  "status": "in_progress",
+  "scope": "DWI-21 bounded local analysis queue consumer",
+  "baseline": "b540282f",
+  "finalTests": {
+    "run": "dwi21-consumer-green-05",
+    "files": 5,
+    "tests": 19,
+    "newTests": 12,
+    "passed": true
+  },
+  "runtimeProof": {
+    "database": "PGlite",
+    "http": "isolated Node loopback bridge using actual protected Route Handler, port 0",
+    "helperIterations": 3,
+    "helperIntervalMs": 1000,
+    "cli": "separate node --import tsx scripts/decision-analysis-consumer.ts process",
+    "cliIterations": 3,
+    "cliIntervalMs": 1000,
+    "queuedToCompleted": true,
+    "singleReceiptPerJob": true,
+    "nextTicksIdle": true,
+    "tokenLogged": false,
+    "browserRunPostUsed": false,
+    "realPostgresConnected": false
+  },
+  "boundaries": [
+    "current DB requester own organization/demo jobs only",
+    "due availableAt and expired lease filter",
+    "existing run lease/maxattempt/backoff/cancel/source processing rights/audit transaction preserved",
+    "blocked prefix cursor proceeds to later job and wraps without rights/data mutation",
+    "GET/customer/origin/membership rejection writes no job revisions",
+    "CLI loopback only, bounded iterations and consecutive transport error limit, authentication rejection stops"
+  ],
+  "sources": [
+    {
+      "path": "src/application/enterprise/ports/decision-analysis-jobs.ts",
+      "sha256": "38db9cfbbe0c431e71a0ffd9b6cee97a275dcd88258a6dabce08e42524544e87"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/consume-decision-analysis-jobs.ts",
+      "sha256": "95ffb025fdb70b1ea4864333ff82ca7b43ca6c0ee1436ce4151bc2acb8287ca5"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-analysis-job-repository.ts",
+      "sha256": "49437f2ec84aff0d0c1faf8a0bf444e3fb0520099065a5caa742c4eab8b9cd29"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-analysis-consumer-api.ts",
+      "sha256": "50226cc81fd5bad60dfcf4f787d69c84c2b17d00fd18f1f38875f57add9e5b51"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/tick/route.ts",
+      "sha256": "235fb77ebb7b68ba0af7264f1acc85d753ef8423d08232ee0d406c4af95526cb"
+    },
+    {
+      "path": "scripts/decision-analysis-consumer.ts",
+      "sha256": "25c84bc26b56d2d413b232ee84890bb7c377ba502322768984194e5f00e1ac89"
+    },
+    {
+      "path": "test/unit/application/enterprise/consume-decision-analysis-jobs.test.ts",
+      "sha256": "45cc446b46aec87c12bccb7a08a3569ab745ce261ada74701831c8bf642f098f"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/decision-analysis-consumer.test.ts",
+      "sha256": "051a565226f74198c4994ec4442ad386a77160ccb65aa3d072d3926a84540efe"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-analysis-consumer.test.ts",
+      "sha256": "aef33abb5a549b1ad4ca8d51f961d2241360d1ce6b44e4443b635fe7b14b1a72"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-21-consumer.md",
+      "sha256": "f645c9d0b94b9a7743c63d7082e0b5fcb7a53f7cd892ae32646677262552def6"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-21-jobs.md",
+      "sha256": "e8369d6d81d7f9213179ffc46a1a671f41415f70e3fe40a64192ceb93a71b990"
+    }
+  ],
+  "preserved": [
+    {
+      "path": "src/infrastructure/reference-data/gpu-prices/2026-10.json",
+      "sha256": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+      "matchesBaselineBytes": true
+    },
+    {
+      "path": "src/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json",
+      "sha256": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492",
+      "matchesBaselineBytes": true
+    },
+    {
+      "path": "src/infrastructure/reference-data/releases/2026-06-workbook.json",
+      "sha256": "68caabe8809562c11b4dcec7852f9c78508e99414d837744fe2c45f04cb86754",
+      "matchesBaselineBytes": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.json",
+      "sha256": "b9c34da9ccc67bf6913dd52bf12c2559b1effc5be91914e8fd4a279ecd4255b3",
+      "matchesBaselineBytes": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.mjs",
+      "sha256": "3d3137333399d532d4644d07ffadb3f830153264e70edd4eba2051a6e3d362a2",
+      "matchesBaselineBytes": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.d.mts",
+      "sha256": "6f682dd5b0e17c2a8e2a8ec2c361d06b53059975900f26c92562ac7a08bafde2",
+      "matchesBaselineBytes": true
+    }
+  ],
+  "runs": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-format-01-result.json",
+      "sha256": "cf348631d40878f31de46c97c81398c681abbbe9c75a2471b8ed0989cb815309",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-format-02-result.json",
+      "sha256": "4159aa6199e6e050eb70d8f3d5e7700cddfd3de7c04b1ea4db314dd307b35a63",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-format-03-result.json",
+      "sha256": "757c0b277f34b4c64c18595776c0595cbfb3c793f6ea9c68f58d5ab5fa94d98b",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-format-04-result.json",
+      "sha256": "3ce7f83afe678ee191dd3c3e0d29786e88c19189135dbdc87cbed603cb196203",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-format-05-result.json",
+      "sha256": "121936907b0b67373daab80adf4c29b5e098944bd3cdbf2405f6ff04b0a47583",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-green-01-result.json",
+      "sha256": "020f4c2a070964993996dc0103c7287a89b4c6f37feabfddd387924fda8c00dd",
+      "exitCode": 1
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-green-02-result.json",
+      "sha256": "fb7d34bd501a8c761ee8524a1b4863d82206cff1177077a7233174f34e6fcb43",
+      "exitCode": 1
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-green-03-result.json",
+      "sha256": "fa451fc5fce1329c4b1c4dce0f7197b59a47a75342b0667a5800df8de3646a68",
+      "exitCode": 1
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-green-04-result.json",
+      "sha256": "db7f2af8446e8331ce60da334163487b3c876e6c99dc2acf2d0df82a560fa8ca",
+      "exitCode": 1
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-green-05-result.json",
+      "sha256": "10b872ac5a87c09dfadc2264346b6180d83f452241bbed7d351d695b5cb15f04",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-lint-01-result.json",
+      "sha256": "d31a1854eab774a7e2bf7f6e1917b9801b7bc347b2e4b003a2d6d9510c4797ac",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-consumer-red-01-result.json",
+      "sha256": "743e5e9c8f8f7979fbdbd38b6acda2772730c98b1050c738d1a3640e7000937e",
+      "exitCode": 1
+    }
+  ],
+  "remaining": [
+    "root common UoW/composition/client and whole quality evidence tracked separately",
+    "actual PostgreSQL multi-client contention not executed",
+    "operational cron/permanent worker registration not activated",
+    "customer integration and operational DB/env unchanged",
+    "user demo servers 3192/3193 unchanged"
+  ]
+}

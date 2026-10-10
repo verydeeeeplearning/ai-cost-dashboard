@@ -1,5 +1,7 @@
 # 최신 모델 기반 의사결정 흐름 구현 인수인계
 
+**2026-10-11 품질 그래프·분석 소비자 연결:** G04의 정책 저장·철회·정량 품질·그래프/표/상세와 제한된 분석 작업 소비자를 연결했습니다. 고정 모델의 native 비용 분해·정합성·현재 권리 기반도 추가했지만 v4 원장 SQL 저장·후속 평가는 남아 있습니다. [통합 기록](operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)과 result.json의 최종 시험·브라우저·소스 해시를 따릅니다. 48 DWI와 기존 55개 작업/180개 기준을 유지하며 verified_local 7개/implemented_local 1개/in_progress 15개/planned 25개입니다. 실제 Next·Clerk·모바일·전체 빌드·운영 검증은 미완료입니다. 0067은 격리 DB에만 적용했고 고객 연결·push·배포는 하지 않았습니다. 8GiB·사용자 서버·기존 자료를 보존하며 병렬 작업은 GPT-6.1 Sol을 사용합니다.
+
 **2026-10-11 공개 가격·고정 운영 모델 연결:** 공식 API·FX와 합성 운영 개정을 불변 모델로 고정해 G05 작업·결과·D02에 연결했습니다. 기준안의 정량 품질 reader도 검증했으며 제품 G04의 정책 등록·자동 연결은 남았습니다. [통합 기록](operations/enterprise-decision-workflow/implementation-20261010/planning-20261011/README.md)의 result.json에 최종 명령·시험·소스 해시와 브라우저 경계를 기록합니다. 기존 48 DWI·55개 작업/180개 기준·8GiB·사용자 서버를 유지합니다. 전체 TCA·나머지 공개 자료·자율 소비자·실제 PG·Next/Clerk·모바일·전체 품질은 미완료이며, 원장 상태는 verified_local 7개/implemented_local 1개/in_progress 15개/planned 25개입니다. 0066은 격리 DB에만 적용했고 고객 연결·push·배포는 하지 않았습니다. 병렬 세션은 GPT-6.1 Sol입니다.
 
 - 후속 작업: 2026-10-03 사용자 요청의 기존 HTML 가격표 Scrapling 전환은 [별도 계획](plans/PLAN_scrapling-integration.md)에서 로컬 구현·품질 검사를 완료했다. 최신 작업은 HANDOVER 상단을 먼저 읽고, 기존 DW 승인과 이번 변경의 운영 승인을 구분한다.

@@ -1,0 +1,46 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-analysis-consumer.test.ts (3 tests | 2 failed) 10054ms
+   ❯ 브라우저 없이 소비하는 조직/demo 분석 queue (3)
+     × 저장 queued를 실제 loopback HTTP 상주 호출기가 완료하고 다음 tick은 새 결과를 만들지 않는다 3491ms
+     × GET·customer·교차 origin·권한 회수는 consumer 실행을 만들지 않는다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-analysis-consumer.test.ts > 브라우저 없이 소비하는 조직/demo 분석 queue > 저장 queued를 실제 loopback HTTP 상주 호출기가 완료하고 다음 tick은 새 결과를 만들지 않는다
+AssertionError: expected { Object (ticks, reason) } to deeply equal { ticks: 3, reason: 'tick_limit' }
+
+- Expected
++ Received
+
+  {
+-   "reason": "tick_limit",
++   "reason": "transport_errors",
+    "ticks": 3,
+  }
+
+ ❯ test/integration/http/enterprise/decision-analysis-consumer.test.ts:49:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-analysis-consumer.test.ts > 브라우저 없이 소비하는 조직/demo 분석 queue > GET·customer·교차 origin·권한 회수는 consumer 실행을 만들지 않는다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ test/integration/http/enterprise/decision-analysis-consumer.test.ts:71:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 4 passed (6)
+   Start at  05:24:47
+   Duration  15.88s (tests 64%, transform 26%, import 9%)
+

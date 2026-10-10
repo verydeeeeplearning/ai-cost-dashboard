@@ -7,6 +7,99 @@ import {
 import { decisionWorkspaceScreenFixture } from '../../../support/decision-workspace-screen'
 
 describe('안건 검토의 고정 그래프 화면', () => {
+  it('공동 통과율과 실제 분모·누락을 같은 그래프·표·상세에 표시합니다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const original = view.table[0]!
+    const measurement = {
+      alternativeRevisionId: original.alternativeRevisionId,
+      status: 'calculated' as const,
+      value: '0.93',
+      metric: 'joint_quality_slo_pass_rate' as const,
+      scope: 'measured_subset' as const,
+      reasonCodes: ['PARTIAL_MEASUREMENT'],
+      syntheticDependency: true,
+      confidence: 'assumed' as const,
+      counts: {
+        population: '100000',
+        eligible: '100000',
+        missing: '1000',
+        completed: '99000',
+        evaluated: '99000',
+        jointPassed: '92070',
+      },
+      sampleMethod: 'synthetic_sample' as const,
+      populationOutcome: 'not_derived' as const,
+      constraintAssessment: 'not_derived' as const,
+      manifest: {
+        policyVersion: 'decision-service-quality/1' as const,
+        binding: null,
+        serviceId: view.context.organizationId,
+        serviceRevisionId: view.context.caseRevisionId,
+        period: view.comparisonScope.period,
+        inputSnapshotHash: 'a'.repeat(64),
+        facts: [],
+      },
+    }
+    const point = {
+      ...original,
+      quality: {
+        ...original.quality,
+        value: '0.93',
+        numericEvidenceUnavailableReason: null,
+        measurement,
+        sourceBasis: {
+          bindingRevisionId: view.context.caseRevisionId,
+          bindingHash: 'b'.repeat(64),
+          stateRevisionId: view.context.evaluationRunId,
+          stateHash: 'c'.repeat(64),
+          state: 'active' as const,
+          fingerprint: 'd'.repeat(64),
+        },
+      },
+    }
+    const details = vi.fn()
+    const rendered = render(
+      <DecisionWorkspaceScreen
+        view={{ ...view, table: [point, view.table[1]!] }}
+        onDetails={details}
+        onEvaluate={vi.fn()}
+        busy={false}
+      />,
+    )
+    const panel = screen.getByRole('region', { name: '선택 전에 확인할 품질·제약 조건' })
+    expect(within(panel).getByText('93%')).toBeTruthy()
+    expect(within(panel).getByText(/99,000건 중 92,070건/)).toBeTruthy()
+    expect(within(panel).getByText(/누락 1,000건/)).toBeTruthy()
+    expect(within(panel).getByText('품질 수치 미확인')).toBeTruthy()
+    fireEvent.click(within(panel).getByRole('button', { name: '현행 상담 지원 품질 근거' }))
+    expect(details).toHaveBeenCalledWith('G04', point.pointId)
+    fireEvent.click(within(panel).getByRole('button', { name: '표로 보기' }))
+    expect(within(panel).getByRole('table', { name: '대안별 공동 품질·SLO 통과율' })).toBeTruthy()
+    expect(within(panel).getByText('93%')).toBeTruthy()
+    rendered.unmount()
+    render(
+      <DecisionWorkspaceDetail
+        detail={{
+          format: 'ai-cost-dashboard/decision-graph-detail',
+          version: 1,
+          context: view.context,
+          basis: view.basis,
+          comparisonScope: view.comparisonScope,
+          syntheticDependency: true,
+          graphId: 'G04',
+          point,
+        }}
+        name="현행 상담 지원"
+        onClose={vi.fn()}
+      />,
+    )
+    expect(screen.getByRole('dialog')).toHaveTextContent('93%')
+    expect(screen.getByRole('dialog')).toHaveTextContent('99,000건 중 92,070건')
+    expect(screen.getByRole('dialog')).toHaveTextContent(
+      '전체 모집단의 성과나 제약 충족을 확정하지 않습니다.',
+    )
+    expect(screen.queryByText('측정값·표본·추정 범위가 이 평가에 고정되지 않았습니다.')).toBeNull()
+  })
   it('수집 시각은 비교 시간대로 표시하고 잔여 수집과 고정 평가를 구분한다', async () => {
     const view = await decisionWorkspaceScreenFixture()
     render(

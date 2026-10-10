@@ -1,0 +1,54 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx (5 tests | 1 failed) 758ms
+   ❯ 안건 화면의 요청·권한·재시도 (5)
+     × 그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다 303ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx > 안건 화면의 요청·권한·재시도 > 그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다
+AssertionError: expected <span class="_amount_6f8a34">…(2)</span> to be null
+
+- Expected:
+null
+
++ Received:
+<span
+  class="_amount_6f8a34"
+>
+  12,345.678901234567 KRW
+  <small>
+    확인된 부분 · 전체 비용 미확인
+  </small>
+  <small>
+    <span>
+      <strong>
+        직접 비용 비교 불가
+      </strong>
+      <span>
+         
+        ·
+         
+        비용 범위·성과·요구 조건의 비교 근거가 부족합니다.
+      </span>
+    </span>
+  </small>
+</span>
+
+ ❯ test/unit/presentation/enterprise/decision-workspace-client.test.tsx:31:59
+     29|     await screen.findByRole('alert')
+     30|     expect(screen.queryByRole('dialog')).toBeNull()
+     31|     expect(screen.queryByText('12,345.678901234567 KRW')).toBeNull()
+       |                                                           ^
+     32|   })
+     33|   it('상세 조회에서 권한을 잃으면 이전 비용과 열린 근거를 지운다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  05:52:41
+   Duration  3.25s (environment 39%, tests 24%, transform 21%, setup 11%, import 5%)
+

@@ -7,10 +7,6 @@ import {
   createDecisionWorkspaceBrowserFixture,
   createDecisionPlanningBrowserFixture,
 } from '../../../support/decision-workspace-browser-fixture'
-import {
-  measurementDefinition,
-  measurementRequirement,
-} from '../../../support/enterprise-measurements'
 import { ORG_ID, USER_ID, SECOND_ORG_ID } from '../../../support/platform-db'
 import { randomUUID } from 'node:crypto'
 import { IngestDecisionFacts } from '@/application/enterprise/use-cases/ingest-decision-facts'
@@ -22,12 +18,6 @@ describe('자동 원천의 고정 기준안 품질 조회', () => {
   let fixture: Awaited<ReturnType<typeof createDecisionWorkspaceBrowserFixture>>
   let reader: HydrateDecisionServiceQuality
   let context: Parameters<HydrateDecisionServiceQuality['execute']>[0]
-  const binding = {
-    definitionKey: 'service-completion/v1',
-    definitionRevisionId: measurementDefinition.id,
-    requirementRevisionId: measurementRequirement.id,
-    policyVersion: 'fixture-binding/1',
-  }
   beforeEach(async () => {
     fixture = await createDecisionWorkspaceBrowserFixture(true)
     const unitOfWork = new DrizzleEnterpriseUnitOfWork(fixture.f.database.db)
@@ -55,39 +45,37 @@ describe('자동 원천의 고정 기준안 품질 조회', () => {
     if (fixture) await fixture.close()
   })
   it('실제 SQL 고정 평가를 읽고 정의가 없는 기존 안건의 품질은 미확인으로 보존합니다', async () => {
-    const result = await reader.execute(context, fixture.bootstrap, binding)
+    const result = await reader.execute(context, fixture.bootstrap)
     expect(result.result.value).toBeNull()
     expect(result.result.reasonCodes).toContain('DEFINITION_NOT_FIXED')
     expect(result.result.manifest.inputSnapshotHash).toMatch(/^[a-f0-9]{64}$/)
-    expect(result.result.manifest.binding).toEqual(binding)
+    expect(result.result.manifest.binding).toBeNull()
     expect(result.fixedSources.workflowEvaluationId).toBe(fixture.bootstrap.evaluationRunId)
-    expect(await reader.execute(context, fixture.bootstrap, binding)).toEqual(result)
+    expect(await reader.execute(context, fixture.bootstrap)).toEqual(result)
     expect(result.persisted).toBe(false)
   })
   it('고정 결과도 현재 SQL 역할을 회수하면 조회할 수 없습니다', async () => {
-    await reader.execute(context, fixture.bootstrap, binding)
+    await reader.execute(context, fixture.bootstrap)
     await fixture.f.database.client.query(
       "update memberships set roles=ARRAY['viewer'] where organization_id=$1 and user_id=$2",
       [ORG_ID, USER_ID],
     )
-    await expect(reader.execute(context, fixture.bootstrap, binding)).rejects.toMatchObject({
+    await expect(reader.execute(context, fixture.bootstrap)).rejects.toMatchObject({
       code: 'FORBIDDEN',
     })
   })
   it('다른 조직과 데이터 모드의 고정 자료를 읽지 않습니다', async () => {
     await expect(
-      reader.execute(
-        context,
-        { ...fixture.bootstrap, scope: { organizationId: SECOND_ORG_ID, dataMode: 'demo' } },
-        binding,
-      ),
+      reader.execute(context, {
+        ...fixture.bootstrap,
+        scope: { organizationId: SECOND_ORG_ID, dataMode: 'demo' },
+      }),
     ).rejects.toThrow()
     await expect(
-      reader.execute(
-        context,
-        { ...fixture.bootstrap, scope: { organizationId: ORG_ID, dataMode: 'customer' } },
-        binding,
-      ),
+      reader.execute(context, {
+        ...fixture.bootstrap,
+        scope: { organizationId: ORG_ID, dataMode: 'customer' },
+      }),
     ).rejects.toThrow()
   })
 })
@@ -101,7 +89,7 @@ describe('계획 안건의 실제 고정 정량 품질', () => {
         hasher: f.deps.hasher,
         workflowReader: f.decisions,
       })
-      const value = await reader.execute(f.context, f.bootstrap, f.planning.qualityBinding)
+      const value = await reader.execute(f.context, f.bootstrap)
       expect(value.result.value, JSON.stringify(value.result)).toBe('0.93')
       expect(value.result.counts).toMatchObject({
         eligible: '100000',
@@ -199,16 +187,14 @@ describe('계획 안건의 실제 고정 정량 품질', () => {
         },
       })
       expect(ingested.receipt.status).toBe('applied')
-      expect(await reader.execute(updatedContext, f.bootstrap, f.planning.qualityBinding)).toEqual(
-        value,
-      )
+      expect(await reader.execute(updatedContext, f.bootstrap)).toEqual(value)
       await f.f.database.client.query(
         "update memberships set roles=ARRAY['viewer'] where organization_id=$1 and user_id=$2",
         [ORG_ID, USER_ID],
       )
-      await expect(
-        reader.execute(updatedContext, f.bootstrap, f.planning.qualityBinding),
-      ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+      await expect(reader.execute(updatedContext, f.bootstrap)).rejects.toMatchObject({
+        code: 'FORBIDDEN',
+      })
     } finally {
       await f.close()
     }

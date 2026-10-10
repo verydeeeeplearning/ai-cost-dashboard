@@ -7,6 +7,7 @@ import { HydrateDecisionCostGraphs } from '@/application/enterprise/use-cases/hy
 import { ResolveDecisionAnalysisJob } from '@/application/enterprise/use-cases/resolve-decision-analysis-job'
 import { DecisionAnalysisJobs } from '@/application/enterprise/use-cases/run-decision-analysis-job'
 import { ReadDecisionAnalysisStatus } from '@/application/enterprise/use-cases/read-decision-analysis-status'
+import { createDecisionAnalysisConsumerRoute } from './enterprise-decision-analysis-consumer-api'
 import { HydrateDecisionSensitivity } from '@/application/enterprise/use-cases/hydrate-decision-sensitivity'
 import { PublishedDecisionAnalysisPublicInputs } from '@/infrastructure/enterprise/published-decision-analysis-public-inputs'
 import { decisionAnalysisModelSelectionSchema } from '@/infrastructure/persistence/decision-analysis-model-schema'
@@ -83,6 +84,7 @@ export function createDecisionAnalysisJobRoutes(deps: EnterpriseDecisionApiDepen
     now: deps.requestNow?.() ?? new Date(),
   })
   return {
+    analysisJobsTick: createDecisionAnalysisConsumerRoute({ ...deps, jobs }),
     analysisModelFix: defineMutationRoute(
       {
         method: 'POST',

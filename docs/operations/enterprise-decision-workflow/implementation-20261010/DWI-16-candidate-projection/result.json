@@ -1,0 +1,75 @@
+{
+  "status": "owned_projection_and_sql_reader_verified",
+  "wholeDwi16Complete": false,
+  "tests": [
+    {
+      "run": "dwi16-candidate-projection-red",
+      "status": "failed_missing_helper_module"
+    },
+    {
+      "files": 3,
+      "status": "passed",
+      "run": "dwi16-candidate-projection-final",
+      "tests": 13
+    },
+    {
+      "run": "dwi16-candidate-reader-green01",
+      "status": "failed_shared_quality_audit_fixture_before_reader"
+    },
+    {
+      "files": 1,
+      "status": "passed",
+      "run": "dwi16-candidate-reader-green02",
+      "tests": 1
+    },
+    {
+      "files": 9,
+      "status": "passed",
+      "run": "dwi16-candidate-lint01"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/domain/tca/cost-line.ts",
+      "sha256": "f8d4f9a6d73b0ad0befc652c9121ee4c9e76517bda3e90e61eacce602c207c92"
+    },
+    {
+      "path": "src/domain/tca/decision-model-cost-source.ts",
+      "sha256": "9fe6af35edd720f0f7dd7c58311e2f8d67f2da2b0706bedbcb89fa1d016cc777"
+    },
+    {
+      "path": "src/application/enterprise/project-decision-model-candidate-costs.ts",
+      "sha256": "39f9980b2093f3980ab097c257a136b5a106ba96c8b58459cc280d6cb8016eea"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-model-cost-projection.ts",
+      "sha256": "b06a7e7bbeea697802a94d17c95631a974a677057b5c3642b9296dfb1dc5c02a"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-model-cost-projector.ts",
+      "sha256": "95d3c6ff805160d7df7b74430f86fbf5074584a5f2f15335fe64d2015d65fc40"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-ledger-schema.ts",
+      "sha256": "78bc81cd8718e24c367bf60770a0dd7a4d82b96c8283caa118215521ad6ca5af"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-decision-model-input-reader.ts",
+      "sha256": "9ee0ed316feae74618119e5fd5e074644ade1599b995280f9c7bff944da75561"
+    },
+    {
+      "path": "test/unit/application/enterprise/decision-model-cost-projection.test.ts",
+      "sha256": "1144a7cf0d88422fb38ab7b54cade64f2a9aa9754cf955c828f2966f6678b622"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-model-cost-reader.test.ts",
+      "sha256": "22a8ce9aeaff9f475e041e8c63c42accea2de5f2cb5f51d2737ec656181f65ff"
+    }
+  ],
+  "remaining": [
+    "root: v4 SQL0068/native materialization/followup workflow/API/UI integration",
+    "root: final engine artifacts and common quality gates",
+    "actual PostgreSQL multi-client checks",
+    "customer connections held"
+  ]
+}

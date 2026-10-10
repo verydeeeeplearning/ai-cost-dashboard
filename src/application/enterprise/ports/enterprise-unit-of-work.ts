@@ -1,4 +1,9 @@
 import type { ContractRecognitionPolicyRepository } from './contract-recognition-policy-repository'
+import type { DecisionModelCostAccessReader } from '@/application/tca/ports/decision-model-cost-access'
+import type {
+  DecisionServiceQualityBindingReader,
+  DecisionServiceQualityBindingRepository,
+} from './decision-service-quality-bindings'
 import type {
   DecisionAnalysisModelReader,
   DecisionAnalysisModelRepository,
@@ -56,6 +61,8 @@ import type {
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly decisionModelCostAccess?: DecisionModelCostAccessReader
+  readonly qualityBindings?: DecisionServiceQualityBindingReader
   readonly publicEconomicInputs?: PublicEconomicInputReader
   readonly analysisModels?: DecisionAnalysisModelReader
   readonly operations?: Pick<
@@ -152,6 +159,8 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly decisionModelCostAccess?: DecisionModelCostAccessReader
+  readonly qualityBindings?: DecisionServiceQualityBindingRepository
   readonly publicEconomicInputs?: PublicEconomicInputReader
   readonly analysisModels?: DecisionAnalysisModelRepository
   readonly operations?: OperatingRepository

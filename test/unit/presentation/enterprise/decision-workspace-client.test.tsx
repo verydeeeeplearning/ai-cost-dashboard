@@ -13,6 +13,52 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
 describe('안건 화면의 요청·권한·재시도', () => {
+  it('그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const point = view.table[0]!
+    const detail = {
+      format: 'ai-cost-dashboard/decision-graph-detail',
+      version: 1,
+      context: view.context,
+      basis: view.basis,
+      comparisonScope: view.comparisonScope,
+      syntheticDependency: true,
+      graphId: 'G03',
+      point: {
+        ...point,
+        quality: {
+          ...point.quality,
+          sourceBasis: {
+            bindingRevisionId: point.pointId,
+            bindingHash: 'a'.repeat(64),
+            stateRevisionId: point.pointId,
+            stateHash: 'b'.repeat(64),
+            state: 'withdrawn',
+            fingerprint: 'c'.repeat(64),
+          },
+        },
+      },
+    }
+    const api = new PlatformApiClient({
+      getToken: async () => 'synthetic-ui-session',
+      fetcher: vi.fn(async (url) => json(String(url).includes('/graphs/') ? detail : view)),
+    })
+    render(
+      <DecisionWorkspaceClient
+        api={api}
+        scope={view.context}
+        caseId={view.context.caseId}
+        evaluationRunId={view.context.evaluationRunId}
+        identityKey="session-a"
+        canEvaluate
+        onEvaluation={vi.fn()}
+      />,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: '현행 상담 지원 비용 근거' }))
+    await screen.findByRole('alert')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.queryByText('12,345.678901234567 KRW')).toBeNull()
+  })
   it('상세 조회에서 권한을 잃으면 이전 비용과 열린 근거를 지운다', async () => {
     const view = await decisionWorkspaceScreenFixture()
     const fetcher = vi.fn(async (url: string | URL | Request) =>

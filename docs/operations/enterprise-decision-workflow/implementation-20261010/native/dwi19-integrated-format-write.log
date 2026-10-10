@@ -1,0 +1,67 @@
+package.json 20ms
+scripts/archive-decision-analysis-f411-engine.d.mts 26ms
+scripts/archive-decision-analysis-f411-engine.mjs 34ms
+scripts/archive-legacy-projection-789f16.d.mts 2ms
+scripts/archive-legacy-projection-789f16.mjs 17ms
+scripts/archive-tca-c613be-engine.d.mts 2ms
+scripts/archive-tca-c613be-engine.mjs 13ms
+scripts/decision-analysis-artifact.mjs 15ms (unchanged)
+scripts/decision-analysis-consumer.ts 23ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/analysis-jobs/tick/route.ts 2ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/service-quality-bindings/[bindingRevisionId]/withdraw/route.ts 1ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/service-quality-bindings/route.ts 2ms (unchanged)
+src/app/enterprise/decision-workspace-client.tsx 39ms
+src/application/enterprise/derive-decision-service-quality.ts 21ms (unchanged)
+src/application/enterprise/dtos/decision-model-cost-projection.ts 5ms (unchanged)
+src/application/enterprise/dtos/decision-service-quality-binding.ts 5ms (unchanged)
+src/application/enterprise/dtos/decision-service-quality.ts 3ms (unchanged)
+src/application/enterprise/dtos/decision-workspace.ts 5ms (unchanged)
+src/application/enterprise/mappers/decision-comparison-graphs.ts 11ms
+src/application/enterprise/ports/decision-analysis-jobs.ts 3ms (unchanged)
+src/application/enterprise/ports/decision-model-cost-projector.ts 1ms (unchanged)
+src/application/enterprise/ports/decision-service-quality-bindings.ts 2ms (unchanged)
+src/application/enterprise/ports/enterprise-unit-of-work.ts 6ms
+src/application/enterprise/project-decision-model-candidate-costs.ts 19ms (unchanged)
+src/application/enterprise/use-cases/consume-decision-analysis-jobs.ts 7ms (unchanged)
+src/application/enterprise/use-cases/decision-service-quality-bindings.ts 22ms (unchanged)
+src/application/enterprise/use-cases/hydrate-decision-service-quality.ts 15ms (unchanged)
+src/application/enterprise/use-cases/read-decision-workspace.ts 14ms
+src/application/tca/evidence-access.ts 7ms (unchanged)
+src/application/tca/ports/decision-model-cost-access.ts 2ms (unchanged)
+src/domain/platform/audit/audit-action.ts 30ms (unchanged)
+src/domain/tca/cost-line.ts 11ms (unchanged)
+src/domain/tca/decision-model-cost-source.ts 4ms (unchanged)
+src/infrastructure/db/enterprise-unit-of-work.ts 18ms
+src/infrastructure/db/repositories/decision-analysis-job-repository.ts 8ms (unchanged)
+src/infrastructure/db/repositories/decision-service-quality-binding-repository.ts 8ms (unchanged)
+src/infrastructure/db/repositories/tca-decision-model-input-reader.ts 7ms (unchanged)
+src/infrastructure/db/repositories/tca-ledger-store.ts 52ms (unchanged)
+src/infrastructure/db/schema/enterprise-service-quality-bindings.ts 6ms (unchanged)
+src/infrastructure/db/schema/index.ts 6ms (unchanged)
+src/infrastructure/enterprise/decision-analysis-engine-registry.ts 3ms
+src/infrastructure/enterprise/decision-model-cost-access.ts 5ms (unchanged)
+src/infrastructure/http/routes/enterprise-decision-analysis-consumer-api.ts 3ms (unchanged)
+src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts 9ms (unchanged)
+src/infrastructure/http/routes/enterprise-decision-quality-bindings-api.ts 6ms
+src/infrastructure/http/routes/enterprise-decision-views-api.ts 5ms (unchanged)
+src/infrastructure/persistence/decision-service-quality-binding-schema.ts 5ms (unchanged)
+src/infrastructure/persistence/tca-ledger-schema.ts 17ms (unchanged)
+src/infrastructure/tca/engine-artifact-registry.ts 4ms (unchanged)
+src/infrastructure/tca/legacy-projection-artifact-registry.ts 4ms (unchanged)
+src/presentation/copy.ts 85ms (unchanged)
+src/presentation/enterprise/decision-workspace-screen.tsx 34ms
+test/integration/application/enterprise/decision-service-quality-bindings.test.ts 10ms (unchanged)
+test/integration/application/enterprise/hydrate-decision-service-quality.test.ts 13ms (unchanged)
+test/integration/db/enterprise/decision-model-cost-access.test.ts 5ms (unchanged)
+test/integration/db/enterprise/decision-model-cost-reader.test.ts 4ms (unchanged)
+test/integration/http/enterprise/decision-analysis-consumer.test.ts 19ms (unchanged)
+test/integration/http/enterprise/decision-workspace-quality.test.ts 9ms
+test/support/decision-workspace-browser-fixture.ts 29ms (unchanged)
+test/unit/application/enterprise/consume-decision-analysis-jobs.test.ts 6ms (unchanged)
+test/unit/application/enterprise/decision-model-cost-projection.test.ts 7ms (unchanged)
+test/unit/application/enterprise/decision-service-quality-binding-replay.test.ts 4ms (unchanged)
+test/unit/infrastructure/enterprise/decision-analysis-consumer.test.ts 3ms (unchanged)
+test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts 7ms (unchanged)
+test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts 3ms (unchanged)
+test/unit/presentation/enterprise/decision-workspace-client.test.tsx 13ms
+test/unit/presentation/enterprise/decision-workspace-screen.test.tsx 11ms

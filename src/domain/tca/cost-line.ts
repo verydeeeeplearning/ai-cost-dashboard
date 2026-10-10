@@ -26,6 +26,10 @@ import {
   assertDecisionFactCostSource,
   type DecisionFactCostSource,
 } from './decision-fact-cost-source'
+import {
+  assertDecisionModelCostSource,
+  type DecisionModelCostSource,
+} from './decision-model-cost-source'
 
 export const TCA_LEGACY_COMPONENTS = {
   model_api: ['compute'],
@@ -42,6 +46,7 @@ export const TCA_LEGACY_COMPONENTS = {
 } as const satisfies Readonly<Record<TcaCategory, readonly CostComponent[]>>
 
 export interface CostLineRevision extends EnterpriseScope, EnterpriseRevision {
+  readonly sourceDecisionModel?: DecisionModelCostSource
   readonly sourceDecisionFact?: DecisionFactCostSource
   readonly unitCharge?: UnitChargeLine
   readonly boundaryRevisionId: string
@@ -97,12 +102,53 @@ export function assertCostLineRevision(line: CostLineRevision): void {
   assertEnterpriseScope(line)
   assertEnterpriseRevision(line)
   assertEnterpriseProvenance(line.provenance)
-  if (![1, 2, 3].includes(line.schemaVersion))
+  if (![1, 2, 3, 4].includes(line.schemaVersion))
     throw new InvalidInputError('schemaVersion', '지원하지 않는 비용 행 형식이다.')
   if ((line.schemaVersion === 2) !== (line.unitCharge !== undefined))
     throw new InvalidInputError('unitCharge', 'v2에만 명시 단위 계산을 저장한다.')
   if ((line.schemaVersion === 3) !== (line.sourceDecisionFact !== undefined))
     throw new InvalidInputError('sourceDecisionFact', 'v3에만 자동 수집 원천을 고정합니다.')
+  if ((line.schemaVersion === 4) !== (line.sourceDecisionModel !== undefined))
+    throw new InvalidInputError(
+      'sourceDecisionModel',
+      'v4에만 고정 운영 모델의 조건부 직접비 원천을 저장합니다.',
+    )
+  if (line.sourceDecisionModel !== undefined) {
+    const source = line.sourceDecisionModel
+    assertDecisionModelCostSource(source, line)
+    const category =
+      source.rowKind === 'personnel'
+        ? 'personnel'
+        : source.rowKind === 'fixed_cost'
+          ? source.fixedCostClassification!.categoryId
+          : 'model_api'
+    if (
+      line.origin !== 'engine_projection' ||
+      line.provenance.sourceKind !== 'user_assumption' ||
+      line.evidenceLevel !== 'assumed' ||
+      line.chargeType !== 'charge' ||
+      line.originalAmount.status !== 'calculated' ||
+      line.evidence.length !== 0 ||
+      line.sourceProjection !== undefined ||
+      line.unitCharge !== undefined ||
+      line.sourceDecisionFact !== undefined ||
+      line.fx !== null ||
+      line.quantity !== null ||
+      line.rate !== null ||
+      line.rateUnitQuantity !== null ||
+      line.cashDate !== null ||
+      line.recognitionPolicy !== 'as_reported' ||
+      line.categoryId !== category ||
+      line.inclusion !== 'separate' ||
+      line.includedInLineId !== null ||
+      line.scope.kind !== 'unallocated' ||
+      line.assumptions.length === 0
+    )
+      throw new InvalidInputError(
+        'sourceDecisionModel',
+        '모델의 직접비 추정을 청구 원천·현금·재환산·다른 분류와 혼합할 수 없습니다.',
+      )
+  }
   if (line.sourceDecisionFact !== undefined) {
     assertDecisionFactCostSource(line.sourceDecisionFact)
     if (
@@ -246,7 +292,8 @@ export function assertCostLineRevision(line: CostLineRevision): void {
     line.origin !== 'manual_assumption' &&
     line.evidence.length === 0 &&
     line.sourceProjection === undefined &&
-    line.sourceDecisionFact === undefined
+    line.sourceDecisionFact === undefined &&
+    line.sourceDecisionModel === undefined
   )
     throw new InvalidInputError('evidence', '계산·공시·조직 비용에는 고정 근거가 필요하다.')
   if (

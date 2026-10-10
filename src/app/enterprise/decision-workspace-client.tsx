@@ -166,6 +166,28 @@ function WorkspaceTarget({
         controller.signal,
       )
       controller.signal.throwIfAborted()
+      const previous = state.value.table.find((point) => point.pointId === pointId)
+      if (
+        !previous ||
+        value.context.caseRevisionId !== state.value.context.caseRevisionId ||
+        value.point.evaluationRunId !== evaluationRunId ||
+        value.context.evaluationRunId !== evaluationRunId ||
+        value.context.organizationId !== scope.organizationId ||
+        value.context.dataMode !== scope.dataMode ||
+        value.context.caseId !== caseId ||
+        value.graphId !== graphId ||
+        value.point.pointId !== pointId ||
+        value.basis.fingerprint !== state.value.basis.fingerprint ||
+        (value.point.quality.sourceBasis?.fingerprint ?? null) !==
+          (previous?.quality.sourceBasis?.fingerprint ?? null)
+      ) {
+        setDetail(null)
+        setState({
+          status: 'error',
+          message: '고정 근거가 변경되었습니다. 현재 자료를 다시 조회하세요.',
+        })
+        return
+      }
       setDetail({ pointId, value })
     } catch (error) {
       if (!controller.signal.aborted) {

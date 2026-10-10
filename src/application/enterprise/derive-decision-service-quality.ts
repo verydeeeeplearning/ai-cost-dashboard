@@ -25,7 +25,12 @@ export interface DecisionServiceQualityInput {
   readonly baselineAlternativeRevisionId: string
   readonly fixedDefinitionRevisionId: string | null
   readonly fixedRequirementRevisionId: string | null
-  readonly binding: DecisionServiceQualityBinding
+  readonly binding: DecisionServiceQualityBinding | null
+  readonly bindingUnavailableReason?:
+    | 'QUALITY_POLICY_WITHDRAWN'
+    | 'QUALITY_POLICY_SCOPE_MISMATCH'
+    | 'OUTCOME_NOT_FIXED'
+    | 'OUTCOME_SOURCE_AMBIGUOUS'
   readonly definition: OutcomeDefinitionRevision | null
   readonly requirement: WorkloadRequirementRevision | null
   readonly service: { readonly id: string; readonly revisionId: string }
@@ -78,6 +83,8 @@ export function deriveDecisionServiceQuality(
   })
   if (!input.fixedDefinitionRevisionId || !input.fixedRequirementRevisionId)
     return unknown('DEFINITION_NOT_FIXED')
+  if (input.bindingUnavailableReason) return unknown(input.bindingUnavailableReason)
+  if (!input.binding) return unknown('QUALITY_POLICY_NOT_REGISTERED')
   if (
     !definition ||
     !input.requirement ||

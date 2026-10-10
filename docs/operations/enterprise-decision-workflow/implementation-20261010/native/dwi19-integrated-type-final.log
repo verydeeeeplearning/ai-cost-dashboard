@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/unit/application/enterprise/decision-service-quality-binding-replay.test.ts(39,21): error TS2352: Conversion of type '{ actor: { type: string; userId: string; }; }' to type 'RequestContext' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ actor: { type: string; userId: string; }; }' is missing the following properties from type 'RequestContext': requestId, now
+ ELIFECYCLE  Command failed with exit code 2.

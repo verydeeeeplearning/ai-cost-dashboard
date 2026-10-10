@@ -167,3 +167,5 @@ DWI-08의 원천 사슬 조회는 DWI-07 다음에 구현하며, 영향 안건·
 - 2026-10-11 대사·분석 연결: 부분 청구 대사를 native 비용·TCA·자동 안건 평가에 연결하고, D02에 고정 평가 원천의 현재 수집 시각을 표시했습니다. G01/G02 비용 변화와 G05 증설·복수 교차의 계산 기반 및 실제 소스 아티팩트를 추가했습니다. 통합38개 파일·304개 시험과 추가 SQL 경계2개, 타입·변경 lint/format·계층·DB·아티팩트 검사가 통과했습니다. 합성 실제 HTTP/PGlite 브라우저에서 대사 후1,232만 원과 저장·재조회를 확인했습니다. G01/G02/G05 서버·저장·화면 연결, 정량 품질·공개 추정·다른 대안 자동 계산, 실제 Next·Clerk와 전체 품질·운영 검증은 남았습니다. [통합 증거](../operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json).
 
 - 2026-10-11 고정 분석 저장·화면: G01/G02 고정 원천 조회→작업 저장→계산→결과 복원과 화면을 연결했습니다. 27개 파일·172개 시험, 전체 타입·변경 lint/format·계층·DB·엔진 아티팩트·정적 경로 검사가 통과했습니다. G05 실제 모델, 정량 품질·공개 추정·다른 대안 자동 계산, 자율 작업 소비자·실제 PostgreSQL 경쟁, 실제 Next·Clerk·전체 품질·운영 검증은 남았습니다. [통합 증거](../operations/enterprise-decision-workflow/implementation-20261010/jobs-20261011/result.json).
+
+- 2026-10-11 품질 그래프·분석 소비자 연결: 품질 정책·G04·제한된 작업 소비자와 고정 모델 비용의 정합성/현재 권리 경계를 연결했습니다. v4 native 원장 저장·후속 평가와 나머지 전체 계획은 진행 중입니다. [통합 기록](../operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)을 따르며 48개 상태와 기존 55/180 범위를 유지합니다.

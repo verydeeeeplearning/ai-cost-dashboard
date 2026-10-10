@@ -39,6 +39,7 @@ import { readFixedChargeConversion, validateFixedUnitCharge } from './tca-unit-c
 import { DrizzleSharedResourceAllocationReader } from './tca-shared-resource-allocation-reader'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import { DrizzleTcaDecisionFactInputReader } from './tca-decision-fact-input-reader'
+import { DrizzleTcaDecisionModelInputReader } from './tca-decision-model-input-reader'
 
 type Row = Record<string, unknown>
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
@@ -180,6 +181,7 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
     at = value.createdAt,
   ) {
     await this.validateDecisionFactInputs(boundary, [value])
+    await new DrizzleTcaDecisionModelInputReader(this.database).validate(boundary, [value])
     await new DrizzleProviderInputReader(this.database).validateLines(
       boundary,
       [value],

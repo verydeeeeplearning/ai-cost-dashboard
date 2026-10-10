@@ -24,3 +24,7 @@
 ## 남은 범위
 
 실제 PostgreSQL의 다중 client 경쟁 검증과 운영 적용은 남아 있습니다. 현재 UI가 POST 실행·재개를 요청하며, 서버 cron이나 자율 consumer는 구현 완료 범위에 포함하지 않습니다. sensitivity는 고정 economic model을 확보하기 전까지 VALIDATION_REQUIRED로 막습니다. 임의 입력으로 완료 결과를 만들지 않습니다. 실제 고객 연결과 운영 배포도 수행하지 않았으므로 DWI-21 전체 완료로 표시하지 않습니다.
+
+## 후속 로컬 소비 연결
+
+2026-10-11에 [서버 queue 소비자와 유한한 로컬 CLI](DWI-21-consumer.md)를 추가했습니다. 위 기록의 클라이언트 run 의존 범위를 보완하며, 보호 tick이 기존 run·lease·현재 권리 검사를 재사용합니다. 실제 loopback HTTP와 별도 CLI 프로세스의 소비 증거는 후속 문서에 구분합니다. 운영 스케줄과 실제 PostgreSQL 경쟁 검증은 여전히 미완료이며 DWI-21은 `in_progress`를 유지합니다. 고정 G05 모델 연결과 UI 변경의 통합 기록은 root가 관리합니다.

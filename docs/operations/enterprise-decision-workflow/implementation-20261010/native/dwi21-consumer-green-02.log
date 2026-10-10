@@ -1,0 +1,53 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/consume-decision-analysis-jobs.test.ts (4 tests | 1 failed) 16ms
+   ❯ 분석 소비자는 기존 run의 권리·lease 판단을 유지한다 (4)
+     × 현재 DB 요청자 범위만 찾고 source processing 거부가 다른 작업을 막지 않는다 7ms
+ ❯ |db| test/integration/http/enterprise/decision-analysis-consumer.test.ts (3 tests | 1 failed) 17909ms
+   ❯ 브라우저 없이 소비하는 조직/demo 분석 queue (3)
+     × GET·customer·교차 origin·권한 회수는 consumer 실행을 만들지 않는다 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-analysis-consumer.test.ts > 브라우저 없이 소비하는 조직/demo 분석 queue > GET·customer·교차 origin·권한 회수는 consumer 실행을 만들지 않는다
+AssertionError: expected 422 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 422
+
+ ❯ test/integration/http/enterprise/decision-analysis-consumer.test.ts:182:7
+    180|         )
+    181|       ).status,
+    182|     ).toBe(400)
+       |       ^
+    183|     const cross = new Request(`https://example.test${tickPath()}`, {
+    184|       method: 'POST',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/application/enterprise/consume-decision-analysis-jobs.test.ts > 분석 소비자는 기존 run의 권리·lease 판단을 유지한다 > 현재 DB 요청자 범위만 찾고 source processing 거부가 다른 작업을 막지 않는다
+AssertionError: expected '{"status":"processed","syntheticDepen…' not to contain 'job'
+
+Expected: "job"
+Received: "{"status":"processed","syntheticDependency":true,"scanned":2,"completed":1,"pending":0,"blocked":1,"conflicts":0,"cursor":"ready-job"}"
+
+ ❯ test/unit/application/enterprise/consume-decision-analysis-jobs.test.ts:78:40
+     76|       pending: 0,
+     77|     })
+     78|     expect(JSON.stringify(result)).not.toContain('job')
+       |                                        ^
+     79|     expect(f.run).toHaveBeenCalledTimes(2)
+     80|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 9 passed (11)
+   Start at  05:29:38
+   Duration  24.01s (tests 75%, transform 18%, import 6%)
+

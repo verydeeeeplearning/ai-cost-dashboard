@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workspace-quality.test.ts (1 test | 1 failed) 3623ms
+   ❯ D02 품질 그래프의 실제 SQL·HTTP 연결 (1)
+     × G05 모델 없이 기준안 93%와 누락을 조회하고 정책 철회 뒤 수치를 제거합니다 3622ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workspace-quality.test.ts > D02 품질 그래프의 실제 SQL·HTTP 연결 > G05 모델 없이 기준안 93%와 누락을 조회하고 정책 철회 뒤 수치를 제거합니다
+PlatformError: 감사 기록의 details 항목이 올바르지 않습니다.
+ ❯ recordAuditEvent src/application/platform/audit-recorder.ts:39:11
+     37|     !isValidEnterpriseAuditReferences(input.action, input)
+     38|   ) {
+     39|     throw new PlatformError('VALIDATION_FAILED', '감사 기록의 details 항목이 올…
+       |           ^
+     40|   }
+     41|   const actualKeys = Object.keys(input.details).sort()
+ ❯ work src/application/enterprise/use-cases/decision-service-quality-bindings.ts:99:13
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:46:08
+   Duration  9.79s (transform 47%, tests 38%, import 16%)
+

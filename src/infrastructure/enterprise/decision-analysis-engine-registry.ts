@@ -19,10 +19,16 @@ import {
   ArchivedDecisionDemandScenarioEvaluator,
   evaluateArchivedDecisionSensitivity,
 } from './archives/decision-analysis-b03f.mjs'
+import {
+  createArchivedDecisionCostGraphs as createF411CostGraphs,
+  ArchivedDecisionDemandScenarioEvaluator as F411DemandEvaluator,
+  evaluateArchivedDecisionSensitivity as evaluateF411Sensitivity,
+} from './archives/decision-analysis-f411.mjs'
 
 const archivedHash = 'b03f0e7f62405e224888fb751ea330f655775572bc863b31ed85d16296ea085c'
+const f411Hash = 'f411bb7041a360d53e017bc5c2f7becc0036b573dd048d585bc7204e6fd499f4'
 function supported(hash: string) {
-  if (hash !== archivedHash && hash !== DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH)
+  if (hash !== archivedHash && hash !== f411Hash && hash !== DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH)
     throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
 }
 /** 원본 결과의 재현만 수행합니다. 현재 접근 검사와 저장 결과 읽기는 호출자의 책임입니다. */
@@ -49,7 +55,9 @@ export async function reproduceDecisionCostGraphs(document: DecisionCostGraphsDt
   const reproduced = await (
     document.engineArtifactHash === archivedHash
       ? createArchivedDecisionCostGraphs
-      : createDecisionCostGraphs
+      : document.engineArtifactHash === f411Hash
+        ? createF411CostGraphs
+        : createDecisionCostGraphs
   )(input, hasher)
   if (canonicalJson(document) !== canonicalJson(reproduced))
     throw new PlatformError('INTEGRITY_VIOLATION')
@@ -72,12 +80,19 @@ export async function reproduceDecisionSensitivity(
           options,
           hasher,
         )
-      : await evaluateDecisionSensitivity(
-          document.inputManifest.policy,
-          new DecisionDemandScenarioEvaluator(model, hasher),
-          options,
-          hasher,
-        )
+      : document.engineArtifactHash === f411Hash
+        ? await evaluateF411Sensitivity(
+            document.inputManifest.policy,
+            new F411DemandEvaluator(model, hasher),
+            options,
+            hasher,
+          )
+        : await evaluateDecisionSensitivity(
+            document.inputManifest.policy,
+            new DecisionDemandScenarioEvaluator(model, hasher),
+            options,
+            hasher,
+          )
   if (canonicalJson(document) !== canonicalJson(reproduced))
     throw new PlatformError('INTEGRITY_VIOLATION')
   return reproduced

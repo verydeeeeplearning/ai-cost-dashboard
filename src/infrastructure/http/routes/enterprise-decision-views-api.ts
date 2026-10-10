@@ -8,6 +8,7 @@ import {
 } from '@/infrastructure/persistence/enterprise-context-schema'
 import type { EnterpriseDecisionApiDependencies } from './enterprise-decisions-api'
 import { defineRoute, type RouteParams } from '../route'
+import { createDecisionQualityBindingRoutes } from './enterprise-decision-quality-bindings-api'
 
 const uuid = enterpriseUuidSchema.transform((value) => value.toLowerCase())
 const querySchema = z.strictObject({ dataMode: enterpriseDataModeSchema, evaluationRunId: uuid })
@@ -43,6 +44,7 @@ export function createEnterpriseDecisionViewRoutes(
     evaluationRunId: parsed.evaluationRunId,
   })
   return {
+    ...createDecisionQualityBindingRoutes(dependencies),
     decisionWorkspaceRead: defineRoute(
       {
         method: 'GET',

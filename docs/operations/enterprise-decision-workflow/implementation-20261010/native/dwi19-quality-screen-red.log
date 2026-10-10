@@ -1,0 +1,79 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-screen.test.tsx (7 tests | 1 failed) 338ms
+   ❯ 안건 검토의 고정 그래프 화면 (7)
+     × 공동 통과율과 실제 분모·누락을 같은 그래프·표·상세에 표시합니다 165ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-screen.test.tsx > 안건 검토의 고정 그래프 화면 > 공동 통과율과 실제 분모·누락을 같은 그래프·표·상세에 표시합니다
+TestingLibraryElementError: Unable to find an element with the text: 93%. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"선택 전에 확인할 품질·제약 조건"[39m
+  [33mclass[39m=[32m"_panel_ab6d17 "[39m
+[36m>[39m
+  [36m<h2>[39m
+    [0m선택 전에 확인할 품질·제약 조건[0m
+  [36m</h2>[39m
+  [36m<p>[39m
+    [0m품질 수치 미확인[0m
+  [36m</p>[39m
+  [36m<p>[39m
+    [0m고정 평가에 품질 표본과 측정값이 없습니다. 비용이 낮아도 품질 통과를 뜻하지 않습니다.[0m
+  [36m</p>[39m
+  [36m<ul[39m
+    [33mclass[39m=[32m"_qualityList_6f8a34"[39m
+  [36m>[39m
+    [36m<li>[39m
+      [36m<strong>[39m
+        [0m현행 상담 지원[0m
+      [36m</strong>[39m
+      [36m<span>[39m
+        [0m고정 제약 조건 없음[0m
+      [36m</span>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m품질·조건 근거[0m
+      [36m</button>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<strong>[39m
+        [0mAPI 구성 개선[0m
+      [36m</strong>[39m
+      [36m<span>[39m
+        [0m고정 제약 조건 없음[0m
+      [36m</span>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m품질·조건 근거[0m
+      [36m</button>[39m
+    [36m</li>[39m
+  [36m</ul>[39m
+[36m</section>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-workspace-screen.test.tsx:26:26
+     24|     const rendered=render(<DecisionWorkspaceScreen view={{...view,tabl…
+     25|     const panel=screen.getByRole('region',{name:'선택 전에 확인할 품질·제약 조건'})
+     26|     expect(within(panel).getByText('93%')).toBeTruthy()
+       |                          ^
+     27|     expect(within(panel).getByText(/99,000건 중 92,070건/)).toBeTruthy()
+     28|     expect(within(panel).getByText(/누락 1,000건/)).toBeTruthy()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  05:29:47
+   Duration  2.31s (environment 44%, transform 21%, tests 16%, setup 13%, import 6%)
+

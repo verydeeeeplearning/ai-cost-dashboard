@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-analysis-consumer.test.ts (4 tests | 1 failed) 23269ms
+   ❯ 브라우저 없이 소비하는 조직/demo 분석 queue (4)
+     × GET·customer·교차 origin·권한 회수는 consumer 실행을 만들지 않는다 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-analysis-consumer.test.ts > 브라우저 없이 소비하는 조직/demo 분석 queue > GET·customer·교차 origin·권한 회수는 consumer 실행을 만들지 않는다
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ test/integration/http/enterprise/decision-analysis-consumer.test.ts:275:7
+    273|         )
+    274|       ).status,
+    275|     ).toBe(403)
+       |       ^
+    276|     expect(await count()).toBe(before)
+    277|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 18 passed (19)
+   Start at  05:33:00
+   Duration  41.37s (tests 87%, transform 9%, import 5%)
+

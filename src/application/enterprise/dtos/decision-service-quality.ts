@@ -1,4 +1,5 @@
 import type { EnterprisePeriod } from '@/domain/enterprise/context'
+import type { DecisionServiceQualitySourceBasis } from './decision-service-quality-binding'
 
 /** 원천의 정의 이름과 저장한 정의 개정 사이의 명시적 서버 정책입니다. */
 export interface DecisionServiceQualityBinding {
@@ -30,7 +31,7 @@ export interface DecisionServiceQualityDto {
   readonly constraintAssessment: 'not_derived'
   readonly manifest: {
     readonly policyVersion: 'decision-service-quality/1'
-    readonly binding: DecisionServiceQualityBinding
+    readonly binding: DecisionServiceQualityBinding | null
     readonly serviceId: string
     readonly serviceRevisionId: string
     readonly period: EnterprisePeriod
@@ -43,4 +44,19 @@ export interface DecisionServiceQualityDto {
       readonly payloadHash: string
     }[]
   }
+}
+export interface FixedDecisionServiceQualityView {
+  readonly result: DecisionServiceQualityDto
+  readonly sourceBasis: DecisionServiceQualitySourceBasis | null
+  readonly fixedSources: {
+    readonly workflowEvaluationId: string
+    readonly workflowFingerprint: string
+    readonly tcaEvaluationId: string
+    readonly tcaFingerprint: string
+    readonly ledgerRevisionId: string
+    readonly ledgerHash: string
+    readonly definitionHash: string | null
+    readonly requirementHash: string | null
+  }
+  readonly persisted: false
 }

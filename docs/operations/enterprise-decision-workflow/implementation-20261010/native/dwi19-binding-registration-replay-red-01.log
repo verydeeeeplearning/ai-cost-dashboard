@@ -1,0 +1,41 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/decision-service-quality-bindings.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-service-quality-bindings.test.ts (5 tests | 1 failed) 8887ms
+   ❯ 명시적 고정 품질 정책의 실제 SQL 등록·철회 (5)
+     × 철회만 CAS로 추가하고 원래 workflow fingerprint를 바꾸지 않습니다 1548ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-service-quality-bindings.test.ts > 명시적 고정 품질 정책의 실제 SQL 등록·철회 > 철회만 CAS로 추가하고 원래 workflow fingerprint를 바꾸지 않습니다
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ test/integration/application/enterprise/decision-service-quality-bindings.test.ts:146:6
+    144|         ),
+    145|       ),
+    146|     ).rejects.toMatchObject({ code: 'STALE_REVISION' })
+       |      ^
+    147|     expect(await counts()).toEqual(before)
+    148|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  05:51:54
+   Duration  15.67s (tests 57%, transform 32%, import 11%)
+
+ ELIFECYCLE  Test failed. See above for more details.

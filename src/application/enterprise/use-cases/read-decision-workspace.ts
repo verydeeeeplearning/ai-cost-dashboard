@@ -13,6 +13,7 @@ import type {
 } from '../dtos/decision-workspace'
 import { decisionComparisonGraphs } from '../mappers/decision-comparison-graphs'
 import { EnterpriseDecisions } from './decisions'
+import { HydrateDecisionServiceQuality } from './hydrate-decision-service-quality'
 
 export interface DecisionWorkspaceInput {
   readonly scope: EnterpriseScope
@@ -134,12 +135,37 @@ export class ReadDecisionWorkspace {
         input.scope,
         record.document.result.inputManifest.tcaInputs.map((v) => v.boundaryRevisionId),
       )
-      return { identity, canWrite, service, collection }
+      let qualityBoundaryCount = 0
+      if (target?.type === 'service') {
+        for (const ref of record.document.result.inputManifest.tcaInputs.filter(
+          (value) =>
+            value.alternativeRevisionId === fixedCase.revision.baselineAlternativeRevisionId,
+        )) {
+          const boundary = await tx.costLedgers.getBoundaryRevision(
+            input.scope,
+            ref.boundaryRevisionId,
+          )
+          if (!boundary) throw new PlatformError('INTEGRITY_VIOLATION')
+          if (
+            (boundary.recognitionBasis === 'nominal_cash' ? 'cash' : 'period_cost') ===
+            fixedCase.revision.costBasis
+          )
+            qualityBoundaryCount++
+        }
+      }
+      return { identity, canWrite, service, collection, qualityBoundaryCount }
     })
     const checked = await decisions.readWorkflowEvaluation(context, input, clock)
     if (checked.document.fingerprint !== record.document.fingerprint)
       throw new PlatformError('INTEGRITY_VIOLATION')
-    const graphs = decisionComparisonGraphs(record)
+    const quality =
+      current.qualityBoundaryCount === 1
+        ? await new HydrateDecisionServiceQuality({
+            ...this.deps,
+            workflowReader: decisions,
+          }).execute(context, input)
+        : null
+    const graphs = decisionComparisonGraphs(record, quality)
     const reasons: string[] = []
     if (!current.canWrite) reasons.push('CURRENT_WRITE_PERMISSION_REQUIRED')
     if (!this.deps.capabilities.tca || !this.deps.capabilities.decision_evaluations)
@@ -174,7 +200,7 @@ export class ReadDecisionWorkspace {
       comparisonScope: graphs.comparisonScope,
       syntheticDependency: graphs.syntheticDependency,
       decisionCase: { ...fixedCase, decisionCase: current.identity },
-      // 기간·요인·민감도와 정량 품질이 없으므로 평가의 비용 완전성과 별개로 부분 화면입니다.
+      // 대안별 품질과 전체 비용이 갖춰지기 전에는 부분 화면으로 유지합니다.
       availability: 'partial',
       freshness: {
         generatedAt: clock.now(),

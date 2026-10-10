@@ -1,0 +1,25 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts [ test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts ]
+Error: Cannot find package '@/infrastructure/persistence/decision-service-quality-binding-schema' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts
+ ❯ test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts:4:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  05:25:55
+   Duration  175ms (worker 96%, environment 4%)
+
+ ELIFECYCLE  Test failed. See above for more details.

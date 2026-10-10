@@ -25,6 +25,10 @@ export async function requireTcaEvidenceAccess(
   lines: readonly CostLineRevision[],
   purpose: 'read' | 'process',
 ): Promise<readonly TcaFixedEvidence[]> {
+  if (lines.some((line) => line.sourceDecisionModel !== undefined)) {
+    if (!tx.decisionModelCostAccess) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    await tx.decisionModelCostAccess.requireAccess(context, boundary, lines, purpose)
+  }
   if (lines.some((line) => line.sourceDecisionFact !== undefined)) {
     await tx.currentAccess.requireReadAccess({
       actor: context.actor,

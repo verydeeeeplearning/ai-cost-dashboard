@@ -1,0 +1,116 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workspace-quality.test.ts (1 test | 1 failed) 2954ms
+   ❯ D02 품질 그래프의 실제 SQL·HTTP 연결 (1)
+     × G05 모델 없이 기준안 93%와 누락을 조회하고 정책 철회 뒤 수치를 제거합니다 2953ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workspace-quality.test.ts > D02 품질 그래프의 실제 SQL·HTTP 연결 > G05 모델 없이 기준안 93%와 누락을 조회하고 정책 철회 뒤 수치를 제거합니다
+Error: Failed query: 
+CREATE FUNCTION quality_binding_validate() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE p jsonb:=NEW.document; d outcome_definition_revisions; r workload_requirement_revisions; s business_service_revisions;
+ keys text[]:=ARRAY['organizationId','dataMode','format','version','id','serviceId','serviceRevisionId','definitionKey','definitionRevisionId','definitionHash','requirementRevisionId','requirementHash','policyVersion','unit','populationId','period','reason','createdBy','createdAt','payloadHash'];
+BEGIN
+ IF NOT(p ?& keys) OR p-keys<>'{}'::jsonb OR p->>'format' IS DISTINCT FROM 'ai-cost-dashboard/service-quality-binding' OR p->>'version' IS DISTINCT FROM '1' OR p->>'id' IS DISTINCT FROM NEW.id::text OR p->>'organizationId' IS DISTINCT FROM NEW.organization_id::text OR p->>'dataMode' IS DISTINCT FROM NEW.data_mode OR p->>'serviceId' IS DISTINCT FROM NEW.service_id::text OR p->>'serviceRevisionId' IS DISTINCT FROM NEW.service_revision_id::text OR p->>'definitionRevisionId' IS DISTINCT FROM NEW.definition_revision_id::text OR p->>'requirementRevisionId' IS DISTINCT FROM NEW.requirement_revision_id::text OR p->>'definitionKey' IS DISTINCT FROM NEW.definition_key OR p->>'policyVersion' IS DISTINCT FROM 'decision-service-quality-binding/1' OR p->>'createdBy' IS DISTINCT FROM NEW.created_by::text OR (p->>'createdAt')::timestamptz IS DISTINCT FROM NEW.created_at OR p->>'payloadHash' IS DISTINCT FROM NEW.payload_hash OR char_length(btrim(p->>'reason')) NOT BETWEEN 1 AND 200 OR encode(sha256(convert_to(catalog_canonical_json(p-'payloadHash'),'UTF8')),'hex') IS DISTINCT FROM NEW.payload_hash THEN RAISE EXCEPTION 'strict immutable quality policy required' USING ERRCODE='23514'; END IF;
+ SELECT * INTO d FROM outcome_definition_revisions WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND service_id=NEW.service_id AND id=NEW.definition_revision_id;
+ SELECT * INTO r FROM workload_requirement_revisions WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND service_id=NEW.service_id AND id=NEW.requirement_revision_id;
+ SELECT * INTO s FROM business_service_revisions WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND service_id=NEW.service_id AND id=NEW.service_revision_id;
+ IF d.id IS NULL OR r.id IS NULL OR s.id IS NULL OR d.status<>'complete' OR d.outcome_kind<>'joint_quality_slo' OR r.status<>'complete' OR r.definition_revision_id<>d.id OR d.payload_hash IS DISTINCT FROM p->>'definitionHash' OR r.payload_hash IS DISTINCT FROM p->>'requirementHash' OR d.unit IS DISTINCT FROM p->>'unit' OR r.unit<>d.unit OR d.population_id IS DISTINCT FROM p->>'populationId' OR r.population_id<>d.population_id OR p->'period' IS DISTINCT FROM d.payload->'period' OR r.payload->'period' IS DISTINCT FROM d.payload->'period' OR d.period_start<s.period_start OR d.period_end>s.period_end OR d.time_zone IS DISTINCT FROM s.payload->'effectivePeriod'->>'timeZone' THEN RAISE EXCEPTION 'exact quality definition requirement and service scope required' USING ERRCODE='23514'; END IF;
+ RETURN NEW;
+END $$;
+CREATE TRIGGER quality_binding_validate BEFORE INSERT ON enterprise_service_quality_bindings FOR EACH ROW EXECUTE FUNCTION quality_binding_validate();
+CREATE FUNCTION quality_binding_state_validate() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE p jsonb:=NEW.document; prior enterprise_service_quality_binding_states;
+ keys text[]:=ARRAY['organizationId','dataMode','format','version','id','bindingRevisionId','revisionNo','parentRevisionId','state','reason','createdBy','createdAt','payloadHash'];
+BEGIN
+ PERFORM id FROM enterprise_service_quality_bindings WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND id=NEW.binding_revision_id FOR UPDATE;
+ IF NOT FOUND THEN RAISE EXCEPTION 'quality policy required' USING ERRCODE='23514'; END IF;
+ IF NOT(p ?& keys) OR p-keys<>'{}'::jsonb OR p->>'format' IS DISTINCT FROM 'ai-cost-dashboard/service-quality-binding-state' OR p->>'version' IS DISTINCT FROM '1' OR p->>'id' IS DISTINCT FROM NEW.id::text OR p->>'organizationId' IS DISTINCT FROM NEW.organization_id::text OR p->>'dataMode' IS DISTINCT FROM NEW.data_mode OR p->>'bindingRevisionId' IS DISTINCT FROM NEW.binding_revision_id::text OR (p->>'revisionNo')::int IS DISTINCT FROM NEW.revision_no OR (p->>'parentRevisionId')::uuid IS DISTINCT FROM NEW.parent_revision_id OR p->>'state' IS DISTINCT FROM NEW.state OR p->>'createdBy' IS DISTINCT FROM NEW.created_by::text OR (p->>'createdAt')::timestamptz IS DISTINCT FROM NEW.created_at OR p->>'payloadHash' IS DISTINCT FROM NEW.payload_hash OR char_length(btrim(p->>'reason')) NOT BETWEEN 1 AND 200 OR encode(sha256(convert_to(catalog_canonical_json(p-'payloadHash'),'UTF8')),'hex') IS DISTINCT FROM NEW.payload_hash THEN RAISE EXCEPTION 'strict quality policy state required' USING ERRCODE='23514'; END IF;
+ SELECT * INTO prior FROM enterprise_service_quality_binding_states WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND binding_revision_id=NEW.binding_revision_id ORDER BY revision_no DESC LIMIT 1;
+ IF prior.id IS NULL THEN
+  IF NEW.revision_no<>1 OR NEW.parent_revision_id IS NOT NULL OR NEW.state<>'active' THEN RAISE EXCEPTION 'initial quality policy state required' USING ERRCODE='23514'; END IF;
+ ELSE
+  IF prior.state<>'active' OR NEW.state<>'withdrawn' OR NEW.revision_no<>prior.revision_no+1 OR NEW.parent_revision_id IS DISTINCT FROM prior.id OR NEW.created_at<prior.created_at THEN RAISE EXCEPTION 'quality policy withdrawal CAS required' USING ERRCODE='23514'; END IF;
+ END IF;
+ RETURN NEW;
+END $$;
+CREATE TRIGGER quality_binding_state_validate BEFORE INSERT ON enterprise_service_quality_binding_states FOR EACH ROW EXECUTE FUNCTION quality_binding_state_validate();
+CREATE FUNCTION quality_binding_initial_state_required() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF NOT EXISTS(SELECT 1 FROM enterprise_service_quality_binding_states WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND binding_revision_id=NEW.id AND revision_no=1 AND state='active') THEN RAISE EXCEPTION 'quality policy registration and initial state must be atomic' USING ERRCODE='23514'; END IF;
+ RETURN NEW;
+END $$;
+CREATE CONSTRAINT TRIGGER quality_binding_initial_state_required AFTER INSERT ON enterprise_service_quality_bindings DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION quality_binding_initial_state_required();
+CREATE TRIGGER quality_binding_immutable BEFORE UPDATE OR DELETE ON enterprise_service_quality_bindings FOR EACH ROW EXECUTE FUNCTION reject_modification();
+CREATE TRIGGER quality_binding_no_truncate BEFORE TRUNCATE ON enterprise_service_quality_bindings FOR EACH STATEMENT EXECUTE FUNCTION reject_truncate();
+CREATE TRIGGER quality_binding_state_immutable BEFORE UPDATE OR DELETE ON enterprise_service_quality_binding_states FOR EACH ROW EXECUTE FUNCTION reject_modification();
+CREATE TRIGGER quality_binding_state_no_truncate BEFORE TRUNCATE ON enterprise_service_quality_binding_states FOR EACH STATEMENT EXECUTE FUNCTION reject_truncate();
+
+params: 
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/dialect.ts:102:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: cannot insert multiple commands into a prepared statement
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 123, severity: 'ERROR', code: '42601', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'postgres.c', routine: 'exec_parse_message', query: '
+CREATE FUNCTION quality_binding_validate() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE p jsonb:=NEW.document; d outcome_definition_revisions; r workload_requirement_revisions; s business_service_revisions;
+ keys text[]:=ARRAY['organizationId','dataMode','format','version','id','serviceId','serviceRevisionId','definitionKey','definitionRevisionId','definitionHash','requirementRevisionId','requirementHash','policyVersion','unit','populationId','period','reason','createdBy','createdAt','payloadHash'];
+BEGIN
+ IF NOT(p ?& keys) OR p-keys<>'{}'::jsonb OR p->>'format' IS DISTINCT FROM 'ai-cost-dashboard/service-quality-binding' OR p->>'version' IS DISTINCT FROM '1' OR p->>'id' IS DISTINCT FROM NEW.id::text OR p->>'organizationId' IS DISTINCT FROM NEW.organization_id::text OR p->>'dataMode' IS DISTINCT FROM NEW.data_mode OR p->>'serviceId' IS DISTINCT FROM NEW.service_id::text OR p->>'serviceRevisionId' IS DISTINCT FROM NEW.service_revision_id::text OR p->>'definitionRevisionId' IS DISTINCT FROM NEW.definition_revision_id::text OR p->>'requirementRevisionId' IS DISTINCT FROM NEW.requirement_revision_id::text OR p->>'definitionKey' IS DISTINCT FROM NEW.definition_key OR p->>'policyVersion' IS DISTINCT FROM 'decision-service-quality-binding/1' OR p->>'createdBy' IS DISTINCT FROM NEW.created_by::text OR (p->>'createdAt')::timestamptz IS DISTINCT FROM NEW.created_at OR p->>'payloadHash' IS DISTINCT FROM NEW.payload_hash OR char_length(btrim(p->>'reason')) NOT BETWEEN 1 AND 200 OR encode(sha256(convert_to(catalog_canonical_json(p-'payloadHash'),'UTF8')),'hex') IS DISTINCT FROM NEW.payload_hash THEN RAISE EXCEPTION 'strict immutable quality policy required' USING ERRCODE='23514'; END IF;
+ SELECT * INTO d FROM outcome_definition_revisions WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND service_id=NEW.service_id AND id=NEW.definition_revision_id;
+ SELECT * INTO r FROM workload_requirement_revisions WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND service_id=NEW.service_id AND id=NEW.requirement_revision_id;
+ SELECT * INTO s FROM business_service_revisions WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND service_id=NEW.service_id AND id=NEW.service_revision_id;
+ IF d.id IS NULL OR r.id IS NULL OR s.id IS NULL OR d.status<>'complete' OR d.outcome_kind<>'joint_quality_slo' OR r.status<>'complete' OR r.definition_revision_id<>d.id OR d.payload_hash IS DISTINCT FROM p->>'definitionHash' OR r.payload_hash IS DISTINCT FROM p->>'requirementHash' OR d.unit IS DISTINCT FROM p->>'unit' OR r.unit<>d.unit OR d.population_id IS DISTINCT FROM p->>'populationId' OR r.population_id<>d.population_id OR p->'period' IS DISTINCT FROM d.payload->'period' OR r.payload->'period' IS DISTINCT FROM d.payload->'period' OR d.period_start<s.period_start OR d.period_end>s.period_end OR d.time_zone IS DISTINCT FROM s.payload->'effectivePeriod'->>'timeZone' THEN RAISE EXCEPTION 'exact quality definition requirement and service scope required' USING ERRCODE='23514'; END IF;
+ RETURN NEW;
+END $$;
+CREATE TRIGGER quality_binding_validate BEFORE INSERT ON enterprise_service_quality_bindings FOR EACH ROW EXECUTE FUNCTION quality_binding_validate();
+CREATE FUNCTION quality_binding_state_validate() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE p jsonb:=NEW.document; prior enterprise_service_quality_binding_states;
+ keys text[]:=ARRAY['organizationId','dataMode','format','version','id','bindingRevisionId','revisionNo','parentRevisionId','state','reason','createdBy','createdAt','payloadHash'];
+BEGIN
+ PERFORM id FROM enterprise_service_quality_bindings WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND id=NEW.binding_revision_id FOR UPDATE;
+ IF NOT FOUND THEN RAISE EXCEPTION 'quality policy required' USING ERRCODE='23514'; END IF;
+ IF NOT(p ?& keys) OR p-keys<>'{}'::jsonb OR p->>'format' IS DISTINCT FROM 'ai-cost-dashboard/service-quality-binding-state' OR p->>'version' IS DISTINCT FROM '1' OR p->>'id' IS DISTINCT FROM NEW.id::text OR p->>'organizationId' IS DISTINCT FROM NEW.organization_id::text OR p->>'dataMode' IS DISTINCT FROM NEW.data_mode OR p->>'bindingRevisionId' IS DISTINCT FROM NEW.binding_revision_id::text OR (p->>'revisionNo')::int IS DISTINCT FROM NEW.revision_no OR (p->>'parentRevisionId')::uuid IS DISTINCT FROM NEW.parent_revision_id OR p->>'state' IS DISTINCT FROM NEW.state OR p->>'createdBy' IS DISTINCT FROM NEW.created_by::text OR (p->>'createdAt')::timestamptz IS DISTINCT FROM NEW.created_at OR p->>'payloadHash' IS DISTINCT FROM NEW.payload_hash OR char_length(btrim(p->>'reason')) NOT BETWEEN 1 AND 200 OR encode(sha256(convert_to(catalog_canonical_json(p-'payloadHash'),'UTF8')),'hex') IS DISTINCT FROM NEW.payload_hash THEN RAISE EXCEPTION 'strict quality policy state required' USING ERRCODE='23514'; END IF;
+ SELECT * INTO prior FROM enterprise_service_quality_binding_states WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND binding_revision_id=NEW.binding_revision_id ORDER BY revision_no DESC LIMIT 1;
+ IF prior.id IS NULL THEN
+  IF NEW.revision_no<>1 OR NEW.parent_revision_id IS NOT NULL OR NEW.state<>'active' THEN RAISE EXCEPTION 'initial quality policy state required' USING ERRCODE='23514'; END IF;
+ ELSE
+  IF prior.state<>'active' OR NEW.state<>'withdrawn' OR NEW.revision_no<>prior.revision_no+1 OR NEW.parent_revision_id IS DISTINCT FROM prior.id OR NEW.created_at<prior.created_at THEN RAISE EXCEPTION 'quality policy withdrawal CAS required' USING ERRCODE='23514'; END IF;
+ END IF;
+ RETURN NEW;
+END $$;
+CREATE TRIGGER quality_binding_state_validate BEFORE INSERT ON enterprise_service_quality_binding_states FOR EACH ROW EXECUTE FUNCTION quality_binding_state_validate();
+CREATE FUNCTION quality_binding_initial_state_required() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF NOT EXISTS(SELECT 1 FROM enterprise_service_quality_binding_states WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND binding_revision_id=NEW.id AND revision_no=1 AND state='active') THEN RAISE EXCEPTION 'quality policy registration and initial state must be atomic' USING ERRCODE='23514'; END IF;
+ RETURN NEW;
+END $$;
+CREATE CONSTRAINT TRIGGER quality_binding_initial_state_required AFTER INSERT ON enterprise_service_quality_bindings DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION quality_binding_initial_state_required();
+CREATE TRIGGER quality_binding_immutable BEFORE UPDATE OR DELETE ON enterprise_service_quality_bindings FOR EACH ROW EXECUTE FUNCTION reject_modification();
+CREATE TRIGGER quality_binding_no_truncate BEFORE TRUNCATE ON enterprise_service_quality_bindings FOR EACH STATEMENT EXECUTE FUNCTION reject_truncate();
+CREATE TRIGGER quality_binding_state_immutable BEFORE UPDATE OR DELETE ON enterprise_service_quality_binding_states FOR EACH ROW EXECUTE FUNCTION reject_modification();
+CREATE TRIGGER quality_binding_state_no_truncate BEFORE TRUNCATE ON enterprise_service_quality_binding_states FOR EACH STATEMENT EXECUTE FUNCTION reject_truncate();
+', params: [], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:45:05
+   Duration  9.68s (transform 52%, tests 31%, import 17%)
+

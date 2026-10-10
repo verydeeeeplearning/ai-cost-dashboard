@@ -1,0 +1,93 @@
+{
+  "task": "DWI-19-quality-binding",
+  "date": "2026-10-11",
+  "status": "owned_policy_reader_sql_verified_root_integration_pending",
+  "customerConnection": "hold",
+  "qualityMetric": "jointPassedCount/(eligibleCount-missingCount)",
+  "metricScope": "measured_subset",
+  "syntheticBaseline": "0.93",
+  "populationOutcome": "not_derived",
+  "constraintAssessment": "not_derived",
+  "red": {
+    "run": "dwi19-binding-registration-replay-red-01",
+    "files": 1,
+    "failed": 1,
+    "passed": 4,
+    "reason": "withdrawn registration allowed cached active response replay"
+  },
+  "green": {
+    "run": "dwi19-binding-final-tests-01",
+    "files": 5,
+    "tests": 28,
+    "maxWorkers": 1,
+    "exitCode": 0
+  },
+  "finalContextCheck": {
+    "run": "dwi19-binding-replay-context-green-01",
+    "tests": 3,
+    "exitCode": 0
+  },
+  "lint": {
+    "run": "dwi19-binding-owned-lint-final",
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "format": {
+    "runs": [
+      "dwi19-binding-owned-format-final",
+      "dwi19-binding-doc-format-final"
+    ],
+    "exitCode": 0
+  },
+  "preconditionFailures": [
+    "initial 0067 unique-index/FK order",
+    "initial migration statement separators"
+  ],
+  "integrationOwner": "root: common UoW, actual migration/meta/journal, HTTP, G04 mapper/UI and whole checks",
+  "notVerified": [
+    "real customer connection",
+    "full population outcome or constraint assessment",
+    "quality mobile browser verification by owned lane",
+    "product whole completion"
+  ],
+  "ownedFiles": [
+    "src/application/enterprise/dtos/decision-service-quality-binding.ts",
+    "src/application/enterprise/dtos/decision-service-quality.ts",
+    "src/application/enterprise/ports/decision-service-quality-bindings.ts",
+    "src/application/enterprise/use-cases/decision-service-quality-bindings.ts",
+    "src/application/enterprise/derive-decision-service-quality.ts",
+    "src/application/enterprise/use-cases/hydrate-decision-service-quality.ts",
+    "src/infrastructure/persistence/decision-service-quality-binding-schema.ts",
+    "src/infrastructure/db/repositories/decision-service-quality-binding-repository.ts",
+    "src/infrastructure/db/schema/enterprise-service-quality-bindings.ts",
+    "src/domain/platform/audit/audit-action.ts",
+    "src/presentation/copy.ts",
+    "test/support/decision-workspace-browser-fixture.ts",
+    "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts",
+    "test/integration/application/enterprise/decision-service-quality-bindings.test.ts",
+    "test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts",
+    "test/unit/application/enterprise/decision-service-quality-binding-replay.test.ts",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/quality-binding-0067-draft.sql",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-19-quality-binding.md"
+  ],
+  "sourceSha256": {
+    "src/application/enterprise/dtos/decision-service-quality-binding.ts": "e5cef076bfa5dcb4197be2bb90684aa4c0ddada6e5d387a5a5a2b230abae006a",
+    "src/application/enterprise/dtos/decision-service-quality.ts": "3bd7804b994aa5e02443d0d741e7567435a495c2b6ba999895ef3e49c41ca280",
+    "src/application/enterprise/ports/decision-service-quality-bindings.ts": "3242a8cd052d30bc81c550f445dcee068dda46c96a959eecd4b8b1a646fc2daf",
+    "src/application/enterprise/use-cases/decision-service-quality-bindings.ts": "edea465b8ec5f5e2b4c820978b610e670bfb6933ff7eff0271eeb5093759c762",
+    "src/application/enterprise/derive-decision-service-quality.ts": "a29b3364b07a73e92702928a28c5788c01fa89135b569eec8e7f04811dfddd02",
+    "src/application/enterprise/use-cases/hydrate-decision-service-quality.ts": "08bf9ef824d02a36ef0efa8ba3b62a7221933232cced6031c4c86aa063defd9b",
+    "src/infrastructure/persistence/decision-service-quality-binding-schema.ts": "a944cb81d2ba68a284d440422b097df68771733690a497e73c243bb790272375",
+    "src/infrastructure/db/repositories/decision-service-quality-binding-repository.ts": "9ac4dcafd300fa1f501bcc758179861fbd8dba9c3ebafeeeedb2fcdfa3663fae",
+    "src/infrastructure/db/schema/enterprise-service-quality-bindings.ts": "808de63c8b4d39bc6396fc5d69736e620de69967228619a29c78933ff5abcf80",
+    "src/domain/platform/audit/audit-action.ts": "d5008693eb53136e025026398eb4d3473bf7d081a5b4e75c70f9e5bb130f17b7",
+    "src/presentation/copy.ts": "05e3a3f37562d3f5473d09da80d4edbed57ebf6a214a425d7104c39410e1febb",
+    "test/support/decision-workspace-browser-fixture.ts": "fab411315cccbd86518d71d2db704d73bd83408061cb6d9fecf76672c1231699",
+    "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts": "c666cd376984c01c37fc05ea2e7144525b50a4f595ecd489273c37cf290e8b01",
+    "test/integration/application/enterprise/decision-service-quality-bindings.test.ts": "1720ac51ba8f5cb406fe8f4f4ae65f99393e01c1e3f036c8612276f39075f7cb",
+    "test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts": "9c1dba846e3aa00efddf1f4be06f43a217025e91329a2e0f7b32ac25087722f4",
+    "test/unit/application/enterprise/decision-service-quality-binding-replay.test.ts": "c39f52abbeceff780f35ca55494958bab701363b4d4938da3942c9291746c1dd",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/quality-binding-0067-draft.sql": "2104e4df22bf4dd158a788dc1d1a14544f64fd8b22b536d172a4c2b07fa3df86",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-19-quality-binding.md": "4da6541f81e21d5f7ff5be6a2579a13f88eace4292cdcdad37b11299b0aeb43f"
+  }
+}

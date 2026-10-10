@@ -29,6 +29,8 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.quality_binding_registered': '고정 품질 해석 정책 등록',
+  'enterprise.quality_binding_withdrawn': '고정 품질 해석 정책 철회',
   'enterprise.analysis_model_fixed': '수요·운영 분석 모델 고정',
   'enterprise.feed_mapping_revised': '원천 업무 배부 매핑 개정',
   'enterprise.feed_sync_requested': '합성 원천 갱신 요청',

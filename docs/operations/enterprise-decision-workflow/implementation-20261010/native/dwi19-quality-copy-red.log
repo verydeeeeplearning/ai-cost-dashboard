@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-screen.test.tsx (7 tests | 1 failed) 326ms
+   ❯ 안건 검토의 고정 그래프 화면 (7)
+     × 공동 통과율과 실제 분모·누락을 같은 그래프·표·상세에 표시합니다 195ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-screen.test.tsx > 안건 검토의 고정 그래프 화면 > 공동 통과율과 실제 분모·누락을 같은 그래프·표·상세에 표시합니다
+AssertionError: expected <p></p> to be null
+
+- Expected:
+null
+
++ Received:
+<p>
+  측정값·표본·추정 범위가 이 평가에 고정되지 않았습니다.
+</p>
+
+ ❯ test/unit/presentation/enterprise/decision-workspace-screen.test.tsx:40:67
+     38|     expect(screen.getByRole('dialog')).toHaveTextContent('99,000건 중 92…
+     39|     expect(screen.getByRole('dialog')).toHaveTextContent('전체 모집단의 성과나 …
+     40|     expect(screen.queryByText('측정값·표본·추정 범위가 이 평가에 고정되지 않았습니다.')).toBe…
+       |                                                                   ^
+     41|   })
+     42|   it('수집 시각은 비교 시간대로 표시하고 잔여 수집과 고정 평가를 구분한다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  05:54:35
+   Duration  2.51s (environment 48%, transform 18%, tests 14%, setup 13%, import 7%)
+

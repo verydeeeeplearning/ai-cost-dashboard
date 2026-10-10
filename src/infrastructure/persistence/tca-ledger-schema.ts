@@ -15,6 +15,10 @@ import {
   type CostBoundaryRevision,
 } from '@/domain/tca/cost-boundary-revision'
 import { assertCostLineRevision, type CostLineRevision } from '@/domain/tca/cost-line'
+import {
+  DECISION_MODEL_COST_POLICY,
+  DECISION_MODEL_COST_ROW_KINDS,
+} from '@/domain/tca/decision-model-cost-source'
 import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
 import { calculatedCost, unknownCost, notApplicableCost } from '@/domain/value-objects/cost-value'
 import { Decimal } from '@/domain/value-objects/decimal'
@@ -141,10 +145,46 @@ const factCostPinSchema = z.strictObject({
   sourceRevision: z.string().min(1).max(512),
   payloadHash: z.string().regex(/^[a-f0-9]{64}$/),
 })
+const fixedHash = z.string().regex(/^[a-f0-9]{64}$/)
+export const decisionModelCostSourceSchema = z.strictObject({
+  format: z.literal('ai-cost-dashboard/decision-model-cost-source'),
+  version: z.literal(1),
+  model: z.strictObject({
+    id: enterpriseUuidSchema,
+    hash: fixedHash,
+    sourceManifestHash: fixedHash,
+  }),
+  sourceEvaluation: z.strictObject({ id: enterpriseUuidSchema, fingerprint: fixedHash }),
+  case: z.strictObject({ id: enterpriseUuidSchema, revisionId: enterpriseUuidSchema }),
+  alternativeRevisionId: enterpriseUuidSchema,
+  projectionPolicyVersion: z.literal(DECISION_MODEL_COST_POLICY),
+  analysisEngineArtifactHash: fixedHash,
+  projectionHash: fixedHash,
+  rowKind: z.enum(DECISION_MODEL_COST_ROW_KINDS),
+  baseDemand: z.strictObject({
+    value: enterpriseDecimalSchema,
+    multiplier: enterpriseDecimalSchema,
+    total: enterpriseDecimalSchema,
+    unit: z.enum(['item', 'request']),
+    populationId: z.string().min(1).max(200),
+  }),
+  costScope: z.literal('direct_only'),
+  recognitionBasis: z.literal('period_cost'),
+  purpose: z.literal('conditional_operating_estimate'),
+  fixedCostClassification: z
+    .strictObject({
+      categoryId: z.enum(TCA_CATEGORIES),
+      policyVersion: z.string().min(1).max(200),
+      reason: z.string().min(1).max(2000),
+      evidence: enterpriseEvidenceRefSchema,
+    })
+    .nullable(),
+})
 export const costLineRevisionSchema = z
   .strictObject({
     ...metadata,
-    schemaVersion: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+    schemaVersion: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+    sourceDecisionModel: decisionModelCostSourceSchema.optional(),
     sourceDecisionFact: z
       .strictObject({
         policyVersion: z.enum(['decision-fact-costs/1', 'decision-fact-costs/2']),

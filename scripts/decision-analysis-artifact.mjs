@@ -7,6 +7,7 @@ const root = resolve(import.meta.dirname, '..')
 const entries = [
   'src/application/enterprise/decision-cost-graphs.ts',
   'src/application/enterprise/use-cases/evaluate-decision-sensitivity.ts',
+  'src/application/enterprise/project-decision-model-candidate-costs.ts',
 ]
 const identityPath = 'src/application/enterprise/decision-analysis-engine-artifact.ts'
 const manifestPath = 'src/application/enterprise/decision-analysis-engine-artifact.json'

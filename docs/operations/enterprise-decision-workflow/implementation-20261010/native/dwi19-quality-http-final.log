@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workspace-quality.test.ts (2 tests | 1 failed) 14313ms
+   ❯ D02 품질 그래프의 실제 SQL·HTTP 연결 (2)
+     × 정책 등록·철회의 HTTP 재전송은 추가 개정을 쓰지 않으며 현재 권한을 확인합니다 6209ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workspace-quality.test.ts > D02 품질 그래프의 실제 SQL·HTTP 연결 > 정책 등록·철회의 HTTP 재전송은 추가 개정을 쓰지 않으며 현재 권한을 확인합니다
+AssertionError: expected 201 not to be 201 // Object.is equality
+ ❯ test/integration/http/enterprise/decision-workspace-quality.test.ts:36:45
+     34|       expect(withdrawn.status, JSON.stringify(withdrawn.body)).toBe(20…
+     35|       expect((await withdraw()).body).toEqual(withdrawn.body)
+     36|       expect((await register()).status).not.toBe(201)
+       |                                             ^
+     37|       const states = await f.f.database.client.query<{ n: number }>('s…
+     38|       expect(states.rows[0]?.n).toBe(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed (7)
+   Start at  05:51:49
+   Duration  23.36s (tests 65%, transform 22%, import 7%, environment 4%, setup 1%)
+

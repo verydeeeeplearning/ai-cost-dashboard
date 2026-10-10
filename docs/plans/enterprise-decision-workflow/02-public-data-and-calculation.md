@@ -254,6 +254,8 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 
 - 2026-10-11 후속: 비용 원장과 같은 transaction에 전체 원천 입력 snapshot을 저장합니다. 비용에서 제외된 자료의 현재 권한도 파생 TCA·검토 조회에서 확인합니다. 공개 추정·다른 대안 자동 계산·나머지 비용 기준·36개월 설계 oracle은 남았습니다. [통합 증거](../../operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json)를 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 품질 그래프·분석 소비자 연결: 고정 모델 기반 비용 분해·v4 원천 계약·실제 SQL 정합성 reader·TCA 현재 권리 port를 연결했습니다. v4 native SQL 삽입·원장 생성·후속 E1 평가는 남아 있습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)을 따르며 상태는 in_progress입니다.
+
 ## DWI-17 계획 비용과 확정 청구의 대사
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 원가·백엔드 담당.
@@ -377,6 +379,8 @@ G03의 비용 범위와 비용 범주·누락·시나리오를 연결합니다. 
 
 - 2026-10-11 공개 가격·고정 운영 모델 연결: 실제 고정 workflow·TCA·원천·명시적 정의 binding에서 기준안의 공동 품질·SLO 비율을 조회합니다. 알려진 누락과 분모 자체의 누락을 구분하며 합성 표본과 전체 성과·제약 충족을 분리합니다. 제품 G04 정책 등록과 자동 연결은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/planning-20261011/README.md)을 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 품질 그래프·분석 소비자 연결: 불변 품질 정책·철회 상태를 저장하고 G05 없이 고정 기준안의 공동 통과율·실제 분모·누락을 조회합니다. 최종 snapshot의 원래 평가 권한과 정책 검사를 유지하며 대안 품질과 전체 모집단 성과는 미확인입니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)을 따르며 상태는 in_progress입니다.
+
 ## DWI-20 민감도와 불연속·복수 교차
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 계산 담당.
@@ -457,3 +461,5 @@ lease 소유자와 generation을 CAS로 확인하고 결과 발행은 한 번만
 - 2026-10-11 저장·화면 연결: 기존 workflow 저장소의 schemaVersion 2로 작업·lease·재시도·취소·불변 결과·감사를 저장합니다. 중복 접수와 오래된 완료·결과 변조를 차단하고 GET은 저장하지 않습니다. 실제 PostgreSQL 다중 client 경쟁, 자율 작업 소비자, G05 활성화와 운영 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/jobs-20261011/result.json).
 
 - 2026-10-11 공개 가격·고정 운영 모델 연결: 기존 schema2 작업 저장에 sensitivity 결과의 엄격한 schema·정확 엔진 재현·현재 권리를 연결했습니다. 모델 고정·감사·멱등은 같은 transaction입니다. 자율 소비자와 실제 PostgreSQL 경쟁 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/planning-20261011/README.md)을 따르며 상태는 in_progress입니다.
+
+- 2026-10-11 품질 그래프·분석 소비자 연결: 현재 사용자·조직의 시연 작업을 실행하는 bounded POST tick과 로컬 CLI 소비자를 연결했습니다. 실제 HTTP·PGlite·별도 CLI를 확인했고 실제 PostgreSQL 경쟁과 운영 scheduler는 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)을 따르며 상태는 in_progress입니다.

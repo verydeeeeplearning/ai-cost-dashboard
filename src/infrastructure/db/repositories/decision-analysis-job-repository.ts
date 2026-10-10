@@ -11,6 +11,7 @@ import { PlatformError } from '@/application/platform/platform-errors'
 import {
   assertEnterpriseScope,
   assertEnterpriseUuid,
+  assertEnterpriseTimestamp,
   type EnterpriseScope,
 } from '@/domain/enterprise/context'
 import type { DecisionAnalysisJobRevision } from '@/domain/enterprise/analysis-job'
@@ -25,6 +26,28 @@ export class DrizzleDecisionAnalysisJobRepository implements DecisionAnalysisJob
     private readonly database: PlatformDatabase,
     private readonly writable = false,
   ) {}
+  async listRunnable(
+    scope: EnterpriseScope,
+    input: Parameters<DecisionAnalysisJobRepository['listRunnable']>[1],
+  ) {
+    assertEnterpriseScope(scope)
+    assertEnterpriseUuid(input.requestedBy)
+    assertEnterpriseTimestamp(input.at, 'at')
+    if (input.afterJobId !== undefined) assertEnterpriseUuid(input.afterJobId, 'afterJobId')
+    if (
+      scope.dataMode !== 'demo' ||
+      !Number.isSafeInteger(input.limit) ||
+      input.limit < 1 ||
+      input.limit > 20
+    )
+      throw new PlatformError('MALFORMED_REQUEST')
+    const rows = await this.database.execute(
+      sql`select w.id from enterprise_workflow_records w join enterprise_workflow_revisions r on (r.organization_id,r.data_mode,r.entity_id,r.id)=(w.organization_id,w.data_mode,w.id,w.current_revision_id) where w.organization_id=${scope.organizationId}::uuid and w.data_mode='demo' and w.kind='analysis_job' and r.schema_version=2 and r.payload->'fields'->>'requestedBy'=${input.requestedBy} and r.payload->'fields'->>'state' in ('queued','running') and (r.payload->'fields'->>'availableAt')::timestamptz<=${input.at}::timestamptz and ((r.payload->'fields'->>'leaseUntil') is null or (r.payload->'fields'->>'leaseUntil')::timestamptz<=${input.at}::timestamptz) ${input.afterJobId === undefined ? sql`` : sql`and w.id>${input.afterJobId}::uuid`} order by w.id limit ${input.limit}`,
+    )
+    const ids = rows.rows.map((row) => String(row.id))
+    for (const id of ids) assertEnterpriseUuid(id)
+    return ids
+  }
   async latest(
     scope: EnterpriseScope,
     input: Parameters<DecisionAnalysisJobRepository['latest']>[1],

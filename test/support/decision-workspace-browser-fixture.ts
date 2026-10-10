@@ -19,6 +19,8 @@ import { DECISION_FACT_KINDS } from '@/domain/enterprise/decision-fact'
 import type { DecisionCaseViewDto } from '@/application/enterprise/dtos/decisions'
 import type { StoredDecisionWorkflowEvaluation } from '@/application/enterprise/ports/enterprise-evaluation-repository'
 import { ServiceOutcomes } from '@/application/enterprise/use-cases/service-outcomes'
+import { DecisionServiceQualityBindings } from '@/application/enterprise/use-cases/decision-service-quality-bindings'
+import { decisionServiceQualityBindingCodec } from '@/infrastructure/persistence/decision-service-quality-binding-schema'
 import {
   EnterpriseOperations,
   recordOperatingAudit,
@@ -44,12 +46,13 @@ import { operatingRecordFixture } from './enterprise-operations-fixtures'
 /** 합성 원천을 실제 격리 SQL·HTTP 명령으로 저장합니다. 운영 고객·외부 feed는 연결하지 않습니다. */
 export async function createDecisionWorkspaceBrowserFixture(
   reconcilePartialInvoice = false,
-  options: { readonly planning?: boolean } = {},
+  options: { readonly planning?: boolean; readonly quality?: boolean } = {},
 ) {
   const f = await createProjectHttpFixture()
   try {
     const scope = { organizationId: ORG_ID, dataMode: 'demo' as const }
-    const at = options.planning ? '2026-10-11T01:00:00.000Z' : '2026-10-10T00:00:00.000Z'
+    const qualityEnabled = options.planning === true || options.quality === true
+    const at = qualityEnabled ? '2026-10-11T01:00:00.000Z' : '2026-10-10T00:00:00.000Z'
     const period = makeDecisionFact().effectivePeriod
     const unitOfWork = new DrizzleEnterpriseUnitOfWork(f.database.db, () => at)
     const deps = {
@@ -94,7 +97,10 @@ export async function createDecisionWorkspaceBrowserFixture(
     let definition: OutcomeDefinitionRevision | null = null
     let requirement: WorkloadRequirementRevision | null = null
     let qualityBinding: DecisionServiceQualityBinding | null = null
-    if (options.planning) {
+    let qualityRegistration: Awaited<
+      ReturnType<DecisionServiceQualityBindings['register']>
+    > | null = null
+    if (qualityEnabled) {
       const outcomes = new ServiceOutcomes(deps)
       definition = (await outcomes.save(context, {
         scope,
@@ -138,8 +144,21 @@ export async function createDecisionWorkspaceBrowserFixture(
         definitionKey: 'service-completion/v1',
         definitionRevisionId: definition.id,
         requirementRevisionId: requirement.id,
-        policyVersion: 'planning-service-completion-binding/1',
+        policyVersion: 'decision-service-quality-binding/1',
       }
+      qualityRegistration = await new DecisionServiceQualityBindings({
+        ...deps,
+        codec: decisionServiceQualityBindingCodec,
+      }).register(context, {
+        scope,
+        fields: {
+          serviceRevisionId: service.revision.id,
+          definitionKey: qualityBinding.definitionKey,
+          definitionRevisionId: definition.id,
+          requirementRevisionId: requirement.id,
+          reason: '같은 합성 상담 요청의 공동 품질 정의를 명시적으로 연결합니다.',
+        },
+      })
     }
     const sourceId = `synthetic-${randomUUID()}`
     const usage = makeDecisionFact({
@@ -192,7 +211,7 @@ export async function createDecisionWorkspaceBrowserFixture(
     })
     assert.equal(bill.kind, 'billing')
     const records = [usage, bill]
-    if (options.planning && definition)
+    if (qualityEnabled && definition)
       records.push(
         makeDecisionFact({
           sourceId,
@@ -339,7 +358,7 @@ export async function createDecisionWorkspaceBrowserFixture(
           missingCostFields: [],
           qualityRatio: null,
           outcome: { status: 'unknown', reasonCode: 'OUTCOME_UNCONFIRMED' },
-          assumptions: options.planning
+          assumptions: qualityEnabled
             ? [
                 {
                   field: 'operating_model',
@@ -731,6 +750,10 @@ export async function createDecisionWorkspaceBrowserFixture(
       context,
       clock: { now: () => at },
       decisions,
+      qualitySetup:
+        definition && requirement && qualityBinding && qualityRegistration
+          ? { service, definition, requirement, qualityBinding, qualityRegistration }
+          : null,
       planning,
       hydrator,
       close: () => f.database.close(),
@@ -762,4 +785,14 @@ export async function createDecisionPlanningBrowserFixture() {
     analysisJobs: fixture.planning.analysisJobs,
     operatingRevisionIds: fixture.planning.operatingModels.map((value) => value.revision.id),
   }
+}
+
+/** G05 저장이 없어도 고정 품질을 읽을 수 있는 합성 SQL fixture입니다. */
+export async function createDecisionQualityBrowserFixture() {
+  const fixture = await createDecisionWorkspaceBrowserFixture(true, { quality: true })
+  if (!fixture.qualitySetup) {
+    await fixture.close()
+    throw new Error('고정 품질 정책이 없습니다.')
+  }
+  return { ...fixture, qualitySetup: fixture.qualitySetup }
 }
