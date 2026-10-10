@@ -3,6 +3,7 @@ import { ServerBaselineMappingEditor } from './server-baseline-mapping-editor'
 import { ServerContractTransitionPanel } from './server-contract-transition-panel'
 import { ServerSharedResourceLedgerPanel } from './server-shared-resource-ledger-panel'
 import { useState, useRef } from 'react'
+import { editorNonNegative } from '@/application/enterprise/ui-number-input'
 import {
   EnterpriseInvestmentWorkflowsApiClient,
   type InvestmentAllocation,
@@ -187,6 +188,11 @@ export function ServerInvestmentWorkflowsPanel({
     evaluation.document.result.costScope === 'full_tca' &&
     !!selection &&
     (selection.disposition === undefined || selection.disposition === 'selected')
+  const approvalCost = evaluation?.document.result.costs[approvalBasis]
+  const approvalAmountReady =
+    editorNonNegative(approvalLimit) &&
+    approvalCost?.status === 'calculated' &&
+    approvalCost.value.currency === revision.currency
   return (
     <ScreenPanel
       title={
@@ -539,6 +545,14 @@ export function ServerInvestmentWorkflowsPanel({
               onChange={(event) => setApprovalLimit(event.target.value)}
             />
           </label>
+          <p data-testid="investment-approval-amount-preview">
+            승인 한도 입력 {editorNonNegative(approvalLimit) ? approvalLimit : '미확인'}{' '}
+            {revision.currency} · 기준 {approvalBasis} · 평가 비용{' '}
+            {approvalCost?.status === 'calculated'
+              ? `${approvalCost.value.amount} ${approvalCost.value.currency}`
+              : '미산정'}{' '}
+            · 평가 범위 {evaluation?.document.result.costScope ?? '미확인'}
+          </p>
           <label className={styles.form}>
             투자 승인 이유
             <textarea
@@ -558,7 +572,7 @@ export function ServerInvestmentWorkflowsPanel({
               blocked ||
               !eligible ||
               !budgetState ||
-              !approvalLimit.trim() ||
+              !approvalAmountReady ||
               !approvalReason.trim() ||
               (!!previousAuthorization && !authorization)
             }
@@ -588,9 +602,13 @@ export function ServerInvestmentWorkflowsPanel({
               같은 고정 평가·선택·현재 승인 head를 서버에서 다시 확인합니다. 실제 지급 승인이
               아닙니다.
             </p>
+            <p data-testid="investment-approval-confirm-amount">
+              저장할 승인 한도 {approvalLimit} {revision.currency} · {approvalBasis} · 평가{' '}
+              {evaluation?.id ?? '없음'} · 지문 {evaluation?.document.fingerprint ?? '없음'}
+            </p>
             <ScreenAction onClick={() => setApprovalDialog(false)}>투자 승인 취소</ScreenAction>
             <ScreenAction
-              unavailable={blocked || !eligible}
+              unavailable={blocked || !eligible || !approvalAmountReady}
               onClick={() => {
                 setApprovalDialog(false)
                 void command.run(async (signal) => {

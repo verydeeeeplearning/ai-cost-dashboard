@@ -66,9 +66,10 @@ function LineagePanel({
   )
   const referenceKey = `enterprise-tca-lineage-run:${scope.organizationId}:${scope.dataMode}`
   useEffect(() => {
-    if (initialRunId) return
     const saved = sessionStorage.getItem(referenceKey)
-    if (!saved) return
+    // 부모가 조회한 ID와 이전에 근거를 확인한 ID가 같을 때만 복원합니다.
+    // 새로 고정한 실행은 사용자가 근거 조회를 요청해야 합니다.
+    if (!saved || (initialRunId && initialRunId !== saved)) return
     const pending = new AbortController()
     let active = true
     async function restore() {
@@ -80,13 +81,14 @@ function LineagePanel({
       setSnapshot(null)
       setSource(null)
       setCsvFile(null)
-      projection.current?.(null)
+      // 부모가 이미 조회한 실행을 복원할 때는 새 미리보기를 지우지 않습니다.
+      if (!initialRunId) projection.current?.(null)
       try {
         const value = await client.read(scope, saved!, pending.signal)
         pending.signal.throwIfAborted()
         if (!active) return
         setSnapshot(value)
-        projection.current?.(value.view)
+        if (!initialRunId || value.view.access !== 'available') projection.current?.(value.view)
       } catch (e) {
         if (active && !pending.signal.aborted) {
           setSnapshot(null)

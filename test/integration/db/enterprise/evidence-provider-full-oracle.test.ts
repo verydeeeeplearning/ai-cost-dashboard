@@ -12,8 +12,9 @@ import {
   SYNTHETIC_CALCULATOR_DEFAULT,
 } from '../../../support/enterprise-evidence-provider-full-oracle'
 import { createD4ProviderPublicFixture } from '../../../support/evidence-d4-provider-public'
+import { providerProductionEnvironment } from '../../../support/provider-offering-production'
 
-/** GAP probes prove current model limits. RED assertions preserve the full expected behavior. */
+/** 기존 안건의 남은 연결 범위와 현재 공급상품의 실제 저장 계약을 구분합니다. */
 describe('P01~P06 현재05범위의 전체 oracle 독립 조사', () => {
   let f: Awaited<ReturnType<typeof createD4ProviderPublicFixture>>
   beforeEach(async () => {
@@ -23,7 +24,7 @@ describe('P01~P06 현재05범위의 전체 oracle 독립 조사', () => {
   afterEach(async () => {
     await f?.database.close()
   })
-  it('P01 실제 가격3상품으로 다른 대안을 영속화하되 공급상품/독립가격 개정 GAP를 드러낸다', async () => {
+  it('P01 실제 가격3상품을 다른 대안으로 영속화하고 공급상품·독립 가격 저장 계약을 확인합니다', async () => {
     const view = await f.create()
     expect(view.alternatives).toHaveLength(3)
     expect(new Set(view.alternatives.map((alternative) => alternative.id)).size).toBe(3)
@@ -34,7 +35,7 @@ describe('P01~P06 현재05범위의 전체 oracle 독립 조사', () => {
     expect(saved).toEqual(view)
     const tableNames = (
       await f.database.client.query<{ table_name: string }>(
-        "select table_name from information_schema.tables where table_schema='public' and table_name like 'enterprise_%' order by table_name",
+        "select table_name from information_schema.tables where table_schema='public' and table_name like 'provider_%' order by table_name",
       )
     ).rows.map((row) => row.table_name)
     const offeringTables = tableNames.filter((name) => /provider|offering|assessment/.test(name))
@@ -53,7 +54,14 @@ describe('P01~P06 현재05범위의 전체 oracle 독립 조사', () => {
         offeringTables,
       }),
     )
-    expect(offeringTables).toEqual([])
+    expect(offeringTables).toEqual([
+      'provider_application_heads',
+      'provider_application_revisions',
+      'provider_frozen_inputs',
+      'provider_offering_revisions',
+      'provider_offerings',
+      'provider_price_revisions',
+    ])
     expect(
       saved.alternatives.every(
         (alternative) =>
@@ -78,14 +86,69 @@ describe('P01~P06 현재05범위의 전체 oracle 독립 조사', () => {
       }),
     ).toBe(true)
   })
-  it('P02 GAP 실제 DB의 적용target 계약에는 공급상품이 없어 독립 평가/기술 적용을 연결할 수 없다', async () => {
+  it('P02 실제 공급상품의 기술·공개 평가를 독립 저장하고 기존 안건의 미등록 필드는 거부합니다', async () => {
     const rows = await f.database.client.query<{ definition: string }>(
       "select pg_get_constraintdef(oid) as definition from pg_constraint where conname='ck_evidence_applicability_target'",
     )
     expect(rows.rows).toHaveLength(1)
     console.info('P02_ACTUAL', canonicalJson(rows.rows))
     expect(rows.rows[0]!.definition).toContain('business_service')
-    expect(rows.rows[0]!.definition).not.toContain('provider_offering')
+    expect(rows.rows[0]!.definition).toContain('provider_offering')
+    const provider = providerProductionEnvironment(
+      { database: f.database, deps: f.deps },
+      f.context,
+    )
+    const offering = await provider.create(),
+      proof = await provider.capture(offering)
+    const technical = await provider.service.recordApplication(provider.context, {
+      scope: provider.scope,
+      offeringId: offering.offering.id,
+      offeringRevisionId: offering.revision.id,
+      expectedRevisionId: null,
+      expectedGeneration: 0,
+      logicalCommandId: randomUUID(),
+      fields: {
+        channel: 'technical_measurement',
+        status: 'exact',
+        reason: '독립 기술 채널 합성 가정',
+        differences: [],
+        evidence: proof.link,
+        assessment: null,
+        measurement: { name: 'throughput', value: '120', unit: 'request/hour' },
+      },
+    })
+    const unknown = await provider.service.read(
+      provider.context,
+      provider.scope,
+      offering.offering.id,
+    )
+    expect(unknown.technicalMeasurement?.id).toBe(technical.id)
+    expect(unknown.publicAssessment).toBeNull()
+    expect(unknown.rating).toEqual({ status: 'unknown', score: null, grade: null, rank: null })
+    const assessment = await provider.service.recordApplication(provider.context, {
+      scope: provider.scope,
+      offeringId: offering.offering.id,
+      offeringRevisionId: offering.revision.id,
+      expectedRevisionId: null,
+      expectedGeneration: 0,
+      logicalCommandId: randomUUID(),
+      fields: {
+        channel: 'public_assessment',
+        status: 'exact',
+        reason: '독립 공개 평가 채널 합성 가정',
+        differences: [],
+        evidence: proof.link,
+        assessment: { score: '8', grade: 'B' },
+        measurement: null,
+      },
+    })
+    const independent = await provider.service.read(
+      provider.context,
+      provider.scope,
+      offering.offering.id,
+    )
+    expect(independent.technicalMeasurement).toEqual(technical)
+    expect(independent.publicAssessment?.id).toBe(assessment.id)
     const alternative = providerSupportCase(['same-support', 'same-support']).alternatives[0]!
     const parsed = alternativeRevisionSchema.safeParse({
       ...serializeAlternativeRevision(alternative),
@@ -98,7 +161,7 @@ describe('P01~P06 현재05범위의 전체 oracle 독립 조사', () => {
       expect(parsed.error.issues.some((issue) => issue.code === 'unrecognized_keys')).toBe(true)
     }
   })
-  it('P03 평가없는 실제 저장 공급대안은 0등급/자동순위가 없으나 provider assessment unknown 모델도 없다', async () => {
+  it('P03 기존 공급대안의 고정 결과에 점수·등급·순위를 자동 생성하지 않습니다', async () => {
     const view = await f.create()
     const preview = await f.decisions.preview(f.context, {
       scope: f.scope,
@@ -191,7 +254,7 @@ describe('P01~P06 현재05범위의 전체 oracle 독립 조사', () => {
     )
     expect(after).toEqual(before)
   })
-  it('P06 GAP 실제 고정 실행/선택 manifest에는 공급업체 평가 개정 연결·가격개정·승인 기능이 없다', async () => {
+  it('P06 기존 안건의 실행·선택 manifest에 남은 공급 평가·가격 고정 참조 연결 범위를 확인합니다', async () => {
     const view = await f.create()
     const command = {
       scope: f.scope,

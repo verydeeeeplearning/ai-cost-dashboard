@@ -1,4 +1,5 @@
 'use client'
+import { ServerProviderInputPanel } from './server-provider-input-panel'
 import { ServerTcaLineageMount } from './server-tca-lineage-mount'
 import { ServerPublicApiCandidatesPanel } from './server-public-api-candidates-panel'
 import { useMemo, useState } from 'react'
@@ -128,6 +129,28 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
   return (
     <>
       <ServerPublicApiCandidatesPanel bootstrap={b} />
+      <ServerProviderInputPanel
+        scope={scope}
+        period={ledger?.boundary.period ?? b.ledgerDraft.boundary.period}
+        currency={ledger?.boundary.reportingCurrency ?? b.ledgerDraft.boundary.reportingCurrency}
+        boundaryRevisionId={ledger?.boundary.id ?? b.scenario.tca.boundaryRevisionId}
+        parentBusy={command.busy}
+        onLedger={(saved) => {
+          setLedger(saved)
+          setDraft(tcaServerLedgerDraft(saved))
+          setView(null)
+          setFixedLedger(null)
+          setPreview(null)
+          setFile(null)
+        }}
+        onAccessFailure={() => {
+          setLedger(null)
+          setFixedLedger(null)
+          setView(null)
+          setPreview(null)
+          setFile(null)
+        }}
+      />
       <ServerLegacyPlanAdoptionPanel scope={scope} />
       <ScreenDialog
         open={requestedBasis !== null}

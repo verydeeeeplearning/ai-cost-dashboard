@@ -8,7 +8,14 @@ import { RecordEnterpriseEvidence } from '@/application/enterprise/use-cases/rec
 import { RecordEnterpriseApplicability } from '@/application/enterprise/use-cases/record-applicability'
 import { DrizzleProviderOfferingUnitOfWork } from '@/infrastructure/db/provider-offering-unit-of-work'
 import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enterprise-unit-of-work'
-import { createProviderOfferingRoutes } from '@/infrastructure/http/routes/provider-offerings-api'
+import {
+  createProviderOfferingRoutes,
+  type ProviderOfferingApiDependencies,
+} from '@/infrastructure/http/routes/provider-offerings-api'
+import { DrizzleIdempotencyStore } from '@/infrastructure/db/repositories/idempotency-store'
+import type { RequestContext } from '@/application/platform/request-context'
+import type { IdGenerator } from '@/application/ports/id-generator'
+import type { TestDatabase } from './db'
 import type { ProviderOfferingRecord } from '@/application/providers/dtos/provider-offerings'
 import { createProjectHttpFixture } from './project-http'
 import { ORG_ID } from './platform-db'
@@ -16,18 +23,40 @@ import { ORG_ID } from './platform-db'
 /** 정식 migration과 실제 role/rights/audit/멱등 저장소를 사용하는 합성 자료 fixture다. */
 export async function createProviderProduction() {
   const f = await createProjectHttpFixture()
+  const context = {
+    actor: await f.deps.currentActor.current(),
+    requestId: 'provider-native',
+    now: new Date(),
+  }
+  return { ...f, ...providerProductionEnvironment(f, context) }
+}
+
+/** 격리 HTTP/브라우저가 같은 DB와 현재 시각의 합성 근거 생성 경로를 사용합니다. */
+export function providerProductionEnvironment(
+  f: {
+    database: TestDatabase
+    deps: Pick<
+      ProviderOfferingApiDependencies,
+      'config' | 'requestId' | 'now' | 'requestNow' | 'log' | 'currentActor' | 'hasher'
+    > & { ids: IdGenerator }
+  },
+  context: RequestContext,
+) {
   const scope = { organizationId: ORG_ID, dataMode: 'demo' as const }
   const unitOfWork = new DrizzleProviderOfferingUnitOfWork(f.database.db)
   const common = new DrizzleEnterpriseUnitOfWork(f.database.db)
-  const now = new Date()
-  const context = { actor: await f.deps.currentActor.current(), requestId: 'provider-native', now }
+  const now = context.now
   const deps = {
     ...f.deps,
     unitOfWork,
     writerEnabled: true,
     recordProviderAudit,
     requestNow: () => now,
-    idempotency: { ...f.deps.idempotency, unitOfWork },
+    idempotency: {
+      store: new DrizzleIdempotencyStore(f.database.db),
+      hasher: f.deps.hasher,
+      unitOfWork,
+    },
   }
   const service = new ProviderOfferings(deps)
   const evidenceContext = { scope: 'organization' as const, ...scope }

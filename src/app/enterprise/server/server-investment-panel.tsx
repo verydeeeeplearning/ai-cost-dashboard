@@ -181,7 +181,7 @@ export function ServerInvestmentPanel({
       )}
       {kind === 'contract' && view && 'termination' in view.revision && (
         <p>
-          상태 {view.revision.status} · 해지 {view.revision.termination} · 실제 지급{' '}
+          상태 {view.revision.status} · 해지 {view.revision.termination} · 고정 지급 사건{' '}
           {view.revision.paymentEvents.length}건
         </p>
       )}

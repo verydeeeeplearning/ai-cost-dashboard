@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createBillingProductionFixture } from '../../support/billing-production'
 import { syntheticScenario } from '../../support/application'
@@ -21,6 +22,7 @@ import { calculatedCost } from '@/domain/value-objects/cost-value'
 import { CompareBillingScope } from '@/application/enterprise/use-cases/compare-billing-scope'
 import { createPgliteBackup, decryptBackup, restoreBackup } from '@/infrastructure/db/backup'
 import { DrizzleBillingScopeMappingRepository } from '@/infrastructure/db/repositories/billing-scope-mapping-repository'
+import { expectedMigrations } from '@/infrastructure/db/migrate'
 
 describe('청구 반사실 production HTTP·동일 엔진·불변 저장', () => {
   let f: Awaited<ReturnType<typeof createBillingProductionFixture>>
@@ -479,7 +481,21 @@ describe('청구 반사실 production HTTP·동일 엔진·불변 저장', () =>
       payload = decryptBackup(archive, passphrase)
     const restored = await restoreBackup(archive, passphrase)
     expect(restored).toEqual(payload.snapshot)
-    expect(restored.tables.filter((t) => t.schema === 'public')).toHaveLength(162)
+    const latest = expectedMigrations().at(-1)!
+    const snapshot = JSON.parse(
+      await readFile(`drizzle/meta/${latest.tag.slice(0, 4)}_snapshot.json`, 'utf8'),
+    ) as { tables: Record<string, { name: string; schema: string }> }
+    expect(
+      restored.tables
+        .filter((t) => t.schema === 'public')
+        .map((t) => t.name)
+        .sort(),
+    ).toEqual(
+      Object.values(snapshot.tables)
+        .filter((t) => !t.schema || t.schema === 'public')
+        .map((t) => t.name)
+        .sort(),
+    )
     expect(reader).toHaveBeenCalledWith(f.scope, mapping.revision.id)
   }, 180000)
 })

@@ -12,6 +12,8 @@ import { createBudgetApiRoutes } from '@/infrastructure/http/routes/budget-api'
 import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { seedUiLegacy } from './enterprise-ui-v6v7-legacy-seed'
+import { seedCanonicalBridgeMapping } from './enterprise-canonical-bridge-seed'
+import { providerProductionEnvironment } from './provider-offering-production'
 import { createLegacyPlanLedgerRoutes } from '@/infrastructure/http/routes/enterprise-legacy-plan-ledgers-api'
 import { seedRepairApproval, seedRepairPortfolioChoices } from './enterprise-ui-v6v7-repair-seed'
 import { seedUiExportPortfolio } from './enterprise-ui-export-portfolio'
@@ -91,6 +93,7 @@ async function main() {
       billing_scope: process.env.ENTERPRISE_BILLING_SCOPE_WRITES_ENABLED === 'true',
       operations: true,
       workload_mappings: true,
+      provider_offerings: process.env.ENTERPRISE_UI_PROVIDER_INPUTS === 'true',
       tca: true,
       services: true,
       decisions: true,
@@ -233,6 +236,45 @@ async function main() {
   const repairSeed = await seedRepairApproval(fixture, deps)
   const finalSeed = await seedUiFinal(fixture, deps, cost)
   const legacySeed = await seedUiLegacy(fixture, deps, finalSeed)
+  const providerFixture =
+    process.env.ENTERPRISE_UI_PROVIDER_INPUTS === 'true'
+      ? providerProductionEnvironment(
+          { database: fixture.database, deps },
+          { ...crossContext, now: new Date() },
+        )
+      : null
+  const bridgeMapping =
+    process.env.ENTERPRISE_UI_CANONICAL_BRIDGE === 'true'
+      ? await mappingUow
+          .readSnapshot(async (tx) => {
+            const source = await tx.workloadMappings.readScenarioSource(crossScope, {
+              projectId: finalSeed.projectId,
+              scenarioRevisionId: finalSeed.scenarioRevisionId,
+            })
+            const workload = source?.registeredWorkloads[0]
+            if (!workload) throw new Error('등록한 합성 작업량이 필요합니다.')
+            return tx.workloadMappings.getRegistration(
+              crossScope,
+              workload.projectWorkloadId,
+              finalSeed.scenarioRevisionId,
+            )
+          })
+          .then(async (registration) => {
+            if (!registration) throw new Error('고정 작업량 개정이 필요합니다.')
+            const seeded = await seedCanonicalBridgeMapping({
+              unitOfWork,
+              context: { ...crossContext, now: new Date() },
+              scope: crossScope,
+              quantity: registration.quantity,
+            })
+            return {
+              serviceId: seeded.serviceId,
+              serviceRevisionId: seeded.serviceRevisionId,
+              evidence: seeded.evidence,
+              syntheticDependency: true,
+            }
+          })
+      : null
   const budgetLinkJourney = await seedUiBudgetLinkJourney(fixture, deps)
   const j01 =
     process.env.ENTERPRISE_UI_J01 === 'true'
@@ -594,6 +636,31 @@ async function main() {
         if (req.headers.authorization !== 'Bearer synthetic-session') {
           res.statusCode = 401
           res.end()
+          return
+        }
+        if (url.pathname === '/__ui-fixture/canonical-mapping' && bridgeMapping) {
+          res.setHeader('Cache-Control', 'private, no-store')
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify(bridgeMapping))
+          return
+        }
+        if (
+          url.pathname === '/__ui-fixture/provider-evidence' &&
+          providerFixture &&
+          req.method === 'POST'
+        ) {
+          let body = ''
+          for await (const chunk of req) body += String(chunk)
+          const { offeringId } = JSON.parse(body) as { offeringId: string }
+          const view = await providerFixture.service.read(
+            providerFixture.context,
+            crossScope,
+            offeringId,
+          )
+          const proof = await providerFixture.capture(view)
+          res.setHeader('Cache-Control', 'private, no-store')
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ link: proof.link, syntheticDependency: true }))
           return
         }
         if (url.pathname === '/__ui-fixture/stats') {

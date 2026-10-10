@@ -1,5 +1,6 @@
 'use client'
 import { useWorkspaceShellContext } from './server-workspace-shell-context'
+import { ServerProviderInputPanel } from './server-provider-input-panel'
 import { ServerProductRevenuePanel } from './server-product-revenue-panel'
 import { useRef, useState } from 'react'
 import {
@@ -35,6 +36,7 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
     [preview, setPreview] = useState<Awaited<ReturnType<Observations['commercialPreview']>> | null>(
       null,
     ),
+    [currency, setCurrency] = useState('KRW'),
     [price, setPrice] = useState('1000'),
     [demand, setDemand] = useState('20000'),
     [limit, setLimit] = useState('18000'),
@@ -92,6 +94,12 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
     ['환불 가정', refund, setRefund],
   ] as const
   const validate = () => {
+    if (!/^[A-Z]{3}$/.test(currency)) {
+      setFieldError('상품 원통화')
+      inputs.current['상품 원통화']?.focus()
+      return false
+    }
+
     for (const [label, value, set] of fields) {
       if (!valid(label, value)) {
         set(validValues.current[label] ?? '')
@@ -103,46 +111,58 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
     setFieldError('')
     return true
   }
-  const command = useServerCommand(() => {
+  const providerCostLinked =
+    view?.revision.recordKind === 'commercial_plan' && !!view.revision.fields.providerInput
+  const clearStoredPlan = () => {
+    if (providerCostLinked) {
+      setCost('')
+      setCostComplete(false)
+      validValues.current['상품 원가 가정'] = ''
+    }
     setView(null)
     setPreview(null)
-  })
+  }
+  const command = useServerCommand(clearStoredPlan)
+  const restoreStoredPlan = (v: ObservationViewDto) => {
+    setView(v)
+    if (v.revision.recordKind === 'commercial_plan') {
+      setCurrency(v.revision.fields.currency)
+      setPrice(v.revision.fields.price ?? '')
+      setDemand(v.revision.fields.demand ?? '')
+      setLimit(v.revision.fields.unitLimit ?? '')
+      setCost(v.revision.fields.cost.amount)
+      setCostComplete(v.revision.fields.cost.complete)
+      setSupportCost(v.revision.fields.supportCost ?? '')
+      setIncrementalCost(v.revision.fields.incrementalCost ?? '')
+      setQualityRate(v.revision.fields.qualityRate ?? '')
+      setSupportIncluded(v.revision.fields.cost.supportIncluded)
+      setIncludedUnits(v.revision.fields.includedUnits)
+      setBaseFee(v.revision.fields.baseFee)
+      setDiscount(v.revision.fields.discount)
+      setRefund(v.revision.fields.refund)
+      setOverage(v.revision.fields.overagePolicy)
+      validValues.current = {
+        '완료당 가격 가정': v.revision.fields.price ?? '',
+        '예상 수요': v.revision.fields.demand ?? '',
+        '상품 처리 한도': v.revision.fields.unitLimit ?? '',
+        '상품 원가 가정': v.revision.fields.cost.amount,
+        '지원 비용': v.revision.fields.supportCost ?? '',
+        '증분 원가': v.revision.fields.incrementalCost ?? '',
+        '품질 비율': v.revision.fields.qualityRate ?? '',
+        '포함 제공량': v.revision.fields.includedUnits,
+        '기본 요금 가정': v.revision.fields.baseFee,
+        '할인 가정': v.revision.fields.discount,
+        '환불 가정': v.revision.fields.refund,
+      }
+      setFieldError('')
+    }
+  }
   const load = async (signal: AbortSignal) => {
     const id = serverRef('commercialPlan')
     if (id) {
       const v = await api.read(scope, 'commercial_plan', id, undefined, signal)
       signal.throwIfAborted()
-      setView(v)
-      if (v.revision.recordKind === 'commercial_plan') {
-        setPrice(v.revision.fields.price ?? '')
-        setDemand(v.revision.fields.demand ?? '')
-        setLimit(v.revision.fields.unitLimit ?? '')
-        setCost(v.revision.fields.cost.amount)
-        setCostComplete(v.revision.fields.cost.complete)
-        setSupportCost(v.revision.fields.supportCost ?? '')
-        setIncrementalCost(v.revision.fields.incrementalCost ?? '')
-        setQualityRate(v.revision.fields.qualityRate ?? '')
-        setSupportIncluded(v.revision.fields.cost.supportIncluded)
-        setIncludedUnits(v.revision.fields.includedUnits)
-        setBaseFee(v.revision.fields.baseFee)
-        setDiscount(v.revision.fields.discount)
-        setRefund(v.revision.fields.refund)
-        setOverage(v.revision.fields.overagePolicy)
-        validValues.current = {
-          '완료당 가격 가정': v.revision.fields.price ?? '',
-          '예상 수요': v.revision.fields.demand ?? '',
-          '상품 처리 한도': v.revision.fields.unitLimit ?? '',
-          '상품 원가 가정': v.revision.fields.cost.amount,
-          '지원 비용': v.revision.fields.supportCost ?? '',
-          '증분 원가': v.revision.fields.incrementalCost ?? '',
-          '품질 비율': v.revision.fields.qualityRate ?? '',
-          '포함 제공량': v.revision.fields.includedUnits,
-          '기본 요금 가정': v.revision.fields.baseFee,
-          '할인 가정': v.revision.fields.discount,
-          '환불 가정': v.revision.fields.refund,
-        }
-        setFieldError('')
-      }
+      restoreStoredPlan(v)
     }
   }
   useServerInitialLoad(load, command.run)
@@ -164,6 +184,22 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
             마지막 유효 입력을 복원했습니다.
           </p>
         )}
+        <label className={styles.form}>
+          상품 원통화
+          <input
+            disabled={command.busy}
+            value={currency}
+            aria-invalid={fieldError === '상품 원통화'}
+            ref={(element) => {
+              inputs.current['상품 원통화'] = element
+            }}
+            onChange={(event) => {
+              setCurrency(event.target.value.toUpperCase())
+              setPreview(null)
+              setFieldError('')
+            }}
+          />
+        </label>
         {fields.map(([label, value, set]) => (
           <label className={styles.form} key={label}>
             {label}
@@ -261,7 +297,7 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
                 fields: {
                   period: b.measurement.fields.period,
                   unit: 'effective_completion',
-                  currency: 'KRW',
+                  currency,
                   demand: demand.trim() || null,
                   price: price.trim() || null,
                   priceBasis: 'user_assumption',
@@ -275,6 +311,10 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
                   supportCost: supportCost.trim() || null,
                   cost: { amount: cost, complete: costComplete, supportIncluded },
                   incrementalCost: incrementalCost.trim() || null,
+                  ...(view?.revision.recordKind === 'commercial_plan' &&
+                  view.revision.fields.providerInput
+                    ? { providerInput: view.revision.fields.providerInput }
+                    : {}),
                 },
               }
               const input = {
@@ -354,6 +394,24 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
           현재 권한으로 상품 다시 조회
         </ScreenAction>
       </ScreenPanel>
+      <ServerProviderInputPanel
+        scope={scope}
+        period={
+          view?.revision.recordKind === 'commercial_plan'
+            ? view.revision.fields.period
+            : b.measurement.fields.period
+        }
+        currency={currency}
+        commercial={view}
+        parentBusy={command.busy}
+        onCommercial={(saved) => {
+          restoreStoredPlan(saved)
+          setPreview(null)
+        }}
+        onAccessFailure={() => {
+          if (providerCostLinked) clearStoredPlan()
+        }}
+      />
       {view?.revision.recordKind === 'commercial_plan' && (
         <ServerProductRevenuePanel
           key={view.revision.id}

@@ -5,7 +5,7 @@ export const enterpriseDiskLimits = {
   maxFixtures: 8,
   minFreeBytes: 16 * GiB,
   maxFixtureBytes: 512 * 1024 ** 2,
-  maxTotalBytes: 4 * GiB,
+  maxTotalBytes: 8 * GiB,
 }
 
 /** 누적 자료를 삭제하거나 링크를 따라가지 않고 실제 파일 크기를 읽는다. */
