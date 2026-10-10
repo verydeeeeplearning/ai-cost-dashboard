@@ -1,0 +1,107 @@
+{
+  "pid": 42772,
+  "final": {
+    "enterprise_decision_evaluations": 2,
+    "tca_evaluations": 2,
+    "audit_events": 16,
+    "enterprise_workflow_records": 0,
+    "enterprise_workflow_revisions": 0,
+    "enterprise_analysis_job_results": 0,
+    "enterprise_analysis_models": 1,
+    "tca_ledger_revisions": 2,
+    "tca_cost_line_revisions": 4
+  },
+  "model": {
+    "id": "e285cbd0-fd5e-482f-ae8e-d39aa90ec4a1",
+    "sourceManifestHash": "113d1bd200a7321c8169dd23b4e4ba4b5a4d8c666bdbddeea10805b46cd1af6c",
+    "publicConversion": {
+      "quotedCurrency": "USD",
+      "reportCurrency": "KRW",
+      "fixedRate": "1341.486703551669",
+      "appliedTo": "token_prices_only",
+      "applicationCount": 1,
+      "roundingPolicy": "decimal12_half_even",
+      "prices": [
+        {
+          "id": "gemini-api-2026-10-11:gemini-2.5-flash-lite:input_token",
+          "originalRate": "0.10",
+          "unitQuantity": "1000000",
+          "currency": "USD",
+          "convertedPerMillion": "134.148670355167"
+        },
+        {
+          "id": "gemini-api-2026-10-11:gemini-2.5-flash-lite:output_token",
+          "originalRate": "0.40",
+          "unitQuantity": "1000000",
+          "currency": "USD",
+          "convertedPerMillion": "536.594681420668"
+        },
+        {
+          "id": "gemini-api-2026-10-11:gemini-2.5-flash:input_token",
+          "originalRate": "0.30",
+          "unitQuantity": "1000000",
+          "currency": "USD",
+          "convertedPerMillion": "402.446011065501"
+        },
+        {
+          "id": "gemini-api-2026-10-11:gemini-2.5-flash:output_token",
+          "originalRate": "2.50",
+          "unitQuantity": "1000000",
+          "currency": "USD",
+          "convertedPerMillion": "3353.716758879172"
+        }
+      ]
+    },
+    "publicSources": [
+      {
+        "revisionId": "ecb-fx-2026-10-09",
+        "sourceRevisionId": "811293e9-728d-4a23-a7ec-34f4430eee4d",
+        "publisher": "European Central Bank",
+        "sourceLocation": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+        "attribution": "European Central Bank, euro foreign exchange reference rates, 9 October 2026. USD/KRW is derived from the published EUR quotes. The original information is available free of charge from the ECB website.",
+        "licenseEvidenceLocation": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+        "licenseLocation": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+        "licenseName": "ECB free-use copyright policy",
+        "observedAt": "2026-10-09",
+        "retrievedAt": "2026-10-10T19:32:48.000Z",
+        "effectivePeriod": null,
+        "excludedCostComponents": [
+          "transaction_or_settlement_rate",
+          "spread_and_bank_fees",
+          "future_exchange_rate"
+        ],
+        "restrictions": [
+          "Reproduce accurately and cite ECB; identify the derived cross rate explicitly.",
+          "For sold documents disclose free availability before payment and at each access.",
+          "Commercial links must open the ECB page in the full browser window; no embedded frame.",
+          "Information reference only; ECB discourages use for transactions."
+        ]
+      },
+      {
+        "revisionId": "gemini-api-2026-10-11",
+        "sourceRevisionId": "2cb476fe-c48e-4994-b138-f3ccdf65e60d",
+        "publisher": "Google",
+        "sourceLocation": "https://ai.google.dev/gemini-api/docs/pricing",
+        "attribution": "Google, Gemini Developer API pricing, https://ai.google.dev/gemini-api/docs/pricing, CC BY 4.0. Selected paid standard text token rates were normalized into decimal fields; other charges are excluded.",
+        "licenseEvidenceLocation": "https://developers.google.com/terms/site-policies",
+        "licenseLocation": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseName": "CC BY 4.0",
+        "observedAt": "2026-10-10T19:32:48.000Z",
+        "retrievedAt": "2026-10-10T19:32:48.000Z",
+        "effectivePeriod": null,
+        "excludedCostComponents": [
+          "context_cache_read_and_storage",
+          "batch_or_flex_or_priority",
+          "audio_and_image_generation",
+          "search_and_maps_grounding",
+          "taxes_and_contract_discounts",
+          "provider_availability_and_customer_quality"
+        ],
+        "restrictions": [
+          "Attribute Google and link the original pricing page and license; disclose normalization and exclusions.",
+          "No Google trademark, logo, multimedia or third-party content reuse is included."
+        ]
+      }
+    ]
+  }
+}

@@ -256,6 +256,8 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 
 - 2026-10-11 품질 그래프·분석 소비자 연결: 고정 모델 기반 비용 분해·v4 원천 계약·실제 SQL 정합성 reader·TCA 현재 권리 port를 연결했습니다. v4 native SQL 삽입·원장 생성·후속 E1 평가는 남아 있습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)을 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 모델 대안의 native 원장·후속 평가 연결: 고정 모델 후보의 v4 원장·TCA를 저장하고 기존 기준안 TCA를 보존한 새 E1에 연결했습니다. 미분류 고정비는 별도로 보존하고 세 확인 행만 부분 비용으로 저장합니다. 같은 transaction의 전체 rollback, 재전송0write, 계산·projection hash·경제사건 중복 SQL 검사를 확인했습니다. 다른 모델과 공개 자료·전체 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/native-model-20261011/README.md)을 따르며 상태는 in_progress입니다.
+
 ## DWI-17 계획 비용과 확정 청구의 대사
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 원가·백엔드 담당.
@@ -380,6 +382,8 @@ G03의 비용 범위와 비용 범주·누락·시나리오를 연결합니다. 
 - 2026-10-11 공개 가격·고정 운영 모델 연결: 실제 고정 workflow·TCA·원천·명시적 정의 binding에서 기준안의 공동 품질·SLO 비율을 조회합니다. 알려진 누락과 분모 자체의 누락을 구분하며 합성 표본과 전체 성과·제약 충족을 분리합니다. 제품 G04 정책 등록과 자동 연결은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/planning-20261011/README.md)을 따르며 상태는 in_progress입니다.
 
 - 2026-10-11 품질 그래프·분석 소비자 연결: 불변 품질 정책·철회 상태를 저장하고 G05 없이 고정 기준안의 공동 통과율·실제 분모·누락을 조회합니다. 최종 snapshot의 원래 평가 권한과 정책 검사를 유지하며 대안 품질과 전체 모집단 성과는 미확인입니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)을 따르며 상태는 in_progress입니다.
+
+- 2026-10-11 모델 대안의 native 원장·후속 평가 연결: E1도 원래 기준안 TCA와 사실 snapshot으로 품질0.93을 다시 조회합니다. 원래 E0 품질 DTO를 E1에 붙이지 않으며 별도 sourceBasis를 구성합니다. 대안 품질과 모집단 성과는 미확인입니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/native-model-20261011/README.md)을 따르며 상태는 in_progress입니다.
 
 ## DWI-20 민감도와 불연속·복수 교차
 

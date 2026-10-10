@@ -1,0 +1,66 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts (3 tests | 1 failed) 10798ms
+   ❯ 고정 E0 모델 후보의 실제 native v4 원장 쓰기 (3)
+     × candidate부분3행을저장하고baseline/unknown은보존하며재실행0write와E0불변을유지한다 1601ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts > 고정 E0 모델 후보의 실제 native v4 원장 쓰기 > candidate부분3행을저장하고baseline/unknown은보존하며재실행0write와E0불변을유지한다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-costs.ts:115:42
+    113|       } catch (error) {
+    114|         // 변경 route가 4xx를 보관하더라도 이미 시작한 원장·감사는 전체 rollback해야 합니다.
+    115|         if (writing) throw Object.assign(new PlatformError('INTEGRITY_…
+       |                                          ^
+    116|         throw error
+    117|       }
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: PlatformError: INTEGRITY_VIOLATION
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-costs.ts:108:47
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'INTEGRITY_VIOLATION', publicMessage: null, fieldErrors: [], details: null, status: null }
+Caused by: ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "organizationId",
+      "dataMode"
+    ],
+    "path": [
+      "target"
+    ],
+    "message": "Unrecognized keys: \"organizationId\", \"dataMode\""
+  }
+]
+ ❯ parseTcaRevision src/infrastructure/persistence/tca-ledger-schema.ts:326:17
+ ❯ DrizzleCostLedgerRepository.insertBoundaryRevision src/infrastructure/db/repositories/tca-ledger-store.ts:461:19
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-costs.ts:104:32
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { _zod: { def: [ { code: 'unrecognized_keys', keys: [ 'organizationId', 'dataMode' ], path: [ 'target' ], message: 'Unrecognized keys: "organizationId", "dataMode"' } ], constr: 'Function<ZodError>', traits: { constructor: 'Function<Set>', has: 'Function<has>', add: 'Function<add>', delete: 'Function<delete>', clear: 'Function<clear>', entries: 'Function<entries>', forEach: 'Function<forEach>', size: 2, values: 'Function<values>', keys: 'Function<values>', union: 'Function<union>', intersection: 'Function<intersection>', difference: 'Function<difference>', symmetricDifference: 'Function<symmetricDifference>', isSubsetOf: 'Function<isSubsetOf>', isSupersetOf: 'Function<isSupersetOf>', isDisjointFrom: 'Function<isDisjointFrom>' }, message: '[
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "organizationId",
+      "dataMode"
+    ],
+    "path": [
+      "target"
+    ],
+    "message": "Unrecognized keys: \"organizationId\", \"dataMode\""
+  }
+]' }, issues: [ { code: 'unrecognized_keys', keys: [ 'organizationId', 'dataMode' ], path: [ 'target' ], message: 'Unrecognized keys: "organizationId", "dataMode"' } ], format: 'Function<anonymous>', flatten: 'Function<anonymous>', addIssue: 'Function<anonymous>', addIssues: 'Function<anonymous>', isEmpty: false }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  06:13:00
+   Duration  19.06s (tests 57%, transform 33%, import 10%)
+

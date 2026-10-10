@@ -3,7 +3,7 @@ import { sql } from 'drizzle-orm'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { operatingToJson } from '@/application/enterprise/dtos/operating-records'
-import { projectDecisionModelCandidateCosts } from '@/application/enterprise/project-decision-model-candidate-costs'
+import { projectDecisionModelCostsAtArtifact } from '@/infrastructure/enterprise/decision-analysis-engine-registry'
 import type { DecisionAnalysisModel } from '@/domain/enterprise/decision-analysis-model'
 import { sameEnterprisePeriod } from '@/domain/enterprise/alternative'
 import {
@@ -134,7 +134,8 @@ export class DrizzleTcaDecisionModelInputReader {
         alternative.currency !== boundary.reportingCurrency
       )
         return fail()
-      const projected = await projectDecisionModelCandidateCosts(
+      const projected = await projectDecisionModelCostsAtArtifact(
+        source.analysisEngineArtifactHash,
         model,
         {
           recognitionBasis: 'period_cost',

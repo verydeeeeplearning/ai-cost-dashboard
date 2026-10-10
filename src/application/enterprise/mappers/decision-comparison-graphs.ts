@@ -3,6 +3,7 @@ import type { EnterpriseCostValueDto } from '../dtos/context'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { FixedDecisionServiceQualityView } from '../dtos/decision-service-quality'
+import type { DecisionModelCostOrigin } from '../dtos/decision-model-cost-preview'
 
 export function decisionQualityChartPoint(value: string | null) {
   if (value === null) return null
@@ -53,6 +54,7 @@ export function decisionCostChartBars(costs: readonly EnterpriseCostValueDto[]) 
 export function decisionComparisonGraphs(
   record: StoredDecisionWorkflowEvaluation,
   quality?: FixedDecisionServiceQualityView | null,
+  modelCostOrigins: readonly DecisionModelCostOrigin[] = [],
 ) {
   const document = record.document
   const result = document.result
@@ -68,6 +70,10 @@ export function decisionComparisonGraphs(
     pointId: row.alternativeRevisionId,
     evaluationRunId: record.id,
     alternativeRevisionId: row.alternativeRevisionId,
+    modelCostOrigin:
+      modelCostOrigins.find(
+        (origin) => origin.alternativeRevisionId === row.alternativeRevisionId,
+      ) ?? null,
     cost: row.totalCost,
     costs: row.costs,
     coverage: row.totalCostScope,

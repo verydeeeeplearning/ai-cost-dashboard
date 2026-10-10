@@ -108,11 +108,14 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
   }
   private unsupportedLine(value: CostLineRevision, writing: boolean) {
     if (
-      (value.origin === 'engine_projection' && value.sourceProjection === undefined) ||
+      (value.origin === 'engine_projection' &&
+        value.sourceProjection === undefined &&
+        value.sourceDecisionModel === undefined) ||
       (value.origin !== 'manual_assumption' &&
         value.evidence.length === 0 &&
         value.sourceProjection === undefined &&
-        value.sourceDecisionFact === undefined)
+        value.sourceDecisionFact === undefined &&
+        value.sourceDecisionModel === undefined)
     )
       throw new PlatformError(
         writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',

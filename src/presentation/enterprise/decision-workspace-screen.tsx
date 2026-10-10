@@ -200,12 +200,14 @@ export function DecisionWorkspaceScreen({
   onEvaluate,
   busy,
   analysis,
+  modelCosts,
 }: {
   readonly view: DecisionWorkspaceDto
   readonly onDetails: (graphId: 'G03' | 'G04', pointId: string) => void
   readonly onEvaluate: () => void
   readonly busy: boolean
   readonly analysis?: ReactNode
+  readonly modelCosts?: ReactNode
 }) {
   const [display, setDisplay] = useState<'chart' | 'table'>('chart')
   const name = (id: string) =>
@@ -301,6 +303,7 @@ export function DecisionWorkspaceScreen({
                     >
                       <span className={styles.rowTitle}>
                         {name(point.alternativeRevisionId)}
+                        {point.modelCostOrigin && <small>고정 모델의 조건부 직접비</small>}
                         {point.alternativeRevisionId ===
                           view.summary.baselineAlternativeRevisionId && (
                           <small>현행 운영 기준안</small>
@@ -355,6 +358,7 @@ export function DecisionWorkspaceScreen({
                   <tr key={point.pointId}>
                     <th scope="row">{name(point.alternativeRevisionId)}</th>
                     <td>
+                      {point.modelCostOrigin && <div>고정 모델의 조건부 직접비</div>}
                       <CostValueCell cost={point.cost} reasonLabel={costExplanation(point.cost)} />
                       {exactMoney(point.cost) && <div>{exactMoney(point.cost)}</div>}
                       <div>
@@ -374,6 +378,7 @@ export function DecisionWorkspaceScreen({
               </ScreenTable>
             )}
           </figure>
+          {modelCosts}
         </ScreenPanel>
         <ScreenPanel title="선택 전에 확인할 품질·제약 조건">
           {view.table.some((point) => point.quality.value !== null) ? (
@@ -459,6 +464,22 @@ export function DecisionWorkspaceDetail({
     >
       {detail ? (
         <div className={styles.detail}>
+          {detail.point.modelCostOrigin && (
+            <ScreenNotice title="공개 가격과 업무 가정에 따른 조건부 비용입니다.">
+              실제 청구·지급·실현 절감으로 해석하지 않습니다.
+              {detail.point.modelCostOrigin.unclassifiedFixedCost && (
+                <>
+                  {' '}
+                  분류 미확인 고정비{' '}
+                  {formatScreenAmount(
+                    detail.point.modelCostOrigin.unclassifiedFixedCost.amount,
+                  )}{' '}
+                  {detail.point.modelCostOrigin.unclassifiedFixedCost.currency}는 이 부분 금액에
+                  포함하지 않았습니다.
+                </>
+              )}
+            </ScreenNotice>
+          )}
           <p>
             {detail.syntheticDependency
               ? '합성 시연의 고정 평가입니다.'
@@ -472,9 +493,13 @@ export function DecisionWorkspaceDetail({
           <p>전체 비용 범위와 품질 표본을 확인하기 전에는 이 금액만으로 선택하지 않습니다.</p>
           <h3>확인 범위</h3>
           <p>
-            {detail.point.coverage === 'full_tca'
-              ? '전체 비용 경계'
-              : '일부 비용 또는 미확인 비용 경계'}
+            {detail.point.modelCostOrigin
+              ? '조건부 직접비 · 전체 비용 미확인'
+              : detail.point.coverage === 'full_tca'
+                ? detail.point.cost.status === 'calculated'
+                  ? '전체 비용 경계'
+                  : '전체 비용을 검토 대상으로 삼았으며 현재 확인된 비용은 일부입니다.'
+                : '일부 비용 또는 미확인 비용 경계'}
           </p>
           <ComparisonLimit point={detail.point} />
           {detail.graphId === 'G04' && (

@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts (3 tests | 3 failed) 7832ms
+   ❯ 고정 E0 모델 후보의 실제 native v4 원장 쓰기 (3)
+     × preview는쓰기0이며검토hash불일치·수동금액·고객mode를거부한다 5ms
+     × candidate부분3행을저장하고baseline/unknown은보존하며재실행0write와E0불변을유지한다 403ms
+     × 현재process권리거부는저장replay에도적용한다 414ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts > 고정 E0 모델 후보의 실제 native v4 원장 쓰기 > preview는쓰기0이며검토hash불일치·수동금액·고객mode를거부한다
+ FAIL  |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts > 고정 E0 모델 후보의 실제 native v4 원장 쓰기 > candidate부분3행을저장하고baseline/unknown은보존하며재실행0write와E0불변을유지한다
+ FAIL  |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts > 고정 E0 모델 후보의 실제 native v4 원장 쓰기 > 현재process권리거부는저장replay에도적용한다
+error: relation "cost_ledgers" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  06:11:42
+   Duration  15.79s (tests 50%, transform 38%, import 12%)
+

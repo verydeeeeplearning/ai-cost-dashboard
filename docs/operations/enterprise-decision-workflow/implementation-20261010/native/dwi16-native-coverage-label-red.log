@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-screen.test.tsx (8 tests | 1 failed) 426ms
+   ❯ 안건 검토의 고정 그래프 화면 (8)
+     × 모델 부분 비용을 전체 비용 경계가 확인된 것으로 표시하지 않습니다 81ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-screen.test.tsx > 안건 검토의 고정 그래프 화면 > 모델 부분 비용을 전체 비용 경계가 확인된 것으로 표시하지 않습니다
+AssertionError: expected <p></p> to be null
+
+- Expected:
+null
+
++ Received:
+<p>
+  전체 비용 경계
+</p>
+
+ ❯ test/unit/presentation/enterprise/decision-workspace-screen.test.tsx:16:44
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:30:24
+   Duration  3.24s (environment 47%, transform 20%, tests 14%, setup 13%, import 6%)
+

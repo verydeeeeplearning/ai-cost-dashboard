@@ -1,0 +1,40 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-model-cost-projection.test.ts (2 tests | 1 failed) 61ms
+   × 고정비를 자동 분류하지 않고 외부 근거나 현금 기준을 거부한다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-model-cost-projection.test.ts > 고정비를 자동 분류하지 않고 외부 근거나 현금 기준을 거부한다
+AssertionError: expected { …(9) } to match object { status: 'incomplete', …(2) }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "eligibleForMaterialization": true,
++   "eligibleForMaterialization": false,
+    "missingFields": [
+      "fixedCostClassification",
+    ],
+    "status": "incomplete",
+  }
+
+ ❯ test/unit/application/enterprise/decision-model-cost-projection.test.ts:129:29
+    127|       sensitivityHasher,
+    128|     )
+    129|   expect(p.alternatives[0]).toMatchObject({
+       |                             ^
+    130|     status: 'incomplete',
+    131|     eligibleForMaterialization: true,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  06:09:05
+   Duration  889ms (transform 59%, import 31%, tests 9%, worker 1%)
+

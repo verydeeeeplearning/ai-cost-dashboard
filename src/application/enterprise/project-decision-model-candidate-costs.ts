@@ -259,7 +259,8 @@ export async function projectDecisionModelCandidateCosts(
       oracleTotal: oracle,
       unclassifiedFixedCost,
       missingFields: missing,
-      eligibleForMaterialization: missing.length === 0,
+      // 미분류 고정비는 미확인으로 남기고 확인된 행만 부분 원장에 저장합니다.
+      eligibleForMaterialization: rows.length > 0,
     })
   }
   const body = {

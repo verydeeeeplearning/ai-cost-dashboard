@@ -1,0 +1,104 @@
+{
+  "status": "owned_v4_sql_guard_verified",
+  "wholeDwi16Complete": false,
+  "formatVersion": 1,
+  "analysisEngineArtifactHash": "2bfe763cd658eba67f9ddcd9f7219275b230ec6fd57b9dbc1442b35415f3c2cd",
+  "migration": "0068_decision_model_cost_sources",
+  "schemaChange": "ck_tca_line_version allows 1,2,3,4; no tables or columns added",
+  "economicEventPolicy": "sha256(sourceManifestHash:decision-model:event:alternativeRevisionId:rowKind) UUIDv5-pattern",
+  "source": [
+    {
+      "path": "drizzle/0068_decision_model_cost_sources.sql",
+      "sha256": "7171dcf073fef4f93baf764ab919691d9ddd84fa00f076ec5470b2ce8db8e78a"
+    },
+    {
+      "path": "src/infrastructure/db/schema/tca-ledger.ts",
+      "sha256": "17512426de213c5edfb17e8ddf90de117fe8582911ef3847c9bf1cb5c66fd4af"
+    },
+    {
+      "path": "test/support/decision-model-cost-sql.ts",
+      "sha256": "512cdbff1f88e74fa7385c5c00e001f74835e3286b652b488cfe872587232527"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-model-cost-sql.test.ts",
+      "sha256": "dd673da07ad8c7ae02aa6cddacc05ec7b7b54de02842e5b1a65ecc00279d75cc"
+    }
+  ],
+  "checks": [
+    {
+      "status": "failed",
+      "evidence": "v4 insertion rejected and decimal12 SQL function absent",
+      "run": "dwi16-v4sql-red"
+    },
+    {
+      "status": "passed",
+      "tests": 5,
+      "files": 1,
+      "run": "dwi16-v4sql-green04"
+    },
+    {
+      "status": "passed",
+      "evidence": "latest stable source, deterministic economic event guard",
+      "tests": 5,
+      "files": 1,
+      "run": "dwi16-v4sql-event-final"
+    },
+    {
+      "status": "passed",
+      "evidence": "v1/v2/v3 and unit charge; prior to v4-only event check",
+      "tests": 27,
+      "files": 4,
+      "run": "dwi16-v4sql-final-regression"
+    },
+    {
+      "status": "passed",
+      "tests": 11,
+      "files": 1,
+      "run": "dwi16-v4sql-legacy-regression"
+    },
+    {
+      "status": "passed",
+      "run": "dwi16-v4sql-final-lint"
+    },
+    {
+      "status": "passed",
+      "run": "dwi16-v4sql-final-format"
+    },
+    {
+      "run": "dwi16-v4sql-duplicate-red",
+      "status": "failed",
+      "evidence": "dedicated direct SQL fixture method absent"
+    },
+    {
+      "run": "dwi16-v4sql-duplicate-green01",
+      "status": "passed",
+      "files": 1,
+      "tests": 6,
+      "evidence": "both classified/unclassified native rows valid, same ledger second membership rejected with code23505 constraint ux_tca_member_event, atomic rollback count unchanged"
+    },
+    {
+      "run": "dwi16-v4sql-duplicate-lint",
+      "status": "passed"
+    },
+    {
+      "run": "dwi16-v4sql-duplicate-format",
+      "status": "passed"
+    }
+  ],
+  "remaining": [
+    "root: native producer/TCA/follow-up workflow/API/UI and common quality gates",
+    "actual PostgreSQL multi-client checks",
+    "customer connections and operations held"
+  ],
+  "limitations": [
+    "SQL supports current server capacity=not_applicable; resource capacity models fail closed",
+    "current actor/source access is checked by shared UoW application adapter",
+    "classification/projection changes preserve economic identity; same-ledger duplicate event guard is existing shared guard"
+  ],
+  "rootFormatting": {
+    "path": "drizzle/0068_decision_model_cost_sources.sql",
+    "beforeSha256": "42ae8a057783e42d97c8d46edb457f64fe21d8b2d0726f8f7787a794bcd27c11",
+    "afterSha256": "7171dcf073fef4f93baf764ab919691d9ddd84fa00f076ec5470b2ce8db8e78a",
+    "change": "Removed one trailing blank line before commit; SQL statements unchanged."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "actual HTTP factories + isolated PGlite + React harness, not Next/Clerk",
+  "origin": "http://localhost:3197",
+  "sourceEvaluationId": "9bd9d63d-742c-8e4e-8f00-d8f90917ff2f",
+  "successorEvaluationId": "ed34d0bf-c541-803f-899f-642ab35b2fee",
+  "flow": [
+    "review without numeric inputs",
+    "save once",
+    "new E1 view",
+    "conditional cost detail",
+    "table",
+    "return to original E0",
+    "reopen stored E1"
+  ],
+  "baselinePartialKRW": "12320000",
+  "candidatePartialKRW": "302161768.099660896174",
+  "unclassifiedFixedKRW": "1400000",
+  "baselineQuality": "0.93",
+  "qualityEvaluated": "99000",
+  "qualityJointPassed": "92070",
+  "qualityMissing": "1000",
+  "candidateQuality": "unknown",
+  "gpuCost": "unknown",
+  "sameAmountsInGraphTableDetail": true,
+  "partialScopeLabelConfirmed": true,
+  "originalE0CandidateStillUnknown": true,
+  "originalE0G05Enabled": true,
+  "E1G05NotSubstituted": true,
+  "reopenedE1Restored": true,
+  "desktop": {
+    "innerWidth": 1280,
+    "clientWidth": 1265,
+    "scrollWidth": 1265
+  },
+  "consoleErrors": [],
+  "mobileVerified": false,
+  "screenshots": "inline images only; no local screenshot file saved",
+  "browserApiVersionNote": "After this browser run, equivalent existing hash-schema fields were reused; the final real HTTP regression passed again.",
+  "locatorTimeouts": "Same pending request was observed to finish after short tool selector deadlines; no duplicate save was sent.",
+  "rowDeltas": {
+    "enterprise_decision_evaluations": 1,
+    "tca_evaluations": 1,
+    "audit_events": 3,
+    "enterprise_workflow_records": 0,
+    "enterprise_workflow_revisions": 0,
+    "enterprise_analysis_job_results": 0,
+    "enterprise_analysis_models": 0,
+    "tca_ledger_revisions": 1,
+    "tca_cost_line_revisions": 3
+  },
+  "generatedHarnessAssets": "preserved locally, compiled bundles not committed",
+  "proof": {
+    "start": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-browser-model-costs-final/server-proof.json",
+    "startSha256": "c8aafdfca9bc667eb8fb00c9ab0860bd156d907c97481076e9fbffad6f3bb6ba",
+    "final": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-browser-model-costs-final/server-final.json",
+    "finalSha256": "b443f737bdbbe150ff36ac9de0132502aedc16a1afef1f7f24fbf137e4d4b8b7"
+  },
+  "cleanup": {
+    "ownedPidsStopped": [
+      42772,
+      67564
+    ],
+    "ownedTabsClosed": [
+      "13",
+      "14"
+    ],
+    "user3192And3193Preserved": true
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "task": "DWI-16-model-write",
+  "status": "in_progress",
+  "baseline": "8fa168d3",
+  "scope": "application native writer, isolated SQL fixture",
+  "analysisArtifactHash": "2bfe763cd658eba67f9ddcd9f7219275b230ec6fd57b9dbc1442b35415f3c2cd",
+  "sourceFiles": [
+    {
+      "path": "src/application/enterprise/dtos/materialized-decision-model-costs.ts",
+      "sha256": "ec33fdde13e5e73eda90639793e8cb604b75338211fb9248f387c239d07a9610"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/materialize-decision-model-costs.ts",
+      "sha256": "9749f55766b3d3ae4611daf9be1dfbe2a8af85d380cdd34848e4237be95f7bf7"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-model-cost-materialization-input-schema.ts",
+      "sha256": "475534c29430878dece9f6db00e2846001045a23cb702ef7187e00f4bbf62cf8"
+    },
+    {
+      "path": "test/support/decision-model-materialization.ts",
+      "sha256": "cc790e46a0bd448843f4e468dfcc6b51ee5ffdc0c2c42752f1d8b8bcf748d220"
+    },
+    {
+      "path": "test/integration/application/enterprise/materialize-decision-model-costs.test.ts",
+      "sha256": "304bc6ddfe617456e66cd3e5f6de7a27e57342923499cad2e2a6f24804bffe4e"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-16-model-write.md",
+      "sha256": "c276f55adfafaccef6a20147bd8f3dc36cb3c5f8dff3e5175fafa302c5cf3512"
+    }
+  ],
+  "preservation": [
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.d.mts",
+      "sha256": "6f682dd5b0e17c2a8e2a8ec2c361d06b53059975900f26c92562ac7a08bafde2",
+      "baselineGitSha256": "6f682dd5b0e17c2a8e2a8ec2c361d06b53059975900f26c92562ac7a08bafde2",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.json",
+      "sha256": "b9c34da9ccc67bf6913dd52bf12c2559b1effc5be91914e8fd4a279ecd4255b3",
+      "baselineGitSha256": "b9c34da9ccc67bf6913dd52bf12c2559b1effc5be91914e8fd4a279ecd4255b3",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.mjs",
+      "sha256": "3d3137333399d532d4644d07ffadb3f830153264e70edd4eba2051a6e3d362a2",
+      "baselineGitSha256": "3d3137333399d532d4644d07ffadb3f830153264e70edd4eba2051a6e3d362a2",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-f411.d.mts",
+      "sha256": "4a442c994948d12924e65778b1d6d538e8ece74111ca6cf08e16c96a7ea99942",
+      "baselineGitSha256": "6f682dd5b0e17c2a8e2a8ec2c361d06b53059975900f26c92562ac7a08bafde2",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-f411.json",
+      "sha256": "7c4278a768582243712ff87707ebb72e497c04e8bf522caf3407a5c31ebb5176",
+      "baselineGitSha256": "7c4278a768582243712ff87707ebb72e497c04e8bf522caf3407a5c31ebb5176",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-f411.mjs",
+      "sha256": "4aa9df4894defa2831c450ceb447928c0d920cab5e7413ac5b33be1dfdfc299a",
+      "baselineGitSha256": "4aa9df4894defa2831c450ceb447928c0d920cab5e7413ac5b33be1dfdfc299a",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/application/tca/engine-artifact.ts",
+      "sha256": "f0de0d374a275a33b84cf206eb258ccda5a9a2e22e20b5256bc34d3531fe27cf",
+      "baselineGitSha256": "f0de0d374a275a33b84cf206eb258ccda5a9a2e22e20b5256bc34d3531fe27cf",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/application/tca/engine-artifact.json",
+      "sha256": "b0fef6ed3fdca0d02c04ee0b4bdd3b475758e5d98685da644f4043171550908a",
+      "baselineGitSha256": "b0fef6ed3fdca0d02c04ee0b4bdd3b475758e5d98685da644f4043171550908a",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.ts",
+      "sha256": "e86c699029bd2f1a60bb2cc477551c3104e9cbf5a01e12ad4f44d58051dc5914",
+      "baselineGitSha256": "e86c699029bd2f1a60bb2cc477551c3104e9cbf5a01e12ad4f44d58051dc5914",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.json",
+      "sha256": "48ccf06b69b7ecce588f0ff19257e2e524aef53dcd2d6fe1f837b5920903f054",
+      "baselineGitSha256": "48ccf06b69b7ecce588f0ff19257e2e524aef53dcd2d6fe1f837b5920903f054",
+      "gitContentUnchanged": true
+    }
+  ],
+  "verification": {
+    "testRun": "dwi16-model-write-green-07",
+    "filesPassed": 1,
+    "testsPassed": 6,
+    "lintRun": "dwi16-model-write-lint-02",
+    "formatRun": "dwi16-model-write-format-02"
+  },
+  "evidence": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-format-01-result.json",
+      "sha256": "87f13581c4227e308f130db54212a9619d67dbedf56d9e7f5dc59a876e893f6f"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-format-01-start.json",
+      "sha256": "66b63436a85fe1e412dd3632bd27ad3e76f83145d0693b8b8ede78de9008c848"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-format-01.log",
+      "sha256": "603e3eb2aa3e47b1d0640274c9a20068bf6b763ccda7a6538d83b01d41bb4e5c"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-format-02-result.json",
+      "sha256": "21eac5a8714d1a982f53517d3cbc117e8ca0c9d3baebd679d954e2a590cd3af0"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-format-02-start.json",
+      "sha256": "e8f62f8502f7c2a72e4df51db00142d7fb504effdc6edbac843a653fbae622ae"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-format-02.log",
+      "sha256": "1396cbb142e7704f54ea588fa28e033eb5c8a2f9f47b6df20b29d2ff1fead86c"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-01-result.json",
+      "sha256": "136737dc6120561d6a6db7cd278e9a1fd69ec1206c8abe1d6dc6252e965339cf"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-01-start.json",
+      "sha256": "9beb3e9a959c0b95c4b7c37043d402285dcf7c785dd5e0059566e05e2627cb27"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-01.log",
+      "sha256": "be350f19f07b490c6efd1a901d4b744aefb653addcd1937a0d5ca1534eb7644a"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-02-result.json",
+      "sha256": "938377083a3cdcd276c80534f439966b8cffd8cc4b0a024257b7a95f7ab893ef"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-02-start.json",
+      "sha256": "089c2bfca435ac8d2f52500d11e760fb05f06e2ae3e0d28bdacfdbeb85449446"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-02.log",
+      "sha256": "6622da3d13efb92ea1449f0f58f7f7d539e7162ac00815699c75e8aaf6ceadf6"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-03-result.json",
+      "sha256": "a70e4082734824ed68f71384023803407aed33b4ed934c1dcc04278c78adae3b"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-03-start.json",
+      "sha256": "a9d73e52f942df572cc7da387dd7b6559c2b21de7f8b30d541ae03cbde269c09"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-03.log",
+      "sha256": "9d3ea406ae63725f362cdf38e90738a36aff060a6dcc90186c26342e929449e6"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-04-result.json",
+      "sha256": "41567d384aee2abcdcbdb9a3e0c9d10da978e8a68a61b48bb2b76f1b4fa28e6f"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-04-start.json",
+      "sha256": "51ae6332cc2346ee33c60c89f3aaf614b4a8f078308a17b1a54477c9fa329ec6"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-04.log",
+      "sha256": "53f51d5e27cf42989a9fee2d5d5e7ed0ed4b9e9891bfa2f9656558d85cd93a2b"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-05-result.json",
+      "sha256": "88ee178b4fc24040ed7f064183bdfbf534aa6fbb6d36b9fb2b431ad83698741e"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-05-start.json",
+      "sha256": "23873a4693f44d6a2c02594bf8d7bcf210cfed9ffaaed54f91e6a6ea5400f992"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-05.log",
+      "sha256": "b22391fc111dab7077ff9e0ebd8fe32f47e7a6eb5e3d9715d283ae573451e478"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-06-result.json",
+      "sha256": "518adfa8f7f612c4aea26391bbbdf6feb6d1898e16e16b7ce92116fb668700c1"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-06-start.json",
+      "sha256": "8cdd3179ed11752a0f1cbda1a9404477416e7cc29f33a9d4299b44effcde5055"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-06.log",
+      "sha256": "6f57c427390c3fe949b144461b0b74a5749f6649de401e3931e57bb0ac986952"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-07-result.json",
+      "sha256": "aaa0896484738c22618c4ff846c321f6d2373f160fe65aac1747aa91fa181a59"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-07-start.json",
+      "sha256": "0431d1e1694a11a1e8b8be297948aaf90cd2c18b305123081b85e265f5a88839"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-green-07.log",
+      "sha256": "d99416b5fd0c612fde3732e4ae968117618a193a70fb612355757e2e72db428a"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-lint-01-result.json",
+      "sha256": "062e519c687770f98bf4813fa8b8761f1206b326ce00b9d3741eef10fd4c7a5c"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-lint-01-start.json",
+      "sha256": "2a24f97b05f5ed22497d7bb67127a22d49f0c816ac36c283578a4be04ce1a4c6"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-lint-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-lint-02-result.json",
+      "sha256": "1abb3f3ef6af99847022ed914640a2bad8059f19dbe4597bbf30b0628d022fdc"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-lint-02-start.json",
+      "sha256": "8f411b7623e3fc5facfd134bcd4355b55ea42f5a591b864c913fb978b96fda32"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-lint-02.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-red-01-result.json",
+      "sha256": "c406469e17c37630dd1502a096acca247ff370566c03f54b47faac33cc107fca"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-red-01-start.json",
+      "sha256": "96f0f659f7817bf19889c63bab1a0abea1bd9799a284461616089f8f0f1cc2c9"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-model-write-red-01.log",
+      "sha256": "3549bab726e82d4d5b9f23eb9d14da3eeff33f6854a91c5675a72cd419882e59"
+    }
+  ],
+  "remaining": [
+    "root whole quality checks",
+    "E1 workflow/HTTP/UI integration owned by other agents",
+    "customer integration and operations remain on hold"
+  ]
+}

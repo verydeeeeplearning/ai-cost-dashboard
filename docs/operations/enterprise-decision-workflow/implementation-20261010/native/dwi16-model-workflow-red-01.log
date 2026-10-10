@@ -1,0 +1,29 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/decision-model-workflow.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-model-workflow.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-model-workflow.test.ts [ test/integration/application/enterprise/decision-model-workflow.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/materialize-decision-model-workflow' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/application/enterprise/decision-model-workflow.test.ts
+ ❯ test/integration/application/enterprise/decision-model-workflow.test.ts:2:1
+      1| import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+      2| import { MaterializeDecisionModelWorkflow } from '@/application/enterp…
+       | ^
+      3| import { MaterializeDecisionModelCosts } from '@/application/enterpris…
+      4| import { EnterpriseDecisions } from '@/application/enterprise/use-case…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  06:08:39
+   Duration  224ms (worker 97%, environment 3%)
+
+ ELIFECYCLE  Test failed. See above for more details.

@@ -24,11 +24,27 @@ import {
   ArchivedDecisionDemandScenarioEvaluator as F411DemandEvaluator,
   evaluateArchivedDecisionSensitivity as evaluateF411Sensitivity,
 } from './archives/decision-analysis-f411.mjs'
+import {
+  createArchivedDecisionCostGraphs as create72a3CostGraphs,
+  ArchivedDecisionDemandScenarioEvaluator as Demand72a3Evaluator,
+  evaluateArchivedDecisionSensitivity as evaluate72a3Sensitivity,
+  projectArchivedDecisionModelCandidateCosts,
+} from './archives/decision-analysis-72a3.mjs'
+import { projectDecisionModelCandidateCosts } from '@/application/enterprise/project-decision-model-candidate-costs'
+import { Money } from '@/domain/value-objects/money'
+import { Decimal } from '@/domain/value-objects/decimal'
+import type { CostValue } from '@/domain/value-objects/cost-value'
 
 const archivedHash = 'b03f0e7f62405e224888fb751ea330f655775572bc863b31ed85d16296ea085c'
 const f411Hash = 'f411bb7041a360d53e017bc5c2f7becc0036b573dd048d585bc7204e6fd499f4'
+const native72a3Hash = '72a3c78ba9f20c4ee9937c2e42553d0c4715097c24c2a3faec38e3e55d2d8ada'
 function supported(hash: string) {
-  if (hash !== archivedHash && hash !== f411Hash && hash !== DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH)
+  if (
+    hash !== archivedHash &&
+    hash !== f411Hash &&
+    hash !== native72a3Hash &&
+    hash !== DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH
+  )
     throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
 }
 /** 원본 결과의 재현만 수행합니다. 현재 접근 검사와 저장 결과 읽기는 호출자의 책임입니다. */
@@ -57,7 +73,9 @@ export async function reproduceDecisionCostGraphs(document: DecisionCostGraphsDt
       ? createArchivedDecisionCostGraphs
       : document.engineArtifactHash === f411Hash
         ? createF411CostGraphs
-        : createDecisionCostGraphs
+        : document.engineArtifactHash === native72a3Hash
+          ? create72a3CostGraphs
+          : createDecisionCostGraphs
   )(input, hasher)
   if (canonicalJson(document) !== canonicalJson(reproduced))
     throw new PlatformError('INTEGRITY_VIOLATION')
@@ -87,13 +105,48 @@ export async function reproduceDecisionSensitivity(
             options,
             hasher,
           )
-        : await evaluateDecisionSensitivity(
-            document.inputManifest.policy,
-            new DecisionDemandScenarioEvaluator(model, hasher),
-            options,
-            hasher,
-          )
+        : document.engineArtifactHash === native72a3Hash
+          ? await evaluate72a3Sensitivity(
+              document.inputManifest.policy,
+              new Demand72a3Evaluator(model, hasher),
+              options,
+              hasher,
+            )
+          : await evaluateDecisionSensitivity(
+              document.inputManifest.policy,
+              new DecisionDemandScenarioEvaluator(model, hasher),
+              options,
+              hasher,
+            )
   if (canonicalJson(document) !== canonicalJson(reproduced))
     throw new PlatformError('INTEGRITY_VIOLATION')
   return reproduced
+}
+
+export async function projectDecisionModelCostsAtArtifact(
+  artifactHash: string,
+  ...args: Parameters<typeof projectDecisionModelCandidateCosts>
+): Promise<Awaited<ReturnType<typeof projectDecisionModelCandidateCosts>>> {
+  if (artifactHash === DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH)
+    return projectDecisionModelCandidateCosts(...args)
+  if (artifactHash !== native72a3Hash) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+  const raw = await projectArchivedDecisionModelCandidateCosts(...args)
+  const money = (value: Money) => Money.of(Decimal.parse(value.amount.toString()), value.currency)
+  const cost = (value: CostValue): CostValue =>
+    value.status === 'calculated'
+      ? { ...value, value: money(value.value) }
+      : value.status === 'unknown' && value.knownPartial !== undefined
+        ? { ...value, knownPartial: money(value.knownPartial) }
+        : value
+  return {
+    ...raw,
+    alternatives: raw.alternatives.map((value) => ({
+      ...value,
+      total: cost(value.total),
+      oracleTotal: cost(value.oracleTotal),
+      unclassifiedFixedCost:
+        value.unclassifiedFixedCost === null ? null : money(value.unclassifiedFixedCost),
+      rows: value.rows.map((row) => ({ ...row, originalAmount: cost(row.originalAmount) })),
+    })),
+  }
 }

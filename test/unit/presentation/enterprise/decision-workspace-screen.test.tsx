@@ -7,6 +7,39 @@ import {
 import { decisionWorkspaceScreenFixture } from '../../../support/decision-workspace-screen'
 
 describe('안건 검토의 고정 그래프 화면', () => {
+  it('모델 부분 비용을 전체 비용 경계가 확인된 것으로 표시하지 않습니다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const point = {
+      ...view.table[0]!,
+      coverage: 'full_tca' as const,
+      modelCostOrigin: {
+        alternativeRevisionId: view.table[0]!.alternativeRevisionId,
+        sourceEvaluationRunId: view.context.evaluationRunId,
+        modelSourceManifestHash: 'a'.repeat(64),
+        purpose: 'conditional_operating_estimate' as const,
+        unclassifiedFixedCost: { amount: '1400000', currency: 'KRW' },
+        missingFields: ['fixedCostClassification'],
+      },
+    }
+    render(
+      <DecisionWorkspaceDetail
+        detail={{
+          format: 'ai-cost-dashboard/decision-graph-detail',
+          version: 1,
+          context: view.context,
+          basis: view.basis,
+          comparisonScope: view.comparisonScope,
+          syntheticDependency: true,
+          graphId: 'G03',
+          point,
+        }}
+        name="대안"
+        onClose={vi.fn()}
+      />,
+    )
+    expect(screen.queryByText('전체 비용 경계')).toBeNull()
+    expect(screen.getByText('조건부 직접비 · 전체 비용 미확인')).toBeTruthy()
+  })
   it('공동 통과율과 실제 분모·누락을 같은 그래프·표·상세에 표시합니다', async () => {
     const view = await decisionWorkspaceScreenFixture()
     const original = view.table[0]!

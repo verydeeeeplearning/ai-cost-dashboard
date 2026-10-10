@@ -91,6 +91,8 @@ route/query는 안건·고정 평가·필터를 유지합니다. 표시 토글�
 
 - 2026-10-11 품질 그래프·분석 소비자 연결: G04의 기준안 통과율·분모·누락을 그래프·표·상세에 연결했습니다. 근거가 바뀌면 stale 화면 전체를 지우고 재조회를 안내합니다. 실제 HTTP/PGlite 데스크톱은 확인했으며 실제 Next·Clerk·모바일·전체 UX는 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)을 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 모델 대안의 native 원장·후속 평가 연결: 금액 재입력 없이 검토→새 비교 저장→E1 그래프/표/상세→원래 E0 링크를 연결했습니다. 조건부 직접비·미분류금액·전체 비용 미확인과 수집 기준일 제한을 표시합니다. 실제 HTTP/PGlite 데스크톱을 확인했고 실제 Next/Clerk·모바일·전체 화면 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/native-model-20261011/README.md)을 따르며 상태는 in_progress입니다.
+
 ## DWI-24 변화 신호 묶음과 재발 정책
 
 - [ ] 완료 — 상태: `planned`. 단계: M4 안건 검토·홈. 책임: 도메인·운영 담당.

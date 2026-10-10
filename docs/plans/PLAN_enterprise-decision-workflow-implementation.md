@@ -169,3 +169,5 @@ DWI-08의 원천 사슬 조회는 DWI-07 다음에 구현하며, 영향 안건·
 - 2026-10-11 고정 분석 저장·화면: G01/G02 고정 원천 조회→작업 저장→계산→결과 복원과 화면을 연결했습니다. 27개 파일·172개 시험, 전체 타입·변경 lint/format·계층·DB·엔진 아티팩트·정적 경로 검사가 통과했습니다. G05 실제 모델, 정량 품질·공개 추정·다른 대안 자동 계산, 자율 작업 소비자·실제 PostgreSQL 경쟁, 실제 Next·Clerk·전체 품질·운영 검증은 남았습니다. [통합 증거](../operations/enterprise-decision-workflow/implementation-20261010/jobs-20261011/result.json).
 
 - 2026-10-11 품질 그래프·분석 소비자 연결: 품질 정책·G04·제한된 작업 소비자와 고정 모델 비용의 정합성/현재 권리 경계를 연결했습니다. v4 native 원장 저장·후속 평가와 나머지 전체 계획은 진행 중입니다. [통합 기록](../operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)을 따르며 48개 상태와 기존 55/180 범위를 유지합니다.
+
+- 2026-10-11 모델 대안의 native 원장·후속 평가 연결: 미분류 고정비를 보존한 부분 원장·TCA·새 E1 저장과 D02의 검토/저장/재조회가 연결됐습니다. E0를 덮어쓰지 않으며 전체 비용·대안 품질·실현 절감으로 승격하지 않습니다. [통합 기록](../operations/enterprise-decision-workflow/implementation-20261010/native-model-20261011/README.md)을 따르며 48개 상태와 기존 55/180 범위를 유지합니다.

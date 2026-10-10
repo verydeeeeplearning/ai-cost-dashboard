@@ -1,0 +1,47 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/decision-model-workflow.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-model-workflow.test.ts (6 tests | 2 failed) 56506ms
+   ❯ 고정 모델 대안 원장에서 후속 의사결정 평가로 연결 (6)
+     × E1 자체 근거에서 기준안 품질을 읽으며 E0 모델을 E1 모델로 바꾸지 않습니다 5185ms
+     × 후속 평가 직전 실패하면 먼저 만든 TCA와 감사도 롤백합니다 30018ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-model-workflow.test.ts > 고정 모델 대안 원장에서 후속 의사결정 평가로 연결 > E1 자체 근거에서 기준안 품질을 읽으며 E0 모델을 E1 모델로 바꾸지 않습니다
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/application/enterprise/decision-model-workflow.test.ts:76:3
+     74|       'input_tokens',
+     75|       'output_tokens',
+     76|       'personnel',
+       |   ^
+     77|     ])
+     78|     expect(candidate.completeness.missingFields.length).toBeGreaterTha…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-model-workflow.test.ts > 고정 모델 대안 원장에서 후속 의사결정 평가로 연결 > 후속 평가 직전 실패하면 먼저 만든 TCA와 감사도 롤백합니다
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/application/enterprise/decision-model-workflow.test.ts:111:3
+    109|     expect(await counts()).toEqual(before)
+    110|     await expect(
+    111|       workflow.execute(f.context, { ...input, expectedProjectionHash: …
+       |   ^
+    112|     ).rejects.toMatchObject({ code: 'FINGERPRINT_CHANGED' })
+    113|     await expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  06:19:28
+   Duration  63.41s (tests 89%, transform 8%, import 3%)
+
+ ELIFECYCLE  Test failed. See above for more details.

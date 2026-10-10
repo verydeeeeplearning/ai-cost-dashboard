@@ -1,5 +1,6 @@
 import type { DecisionComparisonGraphsDto } from '../mappers/decision-comparison-graphs'
 import type { DecisionCaseViewDto } from './decisions'
+import type { DecisionModelCostOrigin } from './decision-model-cost-preview'
 
 export type DecisionWorkspaceGraph =
   | {
@@ -42,6 +43,7 @@ export interface DecisionWorkspaceDto {
   }
   readonly charts: readonly DecisionWorkspaceGraph[]
   readonly table: DecisionComparisonGraphsDto['table']
+  readonly modelCostOrigins?: readonly DecisionModelCostOrigin[]
   readonly evidenceNeeds: readonly {
     readonly alternativeRevisionId: string
     readonly missingCostFields: readonly string[]

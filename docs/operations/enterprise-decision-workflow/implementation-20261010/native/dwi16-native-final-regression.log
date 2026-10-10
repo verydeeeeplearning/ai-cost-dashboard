@@ -1,0 +1,59 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-service-quality-bindings.test.ts (5 tests | 5 skipped) 10599ms
+ ❯ |node| test/integration/application/enterprise/decision-model-workflow.test.ts (7 tests | 7 skipped) 13022ms
+ ❯ |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts (4 tests | 1 failed) 22623ms
+   ❯ 자동 원천의 고정 기준안 품질 조회 (3)
+     × 실제 SQL 고정 평가를 읽고 정의가 없는 기존 안건의 품질은 미확인으로 보존합니다 10269ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-model-workflow.test.ts > 고정 모델 대안 원장에서 후속 의사결정 평가로 연결
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ test/integration/application/enterprise/decision-model-workflow.test.ts:17:3
+     15|   let saved: Awaited<ReturnType<MaterializeDecisionModelWorkflow['exec…
+     16|   const counts = () => fixture.counts()
+     17|   beforeAll(async () => {
+       |   ^
+     18|     fixture = await createDecisionModelWorkflowFixture()
+     19|     f = fixture.f
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-service-quality-bindings.test.ts > 명시적 고정 품질 정책의 실제 SQL 등록·철회
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ test/integration/application/enterprise/decision-service-quality-bindings.test.ts:12:3
+     10|   let policies: DecisionServiceQualityBindings
+     11|   let reader: HydrateDecisionServiceQuality
+     12|   beforeAll(async () => {
+       |   ^
+     13|     f = await createDecisionQualityBrowserFixture()
+     14|     policies = new DecisionServiceQualityBindings({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts > 자동 원천의 고정 기준안 품질 조회 > 실제 SQL 고정 평가를 읽고 정의가 없는 기존 안건의 품질은 미확인으로 보존합니다
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ test/integration/application/enterprise/hydrate-decision-service-quality.test.ts:21:3
+     19|   let reader: HydrateDecisionServiceQuality
+     20|   let context: Parameters<HydrateDecisionServiceQuality['execute']>[0]
+     21|   beforeEach(async () => {
+       |   ^
+     22|     fixture = await createDecisionWorkspaceBrowserFixture(true)
+     23|     const unitOfWork = new DrizzleEnterpriseUnitOfWork(fixture.f.datab…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 22 passed (25)
+      Tests  1 failed | 90 passed | 12 skipped (103)
+   Start at  06:29:32
+   Duration  129.68s (tests 81%, transform 8%, import 8%, environment 1%)
+

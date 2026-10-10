@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-model-cost-projection.test.ts (3 tests | 1 failed) 61ms
+   × 72a3의 원래 저장 자격과 금액을 현재 엔진으로 바꾸지 않고 재현한다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-model-cost-projection.test.ts > 72a3의 원래 저장 자격과 금액을 현재 엔진으로 바꾸지 않고 재현한다
+TypeError: Cannot read properties of undefined (reading 'status')
+ ❯ cost src/infrastructure/enterprise/decision-analysis-engine-registry.ts:136:11
+    134|   const money = (value: Money) => Money.of(Decimal.parse(value.amount.…
+    135|   const cost = (value: CostValue): CostValue =>
+    136|     value.status === 'calculated'
+       |           ^
+    137|       ? { ...value, value: money(value.value) }
+    138|       : value.status === 'unknown' && value.knownPartial !== undefined
+ ❯ src/infrastructure/enterprise/decision-analysis-engine-registry.ts:149:56
+ ❯ src/infrastructure/enterprise/decision-analysis-engine-registry.ts:149:24
+ ❯ projectDecisionModelCostsAtArtifact src/infrastructure/enterprise/decision-analysis-engine-registry.ts:143:36
+ ❯ test/unit/application/enterprise/decision-model-cost-projection.test.ts:160:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 4 passed (5)
+   Start at  06:10:26
+   Duration  22.70s (tests 57%, transform 31%, import 12%)
+

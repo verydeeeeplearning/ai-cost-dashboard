@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-model-cost-sql.test.ts (6 tests | 1 failed) 7176ms
+   × 분류 전후 같은 경제사건을 한 원장에 넣는 직접 SQL도 중복 event 제약으로 거부한다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-model-cost-sql.test.ts > 분류 전후 같은 경제사건을 한 원장에 넣는 직접 SQL도 중복 event 제약으로 거부한다
+TypeError: f.insertDuplicateLedger is not a function
+ ❯ test/integration/db/enterprise/decision-model-cost-sql.test.ts:147:18
+    145|   expect(f.lines[0]!.sourceLineKey).not.toBe(f.partialLines[0]!.source…
+    146|   const before = await f.f.database.client.query<{ count: number }>('s…
+    147|   await expect(f.insertDuplicateLedger()).rejects.toMatchObject({code:…
+       |                  ^
+    148|   const after = await f.f.database.client.query<{ count: number }>('se…
+    149|   expect(after.rows[0]!.count).toBe(before.rows[0]!.count)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  06:24:14
+   Duration  14.32s (tests 51%, transform 37%, import 12%)
+

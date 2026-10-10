@@ -7,5 +7,6 @@ export interface DecisionModelCostProjector {
   project(
     model: DecisionAnalysisModel,
     selection: DecisionModelCostProjectionSelection,
+    artifactHash?: string,
   ): Promise<DecisionModelCostProjection>
 }

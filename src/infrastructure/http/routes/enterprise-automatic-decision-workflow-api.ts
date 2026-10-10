@@ -11,6 +11,7 @@ import {
 } from '@/infrastructure/persistence/enterprise-context-schema'
 import type { EnterpriseDecisionApiDependencies } from './enterprise-decisions-api'
 import { defineMutationRoute, type RouteParams } from '../route'
+import { createDecisionModelCostRoutes } from './enterprise-decision-model-costs-api'
 
 const bodySchema = z.strictObject({
   dataMode: enterpriseDataModeSchema,
@@ -45,6 +46,7 @@ export function createAutomaticDecisionWorkflowRoutes(
     logicalCommandId: key,
   })
   return {
+    ...createDecisionModelCostRoutes(dependencies),
     decisionWorkflowAutomaticFreeze: defineMutationRoute(
       {
         method: 'POST',

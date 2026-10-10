@@ -1,0 +1,43 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts (3 tests | 1 failed) 9607ms
+   ❯ 고정 E0 모델 후보의 실제 native v4 원장 쓰기 (3)
+     × candidate부분3행을저장하고baseline/unknown은보존하며재실행0write와E0불변을유지한다 1236ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts > 고정 E0 모델 후보의 실제 native v4 원장 쓰기 > candidate부분3행을저장하고baseline/unknown은보존하며재실행0write와E0불변을유지한다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-costs.ts:116:42
+    114|       } catch (error) {
+    115|         // 변경 route가 4xx를 보관하더라도 이미 시작한 원장·감사는 전체 rollback해야 합니다.
+    116|         if (writing) throw Object.assign(new PlatformError('INTEGRITY_…
+       |                                          ^
+    117|         throw error
+    118|       }
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: PlatformError: INTEGRITY_VIOLATION
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-costs.ts:109:47
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'INTEGRITY_VIOLATION', publicMessage: null, fieldErrors: [], details: null, status: null }
+Caused by: PlatformError: 환산·공유 자원·엔진 투영은 고정 검증 정책이 필요하며 원천 기반 비용행에는 근거가 필요합니다.
+ ❯ DrizzleCostLedgerRepository.unsupportedLine src/infrastructure/db/repositories/tca-ledger-store.ts:117:13
+ ❯ DrizzleCostLedgerRepository.insertCostLineRevision src/infrastructure/db/repositories/tca-ledger-store.ts:513:10
+ ❯ DrizzleCostLedgerRepository.insertCostLineRevision src/infrastructure/db/repositories/tca-ledger-repository.ts:38:18
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-costs.ts:106:36
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UNSUPPORTED_SCHEMA_VERSION', publicMessage: '환산·공유 자원·엔진 투영은 고정 검증 정책이 필요하며 원천 기반 비용행에는 근거가 필요합니다.', fieldErrors: [], details: null, status: null }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  06:13:50
+   Duration  16.92s (tests 57%, transform 32%, import 10%)
+

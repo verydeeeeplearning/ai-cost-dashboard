@@ -9,6 +9,8 @@ import {
 import type { EnterpriseDecisionApiDependencies } from './enterprise-decisions-api'
 import { defineRoute, type RouteParams } from '../route'
 import { createDecisionQualityBindingRoutes } from './enterprise-decision-quality-bindings-api'
+import { projectDecisionModelCostsAtArtifact } from '@/infrastructure/enterprise/decision-analysis-engine-registry'
+import { DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH } from '@/application/enterprise/decision-analysis-engine-artifact'
 
 const uuid = enterpriseUuidSchema.transform((value) => value.toLowerCase())
 const querySchema = z.strictObject({ dataMode: enterpriseDataModeSchema, evaluationRunId: uuid })
@@ -30,7 +32,18 @@ function query<T>(request: Request, schema: z.ZodType<T>): T {
 export function createEnterpriseDecisionViewRoutes(
   dependencies: EnterpriseDecisionApiDependencies,
 ) {
-  const useCase = new ReadDecisionWorkspace(dependencies)
+  const useCase = new ReadDecisionWorkspace({
+    ...dependencies,
+    modelCostProjector: {
+      project: (model, selection, hash) =>
+        projectDecisionModelCostsAtArtifact(
+          hash ?? DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH,
+          model,
+          selection,
+          dependencies.hasher,
+        ),
+    },
+  })
   const base = '/api/organizations/:organizationId/enterprise/views/decision-cases/:caseId'
   const clock = { now: () => (dependencies.requestNow?.() ?? new Date()).toISOString() }
   const requestContext = async (requestId: string) => ({

@@ -1,4 +1,5 @@
 import type { EnterpriseScope } from '@/domain/enterprise/context'
+import type { DecisionModelCostPreview } from '@/application/enterprise/dtos/decision-model-cost-preview'
 import type {
   DecisionWorkspaceDto,
   DecisionWorkspaceGraphDetailDto,
@@ -13,6 +14,45 @@ import {
 
 export class DecisionWorkspaceApiClient {
   constructor(private readonly api: PlatformApiClient) {}
+  modelCosts(
+    scope: EnterpriseScope,
+    caseId: string,
+    evaluationRunId: string,
+    signal?: AbortSignal,
+  ): Promise<DecisionModelCostPreview> {
+    const query = new URLSearchParams({
+      dataMode: scope.dataMode,
+      evaluationRunId: id(evaluationRunId),
+    })
+    return this.api.request(
+      `${enterprisePath(scope, 'decision-cases')}/${id(caseId)}/model-costs?${query}`,
+      cancellation(signal),
+    )
+  }
+  applyModelCosts(
+    scope: EnterpriseScope,
+    caseId: string,
+    evaluationRunId: string,
+    model: NonNullable<DecisionModelCostPreview['model']>,
+    key: string,
+    signal?: AbortSignal,
+  ): Promise<StoredDecisionWorkflowEvaluation> {
+    return this.api.request(
+      `${enterprisePath(scope, 'decision-cases')}/${id(caseId)}/evaluations/workflow/model-costs`,
+      {
+        method: 'POST',
+        idempotencyKey: key,
+        ...cancellation(signal),
+        body: {
+          dataMode: scope.dataMode,
+          evaluationRunId: id(evaluationRunId),
+          expectedCaseRevisionId: id(model.caseRevisionId),
+          modelSourceManifestHash: model.sourceManifestHash,
+          expectedProjectionHash: model.projectionHash,
+        },
+      },
+    )
+  }
   read(
     scope: EnterpriseScope,
     caseId: string,

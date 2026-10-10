@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts (4 tests | 1 failed) 19795ms
+   ❯ 고정 E0 모델 후보의 실제 native v4 원장 쓰기 (4)
+     × candidate부분3행을저장하고baseline/unknown은보존하며재실행0write와E0불변을유지한다 5177ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts > 고정 E0 모델 후보의 실제 native v4 원장 쓰기 > candidate부분3행을저장하고baseline/unknown은보존하며재실행0write와E0불변을유지한다
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/application/enterprise/materialize-decision-model-costs.test.ts:51:3
+     49|     expect(await counts()).toEqual(before)
+     50|   })
+     51|   it('candidate부분3행을저장하고baseline/unknown은보존하며재실행0write와E0불변을유지한다', asy…
+       |   ^
+     52|     const projection = await f.writer.preview(f.context, f.selection)
+     53|     const before = await counts()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  06:18:53
+   Duration  27.22s (tests 73%, transform 20%, import 6%)
+

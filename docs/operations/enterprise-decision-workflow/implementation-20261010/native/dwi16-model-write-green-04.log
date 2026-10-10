@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts (4 tests | 1 failed) 15053ms
+   ❯ 고정 E0 모델 후보의 실제 native v4 원장 쓰기 (4)
+     × 분류가달라진projection도동일경제사건을한원장에중복합산할수없다 451ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/materialize-decision-model-costs.test.ts > 고정 E0 모델 후보의 실제 native v4 원장 쓰기 > 분류가달라진projection도동일경제사건을한원장에중복합산할수없다
+InvalidInputError: 고정 운영 모델의 직접비 추정 원천을 확인해야 합니다.
+ ❯ fail src/domain/tca/decision-model-cost-source.ts:59:11
+     57| ): void {
+     58|   const fail = (field: string): never => {
+     59|     throw new InvalidInputError(field, '고정 운영 모델의 직접비 추정 원천을 확인해야 합니다.…
+       |           ^
+     60|   }
+     61|   for (const id of [
+ ❯ assertDecisionModelCostSource src/domain/tca/decision-model-cost-source.ts:111:7
+ ❯ src/application/enterprise/project-decision-model-candidate-costs.ts:218:7
+ ❯ projectDecisionModelCandidateCosts src/application/enterprise/project-decision-model-candidate-costs.ts:210:56
+ ❯ MaterializeDecisionModelCosts.load src/application/enterprise/use-cases/materialize-decision-model-costs.ts:48:24
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-costs.ts:52:54
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  06:18:02
+   Duration  22.84s (tests 66%, transform 25%, import 8%)
+

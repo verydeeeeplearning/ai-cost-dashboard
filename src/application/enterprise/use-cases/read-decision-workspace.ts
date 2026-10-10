@@ -14,6 +14,8 @@ import type {
 import { decisionComparisonGraphs } from '../mappers/decision-comparison-graphs'
 import { EnterpriseDecisions } from './decisions'
 import { HydrateDecisionServiceQuality } from './hydrate-decision-service-quality'
+import { readDecisionModelCostOrigins } from './read-decision-model-cost-preview'
+import type { DecisionModelCostProjector } from '../ports/decision-model-cost-projector'
 
 export interface DecisionWorkspaceInput {
   readonly scope: EnterpriseScope
@@ -98,6 +100,7 @@ export class ReadDecisionWorkspace {
       readonly ids: IdGenerator
       readonly capabilities: EnterpriseCapabilities
       readonly publicObservations?: EnterprisePublicObservationReader
+      readonly modelCostProjector?: DecisionModelCostProjector
     },
   ) {}
 
@@ -153,7 +156,10 @@ export class ReadDecisionWorkspace {
             qualityBoundaryCount++
         }
       }
-      return { identity, canWrite, service, collection, qualityBoundaryCount }
+      const modelCostOrigins = this.deps.modelCostProjector
+        ? await readDecisionModelCostOrigins(tx, record, this.deps.modelCostProjector)
+        : []
+      return { identity, canWrite, service, collection, qualityBoundaryCount, modelCostOrigins }
     })
     const checked = await decisions.readWorkflowEvaluation(context, input, clock)
     if (checked.document.fingerprint !== record.document.fingerprint)
@@ -165,7 +171,7 @@ export class ReadDecisionWorkspace {
             workflowReader: decisions,
           }).execute(context, input)
         : null
-    const graphs = decisionComparisonGraphs(record, quality)
+    const graphs = decisionComparisonGraphs(record, quality, current.modelCostOrigins)
     const reasons: string[] = []
     if (!current.canWrite) reasons.push('CURRENT_WRITE_PERMISSION_REQUIRED')
     if (!this.deps.capabilities.tca || !this.deps.capabilities.decision_evaluations)
@@ -226,6 +232,7 @@ export class ReadDecisionWorkspace {
         { graphId: 'G05', status: 'not_available', reasonCode: 'GRAPH_NOT_IMPLEMENTED' },
       ],
       table: graphs.table,
+      modelCostOrigins: current.modelCostOrigins,
       evidenceNeeds: graphs.table.map((point) => ({
         alternativeRevisionId: point.alternativeRevisionId,
         missingCostFields: point.completeness.missingFields,

@@ -9,6 +9,7 @@ import {
 import { uid } from '../../domain/enterprise/decision-fixtures'
 import { assertCostLineRevision } from '@/domain/tca/cost-line'
 import { costLineRevisionSchema } from '@/infrastructure/persistence/tca-ledger-schema'
+import { projectDecisionModelCostsAtArtifact } from '@/infrastructure/enterprise/decision-analysis-engine-registry'
 
 function model(): DecisionAnalysisModel {
   const m = sensitivityModel(),
@@ -119,7 +120,7 @@ it('기준수요의 네 비용 행을 기존 운영 계산 합계와 대사하�
   expect(() => assertCostLineRevision({ ...line, origin: 'organization_record' })).toThrow()
   expect(() => assertCostLineRevision({ ...line, cashDate: m.createdAt })).toThrow()
 })
-it('고정비를 자동 분류하지 않고 외부 근거나 현금 기준을 거부한다', async () => {
+it('고정비 분류는 미확인으로 남기고 확인된 부분만 저장하며 외부 근거나 현금 기준을 거부한다', async () => {
   const m = model(),
     p = await projectDecisionModelCandidateCosts(
       m,
@@ -128,11 +129,13 @@ it('고정비를 자동 분류하지 않고 외부 근거나 현금 기준을 �
     )
   expect(p.alternatives[0]).toMatchObject({
     status: 'incomplete',
-    eligibleForMaterialization: false,
+    eligibleForMaterialization: true,
     missingFields: ['fixedCostClassification'],
   })
   expect(p.alternatives[0]!.unclassifiedFixedCost!.amount.toString()).toBe('3000000')
   expect(p.alternatives[0]!.rows).toHaveLength(3)
+  expect(p.alternatives[0]!.total.status).toBe('unknown')
+  expect(p.claimEligibility.fullTca).toBe(false)
   const bad = classifications(m).map((v) => ({
     ...v,
     evidence: { ...v.evidence, revisionId: 'not-in-model' },
@@ -151,4 +154,25 @@ it('고정비를 자동 분류하지 않고 외부 근거나 현금 기준을 �
       sensitivityHasher,
     ),
   ).rejects.toMatchObject({ code: 'VALIDATION_REQUIRED' })
+})
+
+it('72a3의 원래 저장 자격과 금액을 현재 엔진으로 바꾸지 않고 재현한다', async () => {
+  const old = await projectDecisionModelCostsAtArtifact(
+    '72a3c78ba9f20c4ee9937c2e42553d0c4715097c24c2a3faec38e3e55d2d8ada',
+    model(),
+    { recognitionBasis: 'period_cost', fixedCostClassifications: [] },
+    sensitivityHasher,
+  )
+  expect(old.alternatives[0]!.eligibleForMaterialization).toBe(false)
+  expect(old.alternatives[0]!.unclassifiedFixedCost!.amount.toString()).toBe('3000000')
+  expect(old.alternatives[0]!.rows).toHaveLength(3)
+  expect(old.alternatives[0]!.rows[0]!.originalAmount.status).toBe('calculated')
+  await expect(
+    projectDecisionModelCostsAtArtifact(
+      'f'.repeat(64),
+      model(),
+      { recognitionBasis: 'period_cost', fixedCostClassifications: [] },
+      sensitivityHasher,
+    ),
+  ).rejects.toMatchObject({ code: 'ENGINE_VERSION_UNAVAILABLE' })
 })

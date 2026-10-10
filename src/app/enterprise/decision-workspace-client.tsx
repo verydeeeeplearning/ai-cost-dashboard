@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DecisionWorkspaceAnalysis } from './decision-workspace-analysis'
+import { DecisionWorkspaceModelCosts } from './decision-workspace-model-costs'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type {
   DecisionWorkspaceDto,
@@ -273,6 +274,15 @@ function WorkspaceTarget({
               api={api}
               view={view}
               canEvaluate={canEvaluate}
+              onDenied={clearForDenied}
+            />
+          }
+          modelCosts={
+            <DecisionWorkspaceModelCosts
+              api={api}
+              view={view}
+              canEvaluate={canEvaluate}
+              onEvaluation={onEvaluation}
               onDenied={clearForDenied}
             />
           }
