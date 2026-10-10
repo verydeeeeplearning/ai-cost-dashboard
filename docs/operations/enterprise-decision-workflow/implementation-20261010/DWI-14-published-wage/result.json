@@ -1,0 +1,249 @@
+{
+  "task": "DWI-14-published-wage",
+  "status": "in_progress",
+  "baseline": "208a4c8b",
+  "normalizedHash": "2011114a3e7f73e0da03bdfa4cba3c7ffff2a4075c12c85d76bc222c7da04d54",
+  "sourceFiles": [
+    {
+      "path": "src/infrastructure/reference-data/public-economic/moel-labor-2025-2026-02-26.json",
+      "sha256": "3c60ceecadd778e638e3fd304564f716c29981df884e74697709cdc18e85dbf8"
+    },
+    {
+      "path": "src/infrastructure/enterprise/moel-published-labor-reference.ts",
+      "sha256": "d40e82dc60e25a0a362d79bd5c36adacf2e11d1fe3b133af5fce691ed2268ad9"
+    },
+    {
+      "path": "src/infrastructure/persistence/moel-labor-snapshot-schema.ts",
+      "sha256": "d4e1c61b12d7d6f0d2265e07c8baeff4a8e69bf0fdba859be1ca5d85d361c53a"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/moel-published-labor-reference.test.ts",
+      "sha256": "adf861542cf05bcb02a1f6f0b27f6d2aceb90649893ca44cc5e6e17f8a180918"
+    },
+    {
+      "path": "test/integration/db/enterprise/moel-published-labor-reference.test.ts",
+      "sha256": "f303d9e96d5e74f259947d7052ef794af607d43ed90ea0dcea702e41a2313e2f"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-14-published-wage.md",
+      "sha256": "16d50d14f406ce40ab35ee3f607db80c6452a8563ee321c4e6777903c1811627"
+    }
+  ],
+  "rawEvidence": [
+    {
+      "path": "output/enterprise-decision-implementation-20261010/moel-2026-02-26.pdf",
+      "sha256": "dfff0e4902754c4c54eab79109811a7949274f2ff15598b681bfb4684a799fa7"
+    },
+    {
+      "path": "output/enterprise-decision-implementation-20261010/moel-license-2026-02-26.html",
+      "sha256": "a2f0806efaa57f113363422fc7cd50df54afcc49d15f7cee7fd1581b1b5ee716"
+    },
+    {
+      "path": "output/enterprise-decision-implementation-20261010/moel-license-capture.json",
+      "sha256": "34b56546c4b768f20938d36f51e1ea155eed993d9538c1825e34af96648a3f4c"
+    }
+  ],
+  "preservation": [
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-72a3.d.mts",
+      "sha256": "b2b50f3da78fc3268f146ea60a91481ea87f8b78480b4351703f41cc0d114df6",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-72a3.json",
+      "sha256": "d64cdc12afb6ec3c1f20d951fe8e1bd3f056a66e7caf5a6b785eeec4a63f33d3",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-72a3.mjs",
+      "sha256": "347df010ec36e4b5045d2cd2b5e6f83c1aca154ac283fd0dcd72857acd0b4465",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.d.mts",
+      "sha256": "6f682dd5b0e17c2a8e2a8ec2c361d06b53059975900f26c92562ac7a08bafde2",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.json",
+      "sha256": "b9c34da9ccc67bf6913dd52bf12c2559b1effc5be91914e8fd4a279ecd4255b3",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.mjs",
+      "sha256": "3d3137333399d532d4644d07ffadb3f830153264e70edd4eba2051a6e3d362a2",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-f411.d.mts",
+      "sha256": "4a442c994948d12924e65778b1d6d538e8ece74111ca6cf08e16c96a7ea99942",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-f411.json",
+      "sha256": "7c4278a768582243712ff87707ebb72e497c04e8bf522caf3407a5c31ebb5176",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-f411.mjs",
+      "sha256": "4aa9df4894defa2831c450ceb447928c0d920cab5e7413ac5b33be1dfdfc299a",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/application/tca/engine-artifact.ts",
+      "sha256": "f0de0d374a275a33b84cf206eb258ccda5a9a2e22e20b5256bc34d3531fe27cf",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/application/tca/engine-artifact.json",
+      "sha256": "b0fef6ed3fdca0d02c04ee0b4bdd3b475758e5d98685da644f4043171550908a",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.ts",
+      "sha256": "e86c699029bd2f1a60bb2cc477551c3104e9cbf5a01e12ad4f44d58051dc5914",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.json",
+      "sha256": "48ccf06b69b7ecce588f0ff19257e2e524aef53dcd2d6fe1f837b5920903f054",
+      "gitContentUnchanged": true
+    }
+  ],
+  "verification": {
+    "testRun": "dwi14-wage-green-05",
+    "filesPassed": 2,
+    "testsPassed": 7,
+    "lintRun": "dwi14-wage-lint-01",
+    "formatRun": "dwi14-wage-format-03",
+    "htmlCaptureRun": "dwi14-wage-capture-01"
+  },
+  "runs": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-capture-01-result.json",
+      "sha256": "0e530f2ab915519ecadfa8e1bf5609873a22cf6b947c48fd7c8cfa18df652085"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-capture-01-start.json",
+      "sha256": "1c51aa16924ce4149e3a97bce3b0e6123a017b38716c702b634713325c313dac"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-capture-01.log",
+      "sha256": "2b621e507ffabe9e8ad5c21127d66d696040747974eba8749db291db27e50e4d"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-format-01-result.json",
+      "sha256": "38bfa027931a65cbd4f04db7cd0bfea885981f2c70423e7ba3412587633a5e07"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-format-01-start.json",
+      "sha256": "be34054d99c924bec48a35c369246309707bf1fc394dafd7b621ab52e1d99ae3"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-format-01.log",
+      "sha256": "80a6d5de2451d11a5ee7ce8d18f40e68a511a303cafd0b99f9f4654b2488bbc4"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-format-02-result.json",
+      "sha256": "f7c49ebd32a7ff0c5c6586755e062a56df4fdd48aa924c1e6ef2824f91eaab65"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-format-02-start.json",
+      "sha256": "8438fb38dc878e6788165a9487fd7290b5e0eb6a1efa9127861c840cf84a7bd7"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-format-02.log",
+      "sha256": "ab627005cbcc9534655c42c43cac8ddaaaba7a20d74fe476a96929ec085a1dc7"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-format-03-result.json",
+      "sha256": "993a4f22a5a8c877650b3891443fa91555f078e437bfdf330aed8b61f607a3fc"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-format-03-start.json",
+      "sha256": "16adb0bf7bea1099a0ccc92682056db9f9b3b9f214370748f91cfc58782950af"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-format-03.log",
+      "sha256": "276bf27ea9d4e2b5d6075258d4274e97162b067fa674ef82c485cd042eb16ea9"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-01-result.json",
+      "sha256": "96b465574a975fc1cc1960999ed4a30f4b4ccbd8a8031f1e77a18119c7c21c53"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-01-start.json",
+      "sha256": "0ee3ade39d46d4e5b73b70c9dd5ca16e815652b800d6a4fdad45ff71d07ced02"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-01.log",
+      "sha256": "be3e791e27fddee516b7b9fa26d02871426eb950ac8eb81f593e9c7a5e3ed02c"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-02-result.json",
+      "sha256": "c243bcd1a40a98abb053a81b4d861bf1a7e87fa36565eed7e61690d780c8d762"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-02-start.json",
+      "sha256": "a8d1eb7b121a9f14cc5634dd8b254e1a5ae3237e6883dfa249cfbda92b5816f5"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-02.log",
+      "sha256": "57bf2dac16d62b8157eff00e6b9dcc8d91c74db2d988eb11e99ec88ebf3ba459"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-03-result.json",
+      "sha256": "bdee38daa8f04f4695cf4f7cc09cd3561f8598a5675dfa45e2b8611fa77d9adc"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-03-start.json",
+      "sha256": "efb7f4b054cbd556a4ecaa0395bf968b038a03a621543a943e018b6d0b1532c3"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-03.log",
+      "sha256": "302ad694f7222504478791f2cdd11a24d29ea29ba6ef55c632573e3e783f25ec"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-04-result.json",
+      "sha256": "8359620e7683d95ad86ea424de958efca222a33858eb99f22adc9ebe33f53d95"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-04-start.json",
+      "sha256": "b61758cbaf906a84f677ca8f6326c05d13732e98ca9531f47cba634d21e46689"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-04.log",
+      "sha256": "b210cce4e76354b10dfed61592e848edde97995fce5c46787a419e219ba79253"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-05-result.json",
+      "sha256": "a2cc73d65d472126e59f8e061d122aa72af941fcf4df50efd643d5aea4a89761"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-05-start.json",
+      "sha256": "f374c1878feb6fb8d41114a96fb2a484f40d298d78fd7d8f3672069e0a7b62be"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-green-05.log",
+      "sha256": "adae0e9f28e97a20fee0cc1f4632bddb3aac3bd3de562c54f2304d4a101c0ded"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-lint-01-result.json",
+      "sha256": "aff237c03c0678b5e0bbb4b20cedbaf5bea98d66cca68fd56653f794b374b7c3"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-lint-01-start.json",
+      "sha256": "8f056514245692ef6fdd567cd82e6e1546221f72413cfe2a005db2f82744732e"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-lint-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "remaining": [
+    "root shared registry/model/UI and whole quality integration",
+    "explicit role population selection and employer-burden policy",
+    "macro CPI/discount source contract not applied",
+    "customer and operations remain on hold"
+  ]
+}

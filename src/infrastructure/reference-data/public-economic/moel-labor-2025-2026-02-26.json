@@ -1,0 +1,64 @@
+{
+  "format": "ai-cost-dashboard/moel-labor-snapshot",
+  "version": 1,
+  "revisionId": "moel-labor-2025-2026-02-26",
+  "itemId": "all-occupations-covered-industries-national",
+  "publisher": "고용노동부",
+  "evidenceDocumentId": "document:korea-gov-moel-press-156746270",
+  "sourceLocation": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156746270",
+  "documentLocation": "https://www.korea.kr/common/download.do?fileId=198370701&tblKey=GMN",
+  "rawBytesHash": "dfff0e4902754c4c54eab79109811a7949274f2ff15598b681bfb4684a799fa7",
+  "publishedAt": "2026-02-26",
+  "retrievedAt": "2026-10-10T21:51:37.000Z",
+  "sourcePeriod": {
+    "start": "2025-01-01T00:00:00+09:00",
+    "end": "2026-01-01T00:00:00+09:00",
+    "timeZone": "Asia/Seoul"
+  },
+  "effectivePeriod": null,
+  "population": {
+    "occupation": "전체 직무(직무별 통계 아님)",
+    "industry": "비농 조사대상 전산업(농림어업·공공행정·가사서비스·국제 및 외국기관 제외)",
+    "companySize": "상용근로자 1인 이상 사업체(기업 규모별 통계 아님)",
+    "region": "전국"
+  },
+  "workerPopulation": "상용근로자와 임시일용근로자의 가중평균; 기타종사자 제외",
+  "wage": {
+    "value": "4205",
+    "unit": "thousand_KRW_per_worker_month",
+    "currency": "KRW",
+    "nominal": true,
+    "grossBeforeEmployeeTax": true,
+    "components": ["정액급여", "초과급여", "특별급여"],
+    "employerBurden": "excluded",
+    "documentPage": 20
+  },
+  "hours": {
+    "value": "153.8",
+    "unit": "hours_per_worker_month",
+    "timeBasis": "worked",
+    "definition": "소정실근로시간과 초과근로시간의 합계; 실제 근로시간이며 유급시간·생산시간 아님",
+    "documentPage": 25
+  },
+  "definitionPages": [59, 61, 63],
+  "license": {
+    "name": "공공누리 제1유형(출처표시)",
+    "evidenceLocation": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156746270",
+    "evidenceCapturedAt": "2026-10-10T21:55:05.084856+00:00",
+    "evidenceRawBytesHash": "a2f0806efaa57f113363422fc7cd50df54afcc49d15f7cee7fd1581b1b5ee716",
+    "licenseLocation": "https://www.kogl.or.kr/info/licenseType1.do",
+    "attribution": "고용노동부, 2026년 1월 사업체노동력조사 및 2025년 10월 지역별사업체노동력조사 결과(2026.02.26), 2025년 연간 월평균 임금·근로시간, 대한민국 정책브리핑 제공, 공공누리 제1유형",
+    "restrictions": [
+      "텍스트 통계 사실만 사용; 사진·이미지·일러스트·동영상 제외",
+      "출처와 통계 기간·모집단 표시",
+      "직무별 임금·고객 급여·사용자 총부담·현금 절감으로 표시하지 않음"
+    ]
+  },
+  "limitations": [
+    "직무·기업·개인별 실제 급여 아님",
+    "사용자 사회보험·퇴직·복리후생 부담 미포함",
+    "공표 범위·분위수 없음; 임의 low/high 없음",
+    "2025년 관측 대표값이며 다른 기간 적용은 명시 참조 가정",
+    "브리핑 속기자료의 402.5만원 표기는 PDF 20쪽 420.5만원과 달라 계산에서 제외"
+  ]
+}

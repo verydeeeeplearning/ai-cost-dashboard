@@ -1,0 +1,76 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/ingestion/scrapling-fetch.test.ts (11 tests | 1 failed) 573ms
+   ❯ HTML 가격표의 Scrapling 호출(2D 7-7) (11)
+     × 공통 HTML 등록부 8개의 주소와 원문 한도가 서버 출처 등록부와 같다 6ms
+ ❯ |node| test/unit/infrastructure/enterprise/published-labor-inputs.test.ts (2 tests | 2 failed) 154ms
+   ❯ 공통 공개 자료 경로의 고용노동부 임금 입력 (2)
+     × 자료가 등록되어도 출처와 현재 권리 확인 전에는 계산값을 반환하지 않는다 135ms
+     × 같은 모집단의 월임금과 실제 근로시간을 계산에 연결하고 부담 미확인을 보존한다 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/ingestion/scrapling-fetch.test.ts > HTML 가격표의 Scrapling 호출(2D 7-7) > 공통 HTML 등록부 8개의 주소와 원문 한도가 서버 출처 등록부와 같다
+AssertionError: expected [ 'moel-labor-release-20260226', …(8) ] to have a length of 8 but got 9
+
+- Expected
++ Received
+
+- 8
++ 9
+
+ ❯ test/unit/infrastructure/ingestion/scrapling-fetch.test.ts:69:38
+     67|
+     68|   it('공통 HTML 등록부 8개의 주소와 원문 한도가 서버 출처 등록부와 같다', () => {
+     69|     expect(Object.keys(htmlSources)).toHaveLength(8)
+       |                                      ^
+     70|     for (const [key, value] of Object.entries(htmlSources)) {
+     71|       const endpoint = sourceEndpointOf(key)!
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/published-labor-inputs.test.ts > 공통 공개 자료 경로의 고용노동부 임금 입력 > 자료가 등록되어도 출처와 현재 권리 확인 전에는 계산값을 반환하지 않는다
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/unit/infrastructure/enterprise/published-labor-inputs.test.ts:27:26
+     25|       clock: { now: () => at },
+     26|     }).execute(usage)
+     27|     expect(result.items).toHaveLength(1)
+       |                          ^
+     28|     expect(result.items[0]).toMatchObject({
+     29|       metadata: { sourceRevisionId: null, syntheticDependency: false },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/published-labor-inputs.test.ts > 공통 공개 자료 경로의 고용노동부 임금 입력 > 같은 모집단의 월임금과 실제 근로시간을 계산에 연결하고 부담 미확인을 보존한다
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/unit/infrastructure/enterprise/published-labor-inputs.test.ts:49:26
+     47|     })
+     48|     const result = await reader.execute(usage)
+     49|     expect(result.items).toHaveLength(1)
+       |                          ^
+     50|     const item = result.items[0]!
+     51|     expect(item.assessment.canEstimate).toBe(true)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 10 passed (13)
+   Start at  06:54:35
+   Duration  2.56s (import 36%, tests 32%, transform 32%)
+

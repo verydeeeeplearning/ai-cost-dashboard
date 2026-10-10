@@ -24,7 +24,8 @@ const actual = new RegisteredSourceConnectors({
 })
 async function main() {
   let rows = 0
-  for (const key of Object.keys(sources)) {
+  for (const key of Object.keys(fixtures)) {
+    assert.ok(Object.hasOwn(sources, key))
     const raw = readFileSync(`test/support/ingestion/gpu/${fixtures[key]}.html`)
     const source: CatalogSourceRecord = {
       id: key,
@@ -47,7 +48,7 @@ async function main() {
     assert.equal(after.evidence.sourceUrl, before.evidence.sourceUrl)
     rows += after.rows.length
   }
-  process.stdout.write(JSON.stringify({ sources: Object.keys(sources).length, rows }))
+  process.stdout.write(JSON.stringify({ sources: Object.keys(fixtures).length, rows }))
 }
 
 void main()

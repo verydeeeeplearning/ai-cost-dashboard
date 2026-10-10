@@ -1,0 +1,79 @@
+{
+  "format": "ai-cost-dashboard/kepco-notice-facts",
+  "version": 1,
+  "revisionId": "kepco-general-a2-2026-05-26",
+  "kind": "korean_electricity",
+  "publisher": "한국전력공사",
+  "sourceLocation": "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2651",
+  "reformNoticeLocation": "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2566",
+  "publishedAt": "2026-05-26",
+  "observedAt": "2026-10-10T21:50:37.000Z",
+  "retrievedAt": "2026-10-10T21:50:37.000Z",
+  "rawBytesHash": null,
+  "parserVersion": "kepco-official-notice-facts/1",
+  "captureMethod": "manual_official_web_review",
+  "effectiveFrom": "2026-06-01",
+  "effectiveUntil": null,
+  "researchWindow": {
+    "start": "2026-06-01T00:00:00+09:00",
+    "end": "2026-12-01T00:00:00+09:00",
+    "timeZone": "Asia/Seoul"
+  },
+  "windowPolicy": "notice_transition_months_only_not_tariff_expiry",
+  "itemId": "general-a2-high-a-iii",
+  "profile": {
+    "country": "KR",
+    "region": "not_confirmed",
+    "contractType": "general-a-II",
+    "voltage": "high-a",
+    "option": "III"
+  },
+  "unit": "KRW/kWh",
+  "currency": "KRW",
+  "rates": {
+    "basicKrwPerKw": "7170",
+    "summer": "142.6",
+    "springAutumn": "98.6",
+    "winter": "130.3"
+  },
+  "seasonMonths": null,
+  "adjustments": null,
+  "invoicePolicy": null,
+  "transition": {
+    "billingMonthsFrom": "2026-06",
+    "billingMonthsThrough": "2026-11",
+    "compareExistingOption": "I",
+    "compareNewOption": "III",
+    "scope": "energy_charge_only"
+  },
+  "missingScope": [
+    "SEASON_MONTH_MAPPING_NOT_FIXED",
+    "REGION_APPLICABILITY_NOT_CONFIRMED",
+    "CURRENT_TARIFF_END_NOT_CONFIRMED",
+    "TRANSITION_MINIMUM_COMPARISON_NOT_IMPLEMENTED",
+    "ADJUSTMENTS_NOT_FIXED",
+    "INVOICE_POLICY_NOT_FIXED",
+    "RAW_BYTES_NOT_CAPTURED",
+    "ENTERPRISE_REUSE_PERMISSION_NOT_CONFIRMED"
+  ],
+  "rights": {
+    "evidenceLocation": "https://www.kepco.co.kr/home/service/legalnotice/conts.do",
+    "observedPolicyUpdatedAt": "2025-07-11",
+    "purposeScope": "enterprise_commercial_reuse",
+    "permissions": {
+      "read": "unconfirmed",
+      "store": "denied",
+      "process": "denied",
+      "internal_report": "denied",
+      "external_report": "denied",
+      "redistribute": "denied"
+    },
+    "decisionBasis": "product_policy_blocks_enterprise_reuse_without_separate_permission",
+    "attribution": "한국전력공사, 2026-05-26 일반용(갑)Ⅱ 선택요금 신설 공지. 단가 사실을 수동 확인한 제한 자료이며 실제 계약·최종 청구·재사용 허락을 뜻하지 않습니다.",
+    "restrictions": [
+      "공식 법적고지는 개인적·비상업적 이용 범위를 설명하고 상업적·공공 목적의 재사용을 제한합니다.",
+      "이 권리 판정은 해당 원천을 기업 계산에 사용하는 제품 정책입니다. 일반적인 법적 결론이나 별도 허락을 대신하지 않습니다.",
+      "해당 요금표에 대한 별도 허락 또는 자유이용 원천을 확인하기 전 production default로 활성화하지 않습니다."
+    ]
+  }
+}

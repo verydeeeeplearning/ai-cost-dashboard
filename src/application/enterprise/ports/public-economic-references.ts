@@ -5,6 +5,8 @@ import type {
 } from '@/domain/enterprise/public-economic-reference'
 import type { PriceRevision } from '@/domain/platform/catalog/price-revision'
 import type { DecisionFxReference } from '@/domain/enterprise/decision-currency-conversion'
+import type { LaborCostReference } from '@/domain/enterprise/labor-cost-reference'
+import type { KoreanElectricityTariff } from '@/domain/enterprise/korean-electricity-cost'
 
 export interface PublicEconomicReferenceRequest {
   readonly kind: PublicEconomicKind
@@ -64,6 +66,8 @@ export type PublicEconomicCalculationInput = {
       }
     }
   | { readonly kind: 'exchange_rate'; readonly reference: DecisionFxReference }
+  | { readonly kind: 'labor_statistics'; readonly reference: LaborCostReference }
+  | { readonly kind: 'korean_electricity'; readonly tariff: KoreanElectricityTariff }
   | {
       readonly kind: 'api_price'
       readonly price: PriceRevision

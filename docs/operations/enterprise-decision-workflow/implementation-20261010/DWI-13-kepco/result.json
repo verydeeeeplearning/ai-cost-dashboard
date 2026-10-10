@@ -1,0 +1,72 @@
+{
+  "status": "research_reference_leaf_verified_production_calculation_held",
+  "wholeDwi13Complete": false,
+  "revisionId": "kepco-general-a2-2026-05-26",
+  "itemId": "general-a2-high-a-iii",
+  "normalizedHash": "69635f9696ba7388780d987de3ed1d97250bc38a426d460310dca253e7080082",
+  "rawBytesHash": null,
+  "source": [
+    {
+      "path": "src/infrastructure/reference-data/public-economic/kepco-general-a2-2026-05-26.json",
+      "sha256": "382b488c7187249573a95bdf495bf1a30ebdae43d7041e52049c3ae6c71bbea2"
+    },
+    {
+      "path": "src/infrastructure/enterprise/kepco-public-electricity-leaf.ts",
+      "sha256": "c0e3326164e5a814406b8d2f0b09123fa50bffadf91b28078f5e923a385f6dc5"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts",
+      "sha256": "623fa990529b758915c69c2a0c8d509a03881637b1a5464759f2457a1b54050f"
+    }
+  ],
+  "officialEvidence": [
+    "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2651",
+    "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2566",
+    "https://www.kepco.co.kr/home/service/legalnotice/conts.do"
+  ],
+  "rightsPurpose": "enterprise_commercial_reuse",
+  "productPermissions": {
+    "read": "unconfirmed",
+    "store": "denied",
+    "process": "denied",
+    "internal_report": "denied",
+    "external_report": "denied",
+    "redistribute": "denied"
+  },
+  "checks": [
+    {
+      "evidence": "leaf module absent",
+      "status": "failed",
+      "run": "dwi13-kepco-red"
+    },
+    {
+      "tests": 3,
+      "files": 1,
+      "status": "passed",
+      "run": "dwi13-kepco-green01"
+    },
+    {
+      "tests": 21,
+      "files": 2,
+      "status": "passed",
+      "run": "dwi13-kepco-final"
+    },
+    {
+      "status": "passed",
+      "run": "dwi13-kepco-final-lint"
+    },
+    {
+      "status": "passed",
+      "run": "dwi13-kepco-final-format"
+    }
+  ],
+  "scope": "Actual official tariff facts and basic-charge arithmetic; energy calendar/adjustments/taxes/final invoice remain unknown",
+  "registrationActivated": false,
+  "remaining": [
+    "explicit enterprise reuse permission or unrestricted equivalent official tariff source",
+    "source bytes capture through registered Scrapling/PDF path",
+    "current seasonal month mapping and subsequent effective rules",
+    "temporary existing/new minimum comparison and invoice components",
+    "production calculation activation and actual workflow/UI delivery"
+  ]
+}

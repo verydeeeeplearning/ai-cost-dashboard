@@ -1,0 +1,91 @@
+{
+  "task": "DWI-12-public-gpu",
+  "date": "2026-10-11",
+  "status": "fixed_source_input_verified_reuse_and_effective_period_unconfirmed",
+  "customerConnection": "hold",
+  "revisionId": "aws-ec2-tokyo-gpu-2026-10-11",
+  "region": "ap-northeast-1",
+  "rateBasis": "instance_hour",
+  "configurations": [
+    {
+      "itemId": "p5.4xlarge:linux:on_demand",
+      "rate": "8.6",
+      "gpusPerUnit": 1
+    },
+    {
+      "itemId": "p5.48xlarge:linux:on_demand",
+      "rate": "68.8",
+      "gpusPerUnit": 8
+    }
+  ],
+  "publishedAt": "2026-10-09T20:31:34Z",
+  "observedAt": "2026-10-10T21:53:18.943Z",
+  "rawBytes": 604677,
+  "rawBytesHash": "5488b26102e762dd643cad6a6f9ae4cc9ba3348c0148ce597ba76affc65a6798",
+  "effectivePeriod": null,
+  "permissions": {
+    "read": "allowed",
+    "store": "unconfirmed",
+    "process": "unconfirmed",
+    "internal_report": "unconfirmed",
+    "external_report": "unconfirmed",
+    "redistribute": "unconfirmed"
+  },
+  "red": {
+    "run": "dwi12-public-gpu-copy-red-01",
+    "files": 1,
+    "failed": 1,
+    "passed": 5,
+    "reason": "mutable output permissions changed module-level fixed source"
+  },
+  "green": {
+    "run": "dwi12-public-gpu-green-final",
+    "files": 1,
+    "tests": 6,
+    "exitCode": 0
+  },
+  "format": {
+    "run": "dwi12-public-gpu-format-final",
+    "exitCode": 0
+  },
+  "lint": {
+    "run": "dwi12-public-gpu-lint-final",
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "rootCommonChecks": {
+    "reportedBy": "root",
+    "files": 3,
+    "tests": 12,
+    "status": "PASS"
+  },
+  "notVerified": [
+    "source-scoped storage processing and reporting permission",
+    "price effective period or customer contractual price",
+    "GPU observed-snapshot economic engine policy",
+    "customer capacity throughput or service quality",
+    "operations deployment or customer connection"
+  ],
+  "ownedFiles": [
+    "src/infrastructure/enterprise/aws-public-gpu-economic-registry.ts",
+    "src/infrastructure/persistence/aws-public-gpu-snapshot-schema.ts",
+    "src/infrastructure/reference-data/public-economic/aws-ec2-tokyo-gpu-2026-10-11.json",
+    "test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-12-public-gpu.md",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-public-gpu-capture/capture.json",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-public-gpu-capture/tokyo-linux-original.json",
+    "output/enterprise-decision-implementation-20261010/capture-public-gpu.ts",
+    "output/enterprise-decision-implementation-20261010/normalize-public-gpu.py"
+  ],
+  "sourceSha256": {
+    "src/infrastructure/enterprise/aws-public-gpu-economic-registry.ts": "7ad254374dcb37e9240a2f15e6244a46da32e324b24d494712aeb446c011a86d",
+    "src/infrastructure/persistence/aws-public-gpu-snapshot-schema.ts": "57ab1fb9583ffb2f7f5ca35047e10c483b8a7efb3190ebe660524f1270fb046d",
+    "src/infrastructure/reference-data/public-economic/aws-ec2-tokyo-gpu-2026-10-11.json": "e1d020dc8cca302a8b48e624921a44a19d0965f0d69f16a1a5ccc9e8ca464dde",
+    "test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts": "3a79e5c4ebbded4a4a9892f2d072a1ac4012409c0befdd60b7e7322fd5d4501d",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-12-public-gpu.md": "fcceb0bf5d35bb242637044665a9a5b0371b0ddb3fb61e6f4a24ffc93ccde275",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-public-gpu-capture/capture.json": "006f1b5398dce38f22785c11a7ad0a9c6c1f4d47ac2304e1b69960b8c0296932",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi12-public-gpu-capture/tokyo-linux-original.json": "5488b26102e762dd643cad6a6f9ae4cc9ba3348c0148ce597ba76affc65a6798",
+    "output/enterprise-decision-implementation-20261010/capture-public-gpu.ts": "86f8ee3883d5ae71a6a1f9520d4144633c7c0d5bbcda84f1b08484d2d1670257",
+    "output/enterprise-decision-implementation-20261010/normalize-public-gpu.py": "cddda42da1d2fdceb429261b2c8bea25e6fd7939b9065c7923093d92e71026cc"
+  }
+}

@@ -1,0 +1,36 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts (6 tests | 1 failed) 28ms
+   ❯ AWS 도쿄의 실제 공개 GPU 인스턴스 가격 snapshot (6)
+     × 반환값을 바꾸어도 다음 조회의 고정 원본과 권리·해시는 바뀌지 않습니다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts > AWS 도쿄의 실제 공개 GPU 인스턴스 가격 snapshot > 반환값을 바꾸어도 다음 조회의 고정 원본과 권리·해시는 바뀌지 않습니다
+AssertionError: expected 'allowed' to be 'unconfirmed' // Object.is equality
+
+Expected: "unconfirmed"
+Received: "allowed"
+
+ ❯ test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts:129:48
+    127|       ;(attribution.excludedCostComponents as string[])[0] = 'changed'
+    128|       const again = prepareAwsPublicGpuSources()[0]!
+    129|       expect(again.rights.permissions.process).toBe('unconfirmed')
+       |                                                ^
+    130|       expect(again.rights.restrictions[0]).toBe(originalRestriction)
+    131|       expect(awsPublicGpuAttribution((await bound.readFixed(request))!…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  06:59:40
+   Duration  431ms (transform 50%, import 39%, tests 10%, worker 1%)
+
+ ELIFECYCLE  Test failed. See above for more details.

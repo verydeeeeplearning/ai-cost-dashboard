@@ -17,6 +17,7 @@ import { ReviewEnterpriseSourceRights } from '@/application/enterprise/use-cases
 import { ChangeEnterpriseEvidenceState } from '@/application/enterprise/use-cases/change-evidence-state'
 import { ReadPublicEconomicAccess } from '@/application/enterprise/use-cases/read-public-economic-access'
 import { InspectPublicEconomicReference } from '@/application/enterprise/use-cases/inspect-public-economic-reference'
+import { ReadPublicEconomicInputs } from '@/application/enterprise/use-cases/read-public-economic-inputs'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
 
 const at = '2026-10-11T01:00:00.000Z'
@@ -131,6 +132,44 @@ describe('실제 공개 evidence writer와 수치 적용의 SQL 경계', () => {
         }).execute(request, { ...usage, temporalPolicy: 'effective_period' })
       ).assessment.canEstimate,
     ).toBe(false)
+  })
+  it('공통 임금 조회가 실제 저장된 출처·사용권을 확인하고 처리권 철회를 적용한다', async () => {
+    const index = plans.findIndex((plan) => plan.revisionId === 'moel-labor-2025-2026-02-26')
+    expect(index).toBeGreaterThanOrEqual(0)
+    const reader = new ReadPublicEconomicInputs({
+      reader: registry,
+      access: new ReadPublicEconomicAccess(uow),
+      clock: { now: () => at },
+    })
+    const selection = {
+      ...usage,
+      kind: 'labor_statistics' as const,
+      purpose: 'labor_estimate' as const,
+      expectedUnit: 'KRW/worker/month',
+      expectedCurrency: 'KRW',
+      conditions: { region: '전국' },
+    }
+    const result = await reader.execute(selection)
+    expect(result.items).toHaveLength(1)
+    expect(result.items[0]).toMatchObject({
+      inputStatus: 'available',
+      metadata: { sourceRevisionId: sourceIds[index], syntheticDependency: false },
+      input: { reference: { values: { base: '4205000' }, monthlyHours: { value: '153.8' } } },
+    })
+    await new ReviewEnterpriseSourceRights(deps).execute(
+      actor,
+      publicContext,
+      sourceIds[index]!,
+      {
+        ...plans[index]!.rights,
+        permissions: { ...plans[index]!.rights.permissions, process: 'denied' },
+      },
+      { revisionId: rightsIds[index]!, generation: 1 },
+    )
+    const denied = await reader.execute(selection)
+    expect(denied.items[0]).toMatchObject({ input: null, inputStatus: 'restricted' })
+    expect(denied.items[0]!.assessment.reasons).toContain('RIGHTS_PROCESS_DENIED')
+    expect(denied.items[0]!.metadata.normalizedHash).toBe(result.items[0]!.metadata.normalizedHash)
   })
   it('same-tx adapter가 실제 가격·FX만 반환하고 권리 개정으로 고정 지문을 바꾸지 않는다', async () => {
     const adapter = new PublishedDecisionAnalysisPublicInputs(uow)

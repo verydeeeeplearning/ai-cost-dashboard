@@ -1,0 +1,29 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts [ test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/aws-public-gpu-economic-registry' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts
+ ❯ test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import { AwsPublicGpuEconomicRegistry, prepareAwsPublicGpuSources } fr…
+       | ^
+      3| import { parseAwsGpuSnapshot } from '@/infrastructure/persistence/aws-…
+      4| import snapshot from '@/infrastructure/reference-data/public-economic/…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  06:56:49
+   Duration  186ms (worker 97%, environment 3%)
+
+ ELIFECYCLE  Test failed. See above for more details.

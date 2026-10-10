@@ -1,0 +1,69 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/published-public-economic.test.ts (4 tests | 2 failed) 4626ms
+   ❯ 실제 공개 evidence writer와 수치 적용의 SQL 경계 (4)
+     × 공개 출처·권리·available 명령을 거쳐 실제 UUID를 연결한다 89ms
+     × 공통 임금 조회가 실제 저장된 출처·사용권을 확인하고 처리권 철회를 적용한다 144ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/published-public-economic.test.ts > 실제 공개 evidence writer와 수치 적용의 SQL 경계 > 공개 출처·권리·available 명령을 거쳐 실제 UUID를 연결한다
+InvalidInputError: 비밀 값이 없는 HTTPS 또는 불투명 문서 식별자가 필요합니다.
+ ❯ assertEvidenceLocation src/domain/enterprise/evidence-source.ts:56:9
+     54|   }
+     55|   if (/^(upload|document):[A-Za-z0-9._:-]{1,200}$/.test(value)) return
+     56|   throw new InvalidInputError(
+       |         ^
+     57|     'location',
+     58|     '비밀 값이 없는 HTTPS 또는 불투명 문서 식별자가 필요합니다.',
+ ❯ assertEnterpriseEvidenceSourceRevision src/domain/enterprise/evidence-source.ts:157:3
+ ❯ src/application/enterprise/use-cases/revise-evidence.ts:93:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/db/enterprise/published-public-economic.test.ts > 실제 공개 evidence writer와 수치 적용의 SQL 경계 > 공통 임금 조회가 실제 저장된 출처·사용권을 확인하고 처리권 철회를 적용한다
+AssertionError: expected { metadata: { …(19) }, …(3) } to match object { inputStatus: 'available', …(2) }
+(40 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "input": {
+-     "reference": {
+-       "monthlyHours": {
+-         "value": "153.8",
+-       },
+-       "values": {
+-         "base": "4205000",
+-       },
+-     },
+-   },
+-   "inputStatus": "available",
++   "input": null,
++   "inputStatus": "restricted",
+    "metadata": {
+-     "sourceRevisionId": undefined,
++     "sourceRevisionId": null,
+      "syntheticDependency": false,
+    },
+  }
+
+ ❯ test/integration/db/enterprise/published-public-economic.test.ts:154:29
+    152|     const result = await reader.execute(selection)
+    153|     expect(result.items).toHaveLength(1)
+    154|     expect(result.items[0]).toMatchObject({
+       |                             ^
+    155|       inputStatus: 'available',
+    156|       metadata: { sourceRevisionId: sourceIds[index], syntheticDepende…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 8 passed (10)
+   Start at  06:57:17
+   Duration  16.02s (tests 54%, transform 29%, import 17%)
+

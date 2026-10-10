@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts [ test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/kepco-public-electricity-leaf' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts
+ ❯ test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts:2:1
+      1| import {expect,it} from 'vitest'
+      2| import { KepcoPublicElectricityLeaf, kepcoElectricitySnapshot, parseKe…
+       | ^
+      3| import { calculateKoreanElectricityCost } from '@/domain/enterprise/ko…
+      4| import { electricityInput } from '../../../support/korean-electricity'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  06:54:10
+   Duration  208ms (worker 96%, environment 4%)
+

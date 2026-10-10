@@ -1,0 +1,106 @@
+{
+  "revisionId": "aws-ec2-tokyo-gpu-2026-10-11",
+  "kind": "gpu_price",
+  "publisher": "Amazon Web Services",
+  "provider": "AWS",
+  "channel": "aws_ec2",
+  "currency": "USD",
+  "unit": "USD/instance-hour",
+  "pricingCondition": "on_demand",
+  "sourceLocation": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Tokyo)/Linux/index.json",
+  "configurationEvidenceLocation": "https://aws.amazon.com/ec2/instance-types/p5/",
+  "pricingTermsLocation": "https://aws.amazon.com/ec2/pricing/on-demand/",
+  "rawBytesHash": "5488b26102e762dd643cad6a6f9ae4cc9ba3348c0148ce597ba76affc65a6798",
+  "rawByteLength": 604677,
+  "publishedAt": "2026-10-09T20:31:34Z",
+  "observedAt": "2026-10-10T21:53:18.943Z",
+  "retrievedAt": "2026-10-10T21:53:18.943Z",
+  "effectivePeriod": null,
+  "parserVersion": "aws-ec2-ondemand/1",
+  "billing": {
+    "rateBasis": "instance_hour",
+    "minimumSeconds": 60,
+    "incrementSeconds": 1,
+    "commitmentMonths": 0,
+    "capacityReservation": "not_confirmed"
+  },
+  "components": {
+    "gpu": "included",
+    "vcpus": "included",
+    "instanceMemory": "included",
+    "localNvme": "included",
+    "electricity": "not_separately_priced",
+    "support": "not_confirmed",
+    "taxes": "excluded",
+    "networkTransfer": "excluded",
+    "ebsStorage": "excluded"
+  },
+  "configurations": [
+    {
+      "itemId": "p5.4xlarge:linux:on_demand",
+      "instanceType": "p5.4xlarge",
+      "region": "ap-northeast-1",
+      "regionName": "Asia Pacific (Tokyo)",
+      "gpuModel": "h100",
+      "gpusPerUnit": 1,
+      "gpuMemoryGb": "80",
+      "vcpus": 16,
+      "instanceMemory": "256 GiB",
+      "localStorage": "1 x 3840 GB SSD",
+      "networkPerformance": "100 Gigabit",
+      "rawRate": "8.6000000000",
+      "rateCode": "6AXNKCAJ3C9VSARV.JRTCKXETXF.6YS6EN2CT7",
+      "operatingSystem": "Linux",
+      "preInstalledSoftware": "NA",
+      "licenseModel": "No License required",
+      "rawLocation": "regions.Asia Pacific (Tokyo).p5 4xlarge Asia Pacific Tokyo Linux"
+    },
+    {
+      "itemId": "p5.48xlarge:linux:on_demand",
+      "instanceType": "p5.48xlarge",
+      "region": "ap-northeast-1",
+      "regionName": "Asia Pacific (Tokyo)",
+      "gpuModel": "h100",
+      "gpusPerUnit": 8,
+      "gpuMemoryGb": "640",
+      "vcpus": 192,
+      "instanceMemory": "2048 GiB",
+      "localStorage": "8 x 3840 GB SSD",
+      "networkPerformance": "3200 Gigabit",
+      "rawRate": "68.8000000000",
+      "rateCode": "Q3VTGZX4R836SBCB.JRTCKXETXF.6YS6EN2CT7",
+      "operatingSystem": "Linux",
+      "preInstalledSoftware": "NA",
+      "licenseModel": "No License required",
+      "rawLocation": "regions.Asia Pacific (Tokyo).p5 48xlarge Asia Pacific Tokyo Linux"
+    }
+  ],
+  "excludedCostComponents": [
+    "taxes_and_duties",
+    "network_transfer",
+    "ebs_and_external_storage",
+    "paid_support",
+    "software_licenses_and_managed_services",
+    "contract_discounts_and_capacity_reservation",
+    "customer_quality_and_measured_throughput"
+  ],
+  "reuseAssessment": {
+    "policyVersion": "aws-price-page-reuse-review/1",
+    "basis": "source_scope_unconfirmed",
+    "evidenceLocation": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html",
+    "permissions": {
+      "read": "allowed",
+      "store": "unconfirmed",
+      "process": "unconfirmed",
+      "internal_report": "unconfirmed",
+      "external_report": "unconfirmed",
+      "redistribute": "unconfirmed"
+    },
+    "attribution": "Amazon Web Services, Tokyo Linux On-Demand EC2 price-page JSON and P5 instance specifications. Selected numerical fields were normalized. No open-content license or contractual quote is asserted.",
+    "restrictions": [
+      "The documented Price List API purpose was not proven to cover the captured b0 price-page JSON.",
+      "Current source rights must be reviewed separately before storage, processing or reporting.",
+      "Public price and configuration do not establish customer throughput, service quality or capacity availability."
+    ]
+  }
+}

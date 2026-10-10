@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { createPublicEconomicReferenceRoutes } from '@/infrastructure/http/routes/enterprise-public-economic-references-api'
-import { BundledPublicEconomicRegistry } from '@/infrastructure/enterprise/bundled-public-economic-registry'
+import { PublishedPublicEconomicRegistry } from '@/infrastructure/enterprise/published-public-economic-registry'
+import { DrizzlePublishedPublicEconomicBindingReader } from '@/infrastructure/db/repositories/published-public-economic-binding-reader'
+import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
 import { ReadPublicEconomicAccess } from '@/application/enterprise/use-cases/read-public-economic-access'
 import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enterprise-unit-of-work'
 import { createProjectHttpFixture } from '../../../support/project-http'
@@ -22,12 +24,15 @@ const body = {
 }
 
 describe('공개 경제 자료 등록부·적합성 HTTP', () => {
-  let f: Awaited<ReturnType<typeof createProjectHttpFixture>>, reader: BundledPublicEconomicRegistry
+  let f: Awaited<ReturnType<typeof createProjectHttpFixture>>,
+    reader: PublishedPublicEconomicRegistry
   let routes: ReturnType<typeof createPublicEconomicReferenceRoutes>
   beforeAll(async () => {
     f = await createProjectHttpFixture()
     const unitOfWork = new DrizzleEnterpriseUnitOfWork(f.database.db)
-    reader = new BundledPublicEconomicRegistry()
+    reader = new PublishedPublicEconomicRegistry(
+      new DrizzlePublishedPublicEconomicBindingReader(f.database.db as unknown as PlatformDatabase),
+    )
     routes = createPublicEconomicReferenceRoutes({
       ...f.deps,
       unitOfWork,
@@ -40,11 +45,39 @@ describe('공개 경제 자료 등록부·적합성 HTTP', () => {
   afterAll(async () => {
     await f?.database.close()
   })
-  it('조직 권한 아래 실제 고정본과 미확보 자료군 8개를 반환한다', async () => {
+  it('조직 권한 아래 기존과 새 공개 고정본을 같은 자료군 8개에 반환한다', async () => {
     const result = await callRoute(routes.inventory, f.request(base + '?dataMode=demo'), params)
     expect(result.status).toBe(200)
     expect((result.body as { items: unknown[] }).items).toHaveLength(8)
     expect(result.headers.get('cache-control')).toContain('no-store')
+  })
+  it('추가된 임금 자료도 HTTP에서 출처 권리 확인 전에는 수치를 반환하지 않는다', async () => {
+    const usage: Partial<typeof body> = { ...body }
+    delete usage.reference
+    const result = await callRoute(
+      routes.inputs,
+      f.request(base + '/inputs', 'POST', {
+        ...usage,
+        kind: 'labor_statistics',
+        purpose: 'labor_estimate',
+        expectedUnit: 'KRW/worker/month',
+        expectedCurrency: 'KRW',
+        conditions: { region: '전국' },
+      }),
+      params,
+    )
+    expect(result.status).toBe(200)
+    expect(result.headers.get('cache-control')).toContain('no-store')
+    expect(result.body).toMatchObject({
+      items: [
+        {
+          metadata: { revisionId: 'moel-labor-2025-2026-02-26' },
+          input: null,
+          inputStatus: 'restricted',
+        },
+      ],
+    })
+    expect(JSON.stringify(result.body)).not.toContain('4205000')
   })
   it('검사는 저장·발행 없이 참고용 판단과 원래 날짜를 반환한다', async () => {
     const before = (

@@ -16,6 +16,17 @@ import {
 import { priceRevisionOf } from '@/domain/platform/catalog/price-revision'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { BundledPublicEconomicRegistry } from './bundled-public-economic-registry'
+import { KepcoPublicElectricityLeaf } from './kepco-public-electricity-leaf'
+import {
+  AwsPublicGpuEconomicRegistry,
+  prepareAwsPublicGpuSources,
+} from './aws-public-gpu-economic-registry'
+import {
+  MoelPublishedLaborReference,
+  prepareMoelPublishedLaborSource,
+} from './moel-published-labor-reference'
+import { publishedPublicEconomicSourceMarker } from './published-public-economic-source-marker'
+export { publishedPublicEconomicSourceMarker } from './published-public-economic-source-marker'
 import api from '../reference-data/public-economic/gemini-api-2026-10-11.json'
 import fx from '../reference-data/public-economic/ecb-fx-2026-10-09.json'
 
@@ -43,8 +54,6 @@ export function publishedPublicEconomicAttribution(metadata: PublicEconomicRefer
     restrictions: doc.license.restrictions,
   } as const
 }
-export const publishedPublicEconomicSourceMarker = (revisionId: string, normalizedHash: string) =>
-  `published-public-economic/1:${revisionId}:${normalizedHash}`
 
 /** 등록 입력만 준비합니다. 출처·권리·상태의 쓰기는 기존 공개 evidence 명령이 수행합니다. */
 export function preparePublishedPublicEconomicSources(): readonly {
@@ -53,65 +62,83 @@ export function preparePublishedPublicEconomicSources(): readonly {
   readonly source: ReviseEnterpriseEvidenceInput
   readonly rights: EvidenceRightsReviewInput
 }[] {
-  return documents.map((doc) => ({
-    revisionId: doc.revisionId,
-    normalizedHash: hash(doc),
-    source: {
-      sourceId: null,
-      expected: { revisionId: null, generation: 0 },
-      correction: null,
-      fields: {
-        sourceKind: doc.kind === 'api_price' ? 'official_price' : 'public_statistics',
-        publisher: doc.publisher,
-        sourceLocation: doc.sourceLocation,
-        accessMethod: 'link',
-        sourceUnit: doc.unit,
-        sourceSchemaVersion: publishedPublicEconomicSourceMarker(doc.revisionId, hash(doc)),
-        catalogSourceId: null,
+  const plans = documents.map(
+    (doc): ReturnType<typeof preparePublishedPublicEconomicSources>[number] => ({
+      revisionId: doc.revisionId,
+      normalizedHash: hash(doc),
+      source: {
+        sourceId: null,
+        expected: { revisionId: null, generation: 0 },
+        correction: null,
+        fields: {
+          sourceKind: doc.kind === 'api_price' ? 'official_price' : 'public_statistics',
+          publisher: doc.publisher,
+          sourceLocation: doc.sourceLocation,
+          accessMethod: 'link',
+          sourceUnit: doc.unit,
+          sourceSchemaVersion: publishedPublicEconomicSourceMarker(doc.revisionId, hash(doc)),
+          catalogSourceId: null,
+        },
       },
-    },
-    rights: {
-      evidenceLocation: doc.license.evidenceLocation,
-      permissions: {
-        read: 'allowed',
-        store: 'allowed',
-        process: 'allowed',
-        internal_report: 'allowed',
-        external_report: 'allowed',
-        redistribute: 'allowed',
+      rights: {
+        evidenceLocation: doc.license.evidenceLocation,
+        permissions: {
+          read: 'allowed',
+          store: 'allowed',
+          process: 'allowed',
+          internal_report: 'allowed',
+          external_report: 'allowed',
+          redistribute: 'allowed',
+        },
+        validFrom: null,
+        validUntil: null,
+        attribution: doc.license.attribution,
+        restrictions: doc.license.restrictions,
       },
-      validFrom: null,
-      validUntil: null,
-      attribution: doc.license.attribution,
-      restrictions: doc.license.restrictions,
-    },
-  }))
+    }),
+  )
+  return [...plans, prepareMoelPublishedLaborSource(), ...prepareAwsPublicGpuSources()]
 }
 
 /** 기존 배포 파일을 보존하고 새 자료를 합성합니다. DB 등록이 없으면 sourceRevisionId는 null입니다. */
 export class PublishedPublicEconomicRegistry implements PublicEconomicInputReader {
+  private readonly additions: readonly PublicEconomicInputReader[]
   constructor(
     private readonly bindings: PublishedPublicEconomicBindingReader,
     private readonly legacy: PublicEconomicInputReader = new BundledPublicEconomicRegistry(),
-  ) {}
+  ) {
+    this.additions = [
+      new MoelPublishedLaborReference({ bindings }),
+      new KepcoPublicElectricityLeaf(bindings),
+      new AwsPublicGpuEconomicRegistry(bindings),
+    ]
+  }
   async list() {
     const inventory = await this.legacy.list()
+    const additions = (await Promise.all(this.additions.map((reader) => reader.list()))).flat()
     return inventory.map((row) => {
       const doc = documents.find((value) => value.kind === row.kind)
-      if (!doc) return row
+      const added = additions.filter((value) => value.kind === row.kind)
+      if (!doc && !added.length) return row
       return {
         ...row,
         availability: 'fixed_reference' as const,
         revisions: [
           ...row.revisions,
-          {
-            revisionId: doc.revisionId,
-            itemCount: doc.kind === 'api_price' ? api.models.length * 2 : 1,
-            normalizedHash: hash(doc),
-          },
+          ...(doc
+            ? [
+                {
+                  revisionId: doc.revisionId,
+                  itemCount: doc.kind === 'api_price' ? api.models.length * 2 : 1,
+                  normalizedHash: hash(doc),
+                },
+              ]
+            : []),
+          ...added.flatMap((value) => value.revisions),
         ],
         limitations: [
-          ...row.limitations,
+          ...(row.availability === 'fixed_reference' ? row.limitations : []),
+          ...added.flatMap((value) => value.limitations),
           '새 공개 snapshot도 DB 출처·현재 권리 등록과 명시적인 기간 가정이 필요합니다.',
         ],
       }
@@ -123,7 +150,13 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
     const doc = documents.find(
       (value) => value.kind === request.kind && value.revisionId === request.revisionId,
     )
-    if (!doc) return this.legacy.listFixedItems(request)
+    if (!doc) {
+      for (const reader of this.additions) {
+        const items = await reader.listFixedItems(request)
+        if (items.length) return items
+      }
+      return this.legacy.listFixedItems(request)
+    }
     const ids =
       doc.kind === 'api_price'
         ? api.models.flatMap((model) =>
@@ -160,7 +193,13 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
     const doc = documents.find(
       (value) => value.kind === request.kind && value.revisionId === request.revisionId,
     )
-    if (!doc) return this.legacy.readFixed(request)
+    if (!doc) {
+      for (const reader of this.additions) {
+        const value = await reader.readFixed(request)
+        if (value) return value
+      }
+      return this.legacy.readFixed(request)
+    }
     const model = api.models.find(
       (value) =>
         request.itemId === `${value.model}:input_token` ||
@@ -224,7 +263,13 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
     const doc = documents.find(
       (value) => value.kind === request.kind && value.revisionId === request.revisionId,
     )
-    if (!doc) return this.legacy.readInput(request)
+    if (!doc) {
+      for (const reader of this.additions) {
+        const value = await reader.readInput(request)
+        if (value) return value
+      }
+      return this.legacy.readInput(request)
+    }
     const metadata = await this.readFixed(request)
     if (!metadata) return null
     const fixed = {

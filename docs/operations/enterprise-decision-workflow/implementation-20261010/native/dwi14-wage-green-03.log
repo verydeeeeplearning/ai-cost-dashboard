@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/moel-published-labor-reference.test.ts (2 tests | 1 failed) 3518ms
+   ❯ 공식 임금의 실제 공개 등록과 현재 권리 (2)
+     × 기존 공개 writer 등록 후 실제 입력을 읽고 처리권 회수시 계산만 차단한다 94ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/moel-published-labor-reference.test.ts > 공식 임금의 실제 공개 등록과 현재 권리 > 기존 공개 writer 등록 후 실제 입력을 읽고 처리권 회수시 계산만 차단한다
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ test/integration/db/enterprise/moel-published-labor-reference.test.ts:110:35
+    108|       source.source.id,
+    109|       { ...plan.rights, permissions: { ...plan.rights.permissions, pro…
+    110|       { revisionId: rights.rights.id, generation: 1 },
+       |                                   ^
+    111|     )
+    112|     const after = await inputs.execute(usage)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  06:57:33
+   Duration  9.27s (transform 44%, tests 39%, import 16%)
+

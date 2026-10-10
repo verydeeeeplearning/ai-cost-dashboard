@@ -65,8 +65,12 @@ describe('HTML 가격표의 Scrapling 호출(2D 7-7)', () => {
     expect(new Headers(init.headers).has('authorization')).toBe(false)
   })
 
-  it('공통 HTML 등록부 8개의 주소와 원문 한도가 서버 출처 등록부와 같다', () => {
-    expect(Object.keys(htmlSources)).toHaveLength(8)
+  it('공통 HTML 등록부의 가격표와 노동부 자료 주소·원문 한도가 서버 출처 등록부와 같다', () => {
+    expect(Object.keys(htmlSources)).toHaveLength(9)
+    expect(htmlSources['moel-labor-release-20260226']).toEqual({
+      url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156746270',
+      maxBytes: 1048576,
+    })
     for (const [key, value] of Object.entries(htmlSources)) {
       const endpoint = sourceEndpointOf(key)!
       const url = new URL(value.url)

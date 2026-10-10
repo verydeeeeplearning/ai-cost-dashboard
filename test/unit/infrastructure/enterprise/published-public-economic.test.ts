@@ -88,10 +88,16 @@ describe('확인한 공개 가격과 환율의 고정 입력', () => {
   })
   it('실제 출처 writer용 입력에 라이선스와 hash binding을 보존한다', () => {
     const plans = preparePublishedPublicEconomicSources()
-    expect(plans).toHaveLength(2)
+    expect(plans.map((plan) => plan.revisionId)).toEqual(
+      expect.arrayContaining([
+        'gemini-api-2026-10-11',
+        'ecb-fx-2026-10-09',
+        'moel-labor-2025-2026-02-26',
+      ]),
+    )
     for (const plan of plans) {
       expect(plan.source.fields.sourceSchemaVersion).toContain(plan.normalizedHash)
-      expect(plan.rights.evidenceLocation).toMatch(/^https:/)
+      expect(plan.rights.evidenceLocation).toMatch(/^(https:|document:)/)
       expect(plan.rights.attribution).toBeTruthy()
       expect(plan.rights.restrictions.length).toBeGreaterThan(0)
     }

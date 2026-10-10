@@ -1,0 +1,311 @@
+{
+  "baseCommit": "208a4c8bc0ad3ab1cc48aec9c1306e9fddefc9de",
+  "status": "in_progress",
+  "parallelModel": "gpt-6.1-sol",
+  "scope": [
+    "DWI-11",
+    "DWI-12",
+    "DWI-13",
+    "DWI-14"
+  ],
+  "sourceFiles": {
+    "src/application/enterprise/ports/public-economic-references.ts": {
+      "sha256": "f759307757a7f8a8fd08906cefc187e9da770617273c6a6c2092c8724b499708",
+      "normalizedLfSha256": "f759307757a7f8a8fd08906cefc187e9da770617273c6a6c2092c8724b499708"
+    },
+    "src/infrastructure/enterprise/published-public-economic-registry.ts": {
+      "sha256": "00284833fbc65f54c79bc1b7a7db3028bd774d00a847483c3cd81c40ed34341a",
+      "normalizedLfSha256": "00284833fbc65f54c79bc1b7a7db3028bd774d00a847483c3cd81c40ed34341a"
+    },
+    "src/infrastructure/enterprise/published-public-economic-source-marker.ts": {
+      "sha256": "4dca2e234b28af5910fbdb573033fe485c61dc8a044ae0bee5cf7125391d7276",
+      "normalizedLfSha256": "4dca2e234b28af5910fbdb573033fe485c61dc8a044ae0bee5cf7125391d7276"
+    },
+    "src/infrastructure/enterprise/aws-public-gpu-economic-registry.ts": {
+      "sha256": "7ad254374dcb37e9240a2f15e6244a46da32e324b24d494712aeb446c011a86d",
+      "normalizedLfSha256": "7ad254374dcb37e9240a2f15e6244a46da32e324b24d494712aeb446c011a86d"
+    },
+    "src/infrastructure/enterprise/kepco-public-electricity-leaf.ts": {
+      "sha256": "c0e3326164e5a814406b8d2f0b09123fa50bffadf91b28078f5e923a385f6dc5",
+      "normalizedLfSha256": "c0e3326164e5a814406b8d2f0b09123fa50bffadf91b28078f5e923a385f6dc5"
+    },
+    "src/infrastructure/enterprise/moel-published-labor-reference.ts": {
+      "sha256": "d40e82dc60e25a0a362d79bd5c36adacf2e11d1fe3b133af5fce691ed2268ad9",
+      "normalizedLfSha256": "d40e82dc60e25a0a362d79bd5c36adacf2e11d1fe3b133af5fce691ed2268ad9"
+    },
+    "src/infrastructure/persistence/aws-public-gpu-snapshot-schema.ts": {
+      "sha256": "57ab1fb9583ffb2f7f5ca35047e10c483b8a7efb3190ebe660524f1270fb046d",
+      "normalizedLfSha256": "57ab1fb9583ffb2f7f5ca35047e10c483b8a7efb3190ebe660524f1270fb046d"
+    },
+    "src/infrastructure/persistence/moel-labor-snapshot-schema.ts": {
+      "sha256": "d4e1c61b12d7d6f0d2265e07c8baeff4a8e69bf0fdba859be1ca5d85d361c53a",
+      "normalizedLfSha256": "d4e1c61b12d7d6f0d2265e07c8baeff4a8e69bf0fdba859be1ca5d85d361c53a"
+    },
+    "src/infrastructure/reference-data/public-economic/aws-ec2-tokyo-gpu-2026-10-11.json": {
+      "sha256": "e1d020dc8cca302a8b48e624921a44a19d0965f0d69f16a1a5ccc9e8ca464dde",
+      "normalizedLfSha256": "e1d020dc8cca302a8b48e624921a44a19d0965f0d69f16a1a5ccc9e8ca464dde"
+    },
+    "src/infrastructure/reference-data/public-economic/kepco-general-a2-2026-05-26.json": {
+      "sha256": "382b488c7187249573a95bdf495bf1a30ebdae43d7041e52049c3ae6c71bbea2",
+      "normalizedLfSha256": "382b488c7187249573a95bdf495bf1a30ebdae43d7041e52049c3ae6c71bbea2"
+    },
+    "src/infrastructure/reference-data/public-economic/moel-labor-2025-2026-02-26.json": {
+      "sha256": "3c60ceecadd778e638e3fd304564f716c29981df884e74697709cdc18e85dbf8",
+      "normalizedLfSha256": "3c60ceecadd778e638e3fd304564f716c29981df884e74697709cdc18e85dbf8"
+    },
+    "src/infrastructure/ingestion/html/sources.json": {
+      "sha256": "b5cd520dbd25bbc72a6ffc18c62744b3a8ddbb9de2e99cde0d67579d4846bb07",
+      "normalizedLfSha256": "b5cd520dbd25bbc72a6ffc18c62744b3a8ddbb9de2e99cde0d67579d4846bb07"
+    },
+    "test/integration/db/enterprise/published-public-economic.test.ts": {
+      "sha256": "272f02568b98d2c9de67ca42f42f396e6d0a435c939486ea23aad4db6f88d4f7",
+      "normalizedLfSha256": "272f02568b98d2c9de67ca42f42f396e6d0a435c939486ea23aad4db6f88d4f7"
+    },
+    "test/integration/db/enterprise/moel-published-labor-reference.test.ts": {
+      "sha256": "f303d9e96d5e74f259947d7052ef794af607d43ed90ea0dcea702e41a2313e2f",
+      "normalizedLfSha256": "f303d9e96d5e74f259947d7052ef794af607d43ed90ea0dcea702e41a2313e2f"
+    },
+    "test/integration/http/enterprise/public-economic-references-api.test.ts": {
+      "sha256": "ee710b1b72184c3fb616c80654a6edbd6dd291c5988e364e9a368a2993714e34",
+      "normalizedLfSha256": "ee710b1b72184c3fb616c80654a6edbd6dd291c5988e364e9a368a2993714e34"
+    },
+    "test/support/scrapling-http-flow.ts": {
+      "sha256": "696c5ae82d6937d6b12e0aafcbb5ac7c6b3b671da4bbb158808c921f8466d6da",
+      "normalizedLfSha256": "696c5ae82d6937d6b12e0aafcbb5ac7c6b3b671da4bbb158808c921f8466d6da"
+    },
+    "test/unit/infrastructure/enterprise/published-public-economic.test.ts": {
+      "sha256": "dec6d16a460bc3b4ba556f93e50306c19de603af04c023ed10f7f693ca42cb12",
+      "normalizedLfSha256": "dec6d16a460bc3b4ba556f93e50306c19de603af04c023ed10f7f693ca42cb12"
+    },
+    "test/unit/infrastructure/enterprise/published-labor-inputs.test.ts": {
+      "sha256": "ec3f1e61d7b7173b3ea3c0e2dfab9bbaaf8f199f8164cb47101944848b6ba21f",
+      "normalizedLfSha256": "ec3f1e61d7b7173b3ea3c0e2dfab9bbaaf8f199f8164cb47101944848b6ba21f"
+    },
+    "test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts": {
+      "sha256": "3a79e5c4ebbded4a4a9892f2d072a1ac4012409c0befdd60b7e7322fd5d4501d",
+      "normalizedLfSha256": "3a79e5c4ebbded4a4a9892f2d072a1ac4012409c0befdd60b7e7322fd5d4501d"
+    },
+    "test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts": {
+      "sha256": "623fa990529b758915c69c2a0c8d509a03881637b1a5464759f2457a1b54050f",
+      "normalizedLfSha256": "623fa990529b758915c69c2a0c8d509a03881637b1a5464759f2457a1b54050f"
+    },
+    "test/unit/infrastructure/enterprise/moel-published-labor-reference.test.ts": {
+      "sha256": "adf861542cf05bcb02a1f6f0b27f6d2aceb90649893ca44cc5e6e17f8a180918",
+      "normalizedLfSha256": "adf861542cf05bcb02a1f6f0b27f6d2aceb90649893ca44cc5e6e17f8a180918"
+    },
+    "test/unit/infrastructure/ingestion/scrapling-fetch.test.ts": {
+      "sha256": "a83342e4ce61773f7b52ae98b24e5fba9144ff97e0287b1e91d2b7145923b144",
+      "normalizedLfSha256": "a83342e4ce61773f7b52ae98b24e5fba9144ff97e0287b1e91d2b7145923b144"
+    }
+  },
+  "checks": {
+    "dwi11-public-final-regression": {
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-public-final-regression-result.json",
+      "sha256": "ac3173369240a7a4439e2e044edbaefe56db8d3c293fd314bb4d3996f8490825",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/infrastructure/enterprise/published-labor-inputs.test.ts",
+        "test/unit/infrastructure/enterprise/published-public-economic.test.ts",
+        "test/unit/infrastructure/enterprise/public-economic-inputs.test.ts",
+        "test/unit/infrastructure/enterprise/public-economic-registry.test.ts",
+        "test/unit/infrastructure/enterprise/moel-published-labor-reference.test.ts",
+        "test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts",
+        "test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts",
+        "test/unit/infrastructure/ingestion/scrapling-fetch.test.ts",
+        "test/unit/domain/enterprise/labor-and-fx-reference.test.ts",
+        "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+        "test/unit/domain/enterprise/decision-provider-unit-cost.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-reference-costs.test.ts",
+        "test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts",
+        "test/integration/db/enterprise/published-public-economic.test.ts",
+        "test/integration/db/enterprise/moel-published-labor-reference.test.ts",
+        "test/integration/http/enterprise/public-economic-references-api.test.ts",
+        "test/integration/application/enterprise/decision-model-workflow.test.ts",
+        "test/integration/db/enterprise/decision-analysis-models.test.ts",
+        "test/integration/http/enterprise/decision-sensitivity-jobs.test.ts",
+        "--maxWorkers",
+        "1",
+        "--hookTimeout",
+        "60000",
+        "--testTimeout",
+        "30000"
+      ],
+      "exitCode": 0
+    },
+    "dwi11-public-final-gpu": {
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-public-final-gpu-result.json",
+      "sha256": "f6d0cf119148dc60153effd0838becc9edecd182f8209703afaf6a3925520d66",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts",
+        "--maxWorkers",
+        "1"
+      ],
+      "exitCode": 0
+    },
+    "dwi11-public-final-http": {
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-public-final-http-result.json",
+      "sha256": "c9e78cd0df7ffb6f0c65be13906c957c32a793737188e97a2773f110b51184c5",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/public-economic-references-api.test.ts",
+        "--maxWorkers",
+        "1",
+        "--hookTimeout",
+        "60000",
+        "--testTimeout",
+        "30000"
+      ],
+      "exitCode": 0
+    },
+    "dwi11-public-final-typecheck": {
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-public-final-typecheck-result.json",
+      "sha256": "c12bf2c1f54a28d0307d19977edac1f58a8ab556d09dd8e85194d674328064b8",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    "dwi11-public-final-lint-green": {
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-public-final-lint-green-result.json",
+      "sha256": "29851a54114263052e25e2e63578b6a66dc752fc760bf7ff5fc9e884113073fe",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "--max-warnings",
+        "0",
+        "src/application/enterprise/ports/public-economic-references.ts",
+        "src/infrastructure/enterprise/published-public-economic-registry.ts",
+        "src/infrastructure/enterprise/published-public-economic-source-marker.ts",
+        "src/infrastructure/enterprise/aws-public-gpu-economic-registry.ts",
+        "src/infrastructure/enterprise/kepco-public-electricity-leaf.ts",
+        "src/infrastructure/enterprise/moel-published-labor-reference.ts",
+        "src/infrastructure/persistence/aws-public-gpu-snapshot-schema.ts",
+        "src/infrastructure/persistence/moel-labor-snapshot-schema.ts",
+        "test/integration/db/enterprise/published-public-economic.test.ts",
+        "test/integration/db/enterprise/moel-published-labor-reference.test.ts",
+        "test/integration/http/enterprise/public-economic-references-api.test.ts",
+        "test/support/scrapling-http-flow.ts",
+        "test/unit/infrastructure/enterprise/published-public-economic.test.ts",
+        "test/unit/infrastructure/enterprise/published-labor-inputs.test.ts",
+        "test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts",
+        "test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts",
+        "test/unit/infrastructure/enterprise/moel-published-labor-reference.test.ts",
+        "test/unit/infrastructure/ingestion/scrapling-fetch.test.ts"
+      ],
+      "exitCode": 0
+    },
+    "dwi11-public-final-format-check": {
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-public-final-format-check-result.json",
+      "sha256": "d6b37ec32473964421daf85cf633decbd1c3539222c4328826cb61ef38d324b9",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/application/enterprise/ports/public-economic-references.ts",
+        "src/infrastructure/enterprise/published-public-economic-registry.ts",
+        "src/infrastructure/enterprise/published-public-economic-source-marker.ts",
+        "src/infrastructure/enterprise/aws-public-gpu-economic-registry.ts",
+        "src/infrastructure/enterprise/kepco-public-electricity-leaf.ts",
+        "src/infrastructure/enterprise/moel-published-labor-reference.ts",
+        "src/infrastructure/persistence/aws-public-gpu-snapshot-schema.ts",
+        "src/infrastructure/persistence/moel-labor-snapshot-schema.ts",
+        "src/infrastructure/reference-data/public-economic/aws-ec2-tokyo-gpu-2026-10-11.json",
+        "src/infrastructure/reference-data/public-economic/kepco-general-a2-2026-05-26.json",
+        "src/infrastructure/reference-data/public-economic/moel-labor-2025-2026-02-26.json",
+        "src/infrastructure/ingestion/html/sources.json",
+        "test/integration/db/enterprise/published-public-economic.test.ts",
+        "test/integration/db/enterprise/moel-published-labor-reference.test.ts",
+        "test/integration/http/enterprise/public-economic-references-api.test.ts",
+        "test/support/scrapling-http-flow.ts",
+        "test/unit/infrastructure/enterprise/published-public-economic.test.ts",
+        "test/unit/infrastructure/enterprise/published-labor-inputs.test.ts",
+        "test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts",
+        "test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts",
+        "test/unit/infrastructure/enterprise/moel-published-labor-reference.test.ts",
+        "test/unit/infrastructure/ingestion/scrapling-fetch.test.ts",
+        "docs/HANDOVER.md",
+        "docs/HANDOFF_decision-workflow.md",
+        "docs/plans/PLAN_enterprise-decision-workflow-implementation.md",
+        "docs/plans/enterprise-decision-workflow/02-public-data-and-calculation.md",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/README.md",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/public-sources-20261011/README.md"
+      ],
+      "exitCode": 0
+    },
+    "dwi11-public-sources-arch": {
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-public-sources-arch-result.json",
+      "sha256": "6fd1223f4fdbab8c6ce23b1572631a1f34085ea7a3febf65f24c9e4460f267f8",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0
+    },
+    "dwi11-public-sources-static": {
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-public-sources-static-result.json",
+      "sha256": "8ced7f40d5dc9873a74f9940c40a6f0b3ac8dc20f5deab1aa2a80aa7d8333737",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "check:static"
+      ],
+      "exitCode": 0
+    }
+  },
+  "tests": {
+    "integratedFiles": 19,
+    "integratedPassed": 128,
+    "additionalGpuPassed": 6,
+    "additionalHttpPassed": 6,
+    "additionalRunsOverlapIntegratedSuite": true
+  },
+  "preservedLedgers": {
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/execution-ledger.csv": "e7ea179f31502b4af798a649d3fd12d8395b8703adcfe6983ef9b5ca89ea5b1b"
+  },
+  "analysisArtifact": "2bfe763cd658eba67f9ddcd9f7219275b230ec6fd57b9dbc1442b35415f3c2cd",
+  "remaining": [
+    "직무별 임금 선택과 안건 모델 적용",
+    "GPU 관측가격의 안건 계산 및 사용 조건 확인",
+    "국내 요금의 적용 조건·사용권·최종 청구 계산",
+    "거시 자료",
+    "전체 화면·통합 품질 검증"
+  ],
+  "notRun": [
+    "전체 build(기존 1GiB 예약이 8GiB 저장 상한을 초과)",
+    "전체 coverage/e2e/platform/browser/performance",
+    "실제 고객 연결·운영 DB·push·배포"
+  ],
+  "browserChanged": false,
+  "databaseSchemaChanged": false,
+  "userServersPreserved": {
+    "3192": 14192,
+    "3193": 70116
+  },
+  "review": {
+    "agent": "snapshot_rights",
+    "scope": "common registry, public input port, Scrapling allowlist and fixture loop",
+    "findings": []
+  }
+}

@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/moel-published-labor-reference.test.ts (2 tests | 1 failed) 3525ms
+   ❯ 공식 임금의 실제 공개 등록과 현재 권리 (2)
+     × 기존 공개 writer 등록 후 실제 입력을 읽고 처리권 회수시 계산만 차단한다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/moel-published-labor-reference.test.ts > 공식 임금의 실제 공개 등록과 현재 권리 > 기존 공개 writer 등록 후 실제 입력을 읽고 처리권 회수시 계산만 차단한다
+InvalidInputError: 비밀 값이 없는 HTTPS 또는 불투명 문서 식별자가 필요합니다.
+ ❯ assertEvidenceLocation src/domain/enterprise/evidence-source.ts:56:9
+     54|   }
+     55|   if (/^(upload|document):[A-Za-z0-9._:-]{1,200}$/.test(value)) return
+     56|   throw new InvalidInputError(
+       |         ^
+     57|     'location',
+     58|     '비밀 값이 없는 HTTPS 또는 불투명 문서 식별자가 필요합니다.',
+ ❯ assertEnterpriseEvidenceSourceRevision src/domain/enterprise/evidence-source.ts:157:3
+ ❯ src/application/enterprise/use-cases/revise-evidence.ts:93:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  06:56:13
+   Duration  9.16s (transform 44%, tests 40%, import 16%)
+

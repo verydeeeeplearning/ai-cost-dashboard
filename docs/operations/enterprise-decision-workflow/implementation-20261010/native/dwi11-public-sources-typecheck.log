@@ -1,0 +1,10 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/db/enterprise/moel-published-labor-reference.test.ts(43,181): error TS2339: Property 'rights' does not exist on type 'EnterpriseSourceRightsRevision'.
+test/unit/infrastructure/enterprise/published-labor-inputs.test.ts(55,34): error TS2322: Type 'Promise<{ state: "available" | "withdrawn"; rights: { sourceKind: string; sourceRevisionId: string; checkedAt: string | null; evidenceLocation: string | null; permissions: Readonly<Record<"read" | "store" | "process" | "internal_report" | "external_report" | "redistribute", EnterpriseSourcePermissionState>>; ... 11 ...' is not assignable to type 'Promise<Omit<PublicEconomicCurrentAccess, "at">>'.
+  Type '{ state: "available" | "withdrawn"; rights: { sourceKind: string; sourceRevisionId: string; checkedAt: string | null; evidenceLocation: string | null; permissions: EnterpriseSourcePermissions; ... 11 more ...; createdBy: string; }; }' is not assignable to type 'Omit<PublicEconomicCurrentAccess, "at">'.
+    The types of 'rights.sourceKind' are incompatible between these types.
+      Type 'string' is not assignable to type '"official_price" | "public_benchmark" | "public_statistics" | "editorial_assessment" | "organization_invoice" | "telemetry" | "labor_record" | "commercial_contract" | "user_assumption" | "synthetic_fixture"'.
+ ELIFECYCLE  Command failed with exit code 2.
