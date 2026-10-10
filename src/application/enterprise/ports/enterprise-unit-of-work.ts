@@ -29,9 +29,11 @@ import type {
   DecisionWorkflowReader,
   DecisionWorkflowRepository,
 } from './decision-workflow-repository'
+import type { DecisionFactReader, DecisionFactRepository } from './decision-fact-repository'
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly facts?: DecisionFactReader
   readonly workflow?: DecisionWorkflowReader
   readonly providerOfferings?: ProviderOfferingReader
   readonly contractRecognitionPolicies?: Pick<ContractRecognitionPolicyRepository, 'getRevision'>
@@ -110,6 +112,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly facts?: DecisionFactRepository
   readonly workflow?: DecisionWorkflowRepository
   readonly providerOfferings?: ProviderOfferingRepository
   readonly contractRecognitionPolicies?: ContractRecognitionPolicyRepository

@@ -230,7 +230,7 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 
 ## DWI-07 증분 수집과 재전송 처리
 
-- [ ] 완료 — 상태: `planned`. 단계: M1 최소 자동 연동. 책임: 연동·DB 담당.
+- [x] 완료 — 상태: `verified_local`. 단계: M1 최소 자동 연동. 책임: 연동·DB 담당.
 - 착수 선행: DWI-04의 저장 계약과 DWI-06의 생성기·포트·단위 검증입니다. DWI-06의 최종 SQL/CSV 검증 완료를 기다리는 순환 조건이 아닙니다.
 - 연결: 기존 E02-2, E06-1 / 요구 R02, R14 / 주 수용 기준 DBE-07.
 - 화면: D01, D02, D04. 그래프: 해당 없음 또는 공통 계약.
@@ -240,7 +240,7 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 - 기존: [src/domain/enterprise/revision.ts](../../../src/domain/enterprise/revision.ts)
 - 기존: [src/infrastructure/db/enterprise-observation-unit-of-work.ts](../../../src/infrastructure/db/enterprise-observation-unit-of-work.ts)
 - 제안: `src/application/enterprise/use-cases/ingest-decision-facts.ts`
-- 제안: `test/integration/infrastructure/decision-fact-ingestion.test.ts`
+- 제안: `test/integration/db/enterprise/decision-fact-ingestion.test.ts`
 
 **작업·계약 영향**
 
@@ -262,7 +262,7 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 
 **Notes & Learnings**
 
-- 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+- 2026-10-10: 원천 사실·receipt·checkpoint·audit의 SQL 원자성, 재전송·재시작·늦은 도착·현재 권한·격리와 요청 시각 경계를 구현했습니다. 24개 수집 SQL을 포함한 74개 시험과 타입·변경 lint/format·계층·DB 정합성을 통과했습니다. [저장 계약과 한계](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-07-contract.md), [결과](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-07/result.json)를 따릅니다. 경제 원장 대사·HTTP/UI/CSV·실제 PostgreSQL 경합은 후속 작업입니다.
 
 ## DWI-08 정정과 불변 개정 및 영향 추적
 

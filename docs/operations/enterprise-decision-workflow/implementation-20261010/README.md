@@ -26,8 +26,9 @@ Main 재사용의297개 회귀·컴포넌트 harness와 이전 전체 시험/빌
 - DWI-03: [현재 권한 투영](DWI-03-contract.md)과21개 신규 시험을 구현했습니다. 요청 후 이용권 만료도 현재 Clock으로 차단합니다. 전체104개 시험과 타입·변경 lint/format·계층 검사를 통과했습니다. [증거](DWI-03/result.json)
 - DWI-04: [typed 저장과 UoW](DWI-04-contract.md)를 구현했습니다. 신규18개 포함71개 시험, 타입·변경 lint/format·DB 정합성·계층 검사를 통과했습니다.0055는 격리 PGlite에만 적용했습니다. [증거](DWI-04/result.json)
 - DWI-05: [최소 연동 계약](DWI-05-contract.md)을 구현·검증했습니다. 물리 연결 단위의 추정 공수·공개 대체 입력·필수 고객 사실과 연결 보류를 구분합니다. [증거](DWI-05/result.json)
-- DWI-06: [합성 원천 생성기](DWI-06-contract.md)를 구현했습니다. 3개 업무와9개 자료군, 통합/품질 분리, 지연/정정·부분 적용/롤백·고정 공개 참조를 검증했습니다. 실제 SQL/CSV 검증은 남아 있으므로 implemented_local입니다. [증거](DWI-06/result.json)
-- 이번 범위의 최종 검사: 신규27개+기존41개=68개, 타입·변경 lint/format·계층 검사 통과. 고객 endpoint 호출0회입니다.
-- 다음 작업: DWI-07 증분 수집·재전송과 DWI-08 정정 저장입니다. 전체48개 중5개는 verified_local, DWI-06은 implemented_local, 나머지42개는 planned입니다. 전체 목표는 계속 진행 중입니다.
+- DWI-06: [합성 원천 생성기](DWI-06-contract.md)를 구현했습니다. 3개 업무와9개 자료군, 통합/품질 분리, 지연/정정·부분 적용/롤백·고정 공개 참조를 검증했습니다. 원천 SQL 저장은 DWI-07에서 추가 검증했으며 화면·CSV 검증은 남아 있으므로 implemented_local입니다. [초기 증거](DWI-06/result.json)
+- DWI-05/06 범위의 최종 검사: 신규27개+기존41개=68개, 타입·변경 lint/format·계층 검사 통과. 고객 endpoint 호출0회입니다.
+- DWI-07: [원천 수집·재전송 저장](DWI-07-contract.md)을 구현했습니다. 불변 사실·receipt·checkpoint·audit의 원자성, 재전송/지연/정정 도착·합성 시계 진행과 현재 권한을 실제 격리 SQL에서 확인했습니다. 수집 SQL24개를 포함한8개 파일·74개 시험과 타입·변경 lint/format·계층·DB 정합성 검사를 통과했습니다. [증거](DWI-07/result.json)
+- 다음 작업: DWI-08 정정 사슬·유효 개정·영향 추적과 DWI-09 업무 매핑·배부입니다. 전체48개 중 DWI-01~05·07의6개는 verified_local, DWI-06은 implemented_local, 나머지41개는 planned입니다. 원천 저장은 경제 원장의 확정 금액·화면·CSV 완료와 구분하며 전체 목표를 유지합니다.
 
 제품 전체·고객 연결·운영 반영 완료는 아직 아닙니다. 실제 제품 시험 결과는 `native/`의 각 실행 기록과 작업별 결과에 추가합니다.

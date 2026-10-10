@@ -29,6 +29,7 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.fact_batch_recorded': '원천 자료 수집 결과 기록',
   'provider.offering.created': '공급상품 등록',
   'provider.offering.revised': '공급상품 개정',
   'provider.price.recorded': '공급상품 가격 기록',

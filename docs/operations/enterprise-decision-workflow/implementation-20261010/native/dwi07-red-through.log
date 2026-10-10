@@ -1,0 +1,121 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-fact-ingestion.test.ts (24 tests | 3 failed) 9400ms
+   ❯ 원천 사실의 SQL 수집·재전송 (24)
+     × 요청한 through 이후의 watermark를 수집 위치로 확정하지 않는다 125ms
+     × 요청한 through 이후의 dataThrough를 수집 위치로 확정하지 않는다 147ms
+     × 원천이 batch 형식 자체를 깨뜨리면 저장 전에 명시적으로 거부한다 51ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-fact-ingestion.test.ts > 원천 사실의 SQL 수집·재전송 > 요청한 through 이후의 watermark를 수집 위치로 확정하지 않는다
+AssertionError: promise resolved "{ receipt: { …(17) }, replayed: false }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "receipt": {
++     "acceptedCount": 20,
++     "batchHash": "1e653829c9de464249f99f0a19b599a347fed800512c58c851e6ac9100f95bc4",
++     "dataMode": "demo",
++     "dataThrough": "2026-04-30T15:00:00.000Z",
++     "duplicateCount": 0,
++     "generation": 1,
++     "id": "e9e81535-7e16-4d56-989c-cb738185fbb8",
++     "inputCursor": null,
++     "nextCursor": "97a5e57420adb1340a3be0c0849eba5e1cb5950e8732dcb055f8ebd2812af5e1",
++     "organizationId": "00000000-0000-4000-8000-000000000201",
++     "receivedAt": "2026-10-10T00:00:00.000Z",
++     "rejectedCount": 0,
++     "rejectionCode": null,
++     "retryAfter": null,
++     "sourceId": "synthetic-commerce-ca16483c0a31ecb0:integrated",
++     "status": "applied",
++     "watermark": "2026-10-10T00:00:00.000Z",
++   },
++   "replayed": false,
+  }
+
+ ❯ test/integration/db/enterprise/decision-fact-ingestion.test.ts:532:129
+    530|     const f = await fixture()
+    531|     vi.spyOn(f.feed, 'readBatch').mockResolvedValue({ ...f.batch, [fie…
+    532|     await expect(f.collector.syncOnce(context, { scope, sourceId: f.so…
+       |                                                                                                                                 ^
+    533|     expect(await state(f.sourceId)).toBeNull()
+    534|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-fact-ingestion.test.ts > 원천 사실의 SQL 수집·재전송 > 요청한 through 이후의 dataThrough를 수집 위치로 확정하지 않는다
+AssertionError: promise resolved "{ receipt: { …(17) }, replayed: false }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "receipt": {
++     "acceptedCount": 20,
++     "batchHash": "32faf10b5fdefebcb1e20f6c38c7c6cb5fc2df12fd0687a90edb63eb76bba53d",
++     "dataMode": "demo",
++     "dataThrough": "2026-10-10T00:00:00.000Z",
++     "duplicateCount": 0,
++     "generation": 1,
++     "id": "22f94252-de4e-4d8b-bbd5-00e7c4348005",
++     "inputCursor": null,
++     "nextCursor": "3c1072798d797655bb4f8438660e541d3947f479669f42431e762f2e3f614fbc",
++     "organizationId": "00000000-0000-4000-8000-000000000201",
++     "receivedAt": "2026-10-10T00:00:00.000Z",
++     "rejectedCount": 0,
++     "rejectionCode": null,
++     "retryAfter": null,
++     "sourceId": "synthetic-commerce-8dff97ccc5c9d59c:integrated",
++     "status": "applied",
++     "watermark": "2026-05-01T15:00:00.000Z",
++   },
++   "replayed": false,
+  }
+
+ ❯ test/integration/db/enterprise/decision-fact-ingestion.test.ts:532:129
+    530|     const f = await fixture()
+    531|     vi.spyOn(f.feed, 'readBatch').mockResolvedValue({ ...f.batch, [fie…
+    532|     await expect(f.collector.syncOnce(context, { scope, sourceId: f.so…
+       |                                                                                                                                 ^
+    533|     expect(await state(f.sourceId)).toBeNull()
+    534|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-fact-ingestion.test.ts > 원천 사실의 SQL 수집·재전송 > 원천이 batch 형식 자체를 깨뜨리면 저장 전에 명시적으로 거부한다
+AssertionError: expected TypeError: Cannot read properties of null… to match object { code: 'MALFORMED_REQUEST' }
+
+- Expected
++ Received
+
+- {
+-   "code": "MALFORMED_REQUEST",
++ TypeError {
++   "message": "Cannot read properties of null (reading 'cursor')",
+  }
+
+ ❯ test/integration/db/enterprise/decision-fact-ingestion.test.ts:539:106
+    537|     const f = await fixture()
+    538|     vi.spyOn(f.feed, 'readBatch').mockResolvedValue(null as unknown as…
+    539|     await expect(f.collector.syncOnce(context, { scope, sourceId: f.so…
+       |                                                                                                          ^
+    540|     expect(await state(f.sourceId)).toBeNull()
+    541|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 21 passed (24)
+   Start at  16:12:31
+   Duration  18.39s (tests 53%, import 27%, transform 19%)
+

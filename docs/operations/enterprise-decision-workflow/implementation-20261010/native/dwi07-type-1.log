@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/presentation/components/platform/audit-log.tsx(134,24): error TS7053: Element implicitly has an 'any' type because expression of type 'ActivityAction' can't be used to index type '{ readonly 'provider.offering.created': "공급상품 등록"; readonly 'provider.offering.revised': "공급상품 개정"; readonly 'provider.price.recorded': "공급상품 가격 기록"; readonly 'provider.applicability.recorded': "공급상품 근거 적용성 기록"; ... 118 more ...; readonly 'comparison.created': "저장 비교 생성"; }'.
+  Property 'enterprise.fact_batch_recorded' does not exist on type '{ readonly 'provider.offering.created': "공급상품 등록"; readonly 'provider.offering.revised': "공급상품 개정"; readonly 'provider.price.recorded': "공급상품 가격 기록"; readonly 'provider.applicability.recorded': "공급상품 근거 적용성 기록"; ... 118 more ...; readonly 'comparison.created': "저장 비교 생성"; }'.
+ ELIFECYCLE  Command failed with exit code 2.

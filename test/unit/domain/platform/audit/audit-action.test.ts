@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.fact_batch_recorded': {
+    target: 'enterprise_fact_batch',
+    details: ['dataMode', 'acceptedCount', 'duplicateCount', 'rejectedCount', 'statusCode'],
+  },
   'provider.offering.created': {
     target: 'provider_offering',
     details: ['dataMode', 'channel', 'syntheticDependency', 'reasonCode'],

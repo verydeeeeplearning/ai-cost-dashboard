@@ -14,7 +14,7 @@ const key = z
   .string()
   .min(1)
   .max(512)
-  .refine((value) => value.trim().length > 0)
+  .refine((value) => value.trim().length > 0 && !value.includes('\0') && value.isWellFormed())
 const sourceId = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/)
 const revision = key.refine((v) => !/^(latest|current|head)$/i.test(v.trim()))
 const timestamp = z

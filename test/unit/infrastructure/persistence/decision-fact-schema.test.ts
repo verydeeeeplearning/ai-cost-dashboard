@@ -56,6 +56,15 @@ describe('연동 사실의 단위·범위·정정 형식', () => {
     expect(decisionFactSchema.parse(distinct).sourceRecordKey).toBe(distinct.sourceRecordKey)
     expect(decisionFactHash(distinct)).not.toBe(decisionFactHash(value))
   })
+  it('저장할 수 없는 NUL과 단독 surrogate 식별자를 거부하고 정상 유니코드는 보존한다', () => {
+    const value = fact('usage')
+    for (const sourceRecordKey of ['bad\0key', 'bad\ud800key'])
+      expect(decisionFactSchema.safeParse({ ...value, sourceRecordKey }).success).toBe(false)
+    const sourceRecordKey = '상담-😀-개정'
+    expect(decisionFactSchema.parse({ ...value, sourceRecordKey }).sourceRecordKey).toBe(
+      sourceRecordKey,
+    )
+  })
   it('품질·공수·지급 일정 미확인을0으로 정규화하지 않는다', () => {
     const values = facts.filter((v) => v.completeness === 'partial')
     expect(values.some((v) => v.kind === 'outcome' && v.data.qualityPassedCount === null)).toBe(

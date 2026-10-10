@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-fact-ingestion.test.ts (20 tests | 1 failed) 9364ms
+   ❯ 원천 사실의 SQL 수집·재전송 (20)
+     × 같은 원천 key/revision의 다른 내용은 격리하고 cursor를 유지한다 330ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-fact-ingestion.test.ts > 원천 사실의 SQL 수집·재전송 > 같은 원천 key/revision의 다른 내용은 격리하고 cursor를 유지한다
+PlatformError: REVISION_CONFLICT
+ ❯ DrizzleDecisionFactRepository.commitBatch src/infrastructure/db/repositories/decision-fact-repository.ts:56:101
+
+ ❯ src/application/enterprise/use-cases/ingest-decision-facts.ts:139:22
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  16:01:57
+   Duration  15.49s (tests 61%, transform 29%, import 10%)
+

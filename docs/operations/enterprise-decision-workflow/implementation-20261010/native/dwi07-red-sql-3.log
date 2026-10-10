@@ -1,0 +1,63 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-fact-ingestion.test.ts (15 tests | 2 failed) 7375ms
+   ❯ 원천 사실의 SQL 수집·재전송 (15)
+     × 사실과 처리 결과는 직접 SQL로 수정하거나 삭제할 수 없다 93ms
+     × 수집 위치만 변경하거나 payload와 다른 SQL 메타데이터를 넣을 수 없다 74ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-fact-ingestion.test.ts > 원천 사실의 SQL 수집·재전송 > 사실과 처리 결과는 직접 SQL로 수정하거나 삭제할 수 없다
+AssertionError: promise resolved "{ rows: [], fields: [], …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "affectedRows": 20,
++   "command": "UPDATE",
++   "fields": [],
++   "rowCount": 20,
++   "rows": [],
+  }
+
+ ❯ test/integration/db/enterprise/decision-fact-ingestion.test.ts:152:69
+    150|       'update enterprise_fact_batches set duplicate_count=duplicate_co…
+    151|       'delete from enterprise_fact_batches where id=$1',
+    152|     ]) await expect(db.client.query(statement, [result.receipt.id])).r…
+       |                                                                     ^
+    153|     expect(await count('enterprise_fact_records', f.sourceId)).toBe(20)
+    154|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-fact-ingestion.test.ts > 원천 사실의 SQL 수집·재전송 > 수집 위치만 변경하거나 payload와 다른 SQL 메타데이터를 넣을 수 없다
+AssertionError: promise resolved "{ rows: [], fields: [], …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "affectedRows": 1,
++   "command": "UPDATE",
++   "fields": [],
++   "rowCount": 1,
++   "rows": [],
+  }
+
+ ❯ test/integration/db/enterprise/decision-fact-ingestion.test.ts:159:126
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+   Start at  15:55:23
+   Duration  13.41s (tests 56%, transform 33%, import 11%)
+

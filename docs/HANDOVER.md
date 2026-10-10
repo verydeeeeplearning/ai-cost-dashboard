@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-10 증분 수집·재전송 저장 구현:** DWI-07의 원천 사실·처리 결과·수집 위치와 감사 기록을 같은 transaction에 연결했습니다. 격리 PGlite의 수집 SQL24개를 포함한74개 시험, 타입·변경 lint/format·계층·DB 정합성 검사를 통과했습니다. [수집 저장 계약](operations/enterprise-decision-workflow/implementation-20261010/DWI-07-contract.md)과 [실행 기록](operations/enterprise-decision-workflow/implementation-20261010/README.md)을 따릅니다.0056은 로컬 시험에만 적용했으며 원천 수집과 경제 원장 반영을 구분합니다. 다음은 DWI-08 정정·영향 추적과 DWI-09 매핑·배부입니다. DWI-06은 SQL 증거를 추가했지만 화면/CSV가 남아 implemented_local입니다. 나머지41개 작업·제품 통합 검증은 미완료이며 고객 연결·운영 반영은 보류입니다.
+
 **2026-10-10 구현계획 상세화:** 사용자 요청에 따라 [48개 작업 계획](plans/PLAN_enterprise-decision-workflow-implementation.md)에 [개발 착수 순서·기능별 인계 기준](plans/enterprise-decision-workflow/07-development-sequence-and-handoff.md)을 추가했습니다. DWI-07의 수집 저장 세부 순서, 필요한 선행 산출물, 6개 화면·10개 그래프의 인계, 최소 연동·공개 추정·Main 재사용·legacy 제거 조건을 구체화했습니다. 확인 HEAD는 `5685b6c0`이며 기존 원장 상태와 미커밋 제품 초안을 보존했습니다. 이번 요청의 변경은 문서이며 제품 코드·DB·배포·시연 서버를 변경하지 않았습니다.
 
 **2026-10-10 최소 연동·합성 원천 구현:** DWI-05 프로필·정규화 포트와 DWI-06 합성 공급기를 구현했습니다. 관련68개 시험·타입·변경 lint/format·계층 검사를 통과했습니다. [실행 기록](operations/enterprise-decision-workflow/implementation-20261010/README.md)을 따릅니다. DWI-05는 verified_local이고 DWI-06은 실제 SQL 수집/CSV 검증이 남은 implemented_local입니다. 다음은 DWI-07 증분 수집·재전송이며 생성기 계약·단위 검증을 기준으로 착수합니다. 실제 고객 연결·운영 변경은 없고 기존 시연 서버와 자료를 유지합니다.

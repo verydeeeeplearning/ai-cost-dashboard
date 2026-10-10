@@ -1,0 +1,733 @@
+{
+  "taskId": "DWI-07",
+  "status": "verified_local",
+  "baseCommit": "491a4c1a823b62382718b068e51a9a4d10d18ec5",
+  "previousGoalTurn": "progress: 구현계획 상세화와 산출물별 인계 경계 보완",
+  "scope": "정규화 원천 수집·불변 SQL 저장·재전송·현재 권한; 경제 원장 및 HTTP/UI/CSV는 후속 작업",
+  "finalRuns": [
+    "dwi07-final-tests",
+    "dwi07-final-type",
+    "dwi07-lint-1",
+    "dwi07-final-lint",
+    "dwi07-final-format",
+    "dwi07-final-arch",
+    "dwi07-db-1"
+  ],
+  "testFiles": 8,
+  "testsPassed": 74,
+  "factIngestionSqlTests": 24,
+  "runs": [
+    {
+      "name": "dwi07-arch-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 23.51677942276001,
+      "utcStart": "2026-10-10T07:07:46Z",
+      "utcEnd": "2026-10-10T07:08:10Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-arch-1.log",
+      "logSha256": "b672e0c5e704cce9554feeb515b31f01e6b6eefc51009e2dbd6355646ca8f5bf"
+    },
+    {
+      "name": "dwi07-baseline-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 21.231867790222168,
+      "utcStart": "2026-10-10T06:53:47Z",
+      "utcEnd": "2026-10-10T06:54:09Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-baseline-2.log",
+      "logSha256": "558db2d0ca9704a1fcc85f819348fba02601d3b4ad9a7ef2f2620d644ea2bbd2"
+    },
+    {
+      "name": "dwi07-db-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "db:check"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 8.103271484375,
+      "utcStart": "2026-10-10T07:07:46Z",
+      "utcEnd": "2026-10-10T07:07:54Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-db-1.log",
+      "logSha256": "4a79cbccdcac398f03817a155a3f6c5c2afe6e5bc78c21da42037826a5326d04"
+    },
+    {
+      "name": "dwi07-final-arch",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 14.260148048400879,
+      "utcStart": "2026-10-10T07:14:42Z",
+      "utcEnd": "2026-10-10T07:14:56Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-final-arch.log",
+      "logSha256": "b672e0c5e704cce9554feeb515b31f01e6b6eefc51009e2dbd6355646ca8f5bf"
+    },
+    {
+      "name": "dwi07-final-format",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/application/enterprise/ports/decision-fact-feed.ts",
+        "src/application/enterprise/ports/decision-fact-repository.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/db/schema/enterprise-decision-facts.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/persistence/decision-fact-schema.ts",
+        "src/presentation/copy.ts",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 1.1236321926116943,
+      "utcStart": "2026-10-10T07:14:42Z",
+      "utcEnd": "2026-10-10T07:14:43Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-final-format.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "name": "dwi07-final-lint",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 35.5060601234436,
+      "utcStart": "2026-10-10T07:13:45Z",
+      "utcEnd": "2026-10-10T07:14:20Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-final-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi07-final-tests",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts",
+        "test/integration/db/enterprise/decision-workflow-references.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+        "test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/unit/application/platform/audit-recorder.test.ts",
+        "test/unit/presentation/platform/audit-log.test.tsx",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 56.36919188499451,
+      "utcStart": "2026-10-10T07:13:45Z",
+      "utcEnd": "2026-10-10T07:14:41Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-final-tests.log",
+      "logSha256": "0758d13bf54ab7ec78e175f247ce12c5e123b1bed5ec4d899ebd57c88fc7283b"
+    },
+    {
+      "name": "dwi07-final-type",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 17.990708589553833,
+      "utcStart": "2026-10-10T07:13:45Z",
+      "utcEnd": "2026-10-10T07:14:03Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-final-type.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d"
+    },
+    {
+      "name": "dwi07-format-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/application/enterprise/ports/decision-fact-feed.ts",
+        "src/application/enterprise/ports/decision-fact-repository.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/db/schema/enterprise-decision-facts.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/persistence/decision-fact-schema.ts",
+        "src/presentation/copy.ts",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 1.1017863750457764,
+      "utcStart": "2026-10-10T07:09:01Z",
+      "utcEnd": "2026-10-10T07:09:03Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-format-check.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "name": "dwi07-format-write-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/presentation/copy.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 0.9373722076416016,
+      "utcStart": "2026-10-10T07:05:38Z",
+      "utcEnd": "2026-10-10T07:05:39Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-format-write-2.log",
+      "logSha256": "71aa552ff5a00123bc8c7cadff553eebd9f27b8e5440937be79d27a99a5db465"
+    },
+    {
+      "name": "dwi07-format-write-3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 0.720585823059082,
+      "utcStart": "2026-10-10T07:13:19Z",
+      "utcEnd": "2026-10-10T07:13:19Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-format-write-3.log",
+      "logSha256": "ff947fd4b58d7f8227281c38149c561e7cd915bff9774c8354f3f3127bc5c005"
+    },
+    {
+      "name": "dwi07-format-write",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/application/enterprise/ports/decision-fact-feed.ts",
+        "src/application/enterprise/ports/decision-fact-repository.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/db/schema/enterprise-decision-facts.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/persistence/decision-fact-schema.ts",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 1.2000181674957275,
+      "utcStart": "2026-10-10T07:02:56Z",
+      "utcEnd": "2026-10-10T07:02:57Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-format-write.log",
+      "logSha256": "1184e1eb6e6bd0a92108f359e390d5a0b3c1986a91f35fc573d91a6e84e8dc56"
+    },
+    {
+      "name": "dwi07-green-sql-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 18.81589913368225,
+      "utcStart": "2026-10-10T06:58:34Z",
+      "utcEnd": "2026-10-10T06:58:53Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-green-sql-1.log",
+      "logSha256": "9942946cdce508e96efccbf7e589f79a83958dbcf3efbf34e9dbc0bf72a5d4fc"
+    },
+    {
+      "name": "dwi07-green-sql-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 19.487274169921875,
+      "utcStart": "2026-10-10T06:59:28Z",
+      "utcEnd": "2026-10-10T06:59:47Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-green-sql-2.log",
+      "logSha256": "ef2b9a718ac2294e9071127181ac48cf7873ec272a68d3b3a6289ded8301d324"
+    },
+    {
+      "name": "dwi07-integrity-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 21.78211545944214,
+      "utcStart": "2026-10-10T07:00:50Z",
+      "utcEnd": "2026-10-10T07:01:12Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-integrity-1.log",
+      "logSha256": "1dbbf0b11fa5622e5e136d264329cef664e35dfffcde2a84a0cc1af81a75ecf1"
+    },
+    {
+      "name": "dwi07-lint-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/application/enterprise/ports/decision-fact-feed.ts",
+        "src/application/enterprise/ports/decision-fact-repository.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/db/schema/enterprise-decision-facts.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/persistence/decision-fact-schema.ts",
+        "src/presentation/copy.ts",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 40.389644145965576,
+      "utcStart": "2026-10-10T07:07:46Z",
+      "utcEnd": "2026-10-10T07:08:27Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-lint-1.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi07-migration-generate",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "drizzle-kit",
+        "generate",
+        "--name=enterprise_decision_facts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 243.84096693992615,
+      "utcStart": "2026-10-10T06:26:15Z",
+      "utcEnd": "2026-10-10T06:30:19Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-migration-generate.log",
+      "logSha256": "4f1e88803740a96958ddd4fef91c246863d2896d1e6671a28d31f5cf845ccd93"
+    },
+    {
+      "name": "dwi07-red-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 4.813637018203735,
+      "utcStart": "2026-10-10T06:12:06Z",
+      "utcEnd": "2026-10-10T06:12:10Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-red-1.log",
+      "logSha256": "f598871f15d2f09b09bd816e73cae486d8c404f1272ecee67f043e153214d0ab"
+    },
+    {
+      "name": "dwi07-red-rejected-replay",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 19.119561433792114,
+      "utcStart": "2026-10-10T07:01:53Z",
+      "utcEnd": "2026-10-10T07:02:12Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-red-rejected-replay.log",
+      "logSha256": "9dcd735d3f1f3c8d0aa55985923bbc0593a4e5b9624a4a090726c8bf3242553d"
+    },
+    {
+      "name": "dwi07-red-sql-3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 16.988394021987915,
+      "utcStart": "2026-10-10T06:55:19Z",
+      "utcEnd": "2026-10-10T06:55:36Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-red-sql-3.log",
+      "logSha256": "60c0da66c861a8eb946ada056d8e6d4cba670ae2a9e3a1008ecae9cae0c5b840"
+    },
+    {
+      "name": "dwi07-red-through",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 23.887458086013794,
+      "utcStart": "2026-10-10T07:12:25Z",
+      "utcEnd": "2026-10-10T07:12:49Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-red-through.log",
+      "logSha256": "b3204628d06b8e66cd7334be1118782082756ed5f60f2d2f89409e0c59fd014b"
+    },
+    {
+      "name": "dwi07-regression-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts",
+        "test/integration/db/enterprise/decision-workflow-references.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+        "test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/unit/application/platform/audit-recorder.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 39.31285381317139,
+      "utcStart": "2026-10-10T07:03:45Z",
+      "utcEnd": "2026-10-10T07:04:25Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-regression-1.log",
+      "logSha256": "d141923a0d8f687ee257db35abaa376c5cb42f5821ce49829355508ab584a0bb"
+    },
+    {
+      "name": "dwi07-regression-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts",
+        "test/integration/db/enterprise/decision-workflow-references.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+        "test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/unit/application/platform/audit-recorder.test.ts",
+        "test/unit/presentation/platform/audit-log.test.tsx",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 67.41872787475586,
+      "utcStart": "2026-10-10T07:06:09Z",
+      "utcEnd": "2026-10-10T07:07:16Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-regression-2.log",
+      "logSha256": "4cd5385b511c51a699cc1a4a59abd2371760377be60126fa34ee9bac8f77f6b0"
+    },
+    {
+      "name": "dwi07-type-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 2,
+      "guardStopped": false,
+      "seconds": 50.556814193725586,
+      "utcStart": "2026-10-10T07:03:17Z",
+      "utcEnd": "2026-10-10T07:04:07Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-type-1.log",
+      "logSha256": "4bbe397154d66963740ab0218ed1419150dfc29144d5a95a70aa5292d2c753a6"
+    },
+    {
+      "name": "dwi07-type-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 42.34802508354187,
+      "utcStart": "2026-10-10T07:06:09Z",
+      "utcEnd": "2026-10-10T07:06:51Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi07-type-2.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/application/enterprise/ports/decision-fact-feed.ts",
+      "sha256": "2e67194a70553bc009263cf7f651f1cb990e8a9511a08c63aedbbc37ca854e15"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-fact-repository.ts",
+      "sha256": "677adefcc50a5d84854409b8be9c3796c7e70e0ced789a07692b2759192fab85"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "sha256": "c318e01e801cc96d7660ca246a14da04fee47e00e8d46fdd54c01ad71f1d2f63"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+      "sha256": "2b14916c0bcfa4ccd503d75b8fe76ce21f4f3285dcbd5ba33793afe8a0fdbd5d"
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "sha256": "68ad253d7da5a3f3526d5db9158f5027d34a41a128a59da81185893fabf2e4ec"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "sha256": "a930ba6cd803cc6a8875572caf55d1a12bfc8680f8cf78c75cf5bbecb505edb7"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "sha256": "4e40b2025b5a46110ec5993c067957ee019bcf28e4571cbc921313f1bff58b89"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-decision-facts.ts",
+      "sha256": "e808cb0ad3501d51827ed53578ce83f836a6ad1daefd05b7c538387fa1501fd0"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-fact-repository.ts",
+      "sha256": "0e3262c3e96aff7d263438c794a3c6688895a2854619038b714703782d9569e5"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-fact-schema.ts",
+      "sha256": "77917a93088edc579fb7e5ebc51148c5523dad3570ac29218322ffc7a1387617"
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "sha256": "5b114624501373469545655410325aa968ea93d5e8a71d8c8cb8965f2eefe2e3"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+      "sha256": "c9184367295657f890816396aebee8a1eb0fa346522f68542a79c517f1c190c2"
+    },
+    {
+      "path": "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+      "sha256": "113d1da83ac483bfed99b0664b41557c6e8b8c592a4395143458d6793b410cfd"
+    },
+    {
+      "path": "test/unit/domain/platform/audit/audit-action.test.ts",
+      "sha256": "4c165d83eb12b1137fd550fbaf4798465e1059af9c2e3ef8009620ca77828631"
+    },
+    {
+      "path": "drizzle/0056_enterprise_decision_facts.sql",
+      "sha256": "2e63f0d8546fd024cacc959a3b8873514b03f1ac6f4fc5cc8ffdd93bd820e039"
+    },
+    {
+      "path": "drizzle/meta/0056_snapshot.json",
+      "sha256": "54021481f0c1f5f022d0aceb16c72f6035be361e1dd0f0da5fdbd65177b4a83b"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "5aec7b7a8baa4f191abfcea5b35418ad350c4177fe00be4c0e7cd253cd3d50d5"
+    }
+  ],
+  "migration": {
+    "tag": "0056_enterprise_decision_facts",
+    "previousEntriesPreserved": true,
+    "tables": 174,
+    "database": "isolated PGlite",
+    "productionApplied": false
+  },
+  "existingPlanHashes": {
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "d4508f6282a93ae9859c675cd7dd60476480a48c42b75dc24bd067605ca33fcd"
+  },
+  "storage": {
+    "utc": "2026-10-10T07:14:58Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+        "bytes": 561754
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 19031653
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 4497198758
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+        "bytes": 1599
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+        "bytes": 149840
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2078926109
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+        "bytes": 742844525
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+        "bytes": 27828238
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+        "bytes": 6274112
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+        "bytes": 20866354
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+        "bytes": 188331
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+        "bytes": 3658810
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+        "bytes": 100068426
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+        "bytes": 11926395
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+        "bytes": 748208
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+        "bytes": 22052605
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+        "bytes": 41337
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+        "bytes": 28136
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+        "bytes": 184991
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+        "bytes": 549224
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+        "bytes": 172745
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+        "bytes": 86723933
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+        "bytes": 1662790
+      }
+    ],
+    "totalBytes": 7621688873,
+    "reservationBytes": 0,
+    "maxTotalBytes": 8589934592,
+    "freeBytes": 195577270272,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "customerConnection": "held",
+  "customerEndpointCalls": 0,
+  "productionRelease": "not_requested",
+  "remainingVerification": [
+    "DWI-08 정정 사슬·현재 개정·평가 영향",
+    "DWI-09/17 업무 배부·경제 원장과 추정/확정 청구 대사",
+    "DWI-10 스케줄과 상태 운영",
+    "DWI-22/39 화면 HTTP·CSV의 합성 의존·현재 접근",
+    "DWI-44 실제 PostgreSQL 다중 연결 경합",
+    "전체 coverage·브라우저·성능·복원·최종 build"
+  ]
+}
