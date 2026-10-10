@@ -3,6 +3,7 @@ import { z } from 'zod'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import type { EnterpriseCapabilities } from '@/application/enterprise/capabilities'
+import type { EnterprisePublicObservationReader } from '@/application/enterprise/ports/public-evidence-observation-reader'
 import { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
 import type {
   EnterpriseTransactionalPorts,
@@ -37,6 +38,7 @@ export interface EnterpriseDecisionApiDependencies extends MutationRouteDependen
   readonly hasher: Hasher
   readonly ids: IdGenerator
   readonly capabilities: EnterpriseCapabilities
+  readonly publicObservations?: EnterprisePublicObservationReader
 }
 const target = z.discriminatedUnion('type', [
   z.strictObject({
@@ -357,6 +359,42 @@ export function createEnterpriseDecisionRoutes(dependencies: EnterpriseDecisionA
             headers: privateHeaders,
           }
         },
+      },
+      dependencies,
+    ),
+    decisionWorkflowPreview: defineMutationRoute(
+      {
+        method: 'POST',
+        route: `${base}/:caseId/evaluations/workflow-preview`,
+        schema: z.strictObject({
+          dataMode: enterpriseDataModeSchema,
+          expectedCaseRevisionId: enterpriseUuidSchema,
+          tcaEvaluations: z
+            .array(
+              z.strictObject({
+                alternativeRevisionId: enterpriseUuidSchema,
+                runId: enterpriseUuidSchema,
+                fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
+              }),
+            )
+            .max(100),
+        }),
+        maxBodyBytes: 64_000,
+        idempotencyExempt: true,
+        authorizeReplay: async () => {},
+        handle: async (context) => ({
+          status: 200,
+          body: await decisions.previewWorkflow(
+            context,
+            {
+              ...context.body,
+              scope: scope(context.params, context.body.dataMode),
+              caseId: id(context.params, 'caseId'),
+            },
+            { now: () => (dependencies.requestNow?.() ?? new Date()).toISOString() },
+          ),
+          headers: privateHeaders,
+        }),
       },
       dependencies,
     ),

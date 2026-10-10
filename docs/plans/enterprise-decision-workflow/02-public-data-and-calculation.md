@@ -203,7 +203,7 @@ FX가 없으면 원통화 값을 보존하고 환산 합계는 null로 반환합
 
 ## DWI-16 공통 평가 엔진과 비교 범위
 
-- [ ] 완료 — 상태: `planned`. 단계: M3 공통 계산·그래프. 책임: 도메인 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 도메인 담당. 저장 TCA·현재 접근·공통 비교 HTTP를 연결했으며 자동 원천 조립·새 평가 저장·전체 인식 기준·화면은 남아 있습니다.
 - 착수 선행: DWI-04, DWI-09, DWI-15
 - 연결: 기존 E03-2, E03-3, E03-4, E03-5, E03-6, E03-7 / 요구 R08, R09, R10, R13 / 주 수용 기준 DBE-20.
 - 화면: D02, D03, X01, X02. 그래프: G03.
@@ -214,6 +214,7 @@ FX가 없으면 원통화 값을 보존하고 환산 합계는 null로 반환합
 - 기존: [src/domain/enterprise/decision-evaluation.ts](../../../src/domain/enterprise/decision-evaluation.ts)
 - 기존: [src/domain/enterprise/economic-evaluation.ts](../../../src/domain/enterprise/economic-evaluation.ts)
 - 제안: `test/unit/domain/enterprise/decision-workflow-evaluation.test.ts`
+- 구현: [저장 TCA 공통 비교 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-evaluation.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16/result.json).
 
 **작업·계약 영향**
 
@@ -236,6 +237,8 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-10 DWI-16: 저장 TCA의 실제 원장 합계와 현재 처리 권리를 안건 비교 HTTP에 연결했습니다. 현금/기간 원가를 분리하고 누락·품질·비용 범위·분모 차이에서 전체 순위를 제한합니다. 구형 평가와 TCA 저장 문서는 보존합니다. 자동 사실/공개 입력 조립, 새 공통 문서의 저장·registry, 나머지 인식 기준과 36개월 설계 oracle·화면은 남아 in_progress입니다. 시험·정적 검사 증거는 위 실행 기록을 따릅니다.
 
 ## DWI-17 계획 비용과 확정 청구의 대사
 

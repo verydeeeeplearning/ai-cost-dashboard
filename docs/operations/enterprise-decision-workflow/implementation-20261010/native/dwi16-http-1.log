@@ -1,0 +1,50 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts (4 tests | 2 failed) 16002ms
+   ❯ 고정 TCA에서 안건 비교까지 실제 SQL·HTTP (4)
+     × 회원 권한이 철회되면 같은 요청과 같은 멱등 키에서도 금액을 반환하지 않는다 1960ms
+     × 빈 참조는 미확인으로 표시하고 수기 금액·중복 기준·외부 Origin을 거부한다 1902ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts > 고정 TCA에서 안건 비교까지 실제 SQL·HTTP > 회원 권한이 철회되면 같은 요청과 같은 멱등 키에서도 금액을 반환하지 않는다
+error: new row for relation "memberships" violates check constraint "ck_memberships_status"
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts > 고정 TCA에서 안건 비교까지 실제 SQL·HTTP > 빈 참조는 미확인으로 표시하고 수기 금액·중복 기준·외부 Origin을 거부한다
+AssertionError: expected 422 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 422
+
+ ❯ test/integration/http/enterprise/decision-workflow-evaluation.test.ts:141:127
+    139|     expect((await callRoute(routes.decisionWorkflowPreview, f.request(…
+    140|     const cost = await seedTca()
+    141|     expect((await callRoute(routes.decisionWorkflowPreview, f.request(…
+       |                                                                                                                               ^
+    142|     const request = f.request(path(), 'POST', body([cost]))
+    143|     request.headers.set('Origin', 'https://different.test')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  22:16:24
+   Duration  28.82s (tests 56%, transform 22%, import 22%)
+

@@ -1,0 +1,64 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-workflow-evaluation.test.ts (9 tests | 2 failed) 112ms
+   ❯ 저장 TCA 결과를 쓰는 공통 안건 평가 (9)
+     × 결과 수량이 다르거나 0이면 총액으로 전체 우위를 매기지 않는다 8ms
+     × 두 대안의 결과 수량이 모두 0이어도 전체 순위를 만들지 않는다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-workflow-evaluation.test.ts > 저장 TCA 결과를 쓰는 공통 안건 평가 > 결과 수량이 다르거나 0이면 총액으로 전체 우위를 매기지 않는다
+AssertionError: expected [ [ …(2) ] ] to be null
+
+- Expected:
+null
+
++ Received:
+[
+  [
+    "11111111-1111-4111-8111-000000000006",
+    "11111111-1111-4111-8111-000000000008",
+  ],
+]
+
+ ❯ test/unit/domain/enterprise/decision-workflow-evaluation.test.ts:163:37
+    161|         quantity: { ...data.costs[1]!.outcome.quantity, value } }
+    162|       const result = evaluateDecisionWorkflow(data)
+    163|       expect(result.fullTcaRanking).toBeNull()
+       |                                     ^
+    164|       expect(result.alternativeResults[1]?.comparability.differences).…
+    165|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-workflow-evaluation.test.ts > 저장 TCA 결과를 쓰는 공통 안건 평가 > 두 대안의 결과 수량이 모두 0이어도 전체 순위를 만들지 않는다
+AssertionError: expected [ [ …(2) ] ] to be null
+
+- Expected:
+null
+
++ Received:
+[
+  [
+    "11111111-1111-4111-8111-000000000006",
+    "11111111-1111-4111-8111-000000000008",
+  ],
+]
+
+ ❯ test/unit/domain/enterprise/decision-workflow-evaluation.test.ts:172:35
+    170|       quantity: { ...cost.outcome.quantity, value: '0' } } }))
+    171|     const result = evaluateDecisionWorkflow({ ...data, costs })
+    172|     expect(result.fullTcaRanking).toBeNull()
+       |                                   ^
+    173|   })
+    174| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  22:22:52
+   Duration  736ms (transform 66%, tests 21%, import 11%, worker 2%)
+

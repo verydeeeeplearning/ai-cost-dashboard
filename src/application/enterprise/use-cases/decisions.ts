@@ -1,5 +1,6 @@
 import { assessDecisionReadiness } from '@/domain/enterprise/decision-readiness'
 import type { Hasher } from '@/application/ports/hasher'
+import type { Clock } from '@/application/ports/clock'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
@@ -41,6 +42,12 @@ import type {
 import { alternativeToDto, enterpriseCostFromDto } from '../mappers/alternative'
 import { enterpriseRevisionHash } from '../revision-hash'
 import { evaluateDecision } from './evaluate-decision'
+import {
+  evaluateFixedDecisionWorkflow,
+  type FixedDecisionTcaInput,
+} from './evaluate-decision-workflow'
+import { TcaEvaluations } from '@/application/tca/evaluations'
+import type { EnterprisePublicObservationReader } from '../ports/public-evidence-observation-reader'
 
 interface CaseCommand {
   readonly scope: EnterpriseScope
@@ -81,6 +88,7 @@ export class EnterpriseDecisions {
       readonly hasher: Hasher
       readonly ids: IdGenerator
       readonly capabilities: EnterpriseCapabilities
+      readonly publicObservations?: EnterprisePublicObservationReader
     },
   ) {}
   private write<T>(
@@ -956,6 +964,78 @@ export class EnterpriseDecisions {
         })
       })
     return result.value
+  }
+  async previewWorkflow(
+    context: RequestContext,
+    input: EvaluationCommand & {
+      readonly tcaEvaluations: readonly {
+        readonly alternativeRevisionId: string
+        readonly runId: string
+        readonly fingerprint: string
+      }[]
+    },
+    clock: Clock,
+  ) {
+    assertEnterpriseScope(input.scope)
+    assertEnterpriseUuid(input.caseId)
+    assertEnterpriseUuid(input.expectedCaseRevisionId)
+    if (input.tcaEvaluations.length > 100) throw new PlatformError('MALFORMED_REQUEST')
+    for (const ref of input.tcaEvaluations) {
+      assertEnterpriseUuid(ref.alternativeRevisionId)
+      assertEnterpriseUuid(ref.runId)
+      if (!/^[a-f0-9]{64}$/.test(ref.fingerprint)) throw new PlatformError('MALFORMED_REQUEST')
+    }
+    const work = async (tx: EnterpriseReadPorts) => {
+      const access = {
+        actor: context.actor,
+        organizationId: input.scope.organizationId,
+        action: 'enterprise.read' as const,
+      }
+      await tx.currentAccess.requireReadAccess({ ...access, references: [] })
+      const loaded = await this.load(tx, input.scope, input.caseId, input.expectedCaseRevisionId)
+      if (!sameId(loaded.identity.currentRevisionId, input.expectedCaseRevisionId))
+        throw new PlatformError('STALE_REVISION')
+      if (
+        assessDecisionReadiness(loaded.revision).status !== 'ready' ||
+        loaded.alternatives.length < 2
+      )
+        throw new PlatformError('VALIDATION_REQUIRED')
+      const references = await this.sources(
+        tx,
+        { ...context, now: new Date(clock.now()) },
+        input.scope,
+        loaded.alternatives,
+        loaded.revision.targets,
+      )
+      await tx.currentAccess.requireReadAccess({ ...access, references })
+      const tca = new TcaEvaluations({ ...this.dependencies, currentAccess: tx.currentAccess })
+      const tcaInputs: FixedDecisionTcaInput[] = []
+      for (const ref of input.tcaEvaluations) {
+        if (!loaded.alternatives.some((a) => sameId(a.id, ref.alternativeRevisionId)))
+          throw new PlatformError('NOT_FOUND')
+        tcaInputs.push({
+          alternativeRevisionId: ref.alternativeRevisionId,
+          ...(await tca.readForDecision(
+            { ...context, now: new Date(clock.now()) },
+            input.scope,
+            ref,
+            tx,
+          )),
+        })
+      }
+      return evaluateFixedDecisionWorkflow(
+        { caseRevision: loaded.revision, alternatives: loaded.alternatives, tcaInputs },
+        this.dependencies.hasher,
+      )
+    }
+    const document = await this.dependencies.unitOfWork.readSnapshot(work)
+    const checked = await this.dependencies.unitOfWork.readSnapshot(work)
+    if (checked.fingerprint !== document.fingerprint) throw new PlatformError('FINGERPRINT_CHANGED')
+    return {
+      caseRevisionId: input.expectedCaseRevisionId,
+      previewFingerprint: document.fingerprint,
+      document,
+    }
   }
   async freeze(
     context: RequestContext,

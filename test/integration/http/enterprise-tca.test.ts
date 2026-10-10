@@ -13,6 +13,7 @@ import { createEnterpriseLineageFixedRecords } from '../../support/enterprise-li
 import type { EnterpriseUnitOfWork } from '@/application/enterprise/ports/enterprise-unit-of-work'
 import { EVIDENCE_TIME, evidenceRights } from '../../support/enterprise-evidence'
 import { USER_ID, ORG_ID, SECOND_ORG_ID } from '../../support/platform-db'
+import { TcaEvaluations } from '@/application/tca/evaluations'
 
 describe('TC 실제 공통 HTTP·고정 조회·권한 제한·CSV', () => {
   let f: Awaited<ReturnType<typeof createEnterpriseLineageFixedRecords>>
@@ -51,6 +52,21 @@ describe('TC 실제 공통 HTTP·고정 조회·권한 제한·CSV', () => {
   }, 60000)
   afterEach(async () => {
     await f?.database.close()
+  })
+  it('안건에서 저장 TCA를 새로 비교할 때 현재 처리 권리 회수를 확인한다', async () => {
+    const commands = new TcaEvaluations(deps)
+    const context = { actor: f.actor, requestId: randomUUID(), now: new Date(EVIDENCE_TIME) }
+    const ref = { runId: saved.record.id, fingerprint: saved.record.document.fingerprint }
+    const scope = { organizationId: ORG_ID, dataMode: 'demo' as const }
+    expect(
+      (await f.uow.readSnapshot((tx) => commands.readForDecision(context, scope, ref, tx))).record
+        .document,
+    ).toEqual(saved.record.document)
+    await rights('allowed', 'denied')
+    await expect(
+      f.uow.readSnapshot((tx) => commands.readForDecision(context, scope, ref, tx)),
+    ).rejects.toMatchObject({ code: 'EVIDENCE_ACCESS_REVOKED' })
+    expect((await commands.read(context, scope, saved.record.id)).access).toBe('available')
   })
   async function call(
     key: keyof typeof routes,

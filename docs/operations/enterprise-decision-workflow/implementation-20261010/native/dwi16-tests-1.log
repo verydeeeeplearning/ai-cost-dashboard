@@ -1,0 +1,50 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts (6 tests | 2 failed) 17634ms
+   ❯ 고정 TCA에서 안건 비교까지 실제 SQL·HTTP (6)
+     × 회원 권한이 철회되면 같은 요청과 같은 멱등 키에서도 금액을 반환하지 않는다 1816ms
+     × 응답 직전 새 snapshot에서 철회된 권한을 다시 검사한다 1502ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts > 고정 TCA에서 안건 비교까지 실제 SQL·HTTP > 회원 권한이 철회되면 같은 요청과 같은 멱등 키에서도 금액을 반환하지 않는다
+error: new row for relation "memberships" violates check constraint "ck_memberships_removed_at"
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts > 고정 TCA에서 안건 비교까지 실제 SQL·HTTP > 응답 직전 새 snapshot에서 철회된 권한을 다시 검사한다
+AssertionError: expected 500 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 500
+
+ ❯ test/integration/http/enterprise/decision-workflow-evaluation.test.ts:154:27
+    152|       },
+    153|     })
+    154|     const document = await evaluateTca({ input: scenario, boundary, le…
+       |                           ^
+    155|     const record = {
+    156|       ...scope,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 32 passed (34)
+   Start at  22:18:31
+   Duration  161.93s (tests 91%, import 5%, transform 4%)
+

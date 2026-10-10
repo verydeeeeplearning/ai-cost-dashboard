@@ -1,0 +1,733 @@
+{
+  "taskId": "DWI-16",
+  "status": "in_progress",
+  "engineVersion": "decision-workflow/1",
+  "baseCommit": "433a0633445384d7a2f7bc88ea0912890e006f83",
+  "previousGoalTurn": {
+    "classification": "no_progress",
+    "reason": "사용자의 진행 상태 질문에 답하고 현재 원장을 확인했으며 코드는 변경하지 않았습니다."
+  },
+  "thisGoalTurn": {
+    "classification": "progress",
+    "reason": "실제 저장 TCA·현재 처리 권리·기존 안건을 공통 평가 HTTP에 연결했습니다."
+  },
+  "scope": "하나의 고정 업무에 대한 저장 TCA 비교·현재 접근·읽기 전용 HTTP. 전체 DWI-16은 미완료",
+  "finalRuns": [
+    "dwi16-tests-final-2",
+    "dwi16-type-final-4",
+    "dwi16-lint-final-2",
+    "dwi16-format-check-3",
+    "dwi16-arch"
+  ],
+  "uniqueTestsPassed": 48,
+  "newTests": {
+    "domain": 9,
+    "http": 7,
+    "tcaCurrentProcessing": 1
+  },
+  "testFiles": [
+    "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+    "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+    "test/integration/http/enterprise-tca.test.ts",
+    "test/integration/http/enterprise/decisions-api.test.ts",
+    "test/integration/db/tca-evaluation-repository.test.ts",
+    "test/unit/domain/enterprise/decision-evaluation.test.ts"
+  ],
+  "files": [
+    {
+      "path": "src/domain/enterprise/decision-workflow-evaluation.ts",
+      "sha256": "880c7036388b152c8fc6824c265093c2a399ac84d8b4cf668a83a221f9c1bde4"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+      "sha256": "253fe45d0bf16042c5fa422f17274e20a65d98a580739cd199d6a4cf33e8990d"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decisions.ts",
+      "sha256": "4538639ca154568fe3dcdb8ad0a1204acba2077feffdf73c0af6e9bfc1c28638"
+    },
+    {
+      "path": "src/application/tca/evaluations.ts",
+      "sha256": "a9fa8ddf1d61d54d6c41d7f1f142e4fe7a4f50f4bd0fb875a4337f2555a48cec"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+      "sha256": "0e29f484933ade5dd20fa18d516102ba25ddef3419763b0bf92c98beb5d2c3c1"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow-preview/route.ts",
+      "sha256": "0d8b6fa3fe6bab5aaf920643dc66ebd0e3a7031c80e19c5962fb0daeeae6ae10"
+    },
+    {
+      "path": "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+      "sha256": "e033ff018661a4325d085ab424e37e2277404949d31cda737c1ff774bd6325a3"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+      "sha256": "5d7d178ccaffa7a047593dcd140e1164b1974701dd3bbc6b2f8db8f3c19f59a9"
+    },
+    {
+      "path": "test/integration/http/enterprise-tca.test.ts",
+      "sha256": "af080a83a9466b30e6ca3232de1b94313abde3cd29d28e109f33a87c7a614725"
+    }
+  ],
+  "runs": [
+    {
+      "name": "dwi16-arch",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:20:59Z",
+      "utcEnd": "2026-10-10T13:21:30Z",
+      "seconds": 30.911601781845093,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-arch-result.json",
+      "resultSha256": "30736e39878dc07abf2f22d5fcb3d9245c79deb911dddfeb600e295212fc9f01",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-arch.log",
+      "logSha256": "ebc57d7949f7908c4027df2801a6d5713bf66f2f198e451a2b98a10d61dbad7b",
+      "maxObservedBytes": 7624809582
+    },
+    {
+      "name": "dwi16-clock-format",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:29:45Z",
+      "utcEnd": "2026-10-10T13:29:46Z",
+      "seconds": 1.1094386577606201,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-clock-format-result.json",
+      "resultSha256": "eb09b8358f3e2a10a507422da66cbde8957ffa1d0852de035c1ee7f796180fc3",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-clock-format.log",
+      "logSha256": "4107331ca35b818699bdc400e6dfe17e481befd28a3e9c27276f8e59fd837107",
+      "maxObservedBytes": 7624968702
+    },
+    {
+      "name": "dwi16-clock-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "-t",
+        "응답 검사에서는",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:28:55Z",
+      "utcEnd": "2026-10-10T13:29:19Z",
+      "seconds": 24.670976400375366,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-clock-red-result.json",
+      "resultSha256": "ff45406c3e82a0334f0c32df0b96fe33d26d29edeb68976ed5bef77dc189602c",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-clock-red.log",
+      "logSha256": "2d215bd9219d347a1f91f40d6260a0e4727ec99acf8c107627c12a201c646eb5",
+      "maxObservedBytes": 7624956770
+    },
+    {
+      "name": "dwi16-denominator-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:22:46Z",
+      "utcEnd": "2026-10-10T13:22:54Z",
+      "seconds": 7.605723857879639,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-denominator-red-result.json",
+      "resultSha256": "e026275605d845ae7c1efc72728467c5341eed62b98a0dc00f8146d3c1f7fe52",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-denominator-red.log",
+      "logSha256": "adeb4b5a9d527b935c402bb4e39824fdaa6da83759fbccc51b617ccecfff53fc",
+      "maxObservedBytes": 7624847130
+    },
+    {
+      "name": "dwi16-format-check-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/enterprise/decision-workflow-evaluation.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/application/tca/evaluations.ts",
+        "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow-preview/route.ts",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:30:14Z",
+      "utcEnd": "2026-10-10T13:30:16Z",
+      "seconds": 1.4975452423095703,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-format-check-2-result.json",
+      "resultSha256": "7eb1971bfc8a63412c6148a8987a09ffc17f6ff5dc574a2cb3a4314be74fed8e",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-format-check-2.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "maxObservedBytes": 7624984980
+    },
+    {
+      "name": "dwi16-format-check-3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/enterprise/decision-workflow-evaluation.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/application/tca/evaluations.ts",
+        "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow-preview/route.ts",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:31:54Z",
+      "utcEnd": "2026-10-10T13:31:55Z",
+      "seconds": 1.4721553325653076,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-format-check-3-result.json",
+      "resultSha256": "bbb6100747df610673597178a7d0d1bb5799bf9273ab99326b2c7107504b8aee",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-format-check-3.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "maxObservedBytes": 7625043031
+    },
+    {
+      "name": "dwi16-format-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/enterprise/decision-workflow-evaluation.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/application/tca/evaluations.ts",
+        "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow-preview/route.ts",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:24:01Z",
+      "utcEnd": "2026-10-10T13:24:04Z",
+      "seconds": 2.1077880859375,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-format-check-result.json",
+      "resultSha256": "6be4e10150fc49e7932ae91d4b509c7a032bd4ab42782c589ceeeac6d875f454",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-format-check.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "maxObservedBytes": 7624877911
+    },
+    {
+      "name": "dwi16-format-write-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/enterprise/decision-workflow-evaluation.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/application/tca/evaluations.ts",
+        "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow-preview/route.ts",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:23:16Z",
+      "utcEnd": "2026-10-10T13:23:18Z",
+      "seconds": 1.2530429363250732,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-format-write-final-result.json",
+      "resultSha256": "f8a4c2064bae7e0217880b471af9c1bd74506e3b7e4c3f628638f53cbf1284b2",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-format-write-final.log",
+      "logSha256": "5cdae787f5a1ec510530202ac804a8d7879f25df47fff151a6185bd86252ca67",
+      "maxObservedBytes": 7624860127
+    },
+    {
+      "name": "dwi16-format-write",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/enterprise/decision-workflow-evaluation.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/application/tca/evaluations.ts",
+        "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow-preview/route.ts",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:19:53Z",
+      "utcEnd": "2026-10-10T13:19:55Z",
+      "seconds": 1.5162229537963867,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-format-write-result.json",
+      "resultSha256": "0b1cd63a01b3aa91539c2929f36a80fabe85591cec9d9ab5fd0afc699cfa9115",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-format-write.log",
+      "logSha256": "f0983ddee38be1416ce6f2fc3ce5623e931de6933c98167ca99555f514190774",
+      "maxObservedBytes": 7624760242
+    },
+    {
+      "name": "dwi16-green-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:12:56Z",
+      "utcEnd": "2026-10-10T13:13:04Z",
+      "seconds": 8.289950370788574,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-green-1-result.json",
+      "resultSha256": "80fcd30865b5e6f6118af1c8ac580a29067a8dae88778df0f2dd0a59ac8dcccf",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-green-1.log",
+      "logSha256": "52d6eb89a82b07517c74c6f88b698d5bc873e0f48ffa419ac792673b8879a0c7",
+      "maxObservedBytes": 7624684155
+    },
+    {
+      "name": "dwi16-green-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:14:41Z",
+      "utcEnd": "2026-10-10T13:14:50Z",
+      "seconds": 8.898389101028442,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-green-2-result.json",
+      "resultSha256": "09f77f47190382c942a12fc820be2b91c664b9c167c8ce8774cc2cb281876b42",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-green-2.log",
+      "logSha256": "17b8f04797f9f9f493e1a5fe05d7a653960ae107fd133ea98cbc37970f92de23",
+      "maxObservedBytes": 7624703784
+    },
+    {
+      "name": "dwi16-http-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:16:19Z",
+      "utcEnd": "2026-10-10T13:16:54Z",
+      "seconds": 35.44430494308472,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-http-1-result.json",
+      "resultSha256": "3672dbf003c410905b4343d1111fa021087eb3b5ab6347505a6a2652ce362e4b",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-http-1.log",
+      "logSha256": "598ef03ea2730cfdbf9ef97dd5a4ef1db3f52f3eedfee5366b82b1188ce321c6",
+      "maxObservedBytes": 7624721382
+    },
+    {
+      "name": "dwi16-lint-final-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/domain/enterprise/decision-workflow-evaluation.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/application/tca/evaluations.ts",
+        "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow-preview/route.ts",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:30:14Z",
+      "utcEnd": "2026-10-10T13:31:08Z",
+      "seconds": 53.14161515235901,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-lint-final-2-result.json",
+      "resultSha256": "d8cecd54a39ef8a81f54444a415cba76cae59e89018e82191b206776d585137a",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-lint-final-2.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxObservedBytes": 7625029269
+    },
+    {
+      "name": "dwi16-lint-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/domain/enterprise/decision-workflow-evaluation.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/application/tca/evaluations.ts",
+        "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow-preview/route.ts",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:24:01Z",
+      "utcEnd": "2026-10-10T13:24:49Z",
+      "seconds": 47.56904864311218,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-lint-final-result.json",
+      "resultSha256": "7c8bec7d7473043d4a922a13df7089bb6a47b36f7db174ca4c3cac56ee042097",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-lint-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxObservedBytes": 7624922105
+    },
+    {
+      "name": "dwi16-lint",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/domain/enterprise/decision-workflow-evaluation.ts",
+        "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+        "src/application/enterprise/use-cases/decisions.ts",
+        "src/application/tca/evaluations.ts",
+        "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow-preview/route.ts",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:20:59Z",
+      "utcEnd": "2026-10-10T13:21:52Z",
+      "seconds": 53.455832719802856,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-lint-result.json",
+      "resultSha256": "6fbcd6a97842c4f020c1c45c6e6351dff5d3309ed6e00f7740cd3738a07ddaff",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxObservedBytes": 7624830201
+    },
+    {
+      "name": "dwi16-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:11:50Z",
+      "utcEnd": "2026-10-10T13:11:58Z",
+      "seconds": 8.443834066390991,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-red-result.json",
+      "resultSha256": "e54d46f89760339eb3ba4c0eaedae6e6e7e242ecabc09d73690d6ba560080a24",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-red.log",
+      "logSha256": "43e6eaf3e867a2b532bb3bfa18da6bab720708db8f6a1dbc2416358881a743cf",
+      "maxObservedBytes": 7624666517
+    },
+    {
+      "name": "dwi16-tests-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts",
+        "test/integration/http/enterprise/decisions-api.test.ts",
+        "test/integration/db/tca-evaluation-repository.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:18:26Z",
+      "utcEnd": "2026-10-10T13:21:14Z",
+      "seconds": 167.23111653327942,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-tests-1-result.json",
+      "resultSha256": "68965dd86564908150fa7ee3ba3a87f0010683ac09cf34cc6edfcab5340656b4",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-tests-1.log",
+      "logSha256": "e3640de9f7f615ab8c17a31460820612190d45dbb07212b60aed8b867811afb8",
+      "maxObservedBytes": 7624796710
+    },
+    {
+      "name": "dwi16-tests-final-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts",
+        "test/integration/http/enterprise/decisions-api.test.ts",
+        "test/integration/db/tca-evaluation-repository.test.ts",
+        "test/unit/domain/enterprise/decision-evaluation.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:30:14Z",
+      "utcEnd": "2026-10-10T13:33:04Z",
+      "seconds": 169.68383145332336,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-tests-final-2-result.json",
+      "resultSha256": "c757f3be435b26fa6b0a347a5219dba39580b8cddf02e72e12c79d139b17cc78",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-tests-final-2.log",
+      "logSha256": "6ff761c144a7964f6527b7c06977a53ff687621889775bcc0be9b111a9a32f0e",
+      "maxObservedBytes": 7625077333
+    },
+    {
+      "name": "dwi16-tests-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts",
+        "test/integration/http/enterprise/decisions-api.test.ts",
+        "test/integration/db/tca-evaluation-repository.test.ts",
+        "test/unit/domain/enterprise/decision-evaluation.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:24:01Z",
+      "utcEnd": "2026-10-10T13:26:52Z",
+      "seconds": 171.11339378356934,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-tests-final-result.json",
+      "resultSha256": "2f4295f18e37986f61100ff9431acebd0fd00bc4ce0775a2d26741d7a45323ae",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-tests-final.log",
+      "logSha256": "2d7ee6068dc5c1a1a0a2c5947c9935ffe466ad7b454179fa4a8ea93c6300d7f5",
+      "maxObservedBytes": 7624938238
+    },
+    {
+      "name": "dwi16-type-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:16:56Z",
+      "utcEnd": "2026-10-10T13:17:43Z",
+      "seconds": 46.925026655197144,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-type-1-result.json",
+      "resultSha256": "e68b8ba4123dea2f4dedcb6506f85f41c999f93778f1753772559e0c5ae74114",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-type-1.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7624740376
+    },
+    {
+      "name": "dwi16-type-final-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:24:01Z",
+      "utcEnd": "2026-10-10T13:24:40Z",
+      "seconds": 39.02331900596619,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-type-final-2-result.json",
+      "resultSha256": "f06ff099212a6c6236aecaa51af0b568b6bc9455969ced0193ad6626441c8b3a",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-type-final-2.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7624911902
+    },
+    {
+      "name": "dwi16-type-final-3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 2,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:30:14Z",
+      "utcEnd": "2026-10-10T13:30:55Z",
+      "seconds": 40.706419706344604,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-type-final-3-result.json",
+      "resultSha256": "f593f07783eee0a2dbea5c8194053bcf30c4647ebdbce0dc552071195096de59",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-type-final-3.log",
+      "logSha256": "041320ae475bcb6168a1d667324ca486303445599b6893132e378b22bc624d0f",
+      "maxObservedBytes": 7625018844
+    },
+    {
+      "name": "dwi16-type-final-4",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:31:54Z",
+      "utcEnd": "2026-10-10T13:32:19Z",
+      "seconds": 25.355154514312744,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-type-final-4-result.json",
+      "resultSha256": "30ac1b593bc6f3f45a1a60695c6740c8865c9b6faeace3d395d88b555f64afb2",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-type-final-4.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7625066108
+    },
+    {
+      "name": "dwi16-type-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T13:20:59Z",
+      "utcEnd": "2026-10-10T13:21:28Z",
+      "seconds": 29.059319972991943,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-type-final-result.json",
+      "resultSha256": "97d6f3bc8390b17adfdb85819003567bc83c23df168a59a68a9674c4e50f18eb",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-type-final.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7624809582
+    }
+  ],
+  "preservedNormalizedSha256": {
+    "drizzle/meta/_journal.json": "a2a22259ee0cba2d0a528cb9834369a20d2634ac20ed136d2c5b401cd2abf187",
+    "src/domain/enterprise/decision-evaluation.ts": "b7294b0eeccd49055a7da4542bbc33fbf19bb6d1984fe0f058757340c530a2c6",
+    "src/application/enterprise/use-cases/evaluate-decision.ts": "033126025bedfd2121a26c387f15edd1af519b9c9564058bb72c291b0177da2f",
+    "src/infrastructure/persistence/enterprise-evaluation-schema.ts": "16d86e10f653cbbe31d8298aee1fc49777743e56053fea559ed5e467f6a518f0",
+    "src/application/tca/evaluate-tca.ts": "cc6b6df8df37bed3a1ff0a715ae2551efc482c059a0beed648c452a3b840769d",
+    "src/application/tca/engine-artifact.ts": "7163dec2f0576faa405d8305a0746ea72e5f2b8827a648f3006e090b766a8ecc",
+    "src/infrastructure/tca/engine-artifact-registry.ts": "200a65bb5c42a379c0cf5bfd75fbce274b25500fa8cf91ada58642eb68299e7d",
+    "src/infrastructure/reference-data/gpu-prices/2026-10.json": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+    "src/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492",
+    "src/infrastructure/reference-data/releases/2026-06-workbook.json": "68caabe8809562c11b4dcec7852f9c78508e99414d837744fe2c45f04cb86754",
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/existing-task-map.csv": "70a5d7252605236019218142f1b962e3554fd9fa1cea2a041864ed47ee7be72f",
+    "docs/plans/enterprise-decision-workflow/existing-acceptance-map.csv": "6b39397fb539b710fe5f7cfd8c082184d7983962085de25fb5c87d2fe86039c1"
+  },
+  "redGreen": {
+    "missingEngine": "dwi16-red",
+    "unequalOrZeroOutcomes": "dwi16-denominator-red",
+    "requestClock": "dwi16-clock-red",
+    "final": "dwi16-tests-final-2"
+  },
+  "oracles": [
+    {
+      "case": "stored TCA cash",
+      "expected": "82000000",
+      "actual": "82000000",
+      "currency": "KRW"
+    },
+    {
+      "case": "stored TCA period cost",
+      "expected": "54500000",
+      "actual": "54500000",
+      "currency": "KRW"
+    },
+    {
+      "case": "DBE-20 required cost unknown",
+      "expected": "known partial retained, full TCA ranking null",
+      "actual": "assertions passed"
+    },
+    {
+      "case": "unequal or zero output quantities",
+      "expected": "full TCA ranking null",
+      "actual": "assertions passed"
+    },
+    {
+      "case": "current process revoked but historical read allowed",
+      "expected": "new decision comparison denied, old TCA readable",
+      "actual": "assertions passed"
+    },
+    {
+      "case": "membership removed before final read snapshot",
+      "expected": "404 with no cost disclosure",
+      "actual": "assertions passed"
+    },
+    {
+      "case": "current clock at final snapshot",
+      "expected": "expiry guard receives current time, response 403 without cost",
+      "actual": "assertions passed; clock propagation guard, not real external rights expiry"
+    }
+  ],
+  "endpoint": "POST /api/organizations/:organizationId/enterprise/decision-cases/:caseId/evaluations/workflow-preview",
+  "comparisonDocumentStored": false,
+  "legacyEvaluationOverwritten": false,
+  "schemaChanged": false,
+  "browserVerified": false,
+  "fullBuildVerified": false,
+  "fixtures": "synthetic arithmetic and isolated PGlite records; not actual customer or market validation",
+  "storage": {
+    "capBytes": 8589934592,
+    "minimumFreeBytes": 17179869184,
+    "deletedExistingEvidence": false
+  },
+  "customerConnection": "held",
+  "customerEndpointCalls": 0,
+  "productionRelease": "not_requested",
+  "remainingVerification": [
+    "사실·매핑·공개 공급/전력/임금/FX 입력의 자동 원장 조립",
+    "새 공통 평가 저장·고정·engine registry·원천 영향 조회",
+    "약정/증분/회피 가능 비용·다중 대상·관측/전망 구간",
+    "396000000/305400000/340400000 36개월 설계 oracle 전체 경로",
+    "DWI-19~23 그래프·민감도·실제 화면과 전체 품질 검증"
+  ]
+}

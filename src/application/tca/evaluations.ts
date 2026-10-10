@@ -218,6 +218,21 @@ export class TcaEvaluations {
       this.request(context, scenario.tca, 'enterprise.write', fixed.references),
     )
   }
+  async readForDecision(
+    context: RequestContext,
+    scope: EnterpriseScope,
+    ref: { readonly runId: string; readonly fingerprint: string },
+    tx: EnterpriseReadPorts,
+  ) {
+    await tx.currentAccess.requireReadAccess(this.request(context, scope, 'enterprise.read'))
+    const record = await tx.tcaEvaluations.getById(scope, ref.runId)
+    if (!record) throw new PlatformError('NOT_FOUND')
+    if (record.document.fingerprint !== ref.fingerprint)
+      throw new PlatformError('FINGERPRINT_CHANGED')
+    // 과거 문서는 해당 아티팩트로 읽고, 새로운 비교에 쓸 수 있는지는 현재 처리 권리로 확인합니다.
+    const fixed = await this.fixed(tx, context, record.document.scenario, 'process')
+    return { record, boundary: fixed.boundary }
+  }
   async preview(context: RequestContext, scenario: ScenarioInput7) {
     const document = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
       await tx.currentAccess.requireReadAccess(

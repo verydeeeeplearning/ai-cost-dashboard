@@ -1,0 +1,45 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-workflow-evaluation.test.ts (7 tests | 2 failed) 99ms
+   ❯ 저장 TCA 결과를 쓰는 공통 안건 평가 (7)
+     × 필수 비용 범주가 미확인이면 부분합을 보존하고 전체 순위를 만들지 않는다 7ms
+     × 필수 품질이 미확인 또는 미달이면 비용이 낮아도 전체 우위를 선언하지 않는다 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-workflow-evaluation.test.ts > 저장 TCA 결과를 쓰는 공통 안건 평가 > 필수 비용 범주가 미확인이면 부분합을 보존하고 전체 순위를 만들지 않는다
+InvalidInputError: 필요 입력은 포함한 분류에 연결해야 한다.
+ ❯ assertCostBoundaryRevision src/domain/tca/cost-boundary-revision.ts:131:13
+    129|       )
+    130|     )
+    131|       throw new InvalidInputError('expectedInputs', '필요 입력은 포함한 분류에 연결…
+       |             ^
+    132|   }
+    133| }
+ ❯ evaluateCostLedger src/domain/tca/cost-ledger.ts:59:3
+ ❯ test/unit/domain/enterprise/decision-workflow-evaluation.test.ts:49:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-workflow-evaluation.test.ts > 저장 TCA 결과를 쓰는 공통 안건 평가 > 필수 품질이 미확인 또는 미달이면 비용이 낮아도 전체 우위를 선언하지 않는다
+InvalidInputError: 제약 유형·연산과 중복 없는 식별자가 필요하다.
+ ❯ assertDecisionCaseRevision src/domain/enterprise/decision-case.ts:274:13
+    272|       typeof constraint.required !== 'boolean'
+    273|     )
+    274|       throw new InvalidInputError('constraints', '제약 유형·연산과 중복 없는 식별자가…
+       |             ^
+    275|     constraintIds.add(constraint.id.toLowerCase())
+    276|     if (constraint.kind === 'quality')
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:237:3
+ ❯ evaluateDecisionWorkflow src/domain/enterprise/decision-workflow-evaluation.ts:43:20
+ ❯ test/unit/domain/enterprise/decision-workflow-evaluation.test.ts:69:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  22:13:01
+   Duration  853ms (transform 66%, tests 17%, import 16%, worker 2%)
+

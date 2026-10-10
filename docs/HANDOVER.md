@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-10 저장 TCA 기반 공통 비교:** DWI-15를 `433a0633`에 커밋한 뒤 DWI-16의 실제 저장 TCA·현재 처리 권리·안건 비교 HTTP를 연결했습니다. 현금/기간 원가를 구분하고 누락·품질·비용 범위·분모 차이의 전체 순위를 제한합니다. 신규 17개 포함 48개 시험과 정적 검사 증거는 [현재 계약](operations/enterprise-decision-workflow/implementation-20261010/DWI-16-evaluation.md)을 따릅니다. 새 공통 평가 저장과 사실/매핑/공개 입력 자동 조립, 나머지 인식 기준·36개월 설계 oracle·화면은 남아 있습니다. 상태는 7개 verified_local, 1개 implemented_local, 8개 in_progress, 32개 planned입니다. 다음 작업은 DWI-16의 자동 입력·고정 저장 연결입니다. 기존 평가·자료·시연 서버·운영 환경을 보존했습니다.
+
 **2026-10-10 추정 범위·확인 우선순위:** DWI-14를 `4416985f`에 커밋한 뒤 DWI-15의 범위·허용 조합·우위 전환·단일/공동 변수와 확인 우선순위를 구현했습니다. 기존 운영 엔진의 수요/FX 지점을 재계산하고 고정 입력·정책·지점 hash를 검증합니다. 신규 19개 포함 67개 시험과 정적 검사 증거는 [현재 계약](operations/enterprise-decision-workflow/implementation-20261010/DWI-15-estimation.md)을 따릅니다. 분석은 정의한 지점의 조건부 비용이며 구매 추천·전체 준비 상태가 아닙니다. 전체 비용 엔진·현재 접근·안건 저장·다른 축·화면은 남아 있습니다. 상태는 7개 verified_local, 1개 implemented_local, 7개 in_progress, 33개 planned입니다. 다음은 DWI-16 공통 평가·비교 범위·고정 입력 연결입니다. 전체 목표와 기존 자료·시연 서버·운영 환경 보존을 유지합니다.
 
 **2026-10-10 임금·FX·거시 가정과 비용 연결:** DWI-13을 `167a9748`에 커밋한 뒤 DWI-14의 시간 원가·원통화 환산·거시 기준과 고정 비용 문서를 구현했습니다. Main의 고정 FX reader·환산·유리수·할인 계산을 재사용하고 DWI-12/13 공급·전력 문서를 검증해 인건비와 연결합니다. 신규 27개를 포함한 81개 시험과 정적 검사 증거는 [현재 계약](operations/enterprise-decision-workflow/implementation-20261010/DWI-14-labor-fx.md)을 따릅니다. 공식 임금/거시 자료 발행·현재 사용권과 안건 저장·화면 소비는 남아 있습니다. DWI-14는 in_progress이며 상태는 7개 verified_local, 1개 implemented_local, 6개 in_progress, 34개 planned입니다. 다음은 DWI-15 추정 범위·확인 우선순위와 DWI-16 고정 평가입니다. 전체 목표와 기존 자료·시연 서버·운영 환경 보존을 유지합니다.

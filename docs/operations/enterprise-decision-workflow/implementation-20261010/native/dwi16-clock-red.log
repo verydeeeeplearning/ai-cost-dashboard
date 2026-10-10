@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts (7 tests | 1 failed | 6 skipped) 7311ms
+   ❯ 고정 TCA에서 안건 비교까지 실제 SQL·HTTP (7)
+     × 응답 검사에서는 요청 시작 시각 대신 현재 시각으로 원천을 처리한다 7309ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts > 고정 TCA에서 안건 비교까지 실제 SQL·HTTP > 응답 검사에서는 요청 시작 시각 대신 현재 시각으로 원천을 처리한다
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ test/integration/http/enterprise/decision-workflow-evaluation.test.ts:403:27
+    401|     })
+    402|     const denied = await callRoute(routes.decisionWorkflowPreview, f.r…
+    403|     expect(denied.status).toBe(403)
+       |                           ^
+    404|     expect(JSON.stringify(denied.body)).not.toContain('54500000')
+    405|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  22:29:01
+   Duration  15.61s (tests 47%, transform 40%, import 13%)
+
