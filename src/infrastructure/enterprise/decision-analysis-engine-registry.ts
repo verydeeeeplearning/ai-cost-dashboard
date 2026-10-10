@@ -1,4 +1,10 @@
 import 'server-only'
+import {
+  createArchivedDecisionCostGraphs as create2bfeCostGraphs,
+  ArchivedDecisionDemandScenarioEvaluator as Demand2bfeEvaluator,
+  evaluateArchivedDecisionSensitivity as evaluate2bfeSensitivity,
+  projectArchivedDecisionModelCandidateCosts as project2bfeModelCosts,
+} from './archives/decision-analysis-2bfe.mjs'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import type { Hasher } from '@/application/ports/hasher'
@@ -38,11 +44,13 @@ import type { CostValue } from '@/domain/value-objects/cost-value'
 const archivedHash = 'b03f0e7f62405e224888fb751ea330f655775572bc863b31ed85d16296ea085c'
 const f411Hash = 'f411bb7041a360d53e017bc5c2f7becc0036b573dd048d585bc7204e6fd499f4'
 const native72a3Hash = '72a3c78ba9f20c4ee9937c2e42553d0c4715097c24c2a3faec38e3e55d2d8ada'
+const native2bfeHash = '2bfe763cd658eba67f9ddcd9f7219275b230ec6fd57b9dbc1442b35415f3c2cd'
 function supported(hash: string) {
   if (
     hash !== archivedHash &&
     hash !== f411Hash &&
     hash !== native72a3Hash &&
+    hash !== native2bfeHash &&
     hash !== DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH
   )
     throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
@@ -75,7 +83,9 @@ export async function reproduceDecisionCostGraphs(document: DecisionCostGraphsDt
         ? createF411CostGraphs
         : document.engineArtifactHash === native72a3Hash
           ? create72a3CostGraphs
-          : createDecisionCostGraphs
+          : document.engineArtifactHash === native2bfeHash
+            ? create2bfeCostGraphs
+            : createDecisionCostGraphs
   )(input, hasher)
   if (canonicalJson(document) !== canonicalJson(reproduced))
     throw new PlatformError('INTEGRITY_VIOLATION')
@@ -112,12 +122,19 @@ export async function reproduceDecisionSensitivity(
               options,
               hasher,
             )
-          : await evaluateDecisionSensitivity(
-              document.inputManifest.policy,
-              new DecisionDemandScenarioEvaluator(model, hasher),
-              options,
-              hasher,
-            )
+          : document.engineArtifactHash === native2bfeHash
+            ? await evaluate2bfeSensitivity(
+                document.inputManifest.policy,
+                new Demand2bfeEvaluator(model, hasher),
+                options,
+                hasher,
+              )
+            : await evaluateDecisionSensitivity(
+                document.inputManifest.policy,
+                new DecisionDemandScenarioEvaluator(model, hasher),
+                options,
+                hasher,
+              )
   if (canonicalJson(document) !== canonicalJson(reproduced))
     throw new PlatformError('INTEGRITY_VIOLATION')
   return reproduced
@@ -129,8 +146,13 @@ export async function projectDecisionModelCostsAtArtifact(
 ): Promise<Awaited<ReturnType<typeof projectDecisionModelCandidateCosts>>> {
   if (artifactHash === DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH)
     return projectDecisionModelCandidateCosts(...args)
-  if (artifactHash !== native72a3Hash) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
-  const raw = await projectArchivedDecisionModelCandidateCosts(...args)
+  if (artifactHash !== native72a3Hash && artifactHash !== native2bfeHash)
+    throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+  const raw = await (
+    artifactHash === native2bfeHash
+      ? project2bfeModelCosts
+      : projectArchivedDecisionModelCandidateCosts
+  )(...args)
   const money = (value: Money) => Money.of(Decimal.parse(value.amount.toString()), value.currency)
   const cost = (value: CostValue): CostValue =>
     value.status === 'calculated'

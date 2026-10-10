@@ -318,13 +318,37 @@ export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluati
     )
     return Promise.all(result.rows.map((row) => this.read(row)))
   }
+  private async recordEvaluationRef(scope: EnterpriseScope, id: string) {
+    const legacy = await this.getById(scope, id)
+    if (legacy)
+      return {
+        ...scope,
+        evaluationRunId: legacy.id,
+        caseRevisionId: legacy.caseRevisionId,
+        alternativeRevisionIds: legacy.document.result.inputManifest.alternativeRevisions.map(
+          (ref) => ref.id,
+        ),
+      }
+    const workflow = await this.getWorkflowById(scope, id)
+    return workflow
+      ? {
+          ...scope,
+          evaluationRunId: workflow.id,
+          caseRevisionId: workflow.caseRevisionId,
+          alternativeRevisionIds:
+            workflow.document.result.inputManifest.caseInput.alternativeRevisions.map(
+              (ref) => ref.id,
+            ),
+        }
+      : null
+  }
   async appendDecisionRecord(
     record: DecisionRecord,
     expectedCurrentDecisionRecordId: string | null,
   ): Promise<void> {
     this.write()
     const value = decisionRecordSchema.parse(record)
-    const evaluation = await this.getById(value, value.evaluationRunId)
+    const evaluation = await this.recordEvaluationRef(value, value.evaluationRunId)
     if (!evaluation) throw new PlatformError('NOT_FOUND')
     const owner = await this.database.execute(
       sql`select c.case_id from enterprise_decision_case_revisions c join enterprise_decision_cases i on i.id=c.case_id and i.organization_id=c.organization_id and i.data_mode=c.data_mode where c.id=${value.caseRevisionId} and c.organization_id=${value.organizationId} and c.data_mode=${value.dataMode} for update of i`,
@@ -335,13 +359,7 @@ export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluati
       throw new PlatformError('STALE_REVISION')
     if (!optionalId(value.supersedesRecordId, expectedCurrentDecisionRecordId))
       throw new PlatformError('VALIDATION_FAILED')
-    assertDecisionRecord(value, {
-      ...evaluation,
-      evaluationRunId: evaluation.id,
-      alternativeRevisionIds: evaluation.document.result.inputManifest.alternativeRevisions.map(
-        (ref) => ref.id,
-      ),
-    })
+    assertDecisionRecord(value, evaluation)
     await this.database.execute(
       sql`insert into enterprise_decision_records (id,organization_id,data_mode,case_revision_id,evaluation_run_id,selection_type,selected_alternative_revision_id,supersedes_record_id,payload,recorded_at,recorded_by) values (${value.id},${value.organizationId},${value.dataMode},${value.caseRevisionId},${value.evaluationRunId},${value.selectionType},${value.selectedAlternativeRevisionId},${value.supersedesRecordId},${JSON.stringify(value)}::jsonb,${new Date(value.recordedAt)},${value.recordedBy})`,
     )
@@ -378,16 +396,10 @@ export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluati
       Date.parse(iso(row.recorded_at)) !== Date.parse(value.recordedAt)
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
-    const evaluation = await this.getById(scope, value.evaluationRunId)
+    const evaluation = await this.recordEvaluationRef(scope, value.evaluationRunId)
     if (!evaluation) throw new PlatformError('INTEGRITY_VIOLATION')
     try {
-      assertDecisionRecord(value, {
-        ...evaluation,
-        evaluationRunId: evaluation.id,
-        alternativeRevisionIds: evaluation.document.result.inputManifest.alternativeRevisions.map(
-          (ref) => ref.id,
-        ),
-      })
+      assertDecisionRecord(value, evaluation)
     } catch {
       throw new PlatformError('INTEGRITY_VIOLATION')
     }

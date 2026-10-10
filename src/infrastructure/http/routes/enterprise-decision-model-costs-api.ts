@@ -8,6 +8,7 @@ import { MaterializeDecisionModelWorkflow } from '@/application/enterprise/use-c
 import { ReadDecisionModelCostPreview } from '@/application/enterprise/use-cases/read-decision-model-cost-preview'
 import type { AutomaticDecisionWorkflowDependencies } from '@/application/enterprise/use-cases/automatic-decision-workflow'
 import { DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH } from '@/application/enterprise/decision-analysis-engine-artifact'
+import { PublishedDecisionAnalysisLaborInputs } from '@/infrastructure/enterprise/published-decision-analysis-labor-inputs'
 import { PublishedDecisionAnalysisPublicInputs } from '@/infrastructure/enterprise/published-decision-analysis-public-inputs'
 import { projectDecisionModelCostsAtArtifact } from '@/infrastructure/enterprise/decision-analysis-engine-registry'
 import { decisionModelCostMaterializationInputSchema } from '@/infrastructure/persistence/decision-model-cost-materialization-input-schema'
@@ -41,8 +42,21 @@ export function createDecisionModelCostRoutes(
     ...deps,
     decisions,
     publicReferences: new PublishedDecisionAnalysisPublicInputs(deps.unitOfWork),
+    publicLaborReferences: new PublishedDecisionAnalysisLaborInputs(deps.unitOfWork),
   })
-  const writer = new MaterializeDecisionModelCosts({ ...deps, hydrator })
+  const writer = new MaterializeDecisionModelCosts({
+    ...deps,
+    hydrator,
+    projector: {
+      project: (model, selection, hash) =>
+        projectDecisionModelCostsAtArtifact(
+          hash ?? DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH,
+          model,
+          selection,
+          deps.hasher,
+        ),
+    },
+  })
   const reader = new ReadDecisionModelCostPreview({
     ...deps,
     decisions,

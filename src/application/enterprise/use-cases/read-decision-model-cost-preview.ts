@@ -3,6 +3,7 @@ import type { RequestContext } from '@/application/platform/request-context'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { Money } from '@/domain/value-objects/money'
+import type { DecisionAnalysisModel } from '@/domain/enterprise/decision-analysis-model'
 import type { StoredDecisionWorkflowEvaluation } from '../ports/enterprise-evaluation-repository'
 import type { EnterpriseReadPorts, EnterpriseUnitOfWork } from '../ports/enterprise-unit-of-work'
 import type { DecisionModelCostProjector } from '../ports/decision-model-cost-projector'
@@ -18,6 +19,23 @@ import { enterpriseCostToDto } from '../mappers/alternative'
 
 const amount = (value: Money | null) =>
   value === null ? null : { amount: value.amount.toString(), currency: value.currency }
+function laborReference(model: DecisionAnalysisModel, alternativeRevisionId: string) {
+  const basis = model.model.segments
+    .flatMap((segment) => segment.alternatives)
+    .find((alternative) => alternative.id === alternativeRevisionId)?.laborBasis
+  return basis
+    ? {
+        laborReference: {
+          publisher: basis.source.publisher,
+          sourceLocation: basis.source.sourceLocation,
+          periodLabel: `${basis.reference.sourcePeriod.start.slice(0, 10)} ~ ${basis.reference.sourcePeriod.end.slice(0, 10)} (종료일 미포함)`,
+          roleId: basis.selection.roleId,
+          reason: basis.selection.reason,
+          employerBurden: 'unknown' as const,
+        },
+      }
+    : {}
+}
 const processingUnavailable = (error: unknown) =>
   error instanceof PlatformError &&
   ['FORBIDDEN', 'VALIDATION_BLOCKED', 'EVIDENCE_ACCESS_REVOKED', 'VALIDATION_REQUIRED'].includes(
@@ -72,6 +90,7 @@ export async function readDecisionModelCostOrigins(
       purpose: source.purpose,
       unclassifiedFixedCost: amount(alternative.unclassifiedFixedCost),
       missingFields: alternative.missingFields,
+      ...laborReference(model, ref.alternativeRevisionId),
     })
   }
   return result
@@ -184,6 +203,7 @@ export class ReadDecisionModelCostPreview {
         unclassifiedFixedCost: amount(value.unclassifiedFixedCost),
         missingFields: value.missingFields,
         eligible: value.eligibleForMaterialization,
+        ...laborReference(model, value.alternativeRevisionId),
       }))
       if (!alternatives.some((value) => !value.isBaseline && value.eligible))
         reasons.push('CANDIDATE_COST_UNAVAILABLE')

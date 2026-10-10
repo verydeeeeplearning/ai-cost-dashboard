@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-model-public-labor-sql.test.ts (4 tests | 1 failed) 16459ms
+   ❯ 공개 임금 native source2의 직접 SQL 금액·원천 대사 (4)
+     × model·manifest를 재해시한 통계값·기간·역할·공개 source 위조를 차단한다 95ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-model-public-labor-sql.test.ts > 공개 임금 native source2의 직접 SQL 금액·원천 대사 > model·manifest를 재해시한 통계값·기간·역할·공개 source 위조를 차단한다
+TypeError: Object.assign(...) is not a function
+ ❯ test/integration/db/enterprise/decision-model-public-labor-sql.test.ts:70:87
+     71|     const raw: CostBoundaryRevision = {
+     72|       ...f.input.scope,
+     73|       id: randomUUID(),
+       |                ^
+     74|       entityId: randomUUID(),
+     75|       revisionNo: 1,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  07:29:27
+   Duration  23.91s (tests 69%, transform 23%, import 8%)
+

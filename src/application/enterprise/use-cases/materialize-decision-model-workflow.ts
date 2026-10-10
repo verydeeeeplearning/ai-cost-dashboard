@@ -78,6 +78,7 @@ export class MaterializeDecisionModelWorkflow {
     input: MaterializeDecisionModelWorkflowInput,
     clock: Clock,
     tx: EnterpriseTransactionalPorts,
+    artifactHash?: string,
   ) {
     const decisions = new EnterpriseDecisions(this.deps)
     const source = await decisions.readWorkflowEvaluationInSnapshot(
@@ -105,8 +106,8 @@ export class MaterializeDecisionModelWorkflow {
     }
     if (selectedBaselineCount !== 1)
       throw new PlatformError('VALIDATION_REQUIRED', 'BASELINE_TCA_UNAVAILABLE')
-    await this.deps.writer.authorizeReplay(context, input, tx)
-    const projection = await this.deps.writer.preview(context, input, tx)
+    await this.deps.writer.authorizeReplay(context, input, tx, artifactHash)
+    const projection = await this.deps.writer.preview(context, input, tx, artifactHash)
     if (
       projection.projectionHash !== input.expectedProjectionHash ||
       projection.sourceEvaluation.id !== source.id ||
@@ -180,8 +181,40 @@ export class MaterializeDecisionModelWorkflow {
     tx: EnterpriseTransactionalPorts,
   ) {
     const id = await this.commandId(context, input, tx)
-    const fixed = await this.source(context, input, clock, tx)
     const existing = await tx.evaluations.getWorkflowById(input.scope, id)
+    let artifactHash: string | undefined
+    if (existing) {
+      // 저장 원장을 해석하기 전에 동일 snapshot에서 현재 처리 권한과 고정 평가를 검증합니다.
+      await new EnterpriseDecisions(this.deps).readWorkflowEvaluationInSnapshot(
+        context,
+        { ...input, evaluationRunId: existing.id },
+        clock,
+        tx,
+        'process',
+      )
+      const manifest = existing.document.result.inputManifest
+      const candidates = manifest.tcaInputs.filter(
+        (ref) => ref.alternativeRevisionId !== manifest.caseInput.baselineAlternativeRevisionId,
+      )
+      if (!candidates.length) throw new PlatformError('INTEGRITY_VIOLATION')
+      for (const ref of candidates) {
+        const tca = await tx.tcaEvaluations.getById(input.scope, ref.runId)
+        const ledger = tca
+          ? await tx.costLedgers.getLedgerRevision(
+              input.scope,
+              tca.document.inputManifest.ledgerRevisionId,
+            )
+          : null
+        if (!ledger?.lines.length) throw new PlatformError('INTEGRITY_VIOLATION')
+        for (const line of ledger.lines) {
+          const hash = line.sourceDecisionModel?.analysisEngineArtifactHash
+          if (!hash || (artifactHash !== undefined && artifactHash !== hash))
+            throw new PlatformError('INTEGRITY_VIOLATION')
+          artifactHash = hash
+        }
+      }
+    }
+    const fixed = await this.source(context, input, clock, tx, artifactHash)
     const checked = existing
       ? await this.validateExisting(context, input, clock, tx, existing, fixed)
       : null

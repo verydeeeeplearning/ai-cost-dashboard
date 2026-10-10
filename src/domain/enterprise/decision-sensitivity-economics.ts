@@ -1,6 +1,11 @@
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import { Decimal } from '@/domain/value-objects/decimal'
-import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
+import {
+  calculatedCost,
+  sumCosts,
+  unknownCost,
+  type CostValue,
+} from '@/domain/value-objects/cost-value'
 import { Money } from '@/domain/value-objects/money'
 import {
   assertSameEnterpriseScope,
@@ -22,6 +27,8 @@ import {
   type ResourceUsageRevision,
 } from './resource-pool'
 import { assertEnterpriseText } from './business-service'
+import type { DecisionAnalysisLaborBasis } from './decision-analysis-labor'
+import { decisionAnalysisLaborCost } from './decision-analysis-labor-cost'
 
 export const DECISION_SENSITIVITY_LIMITS = {
   maxAlternatives: 16,
@@ -35,6 +42,7 @@ export interface DecisionDemandAlternative {
   readonly id: string
   readonly operating: OperatingSensitivityAlternative | null
   readonly fixedCash: InvestmentCashFlowInput | null
+  readonly laborBasis?: DecisionAnalysisLaborBasis
   readonly capacity:
     | 'not_applicable'
     | 'unknown'
@@ -112,6 +120,23 @@ export function assertDecisionDemandModel(model: DecisionDemandModel): void {
     ids.add(segment.id)
     for (const alternative of segment.alternatives) {
       assertEnterpriseText(alternative.id, 'alternativeId', 200)
+      if (alternative.laborBasis) {
+        const basis = alternative.laborBasis
+        if (
+          !alternative.operating ||
+          basis.selection.alternativeRevisionId !== alternative.id ||
+          basis.reference.currency !== model.template.sourceCurrency ||
+          basis.reference.employerBurden !== 'excluded' ||
+          model.template.sourceCurrency !== model.template.reportCurrency
+        )
+          invalid('laborBasis')
+        decisionAnalysisLaborCost(
+          basis,
+          model.template.demand.period,
+          '0',
+          model.syntheticDependency,
+        )
+      }
       if (alternative.operating) {
         assertSameEnterpriseScope(model, alternative.operating.assumptions.scope)
         if (
@@ -193,7 +218,7 @@ export function evaluateDecisionDemandPoint(
       : null
     // shortcut: 운영 계산은 음수 고정비를 지원하지 않습니다. 순환급 대안을 연결할 때 확장합니다.
     if (fixedExpense?.isNegative()) reason ??= 'SIGNED_FIXED_COST_UNSUPPORTED'
-    const cost =
+    let cost: CostValue =
       reason !== null
         ? unknownCost(reason, [
             reason === 'CAPACITY_EXCEEDED' || reason === 'CAPACITY_UNCONFIRMED'
@@ -208,6 +233,28 @@ export function evaluateDecisionDemandPoint(
               alternative.id,
             ).scenarios[0]!.alternatives[0]!.cost,
           )
+    if (reason === null && alternative.laborBasis) {
+      const evaluated = evaluateOperatingSensitivity(
+        model,
+        [
+          {
+            ...alternative.operating!,
+            humanPricePerMinute: Money.zero(model.template.sourceCurrency),
+            additionalCost: fixedExpense!,
+          },
+        ],
+        [{ ...model.template, id: 'labor-point', demand, exchangeRate }],
+        alternative.id,
+      ).scenarios[0]!.alternatives[0]!
+      const labor = decisionAnalysisLaborCost(
+        alternative.laborBasis,
+        demand.period,
+        evaluated.operating.alternativeMinutes.toString(),
+        model.syntheticDependency,
+      )
+      cost = sumCosts([calculatedCost(evaluated.cost), labor])
+      if (cost.status !== 'calculated') reason = 'EMPLOYER_BURDEN_UNCONFIRMED'
+    }
     return {
       id: alternative.id,
       cost,

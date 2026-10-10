@@ -41,7 +41,7 @@ export interface DecisionModelAlternativeCostProjection {
 export interface DecisionModelCostProjection extends EnterpriseScope {
   readonly format: 'ai-cost-dashboard/decision-model-cost-projection'
   readonly version: 1
-  readonly policyVersion: 'decision-model-costs/1'
+  readonly policyVersion: DecisionModelCostSource['projectionPolicyVersion']
   readonly analysisEngineArtifactHash: string
   readonly model: {
     readonly id: string

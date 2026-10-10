@@ -1,0 +1,145 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/presentation/enterprise/server-decision-preview.test.tsx"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/server-decision-preview.test.tsx (3 tests | 1 failed) 533ms
+   ❯ DWI-27 사용자가 본 미리보기의 고정 검토 (3)
+     × 실제 평가 금액과 제약을 표시하고 고정 후 같은 결과를 현재 권한으로 재조회합니다 254ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-decision-preview.test.tsx > DWI-27 사용자가 본 미리보기의 고정 검토 > 실제 평가 금액과 제약을 표시하고 고정 후 같은 결과를 현재 권한으로 재조회합니다
+TestingLibraryElementError: Unable to find an element with the text: /10,000,000/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<table[39m
+  [33maria-label[39m=[32m"미리보기 평가 금액과 제약"[39m
+  [33mclass[39m=[32m"_table_ab6d17"[39m
+[36m>[39m
+  [36m<thead>[39m
+    [36m<tr>[39m
+      [36m<th[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m>[39m
+        [0m대안[0m
+      [36m</th>[39m
+      [36m<th[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m>[39m
+        [0m비용 범위[0m
+      [36m</th>[39m
+      [36m<th[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m>[39m
+        [0m평가 금액[0m
+      [36m</th>[39m
+      [36m<th[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m>[39m
+        [0m제약 판정[0m
+      [36m</th>[39m
+    [36m</tr>[39m
+  [36m</thead>[39m
+  [36m<tbody>[39m
+    [36m<tr>[39m
+      [36m<th[39m
+        [33mdata-label[39m=[32m"대안"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m>[39m
+        [0m대안 6[0m
+      [36m</th>[39m
+      [36m<td[39m
+        [33mdata-label[39m=[32m"비용 범위"[39m
+      [36m>[39m
+        [0m전체 비용 검토[0m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mdata-label[39m=[32m"평가 금액"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_value_331e76"[39m
+          [33mdata-status[39m=[32m"calculated"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_amount_331e76"[39m
+            [33mtitle[39m=[32m"₩10,000,000"[39m
+          [36m>[39m
+            [0m₩1000만[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mdata-label[39m=[32m"제약 판정"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [0m품질[0m
+          [0m · [0m
+          [0m충족[0m
+          [0m · 필수[0m
+        [36m</div>[39m
+      [36m</td>[39m
+    [36m</tr>[39m
+    [36m<tr>[39m
+      [36m<th[39m
+        [33mdata-label[39m=[32m"대안"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m>[39m
+        [0m대안 8[0m
+      [36m</th>[39m
+      [36m<td[39m
+        [33mdata-label[39m=[32m"비용 범위"[39m
+      [36m>[39m
+        [0m전체 비용 검토[0m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mdata-label[39m=[32m"평가 금액"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_value_331e76"[39m
+          [33mdata-status[39m=[32m"calculated"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_amount_331e76"[39m
+            [33mtitle[39m=[32m"₩20,000,000"[39m
+          [36m>[39m
+            [0m₩2000만[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mdata-label[39m=[32m"제약 판정"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [0m품질[0m
+          [0m · [0m
+          [0m충족[0m
+          [0m · 필수[0m
+        [36m</div>[39m
+      [36m</td>[39m
+    [36m</tr>[39m
+  [36m</tbody>[39m
+[36m</table>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/server-decision-preview.test.tsx:44:26
+     42|     await preview()
+     43|     const table=screen.getByRole('table', { name: '미리보기 평가 금액과 제약' })
+     44|     expect(within(table).getByText(/10,000,000/)).toBeInTheDocument()
+       |                          ^
+     45|     expect(within(table).getByText(/20,000,000/)).toBeInTheDocument()
+     46|     expect(within(table).getAllByText(/품질.*충족/)).toHaveLength(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  07:12:14
+   Duration  2.45s (environment 41%, tests 23%, transform 19%, setup 13%, import 4%)
+
+ ELIFECYCLE  Test failed. See above for more details.

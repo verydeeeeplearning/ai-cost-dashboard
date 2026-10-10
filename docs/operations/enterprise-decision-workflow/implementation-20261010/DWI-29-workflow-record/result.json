@@ -1,0 +1,21 @@
+{
+  "status": "implemented_scoped",
+  "migration": false,
+  "red": "dwi29-workflow-record-red01",
+  "green": "dwi29-workflow-record-green02",
+  "sourceHashes": {
+    "src/application/enterprise/use-cases/decisions.ts": "32d24c26e5e4f2923b845437b0f94fd6677bf6e362421819c9f955addfbf297e",
+    "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts": "62f7eb887fde573264b2bbe633e035aecce36b3e2e98e5db9c6c296b541eeeb9",
+    "src/infrastructure/http/routes/enterprise-decisions-api.ts": "4ef663156d574ea0825f595dba43bc28959470eb5adba3f257b8832d2cc39aaf",
+    "test/integration/http/enterprise/workflow-decision-record.test.ts": "923628f4ee0e1136b29574eb090676af23d28f381932a07b20c1c3050779ec04"
+  },
+  "limitations": [
+    "portfolio/export legacy decision report reader unchanged",
+    "No customer integration or deployment"
+  ],
+  "testTypeFix": {
+    "change": "SQL count query generic { n: number } only",
+    "format": "dwi29-workflow-record-typefix-format01",
+    "lint": "dwi29-workflow-record-typefix-lint01"
+  }
+}

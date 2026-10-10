@@ -1,0 +1,39 @@
+{
+  "task": "DWI-16 fixed model workflow replay compatibility",
+  "status": "scoped_verified",
+  "runtimeFrozen": true,
+  "archivedArtifactHash": "2bfe763cd658eba67f9ddcd9f7219275b230ec6fd57b9dbc1442b35415f3c2cd",
+  "red": "dwi16-model-replay-red-01",
+  "green": {
+    "run": "dwi16-model-replay-green-hook-fixed",
+    "files": 3,
+    "tests": 9,
+    "passed": 9
+  },
+  "preservedFailures": ["dwi16-model-replay-green-02", "dwi16-model-replay-green-final"],
+  "hookCorrection": "기존 node 프로젝트 beforeAll의 10초 제한을 60초로 명시했습니다. CLI 옵션 실행에서도 10초 timeout이 유지된 로그를 보존합니다. 판정 본문은 변경하지 않았습니다.",
+  "lint": {
+    "run": "dwi16-model-replay-lint-01",
+    "warnings": 0,
+    "exitCode": 0
+  },
+  "notVerified": ["실제 고객 연결", "브라우저 경로", "전체 제품 기능 완료"],
+  "ownedFiles": [
+    "src/application/enterprise/use-cases/materialize-decision-model-costs.ts",
+    "src/application/enterprise/use-cases/materialize-decision-model-workflow.ts",
+    "src/infrastructure/http/routes/enterprise-decision-model-costs-api.ts",
+    "test/support/decision-model-workflow-fixture.ts",
+    "test/integration/application/enterprise/decision-model-workflow-replay.test.ts",
+    "test/integration/application/enterprise/decision-model-workflow.test.ts",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-16-model-replay.md"
+  ],
+  "sourceSha256": {
+    "src/application/enterprise/use-cases/materialize-decision-model-costs.ts": "a3114da649a3bc015725b8fdcc5f3da16a0428d7cb0cdee13d2c9d9fd9557b4d",
+    "src/application/enterprise/use-cases/materialize-decision-model-workflow.ts": "9b5f5056a269981e1b3cc1afe5def93f36d22a8f361acc9d053e340aa0a8ea9c",
+    "src/infrastructure/http/routes/enterprise-decision-model-costs-api.ts": "32726ff6146572596f22b71a9e06603209cb52522aae9e57cc180c20b022ae01",
+    "test/support/decision-model-workflow-fixture.ts": "a4a8b1c558bffbd285e223d1d64cc0d87bc9fe2930c25aac866a7c544174f34d",
+    "test/integration/application/enterprise/decision-model-workflow-replay.test.ts": "25430becd1b8171b1124a3ce8bdc4d0a8bc9d83fd4b17ee0d141fb44bdaca174",
+    "test/integration/application/enterprise/decision-model-workflow.test.ts": "9914d8c589c6a4a9f5e0159f48ca3579ca62683fef7122917b09d7630c974d17",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-16-model-replay.md": "004ec8a76d2c4bb4714fabf5bd0f966e9edb926a372169cdc3218c2e7aa7561e"
+  }
+}

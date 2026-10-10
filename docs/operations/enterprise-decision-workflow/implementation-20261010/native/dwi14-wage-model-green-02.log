@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/published-decision-analysis-labor-inputs.test.ts (2 tests | 1 failed) 4309ms
+   ❯ 공식 임금 모델 입력의 실제 SQL 등록과 권리 replay (2)
+     × 현재 요청자 조직 접근과 원천 읽기 철회는 고정 읽기도 차단한다 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/published-decision-analysis-labor-inputs.test.ts > 공식 임금 모델 입력의 실제 SQL 등록과 권리 replay > 현재 요청자 조직 접근과 원천 읽기 철회는 고정 읽기도 차단한다
+AssertionError: expected PlatformError: NOT_FOUND { …(5) } to match object { code: 'FORBIDDEN' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "FORBIDDEN",
++ PlatformError {
++   "code": "NOT_FOUND",
+  }
+
+ ❯ test/integration/db/enterprise/published-decision-analysis-labor-inputs.test.ts:48:157
+     46|   })
+     47|   it('현재 요청자 조직 접근과 원천 읽기 철회는 고정 읽기도 차단한다',async()=>{
+     48|     await expect(uow.readSnapshot(tx=>adapter.read(context,{scope:{...…
+       |                                                                                                                                                             ^
+     49|     await new ReviewEnterpriseSourceRights(deps).execute(actor,publicS…
+     50|     await expect(read('read')).rejects.toMatchObject({code:'FORBIDDEN'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 8 passed (9)
+   Start at  07:12:48
+   Duration  10.78s (transform 43%, tests 41%, import 16%)
+

@@ -1,0 +1,287 @@
+{
+  "task": "DWI-14-labor-sql",
+  "status": "in_progress",
+  "baseline": "d3bb94df",
+  "analysisArtifactHash": "f999b2b86fae790ee6816cb1c06d5a212f4b433277effc0c01038d9c4a3d0d99",
+  "legacySource1ArtifactHash": "2bfe763cd658eba67f9ddcd9f7219275b230ec6fd57b9dbc1442b35415f3c2cd",
+  "sourceFiles": [
+    {
+      "path": "drizzle/0069_decision_model_public_labor.sql",
+      "sha256": "af8b8b88da3b620920e978d43fcd7add07d10b7cf7b533dc540e48a130da98fb"
+    },
+    {
+      "path": "drizzle/meta/0069_snapshot.json",
+      "sha256": "a62d3e413b24b7654d3421e51ab3297a9496c6275a6b05f9206d271dd4e03e12"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "152ebfba306d6bcaef7f492585424812f208bca67415fbf37faddc56de087654"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-model-public-labor-sql.test.ts",
+      "sha256": "cb4c8ef4157aa3fb51419f198f62cfcb7712accebb611a67408a78a6891803d6"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-14-labor-sql.md",
+      "sha256": "5a82ce8cd0ff3929c849baa90135d9cc9fc959562cc5def66e5624eac6905e88"
+    }
+  ],
+  "preservation": [
+    {
+      "path": "drizzle/0066_decision_analysis_models.sql",
+      "sha256": "a1cec767c9e4417170f4bd0b66e84094eb79870914d182781b1f5605ffd0dc9e",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "drizzle/0068_decision_model_cost_sources.sql",
+      "sha256": "7171dcf073fef4f93baf764ab919691d9ddd84fa00f076ec5470b2ce8db8e78a",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "drizzle/meta/0068_snapshot.json",
+      "sha256": "1078491a8d7e2ee3ec3f0615973860200e215dad0126f031ca75d685a03d770d",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/reference-data/public-economic/moel-labor-2025-2026-02-26.json",
+      "sha256": "3c60ceecadd778e638e3fd304564f716c29981df884e74697709cdc18e85dbf8",
+      "gitContentUnchanged": true
+    }
+  ],
+  "journal": {
+    "previousEntriesUnchanged": true,
+    "entry": {
+      "idx": 69,
+      "version": "7",
+      "when": 1791770400004,
+      "tag": "0069_decision_model_public_labor",
+      "breakpoints": true
+    }
+  },
+  "snapshot": {
+    "tableSchemaUnchanged": true,
+    "id": "b9fdd07d-00c6-45a7-9321-d13c5bee126d",
+    "prevId": "68d0b6db-a96f-4be9-a7c9-298c661677e5"
+  },
+  "verification": {
+    "integrationRun": "dwi14-labor-sql-green-05",
+    "integrationFilesPassed": 3,
+    "integrationTestsPassed": 13,
+    "finalDedicatedRun": "dwi14-labor-sql-green-06",
+    "dedicatedTestsPassed": 6,
+    "lintRun": "dwi14-labor-sql-lint-03",
+    "formatRun": "dwi14-labor-sql-format-05",
+    "afterGreenAdjustment": "Test fixture actor narrowed to user for TypeScript; product runtime/SQL unchanged. Scoped lint/format rerun; runtime test not rerun at parent request."
+  },
+  "runs": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-01-result.json",
+      "sha256": "0d56ac4d8815b126be4af61aad2b594a90f02a753cdff9d9aa5f136e76920de2"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-01-start.json",
+      "sha256": "11ec2499a8cf74b2d21eacdbc8425f6fa298ebd82e3c96977793e50a7a912078"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-01.log",
+      "sha256": "0f5402b45c2c80dcba9dd29556fff992f44d84ec4800f3fb0869b7225796f7e6"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-02-result.json",
+      "sha256": "f436888f431985d69dc7806ebc28da96c9609d5b959bdb053932520ad5404e27"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-02-start.json",
+      "sha256": "1c644531d167f44d16f0b9fe55d91e9e00ec28bb56cf1030f825fbac6bc2b5ce"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-02.log",
+      "sha256": "b90799e2757aece585575cd0112684ad8ff9d5c4ee8f5e3476d8a4734b2780bb"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-03-result.json",
+      "sha256": "47b19565a8e21c3d5b803d3cfb7fbce8bbfc81d8890e79113380d3d2ba21d306"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-03-start.json",
+      "sha256": "5f550a1f00b59056a3afc1c80c2fa92536de74fe26cb6e75f3d4ff7276d91c0a"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-03.log",
+      "sha256": "aef88dac0382478acbf17539daa8b60385f8961202eef0ae93696da13db87378"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-04-result.json",
+      "sha256": "6666057b6eddd6974312a05b16b03c2f20f2f3133b1f534382e66a3a0a00fc79"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-04-start.json",
+      "sha256": "853e282263657202f1b979c05fe67cd2db96aeac3c8d69ff907954c2b25545a8"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-04.log",
+      "sha256": "8e1bc8181c6a62da17f8b908f8076eb03ddec7253912dd942e2515ea841979ea"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-05-result.json",
+      "sha256": "55ab27f2b7d3f9869991a5ccff45db1720f173aa86cef6551102cb54511fa8a7"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-05-start.json",
+      "sha256": "7052e728cea3db87e851996ef102eaef1c93dd911749d4f7f1875a5cbcb87973"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-format-05.log",
+      "sha256": "9d20cda2a6e22465ca5e1c3b850444bd89fe31ee2f2f725ad8a52fa5a6c77627"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-01-result.json",
+      "sha256": "d3443265c59655e7c6e8a1d6263fe135efd8cfc25e84f7f6e7a12cebc2f6a959"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-01-start.json",
+      "sha256": "128d479cbbba3d242f4839439cf7ee9ebaea1fd24de839131b9bed10297275fe"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-01.log",
+      "sha256": "8bea78d3beb21be68852dfe80078c86e196489f09758187f8a49383c0125050d"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-02-result.json",
+      "sha256": "b6a84d3fe1f19dbdc1ac49b8f609c9890cb6565d78aafac05796941a76665c1d"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-02-start.json",
+      "sha256": "971bc91b941703998276a58db2345f093f5ed5a500708f17bda7734f322f6c96"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-02.log",
+      "sha256": "0066e1cc001dd4603474f11104638ecc3dff19d24df93e7e3f8f66c7290c6b87"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-03-result.json",
+      "sha256": "627517ea10b89ebc693c15a5e8b1b35834f86cd20d72f732698870a4b038ab3b"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-03-start.json",
+      "sha256": "fd521d68a5ee165e8d7d05cf6305c42bbae6529a149c52e49c58becf562d24bf"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-03.log",
+      "sha256": "8df41e8a463e547589df951f831bca60fd8a6bea1001b2c72e1fc520f95529c7"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-04-result.json",
+      "sha256": "7b658dd432aff9c1092013e12b3c251016f9f91aed34e00dc77cf747cbe029db"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-04-start.json",
+      "sha256": "1e1165b236e40f3da6b18573e98903c48e41d0ccc1d95c8e4029799f12a585b2"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-04.log",
+      "sha256": "2ec9af8eb675bc309ede5dedc60f40a834902c6145356f5fc7355dc9b80bd37d"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-05-result.json",
+      "sha256": "0e2e3fb3697dd6c220339edbabc48d536210322590e746c00bf785cb63f5c53d"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-05-start.json",
+      "sha256": "5b43311d2bed288941270e17fc7e08ab60416fb0d8272158ea8d85c7c9a6a509"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-05.log",
+      "sha256": "d6970fd80a654212ae5d09942ed777d5113260c820db9736b4a2f881d0514282"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-06-result.json",
+      "sha256": "35893c08cbc173b5d041249cc566318062284a1e599e27d0afcce4f670354b2a"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-06-start.json",
+      "sha256": "f7f498a4960853451123216864b3ea246621288d02f45da5bdf8881bbbfb1216"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-green-06.log",
+      "sha256": "e4493707851ce1fdad6fecdc614d07584302cc627f1395ccd736c6707e4c17a0"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-lint-01-result.json",
+      "sha256": "b93eee415a09b5962ce374dff664006bd118cb8d8769ae4451193859e24aa6f7"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-lint-01-start.json",
+      "sha256": "309900a0403add25dc3a2336f80fdf0bc89c62a51bdcd800f60d949fd583f7cd"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-lint-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-lint-02-result.json",
+      "sha256": "78aa78e3d46f03dec0e858478388c6cfc478ed8c3283a11accc7152d7f7a829b"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-lint-02-start.json",
+      "sha256": "15867fdb665d9b4656904a71302d4166eb4edd8411f7e8d40eb3cbc2419d3efa"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-lint-02.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-lint-03-result.json",
+      "sha256": "f6599bd36df2986545fd9058be18bd55218c26f87ae1788d0f0341ccb884a3db"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-lint-03-start.json",
+      "sha256": "844b309b43a9e10b2cf9c068a7bb96708b85ffc63eadc7021769a164daaa4522"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-lint-03.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-tamper-green-01-result.json",
+      "sha256": "03a7e9e4fbc711359ddf11e8cc038ef187eafc200fc2d09b298b2cedb4e849c0"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-tamper-green-01-start.json",
+      "sha256": "053c5be45d34380130b3e0cb468c843454d484e32bc943c60e891f54944055a6"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-tamper-green-01.log",
+      "sha256": "c9aea52796ad93ace570864def9e22bc78c78a80c3e4f033d8e852afee447fc0"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-tamper-green-02-result.json",
+      "sha256": "16ee3d0e4da06019d89056d9d2ff648886f920e05cbffd2e48a68cc4790e1c3e"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-tamper-green-02-start.json",
+      "sha256": "dfe2d10b84370fb5ca5a1244dc52330c40ca6a9d6c61e641c8a44813088b3ea5"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-tamper-green-02.log",
+      "sha256": "135b6d65956abf81a17e58cc6a6bac768c869d2a8aea085860b69df5f000e05d"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-tamper-green-03-result.json",
+      "sha256": "710cbe8b2fec9f7a24ea5e2e5a4f93f32d26d80e8585b9167bcf8af370c3d696"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-tamper-green-03-start.json",
+      "sha256": "29ea62fc7a77997c9eda2f763e2733a477d80633611fed5b729c30b7e3a557eb"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-labor-sql-tamper-green-03.log",
+      "sha256": "9808c8bdd31da95fd82479fad2be1b5a619a1882f7eff4a4e755a981cbe1a27a"
+    }
+  ],
+  "remaining": [
+    "root whole type/arch/static/db quality",
+    "root HTTP/UI/analysis job result end-to-end integration",
+    "customer and operations remain on hold"
+  ]
+}

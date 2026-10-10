@@ -173,6 +173,8 @@ FX가 없으면 원통화 값을 보존하고 환산 합계는 null로 반환합
 
 - 2026-10-11 공개 자료 통합(DWI-14): 고용노동부의 같은 모집단·기간 임금과 실근로시간을 기존 계산에 연결하고 실제 DB 권리 회수를 검증했습니다. 총사용자 부담·직무별 선택·안건 적용·거시는 남았습니다. [통합 증거](../../operations/enterprise-decision-workflow/implementation-20261010/public-sources-20261011/result.json)를 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 임금·검토 연결(DWI-14): 공개 임금의 원값과 사용권·명시 적용 이유를 모델2에 고정하고, 미확인 사용자 부담과 확인된 임금 부분을 실제 원장·TCA·후속 평가까지 전달했습니다. 단일 역할만 지원하며 선택 화면·다중 역할·거시는 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/labor-review-20261011/README.md)을 따르며 전체 카드 완료는 보류합니다.
+
 ## DWI-15 추정 범위와 추가 확인 우선순위
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M2 공개 추정. 책임: 분석·도메인 담당. 범위·조합·우위 전환·확인 우선순위와 기존 운영 엔진 실행을 연결했으며 전체 평가·현재 접근·저장·화면 소비는 남아 있습니다.
@@ -265,6 +267,8 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 - 2026-10-11 품질 그래프·분석 소비자 연결: 고정 모델 기반 비용 분해·v4 원천 계약·실제 SQL 정합성 reader·TCA 현재 권리 port를 연결했습니다. v4 native SQL 삽입·원장 생성·후속 E1 평가는 남아 있습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/quality-20261011/README.md)을 따르며 상태는 in_progress입니다.
 
 - 2026-10-11 모델 대안의 native 원장·후속 평가 연결: 고정 모델 후보의 v4 원장·TCA를 저장하고 기존 기준안 TCA를 보존한 새 E1에 연결했습니다. 미분류 고정비는 별도로 보존하고 세 확인 행만 부분 비용으로 저장합니다. 같은 transaction의 전체 rollback, 재전송0write, 계산·projection hash·경제사건 중복 SQL 검사를 확인했습니다. 다른 모델과 공개 자료·전체 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/native-model-20261011/README.md)을 따르며 상태는 in_progress입니다.
+
+- 2026-10-11 임금·검토 연결(DWI-16): 모델2의 임금 부분 원장을 지원하고 0069에서 TS/SQL 원값 산술·정확 개정·hash를 대사합니다. 기존 모델과 보관 엔진은 보존합니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/labor-review-20261011/README.md)을 따르며 전체 카드 완료는 보류합니다.
 
 ## DWI-17 계획 비용과 확정 청구의 대사
 

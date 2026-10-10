@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-public-labor-workflow.test.ts (2 tests | 2 failed) 12073ms
+   × 기존 운영단가와 E0를 보존하고 공개 임금을 채택한 새 모델·원장·후속 평가를 저장한다 4866ms
+   × 공개 임금 처리권이 회수되면 저장 모델 읽기는 유지하고 재계산은 차단한다 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-public-labor-workflow.test.ts > 기존 운영단가와 E0를 보존하고 공개 임금을 채택한 새 모델·원장·후속 평가를 저장한다
+PlatformError: EVIDENCE_UNAVAILABLE
+ ❯ HydrateDecisionSensitivity.labor src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts:96:49
+     94|   ) {
+     95|     if (!selection.laborSelections?.length) return []
+     96|     if (!this.deps.publicLaborReferences) throw new PlatformError('EVI…
+       |                                                 ^
+     97|     if (selection.laborSelections.some(labor => !selection.alternative…
+     98|       alternative => alternative.alternativeRevisionId === labor.alter…
+ ❯ work src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts:478:32
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-public-labor-workflow.test.ts > 공개 임금 처리권이 회수되면 저장 모델 읽기는 유지하고 재계산은 차단한다
+TypeError: Cannot read properties of undefined (reading 'selection')
+ ❯ test/integration/application/enterprise/decision-public-labor-workflow.test.ts:58:64
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  07:17:14
+   Duration  19.09s (tests 64%, transform 27%, import 9%)
+

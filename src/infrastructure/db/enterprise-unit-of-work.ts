@@ -46,6 +46,7 @@ import { DecisionModelCostAccess } from '@/infrastructure/enterprise/decision-mo
 import { HydrateDecisionSensitivity } from '@/application/enterprise/use-cases/hydrate-decision-sensitivity'
 import { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
 import { enterpriseCapabilities } from '@/application/enterprise/capabilities'
+import { PublishedDecisionAnalysisLaborInputs } from '@/infrastructure/enterprise/published-decision-analysis-labor-inputs'
 import { PublishedDecisionAnalysisPublicInputs } from '@/infrastructure/enterprise/published-decision-analysis-public-inputs'
 import { FixedEnterprisePublicObservationReader } from '@/infrastructure/enterprise/fixed-public-observation-reader'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
@@ -68,6 +69,7 @@ function withDecisionModelAccess<T extends EnterpriseReadPorts>(
           publicObservations: new FixedEnterprisePublicObservationReader(),
         }),
         publicReferences: new PublishedDecisionAnalysisPublicInputs(unitOfWork),
+        publicLaborReferences: new PublishedDecisionAnalysisLaborInputs(unitOfWork),
       }),
     }),
   }

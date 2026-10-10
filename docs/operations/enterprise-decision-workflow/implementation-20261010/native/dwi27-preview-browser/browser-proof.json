@@ -1,0 +1,95 @@
+{
+  "task": "DWI-27-browser",
+  "status": "blocked_browser_connection",
+  "browserVerified": false,
+  "cuaAttempts": [
+    {
+      "method": "getState",
+      "apps": [],
+      "browsers": []
+    },
+    {
+      "method": "createBrowserTab chrome",
+      "error": "Browser is not available: chrome"
+    },
+    {
+      "method": "createBrowserTab iab",
+      "error": "Browser is not available: iab"
+    }
+  ],
+  "scope": "compiled actual ServerDecisionPanel/summary React harness; isolated PGlite actual product HTTP factories; browser actions not executed; not Next/Clerk/E2E",
+  "server": {
+    "port": 3207,
+    "pid": 69796,
+    "stoppedGracefully": true,
+    "portReleased": true,
+    "noUITabsCreated": true
+  },
+  "sourceHashUnchanged": true,
+  "preservedListenersUnchanged": true,
+  "sourceBefore": {
+    "preservedListeners": [
+      {
+        "LocalPort": 3193,
+        "OwningProcess": 70116
+      },
+      {
+        "LocalPort": 3192,
+        "OwningProcess": 14192
+      },
+      {
+        "LocalPort": 3192,
+        "OwningProcess": 14192
+      }
+    ],
+    "sources": [
+      {
+        "Algorithm": "SHA256",
+        "Hash": "7693EF904B1443AECA0C2F24CF6EDD07EF02358643C1E474CAC7DF771C0DD075",
+        "Path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\src\\app\\enterprise\\server\\server-decision-panel.tsx"
+      },
+      {
+        "Algorithm": "SHA256",
+        "Hash": "9ED90327E7D0E4B5249CF8AD921741B1DA3AC78C970EBF4FBB66750AAF1030E5",
+        "Path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\src\\presentation\\enterprise\\decision-preview-summary.tsx"
+      }
+    ]
+  },
+  "sourceAfter": {
+    "preservedListeners": [
+      {
+        "LocalPort": 3193,
+        "OwningProcess": 70116
+      },
+      {
+        "LocalPort": 3192,
+        "OwningProcess": 14192
+      },
+      {
+        "LocalPort": 3192,
+        "OwningProcess": 14192
+      }
+    ],
+    "ownPortStillListening": [],
+    "sources": [
+      {
+        "Algorithm": "SHA256",
+        "Hash": "7693EF904B1443AECA0C2F24CF6EDD07EF02358643C1E474CAC7DF771C0DD075",
+        "Path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\src\\app\\enterprise\\server\\server-decision-panel.tsx"
+      },
+      {
+        "Algorithm": "SHA256",
+        "Hash": "9ED90327E7D0E4B5249CF8AD921741B1DA3AC78C970EBF4FBB66750AAF1030E5",
+        "Path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\src\\presentation\\enterprise\\decision-preview-summary.tsx"
+      }
+    ]
+  },
+  "notVerified": [
+    "Chromium preview table rendering",
+    "stale browser reason preservation",
+    "explicit repreview before freeze",
+    "browser keyboard/mobile layout"
+  ],
+  "noRuntimeEdits": true,
+  "noTerminalPlaywrightOrOtherUIFallback": true
+}

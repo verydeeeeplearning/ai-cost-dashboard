@@ -1,0 +1,82 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-public-labor-workflow.test.ts (2 tests | 2 failed) 19764ms
+   × 기존 운영단가와 E0를 보존하고 공개 임금을 채택한 새 모델·원장·후속 평가를 저장한다 9324ms
+   × 공개 임금 처리권이 회수되면 저장 모델 읽기는 유지하고 재계산은 차단한다 3611ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-public-labor-workflow.test.ts > 기존 운영단가와 E0를 보존하고 공개 임금을 채택한 새 모델·원장·후속 평가를 저장한다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-workflow.ts:293:29
+    291|         return result
+    292|       } catch (error) {
+    293|         throw Object.assign(new PlatformError('INTEGRITY_VIOLATION'), …
+       |                             ^
+    294|       }
+    295|     }
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: PlatformError: INTEGRITY_VIOLATION
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-costs.ts:373:42
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-workflow.ts:219:25
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'INTEGRITY_VIOLATION', publicMessage: null, fieldErrors: [], details: null, status: null }
+Caused by: PlatformError: INTEGRITY_VIOLATION
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-costs.ts:365:33
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-workflow.ts:219:25
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'INTEGRITY_VIOLATION', publicMessage: null, fieldErrors: [], details: null, status: null }
+Caused by: Error: Failed query: insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)
+params: b5bc1192-1d82-549a-a283-ac55788a2feb,00000000-0000-4000-8000-000000000201,demo,bc6c331a-157f-5781-ae43-fd55902bc4bb,1,,4,381f8f39fd2fae60313747e28f9b3c7c698bd5b31badf6a8c2dffb3627787397,{"id":"b5bc1192-1d82-549a-a283-ac55788a2feb","entityId":"bc6c331a-157f-5781-ae43-fd55902bc4bb","revisionNo":1,"parentRevisionId":null,"schemaVersion":4,"payloadHash":"381f8f39fd2fae60313747e28f9b3c7c698bd5b31badf6a8c2dffb3627787397","createdAt":"2026-10-11T01:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","sourceDecisionModel":{"format":"ai-cost-dashboard/decision-model-cost-source","version":2,"model":{"id":"a6a44201-f3f4-461d-a938-1de56c5bc0ce","hash":"25dd9ba7b0e0418e789c42ed37e07477e20e5b127fa6eae7d9de2a26e57301c8","sourceManifestHash":"64858ee3840bf39432892b493a143b2e41801f32a134c8e26aaea602f6e9728b"},"sourceEvaluation":{"id":"7b8b2871-11cd-8d17-8fc1-2b457c477702","fingerprint":"fa58c1cd01524c6083504efc49d8e7513ef58269c60f1f350f1d3ce9e50b104c"},"case":{"id":"ab53ce26-73a5-8510-85e4-16c281050cb9","revisionId":"6f38f4c8-670c-83be-82d8-66ef39456737"},"alternativeRevisionId":"28a0669f-962f-80e5-81b7-4f1226f98ec5","projectionPolicyVersion":"decision-model-costs/2","analysisEngineArtifactHash":"f999b2b86fae790ee6816cb1c06d5a212f4b433277effc0c01038d9c4a3d0d99","projectionHash":"1a72b0245c5901f8052c60a91bc6c5153fc167991923bb99969ffc8752885fde","rowKind":"input_tokens","baseDemand":{"value":"100000","multiplier":"1","total":"100000","unit":"request","populationId":"support-all"},"costScope":"direct_only","recognitionBasis":"period_cost","purpose":"conditional_operating_estimate","fixedCostClassification":null},"boundaryRevisionId":"6817a6e2-fb74-57e5-ab5f-0a9c42863cee","economicEventId":"638d389e-e110-57d2-ac86-d48266e4c051","sourceLineKey":"decision-model:1a72b0245c5901f8052c60a91bc6c5153fc167991923bb99969ffc8752885fde:input_tokens","categoryId":"model_api","legacyComponent":"compute","tags":["decision-model-cost/2","direct_only","input_tokens"],"origin":"engine_projection","provenance":{"sourceKind":"user_assumption","syntheticDependency":true},"evidenceLevel":"assumed","chargeType":"charge","originalAmount":{"status":"calculated","value":{"amount":"120884.049830448087","currency":"KRW"}},"fx":null,"quantity":null,"rate":null,"rateUnitQuantity":null,"servicePeriod":{"start":"2026-09-01T00:00:00.000Z","end":"2026-10-01T00:00:00.000Z","timeZone":"Asia/Seoul"},"cashDate":null,"recognitionPolicy":"as_reported","recurrence":"metered","inclusion":"separate","includedInLineId":null,"scope":{"kind":"unallocated"},"ownerRole":"원가 담당자","taxRecoverable":null,"evidence":[],"assumptions":["고정 운영 모델의 기준 수요에 따른 조건부 직접비 추정입니다. 실제 청구·회피현금·실현 절감이 아닙니다.","공개 임금 참조를 명시적으로 적용했습니다. 확인된 임금 부분만 포함하며 사용자 부담금과 실제 급여는 미확인입니다."]},00000000-0000-4000-8000-000000000101,Sun Oct 11 2026 10:00:00 GMT+0900 (대한민국 표준시),6817a6e2-fb74-57e5-ab5f-0a9c42863cee,638d389e-e110-57d2-ac86-d48266e4c051,decision-model:1a72b0245c5901f8052c60a91bc6c5153fc167991923bb99969ffc8752885fde:input_tokens,model_api,separate,,calculated,120884.049830448087,KRW,,
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/drizzle-orm/pg-core/session.js:41:15
+ ❯ DrizzleCostLedgerRepository.insertCostLineRevision src/infrastructure/db/repositories/tca-ledger-store.ts:542:5
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-costs.ts:337:39
+ ❯ work src/application/enterprise/use-cases/materialize-decision-model-workflow.ts:219:25
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { query: 'insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)', params: [ 'b5bc1192-1d82-549a-a283-ac55788a2feb', '00000000-0000-4000-8000-000000000201', 'demo', 'bc6c331a-157f-5781-ae43-fd55902bc4bb', 1, null, 4, '381f8f39fd2fae60313747e28f9b3c7c698bd5b31badf6a8c2dffb3627787397', '{"id":"b5bc1192-1d82-549a-a283-ac55788a2feb","entityId":"bc6c331a-157f-5781-ae43-fd55902bc4bb","revisionNo":1,"parentRevisionId":null,"schemaVersion":4,"payloadHash":"381f8f39fd2fae60313747e28f9b3c7c698bd5b31badf6a8c2dffb3627787397","createdAt":"2026-10-11T01:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","sourceDecisionModel":{"format":"ai-cost-dashboard/decision-model-cost-source","version":2,"model":{"id":"a6a44201-f3f4-461d-a938-1de56c5bc0ce","hash":"25dd9ba7b0e0418e789c42ed37e07477e20e5b127fa6eae7d9de2a26e57301c8","sourceManifestHash":"64858ee3840bf39432892b493a143b2e41801f32a134c8e26aaea602f6e9728b"},"sourceEvaluation":{"id":"7b8b2871-11cd-8d17-8fc1-2b457c477702","fingerprint":"fa58c1cd01524c6083504efc49d8e7513ef58269c60f1f350f1d3ce9e50b104c"},"case":{"id":"ab53ce26-73a5-8510-85e4-16c281050cb9","revisionId":"6f38f4c8-670c-83be-82d8-66ef39456737"},"alternativeRevisionId":"28a0669f-962f-80e5-81b7-4f1226f98ec5","projectionPolicyVersion":"decision-model-costs/2","analysisEngineArtifactHash":"f999b2b86fae790ee6816cb1c06d5a212f4b433277effc0c01038d9c4a3d0d99","projectionHash":"1a72b0245c5901f8052c60a91bc6c5153fc167991923bb99969ffc8752885fde","rowKind":"input_tokens","baseDemand":{"value":"100000","multiplier":"1","total":"100000","unit":"request","populationId":"support-all"},"costScope":"direct_only","recognitionBasis":"period_cost","purpose":"conditional_operating_estimate","fixedCostClassification":null},"boundaryRevisionId":"6817a6e2-fb74-57e5-ab5f-0a9c42863cee","economicEventId":"638d389e-e110-57d2-ac86-d48266e4c051","sourceLineKey":"decision-model:1a72b0245c5901f8052c60a91bc6c5153fc167991923bb99969ffc8752885fde:input_tokens","categoryId":"model_api","legacyComponent":"compute","tags":["decision-model-cost/2","direct_only","input_tokens"],"origin":"engine_projection","provenance":{"sourceKind":"user_assumption","syntheticDependency":true},"evidenceLevel":"assumed","chargeType":"charge","originalAmount":{"status":"calculated","value":{"amount":"120884.049830448087","currency":"KRW"}},"fx":null,"quantity":null,"rate":null,"rateUnitQuantity":null,"servicePeriod":{"start":"2026-09-01T00:00:00.000Z","end":"2026-10-01T00:00:00.000Z","timeZone":"Asia/Seoul"},"cashDate":null,"recognitionPolicy":"as_reported","recurrence":"metered","inclusion":"separate","includedInLineId":null,"scope":{"kind":"unallocated"},"ownerRole":"원가 담당자","taxRecoverable":null,"evidence":[],"assumptions":["고정 운영 모델의 기준 수요에 따른 조건부 직접비 추정입니다. 실제 청구·회피현금·실현 절감이 아닙니다.","공개 임금 참조를 명시적으로 적용했습니다. 확인된 임금 부분만 포함하며 사용자 부담금과 실제 급여는 미확인입니다."]}', '00000000-0000-4000-8000-000000000101', '2026-10-11T01:00:00.000Z', '6817a6e2-fb74-57e5-ab5f-0a9c42863cee', '638d389e-e110-57d2-ac86-d48266e4c051', 'decision-model:1a72b0245c5901f8052c60a91bc6c5153fc167991923bb99969ffc8752885fde:input_tokens', 'model_api', 'separate', null, 'calculated', '120884.049830448087', 'KRW', null, null ] }
+Caused by: error: exact model projection amount source and classification required
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 649, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function validate_tca_decision_model_source(uuid,uuid,text,jsonb,timestamp with time zone) line 139 at RAISE
+SQL statement "SELECT validate_tca_decision_model_source(boundary_id,org_id,mode,line,at_time)"
+PL/pgSQL function validate_tca_fixed_evidence(uuid,uuid,text,jsonb,timestamp with time zone) line 3 at PERFORM
+SQL statement "SELECT validate_tca_fixed_evidence(NEW.boundary_revision_id,NEW.organization_id,NEW.data_mode,p,NEW.created_at)"
+PL/pgSQL function validate_tca_revision_payload() line 29 at PERFORM', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'pl_exec.c', routine: 'exec_stmt_raise', query: 'insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)', params: [ 'b5bc1192-1d82-549a-a283-ac55788a2feb', '00000000-0000-4000-8000-000000000201', 'demo', 'bc6c331a-157f-5781-ae43-fd55902bc4bb', 1, null, 4, '381f8f39fd2fae60313747e28f9b3c7c698bd5b31badf6a8c2dffb3627787397', '{"id":"b5bc1192-1d82-549a-a283-ac55788a2feb","entityId":"bc6c331a-157f-5781-ae43-fd55902bc4bb","revisionNo":1,"parentRevisionId":null,"schemaVersion":4,"payloadHash":"381f8f39fd2fae60313747e28f9b3c7c698bd5b31badf6a8c2dffb3627787397","createdAt":"2026-10-11T01:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","sourceDecisionModel":{"format":"ai-cost-dashboard/decision-model-cost-source","version":2,"model":{"id":"a6a44201-f3f4-461d-a938-1de56c5bc0ce","hash":"25dd9ba7b0e0418e789c42ed37e07477e20e5b127fa6eae7d9de2a26e57301c8","sourceManifestHash":"64858ee3840bf39432892b493a143b2e41801f32a134c8e26aaea602f6e9728b"},"sourceEvaluation":{"id":"7b8b2871-11cd-8d17-8fc1-2b457c477702","fingerprint":"fa58c1cd01524c6083504efc49d8e7513ef58269c60f1f350f1d3ce9e50b104c"},"case":{"id":"ab53ce26-73a5-8510-85e4-16c281050cb9","revisionId":"6f38f4c8-670c-83be-82d8-66ef39456737"},"alternativeRevisionId":"28a0669f-962f-80e5-81b7-4f1226f98ec5","projectionPolicyVersion":"decision-model-costs/2","analysisEngineArtifactHash":"f999b2b86fae790ee6816cb1c06d5a212f4b433277effc0c01038d9c4a3d0d99","projectionHash":"1a72b0245c5901f8052c60a91bc6c5153fc167991923bb99969ffc8752885fde","rowKind":"input_tokens","baseDemand":{"value":"100000","multiplier":"1","total":"100000","unit":"request","populationId":"support-all"},"costScope":"direct_only","recognitionBasis":"period_cost","purpose":"conditional_operating_estimate","fixedCostClassification":null},"boundaryRevisionId":"6817a6e2-fb74-57e5-ab5f-0a9c42863cee","economicEventId":"638d389e-e110-57d2-ac86-d48266e4c051","sourceLineKey":"decision-model:1a72b0245c5901f8052c60a91bc6c5153fc167991923bb99969ffc8752885fde:input_tokens","categoryId":"model_api","legacyComponent":"compute","tags":["decision-model-cost/2","direct_only","input_tokens"],"origin":"engine_projection","provenance":{"sourceKind":"user_assumption","syntheticDependency":true},"evidenceLevel":"assumed","chargeType":"charge","originalAmount":{"status":"calculated","value":{"amount":"120884.049830448087","currency":"KRW"}},"fx":null,"quantity":null,"rate":null,"rateUnitQuantity":null,"servicePeriod":{"start":"2026-09-01T00:00:00.000Z","end":"2026-10-01T00:00:00.000Z","timeZone":"Asia/Seoul"},"cashDate":null,"recognitionPolicy":"as_reported","recurrence":"metered","inclusion":"separate","includedInLineId":null,"scope":{"kind":"unallocated"},"ownerRole":"원가 담당자","taxRecoverable":null,"evidence":[],"assumptions":["고정 운영 모델의 기준 수요에 따른 조건부 직접비 추정입니다. 실제 청구·회피현금·실현 절감이 아닙니다.","공개 임금 참조를 명시적으로 적용했습니다. 확인된 임금 부분만 포함하며 사용자 부담금과 실제 급여는 미확인입니다."]}', '00000000-0000-4000-8000-000000000101', '2026-10-11T01:00:00.000Z', '6817a6e2-fb74-57e5-ab5f-0a9c42863cee', '638d389e-e110-57d2-ac86-d48266e4c051', 'decision-model:1a72b0245c5901f8052c60a91bc6c5153fc167991923bb99969ffc8752885fde:input_tokens', 'model_api', 'separate', null, 'calculated', '120884.049830448087', 'KRW', null, null ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-public-labor-workflow.test.ts > 공개 임금 처리권이 회수되면 저장 모델 읽기는 유지하고 재계산은 차단한다
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ test/integration/application/enterprise/decision-public-labor-workflow.test.ts:158:48
+    156|       await f.decisions.readWorkflowEvaluation(
+    157|         f.context,
+    158|         { ...target, evaluationRunId: followup.id },
+       |                                                ^
+    159|         f.clock,
+    160|       )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  07:23:32
+   Duration  26.24s (tests 76%, transform 18%, import 6%)
+

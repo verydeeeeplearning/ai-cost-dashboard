@@ -1,0 +1,31 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/decision-model-workflow-replay.test.ts" "test/integration/application/enterprise/decision-model-workflow.test.ts" "test/integration/http/enterprise/decision-model-workflow.test.ts" "--maxWorkers=1"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-model-workflow.test.ts (7 tests | 7 skipped) 19322ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-model-workflow.test.ts > 고정 모델 대안 원장에서 후속 의사결정 평가로 연결
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ test/integration/application/enterprise/decision-model-workflow.test.ts:17:3
+     15|   let saved: Awaited<ReturnType<MaterializeDecisionModelWorkflow['exec…
+     16|   const counts = () => fixture.counts()
+     17|   beforeAll(async () => {
+       |   ^
+     18|     fixture = await createDecisionModelWorkflowFixture()
+     19|     f = fixture.f
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 passed | 7 skipped (9)
+   Start at  07:33:09
+   Duration  155.84s (tests 81%, import 12%, transform 7%)
+
+ ELIFECYCLE  Test failed. See above for more details.

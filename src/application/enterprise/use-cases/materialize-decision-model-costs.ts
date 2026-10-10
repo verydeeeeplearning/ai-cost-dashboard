@@ -21,6 +21,8 @@ import type {
 } from '../ports/enterprise-unit-of-work'
 import type { HydrateDecisionSensitivity } from './hydrate-decision-sensitivity'
 import { projectDecisionModelCandidateCosts } from '../project-decision-model-candidate-costs'
+import { DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH } from '../decision-analysis-engine-artifact'
+import type { DecisionModelCostProjector } from '../ports/decision-model-cost-projector'
 import { decisionCostDraftId } from '../decision-service-costs'
 import { enterpriseRevisionHash } from '../revision-hash'
 import { operatingToJson } from '../dtos/operating-records'
@@ -62,6 +64,7 @@ export class MaterializeDecisionModelCosts {
       readonly hasher: Hasher
       readonly capabilities: EnterpriseCapabilities
       readonly hydrator: Pick<HydrateDecisionSensitivity, 'requireFixedAccess'>
+      readonly projector?: DecisionModelCostProjector
     },
   ) {}
   private async load(
@@ -69,6 +72,7 @@ export class MaterializeDecisionModelCosts {
     input: MaterializeDecisionModelCostsSelection,
     tx: EnterpriseReadPorts,
     purpose: 'read' | 'process',
+    artifactHash?: string,
   ) {
     assertEnterpriseScope(input.scope)
     assertEnterpriseUuid(input.caseId)
@@ -119,26 +123,32 @@ export class MaterializeDecisionModelCosts {
       Date.parse(revision.period.end) > Date.parse(service.effectivePeriod.end)
     )
       throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
-    const projection = await projectDecisionModelCandidateCosts(
-      fixed,
-      input.projectionSelection,
-      this.deps.hasher,
+    if (
+      artifactHash &&
+      !this.deps.projector &&
+      artifactHash !== DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH
     )
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    const projection = this.deps.projector
+      ? await this.deps.projector.project(fixed, input.projectionSelection, artifactHash)
+      : await projectDecisionModelCandidateCosts(fixed, input.projectionSelection, this.deps.hasher)
     return { fixed, projection, target }
   }
   async preview(
     context: RequestContext,
     input: MaterializeDecisionModelCostsSelection,
     transaction?: EnterpriseReadPorts,
+    artifactHash?: string,
   ) {
     const work = async (tx: EnterpriseReadPorts) =>
-      (await this.load(context, input, tx, 'read')).projection
+      (await this.load(context, input, tx, 'read', artifactHash)).projection
     return transaction ? work(transaction) : this.deps.unitOfWork.readSnapshot(work)
   }
   private async authorize(
     context: RequestContext,
     input: MaterializeDecisionModelCostsInput,
     tx: EnterpriseTransactionalPorts,
+    artifactHash?: string,
   ) {
     assertEnterpriseWriterEnabled(this.deps.capabilities, 'tca')
     if (input.scope.dataMode !== 'demo') throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
@@ -149,7 +159,7 @@ export class MaterializeDecisionModelCosts {
       organizationId: input.scope.organizationId,
       action: 'enterprise.write',
     })
-    const loaded = await this.load(context, input, tx, 'process')
+    const loaded = await this.load(context, input, tx, 'process', artifactHash)
     if (loaded.projection.projectionHash !== input.expectedProjectionHash)
       throw new PlatformError('FINGERPRINT_CHANGED')
     return { ...loaded, actor }
@@ -158,8 +168,9 @@ export class MaterializeDecisionModelCosts {
     context: RequestContext,
     input: MaterializeDecisionModelCostsInput,
     tx: EnterpriseTransactionalPorts,
+    artifactHash?: string,
   ): Promise<void> {
-    await this.authorize(context, input, tx)
+    await this.authorize(context, input, tx, artifactHash)
   }
   async execute(
     context: RequestContext,

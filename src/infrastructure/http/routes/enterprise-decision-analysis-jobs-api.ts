@@ -9,6 +9,7 @@ import { DecisionAnalysisJobs } from '@/application/enterprise/use-cases/run-dec
 import { ReadDecisionAnalysisStatus } from '@/application/enterprise/use-cases/read-decision-analysis-status'
 import { createDecisionAnalysisConsumerRoute } from './enterprise-decision-analysis-consumer-api'
 import { HydrateDecisionSensitivity } from '@/application/enterprise/use-cases/hydrate-decision-sensitivity'
+import { PublishedDecisionAnalysisLaborInputs } from '@/infrastructure/enterprise/published-decision-analysis-labor-inputs'
 import { PublishedDecisionAnalysisPublicInputs } from '@/infrastructure/enterprise/published-decision-analysis-public-inputs'
 import { decisionAnalysisModelSelectionSchema } from '@/infrastructure/persistence/decision-analysis-model-schema'
 import {
@@ -55,6 +56,7 @@ export function createDecisionAnalysisJobRoutes(deps: EnterpriseDecisionApiDepen
     ...deps,
     decisions,
     publicReferences: new PublishedDecisionAnalysisPublicInputs(deps.unitOfWork),
+    publicLaborReferences: new PublishedDecisionAnalysisLaborInputs(deps.unitOfWork),
   })
   const resolver = new ResolveDecisionAnalysisJob({
     decisions,

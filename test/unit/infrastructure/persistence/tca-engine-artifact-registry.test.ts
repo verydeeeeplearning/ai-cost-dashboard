@@ -50,6 +50,11 @@ const identity = {
 }
 
 describe('고정 TC 엔진의 유한 아티팩트 선택', () => {
+  it('공개 임금 적용 전 b37661의 산식을 보관한 원문으로 재현한다', async () => {
+    const archived = await reproduceTcaForArtifact({ ...identity, engineArtifactHash: 'b376610380b918c5be8a91f334d9fad9d9cce5e24dcc409c1534e644b2156ac8' }, input(), new NodeSha256Hasher())
+    expect(archived.engineArtifactHash).toBe('b376610380b918c5be8a91f334d9fad9d9cce5e24dcc409c1534e644b2156ac8')
+    expect(archived.result).toEqual((await evaluateTca(input(), new NodeSha256Hasher())).result)
+  })
   it('최적화 전 골든 원문의 입력해시·결과해시·지문·전체 JSON을 그대로 복원한다', async () => {
     const reproduced = await reproduceTcaForArtifact(
       golden.identity,

@@ -573,7 +573,8 @@ const ENTERPRISE_AUDIT_DETAILS = {
   'enterprise.quality_binding_withdrawn': {},
   'enterprise.analysis_model_fixed': {
     dataMode: revisionDetails.dataMode,
-    modelPolicy: (value: unknown) => value === 'decision-analysis-model/1',
+    modelPolicy: (value: unknown) =>
+      value === 'decision-analysis-model/1' || value === 'decision-analysis-model/2',
     temporalPolicy: (value: unknown) => value === 'snapshot_reference',
   },
   'enterprise.analysis_job_requested': {

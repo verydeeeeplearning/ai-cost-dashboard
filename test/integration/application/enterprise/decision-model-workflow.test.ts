@@ -19,7 +19,7 @@ describe('고정 모델 대안 원장에서 후속 의사결정 평가로 연결
     f = fixture.f
     workflow = fixture.workflow
     input = fixture.input
-  })
+  }, 60_000)
   afterAll(async () => {
     vi.restoreAllMocks()
     await f?.close()

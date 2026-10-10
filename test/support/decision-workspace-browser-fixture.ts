@@ -28,6 +28,7 @@ import {
 import { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
 import { HydrateDecisionSensitivity } from '@/application/enterprise/use-cases/hydrate-decision-sensitivity'
 import { DrizzleEnterpriseOperatingUnitOfWork } from '@/infrastructure/db/enterprise-operating-unit-of-work'
+import { PublishedDecisionAnalysisLaborInputs } from '@/infrastructure/enterprise/published-decision-analysis-labor-inputs'
 import { PublishedDecisionAnalysisPublicInputs } from '@/infrastructure/enterprise/published-decision-analysis-public-inputs'
 import { preparePublishedPublicEconomicSources } from '@/infrastructure/enterprise/published-public-economic-registry'
 import { ReviseEnterpriseEvidence } from '@/application/enterprise/use-cases/revise-evidence'
@@ -665,6 +666,7 @@ export async function createDecisionWorkspaceBrowserFixture(
         ids: deps.ids,
         decisions,
         publicReferences,
+        publicLaborReferences: new PublishedDecisionAnalysisLaborInputs(unitOfWork),
       })
       const modelSelection = {
         scope,

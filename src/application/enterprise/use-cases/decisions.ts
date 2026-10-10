@@ -337,6 +337,7 @@ export class EnterpriseDecisions {
       readonly caseId?: string
       readonly revisionId?: string
       readonly previousRecordId?: string | null
+      readonly evaluationRunId?: string
     },
     tx: EnterpriseTransactionalPorts,
   ): Promise<void> {
@@ -364,6 +365,15 @@ export class EnterpriseDecisions {
         organizationId: input.scope.organizationId,
         key: input.logicalCommandId,
       }))
+    if (input.command === 'record') {
+      if (!input.evaluationRunId) throw new PlatformError('MALFORMED_REQUEST')
+      await this.recordEvaluationAccess(
+        context,
+        { scope: input.scope, caseId, evaluationRunId: input.evaluationRunId },
+        tx,
+        'process',
+      )
+    }
     const references: EnterpriseDataReference[] = []
     if (await tx.cases.getById(input.scope, caseId)) {
       const revisionId =
@@ -389,6 +399,12 @@ export class EnterpriseDecisions {
       if (input.previousRecordId) {
         const previous = await tx.evaluations.getDecisionRecord(input.scope, input.previousRecordId)
         if (!previous) throw new PlatformError('NOT_FOUND')
+        await this.recordEvaluationAccess(
+          context,
+          { scope: input.scope, caseId, evaluationRunId: previous.evaluationRunId },
+          tx,
+          'process',
+        )
         const previousCase = await this.load(tx, input.scope, caseId, previous.caseRevisionId)
         references.push(
           ...(await this.sources(
@@ -1345,6 +1361,39 @@ export class EnterpriseDecisions {
     })
     return result
   }
+  private async recordEvaluationAccess(
+    context: RequestContext,
+    input: { scope: EnterpriseScope; caseId: string; evaluationRunId: string },
+    tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process',
+  ) {
+    const legacy = await tx.evaluations.getById(input.scope, input.evaluationRunId)
+    if (legacy) {
+      const loaded = await this.load(tx, input.scope, input.caseId, legacy.caseRevisionId)
+      const references = await this.sources(
+        tx,
+        context,
+        input.scope,
+        loaded.alternatives,
+        loaded.revision.targets,
+        purpose,
+      )
+      await tx.currentAccess.requireReadAccess({
+        actor: context.actor,
+        organizationId: input.scope.organizationId,
+        action: purpose === 'read' ? 'enterprise.read' : 'decision.record',
+        references,
+      })
+      return legacy
+    }
+    return this.readWorkflowEvaluationInSnapshot(
+      context,
+      input,
+      { now: () => context.now.toISOString() },
+      tx,
+      purpose,
+    )
+  }
   async record(
     context: RequestContext,
     input: RecordCommand,
@@ -1368,6 +1417,12 @@ export class EnterpriseDecisions {
       })
       const existing = await tx.evaluations.getDecisionRecord(input.scope, id)
       if (existing !== null) {
+        await this.recordEvaluationAccess(
+          context,
+          { ...input, evaluationRunId: existing.evaluationRunId },
+          tx,
+          'process',
+        )
         const references = [
           ...(await this.sources(
             tx,
@@ -1383,6 +1438,12 @@ export class EnterpriseDecisions {
             existing.supersedesRecordId,
           )
           if (!previous) throw new PlatformError('INTEGRITY_VIOLATION')
+          await this.recordEvaluationAccess(
+            context,
+            { ...input, evaluationRunId: previous.evaluationRunId },
+            tx,
+            'process',
+          )
           const previousCase = await this.load(
             tx,
             input.scope,
@@ -1419,8 +1480,8 @@ export class EnterpriseDecisions {
       }
       if (!sameId(loaded.identity.currentRevisionId, input.expectedCaseRevisionId))
         throw new PlatformError('STALE_REVISION')
-      const evaluation = await tx.evaluations.getById(input.scope, input.evaluationRunId)
-      if (!evaluation || !sameId(evaluation.caseRevisionId, loaded.revision.id))
+      const evaluation = await this.recordEvaluationAccess(context, input, tx, 'process')
+      if (!sameId(evaluation.caseRevisionId, loaded.revision.id))
         throw new PlatformError('NOT_FOUND')
       const current = await tx.evaluations.getCurrentDecisionRecord(input.scope, input.caseId)
       if (!sameId(current?.id ?? null, input.expectedCurrentDecisionRecordId))
@@ -1435,6 +1496,12 @@ export class EnterpriseDecisions {
         )),
       ]
       if (current !== null) {
+        await this.recordEvaluationAccess(
+          context,
+          { ...input, evaluationRunId: current.evaluationRunId },
+          tx,
+          'process',
+        )
         const currentCase = await this.load(tx, input.scope, input.caseId, current.caseRevisionId)
         references.push(
           ...(await this.sources(
@@ -1497,11 +1564,19 @@ export class EnterpriseDecisions {
       if (!record) throw new PlatformError('NOT_FOUND')
       return record
     })
-    await this.readEvaluation(context, {
-      scope: input.scope,
-      caseId: input.caseId,
-      evaluationRunId: value.evaluationRunId,
-    })
+    const check = (tx: EnterpriseReadPorts) =>
+      this.recordEvaluationAccess(
+        context,
+        {
+          scope: input.scope,
+          caseId: input.caseId,
+          evaluationRunId: value.evaluationRunId,
+        },
+        tx,
+        'read',
+      )
+    await this.dependencies.unitOfWork.readSnapshot(check)
+    await this.dependencies.unitOfWork.readSnapshot(check)
     return value
   }
 }

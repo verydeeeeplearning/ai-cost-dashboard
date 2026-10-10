@@ -1,0 +1,18 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/domain/enterprise/decision-sensitivity-economics.ts(232,7): error TS2322: Type 'CostValue' is not assignable to type 'CalculatedCost | UnknownCost'.
+  Type 'NotApplicableCost' is not assignable to type 'CalculatedCost | UnknownCost'.
+    Property 'missingFields' is missing in type 'NotApplicableCost' but required in type 'UnknownCost'.
+src/domain/enterprise/decision-work-signal.ts(65,3): error TS2554: Expected 2 arguments, but got 1.
+src/domain/enterprise/decision-work-signal.ts(94,5): error TS2554: Expected 2 arguments, but got 1.
+src/domain/enterprise/decision-work-signal.ts(109,44): error TS2554: Expected 2 arguments, but got 1.
+src/domain/enterprise/decision-work-signal.ts(213,3): error TS2554: Expected 2 arguments, but got 1.
+src/domain/enterprise/decision-work-signal.ts(269,22): error TS2554: Expected 2 arguments, but got 1.
+test/unit/presentation/enterprise/server-decision-preview.test.tsx(110,72): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(role: ByRoleMatcher, options?: ByRoleOptions | undefined): HTMLElement', gave the following error.
+    Object literal may only specify known properties, and 'exact' does not exist in type 'ByRoleOptions'.
+  Overload 2 of 2, '(role: ByRoleMatcher, options?: ByRoleOptions | undefined): HTMLElement', gave the following error.
+    Object literal may only specify known properties, and 'exact' does not exist in type 'ByRoleOptions'.
+ ELIFECYCLE  Command failed with exit code 2.

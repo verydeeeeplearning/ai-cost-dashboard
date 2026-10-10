@@ -1,5 +1,4 @@
 import type { HydrateDecisionSensitivity } from './hydrate-decision-sensitivity'
-import { DECISION_ANALYSIS_MODEL_POLICY } from '@/domain/enterprise/decision-analysis-model'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { RequestContext } from '@/application/platform/request-context'
 import type { DecisionAnalysisFixedInput } from '@/domain/enterprise/analysis-job'
@@ -69,7 +68,7 @@ export class ResolveDecisionAnalysisJob
         sourceManifestHash: fixed.sourceManifestHash,
         engineArtifactHash: DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH,
         engineVersion: 'decision-sensitivity-search/1',
-        policyVersion: DECISION_ANALYSIS_MODEL_POLICY,
+        policyVersion: fixed.modelPolicy,
         analysisKind: 'sensitivity',
         parameters: input.parameters,
       }
@@ -120,7 +119,8 @@ export class ResolveDecisionAnalysisJob
   ) {
     if (input.analysisKind === 'sensitivity') {
       if (!this.deps.sensitivity) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
-      await this.deps.sensitivity.requireAccess(context, input, tx, purpose)
+      const fixed = await this.deps.sensitivity.requireAccess(context, input, tx, purpose)
+      if (input.policyVersion !== fixed.modelPolicy) throw new PlatformError('INTEGRITY_VIOLATION')
       return
     }
     const selection = this.selection(input)
@@ -155,7 +155,7 @@ export class ResolveDecisionAnalysisJob
         !this.deps.sensitivity ||
         input.engineArtifactHash !== DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH ||
         input.engineVersion !== 'decision-sensitivity-search/1' ||
-        input.policyVersion !== DECISION_ANALYSIS_MODEL_POLICY
+        !['decision-analysis-model/1', 'decision-analysis-model/2'].includes(input.policyVersion)
       )
         throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
       const hydrated = await this.deps.sensitivity.execute(context, {
@@ -165,6 +165,8 @@ export class ResolveDecisionAnalysisJob
         parameters: input.parameters,
         sourceManifestHash: input.sourceManifestHash,
       })
+      if (hydrated.fixed.modelPolicy !== input.policyVersion)
+        throw new PlatformError('INTEGRITY_VIOLATION')
       return { analysisKind: 'sensitivity' as const, document: hydrated.document }
     }
     if (

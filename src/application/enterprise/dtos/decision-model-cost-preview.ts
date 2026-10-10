@@ -1,5 +1,13 @@
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { EnterpriseCostValueDto, EnterpriseCostAmountDto } from './context'
+export interface DecisionModelLaborReference {
+  readonly publisher: string
+  readonly sourceLocation: string
+  readonly periodLabel: string
+  readonly roleId: string
+  readonly reason: string
+  readonly employerBurden: 'unknown'
+}
 
 export interface DecisionModelCostOrigin {
   readonly alternativeRevisionId: string
@@ -8,6 +16,7 @@ export interface DecisionModelCostOrigin {
   readonly unclassifiedFixedCost: EnterpriseCostAmountDto | null
   readonly missingFields: readonly string[]
   readonly purpose: 'conditional_operating_estimate'
+  readonly laborReference?: DecisionModelLaborReference
 }
 export interface DecisionModelCostPreview {
   readonly format: 'ai-cost-dashboard/decision-model-cost-preview'
@@ -26,6 +35,7 @@ export interface DecisionModelCostPreview {
       readonly unclassifiedFixedCost: EnterpriseCostAmountDto | null
       readonly missingFields: readonly string[]
       readonly eligible: boolean
+      readonly laborReference?: DecisionModelLaborReference
     }[]
   } | null
 }

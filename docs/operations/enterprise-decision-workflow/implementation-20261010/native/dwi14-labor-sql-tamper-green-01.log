@@ -1,0 +1,43 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-model-public-labor-sql.test.ts (4 tests | 2 failed) 14390ms
+   ❯ 공개 임금 native source2의 직접 SQL 금액·원천 대사 (4)
+     × 큰 금액의 마지막 12자리 반올림과 half-even을 보존한다 5ms
+     × model·manifest를 재해시한 통계값·기간·역할·공개 source 위조를 차단한다 90ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-model-public-labor-sql.test.ts > 공개 임금 native source2의 직접 SQL 금액·원천 대사 > 큰 금액의 마지막 12자리 반올림과 half-even을 보존한다
+error: integer out of range
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-model-public-labor-sql.test.ts > 공개 임금 native source2의 직접 SQL 금액·원천 대사 > model·manifest를 재해시한 통계값·기간·역할·공개 source 위조를 차단한다
+TypeError: "other-role" is not a function
+ ❯ test/integration/db/enterprise/decision-model-public-labor-sql.test.ts:70:60
+     68|       if(kind==='period')((basis.reference as Record<string,unknown>).…
+     69|       if(kind==='role'){
+     70|         (basis.selection as Record<string,unknown>).roleId='other-role'
+       |                                                            ^
+     71|         ((p.selection as Record<string,unknown>).laborSelections as Re…
+     72|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  07:27:39
+   Duration  20.86s (tests 70%, transform 23%, import 8%)
+

@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-public-labor-workflow.test.ts (2 tests | 2 skipped) 9700ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-public-labor-workflow.test.ts [ test/integration/application/enterprise/decision-public-labor-workflow.test.ts ]
+AssertionError: {"code":"INTERNAL_ERROR","message":"작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-4"}
+
+500 !== 201
+
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ createDecisionWorkspaceBrowserFixture test/support/decision-workspace-browser-fixture.ts:718:14
+    716|         { organizationId: ORG_ID, caseId: view.decisionCase.id },
+    717|       )
+    718|       assert.equal(modelResponse.status, 201, JSON.stringify(modelResp…
+       |              ^
+    719|       const sensitivityModel = await unitOfWork.readSnapshot((tx) =>
+    720|         tx.analysisModels!.getByEvaluation(scope, evaluation.id),
+ ❯ createDecisionPlanningBrowserFixture test/support/decision-workspace-browser-fixture.ts:777:19
+ ❯ createDecisionModelWorkflowFixture test/support/decision-model-workflow-fixture.ts:7:13
+ ❯ test/integration/application/enterprise/decision-public-labor-workflow.test.ts:20:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 skipped (2)
+   Start at  07:21:59
+   Duration  18.11s (tests 54%, transform 35%, import 11%)
+

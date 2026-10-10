@@ -1,0 +1,69 @@
+{
+  "task": "DWI-27-preview-review",
+  "date": "2026-10-11",
+  "status": "legacy_D03_preview_freeze_UI_verified_full_card_partial",
+  "customerConnection": "hold",
+  "readOnlyStartingHead": "d3bb94df",
+  "routeReuse": "legacy evaluations/preview -> evaluations -> GET evaluations/{id}",
+  "sharedHookChanged": false,
+  "engine": "enterprise-decision-1.0.0",
+  "fixture": "existing domain decision fixtures + actual evaluateDecision; API transport mocked",
+  "expectedActual": {
+    "previewAmountsKRW": ["10000000", "20000000"],
+    "qualityThreshold": "0.98",
+    "stale": "previous preview and reason retained; explicit new preview required",
+    "mismatch": "wrong fingerprint rejected before completion",
+    "retry500": "same body and command key",
+    "denied403": "cached preview amount and completed status cleared"
+  },
+  "red": {
+    "run": "dwi27-preview-red-01",
+    "files": 1,
+    "failed": 3
+  },
+  "green": {
+    "run": "dwi27-preview-green-final",
+    "files": 2,
+    "tests": 15,
+    "ownedUITests": 5,
+    "maxWorkers": 1,
+    "exitCode": 0
+  },
+  "lint": {
+    "run": "dwi27-preview-lint-final",
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "format": {
+    "runs": ["dwi27-preview-format-final", "dwi27-preview-doc-format"],
+    "exitCode": 0
+  },
+  "typecheck": "root-owned final check; unsupported getByRole exact option removed",
+  "notVerified": [
+    "real browser or Clerk authorization flow",
+    "D02 → D03 화면 연결과 보고서 경계",
+    "full DWI-27 card closure",
+    "real customer connection"
+  ],
+  "followUp": {
+    "initialWorkflowRecordBoundary": "초기 코드 검토: legacy record 조회에서 workflow E1이 NOT_FOUND가 되는 경계를 확인했습니다.",
+    "currentApiResolution": "DWI-29-workflow-record.md에서 E1 결정 기록 API와 실제 HTTP·SQL 시험으로 해결했습니다.",
+    "remaining": "D02→D03 화면 연결과 보고서 경계는 남아 있습니다."
+  },
+  "ownedFiles": [
+    "src/app/enterprise/server/server-decision-panel.tsx",
+    "src/presentation/enterprise/decision-preview-summary.tsx",
+    "test/unit/presentation/enterprise/server-decision-preview.test.tsx",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-27-preview-review.md"
+  ],
+  "sourceSha256": {
+    "src/app/enterprise/server/server-decision-panel.tsx": "7693ef904b1443aeca0c2f24cf6edd07ef02358643c1e474cac7df771c0dd075",
+    "src/presentation/enterprise/decision-preview-summary.tsx": "9ed90327e7d0e4b5249cf8ad921741b1da3ac78c970ebf4fbb66750aaf1030e5",
+    "test/unit/presentation/enterprise/server-decision-preview.test.tsx": "38248ff18de12ecafaf39c8608c366e2661b1669081f480918124b0bf248ab6c",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-27-preview-review.md": "35b3a997b5d8d06428245a923881c95c058a5d1a4f16e0d4ce4969dc8fd42d02"
+  },
+  "documentationUpdate": {
+    "reason": "DWI-29에서 E1 결정 기록 API를 해결하여 초기 NOT_FOUND 발견과 현재 남은 화면·보고서 경계를 구분합니다.",
+    "documentHash": "35b3a997b5d8d06428245a923881c95c058a5d1a4f16e0d4ce4969dc8fd42d02"
+  }
+}

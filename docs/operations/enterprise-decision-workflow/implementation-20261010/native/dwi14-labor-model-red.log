@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-model-cost-projection.test.ts (4 tests | 1 failed) 56ms
+   × 공개 임금의 원값으로 계산하고 미확인 사용자 부담을 원장의 부분 금액으로 보존한다 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-model-cost-projection.test.ts > 공개 임금의 원값으로 계산하고 미확인 사용자 부담을 원장의 부분 금액으로 보존한다
+PlatformError: COMPARISON_SCOPE_MISMATCH
+ ❯ projectDecisionModelCandidateCosts src/application/enterprise/project-decision-model-candidate-costs.ts:63:11
+     61|     !['item', 'request'].includes(model.template.demand.unit)
+     62|   )
+     63|     throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
+       |           ^
+     64|   const segment = decisionDemandSegment(model, base)
+     65|   if (
+ ❯ test/unit/application/enterprise/decision-model-cost-projection.test.ts:25:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  07:11:48
+   Duration  1.03s (transform 69%, import 24%, tests 6%, worker 1%)
+

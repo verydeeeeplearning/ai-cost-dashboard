@@ -1,0 +1,148 @@
+{
+  "task": "DWI-14-model-labor-inputs",
+  "status": "in_progress",
+  "baseline": "d3bb94df",
+  "sourceFiles": [
+    {
+      "path": "src/domain/enterprise/decision-analysis-labor.ts",
+      "sha256": "52814c79f7f9e335addbab5530e314e9652488435c9b9a541f94133edd0c216d"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-analysis-labor-inputs.ts",
+      "sha256": "4d88c603e3b270ce303cfc0d0bcbd77cda588a933fc640db302aeadb1408268c"
+    },
+    {
+      "path": "src/infrastructure/enterprise/published-decision-analysis-labor-inputs.ts",
+      "sha256": "05d6795d3e8901ee665bd08344a720c5e7671e12f31786e8a930ea2f55026559"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/published-decision-analysis-labor-inputs.test.ts",
+      "sha256": "0dde3fbadec1e12d9a342b36bcba46344f297f43e0f62c94e3ade78e6077b079"
+    },
+    {
+      "path": "test/integration/db/enterprise/published-decision-analysis-labor-inputs.test.ts",
+      "sha256": "1f12cecb59822ff1f7dd85bf35187138ddc4f243331426fb608b5e6e6beabea3"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-14-model-labor-inputs.md",
+      "sha256": "c8e3f728f9b728b771b2a97ec3ea76d57d8cf68b3d31bd765dd37911a2d69dba"
+    }
+  ],
+  "preservation": [
+    {
+      "path": "src/infrastructure/reference-data/public-economic/moel-labor-2025-2026-02-26.json",
+      "sha256": "3c60ceecadd778e638e3fd304564f716c29981df884e74697709cdc18e85dbf8",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/moel-published-labor-reference.ts",
+      "sha256": "d40e82dc60e25a0a362d79bd5c36adacf2e11d1fe3b133af5fce691ed2268ad9",
+      "gitContentUnchanged": true
+    },
+    {
+      "path": "src/infrastructure/persistence/moel-labor-snapshot-schema.ts",
+      "sha256": "d4e1c61b12d7d6f0d2265e07c8baeff4a8e69bf0fdba859be1ca5d85d361c53a",
+      "gitContentUnchanged": true
+    }
+  ],
+  "verification": {
+    "redRun": "dwi14-wage-model-red-01",
+    "greenRun": "dwi14-wage-model-green-03",
+    "filesPassed": 2,
+    "testsPassed": 11,
+    "lintRun": "dwi14-wage-model-lint-01",
+    "formatRun": "dwi14-wage-model-format-02"
+  },
+  "runs": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-format-01-result.json",
+      "sha256": "c4528505fd79e5a40767e1404742d6139824b3f48eaf4d4b09b06da99d33eb4c"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-format-01-start.json",
+      "sha256": "893045b4fcfa243c6277e861f4fcc061eaebe7d852912615f32678297262a1d0"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-format-01.log",
+      "sha256": "31c97404a893cc2e1266c2fa33b7c3908faa6fea101fbca9fb2176e9a1b3ee99"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-format-02-result.json",
+      "sha256": "8cf8a875f5e545a4f8d79c5c5d2e6e29f4dd62f2bcddbaf37837b2e2b87a7bea"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-format-02-start.json",
+      "sha256": "7fc323e4161df983202dcd08a9d99c77d3ce0907c14a4ebb681e707cee60d11c"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-format-02.log",
+      "sha256": "5d9e4197571159816ff11bf8f859c8f228fe0bd4863c9e5ecc22ca4e1705e2f8"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-green-01-result.json",
+      "sha256": "a17deb4356d4215c8aa2470cfdf20e03aec9386729d73158f1a742ca5eee58c7"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-green-01-start.json",
+      "sha256": "d896658deb9a58637eff40bbe2e42dd17794cd4098295593ae7719ec8ca76702"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-green-01.log",
+      "sha256": "04c66cf42e9ee82529c1fc1596cff9d82f2b261b24156688580167d7ae999b93"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-green-02-result.json",
+      "sha256": "b63a8e2ad5f2dc3246b2c3a24f15efdb8383d2fbd3e169c7905ca7489c1a20e2"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-green-02-start.json",
+      "sha256": "152d00194d0d8db671aad5f31850487c7ac4bdb61719407bbf84873bfda71fd4"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-green-02.log",
+      "sha256": "3cbd86fcd425455101b83401e2a9b11caa676a2cbed3ebc54b4acef11f5f3a80"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-green-03-result.json",
+      "sha256": "de71d3c6ed96b7a2fc83c1f5ca53a7a8deba7eaf6c9a7ce3fa13a4fa96d49786"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-green-03-start.json",
+      "sha256": "930d1d8c6964bf56982acec02b21da06b70086ab9dc33adf991929209219db4c"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-green-03.log",
+      "sha256": "6ac0e240e17476b10167b136caf21e92d39d75b1ac2221592cbe7f0029b22694"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-lint-01-result.json",
+      "sha256": "1f299cf88931cd2cc4e8e2f1c1d296786be49a42090e84029e0578e5b174ba54"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-lint-01-start.json",
+      "sha256": "496a9cc1ba3f1e25f2c8a35457bd232bc2a89e89b0703d3238588f0a8fe2d5cb"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-lint-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-red-01-result.json",
+      "sha256": "015961b3d6dda6391fa2767edc9e702130e47693024a2f1b7734f3038b9b4cd1"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-red-01-start.json",
+      "sha256": "2fa1398f033b2f90a4ec6c7136c5c981fab7f92e6695922e2a687e4a1c1a723f"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi14-wage-model-red-01.log",
+      "sha256": "8c73a9c4e9b0103443078e3ca186aad021f5e4f6a6b01b2d2d4bf3a616ab0416"
+    }
+  ],
+  "remaining": [
+    "root model v2/hydrator/schema/archive/native guard integration",
+    "G05 and personnel unknown/knownPartial engine propagation",
+    "follow-up native ledger/E1/HTTP/UI validation",
+    "whole quality and customer/operations remain separate"
+  ]
+}

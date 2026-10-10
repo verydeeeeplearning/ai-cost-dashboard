@@ -1,0 +1,41 @@
+scripts/archive-decision-analysis-2bfe-engine.d.mts 38ms
+scripts/archive-decision-analysis-2bfe-engine.mjs 52ms
+scripts/archive-legacy-projection-47ffee.d.mts 2ms
+scripts/archive-legacy-projection-47ffee.mjs 22ms
+scripts/archive-tca-b37661-engine.d.mts 3ms
+scripts/archive-tca-b37661-engine.mjs 11ms
+src/app/enterprise/decision-workspace-model-costs.tsx 48ms
+src/app/enterprise/server/server-decision-panel.tsx 54ms (unchanged)
+src/application/enterprise/dtos/decision-model-cost-preview.ts 5ms (unchanged)
+src/application/enterprise/dtos/decision-model-cost-projection.ts 6ms (unchanged)
+src/application/enterprise/ports/decision-analysis-labor-inputs.ts 2ms (unchanged)
+src/application/enterprise/project-decision-model-candidate-costs.ts 44ms
+src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts 96ms
+src/application/enterprise/use-cases/read-decision-model-cost-preview.ts 17ms
+src/application/enterprise/use-cases/resolve-decision-analysis-job.ts 20ms
+src/domain/enterprise/decision-analysis-labor-cost.ts 3ms (unchanged)
+src/domain/enterprise/decision-analysis-labor.ts 2ms (unchanged)
+src/domain/enterprise/decision-analysis-model.ts 4ms
+src/domain/enterprise/decision-sensitivity-economics.ts 16ms
+src/domain/enterprise/decision-work-signal.ts 16ms (unchanged)
+src/domain/platform/audit/audit-action.ts 33ms
+src/domain/tca/cost-line.ts 17ms
+src/domain/tca/decision-model-cost-source.ts 6ms
+src/infrastructure/db/enterprise-unit-of-work.ts 33ms
+src/infrastructure/enterprise/decision-analysis-engine-registry.ts 7ms
+src/infrastructure/enterprise/published-decision-analysis-labor-inputs.ts 9ms (unchanged)
+src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts 14ms
+src/infrastructure/http/routes/enterprise-decision-model-costs-api.ts 9ms
+src/infrastructure/persistence/decision-analysis-labor-schema.ts 5ms
+src/infrastructure/persistence/decision-analysis-model-schema.ts 22ms
+src/infrastructure/persistence/tca-ledger-schema.ts 19ms (unchanged)
+src/presentation/enterprise/decision-preview-summary.tsx 9ms (unchanged)
+test/integration/application/enterprise/decision-public-labor-workflow.test.ts 8ms
+test/integration/db/enterprise/published-decision-analysis-labor-inputs.test.ts 7ms (unchanged)
+test/support/decision-workspace-browser-fixture.ts 34ms
+test/unit/application/enterprise/decision-model-cost-projection.test.ts 14ms
+test/unit/domain/enterprise/decision-work-signal.test.ts 13ms (unchanged)
+test/unit/infrastructure/enterprise/published-decision-analysis-labor-inputs.test.ts 9ms (unchanged)
+test/unit/presentation/enterprise/decision-workspace-model-costs.test.tsx 9ms
+test/unit/presentation/enterprise/server-decision-preview.test.tsx 12ms (unchanged)
+package.json 4ms

@@ -1,12 +1,13 @@
+import type { DecisionModelCostProjector } from '@/application/enterprise/ports/decision-model-cost-projector'
 import { MaterializeDecisionModelWorkflow } from '@/application/enterprise/use-cases/materialize-decision-model-workflow'
 import { MaterializeDecisionModelCosts } from '@/application/enterprise/use-cases/materialize-decision-model-costs'
 import { createDecisionPlanningBrowserFixture } from './decision-workspace-browser-fixture'
 
 /** 기존 계획 fixture의 실제 고정 모델과 저장 포트를 그대로 사용합니다. */
-export async function createDecisionModelWorkflowFixture() {
+export async function createDecisionModelWorkflowFixture(projector?: DecisionModelCostProjector) {
   const f = await createDecisionPlanningBrowserFixture()
   try {
-    const writer = new MaterializeDecisionModelCosts({ ...f.deps, hydrator: f.hydrator })
+    const writer = new MaterializeDecisionModelCosts({ ...f.deps, hydrator: f.hydrator, projector })
     const workflow = new MaterializeDecisionModelWorkflow({ ...f.deps, writer })
     const selection = {
       ...f.bootstrap,

@@ -10,6 +10,89 @@ import { uid } from '../../domain/enterprise/decision-fixtures'
 import { assertCostLineRevision } from '@/domain/tca/cost-line'
 import { costLineRevisionSchema } from '@/infrastructure/persistence/tca-ledger-schema'
 import { projectDecisionModelCostsAtArtifact } from '@/infrastructure/enterprise/decision-analysis-engine-registry'
+import type { DecisionAnalysisLaborBasis } from '@/domain/enterprise/decision-analysis-labor'
+import { MoelPublishedLaborReference } from '@/infrastructure/enterprise/moel-published-labor-reference'
+import { Money } from '@/domain/value-objects/money'
+import { Decimal } from '@/domain/value-objects/decimal'
+
+it('공개 임금의 원값으로 계산하고 미확인 사용자 부담을 원장의 부분 금액으로 보존한다', async () => {
+  const m = model()
+  const reader = new MoelPublishedLaborReference({
+    bindings: { findSourceRevision: async () => uid(640) },
+  })
+  const input = await reader.readInput({
+    kind: 'labor_statistics',
+    revisionId: 'moel-labor-2025-2026-02-26',
+    itemId: 'all-occupations-covered-industries-national',
+  })
+  if (!input) throw new Error('공식 임금 입력 없음')
+  const alternative = m.model.segments[0]!.alternatives[0]!
+  const selection = {
+    alternativeRevisionId: alternative.id,
+    reference: {
+      revisionId: input.fixed.revisionId,
+      itemId: input.fixed.itemId,
+      normalizedHash: input.fixed.normalizedHash,
+    },
+    roleId: 'representative-role',
+    population: input.reference.population,
+    timeBasis: 'worked' as const,
+    reason: '전체 직무 대표 역할의 명시 참조입니다.',
+  }
+  const basis: DecisionAnalysisLaborBasis = {
+    selection,
+    reference: input.reference,
+    sourceRevisionId: uid(640),
+    source: {} as DecisionAnalysisLaborBasis['source'],
+    pinHash: input.sourcePinHash,
+  }
+  const changed = {
+    ...m,
+    version: 2 as const,
+    modelPolicy: 'decision-analysis-model/2' as const,
+    selection: { ...m.selection, laborSelections: [selection] },
+    model: {
+      ...m.model,
+      segments: [
+        {
+          ...m.model.segments[0]!,
+          alternatives: m.model.segments[0]!.alternatives.map((a) =>
+            a.id === alternative.id
+              ? {
+                  ...a,
+                  operating: {
+                    ...a.operating!,
+                    humanPricePerMinute: Money.of(Decimal.parse('400'), 'KRW'),
+                    assumptions: { ...a.operating!.assumptions, operationsMinutes: '9228' },
+                  },
+                  laborBasis: basis,
+                }
+              : a,
+          ),
+        },
+      ],
+    },
+  }
+  const result = await projectDecisionModelCandidateCosts(
+    changed,
+    { recognitionBasis: 'period_cost', fixedCostClassifications: [] },
+    sensitivityHasher,
+  )
+  const projected = result.alternatives[0]!
+  expect(projected.eligibleForMaterialization).toBe(true)
+  expect(projected.missingFields).toEqual(
+    expect.arrayContaining(['employerBurden', 'fixedCostClassification']),
+  )
+  const labor = projected.rows.find((row) => row.sourceDecisionModel.rowKind === 'personnel')!
+  expect(labor.originalAmount.status).toBe('unknown')
+  if (labor.originalAmount.status !== 'unknown') throw new Error('총인건비 미확인')
+  expect(labor.originalAmount.knownPartial?.amount.toString()).toBe('4205000')
+  expect(projected.oracleTotal.status).toBe('unknown')
+  expect(
+    projected.total.status === 'unknown' && projected.total.knownPartial?.amount.toString(),
+  ).toBe('382205000')
+  expect(labor.sourceDecisionModel.version).toBe(2)
+})
 
 function model(): DecisionAnalysisModel {
   const m = sensitivityModel(),
@@ -157,6 +240,16 @@ it('고정비 분류는 미확인으로 남기고 확인된 부분만 저장하�
 })
 
 it('72a3의 원래 저장 자격과 금액을 현재 엔진으로 바꾸지 않고 재현한다', async () => {
+  const native = await projectDecisionModelCostsAtArtifact(
+    '2bfe763cd658eba67f9ddcd9f7219275b230ec6fd57b9dbc1442b35415f3c2cd',
+    model(),
+    { recognitionBasis: 'period_cost', fixedCostClassifications: [] },
+    sensitivityHasher,
+  )
+  expect(native.alternatives[0]!.eligibleForMaterialization).toBe(true)
+  expect(native.alternatives[0]!.rows.every((row) => row.sourceDecisionModel.version === 1)).toBe(
+    true,
+  )
   const old = await projectDecisionModelCostsAtArtifact(
     '72a3c78ba9f20c4ee9937c2e42553d0c4715097c24c2a3faec38e3e55d2d8ada',
     model(),

@@ -14,16 +14,23 @@ import { evaluateOperatingSensitivity } from '@/domain/enterprise/sensitivity'
 import { evaluateInvestmentCashFlow } from '@/domain/enterprise/investment-cash-flow'
 import {
   DECISION_MODEL_COST_POLICY,
+  DECISION_MODEL_LABOR_COST_POLICY,
   assertDecisionModelCostSource,
   type DecisionModelCostSource,
   type DecisionModelCostRowKind,
   type DecisionModelFixedCostClassification,
 } from '@/domain/tca/decision-model-cost-source'
-import { TCA_LEGACY_COMPONENTS } from '@/domain/tca/cost-line'
+import { TCA_LEGACY_COMPONENTS, knownLineAmount } from '@/domain/tca/cost-line'
 import type { TcaCategory } from '@/domain/tca/cost-boundary-revision'
 import { Money } from '@/domain/value-objects/money'
 import { Decimal } from '@/domain/value-objects/decimal'
-import { calculatedCost, unknownCost, type CostValue } from '@/domain/value-objects/cost-value'
+import {
+  calculatedCost,
+  sumCosts,
+  unknownCost,
+  type CostValue,
+} from '@/domain/value-objects/cost-value'
+import { decisionAnalysisLaborCost } from '@/domain/enterprise/decision-analysis-labor-cost'
 import { DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH } from './decision-analysis-engine-artifact'
 import { operatingToJson } from './dtos/operating-records'
 import type {
@@ -49,7 +56,10 @@ export async function projectDecisionModelCandidateCosts(
     demandParameter = policy.parameters.find((p) => p.id === 'demand'),
     base = demandParameter?.values.base
   if (
-    fixed.modelPolicy !== 'decision-analysis-model/1' ||
+    !(
+      (fixed.version === 1 && fixed.modelPolicy === 'decision-analysis-model/1') ||
+      (fixed.version === 2 && fixed.modelPolicy === 'decision-analysis-model/2')
+    ) ||
     policy.costScope !== 'direct_only' ||
     base === null ||
     base === undefined ||
@@ -64,6 +74,7 @@ export async function projectDecisionModelCandidateCosts(
   const segment = decisionDemandSegment(model, base)
   if (
     !segment ||
+    (fixed.version === 1 && segment.alternatives.some((a) => a.laborBasis)) ||
     canonicalJson(segment.alternatives.map((a) => a.id)) !== canonicalJson(policy.alternativeIds)
   )
     throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
@@ -103,7 +114,8 @@ export async function projectDecisionModelCandidateCosts(
       fingerprint: fixed.evaluationFingerprint,
     },
     case: { id: fixed.selection.caseId, revisionId: fixed.selection.caseRevisionId },
-    projectionPolicyVersion: DECISION_MODEL_COST_POLICY,
+    projectionPolicyVersion:
+      fixed.version === 2 ? DECISION_MODEL_LABOR_COST_POLICY : DECISION_MODEL_COST_POLICY,
     analysisEngineArtifactHash: DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH,
     baseDemand,
     costScope: 'direct_only' as const,
@@ -121,7 +133,16 @@ export async function projectDecisionModelCandidateCosts(
       alternativeRevisionId: alternative.id,
       fixedCostClassification: classification,
     }
-    if (oracle.status !== 'calculated' || !alternative.operating || !alternative.fixedCash) {
+    const laborPartial =
+      alternative.laborBasis &&
+      oracle.status === 'unknown' &&
+      oracle.reasonCode === 'EMPLOYER_BURDEN_UNCONFIRMED' &&
+      oracle.knownPartial !== undefined
+    if (
+      (oracle.status !== 'calculated' && !laborPartial) ||
+      !alternative.operating ||
+      !alternative.fixedCash
+    ) {
       const missing = oracle.status === 'unknown' ? oracle.missingFields : ['modelCost']
       const projectionHash = await hash({
         ...source,
@@ -147,7 +168,13 @@ export async function projectDecisionModelCandidateCosts(
     )
     const evaluated = evaluateOperatingSensitivity(
       fixed,
-      [{ ...alternative.operating, additionalCost: fixedExpense }],
+      [
+        {
+          ...alternative.operating,
+          ...(alternative.laborBasis ? { humanPricePerMinute: Money.zero(currency) } : {}),
+          additionalCost: fixedExpense,
+        },
+      ],
       [
         {
           ...model.template,
@@ -157,6 +184,18 @@ export async function projectDecisionModelCandidateCosts(
       ],
       alternative.id,
     ).scenarios[0]!.alternatives[0]!
+    const laborCost = alternative.laborBasis
+      ? decisionAnalysisLaborCost(
+          alternative.laborBasis,
+          period,
+          evaluated.operating.alternativeMinutes.toString(),
+          model.syntheticDependency,
+        )
+      : calculatedCost(
+          alternative.operating.humanPricePerMinute.times(evaluated.operating.alternativeMinutes),
+        )
+    const laborAmount = knownLineAmount(laborCost)
+    if (!laborAmount) throw new PlatformError('INTEGRITY_VIOLATION')
     const million = Decimal.fromInteger(1000000)
     const amounts: { kind: DecisionModelCostRowKind; categoryId: TcaCategory; amount: Money }[] = [
       {
@@ -176,13 +215,16 @@ export async function projectDecisionModelCandidateCosts(
       {
         kind: 'personnel',
         categoryId: 'personnel',
-        amount: alternative.operating.humanPricePerMinute.times(
-          evaluated.operating.alternativeMinutes,
-        ),
+        amount: laborAmount,
       },
     ]
     const direct = amounts.reduce((sum, row) => sum.plus(row.amount), Money.zero(currency))
-    if (!direct.plus(fixedExpense).equals(evaluated.cost) || !evaluated.cost.equals(oracle.value))
+    const oracleAmount = knownLineAmount(oracle)
+    if (
+      !oracleAmount ||
+      !direct.plus(fixedExpense).equals(oracleAmount) ||
+      (!alternative.laborBasis && !evaluated.cost.equals(oracleAmount))
+    )
       throw new PlatformError('INTEGRITY_VIOLATION', 'MODEL_COMPONENT_SUM_MISMATCH')
     const unclassifiedFixedCost =
       !fixedExpense.isZero() && classification === null ? fixedExpense : null
@@ -192,9 +234,20 @@ export async function projectDecisionModelCandidateCosts(
         categoryId: classification.categoryId,
         amount: fixedExpense,
       })
-    const missing = unclassifiedFixedCost === null ? [] : ['fixedCostClassification']
-    const total: CostValue =
-      unclassifiedFixedCost === null
+    const missing = [
+      ...(laborCost.status === 'unknown' ? laborCost.missingFields : []),
+      ...(unclassifiedFixedCost === null ? [] : ['fixedCostClassification']),
+    ]
+    const total: CostValue = alternative.laborBasis
+      ? sumCosts([
+          ...amounts.map((row) =>
+            row.kind === 'personnel' ? laborCost : calculatedCost(row.amount),
+          ),
+          ...(unclassifiedFixedCost === null
+            ? []
+            : [unknownCost('FIXED_COST_CLASSIFICATION_UNCONFIRMED', ['fixedCostClassification'])]),
+        ])
+      : unclassifiedFixedCost === null
         ? calculatedCost(evaluated.cost)
         : unknownCost('FIXED_COST_CLASSIFICATION_UNCONFIRMED', missing, direct)
     const projectionHash = await hash({
@@ -211,7 +264,7 @@ export async function projectDecisionModelCandidateCosts(
       const sourceDecisionModel: DecisionModelCostSource = {
         ...source,
         format: 'ai-cost-dashboard/decision-model-cost-source',
-        version: 1,
+        version: fixed.version,
         projectionHash,
         rowKind: row.kind,
       }
@@ -221,7 +274,7 @@ export async function projectDecisionModelCandidateCosts(
         sourceLineKey: `decision-model:${projectionHash}:${row.kind}`,
         categoryId: row.categoryId,
         legacyComponent: TCA_LEGACY_COMPONENTS[row.categoryId][0],
-        tags: ['decision-model-cost/1', 'direct_only', row.kind],
+        tags: [`decision-model-cost/${fixed.version}`, 'direct_only', row.kind],
         origin: 'engine_projection',
         provenance: {
           sourceKind: 'user_assumption',
@@ -229,7 +282,7 @@ export async function projectDecisionModelCandidateCosts(
         },
         evidenceLevel: 'assumed',
         chargeType: 'charge',
-        originalAmount: calculatedCost(row.amount),
+        originalAmount: row.kind === 'personnel' ? laborCost : calculatedCost(row.amount),
         fx: null,
         quantity: null,
         rate: null,
@@ -245,6 +298,11 @@ export async function projectDecisionModelCandidateCosts(
         evidence: [],
         assumptions: [
           '고정 운영 모델의 기준 수요에 따른 조건부 직접비 추정입니다. 실제 청구·회피현금·실현 절감이 아닙니다.',
+          ...(alternative.laborBasis
+            ? [
+                '공개 임금 참조를 명시적으로 적용했습니다. 확인된 임금 부분만 포함하며 사용자 부담금과 실제 급여는 미확인입니다.',
+              ]
+            : []),
           ...(classification ? [classification.reason] : []),
         ],
         sourceDecisionModel,
@@ -268,7 +326,7 @@ export async function projectDecisionModelCandidateCosts(
     dataMode: fixed.dataMode,
     format: 'ai-cost-dashboard/decision-model-cost-projection' as const,
     version: 1 as const,
-    policyVersion: DECISION_MODEL_COST_POLICY,
+    policyVersion: common.projectionPolicyVersion,
     analysisEngineArtifactHash: DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH,
     model: common.model,
     sourceEvaluation: common.sourceEvaluation,

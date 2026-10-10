@@ -1,0 +1,111 @@
+{
+  "status": "domain_signal_policy_verified_integration_pending",
+  "wholeDwi24Complete": false,
+  "helperVersion": "decision-work-signal/1",
+  "fixtureVersion": "decision-work-signals-unit/1",
+  "source": [
+    {
+      "path": "src/domain/enterprise/decision-work-signal.ts",
+      "sha256": "937c6a224807b51ddc5ba114998eeb9a70327e67ab92049e6873d4c7da45d174"
+    },
+    {
+      "path": "test/unit/domain/enterprise/decision-work-signal.test.ts",
+      "sha256": "bbe27a0087a0f74ebc324078b33f93d52c18158a987b42d514aff11348512a8c"
+    }
+  ],
+  "contracts": [
+    "bundleDecisionWorkSignals(scope,policy,signals,now)",
+    "reduceDecisionWorkSignalOccurrence(bundleKey,policy,prior,sample)"
+  ],
+  "storageReuse": [
+    "existing ReviewSignalRevision/observation_entities natural key and immutable source refs",
+    "existing work_item naturalKey/signalKeys/deferUntil; recurrence policy summary requires root version2 or exact history replay"
+  ],
+  "policyFields": [
+    "revisionId",
+    "payloadHash",
+    "version",
+    "clearAfterMs",
+    "reopenAfterMs",
+    "maxNormalGapMs"
+  ],
+  "expectedActual": [
+    {
+      "fixture": "ten same-cause signals",
+      "expected": "one bundle, ten immutable refs, retransmission deduplicated",
+      "actual": "passed"
+    },
+    {
+      "fixture": "missing contract renewal date or cause revision",
+      "expected": "no generated bundle, accessible undetermined ref retained",
+      "actual": "passed"
+    },
+    {
+      "fixture": "short healthy period",
+      "expected": "same occurrence, no repeat notification",
+      "actual": "passed"
+    },
+    {
+      "fixture": "sustained normal and recurrence",
+      "expected": "clear after qualified observations; new occurrence only after cooldown",
+      "actual": "passed"
+    },
+    {
+      "fixture": "deferred minor/major/deadline",
+      "expected": "minor suppressed, new major or matched deadline resumes once",
+      "actual": "passed"
+    },
+    {
+      "fixture": "unknown/gapped/old samples",
+      "expected": "normal hold reset; old source does not change state",
+      "actual": "passed"
+    },
+    {
+      "fixture": "scope/hash/access/customer synthetic",
+      "expected": "wrong scope or changed hash rejected, restricted omitted, synthetic retained",
+      "actual": "passed"
+    }
+  ],
+  "checks": [
+    {
+      "evidence": "module absent",
+      "status": "failed",
+      "run": "dwi24-signals-red"
+    },
+    {
+      "status": "passed",
+      "files": 1,
+      "run": "dwi24-signals-green01",
+      "tests": 4
+    },
+    {
+      "status": "passed",
+      "files": 1,
+      "run": "dwi24-signals-green02",
+      "tests": 6
+    },
+    {
+      "evidence": "new7 + existing observation18; timestamp field argument fix included",
+      "status": "passed",
+      "files": 2,
+      "run": "dwi24-signals-final02",
+      "tests": 25
+    },
+    {
+      "run": "dwi24-signals-lint",
+      "status": "passed"
+    },
+    {
+      "run": "dwi24-signals-format",
+      "status": "passed"
+    }
+  ],
+  "remaining": [
+    "actual source-change command hook and current read/process source access checks",
+    "existing workflow storage recurrence summary/history replay, CAS and atomic audit",
+    "actual SQL/HTTP signal idempotency and GET writes0/refresh-count independence",
+    "D01/D04 grouping and deferral UI",
+    "customer and operations held"
+  ],
+  "runtimeSharedFilesModified": false
+}

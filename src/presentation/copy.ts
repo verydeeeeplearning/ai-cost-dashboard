@@ -166,6 +166,8 @@ export const AUDIT_ACTION_LABELS = {
 
 /** 미산정·적용 불가 사유 코드의 설명이다. */
 export const REASON_LABELS: Readonly<Record<string, string>> = {
+  EMPLOYER_BURDEN_UNCONFIRMED: '임금 외 사용자 부담금 미확인',
+  FIXED_COST_CLASSIFICATION_UNCONFIRMED: '고정비 분류 미확인',
   MISSING_PRICE: '단가 없음',
   OUT_OF_MEASURED_RANGE: '측정 범위 밖',
   MISSING_REQUEST_COUNT: '요청당 비용의 요청 수 미확인',
@@ -193,6 +195,8 @@ export const REASON_LABELS: Readonly<Record<string, string>> = {
 
 /** 누락 입력 필드의 이름이다. */
 export const FIELD_LABELS: Readonly<Record<string, string>> = {
+  employerBurden: '사회보험·퇴직·복리후생 등 사용자 부담금',
+  fixedCostClassification: '고정비 분류',
   pricePerGpu: 'GPU 단가',
   pricePerUnit: '단위 단가',
   pricePerSeat: '좌석당 월 단가',

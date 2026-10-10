@@ -12,6 +12,7 @@ import {
 import { sameEnterprisePeriod } from '@/domain/enterprise/alternative'
 import {
   DECISION_ANALYSIS_MODEL_POLICY,
+  DECISION_ANALYSIS_LABOR_MODEL_POLICY,
   type DecisionAnalysisModel,
   type FixDecisionAnalysisModelInput,
 } from '@/domain/enterprise/decision-analysis-model'
@@ -36,6 +37,7 @@ import type {
   EnterpriseUnitOfWork,
 } from '../ports/enterprise-unit-of-work'
 import type { DecisionAnalysisPublicInputs } from '../ports/decision-analysis-public-inputs'
+import type { DecisionAnalysisLaborInputs } from '../ports/decision-analysis-labor-inputs'
 import { operatingToJson } from '../dtos/operating-records'
 import type { EnterpriseDecisions } from './decisions'
 import {
@@ -77,10 +79,37 @@ export class HydrateDecisionSensitivity {
       readonly ids: IdGenerator
       readonly decisions: EnterpriseDecisions
       readonly publicReferences: DecisionAnalysisPublicInputs
+      readonly publicLaborReferences?: DecisionAnalysisLaborInputs
     },
   ) {}
   private hash(v: unknown) {
     return this.deps.hasher.sha256Hex(canonicalJson(operatingToJson(v)))
+  }
+  private async labor(
+    context: RequestContext,
+    selection: FixDecisionAnalysisModelInput,
+    period: DecisionAnalysisModel['policy']['period'],
+    tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process',
+  ) {
+    if (!selection.laborSelections?.length) return []
+    if (!this.deps.publicLaborReferences) throw new PlatformError('EVIDENCE_UNAVAILABLE')
+    if (
+      selection.laborSelections.some(
+        (labor) =>
+          !selection.alternatives.some(
+            (alternative) =>
+              alternative.alternativeRevisionId === labor.alternativeRevisionId &&
+              alternative.operatingRevisionId !== null,
+          ),
+      )
+    )
+      throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
+    return this.deps.publicLaborReferences.read(
+      context,
+      { scope: selection.scope, period, selections: selection.laborSelections, purpose },
+      tx,
+    )
   }
   private publicConversion(
     input: Awaited<ReturnType<DecisionAnalysisPublicInputs['read']>>,
@@ -236,6 +265,34 @@ export class HydrateDecisionSensitivity {
           )?.hash)
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
+    const labor = await this.labor(context, selection, fixed.policy.period, tx, purpose)
+    const storedLabor = fixed.model.segments[0]!.alternatives.flatMap((a) =>
+      a.laborBasis ? [a.laborBasis] : [],
+    )
+    if (
+      canonicalJson(
+        storedLabor.toSorted((a, b) =>
+          a.selection.alternativeRevisionId.localeCompare(b.selection.alternativeRevisionId),
+        ),
+      ) !==
+        canonicalJson(
+          labor.toSorted((a, b) =>
+            a.selection.alternativeRevisionId.localeCompare(b.selection.alternativeRevisionId),
+          ),
+        ) ||
+      labor.some(
+        (basis) =>
+          fixed.sourcePins.find(
+            (pin) =>
+              pin.kind === 'public_labor' && pin.id === basis.selection.alternativeRevisionId,
+          )?.hash !== basis.pinHash,
+      ) ||
+      fixed.sourcePins.filter((pin) => pin.kind === 'public_labor').length !== labor.length ||
+      fixed.version !== (labor.length ? 2 : 1) ||
+      fixed.modelPolicy !==
+        (labor.length ? DECISION_ANALYSIS_LABOR_MODEL_POLICY : DECISION_ANALYSIS_MODEL_POLICY)
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
     await this.verifyProjection(fixed, prices, tx)
     return fixed
   }
@@ -310,6 +367,17 @@ export class HydrateDecisionSensitivity {
         !derived.operating.additionalCost.isZero()
       )
         throw new PlatformError('INTEGRITY_VIOLATION')
+      if (derived.laborBasis) {
+        const roles = [
+          ...new Set(
+            op.model.steps
+              .filter((step) => step.executionMode !== 'automated')
+              .map((step) => step.roleId),
+          ),
+        ]
+        if (roles.length !== 1 || roles[0] !== derived.laborBasis.selection.roleId)
+          throw new PlatformError('INTEGRITY_VIOLATION')
+      }
       const price = (
         id: string | null,
         dimension: 'input_token' | 'output_token',
@@ -443,6 +511,7 @@ export class HydrateDecisionSensitivity {
         },
         tx,
       )
+      const labor = await this.labor(context, input, c.period, tx, 'process')
       const quotedCurrency = publicInputs.prices[0]?.price.currency ?? c.currency,
         sourceCurrency = c.currency
       const fx =
@@ -454,6 +523,12 @@ export class HydrateDecisionSensitivity {
       if (fx === null || !parseEnterpriseDecimal(fx).isPositive())
         throw new PlatformError('VALIDATION_REQUIRED')
       const pins: DecisionAnalysisModel['sourcePins'][number][] = []
+      for (const basis of labor)
+        pins.push({
+          kind: 'public_labor',
+          id: basis.selection.alternativeRevisionId,
+          hash: basis.pinHash,
+        })
       for (const p of publicInputs.prices) {
         if (p.price.scope.kind !== 'public' || p.price.currency !== quotedCurrency)
           throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
@@ -509,6 +584,22 @@ export class HydrateDecisionSensitivity {
           ],
         })
         pins.push({ kind: 'operating', id: op.id, hash: op.payloadHash })
+        const laborBasis = labor.find((basis) => basis.selection.alternativeRevisionId === alt.id)
+        if (laborBasis) {
+          const roles = [
+            ...new Set(
+              op.model.steps
+                .filter((step) => step.executionMode !== 'automated')
+                .map((step) => step.roleId),
+            ),
+          ]
+          if (
+            roles.length !== 1 ||
+            roles[0] !== laborBasis.selection.roleId ||
+            laborBasis.reference.currency !== sourceCurrency
+          )
+            throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
+        }
         const price = (
           id: string | null,
           dimension: 'input_token' | 'output_token',
@@ -561,6 +652,7 @@ export class HydrateDecisionSensitivity {
           fixedExpense = convert(op.pricing.additionalCost)
         alternatives.push({
           id: alt.id,
+          ...(laborBasis ? { laborBasis } : {}),
           operating: {
             id: alt.id,
             assumptions: op.assisted,
@@ -702,7 +794,7 @@ export class HydrateDecisionSensitivity {
       const body = {
         ...input.scope,
         format: 'ai-cost-dashboard/decision-analysis-model' as const,
-        version: 1 as const,
+        version: labor.length ? (2 as const) : (1 as const),
         id,
         createdAt: context.now.toISOString(),
         createdBy: actor.userId,
@@ -712,7 +804,9 @@ export class HydrateDecisionSensitivity {
         publicSnapshotHash: publicInputs.snapshotHash,
         publicSources: publicInputs.sources,
         publicConversion: this.publicConversion(publicInputs, c.currency),
-        modelPolicy: DECISION_ANALYSIS_MODEL_POLICY,
+        modelPolicy: labor.length
+          ? DECISION_ANALYSIS_LABOR_MODEL_POLICY
+          : DECISION_ANALYSIS_MODEL_POLICY,
         model,
         policy,
       }
@@ -729,7 +823,7 @@ export class HydrateDecisionSensitivity {
           afterRevisionId: fixed.id,
           details: {
             dataMode: input.scope.dataMode,
-            modelPolicy: DECISION_ANALYSIS_MODEL_POLICY,
+            modelPolicy: fixed.modelPolicy,
             temporalPolicy: input.temporalPolicy,
           },
         },

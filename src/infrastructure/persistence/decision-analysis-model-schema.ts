@@ -13,6 +13,7 @@ import {
 } from '@/domain/enterprise/decision-estimation-policy'
 import {
   DECISION_ANALYSIS_MODEL_POLICY,
+  DECISION_ANALYSIS_LABOR_MODEL_POLICY,
   type DecisionAnalysisModel,
 } from '@/domain/enterprise/decision-analysis-model'
 import {
@@ -24,6 +25,10 @@ import {
   enterpriseRevisionRefSchema as revisionRef,
 } from './enterprise-context-schema'
 import { operatingAssistedFieldsSchema } from './enterprise-operating-schema'
+import {
+  decisionAnalysisLaborBasisSchema,
+  decisionAnalysisLaborSelectionSchema,
+} from './decision-analysis-labor-schema'
 import {
   investmentMoneySchema as money,
   investmentCashEventSchema as cashEvent,
@@ -52,6 +57,7 @@ export const decisionAnalysisModelSelectionSchema = z.strictObject({
   temporalPolicy: z.literal('snapshot_reference'),
   demandDomain: z.strictObject({ min: decimal, max: decimal }),
   demandMultiplier: decimal,
+  laborSelections: z.array(decisionAnalysisLaborSelectionSchema).min(1).max(16).optional(),
 })
 const discount = z.discriminatedUnion('kind', [
   z.strictObject({
@@ -125,6 +131,7 @@ export const decisionDemandModelSchema = z
                 operating: operating.nullable(),
                 fixedCash: cash.nullable(),
                 capacity,
+                laborBasis: decisionAnalysisLaborBasisSchema.optional(),
               }),
             )
             .min(2)
@@ -229,7 +236,7 @@ export const decisionEstimationPolicySchema = z
 export const decisionAnalysisModelSchema = z.strictObject({
   ...scope.shape,
   format: z.literal('ai-cost-dashboard/decision-analysis-model'),
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   id: uuid,
   createdAt: z.iso.datetime({ offset: true }),
   createdBy: uuid,
@@ -238,7 +245,7 @@ export const decisionAnalysisModelSchema = z.strictObject({
   sourcePins: z
     .array(
       z.strictObject({
-        kind: z.enum(['operating', 'alternative', 'public_price', 'public_fx']),
+        kind: z.enum(['operating', 'alternative', 'public_price', 'public_fx', 'public_labor']),
         id: text,
         hash,
       }),
@@ -285,7 +292,7 @@ export const decisionAnalysisModelSchema = z.strictObject({
     )
     .min(1)
     .max(32),
-  modelPolicy: z.literal(DECISION_ANALYSIS_MODEL_POLICY),
+  modelPolicy: z.enum([DECISION_ANALYSIS_MODEL_POLICY, DECISION_ANALYSIS_LABOR_MODEL_POLICY]),
   model: decisionDemandModelSchema,
   policy: decisionEstimationPolicySchema,
   sourceManifestHash: hash,
@@ -327,6 +334,39 @@ export function parseDecisionAnalysisModel(raw: unknown): DecisionAnalysisModel 
   if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
   const v = parsed.data,
     { payloadHash, ...payload } = v
+  const selections = v.selection.laborSelections ?? []
+  const labor = v.model.segments.flatMap((segment) =>
+    segment.alternatives.flatMap((alternative) =>
+      alternative.laborBasis ? [alternative.laborBasis] : [],
+    ),
+  )
+  if (
+    v.version !== (selections.length ? 2 : 1) ||
+    v.modelPolicy !==
+      (selections.length ? DECISION_ANALYSIS_LABOR_MODEL_POLICY : DECISION_ANALYSIS_MODEL_POLICY) ||
+    new Set(selections.map((selection) => selection.alternativeRevisionId)).size !==
+      selections.length ||
+    labor.length !== selections.length * v.model.segments.length ||
+    labor.some((basis) => {
+      const { pinHash, ...body } = basis
+      return (
+        decisionAnalysisModelHash({
+          policyVersion: 'decision-analysis-public-labor/1',
+          ...body,
+        }) !== pinHash ||
+        canonicalJson(
+          selections.find(
+            (selection) =>
+              selection.alternativeRevisionId === basis.selection.alternativeRevisionId,
+          ),
+        ) !== canonicalJson(basis.selection) ||
+        basis.sourceRevisionId !== basis.source.sourceRevisionId ||
+        basis.reference.contentHash !== basis.selection.reference.normalizedHash ||
+        basis.source.normalizedHash !== basis.reference.contentHash
+      )
+    })
+  )
+    throw new PlatformError('INTEGRITY_VIOLATION')
   if (
     decisionAnalysisModelHash(payload) !== payloadHash ||
     decisionAnalysisModelHash(decisionAnalysisModelManifest(v)) !== v.sourceManifestHash ||

@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-work-signal.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-work-signal.test.ts [ test/unit/domain/enterprise/decision-work-signal.test.ts ]
+Error: Cannot find package '@/domain/enterprise/decision-work-signal' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/enterprise/decision-work-signal.test.ts
+ ❯ test/unit/domain/enterprise/decision-work-signal.test.ts:2:1
+      1| import { expect,it } from 'vitest'
+      2| import { bundleDecisionWorkSignals,reduceDecisionWorkSignalOccurrence,…
+       | ^
+      3| const id=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,…
+      4| const scope={organizationId:id(1),dataMode:'demo' as const}
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  07:09:59
+   Duration  220ms (worker 97%, environment 3%)
+

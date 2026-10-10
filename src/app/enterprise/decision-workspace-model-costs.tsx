@@ -119,34 +119,45 @@ export function DecisionWorkspaceModelCosts({
     }
   }
   const origins = view.modelCostOrigins ?? []
-  if (origins.length)
-    return (
-      <div aria-label="대안 비용의 산정 기준">
-        <ScreenNotice title="대안 비용은 고정 가격과 업무 가정으로 계산한 추정입니다.">
-          기준안의 기존 청구와 품질 근거를 보존했습니다. 포함 비용이 달라 전체 비용이나 실현 절감을
-          확정하지 않습니다.
-        </ScreenNotice>
-        {origins.map((origin) => (
-          <p key={origin.alternativeRevisionId}>
-            {name(origin.alternativeRevisionId)} · 조건부 직접비
-            {origin.unclassifiedFixedCost && (
-              <>
-                {' '}
-                · 분류 미확인 고정비 {formatScreenAmount(origin.unclassifiedFixedCost.amount)}{' '}
-                {origin.unclassifiedFixedCost.currency}는 표시 금액에서 별도로 남겼습니다.
-              </>
-            )}{' '}
-            <ScreenLink
-              href={`/enterprise/${context.organizationId}/decision-cases/${context.caseId}/workspace?dataMode=${context.dataMode}&evaluationRunId=${origin.sourceEvaluationRunId}`}
-            >
-              원래 기준 평가·수요 분석
-            </ScreenLink>
-          </p>
-        ))}
-      </div>
-    )
   return (
     <div aria-label="고정 모델로 대안 비용 검토">
+      {origins.length > 0 && (
+        <div aria-label="대안 비용의 산정 기준">
+          <ScreenNotice title="대안 비용은 고정 가격과 업무 가정으로 계산한 추정입니다.">
+            기준안의 기존 청구와 품질 근거를 보존했습니다. 포함 비용이 달라 전체 비용이나 실현
+            절감을 확정하지 않습니다.
+          </ScreenNotice>
+          {origins.map((origin) => (
+            <p key={origin.alternativeRevisionId}>
+              {name(origin.alternativeRevisionId)} · 조건부 직접비
+              {origin.laborReference && (
+                <>
+                  {' '}
+                  · 공개 임금 부분만 반영 · 사용자 부담금 미확인.{' '}
+                  <ScreenLink href={origin.laborReference.sourceLocation}>
+                    {origin.laborReference.publisher} 통계
+                  </ScreenLink>{' '}
+                  ({origin.laborReference.periodLabel}). {origin.laborReference.reason}
+                </>
+              )}
+              {origin.unclassifiedFixedCost && (
+                <>
+                  {' '}
+                  · 분류 미확인 고정비 {formatScreenAmount(
+                    origin.unclassifiedFixedCost.amount,
+                  )}{' '}
+                  {origin.unclassifiedFixedCost.currency}는 표시 금액에서 별도로 남겼습니다.
+                </>
+              )}{' '}
+              <ScreenLink
+                href={`/enterprise/${context.organizationId}/decision-cases/${context.caseId}/workspace?dataMode=${context.dataMode}&evaluationRunId=${origin.sourceEvaluationRunId}`}
+              >
+                원래 기준 평가·수요 분석
+              </ScreenLink>
+            </p>
+          ))}
+        </div>
+      )}
       <p>공개 가격과 저장한 업무 가정으로 대안 비용을 계산합니다. 기존 청구 기준안은 보존합니다.</p>
       {!preview && (
         <ScreenAction
@@ -154,7 +165,7 @@ export function DecisionWorkspaceModelCosts({
           unavailable={busy}
           unavailableReason="고정 자료를 확인하고 있습니다."
         >
-          {busy ? '고정 자료 확인 중' : '대안 비용 검토'}
+          {busy ? '고정 자료 확인 중' : origins.length ? '다시 비용 검토' : '대안 비용 검토'}
         </ScreenAction>
       )}
       {preview?.model && (
@@ -170,6 +181,15 @@ export function DecisionWorkspaceModelCosts({
                   <th scope="row">{name(value.alternativeRevisionId)}</th>
                   <td>
                     <CostValueCell cost={value.cost} reasonLabel="전체 비용 미확인" />
+                    {value.laborReference && (
+                      <p>
+                        공개 임금 부분만 반영 · 사용자 부담금 미확인.{' '}
+                        <ScreenLink href={value.laborReference.sourceLocation}>
+                          {value.laborReference.publisher} 통계
+                        </ScreenLink>{' '}
+                        ({value.laborReference.periodLabel}). {value.laborReference.reason}
+                      </p>
+                    )}
                   </td>
                   <td>
                     {value.unclassifiedFixedCost
@@ -204,7 +224,7 @@ export function DecisionWorkspaceModelCosts({
           </ScreenAction>
         </>
       )}
-      {preview && !preview.model && <p>이 평가에 고정한 비용 모델이 아직 없습니다.</p>}
+      {preview && !preview.model && <p>새 검토에 필요한 업무 조건이 아직 연결되지 않았습니다.</p>}
       {message && <p role="alert">{message}</p>}
     </div>
   )

@@ -228,6 +228,7 @@ export function createEnterpriseDecisionRoutes(dependencies: EnterpriseDecisionA
         expectedRevisionId?: string
         expectedCaseRevisionId?: string
         expectedCurrentDecisionRecordId?: string | null
+        evaluationRunId?: string
       },
       EnterpriseTransactionalPorts
     >,
@@ -240,6 +241,9 @@ export function createEnterpriseDecisionRoutes(dependencies: EnterpriseDecisionA
       {
         scope: scope(context.params, context.body.dataMode),
         command,
+        ...(context.body.evaluationRunId === undefined
+          ? {}
+          : { evaluationRunId: context.body.evaluationRunId }),
         logicalCommandId: context.idempotencyKey,
         ...(command === 'create' ? {} : { caseId: id(context.params, 'caseId') }),
         ...(context.body.expectedRevisionId === undefined &&

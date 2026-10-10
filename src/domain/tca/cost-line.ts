@@ -127,7 +127,16 @@ export function assertCostLineRevision(line: CostLineRevision): void {
       line.provenance.sourceKind !== 'user_assumption' ||
       line.evidenceLevel !== 'assumed' ||
       line.chargeType !== 'charge' ||
-      line.originalAmount.status !== 'calculated' ||
+      !(
+        line.originalAmount.status === 'calculated' ||
+        (source.version === 2 &&
+          source.rowKind === 'personnel' &&
+          line.originalAmount.status === 'unknown' &&
+          line.originalAmount.reasonCode === 'EMPLOYER_BURDEN_UNCONFIRMED' &&
+          line.originalAmount.missingFields.length === 1 &&
+          line.originalAmount.missingFields[0] === 'employerBurden' &&
+          line.originalAmount.knownPartial !== undefined)
+      ) ||
       line.evidence.length !== 0 ||
       line.sourceProjection !== undefined ||
       line.unitCharge !== undefined ||

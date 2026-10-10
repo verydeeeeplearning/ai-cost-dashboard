@@ -17,6 +17,7 @@ import {
 import { assertCostLineRevision, type CostLineRevision } from '@/domain/tca/cost-line'
 import {
   DECISION_MODEL_COST_POLICY,
+  DECISION_MODEL_LABOR_COST_POLICY,
   DECISION_MODEL_COST_ROW_KINDS,
 } from '@/domain/tca/decision-model-cost-source'
 import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
@@ -148,7 +149,7 @@ const factCostPinSchema = z.strictObject({
 const fixedHash = z.string().regex(/^[a-f0-9]{64}$/)
 export const decisionModelCostSourceSchema = z.strictObject({
   format: z.literal('ai-cost-dashboard/decision-model-cost-source'),
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   model: z.strictObject({
     id: enterpriseUuidSchema,
     hash: fixedHash,
@@ -157,7 +158,7 @@ export const decisionModelCostSourceSchema = z.strictObject({
   sourceEvaluation: z.strictObject({ id: enterpriseUuidSchema, fingerprint: fixedHash }),
   case: z.strictObject({ id: enterpriseUuidSchema, revisionId: enterpriseUuidSchema }),
   alternativeRevisionId: enterpriseUuidSchema,
-  projectionPolicyVersion: z.literal(DECISION_MODEL_COST_POLICY),
+  projectionPolicyVersion: z.enum([DECISION_MODEL_COST_POLICY, DECISION_MODEL_LABOR_COST_POLICY]),
   analysisEngineArtifactHash: fixedHash,
   projectionHash: fixedHash,
   rowKind: z.enum(DECISION_MODEL_COST_ROW_KINDS),

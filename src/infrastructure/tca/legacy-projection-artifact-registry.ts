@@ -1,5 +1,9 @@
 import 'server-only'
 import {
+  replayArchivedLegacyPlan as replay47fLegacyPlan,
+  buildArchivedLegacyPlanProjection as build47fLegacyProjection,
+} from './archives/legacy-projection-47ffee.mjs'
+import {
   replayArchivedLegacyPlan as replay789LegacyPlan,
   buildArchivedLegacyPlanProjection as build789LegacyProjection,
 } from './archives/legacy-projection-789f16.mjs'
@@ -40,6 +44,7 @@ export const ARCHIVED_LEGACY_PROJECTION_AAA_HASH =
 export const ARCHIVED_LEGACY_PROJECTION_92_HASH =
   '92e21d7b0987ae19ac216565af5f1fde6e41b646c482c413b28400c56d2d5f0e'
 export const KNOWN_LEGACY_PROJECTION_ARTIFACT_HASHES = [
+  '47ffee8bcef61c2618ad6e018e3c51753ad108e575cd99b7302394830a1365cb',
   '789f16eae67dfa507cdb3848c103968cb094b35242ffa27dd2a67f27efae795b',
   'aed0b33b1ab58487b7b26ee2fa7664a558d1aca48d0459c87e0e585b5e39abd5',
   '7355685c0b622137b09714332641408827ac178b986bb15ac25688bc04942f77',
@@ -50,6 +55,8 @@ export const KNOWN_LEGACY_PROJECTION_ARTIFACT_HASHES = [
   ARCHIVED_LEGACY_PROJECTION_7BF_HASH,
 ] as const
 function engine(artifactHash: string) {
+  if (artifactHash === '47ffee8bcef61c2618ad6e018e3c51753ad108e575cd99b7302394830a1365cb')
+    return { replay: replay47fLegacyPlan, build: build47fLegacyProjection }
   if (artifactHash === '789f16eae67dfa507cdb3848c103968cb094b35242ffa27dd2a67f27efae795b')
     return { replay: replay789LegacyPlan, build: build789LegacyProjection }
   if (artifactHash === 'aed0b33b1ab58487b7b26ee2fa7664a558d1aca48d0459c87e0e585b5e39abd5')
