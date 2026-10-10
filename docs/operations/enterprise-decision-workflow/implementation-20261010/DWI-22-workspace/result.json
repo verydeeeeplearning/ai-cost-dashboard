@@ -1,0 +1,60 @@
+{
+  "taskId": "DWI-22",
+  "status": "in_progress",
+  "baseSha": "912a6870a0a040a4aa74a2fc5ff65f443ce53c1b",
+  "fixture": "synthetic feed, real stored automatic baseline workflow in isolated PGlite",
+  "engine": "existing pinned decision-workflow/1 and tca-1.0.0 unchanged",
+  "red": "../native/dwi22-workspace-red-result.json",
+  "redMeaning": "legacy case GET rejected fixed workspace query with HTTP 400",
+  "tests": {
+    "file": "test/integration/http/enterprise/decision-workspace.test.ts",
+    "expectedTests": 7,
+    "executionStatus": "passed",
+    "expected": [
+      "same frozen evaluation/hash/amount in workspace G03 G04 table/detail",
+      "GET writeSnapshot 0 and SQL business/audit rows unchanged",
+      "different evaluation point, unavailable graph, wrong scope and duplicate query rejected",
+      "revision and billing correction preserve historical name, alternatives, 60 KRW and fixed hashes",
+      "membership removal and response-time read permission withdrawal deny derived amounts",
+      "current database role without write permission disables automatic action",
+      "late billing permission loss after action snapshot denies workspace/detail"
+    ],
+    "lastAttempt": "../native/dwi22-workspace-green-4-result.json",
+    "lastAttemptMeaning": "seven beforeEach automatic freeze HTTP 500 failures during parallel source snapshot integration; workspace GET not reached",
+    "passed": 7,
+    "failed": 0,
+    "actual": "all seven actual SQL/HTTP assertions passed after shared snapshot stabilization"
+  },
+  "checks": {
+    "lint": "../native/dwi22-workspace-lint-final-result.json",
+    "format": "../native/dwi22-workspace-format-final-result.json",
+    "typecheck": "../native/dwi22-workspace-type-2-result.json",
+    "typecheckMeaning": "other parallel reconciliation test syntax errors; final root check pending"
+  },
+  "sourceHashes": {
+    "src/application/enterprise/dtos/decision-workspace.ts": "90215ec50999c2dfbdc500033a188f0644e8526ab612018047eac98e752e74aa",
+    "src/application/enterprise/use-cases/read-decision-workspace.ts": "835a3df827f5d0f9654e3a4e38158aeda19399a8df103d2d5d4ef80f6d033246",
+    "src/infrastructure/http/routes/enterprise-decision-views-api.ts": "933448941e799c02140ff5eb7839e9b99b003f07310a2ac9f9881d5c343ef64a",
+    "src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/route.ts": "f1c9f721c053e742d1853f1b15e19d262575df984b2b2440e69578687c1a7bf3",
+    "src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/graphs/[graphId]/details/route.ts": "024984933a876c88efc042673954bee7db4489be3d3a56413fb46aeb92baeb38",
+    "test/integration/http/enterprise/decision-workspace.test.ts": "86225361881f1d81bc9f6554bb250ad014b4e4ac2b306848d2338eef2592af27",
+    "test/support/decision-workspace-browser-fixture.ts": "5924dbb9b357f43b1ac6ebb19b406ea86be4811fa6f453d4017635595470c799"
+  },
+  "remaining": [
+    "G01/G02/G05 and analysis jobs",
+    "quantitative G04 evidence and fixed scenario ranges",
+    "current source dataThrough/freshness binding",
+    "root UI and real Next browser verification",
+    "real PostgreSQL concurrent permission/head race tests",
+    "full quality gate and production rollout"
+  ],
+  "green": "../native/dwi22-workspace-green-5-result.json",
+  "browserFixture": {
+    "file": "test/support/decision-workspace-browser-fixture.ts",
+    "runtimeDependency": "node:assert, no Vitest runtime import",
+    "syntheticUsageRequests": "100000",
+    "syntheticBaselineKnownPartialKRW": "11000000",
+    "allocationShare": "1",
+    "execution": "root browser/server validation follows separately"
+  }
+}

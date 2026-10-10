@@ -60,6 +60,7 @@ export const AUDIT_ACTION_LABELS = {
   'enterprise.observation.evaluated': '관측 경제성 평가',
   'enterprise.tca_evaluated': 'TC 고정 평가 저장',
   'enterprise.cost_ledger_revised': 'TC 비용 원장 개정',
+  'enterprise.cost_input_snapshot_captured': '비용 계산 입력 고정',
   'enterprise.support_policy_revised': '지원 요금 정책 개정',
   'enterprise.support_charge_recorded': '지원 요금 계산 고정',
   'enterprise.baseline_mapping_revised': '고정 예산 분류 개정',

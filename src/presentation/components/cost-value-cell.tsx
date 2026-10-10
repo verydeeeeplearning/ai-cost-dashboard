@@ -20,6 +20,8 @@ const STATUS_ICONS: Readonly<
 
 interface CostValueCellProps {
   readonly cost: CostValueDto
+  /** 화면의 업무 문맥에 맞춘 설명이다. 고정 비용·사유 코드 자체는 변경하지 않는다. */
+  readonly reasonLabel?: string
   /** 사유를 숨기고 상태만 표시한다. 사유는 제목(title)으로 제공한다. */
   readonly compact?: boolean
   /** 차이 금액으로 표시한다. 증가는 + 부호를 붙인다. */
@@ -27,7 +29,12 @@ interface CostValueCellProps {
 }
 
 /** 비용 값을 상태에 맞게 표시한다. 미산정과 적용 불가는 금액 없이 사유와 함께 표시한다. */
-export function CostValueCell({ cost, compact = false, signed = false }: CostValueCellProps) {
+export function CostValueCell({
+  cost,
+  compact = false,
+  signed = false,
+  reasonLabel,
+}: CostValueCellProps) {
   if (cost.status === 'calculated') {
     return (
       <span className={styles.value} data-status={cost.status}>
@@ -40,7 +47,7 @@ export function CostValueCell({ cost, compact = false, signed = false }: CostVal
       <StatusIcon kind={STATUS_ICONS[cost.status]} />
     </span>
   )
-  const reason = reasonText(cost)
+  const reason = reasonLabel ?? reasonText(cost)
   const partial = cost.status === 'unknown' ? cost.knownPartial : undefined
   return (
     <span className={styles.value} data-status={cost.status}>

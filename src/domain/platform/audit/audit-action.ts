@@ -169,6 +169,12 @@ export const AUDIT_ACTION_SPECS = {
     false,
     true,
   ),
+  'enterprise.cost_input_snapshot_captured': spec(
+    'cost_ledger',
+    ['ledgerRevisionId', 'snapshotHash', 'dataMode'],
+    false,
+    true,
+  ),
   'enterprise.support_policy_revised': spec(
     'support_policy',
     ['revisionId', 'generation', 'dataMode', 'boundaryRevisionId'],
@@ -647,6 +653,11 @@ const ENTERPRISE_AUDIT_DETAILS = {
     ...revisionDetails,
     boundaryRevisionId: uuid,
     lineCount: count,
+  },
+  'enterprise.cost_input_snapshot_captured': {
+    ledgerRevisionId: uuid,
+    snapshotHash: hash,
+    dataMode: revisionDetails.dataMode,
   },
   'enterprise.support_policy_revised': { ...revisionDetails, boundaryRevisionId: uuid },
   'enterprise.support_charge_recorded': {

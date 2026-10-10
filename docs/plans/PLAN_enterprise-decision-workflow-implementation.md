@@ -19,7 +19,7 @@
 | 작업 브랜치 | `codex/windows-enterprise-integration`. 원본 바탕화면의 dirty 코드·과거 브랜치를 바꾸지 않습니다. |
 | 기존 범위 | [기존 계획](PLAN_enterprise-ai-economics-implementation.md)의 55개 작업·S01~S11·180개 수용 기준 유지 |
 | 완료된 재사용 | Main AppShell·PlatformTabs·디자인 토큰, 중복 셸·탭·표시 코드 정리. [실행 기록](../operations/enterprise-ai-economics/main-reuse-20261010/README.md) |
-| 최신 실행 상태 | verified_local 7개, implemented_local 1개, in_progress 10개, planned 30개입니다. 정정 영향 조회·부분 청구 대사·고정 평가 그래프 API와 서비스 기준안의 자동 원장→TCA→안건 평가를 연결했습니다. 통합 110개 시험과 정적·아티팩트 검사가 통과했습니다. 청구 수량 범위 저장·전체 입력 manifest·공개 추정 연결·다른 대안 자동 계산·정량 품질/추정 범위·화면·전체 검증은 남아 있습니다. |
+| 최신 실행 상태 | verified_local 7개, implemented_local 1개, in_progress 12개, planned 28개입니다. 전체 입력 고정·제외 자료의 파생값 권한·실제 청구 수량 대사·D02 조회와 첫 그래프 화면을 연결했습니다. 통합 30개 파일·255개 시험과 타입·변경 lint/format·계층·아티팩트 검사를 통과했습니다. G01·G02·G05, 정량 품질·공개 추정·다른 대안 자동 계산과 전체 통합 검증은 남아 있습니다. |
 | 실제 고객 연결 | [현재 범위](enterprise-ai-economics/05-current-delivery-scope.md)의 CUSTOMER-01~05 보류. 합성 자동 feed로 제품 기능 구현 |
 | 운영 반영 | 계획·로컬 구현과 별도입니다. push·운영 migration·환경/연동 설정·태그는 사용자 지시를 별도로 확인합니다. |
 
@@ -161,3 +161,5 @@ DWI-08의 원천 사슬 조회는 DWI-07 다음에 구현하며, 영향 안건·
 - 2026-10-10: 검증 스크립트와 결과는 [계획 검증 기록](../operations/enterprise-decision-workflow/plan-20261010/README.md)에 연결합니다. 문서 검사 통과는 제품 구현이나 제품 시험 통과가 아닙니다.
 
 - 2026-10-11 병렬 통합: 정정 영향 조회·부분 청구 대사·고정 평가 그래프 API와 서비스 기준안의 자동 원장→TCA→안건 평가를 연결했습니다. 통합 110개 시험과 정적·아티팩트 검사가 통과했습니다. 청구 수량 범위 저장·전체 입력 manifest·공개 추정 연결·다른 대안 자동 계산·정량 품질/추정 범위·화면·전체 검증은 남아 있습니다. [검증 증거](../operations/enterprise-decision-workflow/implementation-20261010/parallel-20261011/result.json). 새 병렬 세션 모델은 사용자 지시에 따라 `gpt-6.1-sol`로 고정합니다.
+
+- 2026-10-11 D02 연결: 전체 입력 고정·제외 자료의 파생값 권한·실제 청구 수량 대사·D02 조회와 첫 그래프 화면을 연결했습니다. 통합 30개 파일·255개 시험과 타입·변경 lint/format·계층·아티팩트 검사를 통과했습니다. G01·G02·G05, 정량 품질·공개 추정·다른 대안 자동 계산과 전체 통합 검증은 남아 있습니다. [통합 증거](../operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json). 실제 Next·Clerk·전체 빌드는 미검증이며, 기존55/180과 계획48개의 범위를 유지합니다.

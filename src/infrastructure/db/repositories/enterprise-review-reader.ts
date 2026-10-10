@@ -37,6 +37,7 @@ import type { PlatformDatabase } from './platform-database'
 import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
 import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
 import { supportChargeSourceId } from '@/domain/tca/support-charge-revision'
+import { tcaDecisionInputReferences } from '@/application/tca/decision-input-access'
 import { readTcaSupportBindings } from '@/application/tca/fixed-support-charges'
 const present = <T>(value: T | null | undefined): T => {
   if (value == null) throw new PlatformError('NOT_FOUND')
@@ -524,10 +525,8 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
       source: CostLedgerRevision,
     ) => {
       if (!source.lines.some((line) => line.sourceDecisionFact !== undefined)) return
-      if (!this.common.costLedgers.validateDecisionFactInputs)
-        throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
       a.references.push(
-        ...(await this.common.costLedgers.validateDecisionFactInputs(sourceBoundary, source.lines)),
+        ...(await tcaDecisionInputReferences(this.common, sourceBoundary, source.lines)),
       )
     }
     await validateFacts(boundary, ledger)

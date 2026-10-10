@@ -1,0 +1,189 @@
+import { describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import {
+  DecisionWorkspaceDetail,
+  DecisionWorkspaceScreen,
+} from '@/presentation/enterprise/decision-workspace-screen'
+import { decisionWorkspaceScreenFixture } from '../../../support/decision-workspace-screen'
+
+describe('안건 검토의 고정 그래프 화면', () => {
+  it('부분합·품질 미확인을 표시하고 같은 고정 지점의 근거를 연다', async () => {
+    const view = await decisionWorkspaceScreenFixture(),
+      details = vi.fn()
+    render(
+      <DecisionWorkspaceScreen view={view} onDetails={details} onEvaluate={vi.fn()} busy={false} />,
+    )
+    expect(screen.getByText('12,345.678901234567 KRW')).toBeTruthy()
+    expect(screen.queryByText('0 KRW')).toBeNull()
+    expect(screen.getByText('전체 비용 순위를 정할 수 없습니다.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '현행 상담 지원 비용 근거' }))
+    expect(details).toHaveBeenCalledWith('G03', view.table[0]!.pointId)
+    fireEvent.click(screen.getByRole('button', { name: '표로 보기' }))
+    expect(screen.getByRole('table', { name: '대안별 고정 비용과 품질' })).toBeTruthy()
+    expect(screen.getAllByText('품질 수치 미확인').length).toBeGreaterThan(0)
+  })
+  it('현재 행동 권한이 없으면 평가를 실행하지 못하며 미구현 그래프를 0으로 그리지 않는다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const evaluate = vi.fn()
+    render(
+      <DecisionWorkspaceScreen
+        view={{ ...view, actions: view.actions.map((a) => ({ ...a, available: false })) }}
+        onDetails={vi.fn()}
+        onEvaluate={evaluate}
+        busy={false}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '현재 자료로 기준안 평가' }))
+    expect(evaluate).not.toHaveBeenCalled()
+    expect(screen.getByText('비용 추이·변화 요인·전환 조건은 아직 제공하지 않습니다.')).toBeTruthy()
+  })
+  it('직접 비교할 수 없는 경계 차이를 그래프·표·상세에 표시한다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const point = {
+      ...view.table[0]!,
+      comparability: {
+        status: 'different' as const,
+        differences: ['TCA_BOUNDARY_SCOPE_DIFFERENT', 'DENOMINATOR_QUANTITY_DIFFERENT'],
+      },
+      claimEligibility: { ...view.table[0]!.claimEligibility, directCostComparison: false },
+    }
+    const rendered = render(
+      <DecisionWorkspaceScreen
+        view={{ ...view, table: [point] }}
+        onDetails={vi.fn()}
+        onEvaluate={vi.fn()}
+        busy={false}
+      />,
+    )
+    expect(screen.getByText('직접 비용 비교 불가')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '표로 보기' }))
+    expect(screen.getByText('직접 비용 비교 불가')).toBeTruthy()
+    rendered.unmount()
+    render(
+      <DecisionWorkspaceDetail
+        detail={{
+          format: 'ai-cost-dashboard/decision-graph-detail',
+          version: 1,
+          context: view.context,
+          basis: view.basis,
+          comparisonScope: view.comparisonScope,
+          syntheticDependency: true,
+          graphId: 'G03',
+          point,
+        }}
+        name="현행 상담 지원"
+        onClose={vi.fn()}
+      />,
+    )
+    expect(screen.getByText(/비용에 포함한 범위나 적용 정책이 기준안과 다릅니다\./)).toBeTruthy()
+    expect(screen.getByText(/성과 수량이 기준안과 다릅니다\./)).toBeTruthy()
+    expect(screen.queryByText('TCA_BOUNDARY_SCOPE_DIFFERENT')).toBeNull()
+  })
+  it('품질·조건 상세에 고정 필수·참고 조건과 판정을 표시한다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const constraints = [
+      {
+        id: 'quality-check',
+        kind: 'quality' as const,
+        threshold: '0.95',
+        operator: 'gte' as const,
+        required: true,
+      },
+      {
+        id: 'budget-check',
+        kind: 'budget' as const,
+        threshold: '5000.25',
+        operator: 'lte' as const,
+        required: false,
+      },
+      {
+        id: 'minutes-check',
+        kind: 'human_minutes' as const,
+        threshold: '120',
+        operator: 'lte' as const,
+        required: true,
+      },
+    ]
+    const point = {
+      ...view.table[0]!,
+      quality: {
+        ...view.table[0]!.quality,
+        constraintResults: [
+          { constraintId: 'quality-check', required: true, status: 'violated' as const },
+          { constraintId: 'budget-check', required: false, status: 'satisfied' as const },
+          { constraintId: 'minutes-check', required: true, status: 'undetermined' as const },
+        ],
+      },
+    }
+    render(
+      <DecisionWorkspaceDetail
+        detail={{
+          format: 'ai-cost-dashboard/decision-graph-detail',
+          version: 1,
+          context: view.context,
+          basis: view.basis,
+          comparisonScope: view.comparisonScope,
+          syntheticDependency: true,
+          graphId: 'G04',
+          point,
+        }}
+        constraints={constraints}
+        name="현행 상담 지원"
+        onClose={vi.fn()}
+      />,
+    )
+    expect(screen.getByText('필수 품질 · 미충족')).toBeTruthy()
+    expect(screen.getByText('참고 예산 · 충족')).toBeTruthy()
+    expect(screen.getByText('필수 공수 · 미확인')).toBeTruthy()
+    expect(screen.getByText('고정 조건: 0.95 이상')).toBeTruthy()
+    expect(screen.getByText('고정 조건: 5,000.25 KRW 이하 · 전체 비용 한도')).toBeTruthy()
+    expect(screen.getByText('고정 조건: 120분 이하')).toBeTruthy()
+  })
+  it('큰 음수와 양수는 같은 0 축을 사용하고 정확한 0·미확인·적용 불가를 구분한다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const costs = [
+      {
+        status: 'calculated' as const,
+        value: { amount: '-9007199254740993.125', currency: 'KRW' },
+      },
+      { status: 'calculated' as const, value: { amount: '0', currency: 'KRW' } },
+      { status: 'unknown' as const, reasonCode: 'COST_UNCONFIRMED', missingFields: ['totalCost'] },
+      { status: 'not_applicable' as const, reasonCode: 'COST_EXCLUDED' },
+      {
+        status: 'calculated' as const,
+        value: { amount: '4503599627370496.5625', currency: 'KRW' },
+      },
+    ]
+    const table = costs.map((cost, index) => ({
+      ...view.table[0]!,
+      cost,
+      pointId: `point-${index}`,
+      alternativeRevisionId: `alternative-${index}`,
+    }))
+    render(
+      <DecisionWorkspaceScreen
+        view={{ ...view, table }}
+        onDetails={vi.fn()}
+        onEvaluate={vi.fn()}
+        busy={false}
+      />,
+    )
+    const rows = screen.getAllByRole('button', { name: '대안 비용 근거' })
+    const negative = rows[0]!.querySelector<HTMLElement>('[data-zero]')!
+    expect(negative.style.left).toBe('0%')
+    expect(negative.style.width).toBe('50%')
+    expect(within(rows[0]!).getByText('-9,007,199,254,740,993.125 KRW')).toBeTruthy()
+    const zero = rows[1]!.querySelector<HTMLElement>('[data-zero]')!
+    expect(zero.dataset.zero).toBe('true')
+    expect(zero.style.left).toBe('50%')
+    expect(zero.style.width).toBe('2px')
+    expect(within(rows[1]!).getByText('0 KRW')).toBeTruthy()
+    expect(rows[2]!.querySelector('[data-zero]')).toBeNull()
+    expect(within(rows[2]!).getByText('비용 미확인')).toBeTruthy()
+    expect(rows[3]!.querySelector('[data-zero]')).toBeNull()
+    expect(within(rows[3]!).getByText('비용 적용 불가')).toBeTruthy()
+    const positive = rows[4]!.querySelector<HTMLElement>('[data-zero]')!
+    expect(positive.style.left).toBe('50%')
+    expect(positive.style.width).toBe('25%')
+  })
+})

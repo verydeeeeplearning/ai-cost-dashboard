@@ -1,0 +1,31 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "--run" "test/integration/http/enterprise/decision-workspace.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workspace.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts [ test/integration/http/enterprise/decision-workspace.test.ts ]
+Error: Cannot find module './repositories/decision-service-input-snapshots' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/enterprise-unit-of-work.ts
+ ❯ src/infrastructure/db/enterprise-unit-of-work.ts:36:1
+     34| import { DrizzleDecisionFactRepository } from './repositories/decision…
+     35| import { DrizzleDecisionFactImpactReader } from './repositories/decisi…
+     36| import { DrizzleDecisionServiceInputSnapshotRepository } from './repos…
+       | ^
+     37| import { DrizzleDecisionFeedMappingRepository } from './repositories/d…
+     38| import { DrizzleDecisionFeedSyncRunRepository } from './repositories/d…
+ ❯ test/integration/http/enterprise/decision-workspace.test.ts:9:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  01:53:58
+   Duration  6.59s (worker 98%, environment 2%)
+
+ ELIFECYCLE  Test failed. See above for more details.

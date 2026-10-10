@@ -1,0 +1,9 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/api-client/decision-workspace-api-client.ts(11,54): error TS2345: Argument of type '"views/decision-cases"' is not assignable to parameter of type '"services" | "decision-cases"'.
+src/infrastructure/api-client/decision-workspace-api-client.ts(15,54): error TS2345: Argument of type '"views/decision-cases"' is not assignable to parameter of type '"services" | "decision-cases"'.
+src/presentation/enterprise/decision-workspace-screen.tsx(48,26): error TS18047: 'view.summary.fullTcaRanking' is possibly 'null'.
+src/presentation/enterprise/decision-workspace-screen.tsx(48,125): error TS18047: 'view.summary.fullTcaRanking' is possibly 'null'.
+ ELIFECYCLE  Command failed with exit code 2.

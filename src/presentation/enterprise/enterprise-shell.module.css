@@ -20,7 +20,6 @@
   line-height: 1.5;
   word-break: keep-all;
   overflow-wrap: anywhere;
-  color-scheme: light;
 }
 .collapsed {
   --nav-width: 72px;
@@ -32,7 +31,7 @@
   display: flex;
   flex-direction: column;
   background: var(--enterprise-navy);
-  color: var(--enterprise-white);
+  color: var(--on-rail);
   min-width: 0;
 }
 .brand {
@@ -68,7 +67,7 @@
 }
 .navigation .active {
   background: #084b96;
-  color: var(--enterprise-white);
+  color: var(--on-rail);
   font-weight: 700;
 }
 .navigation svg {
@@ -119,7 +118,7 @@
   min-height: 86px;
   padding: 13px 24px 13px;
   border-bottom: 1px solid var(--enterprise-line);
-  background: #f7f9fc;
+  background: var(--surface-2);
 }
 .titleBlock {
   flex: 1;
@@ -140,7 +139,7 @@
 .titleBlock p {
   margin: 5px 0 0;
   font-size: 17px;
-  color: #304a78;
+  color: var(--ink-2);
   font-weight: 500;
   line-height: 20px;
 }
@@ -149,10 +148,10 @@
   min-width: 95px;
   height: 25px;
   padding: 1px 7px;
-  border: 1px solid #a8c9ee;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
   color: var(--enterprise-blue);
-  background: #ecf6ff;
+  background: var(--accent-weak);
   font-size: 13px;
   font-weight: 600;
   line-height: 21px;
@@ -214,7 +213,7 @@
   min-height: 44px;
   border: 0;
   border-radius: 6px;
-  color: var(--enterprise-white);
+  color: var(--on-accent);
   background: var(--enterprise-blue);
   font: inherit;
   font-size: 15px;
@@ -253,7 +252,7 @@
   padding: 8px;
   border: 0;
   border-bottom: 3px solid transparent;
-  color: #304a78;
+  color: var(--ink-2);
   background: transparent;
   text-decoration: none;
   font: inherit;

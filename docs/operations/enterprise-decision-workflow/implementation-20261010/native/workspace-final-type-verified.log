@@ -1,0 +1,10 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/mappers/decision-comparison-graphs.ts(18,55): error TS2345: Argument of type 'Decimal | null' is not assignable to parameter of type 'Decimal'.
+  Type 'null' is not assignable to type 'Decimal'.
+src/application/enterprise/mappers/decision-comparison-graphs.ts(28,21): error TS18047: 'maximum' is possibly 'null'.
+src/application/enterprise/mappers/decision-comparison-graphs.ts(32,26): error TS2345: Argument of type 'Decimal | null' is not assignable to parameter of type 'Decimal'.
+  Type 'null' is not assignable to type 'Decimal'.
+ ELIFECYCLE  Command failed with exit code 2.

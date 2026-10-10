@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { PlatformError } from '@/application/platform/platform-errors'
 import { requireTcaEvidenceAccess } from '@/application/tca/evidence-access'
 import { requireEnterpriseAccess } from '@/application/enterprise/access'
 import { reviewFullAccess } from '@/application/enterprise/use-cases/list-enterprise-reviews'
@@ -103,6 +104,7 @@ function setup(nestedSupport = false) {
   // 원천 검증 포트와 고정 문서 로더의 반환을 주입하고 실제 권한·검토 투영 경로를 시험합니다.
   const common = {
     currentAccess,
+    inputSnapshots: { getByBoundary: async () => null, requiredReferences: async () => [] },
     evidence: {},
     costLedgers: {
       validateDecisionFactInputs,
@@ -222,6 +224,114 @@ describe('고정 fact 비용의 현재 권한과 파생 검토 경로', () => {
       delete f.common.costLedgers.validateDecisionFactInputs
       await expect(f.reader.getFixed(f.scope, 'tca', f.runId)).rejects.toMatchObject({
         code: 'ENGINE_VERSION_UNAVAILABLE',
+      })
+    },
+  )
+  it.each(['read', 'process'] as const)(
+    '전체 입력에서 제외된 계약도 %s 권한을 검사한다',
+    async (purpose) => {
+      const f = setup()
+      const contract = {
+        kind: 'organization' as const,
+        organizationId: f.scope.organizationId,
+        dataKind: 'commercial_contract' as const,
+      }
+      const snapshot = {
+        ...f.scope,
+        boundaryRevisionId: f.boundary.id,
+        sourceFingerprint: f.line.sourceDecisionFact!.inputFingerprint,
+      }
+      f.common.inputSnapshots!.getByBoundary = vi.fn(async () => snapshot as never)
+      f.common.inputSnapshots!.requiredReferences = vi.fn(async () => [contract])
+      const access = vi.spyOn(f.currentAccess, 'requireReadAccess')
+      await requireTcaEvidenceAccess(f.common, f.context, f.boundary, [f.line], purpose)
+      expect(access).toHaveBeenCalledWith(
+        expect.objectContaining({ references: expect.arrayContaining([contract]) }),
+      )
+      access.mockImplementation(async (request) => {
+        if (
+          request.references?.some(
+            (ref) => ref.kind === 'organization' && ref.dataKind === 'commercial_contract',
+          )
+        )
+          throw new PlatformError('FORBIDDEN')
+        return f.context.actor
+      })
+      await expect(
+        requireTcaEvidenceAccess(f.common, f.context, f.boundary, [f.line], purpose),
+      ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    },
+  )
+  it.each([false, true])(
+    '직접·지원료(%s) 검토도 제외된 snapshot 계약 권한을 포함한다',
+    async (nested) => {
+      const f = setup(nested)
+      const contract = {
+        kind: 'organization' as const,
+        organizationId: f.scope.organizationId,
+        dataKind: 'commercial_contract' as const,
+      }
+      f.common.inputSnapshots!.getByBoundary = vi.fn(
+        async () =>
+          ({
+            ...f.scope,
+            boundaryRevisionId: f.boundary.id,
+            sourceFingerprint: f.line.sourceDecisionFact!.inputFingerprint,
+          }) as never,
+      )
+      f.common.inputSnapshots!.requiredReferences = vi.fn(async () => [contract])
+      const packet = await f.reader.getFixed(f.scope, 'tca', f.runId)
+      expect(packet?.references).toEqual(expect.arrayContaining([contract]))
+      vi.spyOn(f.currentAccess, 'requireReadAccess').mockImplementation(async (request) => {
+        if (
+          request.references?.some(
+            (ref) => ref.kind === 'organization' && ref.dataKind === 'commercial_contract',
+          )
+        )
+          throw new PlatformError('FORBIDDEN')
+        return f.context.actor
+      })
+      for (const report of [false, true])
+        expect(
+          await reviewFullAccess(
+            { currentAccess: f.currentAccess, enterpriseReviews: f.reader },
+            f.context,
+            f.scope,
+            packet!,
+            report,
+            f.context.now,
+          ),
+        ).toBe(false)
+    },
+  )
+  it('native snapshot reader가 없으면 허용하지 않는다', async () => {
+    const f = setup()
+    delete (f.common as { inputSnapshots?: unknown }).inputSnapshots
+    await expect(
+      requireTcaEvidenceAccess(f.common, f.context, f.boundary, [f.line], 'read'),
+    ).rejects.toMatchObject({ code: 'ENGINE_VERSION_UNAVAILABLE' })
+    await expect(f.reader.getFixed(f.scope, 'tca', f.runId)).rejects.toMatchObject({
+      code: 'ENGINE_VERSION_UNAVAILABLE',
+    })
+  })
+  it.each(['boundaryRevisionId', 'sourceFingerprint', 'organizationId', 'dataMode'])(
+    'snapshot %s가 다르면 반환하지 않는다',
+    async (key) => {
+      const f = setup()
+      f.common.inputSnapshots!.getByBoundary = vi.fn(
+        async () =>
+          ({
+            ...f.scope,
+            boundaryRevisionId: f.boundary.id,
+            sourceFingerprint: f.line.sourceDecisionFact!.inputFingerprint,
+            [key]: 'wrong',
+          }) as never,
+      )
+      await expect(
+        requireTcaEvidenceAccess(f.common, f.context, f.boundary, [f.line], 'read'),
+      ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+      await expect(f.reader.getFixed(f.scope, 'tca', f.runId)).rejects.toMatchObject({
+        code: 'INTEGRITY_VIOLATION',
       })
     },
   )

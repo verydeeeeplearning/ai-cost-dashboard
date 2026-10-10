@@ -1,0 +1,109 @@
+{
+  "task": "DWI-17",
+  "status": "in_progress",
+  "head": "912a6870a0a040a4aa74a2fc5ff65f443ce53c1b",
+  "contract": "billing fact v1 optional coverage; uniform_quantity/1; fixed usage source/key/revision/hash",
+  "policyVersion": "decision-cost-reconciliation/1",
+  "generatorVersions": {
+    "preserved": "commerce-decision-facts/1",
+    "newAutomaticDefault": "commerce-decision-facts/2"
+  },
+  "red": {
+    "run": "dwi17-coverage-red-01",
+    "exitCode": 1,
+    "reason": "explicit coverage was not accepted by the original strict fact schema"
+  },
+  "green": { "run": "dwi17-coverage-final-01", "exitCode": 0, "testFiles": 7, "tests": 59 },
+  "changedLint": {
+    "run": "dwi17-coverage-lint-01",
+    "exitCode": 0,
+    "scope": "owned files; root performs final combined static checks"
+  },
+  "intermediateFailures": [
+    {
+      "run": "dwi17-coverage-typecheck-01",
+      "reason": "concurrent decision-service-input-snapshot.ts:19 syntax error"
+    },
+    {
+      "run": "dwi17-coverage-typecheck-02",
+      "reason": "same concurrent snapshot syntax error; stopped repeating whole-project checks"
+    },
+    {
+      "run": "dwi17-coverage-regression-03",
+      "reason": "snapshot transform failure; rerun after shared module stabilized"
+    }
+  ],
+  "expectedActual": [
+    {
+      "case": "stored explicit 100->60->40",
+      "expected": {
+        "sourceQuantity": "100",
+        "confirmedRange": ["0", "60"],
+        "remainingRange": ["60", "100"],
+        "sourcePlanAmount": "100",
+        "sourceConfirmedAmount": "72",
+        "serviceShare": "0.6",
+        "servicePlanAmount": "60",
+        "replacedEstimateAmount": "36",
+        "remainingEstimateAmount": "24",
+        "confirmedAmount": "43",
+        "knownAmount": "67"
+      },
+      "actual": "matched by IngestDecisionFacts -> isolated SQL -> current lineage -> reconciliation HTTP"
+    },
+    {
+      "case": "overlap then explicit correction and credit",
+      "expected": "overlap -> null; corrected service confirmed48 + remaining24 - credit3 = known69",
+      "actual": "matched by SQL/HTTP test"
+    },
+    {
+      "case": "wrong usage hash or end101 over usage100",
+      "expected": "COVERAGE_USAGE_UNVERIFIED; derived totals null",
+      "actual": "matched by SQL/HTTP test"
+    },
+    {
+      "case": "current source rights removed",
+      "expected": "403 with no coverage population or knownAmount",
+      "actual": "matched by SQL/HTTP test"
+    },
+    {
+      "case": "automatic generator2",
+      "expected": "sync HTTP -> generator2 source -> immutable SQL coverage -> one-time mapping -> reconciliation HTTP; next sync reuses same mapping and updates confirmed amount",
+      "actual": "matched across October10 and October16 synthetic observations"
+    },
+    {
+      "case": "generator1 compatibility",
+      "expected": "old source namespace, no added coverage key, equal payload/hash; same logical command replay through new runner preserves original generator1 result",
+      "actual": "matched by SQL/HTTP replay and legacy schema/generator regressions"
+    }
+  ],
+  "commands": [
+    "python -X utf8 output/enterprise-decision-implementation-20261010/run.py dwi17-coverage-red-01 test test/unit/infrastructure/persistence/decision-fact-coverage.test.ts",
+    "python -X utf8 output/enterprise-decision-implementation-20261010/run.py dwi17-coverage-final-01 test test/unit/infrastructure/persistence/decision-fact-coverage.test.ts test/integration/http/enterprise/decision-cost-reconciliation.test.ts test/integration/http/enterprise/decision-feed-sync-api.test.ts test/integration/http/enterprise/decision-feed-tick-api.test.ts test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts test/unit/infrastructure/persistence/decision-fact-schema.test.ts test/unit/domain/enterprise/decision-cost-reconciliation.test.ts"
+  ],
+  "fixedArtifactsInspected": [
+    "src/application/tca/engine-artifact.json",
+    "src/application/tca/legacy-plan-projection-artifact.json",
+    "src/application/enterprise/decision-workflow-engine-artifact.json",
+    "src/infrastructure/tca/archives/*.json"
+  ],
+  "fixedArtifactBoundary": "changed implementation paths were not present in the fixed source manifests; no fixed-engine source, native CostLine, or DB migration changes",
+  "fileHashes": {
+    "src/domain/enterprise/decision-fact.ts": "1eb3a459611c839f95f78c0fa2fbe94692d80af28e24e5c0eca1e4596224365f",
+    "src/infrastructure/persistence/decision-fact-schema.ts": "616721de90d277011b1b6e24ddf2f1232d0af828d2d867ad7c6863fc845caaf3",
+    "src/domain/enterprise/decision-cost-reconciliation.ts": "983bd8bffb843d6f12a0a291af36ff4537d63c91d5b9c73f604c51c5c68f1d26",
+    "src/application/enterprise/use-cases/read-decision-cost-reconciliation.ts": "340dd1e58ca2d4a58cf2f68feb7aad309bb063fd67d72e36495a24697d87b48f",
+    "src/infrastructure/enterprise/synthetic-decision-fact-feed.ts": "2e2e775deb622976ee9bf04506efc7b3291de8fa366de1d9458f50a2ec8f822f",
+    "src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts": "a6cf657ada5cbd4e5cd7f24212cc78942c1c32ae8563e52e597c71ed2d8fffd7",
+    "test/unit/infrastructure/persistence/decision-fact-coverage.test.ts": "77349941d618ac16500939d3160b7c201bc657d877b1bbcb9410d0efe49fdfd8",
+    "test/integration/http/enterprise/decision-cost-reconciliation.test.ts": "f813d1a776349a8f55f2c332a4b30314b2c325fcce94276b3c191446a7a50fb8",
+    "test/unit/domain/enterprise/decision-cost-reconciliation.test.ts": "9954839fbe5e28f5c4a359d1c00bc1da91c2558dc8ec11b707516d5ddeb58562"
+  },
+  "remaining": [
+    "native CostLine/ledger projection consuming reconciled ranges",
+    "TCA and case evaluation manifest and replay consuming reconciliation",
+    "same policy in G01 G03 G07 D02 D04",
+    "browser and actual PostgreSQL verification"
+  ],
+  "boundary": "synthetic inputs and isolated SQL only; no customer connection, env, deployment, production DB, push, or full build; reconciliation persisted:false refers to its output document, not to fact inputs"
+}

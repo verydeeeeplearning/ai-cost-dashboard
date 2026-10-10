@@ -1,0 +1,152 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/tca/decision-fact-access.test.ts (17 tests | 9 failed) 65ms
+   ❯ 고정 fact 비용의 현재 권한과 파생 검토 경로 (17)
+     × 전체 입력에서 제외된 계약도 read 권한을 검사한다 11ms
+     × 전체 입력에서 제외된 계약도 process 권한을 검사한다 2ms
+     × 직접·지원료(false) 검토도 제외된 snapshot 계약 권한을 포함한다 3ms
+     × 직접·지원료(true) 검토도 제외된 snapshot 계약 권한을 포함한다 2ms
+     × native snapshot reader가 없으면 허용하지 않는다 1ms
+     × snapshot boundaryRevisionId가 다르면 반환하지 않는다 1ms
+     × snapshot sourceFingerprint가 다르면 반환하지 않는다 1ms
+     × snapshot organizationId가 다르면 반환하지 않는다 1ms
+     × snapshot dataMode가 다르면 반환하지 않는다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > 전체 입력에서 제외된 계약도 read 권한을 검사한다
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > 전체 입력에서 제외된 계약도 process 권한을 검사한다
+AssertionError: expected "requireReadAccess" to be called with arguments: [ ObjectContaining{…} ]
+
+Received:
+
+  1st requireReadAccess call:
+
+@@ -1,10 +1,31 @@
+  [
+-   ObjectContaining {
+-     "references": ArrayContaining [
++   {
++     "action": "enterprise.read",
++     "actor": {
++       "kind": "user",
++       "memberships": [
++         {
++           "organizationId": "00000000-0000-4000-8000-000000000001",
++           "roles": [
++             "admin",
++           ],
++         },
++       ],
++       "platformRoles": [],
++       "userId": "00000000-0000-4000-8000-000000000002",
++       "verifiedEmail": null,
++     },
++     "organizationId": "00000000-0000-4000-8000-000000000001",
++     "references": [
++       {
++         "dataKind": "billing",
++         "kind": "organization",
++         "organizationId": "00000000-0000-4000-8000-000000000001",
++       },
+        {
+-         "dataKind": "commercial_contract",
++         "dataKind": "measurement",
+          "kind": "organization",
+          "organizationId": "00000000-0000-4000-8000-000000000001",
+        },
+      ],
+    },
+
+
+Number of calls: 1
+
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:237:20
+    235|     const access = vi.spyOn(f.currentAccess, 'requireReadAccess')
+    236|     await requireTcaEvidenceAccess(f.common, f.context, f.boundary, [f…
+    237|     expect(access).toHaveBeenCalledWith(expect.objectContaining({ refe…
+       |                    ^
+    238|     access.mockImplementation(async (request) => {
+    239|       if (request.references.some((ref) => ref.kind === 'organization'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > 직접·지원료(false) 검토도 제외된 snapshot 계약 권한을 포함한다
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > 직접·지원료(true) 검토도 제외된 snapshot 계약 권한을 포함한다
+AssertionError: expected [ Array(2) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
++ [
++   {
++     "dataKind": "billing",
++     "kind": "organization",
++     "organizationId": "00000000-0000-4000-8000-000000000001",
++   },
+    {
+-     "dataKind": "commercial_contract",
++     "dataKind": "measurement",
+      "kind": "organization",
+      "organizationId": "00000000-0000-4000-8000-000000000001",
+    },
+  ]
+
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:249:76
+    247|     f.common.inputSnapshots!.getByBoundary = vi.fn(async () => ({ ...f…
+    248|     f.common.inputSnapshots!.requiredReferences = vi.fn(async () => [c…
+    249|     expect((await f.reader.getFixed(f.scope, 'tca', f.runId))?.referen…
+       |                                                                            ^
+    250|   })
+    251|   it('native snapshot reader가 없으면 허용하지 않는다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > native snapshot reader가 없으면 허용하지 않는다
+AssertionError: promise resolved "[]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[]
+
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:254:94
+    252|     const f = setup()
+    253|     delete (f.common as { inputSnapshots?: unknown }).inputSnapshots
+    254|     await expect(requireTcaEvidenceAccess(f.common, f.context, f.bound…
+       |                                                                                              ^
+    255|     await expect(f.reader.getFixed(f.scope, 'tca', f.runId)).rejects.t…
+    256|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > snapshot boundaryRevisionId가 다르면 반환하지 않는다
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > snapshot sourceFingerprint가 다르면 반환하지 않는다
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > snapshot organizationId가 다르면 반환하지 않는다
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > snapshot dataMode가 다르면 반환하지 않는다
+AssertionError: promise resolved "[]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[]
+
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:260:94
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 8 passed (17)
+   Start at  02:40:07
+   Duration  1.72s (transform 65%, import 30%, tests 4%)
+

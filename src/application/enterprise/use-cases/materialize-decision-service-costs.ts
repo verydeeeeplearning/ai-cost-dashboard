@@ -1,3 +1,5 @@
+import { createDecisionServiceInputSnapshot } from '../decision-service-input-snapshot'
+import type { DecisionServiceInputSnapshot } from '../ports/decision-service-input-snapshots'
 import type { Hasher } from '@/application/ports/hasher'
 import type { RequestContext } from '@/application/platform/request-context'
 import { PlatformError } from '@/application/platform/platform-errors'
@@ -41,6 +43,7 @@ export class MaterializeDecisionServiceCosts {
       organizationId: input.scope.organizationId,
       action: 'enterprise.write',
     })
+    if (!tx.inputSnapshots) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
     const ledgerId = await decisionCostDraftId(
       input.expectedInputHash,
       'ledger:entity',
@@ -65,6 +68,16 @@ export class MaterializeDecisionServiceCosts {
       )
         throw new PlatformError('INTEGRITY_VIOLATION')
       await requireTcaLedgerReadAccess(tx, context, boundary, ledger, this.deps.hasher)
+      if (tx.inputSnapshots) {
+        const snapshot = await tx.inputSnapshots.getByLedger(input.scope, ledger.id)
+        if (snapshot)
+          await tx.currentAccess.requireReadAccess({
+            actor: context.actor,
+            organizationId: input.scope.organizationId,
+            action: 'enterprise.read',
+            references: await tx.inputSnapshots.requiredReferences(snapshot),
+          })
+      }
     }
     return actor
   }
@@ -84,7 +97,8 @@ export class MaterializeDecisionServiceCosts {
       },
       tx,
     )
-    const { view, boundary, ledger } = await calculateDecisionServiceCosts(
+    if (!tx.inputSnapshots) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+    const costs = await calculateDecisionServiceCosts(
       sources,
       {
         currency: input.currency,
@@ -93,14 +107,40 @@ export class MaterializeDecisionServiceCosts {
       context,
       this.deps.hasher,
     )
+    const { view, boundary, ledger } = costs
+    const capture = async () => {
+      const snapshot = await createDecisionServiceInputSnapshot(
+        sources,
+        costs,
+        context,
+        this.deps.hasher,
+      )
+      await tx.inputSnapshots!.insert(snapshot)
+      await tx.currentAccess.requireReadAccess({
+        actor: context.actor,
+        organizationId: input.scope.organizationId,
+        action: 'enterprise.read',
+        references: await tx.inputSnapshots!.requiredReferences(snapshot),
+      })
+      return snapshot
+    }
     if (view.inputHash !== input.expectedInputHash) throw new PlatformError('STALE_REVISION')
     if (ledger.lines.length === 0) throw new PlatformError('VALIDATION_REQUIRED')
-    const response = (b: typeof boundary, l: typeof ledger) => ({
+    const response = (
+      b: typeof boundary,
+      l: typeof ledger,
+      snapshot: DecisionServiceInputSnapshot,
+    ) => ({
       ...input.scope,
       serviceId: input.serviceId,
       persisted: true as const,
       inputHash: view.inputHash,
       sourceFingerprint: sources.fingerprint,
+      inputSnapshot: {
+        status: 'stored' as const,
+        payloadHash: snapshot.payloadHash,
+        capturedAt: snapshot.capturedAt,
+      },
       ledgerId: l.entityId,
       ledgerRevisionId: l.id,
       ledgerHash: l.payloadHash,
@@ -115,7 +155,37 @@ export class MaterializeDecisionServiceCosts {
         : null
       if (!previous || !previousBoundary) throw new PlatformError('INTEGRITY_VIOLATION')
       await requireTcaLedgerReadAccess(tx, context, previousBoundary, previous, this.deps.hasher)
-      return response(previousBoundary, previous)
+      try {
+        let snapshot = await tx.inputSnapshots.getByLedger(input.scope, previous.id)
+        if (!snapshot) {
+          snapshot = await capture()
+          await recordAuditEvent(
+            { ...context, actor },
+            {
+              organizationId: input.scope.organizationId,
+              action: 'enterprise.cost_input_snapshot_captured',
+              targetId: previous.entityId,
+              beforeRevisionId: null,
+              afterRevisionId: previous.id,
+              details: {
+                ledgerRevisionId: previous.id,
+                snapshotHash: snapshot.payloadHash,
+                dataMode: input.scope.dataMode,
+              },
+            },
+            tx.audit,
+          )
+        }
+        await tx.currentAccess.requireReadAccess({
+          actor: context.actor,
+          organizationId: input.scope.organizationId,
+          action: 'enterprise.read',
+          references: await tx.inputSnapshots.requiredReferences(snapshot),
+        })
+        return response(previousBoundary, previous, snapshot)
+      } catch {
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      }
     }
     try {
       await tx.costLedgers.insertLedger({
@@ -138,6 +208,7 @@ export class MaterializeDecisionServiceCosts {
       )
         throw new PlatformError('STALE_REVISION')
       await requireTcaLedgerReadAccess(tx, context, boundary, ledger, this.deps.hasher)
+      const snapshot = await capture()
       await recordAuditEvent(
         { ...context, actor },
         {
@@ -156,7 +227,7 @@ export class MaterializeDecisionServiceCosts {
         },
         tx.audit,
       )
-      return response(boundary, ledger)
+      return response(boundary, ledger, snapshot)
     } catch {
       // 변경 route의 4xx 응답 저장 경로를 타지 않고 전체 원장·감사를 롤백합니다.
       throw new PlatformError('INTEGRITY_VIOLATION')

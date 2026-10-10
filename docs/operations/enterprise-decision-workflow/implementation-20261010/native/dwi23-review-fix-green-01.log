@@ -1,0 +1,185 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-screen.test.tsx (5 tests | 1 failed) 360ms
+   ❯ 안건 검토의 고정 그래프 화면 (5)
+     × 직접 비교할 수 없는 경계 차이를 그래프·표·상세에 표시한다 45ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-screen.test.tsx > 안건 검토의 고정 그래프 화면 > 직접 비교할 수 없는 경계 차이를 그래프·표·상세에 표시한다
+TestingLibraryElementError: Unable to find an element with the text: 비용에 포함한 범위나 적용 정책이 기준안과 다릅니다.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div />[39m
+  [36m<div />[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"_backdrop_251590"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33maria-labelledby[39m=[32m"_r_0_"[39m
+      [33maria-modal[39m=[32m"true"[39m
+      [33mclass[39m=[32m"_drawer_251590"[39m
+      [33mrole[39m=[32m"dialog"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_header_251590"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"_title_251590"[39m
+          [33mid[39m=[32m"_r_0_"[39m
+        [36m>[39m
+          [0m현행 상담 지원 · 비용 근거[0m
+        [36m</h2>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_close_251590"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m닫기[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_detail_6f8a34"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m합성 시연의 고정 평가입니다.[0m
+        [36m</p>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_value_331e76"[39m
+          [33mdata-status[39m=[32m"unknown"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_state_331e76"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_331e76"[39m
+              [33mdata-icon[39m=[32m"unknown"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_icon_a9a990"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mviewBox[39m=[32m"0 0 16 16"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0m미산정[0m
+            [36m</span>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_reason_331e76"[39m
+          [36m>[39m
+            [0m확인하지 못한 비용 항목이 있습니다.[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_reason_331e76"[39m
+          [36m>[39m
+            [0m확인된 부분 ₩1.23만[0m
+          [36m</span>[39m
+        [36m</span>[39m
+        [36m<p>[39m
+          [0m12,345.678901234567 KRW[0m
+        [36m</p>[39m
+        [36m<p>[39m
+          [0m전체 비용 범위와 품질 표본을 확인하기 전에는 이 금액만으로 선택하지 않습니다.[0m
+        [36m</p>[39m
+        [36m<h3>[39m
+          [0m확인 범위[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0m일부 비용 또는 미확인 비용 경계[0m
+        [36m</p>[39m
+        [36m<span>[39m
+          [36m<strong>[39m
+            [0m직접 비용 비교 불가[0m
+          [36m</strong>[39m
+          [36m<span>[39m
+            [0m [0m
+            [0m·[0m
+            [0m [0m
+            [0m비용에 포함한 범위나 적용 정책이 기준안과 다릅니다. 성과 수량이 기준안과 다릅니다.[0m
+          [36m</span>[39m
+        [36m</span>[39m
+        [36m<h3>[39m
+          [0m추가 비용 근거가 필요한 항목[0m
+        [36m</h3>[39m
+        [36m<ul>[39m
+          [36m<li>[39m
+            [0m대안 비용의 추가 근거[0m
+          [36m</li>[39m
+        [36m</ul>[39m
+        [36m<h3>[39m
+          [0m정량 품질[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0m측정값·표본·추정 범위가 이 평가에 고정되지 않았습니다.[0m
+        [36m</p>[39m
+        [36m<details>[39m
+          [36m<summary>[39m
+            [0m고정 평가 식별 정보[0m
+          [36m</summary>[39m
+          [36m<dl>[39m
+            [36m<dt>[39m
+              [0m평가[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m11111111-1111-4111-8111-000000000090[0m
+            [36m</dd>[39m
+            [36m<dt>[39m
+              [0m지문[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mf566d29e4780ec92359eb4e28bd61c6af9641a86e6c33a9b9aa6eaaf7295c526[0m
+            [36m</dd>[39m
+            [36m<dt>[39m
+              [0m고정 시각[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m2026-10-11T00:00:00Z[0m
+            [36m</dd>[39m
+            [36m<dt>[39m
+              [0m연결 TCA[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m0[0m
+              [0m건[0m
+            [36m</dd>[39m
+          [36m</dl>[39m
+        [36m</details>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-workspace-screen.test.tsx:78:19
+     76|       />,
+     77|     )
+     78|     expect(screen.getByText('비용에 포함한 범위나 적용 정책이 기준안과 다릅니다.')).toBeTrut…
+       |                   ^
+     79|     expect(screen.getByText('성과 수량이 기준안과 다릅니다.')).toBeTruthy()
+     80|     expect(screen.queryByText('TCA_BOUNDARY_SCOPE_DIFFERENT')).toBeNul…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:42:47
+   Duration  2.61s (environment 44%, transform 21%, tests 15%, setup 14%, import 5%)
+
+ ELIFECYCLE  Test failed. See above for more details.

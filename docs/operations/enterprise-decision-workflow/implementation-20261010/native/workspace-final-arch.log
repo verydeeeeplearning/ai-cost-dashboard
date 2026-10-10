@@ -1,0 +1,19 @@
+
+> ai-cost-dashboard@0.1.0 lint:arch C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> depcruise src --config .dependency-cruiser.cjs
+
+
+  error presentation-uses-application-dtos-only: src/presentation/enterprise/decision-workspace-screen.tsx → src/domain/value-objects/decimal.ts
+  error no-circular: src/application/enterprise/ports/decision-service-input-snapshots.ts → 
+      src/application/enterprise/use-cases/read-decision-service-inputs.ts →
+      src/application/enterprise/ports/enterprise-unit-of-work.ts →
+      src/application/enterprise/ports/decision-service-input-snapshots.ts
+  error no-circular: src/application/enterprise/decision-service-costs.ts → 
+      src/application/enterprise/use-cases/read-decision-service-inputs.ts →
+      src/application/enterprise/ports/enterprise-unit-of-work.ts →
+      src/application/enterprise/ports/decision-service-input-snapshots.ts →
+      src/application/enterprise/decision-service-costs.ts
+
+x 3 dependency violations (3 errors, 0 warnings). 1933 modules, 10460 dependencies cruised.
+
+ ELIFECYCLE  Command failed with exit code 3.

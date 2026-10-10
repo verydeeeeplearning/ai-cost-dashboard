@@ -7,7 +7,7 @@ export function enterpriseId(value: string): string {
 }
 export function enterprisePath(
   scope: EnterpriseScopeDto,
-  family: 'services' | 'decision-cases',
+  family: 'services' | 'decision-cases' | 'views/decision-cases',
 ): string {
   if (!['demo', 'customer'].includes(scope.dataMode))
     throw new TypeError('자료 모드를 선택해야 합니다.')

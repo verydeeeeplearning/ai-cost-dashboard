@@ -57,6 +57,13 @@ export class ReadDecisionFactImpacts {
         )
         if (!boundary) throw new PlatformError('INTEGRITY_VIOLATION')
         await requireTcaLedgerReadAccess(tx, request, boundary, ledger, this.hasher)
+        if (!tx.inputSnapshots) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+        const snapshot = await tx.inputSnapshots.getByLedger(fixed.scope, id)
+        if (snapshot)
+          await tx.currentAccess.requireReadAccess({
+            ...access,
+            references: await tx.inputSnapshots.requiredReferences(snapshot),
+          })
       }
       for (const row of impacts.filter((v) => v.kind === 'line' && v.ledgerRevisionId === null)) {
         const line = await tx.costLedgers.getCostLineRevision(fixed.scope, row.id)
@@ -125,9 +132,19 @@ export class ReadDecisionFactImpacts {
       changeFromAnchor: result.changeFromAnchor,
       impacts: result.impacts,
       coverage: {
-        kind: 'stored_cost_line_pins' as const,
-        includes: ['fact', 'dependencies', 'history'],
-        excludes: ['unstored_inputs', 'public_reference_revisions', 'full_input_manifest'],
+        kind: 'stored_input_manifest_and_cost_line_pins' as const,
+        includes: [
+          'cost_line_pins',
+          'inputManifest.lineages.revisions',
+          'inputManifest.dependencies',
+          'inputManifest.lineages.missingParents',
+          'missingDependencies',
+        ],
+        excludes: [
+          'unstored_inputs',
+          'public_reference_revisions',
+          'legacy_ledgers_without_manifest',
+        ],
         complete: false as const,
       },
       persisted: false as const,

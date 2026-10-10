@@ -303,6 +303,8 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 
 - 2026-10-11 진행: 고정 사실·근거·정정 이력에서 원장/TCA/안건 영향을 조회하고 원래 평가 hash와 현재 접근을 확인했습니다. 전체 입력 manifest·공개 가격·변화 신호·선택/승인 소비는 남아 있습니다. [현재 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-08-impacts.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-08-impacts/result.json)를 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 후속: 전체 고정 입력과 당시 미도착 근거에서도 영향 원장·TCA·안건을 조회합니다. 사용한 입력과 도착을 기다리던 참조를 구분하고 과거 원장·평가를 유지합니다. 공개 자료 변화·신호·선택/승인 후속 연결은 남았습니다. [통합 증거](../../operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json)를 따르며 상태는 in_progress입니다.
+
 ## DWI-09 업무 매핑과 원천 비용 배부
 
 - [x] 완료 — 상태: `verified_local`. 단계: M1 최소 자동 연동. 책임: 원가·도메인 담당.

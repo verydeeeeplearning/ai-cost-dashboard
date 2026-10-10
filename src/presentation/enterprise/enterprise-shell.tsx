@@ -176,7 +176,12 @@ export function EnterpriseShell({
   action,
   navHrefs,
   context,
+  readOnlyComparison,
 }: {
+  readonly readOnlyComparison?: {
+    readonly currency: string
+    readonly costBasis: 'cash' | 'period_cost'
+  } | null
   readonly context?: EnterpriseShellWorkspaceContext
   readonly dto: EnterpriseScreenContextDto
   readonly children: ReactNode
@@ -272,7 +277,10 @@ export function EnterpriseShell({
               >
                 {navigation.map(([icon, label]) => {
                   const href =
-                    navHrefs?.[icon] ?? (dto.dataMode === 'demo' ? paths[icon] : undefined)
+                    navHrefs?.[icon] ??
+                    (dto.dataMode === 'demo' && readOnlyComparison === undefined
+                      ? paths[icon]
+                      : undefined)
                   return href ? (
                     <Link
                       key={icon}
@@ -352,50 +360,65 @@ export function EnterpriseShell({
                     </dl>
                   )}
                 </div>
-                <div className={styles.context}>
-                  <label>
-                    금액 기준
-                    <select
-                      aria-label="금액 기준"
-                      value={current?.boundary.recognitionBasis ?? 'unknown'}
-                      disabled={!published?.basis || published.basis.busy}
-                      aria-describedby="enterprise-basis-state"
-                      onChange={(event) => {
-                        event.currentTarget.focus()
-                        published?.basis?.onRequest(
-                          event.target
-                            .value as EnterpriseShellWorkspaceContext['boundary']['recognitionBasis'],
-                        )
-                      }}
-                    >
-                      {!current && <option value="unknown">기준 미확인</option>}
-                      <option value="nominal_cash">현금 기준</option>
-                      <option value="period_cost">기간 비용 기준</option>
-                    </select>
-                    <small id="enterprise-basis-state">
-                      {published?.basis
-                        ? '새 경계 저장·재계산 후 적용'
-                        : '비용 화면에서 경계 개정 후 전환'}
-                    </small>
-                  </label>
-                  <label>
-                    표시 통화
-                    <select
-                      aria-label="표시 통화"
-                      value={current?.boundary.reportingCurrency ?? 'unknown'}
-                      disabled
-                    >
-                      <option value={current?.boundary.reportingCurrency ?? 'unknown'}>
-                        {current?.boundary.reportingCurrency ?? '통화 미확인'}
-                      </option>
-                    </select>
-                  </label>
-                </div>
+                {readOnlyComparison !== undefined ? (
+                  <div className={styles.context} aria-label="고정 비교 기준">
+                    {readOnlyComparison ? (
+                      <>
+                        <span>
+                          {readOnlyComparison.costBasis === 'cash' ? '현금 지출' : '기간 원가'}
+                        </span>
+                        <strong>{readOnlyComparison.currency}</strong>
+                      </>
+                    ) : (
+                      <span>비교 기준 확인 중</span>
+                    )}
+                  </div>
+                ) : (
+                  <div className={styles.context}>
+                    <label>
+                      금액 기준
+                      <select
+                        aria-label="금액 기준"
+                        value={current?.boundary.recognitionBasis ?? 'unknown'}
+                        disabled={!published?.basis || published.basis.busy}
+                        aria-describedby="enterprise-basis-state"
+                        onChange={(event) => {
+                          event.currentTarget.focus()
+                          published?.basis?.onRequest(
+                            event.target
+                              .value as EnterpriseShellWorkspaceContext['boundary']['recognitionBasis'],
+                          )
+                        }}
+                      >
+                        {!current && <option value="unknown">기준 미확인</option>}
+                        <option value="nominal_cash">현금 기준</option>
+                        <option value="period_cost">기간 비용 기준</option>
+                      </select>
+                      <small id="enterprise-basis-state">
+                        {published?.basis
+                          ? '새 경계 저장·재계산 후 적용'
+                          : '비용 화면에서 경계 개정 후 전환'}
+                      </small>
+                    </label>
+                    <label>
+                      표시 통화
+                      <select
+                        aria-label="표시 통화"
+                        value={current?.boundary.reportingCurrency ?? 'unknown'}
+                        disabled
+                      >
+                        <option value={current?.boundary.reportingCurrency ?? 'unknown'}>
+                          {current?.boundary.reportingCurrency ?? '통화 미확인'}
+                        </option>
+                      </select>
+                    </label>
+                  </div>
+                )}
                 <span className={styles.editing}>
                   <EnterpriseIcon name="info" />
                   {statusLabel}
                 </span>
-                {action?.href ? (
+                {readOnlyComparison !== undefined && action === undefined ? null : action?.href ? (
                   <Link href={action.href} className={styles.freeze}>
                     {action.label}
                   </Link>

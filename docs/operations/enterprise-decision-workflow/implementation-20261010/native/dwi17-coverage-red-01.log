@@ -1,0 +1,54 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/infrastructure/persistence/decision-fact-coverage.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/persistence/decision-fact-coverage.test.ts (3 tests | 1 failed) 28ms
+   ❯ 후방 호환 명시적 청구 수량 범위 (3)
+     × 고정 usage 근거를 가진 coverage를 저장형식과 hash에 보존한다 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/decision-fact-coverage.test.ts > 후방 호환 명시적 청구 수량 범위 > 고정 usage 근거를 가진 coverage를 저장형식과 hash에 보존한다
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "payloadHash"
+    ],
+    "path": [
+      "provenanceRefs",
+      0
+    ],
+    "message": "Unrecognized key: \"payloadHash\""
+  },
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "coverage"
+    ],
+    "path": [
+      "data"
+    ],
+    "message": "Unrecognized key: \"coverage\""
+  }
+]
+ ❯ test/unit/infrastructure/persistence/decision-fact-coverage.test.ts:10:43
+      8| describe('후방 호환 명시적 청구 수량 범위', () => {
+      9|   it('고정 usage 근거를 가진 coverage를 저장형식과 hash에 보존한다', () => {
+     10|     const normalized = decisionFactSchema.parse(billing())
+       |                                           ^
+     11|     const fixed = { ...normalized, payloadHash: decisionFactHash(norma…
+     12|     expect(parseDecisionFact(fixed)).toEqual(fixed)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  01:49:54
+   Duration  355ms (import 43%, transform 42%, tests 13%, worker 2%)
+
+ ELIFECYCLE  Test failed. See above for more details.

@@ -83,6 +83,8 @@ import { createDecisionFactImpactRoutes } from './enterprise-decision-fact-impac
 import { createDecisionCostReconciliationRoutes } from './enterprise-decision-cost-reconciliation-api'
 import { createDecisionComparisonGraphRoutes } from './enterprise-decision-comparison-graphs-api'
 import { createAutomaticDecisionWorkflowRoutes } from './enterprise-automatic-decision-workflow-api'
+import { createEnterpriseDecisionViewRoutes } from './enterprise-decision-views-api'
+import { createDecisionServiceInputSnapshotRoutes } from './enterprise-decision-input-snapshots-api'
 import { createEnterpriseTcaLedgerRoutes } from './enterprise-tca-ledgers-api'
 import { createEnterpriseSupportChargeRoutes } from './enterprise-support-charges-api'
 import { createEvidenceRetentionRoutes } from './enterprise-evidence-retention-api'
@@ -371,6 +373,26 @@ export function enterpriseServiceRoute(
 }
 
 let decisionRoutes: ReturnType<typeof createEnterpriseDecisionRoutes> | null = null
+let decisionViewRoutes: ReturnType<typeof createEnterpriseDecisionViewRoutes> | null = null
+let inputSnapshotRoutes: ReturnType<typeof createDecisionServiceInputSnapshotRoutes> | null = null
+export function decisionServiceInputSnapshotRoute(
+  id: keyof ReturnType<typeof createDecisionServiceInputSnapshotRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    inputSnapshotRoutes ??= createDecisionServiceInputSnapshotRoutes(enterpriseDependencies())
+    return inputSnapshotRoutes[id](request, context)
+  }
+}
+
+export function enterpriseDecisionViewRoute(
+  id: keyof ReturnType<typeof createEnterpriseDecisionViewRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    decisionViewRoutes ??= createEnterpriseDecisionViewRoutes(enterpriseDependencies())
+    return decisionViewRoutes[id](request, context)
+  }
+}
+
 let factImpactRoutes: ReturnType<typeof createDecisionFactImpactRoutes> | null = null
 let costReconciliationRoutes: ReturnType<typeof createDecisionCostReconciliationRoutes> | null =
   null

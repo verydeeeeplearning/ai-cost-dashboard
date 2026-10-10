@@ -1,0 +1,369 @@
+{
+  "task": "DWI-16 / DWI-08",
+  "scope": "전체 서버 원천 input manifest와 비용 선택을 native 원장에 불변 고정",
+  "status": "implemented_local_partial",
+  "baselineHead": "912a6870",
+  "date": "2026-10-11",
+  "sourceHashes": {
+    "src/application/enterprise/ports/decision-service-input-snapshots.ts": "0ab1dfc29299c71ca0ab2fade9a6ed73301d4fb2eea188515115e3e42b8073d0",
+    "src/application/enterprise/decision-service-input-snapshot.ts": "7ab0d24c4a56ba64c62746b3844726e88eb285d259e3105b2fd9b49be487ced5",
+    "src/application/enterprise/use-cases/materialize-decision-service-costs.ts": "26d38d3c0f00da64f6fa1e7e41b7294f5de62a555ee76156e9040d203ade9b1e",
+    "src/application/enterprise/use-cases/read-decision-service-input-snapshot.ts": "0e8e392d1436e16ba29f9a5be57ef3a8dd9dca100a3131218c7c1d8d4e1e30b2",
+    "src/infrastructure/db/schema/enterprise-decision-input-snapshots.ts": "0005e57c59e64227baac3378b5bd29b99db28863d3a92341164aae71878a0889",
+    "src/infrastructure/db/repositories/decision-service-input-snapshots.ts": "74d41b8b49d30ee5fa65685d04bb406152e0c3a66beae1bd8b20f1e8079813cf",
+    "src/infrastructure/persistence/decision-service-input-snapshot-schema.ts": "570c3816277f9831f31ce64dcd1a495a87748d1d7b25a77eb9197adf20418b34",
+    "src/infrastructure/http/routes/enterprise-decision-input-snapshots-api.ts": "b27c7a1196cd53e8b99e39249389ffc14bce12e9d357027e1c7204a08757fbbb",
+    "src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-input-snapshots/[ledgerRevisionId]/route.ts": "f6b784d355ff9f84afa8a963f608bd6ccf1c6c560d9504d1be7e0765d65bbdff",
+    "test/integration/http/enterprise/decision-input-snapshots.test.ts": "f5e4dcbc3371bd1193cb53f3502d8f286fac0837bd5dc8139830b70eab3e473c",
+    "drizzle/0063_decision_input_snapshots.sql": "3ca6732506fb23a46ed1b7a2ec78dba20e0a45a79f1e2102a8f9a7294fe6add5",
+    "drizzle/meta/0063_snapshot.json": "52bbf564ae8240eba36622a03b5c96b5459d09306d18eab2eef6cfe86b5fc873",
+    "drizzle/meta/_journal.json": "da6ceb4daba5ddb19be5e4bbe559c7daac61caa1cfb6abf2caee15efd1bbd025",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-16-input-snapshots.md": "5a2d2aac6eb3b74a33247ee3c55f76d35c144f618d1ea82c4b39661ca1e1bb34"
+  },
+  "runs": [
+    {
+      "name": "dwi16-snapshots-db-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-db-01-result.json",
+      "recordHash": "d604b1caf83dc684c72bc623f8bd39a0cbc0c899f69f77896b319c2585d24da7",
+      "logHash": "644e6e5f676c8c188d5b2b69559ceb5a34055ad079071faeea58b9ddee74ae95",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "db:check"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-diagnostic-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-diagnostic-01-result.json",
+      "recordHash": "a3ec713af3c7e43e590709db802fa4796ec2e8c2623daab72cf4c8c9301e9ff8",
+      "logHash": "f20e7aee9491d999d1e876985b4d88ea40e2928c5d8f51a4c9fca49d811fea4d",
+      "exitCode": 1,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-diagnostic-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-diagnostic-02-result.json",
+      "recordHash": "532f5d7e656bac6ca2bd9eae04bd2dc2d091c192eef133015df979ec4d98bda4",
+      "logHash": "4707b35337c7a03cecc35a846058fc1cd2b254d2bdfaf129ee95c18f7c69abb1",
+      "exitCode": 1,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-diagnostic-03",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-diagnostic-03-result.json",
+      "recordHash": "d8820c1b0874074ea0ea41227e1fa91811b7a3467e5606ca9a3930f16d7819bc",
+      "logHash": "cc7008ae658817d9ef2b94ba9b8b854ddf85cce148f2944cc9ab6b15d8f0ab86",
+      "exitCode": 1,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-doc-format-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-doc-format-01-result.json",
+      "recordHash": "4c8df745561b28b70d371cb5ce1d89297b08380d309fb5f72c4db3e57bfb898e",
+      "logHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-16-input-snapshots.md"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-format-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-format-01-result.json",
+      "recordHash": "7060baf98562a9580d0e16326547af917ae7ca52ffbd0efb04caacc3a304a00d",
+      "logHash": "f8f2bb33349c001e1e7d46113508cc29bd747518f30aedd47a0426187fdc225c",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/application/enterprise/ports/decision-service-input-snapshots.ts",
+        "src/application/enterprise/decision-service-input-snapshot.ts",
+        "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+        "src/application/enterprise/use-cases/read-decision-service-input-snapshot.ts",
+        "src/infrastructure/db/schema/enterprise-decision-input-snapshots.ts",
+        "src/infrastructure/db/repositories/decision-service-input-snapshots.ts",
+        "src/infrastructure/persistence/decision-service-input-snapshot-schema.ts",
+        "src/infrastructure/http/routes/enterprise-decision-input-snapshots-api.ts",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-input-snapshots/[ledgerRevisionId]/route.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-format-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-format-02-result.json",
+      "recordHash": "05232f07557f13341c59a728e4ba968f1c6e442e47b0d607f3c9255b5cdc70ce",
+      "logHash": "dbcbf675105879769b36adb5416cdb4dab38e1a12872f97fce0b1dc2b0abd81d",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/application/enterprise/ports/decision-service-input-snapshots.ts",
+        "src/application/enterprise/decision-service-input-snapshot.ts",
+        "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+        "src/application/enterprise/use-cases/read-decision-service-input-snapshot.ts",
+        "src/infrastructure/db/schema/enterprise-decision-input-snapshots.ts",
+        "src/infrastructure/db/repositories/decision-service-input-snapshots.ts",
+        "src/infrastructure/persistence/decision-service-input-snapshot-schema.ts",
+        "src/infrastructure/http/routes/enterprise-decision-input-snapshots-api.ts",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-input-snapshots/[ledgerRevisionId]/route.ts",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-16-input-snapshots.md"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-generate-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-generate-01-result.json",
+      "recordHash": "d27b9e9ff6556be6f654f40b7b93cfda018ea38fb47861ae2f348168967e5f9a",
+      "logHash": "ccae3267df156ca84e0b53802e1ae128358fe117c8400d8a2231297ccfa5c944",
+      "exitCode": 1,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "db:generate",
+        "--",
+        "--name=decision_input_snapshots"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-generate-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-generate-02-result.json",
+      "recordHash": "c5595d1a1634368908e3659aecee352d138ba2fc7ac8721158525b2966866700",
+      "logHash": "af8edda17d3e0bbe4fcd8050112a81b56a7c1f6dc381528131244d7d20b95907",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "drizzle-kit",
+        "generate",
+        "--name=decision_input_snapshots"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-green-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-green-01-result.json",
+      "recordHash": "717ddefe0ac1998b92efcaa799133c08df449f2d04acbe79d47e026cba152ae1",
+      "logHash": "e22e2feea0e39f773e65f4de9a41b1379ac6e7460d6965df4eab85983424424f",
+      "exitCode": 1,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-green-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-green-02-result.json",
+      "recordHash": "c2aee62b7aa1430cdfa66be64503d58f7bb6a1367c7eb962c151c6f03c95ccf4",
+      "logHash": "87d74e1a79e98a5f84de5442db2f46b076936a1cf81d57ef3b8f73f443be6c6d",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+        "test/integration/http/enterprise/automatic-decision-workflow.test.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-green-03",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-green-03-result.json",
+      "recordHash": "a1b9a7d0613f74d77408d5ba0a0519cb99da2e8bd761a3843303bbe07af19ead",
+      "logHash": "ceb46bb7310284b5149ae7b082f744fd9d50a22c321f8a89ae886a1f5ea3b93c",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-green-04",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-green-04-result.json",
+      "recordHash": "5702187dfde453677e9b8b45ed37a6341c74e7c820801f29616bdc56b75b234b",
+      "logHash": "e11ccc7135cd0cfb31fd5498d8b323d084e3b4a5c970eb5c547d26699b9f7834",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "test/integration/http/enterprise/automatic-decision-workflow.test.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-green-05",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-green-05-result.json",
+      "recordHash": "0c97041c18440de3b8c6d3cce9ee6af067d5638866609143ce58d00c7bd1764f",
+      "logHash": "0967a39087e2c34f705466de6a5fd4428b70533ab87feb51ef93c3aa33c7eec3",
+      "exitCode": 1,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "test/integration/http/enterprise/automatic-decision-workflow.test.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-green-06",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-green-06-result.json",
+      "recordHash": "9dc720acd806dc757c585c9dd90c3cb2b293e5476f2586a219673ca5c5086cde",
+      "logHash": "b4a3beccd6067c17af095d0aff306ebe0b0f9d42de741a07e9ceb1aa1e44dd95",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "test/integration/http/enterprise/automatic-decision-workflow.test.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-red-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-red-01-result.json",
+      "recordHash": "2f7bc306afe2f60940d7ed8d5588dd6774b9c5cd23b9a6e9992759a1afad9cb8",
+      "logHash": "f4e95b82c4318da288da01c82f53cd09cfd7f8756bcf80607301409cdfded32f",
+      "exitCode": 1,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-type-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-type-01-result.json",
+      "recordHash": "dc11af0cdb23fc61d31ab5f0466d1990bd8bb16a2067adde30465ff99214484a",
+      "logHash": "b3cdec5c81da485acf398ef928091cdd12519cc5868098d1fa599ff908601217",
+      "exitCode": 2,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ]
+    },
+    {
+      "name": "dwi16-snapshots-type-02",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-snapshots-type-02-result.json",
+      "recordHash": "311cfb9495dc6f80c0e8c723929448edf0fdc9f17eee81c581fb303e3e147d4a",
+      "logHash": "e021347eb81672e69d4021a3f21c2aa606c9929ee206ddb84639be211c99d60d",
+      "exitCode": 2,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ]
+    }
+  ],
+  "expectedActual": {
+    "red": {
+      "expected": "snapshot 상태가 없는 기존 저장 경로 실패",
+      "actual": "RED01 실패 확인"
+    },
+    "green": {
+      "expected": "전체 원천·제외·누락·정정·backlog 고정과 두 저장 경로의 불변·권한·SQL·rollback",
+      "actual": "GREEN06 신규11 + 비용30 + 자동7 = 3files/48tests passed"
+    },
+    "db": {
+      "expected": "0063 schema/snapshot/journal과 migration 정합성",
+      "actual": "DB01 no schema changes 통과"
+    },
+    "format": {
+      "expected": "소유 파일 형식 일치",
+      "actual": "FORMAT02 통과"
+    },
+    "typeLint": {
+      "expected": "부모 최종 공통검증",
+      "actual": "진행 중 UI 타입 때문에 초기 type02 exit2; 이 변경의 전체 공통 type/lint는 부모 최종 합동검증에 위임"
+    }
+  },
+  "compatibility": {
+    "legacyRead": "not_stored / coverage unknown; GET 생성 없음",
+    "explicitReuse": "같은 inputHash/sourceFingerprint의 현재 입력 재검증 뒤 명시 명령의 실제 capturedAt에 추가 고정",
+    "missingArrivals": "고정된 당시 부재 보존·새 도착 종류의 현재 권한 검사",
+    "noFinancialCopy": true,
+    "captureAuditAction": "enterprise.cost_input_snapshot_captured"
+  },
+  "coverage": {
+    "kind": "captured_server_service_input_manifest",
+    "sourceCoverage": "mapped_sources_only",
+    "fullTca": false,
+    "completeCustomerOrPublicSources": false
+  },
+  "migration": {
+    "name": "0063_decision_input_snapshots",
+    "applied": "isolated PGlite only",
+    "productionApplied": false
+  },
+  "remaining": [
+    "DWI08 전체 snapshot 참조 역조회는 후속 승인 범위로 진행",
+    "브라우저·실제 PostgreSQL 경합·대규모 성능·전체 빌드·운영 반영",
+    "원천 resultHash를 독립 서명으로 주장하지 않음",
+    "향후 costPolicyVersion 변경 시 과거 제외 규칙 별도 reader 유지"
+  ],
+  "preserved": [
+    "기존 원장·TCA·안건 평가·과거 migrations",
+    "순수 엔진·CostLine v3·원천 fact 원본 모듈",
+    "실고객·env·운영DB·시연 서버·배포·push 미변경",
+    "8GiB cap/minfree16GiB guard"
+  ],
+  "rootGlue": [
+    "UoW read/write inputSnapshots",
+    "schema index export",
+    "snapshot route composition",
+    "새 감사 action/spec/라벨"
+  ]
+}

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import type { DecisionFact } from '@/domain/enterprise/decision-fact'
+import { decimalRational } from '@/domain/enterprise/discount-factor'
 import {
   assertEnterprisePeriod,
   assertEnterpriseTimestamp,
@@ -97,6 +98,17 @@ export const decisionFactSchema: z.ZodType<DecisionFact> = z
         chargeType: z.enum(['usage', 'fixed', 'credit', 'refund']),
         estimated: z.boolean(),
         paidAt: timestamp.nullable(),
+        coverage: z
+          .strictObject({
+            policy: z.literal('uniform_quantity/1'),
+            populationKey: key,
+            unit: z.enum(['request', 'token', 'gpu_hour']),
+            start: nonnegative,
+            end: nonnegative,
+            moneyMinorUnit: nonnegative.refine((v) => parseEnterpriseDecimal(v).isPositive()),
+            usage: sourceRef.extend({ payloadHash: z.string().regex(/^[a-f0-9]{64}$/) }),
+          })
+          .optional(),
       }),
     }),
     z.strictObject({
@@ -216,6 +228,28 @@ export const decisionFactSchema: z.ZodType<DecisionFact> = z
       if ((record.completeness === 'complete') !== (record.missingFields.length === 0))
         fail('자료 완전성과 누락 필드가 일치해야 합니다.')
       const amount = (v: string) => parseEnterpriseDecimal(v)
+      if (record.kind === 'billing' && record.data.coverage) {
+        const c = record.data.coverage
+        const total = decimalRational(amount(record.data.amount)),
+          minor = decimalRational(amount(c.moneyMinorUnit))
+        if ((total.numerator * minor.denominator) % (total.denominator * minor.numerator) !== 0n)
+          fail('원천 금액은 명시한 최소 금액 단위에 맞아야 합니다.')
+        if (c.unit !== 'gpu_hour' && (!amount(c.start).isInteger() || !amount(c.end).isInteger()))
+          fail('request와 token 수량 좌표는 정수여야 합니다.')
+        if (
+          amount(c.end).compare(amount(c.start)) <= 0 ||
+          record.data.usageRecordKey !== c.usage.sourceRecordKey ||
+          !record.provenanceRefs.some(
+            (r) =>
+              r.sourceId === c.usage.sourceId &&
+              r.sourceRecordKey === c.usage.sourceRecordKey &&
+              r.sourceRevision === c.usage.sourceRevision,
+          )
+        )
+          fail('수량 범위와 고정 usage 원천 근거가 일치해야 합니다.')
+        if (['credit', 'refund'].includes(record.data.chargeType))
+          fail('credit과 환불은 사용량 범위를 덮을 수 없습니다.')
+      }
       if (
         record.kind === 'usage' &&
         record.data.cachedTokens !== null &&

@@ -1,0 +1,637 @@
+{
+  "baseCommit": "912a6870a0a040a4aa74a2fc5ff65f443ce53c1b",
+  "goalTurn": "progress",
+  "parallelModel": "gpt-6.1-sol",
+  "tasks": [
+    "DWI-08",
+    "DWI-16",
+    "DWI-17",
+    "DWI-22",
+    "DWI-23"
+  ],
+  "statusCounts": {
+    "verified_local": 7,
+    "implemented_local": 1,
+    "in_progress": 12,
+    "planned": 28
+  },
+  "testsPassed": 255,
+  "testFilesPassed": 30,
+  "finalRuns": [
+    {
+      "name": "workspace-final-tests",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "test",
+        "test/integration/http/enterprise-tca-ledger-fixed-read.test.ts",
+        "test/integration/http/enterprise-tca-ledgers.test.ts",
+        "test/integration/http/enterprise-tca.test.ts",
+        "test/integration/http/enterprise/automatic-decision-workflow.test.ts",
+        "test/integration/http/enterprise/decision-cost-reconciliation.test.ts",
+        "test/integration/http/enterprise/decision-fact-impacts.test.ts",
+        "test/integration/http/enterprise/decision-feed-sync-api.test.ts",
+        "test/integration/http/enterprise/decision-feed-tick-api.test.ts",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "test/integration/http/enterprise/decision-snapshot-derived-access.test.ts",
+        "test/integration/http/enterprise/decision-snapshot-impacts.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise/decision-workspace.test.ts",
+        "test/integration/http/enterprise/enterprise-review-common.test.ts",
+        "test/integration/http/enterprise/enterprise-reviews-api.test.ts",
+        "test/unit/application/enterprise/read-decision-fact-impacts.test.ts",
+        "test/unit/application/tca/decision-fact-access.test.ts",
+        "test/unit/domain/enterprise/decision-cost-reconciliation.test.ts",
+        "test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-coverage.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-source-archives.test.ts",
+        "test/unit/presentation/components/app-shell.test.tsx",
+        "test/unit/presentation/components/cost-value-cell.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-page.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx",
+        "test/unit/presentation/enterprise/main-ui-reuse.test.tsx",
+        "test/unit/presentation/enterprise/route-shell.test.tsx"
+      ],
+      "exitCode": 0,
+      "seconds": 270.40868639945984,
+      "maxObservedBytes": 7724383141,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/workspace-final-tests-result.json",
+      "sha256": "feff140ee9f90c27d401235680f620151fe28bf5fdb9699f072c8005bb141dc4"
+    },
+    {
+      "name": "workspace-final-type-confirmed",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 18.685930252075195,
+      "maxObservedBytes": 7705148753,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/workspace-final-type-confirmed-result.json",
+      "sha256": "19a4cf06fe0e92028aaae186769e0be8cfbf5995eed7b6528acaa598dd91f21c"
+    },
+    {
+      "name": "workspace-final-lint-confirmed",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "--max-warnings",
+        "0",
+        "eslint.config.mjs",
+        "src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-input-snapshots/[ledgerRevisionId]/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/graphs/[graphId]/details/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/route.ts",
+        "src/app/enterprise/[organizationId]/decision-cases/[caseId]/workspace/page.tsx",
+        "src/app/enterprise/decision-workspace-client.tsx",
+        "src/app/enterprise/decision-workspace-page-client.tsx",
+        "src/app/enterprise/server/server-decision-panel.tsx",
+        "src/application/enterprise/decision-service-costs.ts",
+        "src/application/enterprise/decision-service-input-snapshot.ts",
+        "src/application/enterprise/dtos/decision-service-inputs.ts",
+        "src/application/enterprise/dtos/decision-workspace.ts",
+        "src/application/enterprise/mappers/decision-comparison-graphs.ts",
+        "src/application/enterprise/ports/decision-fact-impact-reader.ts",
+        "src/application/enterprise/ports/decision-service-input-snapshots.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+        "src/application/enterprise/use-cases/read-decision-cost-reconciliation.ts",
+        "src/application/enterprise/use-cases/read-decision-fact-impacts.ts",
+        "src/application/enterprise/use-cases/read-decision-service-input-snapshot.ts",
+        "src/application/enterprise/use-cases/read-decision-service-inputs.ts",
+        "src/application/enterprise/use-cases/read-decision-workspace.ts",
+        "src/application/tca/decision-input-access.ts",
+        "src/application/tca/evidence-access.ts",
+        "src/domain/enterprise/decision-cost-reconciliation.ts",
+        "src/domain/enterprise/decision-fact.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/api-client/decision-workspace-api-client.ts",
+        "src/infrastructure/api-client/enterprise-path.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-fact-impact-reader.ts",
+        "src/infrastructure/db/repositories/decision-service-input-snapshots.ts",
+        "src/infrastructure/db/repositories/enterprise-review-reader.ts",
+        "src/infrastructure/db/schema/enterprise-decision-input-snapshots.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/enterprise/synthetic-decision-fact-feed.ts",
+        "src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-decision-input-snapshots-api.ts",
+        "src/infrastructure/http/routes/enterprise-decision-views-api.ts",
+        "src/infrastructure/persistence/decision-fact-schema.ts",
+        "src/infrastructure/persistence/decision-service-input-snapshot-schema.ts",
+        "src/presentation/components/cost-value-cell.tsx",
+        "src/presentation/copy.ts",
+        "src/presentation/enterprise/decision-workspace-screen.tsx",
+        "src/presentation/enterprise/enterprise-shell.tsx",
+        "test/integration/http/enterprise/decision-cost-reconciliation.test.ts",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+        "test/integration/http/enterprise/decision-snapshot-derived-access.test.ts",
+        "test/integration/http/enterprise/decision-snapshot-impacts.test.ts",
+        "test/integration/http/enterprise/decision-workspace.test.ts",
+        "test/support/decision-workspace-browser-fixture.ts",
+        "test/support/decision-workspace-screen.ts",
+        "test/unit/application/tca/decision-fact-access.test.ts",
+        "test/unit/domain/enterprise/decision-cost-reconciliation.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-coverage.test.ts",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-page.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx"
+      ],
+      "exitCode": 0,
+      "seconds": 10.335692405700684,
+      "maxObservedBytes": 7705134174,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/workspace-final-lint-confirmed-result.json",
+      "sha256": "305cce273d914e73ea2393a60e7ffd3820b64f687ab5a6791b1ea0475dcdcb2c"
+    },
+    {
+      "name": "workspace-final-format-certified",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "eslint.config.mjs",
+        "src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-input-snapshots/[ledgerRevisionId]/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/graphs/[graphId]/details/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/route.ts",
+        "src/app/enterprise/[organizationId]/decision-cases/[caseId]/workspace/page.tsx",
+        "src/app/enterprise/decision-workspace-client.tsx",
+        "src/app/enterprise/decision-workspace-page-client.tsx",
+        "src/app/enterprise/server/server-decision-panel.tsx",
+        "src/application/enterprise/decision-service-costs.ts",
+        "src/application/enterprise/decision-service-input-snapshot.ts",
+        "src/application/enterprise/dtos/decision-service-inputs.ts",
+        "src/application/enterprise/dtos/decision-workspace.ts",
+        "src/application/enterprise/mappers/decision-comparison-graphs.ts",
+        "src/application/enterprise/ports/decision-fact-impact-reader.ts",
+        "src/application/enterprise/ports/decision-service-input-snapshots.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+        "src/application/enterprise/use-cases/read-decision-cost-reconciliation.ts",
+        "src/application/enterprise/use-cases/read-decision-fact-impacts.ts",
+        "src/application/enterprise/use-cases/read-decision-service-input-snapshot.ts",
+        "src/application/enterprise/use-cases/read-decision-service-inputs.ts",
+        "src/application/enterprise/use-cases/read-decision-workspace.ts",
+        "src/application/tca/decision-input-access.ts",
+        "src/application/tca/evidence-access.ts",
+        "src/domain/enterprise/decision-cost-reconciliation.ts",
+        "src/domain/enterprise/decision-fact.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/api-client/decision-workspace-api-client.ts",
+        "src/infrastructure/api-client/enterprise-path.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-fact-impact-reader.ts",
+        "src/infrastructure/db/repositories/decision-service-input-snapshots.ts",
+        "src/infrastructure/db/repositories/enterprise-review-reader.ts",
+        "src/infrastructure/db/schema/enterprise-decision-input-snapshots.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/enterprise/synthetic-decision-fact-feed.ts",
+        "src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-decision-input-snapshots-api.ts",
+        "src/infrastructure/http/routes/enterprise-decision-views-api.ts",
+        "src/infrastructure/persistence/decision-fact-schema.ts",
+        "src/infrastructure/persistence/decision-service-input-snapshot-schema.ts",
+        "src/presentation/components/cost-value-cell.tsx",
+        "src/presentation/copy.ts",
+        "src/presentation/enterprise/decision-workspace-screen.tsx",
+        "src/presentation/enterprise/decision-workspace.module.css",
+        "src/presentation/enterprise/enterprise-shell.module.css",
+        "src/presentation/enterprise/enterprise-shell.tsx",
+        "test/integration/http/enterprise/decision-cost-reconciliation.test.ts",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+        "test/integration/http/enterprise/decision-snapshot-derived-access.test.ts",
+        "test/integration/http/enterprise/decision-snapshot-impacts.test.ts",
+        "test/integration/http/enterprise/decision-workspace.test.ts",
+        "test/support/decision-workspace-browser-fixture.ts",
+        "test/support/decision-workspace-screen.ts",
+        "test/unit/application/tca/decision-fact-access.test.ts",
+        "test/unit/domain/enterprise/decision-cost-reconciliation.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-coverage.test.ts",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-page.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx"
+      ],
+      "exitCode": 0,
+      "seconds": 2.112281560897827,
+      "maxObservedBytes": 7724411576,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/workspace-final-format-certified-result.json",
+      "sha256": "c35b74ef41399b643e6bf5e55626cab32d0103b3b437d8726acc6e5a66597ee7"
+    },
+    {
+      "name": "workspace-final-arch-verified",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "seconds": 12.076533794403076,
+      "maxObservedBytes": 7695646349,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/workspace-final-arch-verified-result.json",
+      "sha256": "d96b37844f20f3c44107a7ba093072b0c7ce1b86e49acf3043fd7c7f45957130"
+    },
+    {
+      "name": "workspace-final-tca-artifacts",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "tca:artifact:check"
+      ],
+      "exitCode": 0,
+      "seconds": 4.0787506103515625,
+      "maxObservedBytes": 7685851073,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/workspace-final-tca-artifacts-result.json",
+      "sha256": "21765c62d26cc46c385ad0722a3ada29fdd50abab823487614a68ce5bb2db6e3"
+    },
+    {
+      "name": "workspace-final-workflow-artifact",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "decision:artifact:check"
+      ],
+      "exitCode": 0,
+      "seconds": 1.555161714553833,
+      "maxObservedBytes": 7685851073,
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/workspace-final-workflow-artifact-result.json",
+      "sha256": "646ceffa7ec5664bb8d94edc39677ce040ec9112f9e3fc0692f5b1d12654133a"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": ".prettierignore",
+      "sha256": "db81546dbd8e9dc67ac78d8e76d2b95c075130544b98524db2ccb743fcbdd908"
+    },
+    {
+      "path": "drizzle/0063_decision_input_snapshots.sql",
+      "sha256": "3ca6732506fb23a46ed1b7a2ec78dba20e0a45a79f1e2102a8f9a7294fe6add5"
+    },
+    {
+      "path": "drizzle/meta/0063_snapshot.json",
+      "sha256": "52bbf564ae8240eba36622a03b5c96b5459d09306d18eab2eef6cfe86b5fc873"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "da6ceb4daba5ddb19be5e4bbe559c7daac61caa1cfb6abf2caee15efd1bbd025"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "a5abda8ccc46121330f6a9f55d499c2dc7726dffdf9e55cf9d4a2c58b594341b"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-input-snapshots/[ledgerRevisionId]/route.ts",
+      "sha256": "f6b784d355ff9f84afa8a963f608bd6ccf1c6c560d9504d1be7e0765d65bbdff"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/graphs/[graphId]/details/route.ts",
+      "sha256": "024984933a876c88efc042673954bee7db4489be3d3a56413fb46aeb92baeb38"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/route.ts",
+      "sha256": "f1c9f721c053e742d1853f1b15e19d262575df984b2b2440e69578687c1a7bf3"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/decision-cases/[caseId]/workspace/page.tsx",
+      "sha256": "32f037f39e27c5ed01826a8f88927ee414c645b8109384b9b51d54ef7efa976c"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-client.tsx",
+      "sha256": "6245db05cf587879a79a6ee2c5a0c6067b4398f2b7a4aa92042d86072ab80481"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-page-client.tsx",
+      "sha256": "b6c37f1427f07fc6cd989759ab19f0357e1eff91356cff69a7370d8e0e08cbb0"
+    },
+    {
+      "path": "src/app/enterprise/server/server-decision-panel.tsx",
+      "sha256": "28400a2fbd4208171ac46f17df1fac661ec38039a7839f350e6e64046cfa26a7"
+    },
+    {
+      "path": "src/application/enterprise/decision-service-costs.ts",
+      "sha256": "c462c1752476af7787fa494c24034025ac5316a1c1c9a9a4760346239d71cd32"
+    },
+    {
+      "path": "src/application/enterprise/decision-service-input-snapshot.ts",
+      "sha256": "7ab0d24c4a56ba64c62746b3844726e88eb285d259e3105b2fd9b49be487ced5"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-service-inputs.ts",
+      "sha256": "71844439a2bc71650eee9bbfab6da733e816561430cc76d911926a397fd93a77"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-workspace.ts",
+      "sha256": "90215ec50999c2dfbdc500033a188f0644e8526ab612018047eac98e752e74aa"
+    },
+    {
+      "path": "src/application/enterprise/mappers/decision-comparison-graphs.ts",
+      "sha256": "e96e47826b5b3096c21f01728b23fcf7c88ada0b4de2d53c7ce6d2597f3d1b10"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-fact-impact-reader.ts",
+      "sha256": "48ba92a5e45d146aab5541e91500ca956380bd72733675a283facd45eab6788e"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-service-input-snapshots.ts",
+      "sha256": "ee099e8a35d4b261eae2dff6cfeda311617d7af7c56aa0c6427fa2be06c8525a"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "sha256": "e60f2f7b9d5536368213e1646fd0577e68422f3803ec7cb9c81cdc690b90f929"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+      "sha256": "26d38d3c0f00da64f6fa1e7e41b7294f5de62a555ee76156e9040d203ade9b1e"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-cost-reconciliation.ts",
+      "sha256": "340dd1e58ca2d4a58cf2f68feb7aad309bb063fd67d72e36495a24697d87b48f"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-fact-impacts.ts",
+      "sha256": "ab429f7968d9a65641b1bd50122c7e83b385b0639b6e739a6b1fd596cf193a80"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-service-input-snapshot.ts",
+      "sha256": "0e8e392d1436e16ba29f9a5be57ef3a8dd9dca100a3131218c7c1d8d4e1e30b2"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-service-inputs.ts",
+      "sha256": "50c6bd93213cd1cb347ddf39a92256d817b7274823efb8f9e8eb5b3c9ef3e14c"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-workspace.ts",
+      "sha256": "835a3df827f5d0f9654e3a4e38158aeda19399a8df103d2d5d4ef80f6d033246"
+    },
+    {
+      "path": "src/application/tca/decision-input-access.ts",
+      "sha256": "7a1f321144dd17e2bb32c8e982dea51697a5cf3c196dc7ab7079235418625148"
+    },
+    {
+      "path": "src/application/tca/evidence-access.ts",
+      "sha256": "919d52bf51387baece94df29d4d5aa575035d1e5f9204b72513a4b0771c1e41a"
+    },
+    {
+      "path": "src/domain/enterprise/decision-cost-reconciliation.ts",
+      "sha256": "983bd8bffb843d6f12a0a291af36ff4537d63c91d5b9c73f604c51c5c68f1d26"
+    },
+    {
+      "path": "src/domain/enterprise/decision-fact.ts",
+      "sha256": "1eb3a459611c839f95f78c0fa2fbe94692d80af28e24e5c0eca1e4596224365f"
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "sha256": "7269b6e17fa2ecfc87e40c5de03c9ff25360068fabed2f7f4e59be6eafb8cbdd"
+    },
+    {
+      "path": "src/infrastructure/api-client/decision-workspace-api-client.ts",
+      "sha256": "1f3804e2f6b23009ac6601f878ee142f310d35ee38e36996412a0404e9044788"
+    },
+    {
+      "path": "src/infrastructure/api-client/enterprise-path.ts",
+      "sha256": "cad9766c0af7538dc04dc5d264b888cab4aa49c0fe6595030f761f306f168ffd"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "sha256": "25c015eefd3e4c757600254210c85d96d1d64866e0d4b4c7bfdce9a87e124573"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-fact-impact-reader.ts",
+      "sha256": "8c2e6e1623b3c80231a5bddb55bfa77240dceb053cd9f96e80c933036882087c"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-service-input-snapshots.ts",
+      "sha256": "6076d29e80ea0f75b5cab20f85d71d1943b6a423f0b7878ef494fd31c2c2c1a4"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-review-reader.ts",
+      "sha256": "77001aca7861cc126452c1bb173c2887fbf8cd18eb20ef0f310dc332ab75d287"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-decision-input-snapshots.ts",
+      "sha256": "0005e57c59e64227baac3378b5bd29b99db28863d3a92341164aae71878a0889"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "sha256": "d59469188e73238f1a72739fce99dfeb861c4cf13d59c949e47590306b0aaf18"
+    },
+    {
+      "path": "src/infrastructure/enterprise/synthetic-decision-fact-feed.ts",
+      "sha256": "2e2e775deb622976ee9bf04506efc7b3291de8fa366de1d9458f50a2ec8f822f"
+    },
+    {
+      "path": "src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts",
+      "sha256": "a6cf657ada5cbd4e5cd7f24212cc78942c1c32ae8563e52e597c71ed2d8fffd7"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "sha256": "39070e1191aa6b1bae01d50a4490060b44b5a2cf8429b795c6e48de693d3f3ee"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-input-snapshots-api.ts",
+      "sha256": "b27c7a1196cd53e8b99e39249389ffc14bce12e9d357027e1c7204a08757fbbb"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-views-api.ts",
+      "sha256": "933448941e799c02140ff5eb7839e9b99b003f07310a2ac9f9881d5c343ef64a"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-fact-schema.ts",
+      "sha256": "616721de90d277011b1b6e24ddf2f1232d0af828d2d867ad7c6863fc845caaf3"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-service-input-snapshot-schema.ts",
+      "sha256": "570c3816277f9831f31ce64dcd1a495a87748d1d7b25a77eb9197adf20418b34"
+    },
+    {
+      "path": "src/presentation/components/cost-value-cell.tsx",
+      "sha256": "bb274a128add736d461233742f70f9d703a7a71e8e7b934ce97f9bf2e8619496"
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "sha256": "8af5341ea70b9e681b0d2deef7c81642e5a3b18456a695af8cfc00c4a455a2ba"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-workspace-screen.tsx",
+      "sha256": "6f54e243644c9ffff50d66244e56b683412378b8d49fbc68b782a93a3e1e5270"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-workspace.module.css",
+      "sha256": "6713673f937a6bcef09ed1f3ddd1655b9c90449d5f920962c58a8e9b15c05b73"
+    },
+    {
+      "path": "src/presentation/enterprise/enterprise-shell.module.css",
+      "sha256": "259abb627df3b24205e08dc5f0382e7f602680fad1157615f47995ed18c627b6"
+    },
+    {
+      "path": "src/presentation/enterprise/enterprise-shell.tsx",
+      "sha256": "e2d86a1827722cbe08fc5a9bbadf2d58d81813c02fb0a7ddf84d82b7ba91de6d"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-cost-reconciliation.test.ts",
+      "sha256": "f813d1a776349a8f55f2c332a4b30314b2c325fcce94276b3c191446a7a50fb8"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+      "sha256": "f5e4dcbc3371bd1193cb53f3502d8f286fac0837bd5dc8139830b70eab3e473c"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-snapshot-derived-access.test.ts",
+      "sha256": "79b673c58eb7ebc0a956d6b3acb6b4aca0049535217ad373f1d9c24349e4068e"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-snapshot-impacts.test.ts",
+      "sha256": "7f902ff3694bb87c4c4881dd0be76749e296b750aca466b15a74e40efc2be6a6"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-workspace.test.ts",
+      "sha256": "86225361881f1d81bc9f6554bb250ad014b4e4ac2b306848d2338eef2592af27"
+    },
+    {
+      "path": "test/support/decision-workspace-browser-fixture.ts",
+      "sha256": "5924dbb9b357f43b1ac6ebb19b406ea86be4811fa6f453d4017635595470c799"
+    },
+    {
+      "path": "test/support/decision-workspace-screen.ts",
+      "sha256": "f8dd11f5fe0e776e9b74b6e5dd6ee656793e3e7f9ecb2b0896573a1844c500f8"
+    },
+    {
+      "path": "test/unit/application/tca/decision-fact-access.test.ts",
+      "sha256": "c6ba584c3384751119b6197e7f36ff6b58a45c7313727ff2c64c859eab1fe56f"
+    },
+    {
+      "path": "test/unit/domain/enterprise/decision-cost-reconciliation.test.ts",
+      "sha256": "9954839fbe5e28f5c4a359d1c00bc1da91c2558dc8ec11b707516d5ddeb58562"
+    },
+    {
+      "path": "test/unit/infrastructure/persistence/decision-fact-coverage.test.ts",
+      "sha256": "77349941d618ac16500939d3160b7c201bc657d877b1bbcb9410d0efe49fdfd8"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+      "sha256": "6e5882fef63ff39cab239f0ea23c98855937913ff5af0d210b68e115c9f59bce"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-workspace-page.test.tsx",
+      "sha256": "c115f77db958781a9a653a322b1ec8f69048fb75aff58d78bbd5e44c425fda2f"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx",
+      "sha256": "07d74f997113e1d7da94bb106171083450505a4346ff2678ad3c4b32174e066a"
+    }
+  ],
+  "preservedFiles": {
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/existing-task-map.csv": "70a5d7252605236019218142f1b962e3554fd9fa1cea2a041864ed47ee7be72f",
+    "docs/plans/enterprise-decision-workflow/existing-acceptance-map.csv": "6b39397fb539b710fe5f7cfd8c082184d7983962085de25fb5c87d2fe86039c1",
+    "src/application/tca/engine-artifact.json": "9899f331bf94bc017945618404fcaf023144846e7fa4ed3387aa166d6cbf2b96",
+    "src/application/tca/legacy-plan-projection-artifact.json": "9e92f432ab499ce902785481203b915fc172fe658b48ebd269433b3bec0a985c",
+    "src/application/enterprise/decision-workflow-engine-artifact.json": "5e181747333c7bcaa54dfffffa39e4a4ba42d313e11ea56a247a7da19deb2e0b"
+  },
+  "taskEvidence": {
+    "DWI-08": [
+      [
+        "DWI-08-snapshot-impacts.md",
+        "DWI-08-snapshot-impacts/result.json"
+      ]
+    ],
+    "DWI-16": [
+      [
+        "DWI-16-input-snapshots.md",
+        "DWI-16-input-snapshots/result.json"
+      ],
+      [
+        "DWI-16-derived-access.md",
+        "derived-access/result.json"
+      ]
+    ],
+    "DWI-17": [
+      [
+        "DWI-17-coverage.md",
+        "DWI-17-coverage/result.json"
+      ]
+    ],
+    "DWI-22": [
+      [
+        "DWI-22-workspace.md",
+        "DWI-22-workspace/result.json"
+      ]
+    ],
+    "DWI-23": [
+      [
+        "DWI-23-screen.md",
+        "workspace-20261011/result.json"
+      ]
+    ]
+  },
+  "remainingByTask": {
+    "DWI-08": "전체 고정 입력과 당시 미도착 근거에서도 영향 원장·TCA·안건을 조회합니다. 사용한 입력과 도착을 기다리던 참조를 구분하고 과거 원장·평가를 유지합니다. 공개 자료 변화·신호·선택/승인 후속 연결은 남았습니다.",
+    "DWI-16": "비용 원장과 같은 transaction에 전체 원천 입력 snapshot을 저장합니다. 비용에서 제외된 자료의 현재 권한도 파생 TCA·검토 조회에서 확인합니다. 공개 추정·다른 대안 자동 계산·나머지 비용 기준·36개월 설계 oracle은 남았습니다.",
+    "DWI-17": "합성 feed의 명시적 청구 수량 범위를 SQL로 저장하고 실제 대사 HTTP에 연결했습니다. 원천100 중 청구60·잔여40과 서비스 배부를 구분합니다. 이 대사 결과의 native 원장·TCA·안건 비용 연결은 남았습니다.",
+    "DWI-22": "고정 평가의 workspace·G03/G04·표·근거 상세와 현재 행동 권한을 실제 읽기 전용 HTTP에 연결했습니다. G01·G02·G05, 분석 job·원천 최신성과 정량 품질은 남았습니다.",
+    "DWI-23": "Main 공통 UI로 G03 비용·G04 확인 범위·표·drawer와 새 기준안 평가를 연결했습니다. 합성 실제 HTTP/PGlite 브라우저에서 같은 금액·저장·재조회·모바일·초점을 확인했습니다. 실제 Next 로그인 환경과 전체 G01~G05 여정은 남았습니다."
+  },
+  "browser": {
+    "scope": "React production components + actual HTTP factories + isolated PGlite",
+    "proof": "native/dwi23-browser/browser-proof.json",
+    "followup": "native/dwi23-browser-theme/browser-proof.json",
+    "actualNextClerkVerified": false,
+    "allTemporaryServersStopped": true
+  },
+  "database": {
+    "migration": "0063_decision_input_snapshots.sql",
+    "dbCheck": "native/dwi16-snapshots-db-01-result.json",
+    "productionApplied": false
+  },
+  "storage": {
+    "capBytes": 8589934592,
+    "minFreeBytes": 17179869184,
+    "deletedExistingEvidence": false,
+    "maxObservedBytes": 7724411576
+  },
+  "fullBuildVerified": false,
+  "realPostgresVerified": false,
+  "customerConnection": "held",
+  "productionRelease": "not_requested",
+  "additionalChecks": [
+    {
+      "name": "workspace-final-config-lint",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/workspace-final-config-lint-result.json",
+      "sha256": "d0a76ca351db80b2c8b864562642afa8d15a0c35dd4f158e4af5a810eacbc4cc",
+      "exitCode": 0
+    },
+    {
+      "name": "dwi23-browser-theme-build",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-theme-build-result.json",
+      "sha256": "f4fa032e31f614c30c7c2d16ed1cd6f46cd5eb36935d3dd6b967fec4da53499c",
+      "exitCode": 0
+    },
+    {
+      "name": "dwi23-browser-theme-live",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-theme-live-result.json",
+      "sha256": "4b355c3a64d0c2fe4bb9a9b4278fddb539d17bea8eee927f20a8f64dfda3feaf",
+      "exitCode": 0
+    }
+  ],
+  "repairHistory": [
+    "snapshot port/type cycle removed by extracting shared input DTO",
+    "graph coordinate Decimal calculation moved out of presentation into application mapper",
+    "native access test optional refs and real PlatformError fixture corrected",
+    "comparison restriction and G04 fixed constraint detail added",
+    "dark shell header and rail now use Main theme tokens"
+  ],
+  "verificationLimits": [
+    "255 tests are affected regressions, not complete coverage or all 11 Quality Gate commands",
+    "db:check 178 tables verified after migration0063, before application-only followups",
+    "numeric/nonempty G04 constraints tested in unit fixtures; browser fixture has no fixed constraints",
+    "source hashes are final worktree bytes; worker manifests describe their earlier owned checkpoint"
+  ]
+}

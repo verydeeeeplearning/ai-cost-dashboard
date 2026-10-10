@@ -1,0 +1,41 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/infrastructure/persistence/decision-fact-coverage.test.ts" "test/integration/http/enterprise/decision-cost-reconciliation.test.ts" "test/integration/http/enterprise/decision-feed-sync-api.test.ts" "test/integration/http/enterprise/decision-feed-tick-api.test.ts" "test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts" "test/unit/infrastructure/persistence/decision-fact-schema.test.ts" "test/unit/domain/enterprise/decision-cost-reconciliation.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-cost-reconciliation.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-cost-reconciliation.test.ts [ test/integration/http/enterprise/decision-cost-reconciliation.test.ts ]
+Error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] [0mExpected `,` or `)` but found `const`
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/application/enterprise/decision-service-input-snapshot.ts:19:3 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m18 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mm[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249mn[0m[38;5;249me[0m[38;5;249mw[0m[38;5;249m [0m[38;5;249mM[0m[38;5;249ma[0m[38;5;249mp[0m([38;5;249ms[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249mM[0m[38;5;249ma[0m[38;5;249mp[0m[38;5;249m([0m[38;5;249mv[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mv[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249m?[0m[38;5;249m.[0m[38;5;249mp[0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mR[0m[38;5;249me[0m[38;5;249mf[0m[38;5;249ms[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m[[0m[38;5;249m][0m[38;5;249m)[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249mi[0m[38;5;249ml[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m([0m[38;5;249mp[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m![0m[38;5;249md[0m[38;5;249me[0m[38;5;249mp[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mc[0m[38;5;249mi[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mh[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249m([0m[38;5;249mk[0m[38;5;249me[0m[38;5;249my[0m[38;5;249m([0m[38;5;249mp[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m)[0m[38;5;249m)[0m[38;5;249m.[0m[38;5;249mm[0m[38;5;249ma[0m[38;5;249mp[0m[38;5;249m([0m[38;5;249mp[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m[[0m[38;5;249mk[0m[38;5;249me[0m[38;5;249my[0m[38;5;249m([0m[38;5;249mp[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249mp[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249m][0m[38;5;249m)[0m[38;5;249m)[0m
+ [38;5;240m   │[0m                          ┬  
+ [38;5;240m   │[0m                          ╰── Opened here
+ [38;5;246m19 │[0m [38;5;249m [0m[38;5;249m [0mconst[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m{[0m
+ [38;5;240m   │[0m   ──┬──  
+ [38;5;240m   │[0m     ╰──── `,` or `)` expected
+[38;5;246m────╯[0m
+
+  Plugin: vite:oxc
+  File: C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/application/enterprise/decision-service-input-snapshot.ts
+ ❯ transformWithOxc node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:7551:19
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:7623:26
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8515:51
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:19998:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  46 passed (46)
+   Start at  01:59:33
+   Duration  19.40s (tests 58%, transform 30%, import 12%)
+
+ ELIFECYCLE  Test failed. See above for more details.

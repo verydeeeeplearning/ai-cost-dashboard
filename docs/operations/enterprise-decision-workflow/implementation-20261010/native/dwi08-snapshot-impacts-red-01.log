@@ -1,0 +1,152 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-snapshot-impacts.test.ts (4 tests | 4 failed) 11274ms
+   ❯ 전체 고정 입력과 도착 대기 참조의 영향 조회 (4)
+     × 비용 행에서 제외한 고정 계약 원천도 원장·TCA·현재 안건을 찾고 snapshot 전체 권한을 검사한다 6528ms
+     × 명시적으로 기다린 부모가 도착하면 고정 입력 관계와 도착 대기 관계를 구분하며 과거 평가를 유지한다 1948ms
+     × 명시적으로 기다린 직접 근거만 연결하고 유사한 이름·서비스의 다른 자료는 추측하지 않는다 1829ms
+     × 미저장 과거 원장은 비용 행 참조만 조회하고 미사용 자료까지 완전 영향으로 표시하지 않는다 966ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-snapshot-impacts.test.ts > 전체 고정 입력과 도착 대기 참조의 영향 조회 > 비용 행에서 제외한 고정 계약 원천도 원장·TCA·현재 안건을 찾고 snapshot 전체 권한을 검사한다
+AssertionError: expected [] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   ObjectContaining {
+-     "id": "805291cd-c7fd-51b4-a9e6-69f8d8866545",
+-     "kind": "ledger",
+-     "relation": "pinned_input",
+-   },
+-   ObjectContaining {
+-     "id": "a395b5ed-d5c7-4811-9604-37a66a61994a",
+-     "kind": "tca",
+-     "relation": "pinned_input",
+-   },
+-   ObjectContaining {
+-     "caseId": "674aefbb-7478-8f63-8881-bbcfdfc6b56f",
+-     "currentCaseRevision": true,
+-     "id": "a04f613f-ec09-88c1-8bbd-4e30c5eb383b",
+-     "kind": "evaluation",
+-     "relation": "pinned_input",
+-   },
+- ]
++ []
+
+ ❯ test/integration/http/enterprise/decision-snapshot-impacts.test.ts:343:27
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-snapshot-impacts.test.ts > 전체 고정 입력과 도착 대기 참조의 영향 조회 > 명시적으로 기다린 부모가 도착하면 고정 입력 관계와 도착 대기 관계를 구분하며 과거 평가를 유지한다
+AssertionError: expected [] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   ObjectContaining {
+-     "id": "937dd5be-f4ff-58f4-aa7b-3684340ea7e7",
+-     "kind": "ledger",
+-     "relation": "awaited_input",
+-   },
+-   ObjectContaining {
+-     "id": "937dd5be-f4ff-58f4-aa7b-3684340ea7e7",
+-     "kind": "ledger",
+-     "relation": "pinned_input",
+-   },
+-   ObjectContaining {
+-     "id": "331ce9aa-310f-8869-876a-144e41659343",
+-     "kind": "evaluation",
+-     "relation": "awaited_input",
+-   },
+- ]
++ []
+
+ ❯ test/integration/http/enterprise/decision-snapshot-impacts.test.ts:366:18
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-snapshot-impacts.test.ts > 전체 고정 입력과 도착 대기 참조의 영향 조회 > 명시적으로 기다린 직접 근거만 연결하고 유사한 이름·서비스의 다른 자료는 추측하지 않는다
+AssertionError: expected [] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   ObjectContaining {
+-     "id": "6ecf7bdc-bdb2-58f1-a73b-29931c24dce7",
+-     "kind": "ledger",
+-     "relation": "awaited_input",
+-   },
+-   ObjectContaining {
+-     "id": "71bd06f1-b1fd-4366-a750-e125b692ec78",
+-     "kind": "tca",
+-     "relation": "awaited_input",
+-   },
+-   ObjectContaining {
+-     "id": "912fd2b2-161a-87ea-85f8-31d6c4aeafe9",
+-     "kind": "evaluation",
+-     "relation": "awaited_input",
+-   },
+- ]
++ []
+
+ ❯ test/integration/http/enterprise/decision-snapshot-impacts.test.ts:384:18
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-snapshot-impacts.test.ts > 전체 고정 입력과 도착 대기 참조의 영향 조회 > 미저장 과거 원장은 비용 행 참조만 조회하고 미사용 자료까지 완전 영향으로 표시하지 않는다
+AssertionError: expected [ { kind: 'ledger', …(7) }, …(1) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   ObjectContaining {
++ [
++   {
++     "archived": null,
++     "boundaryRevisionId": "cbbb3890-b693-5cb6-a0f2-2bdca18d9d61",
++     "caseId": null,
++     "caseRevisionId": null,
++     "currentCaseRevision": null,
+      "id": "f644d329-9132-56b0-a00d-0ea8e588f899",
+      "kind": "ledger",
+-     "relation": "pinned_input",
++     "ledgerRevisionId": "f644d329-9132-56b0-a00d-0ea8e588f899",
++   },
++   {
++     "archived": null,
++     "boundaryRevisionId": "cbbb3890-b693-5cb6-a0f2-2bdca18d9d61",
++     "caseId": null,
++     "caseRevisionId": null,
++     "currentCaseRevision": null,
++     "id": "c7246570-8a85-585a-acdc-ad14ad1635cf",
++     "kind": "line",
++     "ledgerRevisionId": null,
+    },
+  ]
+
+ ❯ test/integration/http/enterprise/decision-snapshot-impacts.test.ts:397:27
+    395|     expect(response.status,JSON.stringify(response.body)).toBe(200)
+    396|     const value=response.body as Awaited<ReturnType<ReadDecisionFactIm…
+    397|     expect(value.impacts).toEqual(expect.arrayContaining([expect.objec…
+       |                           ^
+    398|     expect(value.coverage.complete).toBe(false)
+    399|     expect(value.coverage.excludes).toContain('legacy_ledgers_without_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  02:24:15
+   Duration  17.79s (tests 64%, transform 27%, import 9%)
+

@@ -189,3 +189,4 @@ export * from './enterprise-feed-mappings'
 export * from './enterprise-feed-sync-runs'
 
 export * from './enterprise-decision-evaluation-inputs'
+export * from './enterprise-decision-input-snapshots'

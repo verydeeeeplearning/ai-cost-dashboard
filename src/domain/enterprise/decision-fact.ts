@@ -4,6 +4,7 @@ import type {
   EnterpriseScope,
   EnterpriseSourceKind,
 } from './context'
+import type { DecisionCostCoverage } from './decision-cost-reconciliation'
 
 export const DECISION_FACT_KINDS = [
   'usage',
@@ -37,6 +38,14 @@ export interface DecisionFactPayloads {
     readonly chargeType: 'usage' | 'fixed' | 'credit' | 'refund'
     readonly estimated: boolean
     readonly paidAt: string | null
+    readonly coverage?: DecisionCostCoverage & {
+      readonly usage: {
+        readonly sourceId: string
+        readonly sourceRecordKey: string
+        readonly sourceRevision: string
+        readonly payloadHash: string
+      }
+    }
   }
   readonly outcome: {
     readonly definitionKey: string

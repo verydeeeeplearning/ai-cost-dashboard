@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-snapshot-derived-access.test.ts (2 tests | 2 failed) 6511ms
+   ❯ 전체 입력 snapshot의 파생 TCA 현재 권한 (2)
+     × 경계 lookup은 조직·모드를 격리하고 원장과 같은 검증 snapshot을 반환한다 5381ms
+     × 비용에서 제외된 계약의 현재 권한 철회는 TCA 조회와 새 처리도 차단한다 1128ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-snapshot-derived-access.test.ts > 전체 입력 snapshot의 파생 TCA 현재 권한 > 경계 lookup은 조직·모드를 격리하고 원장과 같은 검증 snapshot을 반환한다
+ FAIL  |db| test/integration/http/enterprise/decision-snapshot-derived-access.test.ts > 전체 입력 snapshot의 파생 TCA 현재 권한 > 비용에서 제외된 계약의 현재 권한 철회는 TCA 조회와 새 처리도 차단한다
+PlatformError: VALIDATION_REQUIRED
+ ❯ MaterializeDecisionServiceCosts.execute src/application/enterprise/use-cases/materialize-decision-service-costs.ts:128:42
+    126|     }
+    127|     if (view.inputHash !== input.expectedInputHash) throw new Platform…
+    128|     if (ledger.lines.length === 0) throw new PlatformError('VALIDATION…
+       |                                          ^
+    129|     const response = (
+    130|       b: typeof boundary,
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 11 passed (13)
+   Start at  02:42:11
+   Duration  25.11s (tests 66%, transform 24%, import 10%)
+

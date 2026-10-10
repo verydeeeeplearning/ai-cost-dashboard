@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stdout | test/integration/http/enterprise/decision-input-snapshots.test.ts > 전체 원천 입력의 불변 고정 snapshot > 원장과 전체 입력 manifest를 같은 명령에 고정한다
+snapshot diagnostic Failed query: insert into enterprise_decision_input_snapshots(ledger_revision_id,organization_id,data_mode,boundary_revision_id,input_hash,source_manifest_hash,source_fingerprint,payload_hash,document,captured_at,created_by) values($1::uuid,$2::uuid,$3,$4::uuid,$5,$6,$7,$8,$9::jsonb,$10,$11::uuid)
+params: d11ab720-dc4d-5793-ac74-0a5a8892d241,00000000-0000-4000-8000-000000000201,demo,2f7e3e6f-3d32-593d-aa78-9c1ca5dc7593,21bf1f221d119b80488933d73c5ec01c001c51779e9f20256528127c82e3d258,d3e253894bf94fe864c84407646c1fd3730b690b8bb7f908674a1b79c4ef0c92,cd1a4625747ddcaba3bf601e6fb13e5ac3d7f5eeed5676621ba5b84f5255ad3a,f1bbd1bb3f0fa4026b3b75a8614eae7580be2c96faed8ec5cea2fee35ee353a3,{"format":"ai-cost-dashboard/decision-service-input-snapshot","version":1,"organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","ledgerRevisionId":"d11ab720-dc4d-5793-ac74-0a5a8892d241","boundaryRevisionId":"2f7e3e6f-3d32-593d-aa78-9c1ca5dc7593","inputManifest":{"periodBasis":"service","policyVersion":"decision-service-inputs/2","organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","service":{"id":"d02dd378-32f0-4f12-a71d-05adf42a121e","revisionId":"63e2a95f-a71e-4b86-bbfc-0943e7bcd288","payloadHash":"4232105d15e0df03049fb1a4420847283d3329da62787ed31113b64abba3046c"},"period":{"start":"2026-09-01T00:00:00.000Z","end":"2026-10-01T00:00:00.000Z","timeZone":"Asia/Seoul"},"mappings":[{"id":"186416a3-2630-497e-b742-3812eae3ea04","payloadHash":"e76694eb5331dd129df5209c6a22e3f83f693ac12f69a9abf338f718a8734119"}],"lineages":[{"state":"current","kinds":["usage"],"syntheticDependency":true,"revisions":[{"sourceRecordKey":"usage-1","sourceRevision":"1","sourceId":"synthetic-697c9e45-46d5-4a79-86f5-b3d50e6af53c","payloadHash":"92712aa565d043d81186afa1810b6ae30ecaea11e0e023617901731b13c61040"}],"missingParents":[],"capturedId":"bb0e6983-543b-47f0-b2e6-85a18b7604f5","mapping":{"id":"186416a3-2630-497e-b742-3812eae3ea04","payloadHash":"e76694eb5331dd129df5209c6a22e3f83f693ac12f69a9abf338f718a8734119"},"issues":[]},{"state":"current","kinds":["billing"],"syntheticDependency":true,"revisions":[{"sourceRecordKey":"bill-1","sourceRevision":"1","sourceId":"synthetic-697c9e45-46d5-4a79-86f5-b3d50e6af53c","payloadHash":"ca34cd7ed0639d43dde78303fa91af9aca96bb8371374877081b1bda28aa7cad"},{"sourceRecordKey":"bill-1","sourceRevision":"2","sourceId":"synthetic-697c9e45-46d5-4a79-86f5-b3d50e6af53c","payloadHash":"a052eaf6b3cf3bad702a6873f0635b4f1f7ed6a396aad705f869375ba3ce6705"}],"missingParents":[],"capturedId":"ae311399-e4ff-41b0-8a43-5123f50c7508","mapping":{"id":"186416a3-2630-497e-b742-3812eae3ea04","payloadHash":"e76694eb5331dd129df5209c6a22e3f83f693ac12f69a9abf338f718a8734119"},"issues":[]}],"dependencies":[{"sourceRecordKey":"usage-1","sourceRevision":"1","sourceId":"synthetic-697c9e45-46d5-4a79-86f5-b3d50e6af53c","payloadHash":"92712aa565d043d81186afa1810b6ae30ecaea11e0e023617901731b13c61040","id":"bb0e6983-543b-47f0-b2e6-85a18b7604f5"}],"backlog":[{"sourceId":"synthetic-697c9e45-46d5-4a79-86f5-b3d50e6af53c","hasMore":false}]},"sourceManifestHash":"d3e253894bf94fe864c84407646c1fd3730b690b8bb7f908674a1b79c4ef0c92","sourceResultHash":"54d919ac00b79d90348e8174891ba83224201d48afb6790827817453c9917b49","sourceFingerprint":"cd1a4625747ddcaba3bf601e6fb13e5ac3d7f5eeed5676621ba5b84f5255ad3a","costSelection":{"currency":"KRW","recognitionBasis":"period_cost"},"costPolicyVersion":"decision-fact-costs/1","costEngineArtifactHash":"e2b887b09c54fe6b3ace2cfcc1fbff32588d161740f7054df4046612ff924ff5","inputHash":"21bf1f221d119b80488933d73c5ec01c001c51779e9f20256528127c82e3d258","lineageIssues":[[],[]],"missingDependencies":[],"costExclusions":[],"syntheticDependency":true,"capturedAt":"2026-10-10T00:00:00.000Z","createdBy":"00000000-0000-4000-8000-000000000101","payloadHash":"f1bbd1bb3f0fa4026b3b75a8614eae7580be2c96faed8ec5cea2fee35ee353a3"},Sat Oct 10 2026 09:00:00 GMT+0900 (대한민국 표준시),00000000-0000-4000-8000-000000000101
+
+ ❯ |db| test/integration/http/enterprise/decision-input-snapshots.test.ts (1 test | 1 failed) 6534ms
+   ❯ 전체 원천 입력의 불변 고정 snapshot (1)
+     × 원장과 전체 입력 manifest를 같은 명령에 고정한다 6532ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-input-snapshots.test.ts > 전체 원천 입력의 불변 고정 snapshot > 원장과 전체 입력 manifest를 같은 명령에 고정한다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/decision-input-snapshots.test.ts:245:26
+    243|     })
+    244|     const saved = await saveCosts(input.inputHash)
+    245|     expect(saved.status).toBe(201)
+       |                          ^
+    246|     expect(saved.body).toMatchObject({ inputSnapshot: { status: 'store…
+    247|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:02:29
+   Duration  15.81s (transform 44%, tests 42%, import 15%)
+

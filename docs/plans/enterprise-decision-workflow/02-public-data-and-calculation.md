@@ -250,6 +250,8 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 
 - 2026-10-11 진행: 현재 서비스 비용을 status quo 기준안의 고정 TCA와 안건 평가에 자동 연결합니다. 다른 대안의 비용은 동일 기준안 수치로 채우지 않습니다. 전체 manifest·공개 추정·나머지 비용 기준·설계 oracle·화면 연결은 남았습니다. [현재 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-auto-baseline.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-auto/result.json)를 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 후속: 비용 원장과 같은 transaction에 전체 원천 입력 snapshot을 저장합니다. 비용에서 제외된 자료의 현재 권한도 파생 TCA·검토 조회에서 확인합니다. 공개 추정·다른 대안 자동 계산·나머지 비용 기준·36개월 설계 oracle은 남았습니다. [통합 증거](../../operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json)를 따르며 상태는 in_progress입니다.
+
 ## DWI-17 계획 비용과 확정 청구의 대사
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 원가·백엔드 담당.
@@ -287,6 +289,8 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
 
 - 2026-10-11 진행: 명시된 균등 수량 범위의 100→60→40과 금액 보존을 검증했습니다. 현재 저장 fact에는 청구 수량 범위가 없어 실제 HTTP의 대사 금액은 null입니다. 서비스 배부와 원천 총액을 구분하며 coverage 저장·평가·그래프 소비는 남았습니다. [현재 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-17-reconciliation.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-17/result.json)를 따르며 상태는 in_progress입니다.
+
+- 2026-10-11 후속: 합성 feed의 명시적 청구 수량 범위를 SQL로 저장하고 실제 대사 HTTP에 연결했습니다. 원천100 중 청구60·잔여40과 서비스 배부를 구분합니다. 이 대사 결과의 native 원장·TCA·안건 비용 연결은 남았습니다. [통합 증거](../../operations/enterprise-decision-workflow/implementation-20261010/workspace-20261011/result.json)를 따르며 상태는 in_progress입니다.
 
 ## DWI-18 비용 추이와 변화 워터폴
 

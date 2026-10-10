@@ -12,11 +12,12 @@ import { parseDecisionFact } from '@/infrastructure/persistence/decision-fact-sc
 import {
   createSyntheticDecisionFeeds,
   SYNTHETIC_DECISION_GENERATOR_VERSION,
+  SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION,
 } from './synthetic-decision-fact-feed'
 
 export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
   readonly configuration = Object.freeze({
-    generatorVersion: SYNTHETIC_DECISION_GENERATOR_VERSION,
+    generatorVersion: SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION,
     policyVersion: 'synthetic-monthly-feed/1',
     minimumThrough: '2026-04-01T00:00:00.000Z',
     maximumThrough: '2027-04-30T00:00:00.000Z',
@@ -29,7 +30,13 @@ export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
       readonly hasher: Hasher
     },
   ) {}
-  private async scheduler(scope: EnterpriseScope, through: string) {
+  private async scheduler(
+    scope: EnterpriseScope,
+    through: string,
+    generatorVersion:
+      | typeof SYNTHETIC_DECISION_GENERATOR_VERSION
+      | typeof SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION = this.configuration.generatorVersion,
+  ) {
     if (scope.dataMode !== 'demo') throw new PlatformError('VALIDATION_BLOCKED')
     const clock = { now: () => through }
     const company = await createSyntheticDecisionFeeds({
@@ -39,6 +46,7 @@ export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
       clock,
       publicReader: { readFixed: async () => null },
       publicRequests: [],
+      generatorVersion,
     })
     const registrations = await Promise.all(
       company.feeds.map(async (feed) => ({
@@ -68,12 +76,21 @@ export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
   }
   async run(context: RequestContext, run: DecisionFeedSyncRun) {
     if (
-      run.generatorVersion !== this.configuration.generatorVersion ||
+      ![
+        SYNTHETIC_DECISION_GENERATOR_VERSION,
+        SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION,
+      ].includes(run.generatorVersion) ||
       run.policyVersion !== this.configuration.policyVersion
     )
       throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
     const scope = { organizationId: run.organizationId, dataMode: run.dataMode }
-    const { scheduler, registrations } = await this.scheduler(scope, run.through)
+    const { scheduler, registrations } = await this.scheduler(
+      scope,
+      run.through,
+      run.generatorVersion as
+        | typeof SYNTHETIC_DECISION_GENERATOR_VERSION
+        | typeof SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION,
+    )
     return scheduler.sync(context, {
       scope,
       maxBatches: 8,

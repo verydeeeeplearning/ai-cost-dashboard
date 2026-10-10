@@ -1,0 +1,51 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "--run" "test/integration/http/enterprise/decision-workspace.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workspace.test.ts (7 tests | 7 failed) 18577ms
+   ❯ D02 고정 workspace·graph 상세 실제 SQL·HTTP (7)
+     × 공통 응답은 고정 기준안·그래프·표·상세 값과 근거를 공유하고 GET은 업무 행을 쓰지 않는다 7945ms
+     × 다른 평가 point·graph·조직·mode와 중복 query를 고정 문맥 밖으로 조회할 수 없다 1706ms
+     × 안건 개정·원천 정정 뒤에도 과거 이름과 금액은 고정되고 다른 평가 point는 거부한다 1864ms
+     × 현재 회원 권한 철회는 workspace와 point 상세 모두 금액을 차단한다 2002ms
+     × 응답 준비 중 회원 권한이 철회되어도 이전 고정 값을 반환하지 않는다 1744ms
+     × 현재 DB의 읽기 전용 역할은 고정 값은 읽되 자동 평가 action을 허용하지 않는다 1750ms
+     × action 조회 뒤 청구 읽기 권한이 회수되면 workspace·상세의 파생 금액도 반환하지 않는다 1562ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts > D02 고정 workspace·graph 상세 실제 SQL·HTTP > 공통 응답은 고정 기준안·그래프·표·상세 값과 근거를 공유하고 GET은 업무 행을 쓰지 않는다
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts > D02 고정 workspace·graph 상세 실제 SQL·HTTP > 다른 평가 point·graph·조직·mode와 중복 query를 고정 문맥 밖으로 조회할 수 없다
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts > D02 고정 workspace·graph 상세 실제 SQL·HTTP > 안건 개정·원천 정정 뒤에도 과거 이름과 금액은 고정되고 다른 평가 point는 거부한다
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts > D02 고정 workspace·graph 상세 실제 SQL·HTTP > 현재 회원 권한 철회는 workspace와 point 상세 모두 금액을 차단한다
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts > D02 고정 workspace·graph 상세 실제 SQL·HTTP > 응답 준비 중 회원 권한이 철회되어도 이전 고정 값을 반환하지 않는다
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts > D02 고정 workspace·graph 상세 실제 SQL·HTTP > 현재 DB의 읽기 전용 역할은 고정 값은 읽되 자동 평가 action을 허용하지 않는다
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts > D02 고정 workspace·graph 상세 실제 SQL·HTTP > action 조회 뒤 청구 읽기 권한이 회수되면 workspace·상세의 파생 금액도 반환하지 않는다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/decision-workspace.test.ts:293:29
+    291|       { organizationId: ORG_ID, caseId: view.decisionCase.id },
+    292|     )
+    293|     expect(response.status).toBe(201)
+       |                             ^
+    294|     fixed = response.body as StoredDecisionWorkflowEvaluation
+    295|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  02:00:54
+   Duration  28.22s (tests 66%, transform 26%, import 8%)
+
+ ELIFECYCLE  Test failed. See above for more details.

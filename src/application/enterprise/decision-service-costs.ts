@@ -18,10 +18,8 @@ import { enterpriseRevisionHash } from './revision-hash'
 import type { ReadDecisionServiceInputs } from './use-cases/read-decision-service-inputs'
 
 type Inputs = Awaited<ReturnType<ReadDecisionServiceInputs['execute']>>
-export interface DecisionServiceCostSelection {
-  readonly currency: string
-  readonly recognitionBasis: 'nominal_cash' | 'period_cost'
-}
+import type { DecisionServiceCostSelection } from './dtos/decision-service-inputs'
+export type { DecisionServiceCostSelection } from './dtos/decision-service-inputs'
 export async function decisionCostDraftId(inputHash: string, key: string, hasher: Hasher) {
   const h = await hasher.sha256Hex(`${inputHash}:${key}`)
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`

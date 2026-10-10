@@ -33,6 +33,7 @@ import { classifyDatabaseError } from './errors'
 import { DrizzleDecisionWorkflowRepository } from './repositories/decision-workflow-repository'
 import { DrizzleDecisionFactRepository } from './repositories/decision-fact-repository'
 import { DrizzleDecisionFactImpactReader } from './repositories/decision-fact-impact-reader'
+import { DrizzleDecisionServiceInputSnapshotRepository } from './repositories/decision-service-input-snapshots'
 import { DrizzleDecisionFeedMappingRepository } from './repositories/decision-feed-mapping-repository'
 import { DrizzleDecisionFeedSyncRunRepository } from './repositories/decision-feed-sync-run-repository'
 
@@ -61,6 +62,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const providers = new DrizzleProviderOfferingRepository(db)
   return {
     factImpacts: new DrizzleDecisionFactImpactReader(db),
+    inputSnapshots: new DrizzleDecisionServiceInputSnapshotRepository(db),
     feedSyncRuns: {
       get: feedSyncRuns.get.bind(feedSyncRuns),
       findCommand: feedSyncRuns.findCommand.bind(feedSyncRuns),
@@ -221,6 +223,7 @@ export function createEnterpriseTransactionalPorts(
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
   const supportCharges = new DrizzleSupportChargeRepository(db, true)
   return {
+    inputSnapshots: new DrizzleDecisionServiceInputSnapshotRepository(db, true),
     feedMappings: new DrizzleDecisionFeedMappingRepository(db, true),
     feedSyncRuns: new DrizzleDecisionFeedSyncRunRepository(db, true),
     facts: new DrizzleDecisionFactRepository(db, true),

@@ -32,6 +32,10 @@ import type {
 import type { DecisionFactReader, DecisionFactRepository } from './decision-fact-repository'
 import type { DecisionFactImpactReader } from './decision-fact-impact-reader'
 import type {
+  DecisionServiceInputSnapshotReader,
+  DecisionServiceInputSnapshotRepository,
+} from './decision-service-input-snapshots'
+import type {
   DecisionFeedMappingReader,
   DecisionFeedMappingRepository,
 } from './decision-feed-mapping-repository'
@@ -42,6 +46,7 @@ import type {
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly inputSnapshots?: DecisionServiceInputSnapshotReader
   readonly factImpacts?: DecisionFactImpactReader
   readonly feedSyncRuns?: DecisionFeedSyncRunReader
   readonly feedMappings?: DecisionFeedMappingReader
@@ -129,6 +134,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly inputSnapshots?: DecisionServiceInputSnapshotRepository
   readonly feedSyncRuns?: DecisionFeedSyncRunRepository
   readonly feedMappings?: DecisionFeedMappingRepository
   readonly facts?: DecisionFactRepository

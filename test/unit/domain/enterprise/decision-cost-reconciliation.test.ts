@@ -39,6 +39,56 @@ const row = (
     moneyMinorUnit: '1',
   },
 })
+
+describe('고정 usage 모집단의 동일성', () => {
+  it('usage 필드 순서와 같은 최소 단위의 표기 차이는 의미를 바꾸지 않는다', () => {
+    const plan = row('plan', true, '0', '100', '100'),
+      actual = row('actual', false, '0', '60', '60')
+    const usage = {
+      sourceId: 'usage',
+      sourceRecordKey: 'requests',
+      sourceRevision: '1',
+      payloadHash: 'a'.repeat(64),
+    }
+    const reversed = {
+      payloadHash: usage.payloadHash,
+      sourceRevision: usage.sourceRevision,
+      sourceRecordKey: usage.sourceRecordKey,
+      sourceId: usage.sourceId,
+    }
+    expect(
+      reconcileDecisionCosts([
+        { ...plan, coverage: { ...plan.coverage!, usage } },
+        { ...actual, coverage: { ...actual.coverage!, moneyMinorUnit: '1.0', usage: reversed } },
+      ]).groups[0],
+    ).toMatchObject({ ambiguous: false, knownAmount: '100' })
+  })
+  it('같은 좌표라도 서로 다른 고정 usage 개정은 대사하지 않는다', () => {
+    const plan = row('plan', true, '0', '100', '100'),
+      actual = row('actual', false, '0', '60', '60')
+    const usage = {
+      sourceId: 'usage',
+      sourceRecordKey: 'requests',
+      sourceRevision: '1',
+      payloadHash: 'a'.repeat(64),
+    }
+    const result = reconcileDecisionCosts([
+      { ...plan, coverage: { ...plan.coverage!, usage } },
+      {
+        ...actual,
+        coverage: {
+          ...actual.coverage!,
+          usage: { ...usage, sourceRevision: '2', payloadHash: 'b'.repeat(64) },
+        },
+      },
+    ])
+    expect(result.groups[0]).toMatchObject({
+      ambiguous: true,
+      knownAmount: null,
+      reasons: ['COVERAGE_BASIS_MISMATCH'],
+    })
+  })
+})
 describe('계획 비용과 확정 청구의 명시적 수량 대사', () => {
   it('100건 추정 중60건만 확정으로 대체하고40건을 유지한다', () => {
     const result = reconcileDecisionCosts([

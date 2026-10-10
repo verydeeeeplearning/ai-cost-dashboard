@@ -11,14 +11,16 @@ import {
   type EnterpriseScope,
 } from '@/domain/enterprise/context'
 import type { DecisionFact, DecisionFactKind } from '@/domain/enterprise/decision-fact'
-import type { DecisionFactLineage } from '@/domain/enterprise/decision-fact-lineage'
 import {
   evaluateDecisionFeedMapping,
   sumDecisionFeedCosts,
-  type DecisionFeedAllocation,
   type DecisionFeedMappingRevision,
 } from '@/domain/enterprise/decision-feed-mapping'
 import type { EnterpriseReadPorts, EnterpriseUnitOfWork } from '../ports/enterprise-unit-of-work'
+import type {
+  DecisionServiceInputEntry,
+  DecisionServiceInputManifest,
+} from '../dtos/decision-service-inputs'
 import { decisionFactDataReferences } from '../decision-fact-access'
 
 const kinds: readonly DecisionFactKind[] = [
@@ -37,23 +39,6 @@ const ref = (fact: DecisionFact) => ({
   sourceRevision: fact.sourceRevision,
   payloadHash: fact.payloadHash,
 })
-interface Entry {
-  readonly sourceId: string
-  readonly kinds: readonly DecisionFactKind[]
-  readonly syntheticDependency: boolean
-  readonly state: DecisionFactLineage['state']
-  readonly lineage: {
-    readonly revisions: readonly ReturnType<typeof ref>[]
-    readonly issues: DecisionFactLineage['issues']
-    readonly missingParents: DecisionFactLineage['missingParents']
-  }
-  readonly capturedId: string | null
-  readonly fact: DecisionFact | null
-  readonly mapping: { readonly id: string; readonly payloadHash: string } | null
-  readonly allocation: DecisionFeedAllocation | null
-  readonly issues: readonly string[]
-}
-
 /** 연결한 원천의 고정 입력입니다. 전체 비용·자료 완결성이나 새 원장 저장을 뜻하지 않습니다. */
 export class ReadDecisionServiceInputs {
   constructor(
@@ -109,7 +94,7 @@ export class ReadDecisionServiceInputs {
       const validatedMappings = new Set(mappings.map((mapping) => mapping.id))
       const seen = new Set<string>(),
         usedKinds = new Set<DecisionFactKind>(),
-        entries: Entry[] = []
+        entries: DecisionServiceInputEntry[] = []
       const dependencies = new Map<string, { readonly id: string; readonly fact: DecisionFact }>()
       const sources = new Map<
         string,
@@ -311,7 +296,7 @@ export class ReadDecisionServiceInputs {
         revisionId: revision.id,
         payloadHash: revision.payloadHash,
       }
-      const inputManifest = {
+      const inputManifest: DecisionServiceInputManifest = {
         periodBasis: selected.periodBasis ?? 'service',
         policyVersion: 'decision-service-inputs/2',
         ...selected.scope,

@@ -1,0 +1,90 @@
+import 'server-only'
+import { z } from 'zod'
+import { ReadDecisionWorkspace } from '@/application/enterprise/use-cases/read-decision-workspace'
+import { PlatformError } from '@/application/platform/platform-errors'
+import {
+  enterpriseDataModeSchema,
+  enterpriseUuidSchema,
+} from '@/infrastructure/persistence/enterprise-context-schema'
+import type { EnterpriseDecisionApiDependencies } from './enterprise-decisions-api'
+import { defineRoute, type RouteParams } from '../route'
+
+const uuid = enterpriseUuidSchema.transform((value) => value.toLowerCase())
+const querySchema = z.strictObject({ dataMode: enterpriseDataModeSchema, evaluationRunId: uuid })
+const detailSchema = querySchema.extend({ pointId: uuid })
+function id(params: RouteParams, key: string) {
+  const parsed = uuid.safeParse(params[key])
+  if (!parsed.success) throw new PlatformError('MALFORMED_REQUEST')
+  return parsed.data
+}
+function query<T>(request: Request, schema: z.ZodType<T>): T {
+  const params = new URL(request.url).searchParams
+  if (new Set(params.keys()).size !== [...params.keys()].length)
+    throw new PlatformError('MALFORMED_REQUEST')
+  const parsed = schema.safeParse(Object.fromEntries(params))
+  if (!parsed.success) throw new PlatformError('MALFORMED_REQUEST')
+  return parsed.data
+}
+
+export function createEnterpriseDecisionViewRoutes(
+  dependencies: EnterpriseDecisionApiDependencies,
+) {
+  const useCase = new ReadDecisionWorkspace(dependencies)
+  const base = '/api/organizations/:organizationId/enterprise/views/decision-cases/:caseId'
+  const clock = { now: () => (dependencies.requestNow?.() ?? new Date()).toISOString() }
+  const requestContext = async (requestId: string) => ({
+    actor: await dependencies.currentActor.current(),
+    requestId,
+    now: dependencies.requestNow?.() ?? new Date(),
+  })
+  const input = (params: RouteParams, parsed: z.infer<typeof querySchema>) => ({
+    scope: { organizationId: id(params, 'organizationId'), dataMode: parsed.dataMode },
+    caseId: id(params, 'caseId'),
+    evaluationRunId: parsed.evaluationRunId,
+  })
+  return {
+    decisionWorkspaceRead: defineRoute(
+      {
+        method: 'GET',
+        route: base,
+        requires: ['database', 'auth'],
+        handle: async (context) => ({
+          status: 200,
+          body: await useCase.execute(
+            await requestContext(context.requestId),
+            input(context.params, query(context.request, querySchema)),
+            clock,
+          ),
+          headers: { 'Cache-Control': 'private, no-store' },
+        }),
+      },
+      dependencies,
+    ),
+    decisionGraphDetailRead: defineRoute(
+      {
+        method: 'GET',
+        route: `${base}/graphs/:graphId/details`,
+        requires: ['database', 'auth'],
+        handle: async (context) => {
+          const parsed = query(context.request, detailSchema)
+          if (typeof context.params.graphId !== 'string')
+            throw new PlatformError('MALFORMED_REQUEST')
+          return {
+            status: 200,
+            body: await useCase.detail(
+              await requestContext(context.requestId),
+              {
+                ...input(context.params, parsed),
+                graphId: context.params.graphId,
+                pointId: parsed.pointId,
+              },
+              clock,
+            ),
+            headers: { 'Cache-Control': 'private, no-store' },
+          }
+        },
+      },
+      dependencies,
+    ),
+  }
+}

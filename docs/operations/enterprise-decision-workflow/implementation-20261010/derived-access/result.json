@@ -1,0 +1,41 @@
+{
+  "task": "DWI-16-derived-access",
+  "status": "verified_local",
+  "files": [
+    "src/application/enterprise/ports/decision-service-input-snapshots.ts",
+    "src/infrastructure/db/repositories/decision-service-input-snapshots.ts",
+    "src/application/tca/decision-input-access.ts",
+    "src/application/tca/evidence-access.ts",
+    "src/infrastructure/db/repositories/enterprise-review-reader.ts",
+    "test/unit/application/tca/decision-fact-access.test.ts",
+    "test/integration/http/enterprise/decision-snapshot-derived-access.test.ts",
+    "src/application/enterprise/dtos/decision-service-inputs.ts",
+    "src/application/enterprise/use-cases/read-decision-service-inputs.ts",
+    "src/application/enterprise/decision-service-costs.ts"
+  ],
+  "securityRed": {
+    "name": "snapshot-rights-unit-red",
+    "failed": 9,
+    "passed": 8
+  },
+  "green": {
+    "name": "snapshot-rights-review-contract-green",
+    "passed": 19,
+    "failed": 0
+  },
+  "unchangedRegression": {
+    "name": "snapshot-rights-integration-green",
+    "file": "test/integration/http/enterprise/decision-input-snapshots.test.ts",
+    "passed": 11
+  },
+  "fullQuality": "root integration pending",
+  "production": "not changed",
+  "enginePins": "no modified source file listed in current/archive manifests",
+  "reviewProjection": "direct and recursive support, read/report false after excluded contract permission denial",
+  "architectureRepair": {
+    "initialEvidence": "native/workspace-final-arch.log",
+    "cycles": 2,
+    "change": "snapshot port depends only on common DTO, preserving cost selection re-export",
+    "recheck": "root integration pending"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "task": "DWI-08",
+  "scope": "저장된 전체 입력과 명시적 미도착 참조의 읽기 전용 영향 조회",
+  "status": "in_progress",
+  "date": "2026-10-11",
+  "baselineHead": "912a6870a0a040a4aa74a2fc5ff65f443ce53c1b",
+  "sourceHashes": {
+    "src/application/enterprise/ports/decision-fact-impact-reader.ts": "48ba92a5e45d146aab5541e91500ca956380bd72733675a283facd45eab6788e",
+    "src/application/enterprise/use-cases/read-decision-fact-impacts.ts": "ab429f7968d9a65641b1bd50122c7e83b385b0639b6e739a6b1fd596cf193a80",
+    "src/infrastructure/db/repositories/decision-fact-impact-reader.ts": "8c2e6e1623b3c80231a5bddb55bfa77240dceb053cd9f96e80c933036882087c",
+    "test/integration/http/enterprise/decision-snapshot-impacts.test.ts": "a65dcd73745bb140ab6bce6ad997e0d1780ab69b52f6f84be63e72e5ce58297a",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-08-snapshot-impacts.md": "1a0e4ba261602557d346a6d51657d3599d1b992d89a3e3e14db07b78d1a8baa7"
+  },
+  "dependencySourceHashes": {
+    "src/application/tca/ledger-read-access.ts": "19a93dbd955583c7601f99609063d3ae5069a5c08317b42901207648919690d2",
+    "test/unit/application/enterprise/read-decision-fact-impacts.test.ts": "4262d1ad662f37f24c06ab85fc01c51b1d8bb666ee60e19cee3d005db751f85e",
+    "test/integration/http/enterprise/decision-fact-impacts.test.ts": "fe0d2a722cff2126af6c1cd50d78e224b0af9197228d332882e9f2df82a4727a",
+    "test/integration/http/enterprise/decision-input-snapshots.test.ts": "f5e4dcbc3371bd1193cb53f3502d8f286fac0837bd5dc8139830b70eab3e473c",
+    "src/application/enterprise/ports/decision-service-input-snapshots.ts": "78e78dd130d7856af9bbd99d8f4da26c876ea056570a8464926f76968fddb66d",
+    "src/infrastructure/db/repositories/decision-service-input-snapshots.ts": "7744e2b0b90b55494d0416f14ddab189fde1eaf8d72dd2662b3be88610aa0f6c"
+  },
+  "runs": [
+    {
+      "name": "dwi08-snapshot-impacts-red-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-snapshot-impacts-red-01-result.json",
+      "sha256": "cbbc8d36b8195854113b1a13dcce7844eac1f1fe8c7f5226fac2e7fc9aa69e06",
+      "logSha256": "e6c1e7d07458106cb20c1a8fa05598d1e0e476a781f280e74ff3d50e92fd7557",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-snapshot-impacts.test.ts"
+      ],
+      "exitCode": 1,
+      "tests": 4
+    },
+    {
+      "name": "dwi08-finish-snapshot-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-finish-snapshot-01-result.json",
+      "sha256": "481f74b2d94d422667234fc457809dd725fe53e1af37bfca85d06a942b48a6af",
+      "logSha256": "6896b0e71d1901bada048831c005da47b816867217ebb3523596cf0a79c568dc",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-snapshot-impacts.test.ts"
+      ],
+      "exitCode": 0,
+      "tests": 4
+    },
+    {
+      "name": "dwi08-finish-regression-01",
+      "record": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-finish-regression-01-result.json",
+      "sha256": "9f03432c0d8374c24550435d6319ae03aa67f9d2486cb98b5089adff72dbc5b2",
+      "logSha256": "18cfcb131c3e8b3d202ea98713c674fade699308acdd289d17db6a7a95cf8834",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-snapshot-impacts.test.ts",
+        "test/unit/application/enterprise/read-decision-fact-impacts.test.ts",
+        "test/integration/http/enterprise/decision-fact-impacts.test.ts",
+        "test/integration/http/enterprise/decision-input-snapshots.test.ts"
+      ],
+      "exitCode": 0,
+      "tests": 22
+    }
+  ],
+  "verified": {
+    "files": 4,
+    "tests": 22,
+    "failed": 0,
+    "syntheticOnly": true,
+    "storedInputs": "pinned_input",
+    "awaitedReferences": "awaited_input",
+    "oldSnapshotsLedgerTcaWorkflowUnchanged": true,
+    "readOnlyAuditUnchanged": true,
+    "currentRightsIncludeSnapshotReferences": true,
+    "noGuessedLinks": true
+  },
+  "interruptedRun": {
+    "name": "dwi08-snapshot-impacts-green-02",
+    "resultMissing": true,
+    "liveProcessAbsentBeforeNewRun": true,
+    "preserved": true
+  },
+  "storagePolicy": "기존 8GiB 상한 wrapper를 사용하며 기존 증거를 보존했습니다.",
+  "remaining": [
+    "DWI-08 전체 완료 판정",
+    "공통 TCA·Review 권한의 부모 에이전트 통합 검증",
+    "전체 type/lint/format과 Quality Gate",
+    "브라우저·실제 PostgreSQL 경합·대규모 성능",
+    "운영 반영"
+  ],
+  "writesOutsideOwnedFiles": false,
+  "commitStagePush": false
+}

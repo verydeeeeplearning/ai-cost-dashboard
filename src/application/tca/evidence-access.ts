@@ -6,6 +6,7 @@ import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
 import type { CostLineRevision } from '@/domain/tca/cost-line'
 import type { EnterpriseSourceKind } from '@/domain/enterprise/context'
 import { decideEnterpriseSourceUse } from '@/domain/enterprise/source-rights'
+import { tcaDecisionInputReferences } from './decision-input-access'
 import { readTcaEvidenceBindings, type TcaFixedEvidence } from './fixed-evidence'
 
 export const enterpriseDataKindForSource = (source: EnterpriseSourceKind): EnterpriseDataKind =>
@@ -25,13 +26,11 @@ export async function requireTcaEvidenceAccess(
   purpose: 'read' | 'process',
 ): Promise<readonly TcaFixedEvidence[]> {
   if (lines.some((line) => line.sourceDecisionFact !== undefined)) {
-    if (!tx.costLedgers.validateDecisionFactInputs)
-      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
     await tx.currentAccess.requireReadAccess({
       actor: context.actor,
       organizationId: boundary.organizationId,
       action: 'enterprise.read',
-      references: await tx.costLedgers.validateDecisionFactInputs(boundary, lines),
+      references: await tcaDecisionInputReferences(tx, boundary, lines),
     })
   }
   if (boundary.fxPolicyRevisionId !== null) {

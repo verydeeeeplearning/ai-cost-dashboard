@@ -32,6 +32,7 @@ import {
 } from '@/infrastructure/persistence/decision-fact-schema'
 
 export const SYNTHETIC_DECISION_GENERATOR_VERSION = 'commerce-decision-facts/1'
+export const SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION = 'commerce-decision-facts/2'
 const services = ['customer-support', 'policy-search', 'product-content'] as const
 const hash = (value: string) => createHash('sha256').update(value).digest('hex')
 const iso = (ms: number) => new Date(ms).toISOString()
@@ -108,6 +109,9 @@ export async function createSyntheticDecisionFeeds(input: {
   readonly clock: Clock
   readonly publicReader: EnterprisePublicEvidenceReader
   readonly publicRequests: readonly EnterprisePublicReferenceRequest[]
+  readonly generatorVersion?:
+    | typeof SYNTHETIC_DECISION_GENERATOR_VERSION
+    | typeof SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION
 }) {
   assertEnterpriseScope(input.scope)
   if (
@@ -117,7 +121,15 @@ export async function createSyntheticDecisionFeeds(input: {
     input.publicRequests.length > 32
   )
     throw new InvalidInputError('seed', '지원하는 seed와 원천 프로필이 필요합니다.')
-  const namespace = `synthetic-commerce-${hash(`${SYNTHETIC_DECISION_GENERATOR_VERSION}:${input.seed}`).slice(0, 16)}`
+  const generatorVersion = input.generatorVersion ?? SYNTHETIC_DECISION_GENERATOR_VERSION
+  if (
+    ![SYNTHETIC_DECISION_GENERATOR_VERSION, SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION].includes(
+      generatorVersion,
+    )
+  )
+    throw new InvalidInputError('generatorVersion', '등록한 합성 생성기 버전이 필요합니다.')
+  const withCoverage = generatorVersion === SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION
+  const namespace = `synthetic-commerce-${hash(`${generatorVersion}:${input.seed}`).slice(0, 16)}`
   const coreSource = `${namespace}:${input.profile === 'integrated' ? 'integrated' : 'finops'}`
   const outcomeSource = input.profile === 'integrated' ? coreSource : `${namespace}:outcomes`
   const sourceFor = (kind: DecisionFactKind) => (kind === 'outcome' ? outcomeSource : coreSource)
@@ -167,7 +179,7 @@ export async function createSyntheticDecisionFeeds(input: {
         records.push(record)
         return record
       }
-      add('usage', {
+      const usage = add('usage', {
         providerKey: 'synthetic-api-provider',
         modelKey: 'synthetic-api-small',
         quantity: String(quantity),
@@ -185,26 +197,64 @@ export async function createSyntheticDecisionFeeds(input: {
         chargeType: 'usage',
         estimated: month === 5,
         paidAt: null,
+        ...(withCoverage
+          ? {
+              coverage: {
+                policy: 'uniform_quantity/1' as const,
+                populationKey: keyFor('usage'),
+                unit: 'request' as const,
+                start: '0',
+                end: String(quantity),
+                moneyMinorUnit: '1',
+                usage: {
+                  sourceId: usage.sourceId,
+                  sourceRecordKey: usage.sourceRecordKey,
+                  sourceRevision: usage.sourceRevision,
+                  payloadHash: usage.payloadHash,
+                },
+              },
+            }
+          : {}),
       })
       if (month === 5) {
+        let correctionBase = bill
+        if (withCoverage) {
+          if (bill.kind !== 'billing') throw new Error('합성 청구 자료가 필요합니다.')
+          const covered = Decimal.fromInteger(quantity).times(Decimal.parse('0.6')).floor()
+          const partial: DecisionFact = {
+            ...bill,
+            sourceRecordKey: `${bill.sourceRecordKey}:confirmed`,
+            observedAt: iso(end + 7 * day),
+            data: {
+              ...bill.data,
+              estimated: false,
+              amount: covered.times(Decimal.parse('70')).toString(),
+              coverage: { ...bill.data.coverage!, end: covered.toString() },
+            },
+          }
+          correctionBase = { ...partial, payloadHash: decisionFactHash(partial) }
+          records.push(correctionBase)
+        }
         for (const [revision, days, delta] of [
           ['2', 14, '15000'],
           ['3', 20, '-3000'],
         ] as const) {
-          if (bill.kind !== 'billing') throw new Error('합성 청구 자료가 필요합니다.')
+          if (correctionBase.kind !== 'billing') throw new Error('합성 청구 자료가 필요합니다.')
           const correction: DecisionFact = {
-            ...bill,
+            ...correctionBase,
             sourceRevision: revision,
             operation: 'correct',
             supersedes: {
-              sourceRecordKey: bill.sourceRecordKey,
+              sourceRecordKey: correctionBase.sourceRecordKey,
               sourceRevision: revision === '2' ? '1' : '2',
             },
             observedAt: iso(end + Number(days) * day),
             data: {
-              ...bill.data,
+              ...correctionBase.data,
               estimated: false,
-              amount: Decimal.parse(bill.data.amount).plus(Decimal.parse(delta)).toString(),
+              amount: Decimal.parse(correctionBase.data.amount)
+                .plus(Decimal.parse(delta))
+                .toString(),
             },
           }
           records.push({ ...correction, payloadHash: decisionFactHash(correction) })
@@ -377,7 +427,7 @@ export async function createSyntheticDecisionFeeds(input: {
       { key: 'policy-search', name: '사내 정책 검색', ownerRole: '업무 플랫폼 책임자' },
       { key: 'product-content', name: '상품 콘텐츠 작성', ownerRole: '상품 운영 책임자' },
     ],
-    generatorVersion: SYNTHETIC_DECISION_GENERATOR_VERSION,
+    generatorVersion,
     seed: input.seed,
     syntheticDependency: true as const,
     forecastHorizonMonths: [12, 36] as const,

@@ -1,0 +1,39 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "--run" "test/integration/http/enterprise/decision-workspace.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workspace.test.ts (1 test | 1 failed) 5482ms
+   ❯ D02 고정 workspace·graph 상세 실제 SQL·HTTP (1)
+     × 공통 응답은 고정 기준안·그래프·표·상세 값과 근거를 공유하고 GET은 업무 행을 쓰지 않는다 5480ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workspace.test.ts > D02 고정 workspace·graph 상세 실제 SQL·HTTP > 공통 응답은 고정 기준안·그래프·표·상세 값과 근거를 공유하고 GET은 업무 행을 쓰지 않는다
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ test/integration/http/enterprise/decision-workspace.test.ts:287:29
+    285|     const before = await counts()
+    286|     const response = await read()
+    287|     expect(response.status).toBe(200)
+       |                             ^
+    288|     expect(response.headers.get('Cache-Control')).toBe('private, no-st…
+    289|     const payload = response.body as DecisionWorkspaceDto
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:52:44
+   Duration  11.99s (tests 46%, transform 41%, import 13%)
+
+ ELIFECYCLE  Test failed. See above for more details.

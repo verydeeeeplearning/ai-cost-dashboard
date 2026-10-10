@@ -1,0 +1,51 @@
+{
+  "scope": "React production components + actual HTTP factories + isolated PGlite; not Next runtime",
+  "fixture": "synthetic 100000 requests / 11000000 KRW / share 1",
+  "desktop": {
+    "width": 1280,
+    "documentWidth": 1265
+  },
+  "mobile": {
+    "width": 390,
+    "documentWidth": 375,
+    "drawerWidth": 375
+  },
+  "verified": {
+    "graphTableDetailAmount": "11000000",
+    "currency": "KRW",
+    "partialNotFull": true,
+    "unknownAlternative": "비용 미확인",
+    "unknownQuality": true,
+    "manualDataInputs": 0,
+    "escapeRestoresGraphFocus": true,
+    "getDomainWrites": 0,
+    "newEvaluationId": "3e8388d3-a869-8fe9-8134-2f918053ac98",
+    "reloadKeepsEvaluation": true,
+    "consoleErrors": 0
+  },
+  "before": {
+    "enterprise_decision_evaluations": 1,
+    "tca_evaluations": 1,
+    "audit_events": 7
+  },
+  "afterNewEvaluationAndReload": {
+    "enterprise_decision_evaluations": 2,
+    "tca_evaluations": 1,
+    "audit_events": 8
+  },
+  "screenshots": "Viewed with cua_repl in this conversation; no on-disk screenshot copy",
+  "bundles": {
+    "entry.js": "eaa822760b30293eeaaec5ce0c2dc34ffdf29c1f5e60f36d5ad152fca35dcdf6",
+    "entry.css": "0aab8596c0fdfd83f208ba43b540dd577bbce694c2c842dd0ebef6aeed65e511",
+    "server.mjs": "ac19fa6eeddfaf0e3da3470882b605a2a4661189fa019e65e2d2f12f14b0aaee"
+  },
+  "notVerified": [
+    "actual Next/Clerk runtime",
+    "G01/G02/G05",
+    "numeric G04",
+    "complete source freshness",
+    "customer systems",
+    "real PostgreSQL concurrency",
+    "production deployment"
+  ]
+}

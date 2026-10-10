@@ -1,0 +1,35 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-snapshot-derived-access.test.ts (2 tests | 1 failed) 8891ms
+   ❯ 전체 입력 snapshot의 파생 TCA 현재 권한 (2)
+     × 경계 lookup은 조직·모드를 격리하고 원장과 같은 검증 snapshot을 반환한다 7580ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-snapshot-derived-access.test.ts > 전체 입력 snapshot의 파생 TCA 현재 권한 > 경계 lookup은 조직·모드를 격리하고 원장과 같은 검증 snapshot을 반환한다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/integration/http/enterprise/decision-snapshot-derived-access.test.ts:188:95
+    186|       const snapshot = await tx.inputSnapshots!.getByBoundary(scope, b…
+    187|       expect(snapshot).toEqual(await tx.inputSnapshots!.getByLedger(sc…
+    188|       expect(snapshot!.costExclusions.some((v) => v.sourceRecordKey ==…
+       |                                                                                               ^
+    189|       expect(await tx.inputSnapshots!.requiredReferences(snapshot!)).t…
+    190|       expect(await tx.inputSnapshots!.getByBoundary({ ...scope, organi…
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 18 passed (19)
+   Start at  02:43:08
+   Duration  15.74s (tests 58%, transform 30%, import 12%)
+

@@ -92,6 +92,11 @@ export function ServerDecisionPanel({
             안건 {view.revision.name} · 고정 개정 {view.revision.id}
           </p>
           <DecisionBaselineNotice revision={view.revision} />
+          <ScreenLink
+            href={`/enterprise/${scope.organizationId}/decision-cases/${view.decisionCase.id}/workspace?dataMode=demo`}
+          >
+            의사결정 그래프 열기
+          </ScreenLink>
           <ScreenTable label="고정 서버 후보" headings={['후보', '비용 범위', '품질', '금액 근거']}>
             {view.alternatives.map((a) => (
               <tr key={a.id}>

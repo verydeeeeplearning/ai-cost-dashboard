@@ -9,8 +9,10 @@ import {
 import type { EnterpriseUnitOfWork } from '../ports/enterprise-unit-of-work'
 import { ReadDecisionServiceInputs } from './read-decision-service-inputs'
 import { decisionFactDataReferences } from '../decision-fact-access'
+import { sameEnterprisePeriod } from '@/domain/enterprise/alternative'
+import { Decimal } from '@/domain/value-objects/decimal'
 
-/** 현재 fact v1에는 수량 범위가 없습니다. 원천 reader가 확인하지 않은 범위는 만들지 않습니다. */
+/** 고정 usage와 배부를 확인합니다. 수량 좌표는 원천 모집단을 그대로 유지합니다. */
 export class ReadDecisionCostReconciliation {
   constructor(
     private readonly deps: { readonly unitOfWork: EnterpriseUnitOfWork; readonly hasher: Hasher },
@@ -25,6 +27,7 @@ export class ReadDecisionCostReconciliation {
       serviceId: input.serviceId.toLowerCase(),
     }
     const inputs = await new ReadDecisionServiceInputs(this.deps).execute(context, selected)
+    const unverifiedCoverage = new Set<string>()
     const rows: DecisionCostReconciliationRow[] = inputs.entries.flatMap((entry) => {
       const fact = entry.fact
       if (
@@ -42,6 +45,30 @@ export class ReadDecisionCostReconciliation {
           a.serviceId === inputs.service.id && a.serviceRevisionId === inputs.service.revisionId,
       )
       if (!target || target.value === null) return []
+      const explicit = fact.data.coverage
+      let coverage = explicit ?? null
+      if (explicit) {
+        const ref = explicit.usage
+        const usage = inputs.dependencies.find(
+          ({ fact: dependency }) =>
+            dependency.sourceId === ref.sourceId &&
+            dependency.sourceRecordKey === ref.sourceRecordKey &&
+            dependency.sourceRevision === ref.sourceRevision,
+        )?.fact
+        if (
+          !usage ||
+          usage.kind !== 'usage' ||
+          usage.operation === 'cancel' ||
+          usage.payloadHash !== ref.payloadHash ||
+          usage.serviceKey !== fact.serviceKey ||
+          !sameEnterprisePeriod(usage.effectivePeriod, fact.effectivePeriod) ||
+          usage.data.unit !== explicit.unit ||
+          Decimal.parse(explicit.end).compare(Decimal.parse(usage.data.quantity)) > 0
+        ) {
+          coverage = null
+          unverifiedCoverage.add(entry.capturedId)
+        }
+      }
       return [
         {
           id: entry.capturedId,
@@ -58,22 +85,33 @@ export class ReadDecisionCostReconciliation {
           recognitionBasis: fact.data.recognitionBasis,
           chargeType: fact.data.chargeType,
           estimated: fact.data.estimated,
-          coverage: null,
+          coverage,
         },
       ]
     })
     const reconciled = reconcileDecisionCosts(rows)
     const result = {
       ...reconciled,
-      groups: reconciled.groups.map((group) => ({
-        ...group,
-        knownAmount: null,
-        remainingEstimateAmount: null,
-        replacedEstimateAmount: null,
-        confirmedAmount: null,
-        ambiguous: true,
-        reasons: [...new Set([...group.reasons, 'EXPLICIT_QUANTITY_COVERAGE_NOT_STORED'])],
-      })),
+      groups: reconciled.groups.map((group) => {
+        const costs = group.rows.filter((row) => !['credit', 'refund'].includes(row.chargeType))
+        if (costs.length && costs.every((row) => row.coverage)) return group
+        return {
+          ...group,
+          knownAmount: null,
+          remainingEstimateAmount: null,
+          replacedEstimateAmount: null,
+          confirmedAmount: null,
+          ambiguous: true,
+          reasons: [
+            ...new Set([
+              ...group.reasons,
+              group.rows.some((row) => unverifiedCoverage.has(row.id))
+                ? 'COVERAGE_USAGE_UNVERIFIED'
+                : 'EXPLICIT_QUANTITY_COVERAGE_NOT_STORED',
+            ]),
+          ],
+        }
+      }),
     }
     const inputHash = await this.deps.hasher.sha256Hex(
       canonicalJson({
@@ -105,6 +143,7 @@ export class ReadDecisionCostReconciliation {
       syntheticDependency: inputs.syntheticDependency,
       persisted: false as const,
       amountScope: 'selected_service_allocation' as const,
+      quantityScope: 'source_usage_population' as const,
       inputHash,
       inputManifestHash: inputs.inputManifestHash,
       ...result,
@@ -119,7 +158,13 @@ export class ReadDecisionCostReconciliation {
       unresolvedInputs: inputs.entries
         .filter((e) => e.state !== 'current' || e.issues.length > 0)
         .map((e) => ({ capturedId: e.capturedId, state: e.state, issues: e.issues })),
-      warnings: [...inputs.warnings, 'EXPLICIT_QUANTITY_COVERAGE_NOT_STORED'],
+      warnings: [
+        ...inputs.warnings,
+        ...(result.groups.some((g) => g.reasons.includes('EXPLICIT_QUANTITY_COVERAGE_NOT_STORED'))
+          ? ['EXPLICIT_QUANTITY_COVERAGE_NOT_STORED']
+          : []),
+        ...(unverifiedCoverage.size ? ['COVERAGE_USAGE_UNVERIFIED'] : []),
+      ],
     }
   }
 }

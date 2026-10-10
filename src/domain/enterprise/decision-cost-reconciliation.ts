@@ -22,6 +22,12 @@ export interface DecisionCostCoverage {
   readonly start: string
   readonly end: string
   readonly moneyMinorUnit: string
+  readonly usage?: {
+    readonly sourceId: string
+    readonly sourceRecordKey: string
+    readonly sourceRevision: string
+    readonly payloadHash: string
+  }
 }
 export interface DecisionCostReconciliationRow extends EnterpriseScope {
   readonly id: string
@@ -75,6 +81,12 @@ function validate(row: DecisionCostReconciliationRow) {
   if (row.coverage) {
     const c = row.coverage
     assertEnterpriseText(c.populationKey, 'populationKey', 512)
+    if (c.usage) {
+      for (const field of ['sourceId', 'sourceRecordKey', 'sourceRevision'] as const)
+        assertEnterpriseText(c.usage[field], field, 512)
+      if (!/^[a-f0-9]{64}$/.test(c.usage.payloadHash))
+        throw new InvalidInputError('usage', '고정 사용량 hash가 필요합니다.')
+    }
     if (
       c.policy !== 'uniform_quantity/1' ||
       !['request', 'token', 'gpu_hour'].includes(c.unit) ||
@@ -128,7 +140,15 @@ export function reconcileDecisionCosts(rows: readonly DecisionCostReconciliation
               r.coverage.populationKey,
               r.coverage.unit,
               r.coverage.policy,
-              r.coverage.moneyMinorUnit,
+              Decimal.parse(r.coverage.moneyMinorUnit).toString(),
+              r.coverage.usage
+                ? [
+                    r.coverage.usage.sourceId,
+                    r.coverage.usage.sourceRecordKey,
+                    r.coverage.usage.sourceRevision,
+                    r.coverage.usage.payloadHash,
+                  ]
+                : null,
             ]),
         ),
       )

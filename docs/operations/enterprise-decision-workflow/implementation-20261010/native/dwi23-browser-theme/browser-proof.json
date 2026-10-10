@@ -1,0 +1,59 @@
+{
+  "scope": "React production components + actual HTTP factories + isolated PGlite; not Next/Clerk runtime",
+  "fixture": "synthetic 100000 requests / 11000000 KRW / share 1",
+  "desktop": {
+    "width": 1280,
+    "documentWidth": 1265
+  },
+  "mobile": {
+    "width": 390,
+    "documentWidth": 375,
+    "drawerWidth": 375
+  },
+  "themeRepair": {
+    "observedTheme": "dark",
+    "titleForeground": "rgb(238,241,245)",
+    "headerBackground": "rgb(26,33,42)",
+    "railForeground": "rgb(255,255,255)",
+    "change": "reuse Main surface/ink/accent/on-rail tokens instead of fixed light header background",
+    "lightThemeAfterRepair": "not separately forced; earlier light harness predates repair"
+  },
+  "verified": {
+    "partialAmount": "11000000",
+    "currency": "KRW",
+    "comparisonRestrictionGraphTableDetail": true,
+    "G04EmptyConstraintNotice": true,
+    "G04NonemptyConstraints": "unit assertions, not browser fixture",
+    "manualInputs": 0,
+    "getDomainWrites": 0,
+    "escapeRestoresQualityFocus": true,
+    "newEvaluationId": "31f76e77-a5c4-8058-8ff7-b64aa4e2963d",
+    "reloadKeepsEvaluation": true,
+    "consoleWarningsErrors": 0
+  },
+  "before": {
+    "enterprise_decision_evaluations": 1,
+    "tca_evaluations": 1,
+    "audit_events": 7
+  },
+  "afterEvaluationAndReload": {
+    "enterprise_decision_evaluations": 2,
+    "tca_evaluations": 1,
+    "audit_events": 8
+  },
+  "bundles": {
+    "entry.js": "b23ecd78279b44c95b6f8286fa58c32362f760ae16952f3923c3c5afab5ffac0",
+    "entry.css": "15581f05e2c9020c60347744fe6c0ad9eed3dd6d9e58357a4a35bfbfb1be03e3",
+    "server.mjs": "0b6f44692a7562df50774690d185a9d4ec587560ea7b1c0ec5115a2e39e7783f"
+  },
+  "screenshots": "Viewed through cua_repl; no disk screenshot copy",
+  "notVerified": [
+    "actual Next/Clerk runtime",
+    "G01/G02/G05",
+    "numeric G04",
+    "all source freshness",
+    "customer systems",
+    "real PostgreSQL concurrency",
+    "production deployment"
+  ]
+}

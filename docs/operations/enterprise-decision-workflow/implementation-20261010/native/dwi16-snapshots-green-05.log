@@ -1,0 +1,32 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-input-snapshots.test.ts (11 tests | 1 failed) 23844ms
+   ❯ 전체 원천 입력의 불변 고정 snapshot (11)
+     × 비용 행에서 제외된 계약 원천도 snapshot의 현재 자료 권한에 포함한다 1270ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-input-snapshots.test.ts > 전체 원천 입력의 불변 고정 snapshot > 비용 행에서 제외된 계약 원천도 snapshot의 현재 자료 권한에 포함한다
+AssertionError: expected 'rejected' to be 'applied' // Object.is equality
+
+Expected: "applied"
+Received: "rejected"
+
+ ❯ ingest test/integration/http/enterprise/decision-input-snapshots.test.ts:174:36
+    172|       },
+    173|     })
+    174|     expect(receipt.receipt.status).toBe('applied')
+       |                                    ^
+    175|     cursor = next
+    176|     return receipt
+ ❯ test/integration/http/enterprise/decision-input-snapshots.test.ts:450:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 47 passed (48)
+   Start at  02:12:16
+   Duration  55.94s (tests 85%, transform 10%, import 5%)
+

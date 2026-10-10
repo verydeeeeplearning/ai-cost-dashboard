@@ -33,6 +33,13 @@ const eslintConfig = defineConfig([
     'output/main-ui-reuse-20261010/build-preview.cjs',
     'output/main-ui-reuse-20261010/migrate-tabs.cjs',
     'output/main-ui-reuse-20261010/serve-ui.cjs',
+    // 별도 합성 DB의 브라우저 검증 도구·생성 번들은 소스 해시와 실행 증거로 확인한다.
+    'output/dwi23-workspace-20261011/**',
+    'docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser/**',
+    'docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-review/**',
+    'docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-review-final/**',
+    'docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-verified/**',
+    'docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-theme/**',
     'docs/operations/enterprise-ai-economics/customer-review-production/next-build-followup/native/validator.ts',
     'docs/operations/enterprise-ai-economics/evidence-contract-correction/evidence/native-next/compile-proof/compiled-route.js',
     'docs/operations/enterprise-ai-economics/evidence-contract-correction/evidence/provider/run-provider.cjs',

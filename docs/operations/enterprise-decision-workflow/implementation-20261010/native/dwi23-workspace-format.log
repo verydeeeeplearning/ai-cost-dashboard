@@ -1,0 +1,45 @@
+src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-input-snapshots/[ledgerRevisionId]/route.ts 38ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/graphs/[graphId]/details/route.ts 3ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/route.ts 2ms (unchanged)
+src/app/enterprise/[organizationId]/decision-cases/[caseId]/workspace/page.tsx 24ms
+src/app/enterprise/decision-workspace-client.tsx 55ms
+src/app/enterprise/decision-workspace-page-client.tsx 9ms
+src/app/enterprise/server/server-decision-panel.tsx 46ms
+src/application/enterprise/decision-service-input-snapshot.ts 14ms (unchanged)
+src/application/enterprise/dtos/decision-workspace.ts 7ms (unchanged)
+src/application/enterprise/ports/decision-service-input-snapshots.ts 4ms (unchanged)
+src/application/enterprise/ports/enterprise-unit-of-work.ts 9ms
+src/application/enterprise/use-cases/materialize-decision-service-costs.ts 22ms (unchanged)
+src/application/enterprise/use-cases/read-decision-cost-reconciliation.ts 19ms (unchanged)
+src/application/enterprise/use-cases/read-decision-service-input-snapshot.ts 7ms (unchanged)
+src/application/enterprise/use-cases/read-decision-workspace.ts 19ms (unchanged)
+src/domain/enterprise/decision-cost-reconciliation.ts 27ms (unchanged)
+src/domain/enterprise/decision-fact.ts 8ms (unchanged)
+src/domain/platform/audit/audit-action.ts 41ms
+src/infrastructure/api-client/decision-workspace-api-client.ts 5ms
+src/infrastructure/api-client/enterprise-path.ts 3ms (unchanged)
+src/infrastructure/db/enterprise-unit-of-work.ts 25ms (unchanged)
+src/infrastructure/db/repositories/decision-service-input-snapshots.ts 31ms (unchanged)
+src/infrastructure/db/schema/enterprise-decision-input-snapshots.ts 4ms (unchanged)
+src/infrastructure/db/schema/index.ts 8ms (unchanged)
+src/infrastructure/enterprise/synthetic-decision-fact-feed.ts 33ms (unchanged)
+src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts 6ms (unchanged)
+src/infrastructure/http/routes/enterprise-composition.ts 32ms (unchanged)
+src/infrastructure/http/routes/enterprise-decision-input-snapshots-api.ts 4ms (unchanged)
+src/infrastructure/http/routes/enterprise-decision-views-api.ts 9ms (unchanged)
+src/infrastructure/persistence/decision-fact-schema.ts 26ms (unchanged)
+src/infrastructure/persistence/decision-service-input-snapshot-schema.ts 11ms (unchanged)
+src/presentation/components/cost-value-cell.tsx 6ms
+src/presentation/copy.ts 132ms (unchanged)
+src/presentation/enterprise/decision-workspace-screen.tsx 22ms
+src/presentation/enterprise/decision-workspace.module.css 50ms
+src/presentation/enterprise/enterprise-shell.tsx 26ms
+test/integration/http/enterprise/decision-cost-reconciliation.test.ts 46ms (unchanged)
+test/integration/http/enterprise/decision-input-snapshots.test.ts 49ms (unchanged)
+test/integration/http/enterprise/decision-workspace.test.ts 39ms (unchanged)
+test/support/decision-workspace-browser-fixture.ts 13ms (unchanged)
+test/support/decision-workspace-screen.ts 5ms
+test/unit/domain/enterprise/decision-cost-reconciliation.test.ts 10ms (unchanged)
+test/unit/infrastructure/persistence/decision-fact-coverage.test.ts 5ms (unchanged)
+test/unit/presentation/enterprise/decision-workspace-client.test.tsx 13ms
+test/unit/presentation/enterprise/decision-workspace-screen.test.tsx 5ms
