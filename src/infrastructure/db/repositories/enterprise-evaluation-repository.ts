@@ -1,8 +1,10 @@
 import 'server-only'
+import { createHash } from 'node:crypto'
 import { sql } from 'drizzle-orm'
 import type {
   EnterpriseEvaluationRepository,
   StoredDecisionEvaluation,
+  StoredDecisionWorkflowEvaluation,
 } from '@/application/enterprise/ports/enterprise-evaluation-repository'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
@@ -17,11 +19,20 @@ import { parseEnterpriseDecisionEvaluationDocument } from '@/infrastructure/pers
 import { decisionRecordSchema } from '@/infrastructure/persistence/decision-case-schema'
 import type { PlatformDatabase } from './platform-database'
 import { DrizzleDecisionCaseRepository } from './decision-case-repository'
+import { parseDecisionWorkflowEvaluation } from '@/infrastructure/persistence/decision-workflow-evaluation-schema'
+import { reproduceDecisionWorkflow } from '@/infrastructure/enterprise/decision-workflow-engine-registry'
+import { DrizzleTcaEvaluationRepository } from './tca-evaluation-repository'
+import { DrizzleCostLedgerRepository } from './tca-ledger-repository'
+import type { FixedDecisionTcaInput } from '@/application/enterprise/use-cases/evaluate-decision-workflow'
+import type { DecisionInputManifest } from '@/domain/enterprise/decision-evaluation'
 
 type Row = Record<string, unknown>
 const iso = (value: unknown) => new Date(value as Date | string).toISOString()
 const sameId = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
 const optionalId = (a: unknown, b: unknown) => (a === null || b === null ? a === b : sameId(a, b))
+const hasher = {
+  sha256Hex: async (value: string) => createHash('sha256').update(value).digest('hex'),
+}
 
 export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluationRepository {
   constructor(
@@ -32,9 +43,11 @@ export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluati
     if (!this.inWriteTransaction)
       throw new Error('평가·선택 기록은 쓰기 트랜잭션 안에서만 저장할 수 있습니다.')
   }
-  private async validateReferences(record: StoredDecisionEvaluation): Promise<void> {
+  private async caseInputs(
+    record: StoredDecisionEvaluation | StoredDecisionWorkflowEvaluation,
+    manifest: DecisionInputManifest,
+  ) {
     const document = record.document
-    const manifest = document.result.inputManifest
     if (
       !sameId(record.organizationId, document.result.organizationId) ||
       record.dataMode !== document.result.dataMode ||
@@ -61,6 +74,7 @@ export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluati
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
     let syntheticDependency = false
+    const alternatives = []
     for (const ref of manifest.alternativeRevisions) {
       const alternative = await cases.getAlternativeRevision(record, ref.id)
       if (
@@ -80,9 +94,8 @@ export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluati
       if (canonicalJson(components) !== canonicalJson(ref.components))
         throw new PlatformError('INTEGRITY_VIOLATION')
       syntheticDependency ||= alternative.syntheticDependency
+      alternatives.push(alternative)
     }
-    if (syntheticDependency !== document.result.syntheticDependency)
-      throw new PlatformError('INTEGRITY_VIOLATION')
     for (const result of document.result.alternativeResults) {
       for (const cost of [...Object.values(result.costs), result.totalCost, result.unitCost]) {
         const amount =
@@ -95,6 +108,114 @@ export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluati
           throw new PlatformError('INTEGRITY_VIOLATION')
       }
     }
+    return { caseRevision: caseValue, alternatives, syntheticDependency }
+  }
+  private async validateReferences(record: StoredDecisionEvaluation): Promise<void> {
+    const fixed = await this.caseInputs(record, record.document.result.inputManifest)
+    if (fixed.syntheticDependency !== record.document.result.syntheticDependency)
+      throw new PlatformError('INTEGRITY_VIOLATION')
+  }
+  private async validateWorkflow(record: StoredDecisionWorkflowEvaluation) {
+    assertEnterpriseScope(record)
+    assertEnterpriseUuid(record.id)
+    assertEnterpriseUuid(record.createdBy)
+    assertEnterpriseTimestamp(record.createdAt, 'createdAt')
+    const fixed = await this.caseInputs(record, record.document.result.inputManifest.caseInput)
+    const tca = new DrizzleTcaEvaluationRepository(this.database)
+    const ledgers = new DrizzleCostLedgerRepository(this.database)
+    const tcaInputs: FixedDecisionTcaInput[] = []
+    for (const ref of record.document.result.inputManifest.tcaInputs) {
+      const source = await tca.getById(record, ref.runId)
+      if (!source || source.document.fingerprint !== ref.fingerprint)
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      const boundary = await ledgers.getBoundaryRevision(
+        record,
+        source.document.inputManifest.boundaryRevisionId,
+      )
+      if (!boundary) throw new PlatformError('INTEGRITY_VIOLATION')
+      tcaInputs.push({ alternativeRevisionId: ref.alternativeRevisionId, record: source, boundary })
+    }
+    const reproduced = await reproduceDecisionWorkflow(
+      record.document,
+      { ...fixed, tcaInputs },
+      hasher,
+    )
+    if (canonicalJson(reproduced) !== canonicalJson(record.document))
+      throw new PlatformError('INTEGRITY_VIOLATION')
+  }
+  async insertWorkflow(record: StoredDecisionWorkflowEvaluation): Promise<void> {
+    this.write()
+    const document = parseDecisionWorkflowEvaluation(record.document)
+    await this.validateWorkflow({ ...record, document })
+    const manifest = document.result.inputManifest
+    await this.database.execute(
+      sql`insert into enterprise_decision_evaluations (id,organization_id,data_mode,case_revision_id,baseline_alternative_revision_id,format,version,engine_version,fingerprint,input_manifest_hash,result_hash,payload,created_at,created_by) values (${record.id},${record.organizationId},${record.dataMode},${record.caseRevisionId},${manifest.caseInput.baselineAlternativeRevisionId},${document.format},${document.version},${document.engineVersion},${document.fingerprint},${document.inputManifestHash},${document.resultHash},${JSON.stringify(document)}::jsonb,${new Date(record.createdAt)},${record.createdBy})`,
+    )
+    for (const alternative of manifest.caseInput.alternativeRevisions)
+      await this.database.execute(
+        sql`insert into enterprise_decision_evaluation_alternatives (organization_id,data_mode,evaluation_run_id,case_revision_id,alternative_revision_id) values (${record.organizationId},${record.dataMode},${record.id},${record.caseRevisionId},${alternative.id})`,
+      )
+    for (const ref of manifest.tcaInputs)
+      await this.database.execute(
+        sql`insert into enterprise_decision_evaluation_tca_inputs (organization_id,data_mode,evaluation_run_id,case_revision_id,alternative_revision_id,tca_run_id,tca_fingerprint) values (${record.organizationId},${record.dataMode},${record.id},${record.caseRevisionId},${ref.alternativeRevisionId},${ref.runId},${ref.fingerprint})`,
+      )
+  }
+  async getWorkflowById(
+    scope: EnterpriseScope,
+    id: string,
+  ): Promise<StoredDecisionWorkflowEvaluation | null> {
+    const result = await this.database.execute(
+      sql`select * from enterprise_decision_evaluations where id=${id} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and format='ai-cost-dashboard/decision-workflow-evaluation'`,
+    )
+    const row = result.rows[0]
+    if (!row) return null
+    const document = parseDecisionWorkflowEvaluation(row.payload),
+      manifest = document.result.inputManifest
+    if (
+      row.version !== document.version ||
+      row.engine_version !== document.engineVersion ||
+      row.fingerprint !== document.fingerprint ||
+      row.input_manifest_hash !== document.inputManifestHash ||
+      row.result_hash !== document.resultHash ||
+      !sameId(
+        row.baseline_alternative_revision_id,
+        manifest.caseInput.baselineAlternativeRevisionId,
+      )
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    const record = {
+      ...scope,
+      id: String(row.id),
+      caseRevisionId: String(row.case_revision_id),
+      document,
+      createdBy: String(row.created_by),
+      createdAt: iso(row.created_at),
+    }
+    await this.validateWorkflow(record)
+    const links = await this.database.execute(
+      sql`select alternative_revision_id,tca_run_id,tca_fingerprint from enterprise_decision_evaluation_tca_inputs where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and evaluation_run_id=${id} and case_revision_id=${record.caseRevisionId} order by alternative_revision_id,tca_run_id`,
+    )
+    const expected = manifest.tcaInputs
+      .map((ref) => ({
+        alternative_revision_id: ref.alternativeRevisionId,
+        tca_run_id: ref.runId,
+        tca_fingerprint: ref.fingerprint,
+      }))
+      .sort(
+        (a, b) =>
+          a.alternative_revision_id.localeCompare(b.alternative_revision_id) ||
+          a.tca_run_id.localeCompare(b.tca_run_id),
+      )
+    const alternatives = await this.database.execute(
+      sql`select alternative_revision_id from enterprise_decision_evaluation_alternatives where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and evaluation_run_id=${id} and case_revision_id=${record.caseRevisionId} order by alternative_revision_id`,
+    )
+    if (
+      canonicalJson(links.rows) !== canonicalJson(expected) ||
+      canonicalJson(alternatives.rows.map((r) => r.alternative_revision_id)) !==
+        canonicalJson(manifest.caseInput.alternativeRevisions.map((a) => a.id).sort())
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return record
   }
   async insert(record: StoredDecisionEvaluation): Promise<void> {
     this.write()
@@ -162,7 +283,7 @@ export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluati
   }
   async getById(scope: EnterpriseScope, id: string): Promise<StoredDecisionEvaluation | null> {
     const result = await this.database.execute(
-      sql`select * from enterprise_decision_evaluations where id=${id} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
+      sql`select * from enterprise_decision_evaluations where id=${id} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and format='ai-cost-dashboard/decision-evaluation'`,
     )
     return result.rows[0] === undefined ? null : this.read(result.rows[0])
   }
@@ -174,7 +295,7 @@ export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluati
     if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100)
       throw new PlatformError('VALIDATION_FAILED')
     const result = await this.database.execute(
-      sql`select * from enterprise_decision_evaluations where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and case_revision_id=${caseRevisionId} order by created_at desc,id desc limit ${limit}`,
+      sql`select * from enterprise_decision_evaluations where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and case_revision_id=${caseRevisionId} and format='ai-cost-dashboard/decision-evaluation' order by created_at desc,id desc limit ${limit}`,
     )
     return Promise.all(result.rows.map((row) => this.read(row)))
   }

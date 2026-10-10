@@ -104,7 +104,11 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
   >
   readonly evaluations: Pick<
     EnterpriseEvaluationRepository,
-    'getById' | 'listByCaseRevision' | 'getDecisionRecord' | 'getCurrentDecisionRecord'
+    | 'getById'
+    | 'getWorkflowById'
+    | 'listByCaseRevision'
+    | 'getDecisionRecord'
+    | 'getCurrentDecisionRecord'
   >
   readonly currentAccess: EnterpriseCurrentReadAccessReader
   readonly services: Pick<

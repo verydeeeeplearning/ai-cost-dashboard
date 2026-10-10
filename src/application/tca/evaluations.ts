@@ -223,14 +223,15 @@ export class TcaEvaluations {
     scope: EnterpriseScope,
     ref: { readonly runId: string; readonly fingerprint: string },
     tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process' = 'process',
   ) {
     await tx.currentAccess.requireReadAccess(this.request(context, scope, 'enterprise.read'))
     const record = await tx.tcaEvaluations.getById(scope, ref.runId)
     if (!record) throw new PlatformError('NOT_FOUND')
     if (record.document.fingerprint !== ref.fingerprint)
       throw new PlatformError('FINGERPRINT_CHANGED')
-    // 과거 문서는 해당 아티팩트로 읽고, 새로운 비교에 쓸 수 있는지는 현재 처리 권리로 확인합니다.
-    const fixed = await this.fixed(tx, context, record.document.scenario, 'process')
+    // 과거 문서는 해당 아티팩트로 읽고, 조회와 신규 처리의 현재 권리를 구분합니다.
+    const fixed = await this.fixed(tx, context, record.document.scenario, purpose)
     return { record, boundary: fixed.boundary }
   }
   async preview(context: RequestContext, scenario: ScenarioInput7) {

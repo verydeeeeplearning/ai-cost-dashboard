@@ -1,4 +1,8 @@
 import 'server-only'
+import {
+  evaluateArchivedTca as evaluateA906Tca,
+  normalizeArchivedTcaScenario as normalizeA906Tca,
+} from './archives/tca-a9065b.mjs'
 import { TCA_ENGINE_ARTIFACT_HASH } from '@/application/tca/engine-artifact'
 import { TCA_ENGINE_VERSION, TCA_POLICY_VERSION } from '@/application/tca/documents'
 import { evaluateTca, normalizeTcaScenario } from '@/application/tca/evaluate-tca'
@@ -25,6 +29,8 @@ import {
 
 export const ARCHIVED_11A_TCA_ARTIFACT_HASH =
   '11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b'
+export const ARCHIVED_A906_TCA_ARTIFACT_HASH =
+  'a9065b954d6d256d6a8f87edf749da0d70d6f1652f275ce8dc10c659c7050e9c'
 
 export const ARCHIVED_953_TCA_ARTIFACT_HASH =
   '953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441'
@@ -37,6 +43,7 @@ export const ARCHIVED_TCA_ARTIFACT_HASH =
 export const ARCHIVED_95FE_TCA_ARTIFACT_HASH =
   '95fe799e6dd1df97f220770cea85ada3b581120b59c059346b5ce0127b5a7968'
 export const KNOWN_TCA_ARTIFACT_HASHES = [
+  ARCHIVED_A906_TCA_ARTIFACT_HASH,
   TCA_ENGINE_ARTIFACT_HASH,
   ARCHIVED_TCA_ARTIFACT_HASH,
   ARCHIVED_95FE_TCA_ARTIFACT_HASH,
@@ -47,6 +54,8 @@ export const KNOWN_TCA_ARTIFACT_HASHES = [
 
 /** 보관된 정확 버전만 선택한다. 파일 경로나 임의 모듈을 요청값에서 해석하지 않는다. */
 function engine(artifactHash: string | undefined) {
+  if (artifactHash === ARCHIVED_A906_TCA_ARTIFACT_HASH)
+    return { evaluate: evaluateA906Tca, normalize: normalizeA906Tca }
   if (artifactHash === undefined || artifactHash === ARCHIVED_TCA_ARTIFACT_HASH)
     return { evaluate: evaluateArchivedTca, normalize: normalizeArchivedTcaScenario }
   if (artifactHash === ARCHIVED_95FE_TCA_ARTIFACT_HASH)

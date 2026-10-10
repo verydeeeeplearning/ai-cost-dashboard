@@ -189,6 +189,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
     },
     evaluations: {
       getById: evaluations.getById.bind(evaluations),
+      getWorkflowById: evaluations.getWorkflowById.bind(evaluations),
       listByCaseRevision: evaluations.listByCaseRevision.bind(evaluations),
       getDecisionRecord: evaluations.getDecisionRecord.bind(evaluations),
       getCurrentDecisionRecord: evaluations.getCurrentDecisionRecord.bind(evaluations),

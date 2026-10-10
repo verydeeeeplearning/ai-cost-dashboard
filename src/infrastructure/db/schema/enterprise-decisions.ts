@@ -474,7 +474,7 @@ export const enterpriseDecisionEvaluations = pgTable(
     ),
     check(
       'ck_enterprise_evaluation_format',
-      sql`${t.format} = 'ai-cost-dashboard/decision-evaluation' and ${t.version} = 1 and ${t.engineVersion} = 'enterprise-decision-1.0.0'`,
+      sql`${t.version} = 1 and ((${t.format} = 'ai-cost-dashboard/decision-evaluation' and ${t.engineVersion} = 'enterprise-decision-1.0.0') or (${t.format} = 'ai-cost-dashboard/decision-workflow-evaluation' and ${t.engineVersion} = 'decision-workflow/1'))`,
     ),
     check(
       'ck_enterprise_evaluation_hashes',

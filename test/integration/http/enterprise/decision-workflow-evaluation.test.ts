@@ -1,14 +1,18 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createEnterpriseDecisionRoutes } from '@/infrastructure/http/routes/enterprise-decisions-api'
 import { createEnterpriseServiceRoutes } from '@/infrastructure/http/routes/enterprise-services-api'
 import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enterprise-unit-of-work'
+import { DrizzleEnterpriseEvaluationRepository } from '@/infrastructure/db/repositories/enterprise-evaluation-repository'
 import { enterpriseCapabilities } from '@/application/enterprise/capabilities'
 import { evaluateTca } from '@/application/tca/evaluate-tca'
 import { TcaEvaluations } from '@/application/tca/evaluations'
 import { PlatformError } from '@/application/platform/platform-errors'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import type { StoredDecisionWorkflowEvaluation } from '@/application/enterprise/ports/enterprise-evaluation-repository'
 import { parseTcaScenarioInput } from '@/infrastructure/persistence/tca-scenario-schema'
 import { computeTcaRevisionHash } from '@/infrastructure/persistence/tca-ledger-schema'
+import { parseEnterpriseStoredDocument } from '@/infrastructure/persistence/enterprise-document-registry'
 import type {
   DecisionCaseFieldsDto,
   DecisionCaseViewDto,
@@ -200,6 +204,26 @@ describe('고정 TCA에서 안건 비교까지 실제 SQL·HTTP', () => {
         })),
       ),
     }
+  }
+  async function freezeStored() {
+    const cost = await seedTca(),
+      input = body([cost]),
+      key = randomUUID()
+    const preview = await callRoute(
+      routes.decisionWorkflowPreview,
+      f.request(path(), 'POST', input),
+      params(),
+    )
+    expect(preview.status).toBe(200)
+    const command = { ...input, previewFingerprint: (preview.body as Preview).previewFingerprint }
+    const url = path().replace('workflow-preview', 'workflow')
+    const saved = await callRoute(
+      routes.decisionWorkflowFreeze,
+      f.request(url, 'POST', command, key),
+      params(),
+    )
+    expect(saved.status).toBe(201)
+    return { command, key, url, record: saved.body as StoredDecisionWorkflowEvaluation }
   }
   it('실제 고정 원장의 현금·기간 원가를 분리하고 반복 해시·원본 행을 보존한다', async () => {
     const costs = [await seedTca(), await seedTca('nominal_cash')]
@@ -411,5 +435,314 @@ describe('고정 TCA에서 안건 비교까지 실제 SQL·HTTP', () => {
     )
     expect(denied.status).toBe(403)
     expect(JSON.stringify(denied.body)).not.toContain('54500000')
+  })
+  it('공통 비교를 원자 고정하고 재전송·재조회에도 같은 문서와 원천을 보존한다', async () => {
+    const cost = await seedTca(),
+      input = body([cost])
+    const preview = await callRoute(
+      routes.decisionWorkflowPreview,
+      f.request(path(), 'POST', input),
+      params(),
+    )
+    expect(preview.status).toBe(200)
+    const command = { ...input, previewFingerprint: (preview.body as Preview).previewFingerprint }
+    const freezePath = path().replace('workflow-preview', 'workflow'),
+      key = randomUUID()
+    const mismatch = await callRoute(
+      routes.decisionWorkflowFreeze,
+      f.request(freezePath, 'POST', { ...command, previewFingerprint: '0'.repeat(64) }),
+      params(),
+    )
+    expect(mismatch.status).toBe(409)
+    const saved = await callRoute(
+      routes.decisionWorkflowFreeze,
+      f.request(freezePath, 'POST', command, key),
+      params(),
+    )
+    expect(saved.status).toBe(201)
+    const record = saved.body as { id: string; document: Preview['document'] }
+    expect(record.document).toEqual((preview.body as Preview).document)
+    expect(parseEnterpriseStoredDocument(record.document)).toEqual(record.document)
+    expect(
+      (
+        await callRoute(
+          routes.decisionWorkflowFreeze,
+          f.request(freezePath, 'POST', command, key),
+          params(),
+        )
+      ).body,
+    ).toEqual(saved.body)
+    const read = await callRoute(
+      routes.decisionWorkflowEvaluationRead,
+      f.request(`${freezePath}/${record.id}?dataMode=demo`),
+      { ...params(), evaluationRunId: record.id },
+    )
+    expect(read.status).toBe(200)
+    expect(read.body).toEqual(saved.body)
+    expect(
+      (await f.database.client.query('select id from enterprise_decision_evaluations')).rows,
+    ).toHaveLength(1)
+    expect(
+      (await f.database.client.query('select id from enterprise_decision_records')).rows,
+    ).toHaveLength(0)
+    expect(
+      (
+        await f.database.client.query(
+          "select id from audit_events where action='enterprise.decision_evaluated'",
+        )
+      ).rows,
+    ).toHaveLength(1)
+    expect(
+      (await f.database.client.query('select * from enterprise_decision_evaluation_tca_inputs'))
+        .rows,
+    ).toHaveLength(2)
+    expect(
+      (
+        await callRoute(
+          routes.decisionEvaluationRead,
+          f.request(`${freezePath.replace('/workflow', '')}/${record.id}?dataMode=demo`),
+          { ...params(), evaluationRunId: record.id },
+        )
+      ).status,
+    ).toBe(404)
+  })
+  it('안건 개정과 멱등 만료 뒤에도 같은 명령은 과거 고정을 반환하고 본문 변경은 거부한다', async () => {
+    const saved = await freezeStored()
+    const revised = await callRoute(
+      routes.caseRevise,
+      f.request(
+        `/api/organizations/${ORG_ID}/enterprise/decision-cases/${view.decisionCase.id}/revisions`,
+        'POST',
+        {
+          dataMode: 'demo',
+          expectedRevisionId: view.revision.id,
+          expectedGeneration: view.decisionCase.generation,
+          ...fields,
+          name: '다음 검토',
+        },
+      ),
+      params(),
+    )
+    expect(revised.status).toBe(201)
+    now = new Date(HTTP_NOW.getTime() + 25 * 60 * 60 * 1000)
+    expect(
+      (
+        await callRoute(
+          routes.decisionWorkflowFreeze,
+          f.request(saved.url, 'POST', saved.command, randomUUID()),
+          params(),
+        )
+      ).status,
+    ).toBe(409)
+    const replay = await callRoute(
+      routes.decisionWorkflowFreeze,
+      f.request(saved.url, 'POST', saved.command, saved.key),
+      params(),
+    )
+    expect(replay.status).toBe(201)
+    expect(replay.body).toEqual(saved.record)
+    expect(
+      (
+        await callRoute(
+          routes.decisionWorkflowFreeze,
+          f.request(
+            saved.url,
+            'POST',
+            {
+              ...saved.command,
+              previewFingerprint: '1'.repeat(64),
+            },
+            saved.key,
+          ),
+          params(),
+        )
+      ).status,
+    ).toBe(409)
+    const read = await callRoute(
+      routes.decisionWorkflowEvaluationRead,
+      f.request(`${saved.url}/${saved.record.id}?dataMode=demo`),
+      { ...params(), evaluationRunId: saved.record.id },
+    )
+    expect(read.body).toEqual(saved.record)
+    expect(
+      (await f.database.client.query('select id from enterprise_decision_evaluations')).rows,
+    ).toHaveLength(1)
+  })
+  it('저장 결과의 현재 접근은 재전송·다른 조직·mode·안건에서도 우회할 수 없다', async () => {
+    const saved = await freezeStored(),
+      readParams = { ...params(), evaluationRunId: saved.record.id }
+    const request = (mode = 'demo') => f.request(`${saved.url}/${saved.record.id}?dataMode=${mode}`)
+    expect(
+      (await callRoute(routes.decisionWorkflowEvaluationRead, request('customer'), readParams))
+        .status,
+    ).toBe(404)
+    expect(
+      (
+        await callRoute(routes.decisionWorkflowEvaluationRead, request(), {
+          ...readParams,
+          organizationId: SECOND_ORG_ID,
+        })
+      ).status,
+    ).toBe(404)
+    expect(
+      (
+        await callRoute(routes.decisionWorkflowEvaluationRead, request(), {
+          ...readParams,
+          caseId: randomUUID(),
+        })
+      ).status,
+    ).toBe(404)
+    await f.database.client.query(
+      "update memberships set status='removed', removed_at='2026-10-07T00:00:00Z' where organization_id=$1 and user_id=$2",
+      [ORG_ID, USER_ID],
+    )
+    expect(
+      (await callRoute(routes.decisionWorkflowEvaluationRead, request(), readParams)).status,
+    ).toBe(404)
+    const replay = await callRoute(
+      routes.decisionWorkflowFreeze,
+      f.request(saved.url, 'POST', saved.command, saved.key),
+      params(),
+    )
+    expect(replay.status).toBe(404)
+    expect(JSON.stringify(replay.body)).not.toContain('54500000')
+  })
+  it('해시를 다시 만든 금액·합성 구분 위조와 미등록 아티팩트를 거부한다', async () => {
+    const saved = await freezeStored()
+    const sha = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
+    for (const kind of ['cost', 'synthetic', 'artifact'] as const) {
+      const document = JSON.parse(JSON.stringify(saved.record.document))
+      if (kind === 'cost')
+        document.result.alternativeResults[0].costs.period_cost.value.amount = '1'
+      if (kind === 'synthetic') document.result.syntheticDependency = false
+      if (kind === 'artifact') {
+        document.engineArtifactHash = '0'.repeat(64)
+        document.result.inputManifest.engineArtifactHash = document.engineArtifactHash
+      }
+      document.inputManifestHash = sha(document.result.inputManifest)
+      document.resultHash = sha(document.result)
+      document.fingerprint = sha({
+        engineVersion: document.engineVersion,
+        inputManifestHash: document.inputManifestHash,
+        resultHash: document.resultHash,
+      })
+      await expect(
+        uow.writeSnapshot((tx) =>
+          tx.evaluations.insertWorkflow({ ...saved.record, id: randomUUID(), document }),
+        ),
+      ).rejects.toMatchObject({
+        code: kind === 'artifact' ? 'ENGINE_VERSION_UNAVAILABLE' : 'INTEGRITY_VIOLATION',
+      })
+    }
+    expect(
+      (await f.database.client.query('select id from enterprise_decision_evaluations')).rows,
+    ).toHaveLength(1)
+  })
+  it('고정 원천 연결의 다른 scope와 누락을 SQL·reader 양쪽에서 차단한다', async () => {
+    const saved = await freezeStored()
+    await expect(
+      f.database.client.query(
+        "update enterprise_decision_evaluation_tca_inputs set data_mode='customer' where evaluation_run_id=$1",
+        [saved.record.id],
+      ),
+    ).rejects.toThrow()
+    await f.database.client.query(
+      'delete from enterprise_decision_evaluation_tca_inputs where evaluation_run_id=$1',
+      [saved.record.id],
+    )
+    await expect(
+      uow.readSnapshot((tx) => tx.evaluations.getWorkflowById(scope, saved.record.id)),
+    ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+  })
+  it('고정 삽입 뒤 감사가 실패하면 평가·원천 연결·멱등 완료를 함께 되돌린다', async () => {
+    const cost = await seedTca(),
+      input = body([cost])
+    const preview = await callRoute(
+      routes.decisionWorkflowPreview,
+      f.request(path(), 'POST', input),
+      params(),
+    )
+    const command = { ...input, previewFingerprint: (preview.body as Preview).previewFingerprint }
+    const write = uow.writeSnapshot.bind(uow)
+    const spy = vi.spyOn(uow, 'writeSnapshot').mockImplementation((work) =>
+      write((tx) =>
+        work({
+          ...tx,
+          audit: {
+            append: async () => {
+              throw new Error('합성 감사 저장 실패')
+            },
+          },
+        }),
+      ),
+    )
+    const url = path().replace('workflow-preview', 'workflow'),
+      key = randomUUID()
+    const failed = await callRoute(
+      routes.decisionWorkflowFreeze,
+      f.request(url, 'POST', command, key),
+      params(),
+    )
+    expect(failed.status).toBe(500)
+    expect(
+      (await f.database.client.query('select id from enterprise_decision_evaluations')).rows,
+    ).toHaveLength(0)
+    expect(
+      (await f.database.client.query('select * from enterprise_decision_evaluation_tca_inputs'))
+        .rows,
+    ).toHaveLength(0)
+    spy.mockRestore()
+    expect(
+      (
+        await callRoute(
+          routes.decisionWorkflowFreeze,
+          f.request(url, 'POST', command, key),
+          params(),
+        )
+      ).status,
+    ).toBe(201)
+  })
+  it('고정 삽입 중 처리 허용 시각이 지나면 금액 반환과 저장을 모두 취소한다', async () => {
+    const cost = await seedTca(),
+      input = body([cost])
+    const preview = await callRoute(
+      routes.decisionWorkflowPreview,
+      f.request(path(), 'POST', input),
+      params(),
+    )
+    const expiry = new Date(HTTP_NOW.getTime() + 1000),
+      source = TcaEvaluations.prototype.readForDecision
+    vi.spyOn(TcaEvaluations.prototype, 'readForDecision').mockImplementation(async function (
+      this: TcaEvaluations,
+      context,
+      ...args
+    ) {
+      if (context.now >= expiry) throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+      return source.call(this, context, ...args)
+    })
+    const insert = DrizzleEnterpriseEvaluationRepository.prototype.insertWorkflow
+    vi.spyOn(DrizzleEnterpriseEvaluationRepository.prototype, 'insertWorkflow').mockImplementation(
+      async function (this: DrizzleEnterpriseEvaluationRepository, record) {
+        await insert.call(this, record)
+        now = expiry
+      },
+    )
+    const response = await callRoute(
+      routes.decisionWorkflowFreeze,
+      f.request(path().replace('workflow-preview', 'workflow'), 'POST', {
+        ...input,
+        previewFingerprint: (preview.body as Preview).previewFingerprint,
+      }),
+      params(),
+    )
+    expect(response.status).toBe(403)
+    expect(JSON.stringify(response.body)).not.toContain('54500000')
+    expect(
+      (await f.database.client.query('select id from enterprise_decision_evaluations')).rows,
+    ).toHaveLength(0)
+    expect(
+      (await f.database.client.query('select * from enterprise_decision_evaluation_tca_inputs'))
+        .rows,
+    ).toHaveLength(0)
   })
 })

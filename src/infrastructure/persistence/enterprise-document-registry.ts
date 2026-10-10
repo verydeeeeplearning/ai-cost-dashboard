@@ -10,9 +10,16 @@ import { parseTcaResultDocument } from './tca-result-schema'
 import { parseEnterpriseDecisionEvaluationDocument } from './enterprise-evaluation-schema'
 import { parsePortfolioEvaluationDocument } from './enterprise-portfolio-evaluation-schema'
 import { parseEconomicEvaluationResult1 } from './economic-evaluation-schema'
+import { parseDecisionWorkflowEvaluation } from './decision-workflow-evaluation-schema'
+import type { DecisionWorkflowEvaluationDocument } from '@/application/enterprise/dtos/decision-workflow-evaluation'
 
 /** 유한한 저장 문서 조합이다. 구형 결과1의 과거 엔진 문자열은 기존 reader에서 해석한다. */
 export const ENTERPRISE_DOCUMENT_CONTRACTS = Object.freeze([
+  {
+    format: 'ai-cost-dashboard/decision-workflow-evaluation',
+    version: 1,
+    engineVersion: 'decision-workflow/1',
+  },
   {
     format: 'ai-cost-dashboard/result',
     version: 1,
@@ -43,6 +50,7 @@ export const ENTERPRISE_DOCUMENT_CONTRACTS = Object.freeze([
   },
 ] as const)
 export type EnterpriseStoredDocument =
+  | DecisionWorkflowEvaluationDocument
   | ResultDocumentDto
   | ResultDocument3
   | DecisionEvaluationDocument
@@ -58,6 +66,8 @@ export function parseEnterpriseStoredDocument(raw: unknown): EnterpriseStoredDoc
   }
   if (header.version === 1)
     switch (header.format) {
+      case 'ai-cost-dashboard/decision-workflow-evaluation':
+        return parseDecisionWorkflowEvaluation(raw)
       case 'ai-cost-dashboard/decision-evaluation':
         return parseEnterpriseDecisionEvaluationDocument(raw)
       case 'ai-cost-dashboard/portfolio-evaluation':

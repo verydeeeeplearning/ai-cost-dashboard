@@ -9,6 +9,9 @@ import {
 import type { DecisionCaseRevision } from '@/domain/enterprise/decision-case'
 import type { AlternativeRevision } from '@/domain/enterprise/alternative'
 import { enterpriseCostFromDto, enterpriseCostToDto } from '../mappers/alternative'
+import type { DecisionWorkflowEvaluationDocument } from '../dtos/decision-workflow-evaluation'
+import type { DecisionAlternativeResultDto } from '../dtos/decision-evaluation'
+import { DECISION_WORKFLOW_ENGINE_ARTIFACT_HASH } from '../decision-workflow-engine-artifact'
 
 export interface FixedDecisionTcaInput {
   readonly alternativeRevisionId: string
@@ -22,7 +25,7 @@ export async function evaluateFixedDecisionWorkflow(
     readonly tcaInputs: readonly FixedDecisionTcaInput[]
   },
   hasher: Hasher,
-) {
+): Promise<DecisionWorkflowEvaluationDocument> {
   const evaluated = evaluateDecisionWorkflow({
     ...input,
     costs: input.tcaInputs.map(({ alternativeRevisionId, record, boundary }) => ({
@@ -40,8 +43,9 @@ export async function evaluateFixedDecisionWorkflow(
       },
     })),
   })
-  const inputManifest = {
+  const inputManifest: DecisionWorkflowEvaluationDocument['result']['inputManifest'] = {
     engineVersion: DECISION_WORKFLOW_ENGINE_VERSION,
+    engineArtifactHash: DECISION_WORKFLOW_ENGINE_ARTIFACT_HASH,
     comparisonScope: {
       period: input.caseRevision.period,
       currency: input.caseRevision.currency,
@@ -79,7 +83,7 @@ export async function evaluateFixedDecisionWorkflow(
           basis,
           enterpriseCostToDto(cost),
         ]),
-      ),
+      ) as DecisionAlternativeResultDto['costs'],
       totalCost: enterpriseCostToDto(alternative.totalCost),
       unitCost: enterpriseCostToDto(alternative.unitCost),
       humanMinutes: alternative.humanMinutes?.toString() ?? null,
@@ -99,6 +103,7 @@ export async function evaluateFixedDecisionWorkflow(
     format: 'ai-cost-dashboard/decision-workflow-evaluation' as const,
     version: 1 as const,
     engineVersion: DECISION_WORKFLOW_ENGINE_VERSION,
+    engineArtifactHash: DECISION_WORKFLOW_ENGINE_ARTIFACT_HASH,
     inputManifestHash,
     resultHash,
     fingerprint,

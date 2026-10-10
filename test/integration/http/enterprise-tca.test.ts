@@ -14,6 +14,7 @@ import type { EnterpriseUnitOfWork } from '@/application/enterprise/ports/enterp
 import { EVIDENCE_TIME, evidenceRights } from '../../support/enterprise-evidence'
 import { USER_ID, ORG_ID, SECOND_ORG_ID } from '../../support/platform-db'
 import { TcaEvaluations } from '@/application/tca/evaluations'
+import { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
 
 describe('TC 실제 공통 HTTP·고정 조회·권한 제한·CSV', () => {
   let f: Awaited<ReturnType<typeof createEnterpriseLineageFixedRecords>>
@@ -67,6 +68,109 @@ describe('TC 실제 공통 HTTP·고정 조회·권한 제한·CSV', () => {
       f.uow.readSnapshot((tx) => commands.readForDecision(context, scope, ref, tx)),
     ).rejects.toMatchObject({ code: 'EVIDENCE_ACCESS_REVOKED' })
     expect((await commands.read(context, scope, saved.record.id)).access).toBe('available')
+  })
+  it('공통 고정 평가도 처리 권리와 조회 권리를 구분하고 철회 후 금액을 숨긴다', async () => {
+    const decisions = new EnterpriseDecisions({
+      ...deps,
+      capabilities: enterpriseCapabilities({ decisions: true, decision_evaluations: true }),
+    })
+    const context = { actor: f.actor, requestId: randomUUID(), now: new Date(EVIDENCE_TIME) }
+    const scope = { organizationId: ORG_ID, dataMode: 'demo' as const },
+      clock = { now: () => EVIDENCE_TIME }
+    const target = saved.boundary.target
+    if (target.type !== 'service') throw new Error('업무 fixture가 필요합니다.')
+    const view = await decisions.create(context, {
+      scope,
+      logicalCommandId: randomUUID(),
+      fields: {
+        name: '권리 철회 비교',
+        purpose: '고정 평가 접근',
+        decisionType: 'operating_model',
+        ownerRole: '검토자',
+        targets: [target],
+        period: saved.boundary.period,
+        currency: 'KRW',
+        costBasis: 'period_cost',
+        outcomeDefinitionRevisionId: null,
+        requirementRevisionId: null,
+        costBoundaryRevisionId: null,
+        deadline: null,
+        reviewPolicyRevisionId: null,
+        constraints: [],
+        baselineKey: 'current',
+        candidates: ['current', 'change'].map((key) => ({
+          key,
+          name: key,
+          changeType: 'api',
+          period: saved.boundary.period,
+          costCoverage: 'unknown',
+          missingCostFields: [],
+          qualityRatio: null,
+          outcome: { status: 'unknown', reasonCode: 'OUTCOME_UNCONFIRMED' },
+          assumptions: [],
+          evidence: [],
+          components: [
+            {
+              target,
+              execution: null,
+              period: saved.boundary.period,
+              humanMinutes: null,
+              costLines: [],
+            },
+          ],
+        })),
+      },
+    })
+    const input = {
+      scope,
+      caseId: view.decisionCase.id,
+      expectedCaseRevisionId: view.revision.id,
+      tcaEvaluations: view.alternatives.map((a) => ({
+        alternativeRevisionId: a.id,
+        runId: saved.record.id,
+        fingerprint: saved.record.document.fingerprint,
+      })),
+    }
+    const preview = await decisions.previewWorkflow(context, input, clock)
+    const command = {
+      ...input,
+      previewFingerprint: preview.previewFingerprint,
+      logicalCommandId: randomUUID(),
+    }
+    const record = await decisions.freezeWorkflow(context, command, clock)
+    const raw = () =>
+      f.database.client.query(
+        'select payload::text from enterprise_decision_evaluations where id=$1',
+        [record.id],
+      )
+    const before = (await raw()).rows
+    const denied = await rights('allowed', 'denied')
+    const readInput = { scope, caseId: view.decisionCase.id, evaluationRunId: record.id }
+    expect((await decisions.readWorkflowEvaluation(context, readInput, clock)).document).toEqual(
+      record.document,
+    )
+    await expect(decisions.freezeWorkflow(context, command, clock)).rejects.toMatchObject({
+      code: 'EVIDENCE_ACCESS_REVOKED',
+    })
+    await new ReviewEnterpriseSourceRights(f.deps).execute(
+      f.actor,
+      f.context,
+      f.source.id,
+      {
+        ...evidenceRights,
+        permissions: {
+          ...evidenceRights.permissions,
+          read: 'denied',
+          process: 'denied',
+          internal_report: 'denied',
+        },
+      },
+      { revisionId: denied.id, generation: denied.revisionNo },
+    )
+    await expect(decisions.readWorkflowEvaluation(context, readInput, clock)).rejects.toMatchObject(
+      { code: 'EVIDENCE_ACCESS_REVOKED' },
+    )
+    expect((await raw()).rows).toEqual(before)
   })
   async function call(
     key: keyof typeof routes,

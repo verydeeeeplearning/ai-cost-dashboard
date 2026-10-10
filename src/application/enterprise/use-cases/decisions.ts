@@ -33,7 +33,10 @@ import type {
   EnterpriseTransactionalPorts,
   EnterpriseUnitOfWork,
 } from '../ports/enterprise-unit-of-work'
-import type { StoredDecisionEvaluation } from '../ports/enterprise-evaluation-repository'
+import type {
+  StoredDecisionEvaluation,
+  StoredDecisionWorkflowEvaluation,
+} from '../ports/enterprise-evaluation-repository'
 import type {
   DecisionCaseFieldsDto,
   DecisionCaseViewDto,
@@ -65,6 +68,17 @@ interface EvaluationCommand {
   readonly expectedCaseRevisionId: string
 }
 interface FreezeCommand extends EvaluationCommand {
+  readonly previewFingerprint: string
+  readonly logicalCommandId: string
+}
+interface WorkflowEvaluationCommand extends EvaluationCommand {
+  readonly tcaEvaluations: readonly {
+    readonly alternativeRevisionId: string
+    readonly runId: string
+    readonly fingerprint: string
+  }[]
+}
+interface WorkflowFreezeCommand extends WorkflowEvaluationCommand {
   readonly previewFingerprint: string
   readonly logicalCommandId: string
 }
@@ -965,16 +979,13 @@ export class EnterpriseDecisions {
       })
     return result.value
   }
-  async previewWorkflow(
+  private async workflowInputs(
+    tx: EnterpriseReadPorts,
     context: RequestContext,
-    input: EvaluationCommand & {
-      readonly tcaEvaluations: readonly {
-        readonly alternativeRevisionId: string
-        readonly runId: string
-        readonly fingerprint: string
-      }[]
-    },
+    input: WorkflowEvaluationCommand,
     clock: Clock,
+    currentHead: boolean,
+    purpose: 'read' | 'process',
   ) {
     assertEnterpriseScope(input.scope)
     assertEnterpriseUuid(input.caseId)
@@ -985,49 +996,53 @@ export class EnterpriseDecisions {
       assertEnterpriseUuid(ref.runId)
       if (!/^[a-f0-9]{64}$/.test(ref.fingerprint)) throw new PlatformError('MALFORMED_REQUEST')
     }
-    const work = async (tx: EnterpriseReadPorts) => {
-      const access = {
-        actor: context.actor,
-        organizationId: input.scope.organizationId,
-        action: 'enterprise.read' as const,
-      }
-      await tx.currentAccess.requireReadAccess({ ...access, references: [] })
-      const loaded = await this.load(tx, input.scope, input.caseId, input.expectedCaseRevisionId)
-      if (!sameId(loaded.identity.currentRevisionId, input.expectedCaseRevisionId))
-        throw new PlatformError('STALE_REVISION')
-      if (
-        assessDecisionReadiness(loaded.revision).status !== 'ready' ||
-        loaded.alternatives.length < 2
-      )
-        throw new PlatformError('VALIDATION_REQUIRED')
-      const references = await this.sources(
-        tx,
-        { ...context, now: new Date(clock.now()) },
-        input.scope,
-        loaded.alternatives,
-        loaded.revision.targets,
-      )
-      await tx.currentAccess.requireReadAccess({ ...access, references })
-      const tca = new TcaEvaluations({ ...this.dependencies, currentAccess: tx.currentAccess })
-      const tcaInputs: FixedDecisionTcaInput[] = []
-      for (const ref of input.tcaEvaluations) {
-        if (!loaded.alternatives.some((a) => sameId(a.id, ref.alternativeRevisionId)))
-          throw new PlatformError('NOT_FOUND')
-        tcaInputs.push({
-          alternativeRevisionId: ref.alternativeRevisionId,
-          ...(await tca.readForDecision(
-            { ...context, now: new Date(clock.now()) },
-            input.scope,
-            ref,
-            tx,
-          )),
-        })
-      }
-      return evaluateFixedDecisionWorkflow(
-        { caseRevision: loaded.revision, alternatives: loaded.alternatives, tcaInputs },
+    const access = {
+      actor: context.actor,
+      organizationId: input.scope.organizationId,
+      action: 'enterprise.read' as const,
+    }
+    await tx.currentAccess.requireReadAccess({ ...access, references: [] })
+    const loaded = await this.load(tx, input.scope, input.caseId, input.expectedCaseRevisionId)
+    if (currentHead && !sameId(loaded.identity.currentRevisionId, input.expectedCaseRevisionId))
+      throw new PlatformError('STALE_REVISION')
+    if (
+      assessDecisionReadiness(loaded.revision).status !== 'ready' ||
+      loaded.alternatives.length < 2
+    )
+      throw new PlatformError('VALIDATION_REQUIRED')
+    const references = await this.sources(
+      tx,
+      { ...context, now: new Date(clock.now()) },
+      input.scope,
+      loaded.alternatives,
+      loaded.revision.targets,
+      purpose,
+    )
+    await tx.currentAccess.requireReadAccess({ ...access, references })
+    const tca = new TcaEvaluations({ ...this.dependencies, currentAccess: tx.currentAccess })
+    const tcaInputs: FixedDecisionTcaInput[] = []
+    for (const ref of input.tcaEvaluations) {
+      if (!loaded.alternatives.some((a) => sameId(a.id, ref.alternativeRevisionId)))
+        throw new PlatformError('NOT_FOUND')
+      tcaInputs.push({
+        alternativeRevisionId: ref.alternativeRevisionId,
+        ...(await tca.readForDecision(
+          { ...context, now: new Date(clock.now()) },
+          input.scope,
+          ref,
+          tx,
+          purpose,
+        )),
+      })
+    }
+    return { caseRevision: loaded.revision, alternatives: loaded.alternatives, tcaInputs }
+  }
+  async previewWorkflow(context: RequestContext, input: WorkflowEvaluationCommand, clock: Clock) {
+    const work = async (tx: EnterpriseReadPorts) =>
+      evaluateFixedDecisionWorkflow(
+        await this.workflowInputs(tx, context, input, clock, true, 'process'),
         this.dependencies.hasher,
       )
-    }
     const document = await this.dependencies.unitOfWork.readSnapshot(work)
     const checked = await this.dependencies.unitOfWork.readSnapshot(work)
     if (checked.fingerprint !== document.fingerprint) throw new PlatformError('FINGERPRINT_CHANGED')
@@ -1036,6 +1051,134 @@ export class EnterpriseDecisions {
       previewFingerprint: document.fingerprint,
       document,
     }
+  }
+  async authorizeWorkflowReplay(
+    context: RequestContext,
+    input: WorkflowEvaluationCommand,
+    clock: Clock,
+    tx: EnterpriseTransactionalPorts,
+  ) {
+    assertEnterpriseWriterEnabled(this.dependencies.capabilities, 'decision_evaluations')
+    await tx.currentAccess.requireWriteAccess({
+      actor: context.actor,
+      organizationId: input.scope.organizationId,
+      action: 'enterprise.write',
+    })
+    await this.workflowInputs(tx, context, input, clock, false, 'process')
+  }
+  async freezeWorkflow(
+    context: RequestContext,
+    input: WorkflowFreezeCommand,
+    clock: Clock,
+    transaction?: EnterpriseTransactionalPorts | null,
+  ): Promise<StoredDecisionWorkflowEvaluation> {
+    assertEnterpriseWriterEnabled(this.dependencies.capabilities, 'decision_evaluations')
+    return this.write(transaction, async (tx) => {
+      const actor = await tx.currentAccess.requireWriteAccess({
+        actor: context.actor,
+        organizationId: input.scope.organizationId,
+        action: 'enterprise.write',
+      })
+      const id = await this.uuid({
+        action: 'decision.workflow.freeze',
+        actor: actor.userId,
+        scope: input.scope,
+        caseId: input.caseId,
+        key: input.logicalCommandId,
+      })
+      const existing = await tx.evaluations.getWorkflowById(input.scope, id)
+      const fixed = await this.workflowInputs(
+        tx,
+        context,
+        input,
+        clock,
+        existing === null,
+        'process',
+      )
+      if (existing) {
+        const refs = (values: WorkflowEvaluationCommand['tcaEvaluations']) =>
+          values.map((v) => `${v.alternativeRevisionId}:${v.runId}:${v.fingerprint}`).sort()
+        if (
+          !sameId(existing.caseRevisionId, input.expectedCaseRevisionId) ||
+          existing.document.fingerprint !== input.previewFingerprint ||
+          canonicalJson(refs(existing.document.result.inputManifest.tcaInputs)) !==
+            canonicalJson(refs(input.tcaEvaluations))
+        )
+          throw new PlatformError('IDEMPOTENCY_KEY_REUSED')
+        return existing
+      }
+      const document = await evaluateFixedDecisionWorkflow(fixed, this.dependencies.hasher)
+      if (document.fingerprint !== input.previewFingerprint)
+        throw new PlatformError('FINGERPRINT_CHANGED')
+      const record = {
+        ...input.scope,
+        id,
+        caseRevisionId: input.expectedCaseRevisionId,
+        document,
+        createdBy: actor.userId,
+        createdAt: context.now.toISOString(),
+      }
+      await tx.evaluations.insertWorkflow(record)
+      await this.workflowInputs(tx, context, input, clock, false, 'process')
+      await recordAuditEvent(
+        { ...context, actor },
+        {
+          organizationId: input.scope.organizationId,
+          action: 'enterprise.decision_evaluated',
+          targetId: id,
+          details: {
+            runId: id,
+            inputHash: document.inputManifestHash,
+            resultHash: document.resultHash,
+            schemaVersion: 1,
+            restrictionCodes: [
+              ...new Set(
+                document.result.alternativeResults.flatMap((r) => r.comparability.differences),
+              ),
+            ].slice(0, 100),
+          },
+        },
+        tx.audit,
+      )
+      return record
+    })
+  }
+  async readWorkflowEvaluation(
+    context: RequestContext,
+    input: {
+      readonly scope: EnterpriseScope
+      readonly caseId: string
+      readonly evaluationRunId: string
+    },
+    clock: Clock,
+  ): Promise<StoredDecisionWorkflowEvaluation> {
+    const work = async (tx: EnterpriseReadPorts) => {
+      await tx.currentAccess.requireReadAccess({
+        actor: context.actor,
+        organizationId: input.scope.organizationId,
+        action: 'enterprise.read',
+      })
+      const record = await tx.evaluations.getWorkflowById(input.scope, input.evaluationRunId)
+      if (!record) throw new PlatformError('NOT_FOUND')
+      await this.workflowInputs(
+        tx,
+        context,
+        {
+          ...input,
+          expectedCaseRevisionId: record.caseRevisionId,
+          tcaEvaluations: record.document.result.inputManifest.tcaInputs,
+        },
+        clock,
+        false,
+        'read',
+      )
+      return record
+    }
+    const record = await this.dependencies.unitOfWork.readSnapshot(work)
+    const checked = await this.dependencies.unitOfWork.readSnapshot(work)
+    if (record.document.fingerprint !== checked.document.fingerprint)
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return record
   }
   async freeze(
     context: RequestContext,

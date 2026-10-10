@@ -187,3 +187,5 @@ export * from './enterprise-decision-workflow'
 export * from './enterprise-decision-facts'
 export * from './enterprise-feed-mappings'
 export * from './enterprise-feed-sync-runs'
+
+export * from './enterprise-decision-evaluation-inputs'

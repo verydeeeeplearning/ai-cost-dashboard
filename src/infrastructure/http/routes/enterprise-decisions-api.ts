@@ -62,6 +62,19 @@ const target = z.discriminatedUnion('type', [
     portfolioRevisionId: enterpriseUuidSchema,
   }),
 ])
+const workflowBody = z.strictObject({
+  dataMode: enterpriseDataModeSchema,
+  expectedCaseRevisionId: enterpriseUuidSchema,
+  tcaEvaluations: z
+    .array(
+      z.strictObject({
+        alternativeRevisionId: enterpriseUuidSchema,
+        runId: enterpriseUuidSchema,
+        fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
+      }),
+    )
+    .max(100),
+})
 const execution = z.strictObject({
   kind: z.literal('calculation_run'),
   calculationRunId: enterpriseUuidSchema,
@@ -248,6 +261,7 @@ export function createEnterpriseDecisionRoutes(dependencies: EnterpriseDecisionA
     now: dependencies.requestNow?.() ?? new Date(),
   })
   const privateHeaders = { 'Cache-Control': 'private, no-store' }
+  const clock = { now: () => (dependencies.requestNow?.() ?? new Date()).toISOString() }
   return {
     casesCreate: defineMutationRoute(
       {
@@ -366,19 +380,7 @@ export function createEnterpriseDecisionRoutes(dependencies: EnterpriseDecisionA
       {
         method: 'POST',
         route: `${base}/:caseId/evaluations/workflow-preview`,
-        schema: z.strictObject({
-          dataMode: enterpriseDataModeSchema,
-          expectedCaseRevisionId: enterpriseUuidSchema,
-          tcaEvaluations: z
-            .array(
-              z.strictObject({
-                alternativeRevisionId: enterpriseUuidSchema,
-                runId: enterpriseUuidSchema,
-                fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
-              }),
-            )
-            .max(100),
-        }),
+        schema: workflowBody,
         maxBodyBytes: 64_000,
         idempotencyExempt: true,
         authorizeReplay: async () => {},
@@ -391,10 +393,71 @@ export function createEnterpriseDecisionRoutes(dependencies: EnterpriseDecisionA
               scope: scope(context.params, context.body.dataMode),
               caseId: id(context.params, 'caseId'),
             },
-            { now: () => (dependencies.requestNow?.() ?? new Date()).toISOString() },
+            clock,
           ),
           headers: privateHeaders,
         }),
+      },
+      dependencies,
+    ),
+    decisionWorkflowFreeze: defineMutationRoute(
+      {
+        method: 'POST',
+        route: `${base}/:caseId/evaluations/workflow`,
+        schema: workflowBody.extend({ previewFingerprint: z.string().regex(/^[a-f0-9]{64}$/) }),
+        maxBodyBytes: 64_000,
+        authorizeReplay: async (context) => {
+          if (!context.transaction) throw new PlatformError('INTEGRITY_VIOLATION')
+          await decisions.authorizeWorkflowReplay(
+            context,
+            {
+              ...context.body,
+              scope: scope(context.params, context.body.dataMode),
+              caseId: id(context.params, 'caseId'),
+            },
+            clock,
+            context.transaction,
+          )
+        },
+        handle: async (context) => ({
+          status: 201,
+          body: await decisions.freezeWorkflow(
+            context,
+            {
+              ...context.body,
+              scope: scope(context.params, context.body.dataMode),
+              caseId: id(context.params, 'caseId'),
+              logicalCommandId: context.idempotencyKey!,
+            },
+            clock,
+            context.transaction,
+          ),
+          headers: privateHeaders,
+        }),
+      },
+      dependencies,
+    ),
+    decisionWorkflowEvaluationRead: defineRoute(
+      {
+        method: 'GET',
+        route: `${base}/:caseId/evaluations/workflow/:evaluationRunId`,
+        requires: ['database', 'auth'],
+        handle: async (context) => {
+          const parsed = query(context.request, modeQuery)
+          return {
+            status: 200,
+            body: await decisions.readWorkflowEvaluation(
+              await requestContext(context),
+              {
+                scope: scope(context.params, parsed.dataMode),
+                caseId: id(context.params, 'caseId'),
+                evaluationRunId: id(context.params, 'evaluationRunId'),
+              },
+              clock,
+            ),
+            headers: privateHeaders,
+          }
+        },
       },
       dependencies,
     ),

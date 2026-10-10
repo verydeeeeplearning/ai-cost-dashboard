@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts (8 tests | 1 failed | 7 skipped) 8178ms
+   ❯ 고정 TCA에서 안건 비교까지 실제 SQL·HTTP (8)
+     × 공통 비교를 원자 고정하고 재전송·재조회에도 같은 문서와 원천을 보존한다 8175ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-evaluation.test.ts > 고정 TCA에서 안건 비교까지 실제 SQL·HTTP > 공통 비교를 원자 고정하고 재전송·재조회에도 같은 문서와 원천을 보존한다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ test/integration/http/enterprise/decision-workflow-evaluation.test.ts:421:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  22:38:33
+   Duration  21.80s (tests 39%, transform 31%, import 30%)
+

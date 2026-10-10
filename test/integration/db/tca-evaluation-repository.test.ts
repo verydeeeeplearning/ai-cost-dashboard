@@ -13,6 +13,7 @@ import { seedProjectFoundation, PROJECT_ID } from '../../support/platform-projec
 import { syntheticScenario } from '../../support/application'
 import {
   ARCHIVED_TCA_ARTIFACT_HASH,
+  ARCHIVED_A906_TCA_ARTIFACT_HASH,
   reproduceTcaForArtifact,
 } from '@/infrastructure/tca/engine-artifact-registry'
 const scope = { organizationId: ORG_ID, dataMode: 'demo' as const }
@@ -88,61 +89,64 @@ describe('TC 입력7·결과3의 고정 DB 실행', () => {
       },
     }
   }
-  it('보관 아티팩트의 기존 SQL 문서·해시·지문은 복원하고 신규 저장은 거부한다', async () => {
-    const { unitOfWork, record, fixed } = await seed()
-    const document = await reproduceTcaForArtifact(
-      { ...record.document, engineArtifactHash: ARCHIVED_TCA_ARTIFACT_HASH },
-      fixed,
-      hasher,
-    )
-    // 최적화 전 이미 저장된 행을 나타내는 격리 fixture다. 현행 writer로 과거 행을 만들지 않는다.
-    await database.client.query(
-      `insert into tca_evaluations(id,organization_id,data_mode,boundary_revision_id,ledger_revision_id,definition_revision_id,definition_service_id,engine_version,policy_version,input_hash,result_hash,fingerprint,document,created_by,created_at)
-       values($1,$2,$3,$4,$5,null,null,$6,$7,$8,$9,$10,$11,$12,$13)`,
-      [
-        record.id,
-        record.organizationId,
-        record.dataMode,
-        document.inputManifest.boundaryRevisionId,
-        document.inputManifest.ledgerRevisionId,
-        document.engineVersion,
-        document.policyVersion,
-        document.inputHash,
-        document.resultHash,
-        document.fingerprint,
-        JSON.stringify(document),
-        record.createdBy,
-        record.createdAt,
-      ],
-    )
-    const readBytes = () =>
-      database.client.query<{
-        document: string
-        input_hash: string
-        result_hash: string
-        fingerprint: string
-      }>(
-        'select document::text,input_hash,result_hash,fingerprint from tca_evaluations where id=$1',
-        [record.id],
+  it.each([ARCHIVED_TCA_ARTIFACT_HASH, ARCHIVED_A906_TCA_ARTIFACT_HASH])(
+    '보관 아티팩트 %s의 기존 SQL 문서·해시·지문은 복원하고 신규 저장은 거부한다',
+    async (artifactHash) => {
+      const { unitOfWork, record, fixed } = await seed()
+      const document = await reproduceTcaForArtifact(
+        { ...record.document, engineArtifactHash: artifactHash },
+        fixed,
+        hasher,
       )
-    const before = await readBytes()
-    expect(
-      (
-        await unitOfWork.readSnapshot(({ tcaEvaluations }) =>
-          tcaEvaluations.getById(scope, record.id),
+      // 최적화 전 이미 저장된 행을 나타내는 격리 fixture다. 현행 writer로 과거 행을 만들지 않는다.
+      await database.client.query(
+        `insert into tca_evaluations(id,organization_id,data_mode,boundary_revision_id,ledger_revision_id,definition_revision_id,definition_service_id,engine_version,policy_version,input_hash,result_hash,fingerprint,document,created_by,created_at)
+       values($1,$2,$3,$4,$5,null,null,$6,$7,$8,$9,$10,$11,$12,$13)`,
+        [
+          record.id,
+          record.organizationId,
+          record.dataMode,
+          document.inputManifest.boundaryRevisionId,
+          document.inputManifest.ledgerRevisionId,
+          document.engineVersion,
+          document.policyVersion,
+          document.inputHash,
+          document.resultHash,
+          document.fingerprint,
+          JSON.stringify(document),
+          record.createdBy,
+          record.createdAt,
+        ],
+      )
+      const readBytes = () =>
+        database.client.query<{
+          document: string
+          input_hash: string
+          result_hash: string
+          fingerprint: string
+        }>(
+          'select document::text,input_hash,result_hash,fingerprint from tca_evaluations where id=$1',
+          [record.id],
         )
-      )?.document,
-    ).toEqual(document)
-    await expect(
-      unitOfWork.writeSnapshot(({ tcaEvaluations }) =>
-        tcaEvaluations.insert({ ...record, id: randomUUID(), document }),
-      ),
-    ).rejects.toMatchObject({ code: 'ENGINE_VERSION_UNAVAILABLE' })
-    expect((await readBytes()).rows).toEqual(before.rows)
-    expect(
-      (await database.client.query('select count(*)::int as count from tca_evaluations')).rows,
-    ).toEqual([{ count: 1 }])
-  })
+      const before = await readBytes()
+      expect(
+        (
+          await unitOfWork.readSnapshot(({ tcaEvaluations }) =>
+            tcaEvaluations.getById(scope, record.id),
+          )
+        )?.document,
+      ).toEqual(document)
+      await expect(
+        unitOfWork.writeSnapshot(({ tcaEvaluations }) =>
+          tcaEvaluations.insert({ ...record, id: randomUUID(), document }),
+        ),
+      ).rejects.toMatchObject({ code: 'ENGINE_VERSION_UNAVAILABLE' })
+      expect((await readBytes()).rows).toEqual(before.rows)
+      expect(
+        (await database.client.query('select count(*)::int as count from tca_evaluations')).rows,
+      ).toEqual([{ count: 1 }])
+    },
+  )
   it('기존 artifact 미기록 결과의 원래 입력해시·지문을 복원하고 새 저장에는 요구한다', async () => {
     const { unitOfWork, record } = await seed()
     const { engineArtifactHash: _artifact, ...old } = record.document

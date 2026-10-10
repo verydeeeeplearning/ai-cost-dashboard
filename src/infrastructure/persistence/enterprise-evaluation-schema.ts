@@ -15,7 +15,7 @@ import { decisionTargetSchema, fixedEvaluationRunRefSchema } from './decision-ca
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const strings = z.array(z.string().min(1).max(200)).max(10000)
-const manifest = z.strictObject({
+export const decisionInputManifestSchema = z.strictObject({
   engineVersion: z.literal(ENTERPRISE_DECISION_ENGINE_VERSION),
   caseRevisionId: enterpriseUuidSchema,
   casePayloadHash: hash,
@@ -44,7 +44,7 @@ const manifest = z.strictObject({
   costBoundaryRevisionId: enterpriseUuidSchema.nullable(),
   reviewPolicyRevisionId: enterpriseUuidSchema.nullable(),
 })
-const alternativeResult = z.strictObject({
+export const decisionAlternativeResultSchema = z.strictObject({
   alternativeRevisionId: enterpriseUuidSchema,
   costs: z.strictObject({
     cash: enterpriseCostValueSchema,
@@ -89,8 +89,8 @@ export const enterpriseDecisionEvaluationDocumentSchema = z.strictObject({
   result: z.strictObject({
     ...enterpriseScopeSchema.shape,
     syntheticDependency: z.boolean(),
-    inputManifest: manifest,
-    alternativeResults: z.array(alternativeResult).min(1).max(1000),
+    inputManifest: decisionInputManifestSchema,
+    alternativeResults: z.array(decisionAlternativeResultSchema).min(1).max(1000),
     completeness: z.enum(['complete', 'partial']),
   }),
 })
