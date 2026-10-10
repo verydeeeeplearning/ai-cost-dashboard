@@ -44,6 +44,21 @@ export class DrizzleDecisionFeedMappingRepository implements DecisionFeedMapping
     )
     return rows.rows[0] ? this.parse(rows.rows[0]) : null
   }
+  async listCurrentForService(scope: EnterpriseScope, serviceId: string, limit: number) {
+    assertEnterpriseScope(scope)
+    assertEnterpriseUuid(serviceId)
+    if (!Number.isInteger(limit) || limit < 1 || limit > 65)
+      throw new PlatformError('MALFORMED_REQUEST')
+    const rows = await this.db.execute(sql`
+      with latest as (
+        select distinct on (source_id,service_key) * from enterprise_feed_mapping_revisions
+        where organization_id=${scope.organizationId} and data_mode=${scope.dataMode}
+        order by source_id,service_key,revision_no desc
+      ) select * from latest
+      where payload @> jsonb_build_object('segments',jsonb_build_array(jsonb_build_object('recipients',jsonb_build_array(jsonb_build_object('serviceId',${serviceId.toLowerCase()}::text)))))
+      order by source_id,service_key limit ${limit}`)
+    return rows.rows.map((row) => this.parse(row))
+  }
   async getRevision(scope: EnterpriseScope, id: string) {
     assertEnterpriseScope(scope)
     assertEnterpriseUuid(id)

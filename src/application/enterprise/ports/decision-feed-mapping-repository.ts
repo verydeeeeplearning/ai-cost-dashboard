@@ -7,6 +7,11 @@ export interface DecisionFeedMappingCodec {
   normalizeFields(input: unknown): DecisionFeedMappingFields
 }
 export interface DecisionFeedMappingReader {
+  listCurrentForService(
+    scope: EnterpriseScope,
+    serviceId: string,
+    limit: number,
+  ): Promise<readonly DecisionFeedMappingRevision[]>
   current(
     scope: EnterpriseScope,
     sourceId: string,

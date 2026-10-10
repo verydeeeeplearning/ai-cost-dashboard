@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-service-inputs.test.ts (10 tests | 1 failed) 16277ms
+   ❯ 서비스 문맥에서 원천 입력 자동 조립 HTTP (10)
+     × 빈 수집 확인으로 금액 입력 지문을 바꾸지 않고 backlog는 별도로 반영한다 1156ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > 빈 수집 확인으로 금액 입력 지문을 바꾸지 않고 backlog는 별도로 반영한다
+AssertionError: expected 'a1c080c17790e3f39b2c6c278d24a0f3dce08…' not to be 'a1c080c17790e3f39b2c6c278d24a0f3dce08…' // Object.is equality
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:102:37
+    100|     await ingest([], true)
+    101|     const backlog = await read()
+    102|     expect(backlog.fingerprint).not.toBe(first.fingerprint)
+       |                                     ^
+    103|     expect(backlog.warnings).toContain('COLLECTION_BACKLOG')
+    104|     expect(backlog.costs[0]).toMatchObject({ knownAmount: '60', hasUnr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  23:54:49
+   Duration  27.92s (tests 60%, import 22%, transform 18%)
+

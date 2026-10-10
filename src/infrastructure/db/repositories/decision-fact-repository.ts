@@ -12,10 +12,11 @@ import type {
 import {
   assertEnterpriseScope,
   assertEnterpriseUuid,
+  assertEnterprisePeriod,
   type EnterpriseScope,
 } from '@/domain/enterprise/context'
 import { parseDecisionFact } from '@/infrastructure/persistence/decision-fact-schema'
-import type { DecisionFactKind } from '@/domain/enterprise/decision-fact'
+import { DECISION_FACT_KINDS, type DecisionFactKind } from '@/domain/enterprise/decision-fact'
 import {
   assertDecisionFactIdentity,
   MAX_DECISION_FACT_LINEAGE_NODES,
@@ -41,6 +42,35 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
     private readonly database: PlatformDatabase,
     private readonly writable = false,
   ) {}
+  async listServiceCandidates(
+    scope: EnterpriseScope,
+    sourceId: string,
+    input: Parameters<DecisionFactRepository['listServiceCandidates']>[2],
+  ) {
+    scopeCheck(scope, sourceId)
+    assertDecisionFactIdentity({ sourceRecordKey: input.serviceKey, sourceRevision: '1' })
+    assertEnterprisePeriod(input.period)
+    if (
+      !Number.isInteger(input.limit) ||
+      input.limit < 1 ||
+      input.limit > 1001 ||
+      input.kinds.length < 1 ||
+      input.kinds.length > DECISION_FACT_KINDS.length ||
+      new Set(input.kinds).size !== input.kinds.length ||
+      input.kinds.some((kind) => !DECISION_FACT_KINDS.includes(kind))
+    )
+      throw new PlatformError('MALFORMED_REQUEST')
+    const rows = await this.database.execute(sql`
+      select * from enterprise_fact_records where organization_id=${scope.organizationId} and data_mode=${scope.dataMode}
+      and source_id=${sourceId} and service_key=${input.serviceKey}
+      and period_start < ${new Date(input.period.end)} and period_end > ${new Date(input.period.start)}
+      and kind in (${sql.join(
+        input.kinds.map((kind) => sql`${kind}`),
+        sql`,`,
+      )})
+      order by source_record_key,source_revision limit ${input.limit}`)
+    return rows.rows.map((row) => this.parseFactRow(row))
+  }
   async readLineage(scope: EnterpriseScope, sourceId: string, key: DecisionFactIdentity) {
     scopeCheck(scope, sourceId)
     assertDecisionFactIdentity(key)

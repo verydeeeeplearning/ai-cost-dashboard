@@ -19,7 +19,7 @@
 | 작업 브랜치 | `codex/windows-enterprise-integration`. 원본 바탕화면의 dirty 코드·과거 브랜치를 바꾸지 않습니다. |
 | 기존 범위 | [기존 계획](PLAN_enterprise-ai-economics-implementation.md)의 55개 작업·S01~S11·180개 수용 기준 유지 |
 | 완료된 재사용 | Main AppShell·PlatformTabs·디자인 토큰, 중복 셸·탭·표시 코드 정리. [실행 기록](../operations/enterprise-ai-economics/main-reuse-20261010/README.md) |
-| 최신 실행 상태 | DWI-01~05·07·09의 7개는 `verified_local`, DWI-06은 `implemented_local`, DWI-08·10~16의 8개는 `in_progress`, 나머지 32개는 `planned`입니다. DWI-16은 저장 TCA·현재 권리·공통 비교·고정 저장과 정확 엔진 재현을 연결했습니다. 자동 원천 조립·나머지 인식 기준·설계 oracle·선택/승인/보고·화면 소비는 남아 있습니다. 각 작업의 실제 범위·한계는 실행 원장을 따릅니다. |
+| 최신 실행 상태 | DWI-01~05·07·09의 7개는 `verified_local`, DWI-06은 `implemented_local`, DWI-08·10~16의 8개는 `in_progress`, 나머지 32개는 `planned`입니다. DWI-16은 저장 TCA·공통 비교·고정 저장·정확 엔진 재현에 서비스별 원천 자동 조회를 추가했습니다. 조회 자료의 원장/TCA 자동 저장·나머지 인식 기준·설계 oracle·선택/승인/보고·화면 소비는 남아 있습니다. 각 작업의 실제 범위·한계는 실행 원장을 따릅니다. |
 | 실제 고객 연결 | [현재 범위](enterprise-ai-economics/05-current-delivery-scope.md)의 CUSTOMER-01~05 보류. 합성 자동 feed로 제품 기능 구현 |
 | 운영 반영 | 계획·로컬 구현과 별도입니다. push·운영 migration·환경/연동 설정·태그는 사용자 지시를 별도로 확인합니다. |
 

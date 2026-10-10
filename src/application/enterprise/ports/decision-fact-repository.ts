@@ -1,4 +1,4 @@
-import type { EnterpriseScope } from '@/domain/enterprise/context'
+import type { EnterpriseScope, EnterprisePeriod } from '@/domain/enterprise/context'
 import type { DecisionFact, DecisionFactKind } from '@/domain/enterprise/decision-fact'
 import type {
   DecisionFactIdentity,
@@ -45,6 +45,16 @@ export interface CapturedDecisionFact {
   readonly parentPresent: boolean | null
 }
 export interface DecisionFactReader {
+  listServiceCandidates(
+    scope: EnterpriseScope,
+    sourceId: string,
+    input: {
+      readonly serviceKey: string
+      readonly period: EnterprisePeriod
+      readonly kinds: readonly DecisionFactKind[]
+      readonly limit: number
+    },
+  ): Promise<readonly DecisionFact[]>
   /** 불변 기록에서 계산한 읽기 전용 결과입니다. 미도착·분기는 임의의 최신 값으로 대체하지 않습니다. */
   readLineage(
     scope: EnterpriseScope,

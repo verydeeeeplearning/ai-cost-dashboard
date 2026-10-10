@@ -7,6 +7,7 @@ import {
   type EnterpriseCapabilities,
 } from '@/application/enterprise/capabilities'
 import { BusinessServices } from '@/application/enterprise/use-cases/services'
+import { ReadDecisionServiceInputs } from '@/application/enterprise/use-cases/read-decision-service-inputs'
 import type {
   EnterpriseTransactionalPorts,
   EnterpriseUnitOfWork,
@@ -57,6 +58,10 @@ const listQuery = z.strictObject({
 const readQuery = z.strictObject({
   dataMode: enterpriseDataModeSchema,
   revisionId: enterpriseUuidSchema.optional(),
+})
+const inputsQuery = z.strictObject({
+  dataMode: enterpriseDataModeSchema,
+  ...enterprisePeriodSchema.shape,
 })
 const cursorSchema = z.strictObject({
   version: z.literal(1),
@@ -119,6 +124,33 @@ export function createEnterpriseServiceRoutes(dependencies: EnterpriseServiceApi
       throw new PlatformError('NOT_FOUND')
   }
   return {
+    serviceDecisionInputs: defineRoute(
+      {
+        method: 'GET',
+        route: `${base}/:serviceId/decision-inputs`,
+        requires: ['database', 'auth'],
+        handle: async (context) => {
+          const { dataMode, ...period } = query(context.request, inputsQuery)
+          return {
+            status: 200,
+            body: await new ReadDecisionServiceInputs(dependencies).execute(
+              {
+                actor: await dependencies.currentActor.current(),
+                requestId: context.requestId,
+                now: dependencies.requestNow?.() ?? new Date(),
+              },
+              {
+                scope: { organizationId: routeId(context.params, 'organizationId'), dataMode },
+                serviceId: routeId(context.params, 'serviceId'),
+                period,
+              },
+            ),
+            headers: { 'Cache-Control': 'private, no-store' },
+          }
+        },
+      },
+      dependencies,
+    ),
     servicesCreate: defineMutationRoute(
       {
         method: 'POST',

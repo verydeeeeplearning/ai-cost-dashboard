@@ -242,6 +242,8 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 
 - 2026-10-10 DWI-16 후속: 공통 평가·TCA 연결·감사·멱등의 원자 저장과 현재 권리·정확 아티팩트 재현을 구현했습니다. 124개 시험, 정적·DB·아티팩트 검사 증거는 [저장 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-storage.md)과 [실행 결과](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-store/result.json)를 따릅니다. 0061은 격리 시험에만 적용했습니다. 원본 불일치가 있던 TCA/계획 투영은 과거 엔진을 보관해 수정했습니다. 자동 원천 조립과 나머지 비용·화면 연결이 남아 상태는 in_progress입니다.
 
+- 2026-10-11 DWI-16 후속: 서비스·기간만으로 현재 원천·매핑·정정 이력·고정 근거와 청구 부분합을 자동 조회하는 HTTP를 구현했습니다. 신규 14개 포함 58개 시험과 정적 검사는 [입력 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-inputs.md)과 [결과](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-inputs/result.json)를 따릅니다. 전체 TCA가 아니며 원장/TCA 자동 저장과 공개 입력·후속 화면 연결이 남아 in_progress입니다.
+
 ## DWI-17 계획 비용과 확정 청구의 대사
 
 - [ ] 완료 — 상태: `planned`. 단계: M3 공통 계산·그래프. 책임: 원가·백엔드 담당.

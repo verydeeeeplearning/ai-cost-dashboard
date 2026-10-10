@@ -65,11 +65,13 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
       latest: feedSyncRuns.latest.bind(feedSyncRuns),
     },
     feedMappings: {
+      listCurrentForService: feedMappings.listCurrentForService.bind(feedMappings),
       current: feedMappings.current.bind(feedMappings),
       getRevision: feedMappings.getRevision.bind(feedMappings),
       findCommand: feedMappings.findCommand.bind(feedMappings),
     },
     facts: {
+      listServiceCandidates: facts.listServiceCandidates.bind(facts),
       readLineage: facts.readLineage.bind(facts),
       getCheckpoint: facts.getCheckpoint.bind(facts),
       getReceipt: facts.getReceipt.bind(facts),
