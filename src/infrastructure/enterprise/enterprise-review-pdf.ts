@@ -86,6 +86,25 @@ function reviewSummary(report: EnterpriseReviewReport): readonly (readonly [stri
         ] as const,
     )
   }
+  if (doc.format === 'ai-cost-dashboard/decision-workflow-evaluation') {
+    return [
+      [
+        '비용 기준',
+        doc.result.inputManifest.comparisonScope.costBasis === 'cash' ? '현금' : '기간 원가',
+      ],
+      ...doc.result.alternativeResults.flatMap(
+        (alternative) =>
+          [
+            [`대안 ${alternative.alternativeRevisionId} · 원가`, costText(alternative.totalCost)],
+            [
+              `대안 ${alternative.alternativeRevisionId} · 유효 결과 단가`,
+              costText(alternative.unitCost),
+            ],
+          ] as const,
+      ),
+      ['선택·성과', '이 고정 비교는 승인이나 실현 현금 절감을 확인하지 않습니다.'],
+    ]
+  }
   return [
     [
       '비용',

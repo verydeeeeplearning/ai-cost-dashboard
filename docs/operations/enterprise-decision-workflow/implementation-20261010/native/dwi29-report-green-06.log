@@ -1,0 +1,133 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts (6 tests | 6 failed) 16495ms
+   ❯ 워크플로 고정 평가의 보고 조회 (6)
+     × 원 문서·미확인 부분값·시연 의존과 TCA 참조를 그대로 반환하고 GET은 쓰지 않습니다 301ms
+     × 워크플로 packet의 요청자 없는 권리 검사는 닫힌 상태로 실패합니다 299ms
+     × 고정 fingerprint와 자료 모드 불일치는 보고를 반환하지 않습니다 320ms
+     × 워크플로 선택 기록은 selected로 조회하고 고정 비교를 승인이나 실현 절감으로 바꾸지 않습니다 1123ms
+     × 모델 운영 근거의 읽기권이 남아도 내부 보고권 거부는 보고를 차단합니다 390ms
+     × 처리권만 회수해도 기존 보고는 유지하고 읽기권 회수 뒤 전체 보고는 차단합니다 354ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts > 워크플로 고정 평가의 보고 조회 > 원 문서·미확인 부분값·시연 의존과 TCA 참조를 그대로 반환하고 GET은 쓰지 않습니다
+TypeError: model.model.alternatives is not iterable
+ ❯ modelSources src/infrastructure/db/repositories/enterprise-review-reader.ts:571:47
+    569|             sourceRevisionId: source.sourceRevisionId,
+    570|           })
+    571|         for (const alternative of model.model.alternatives)
+       |                                               ^
+    572|           if (alternative.laborBasis)
+    573|             a.sources.push({
+ ❯ DrizzleEnterpriseReviewReader.inspectTcaInputs src/infrastructure/db/repositories/enterprise-review-reader.ts:611:5
+ ❯ DrizzleEnterpriseReviewReader.getFixed src/infrastructure/db/repositories/enterprise-review-reader.ts:393:7
+ ❯ DrizzleEnterpriseReviewReader.getFixed src/infrastructure/db/repositories/enterprise-review-reader.ts:290:34
+ ❯ test/integration/http/enterprise/decision-workflow-reviews.test.ts:43:22
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts > 워크플로 고정 평가의 보고 조회 > 워크플로 packet의 요청자 없는 권리 검사는 닫힌 상태로 실패합니다
+AssertionError: expected TypeError: model.model.alternatives is no… to match object { code: 'FORBIDDEN' }
+
+- Expected
++ Received
+
+- {
+-   "code": "FORBIDDEN",
++ TypeError {
++   "message": "model.model.alternatives is not iterable",
+  }
+
+ ❯ test/integration/http/enterprise/decision-workflow-reviews.test.ts:87:6
+     85|         )
+     86|       }),
+     87|     ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+       |      ^
+     88|   })
+     89|   it('고정 fingerprint와 자료 모드 불일치는 보고를 반환하지 않습니다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts > 워크플로 고정 평가의 보고 조회 > 고정 fingerprint와 자료 모드 불일치는 보고를 반환하지 않습니다
+AssertionError: expected 500 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 500
+
+ ❯ test/integration/http/enterprise/decision-workflow-reviews.test.ts:90:49
+     88|   })
+     89|   it('고정 fingerprint와 자료 모드 불일치는 보고를 반환하지 않습니다', async () => {
+     90|     expect((await read('0'.repeat(64))).status).toBe(409)
+       |                                                 ^
+     91|     expect((await read(saved.document.fingerprint, 'customer')).status…
+     92|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts > 워크플로 고정 평가의 보고 조회 > 워크플로 선택 기록은 selected로 조회하고 고정 비교를 승인이나 실현 절감으로 바꾸지 않습니다
+TypeError: model.model.alternatives is not iterable
+ ❯ modelSources src/infrastructure/db/repositories/enterprise-review-reader.ts:571:47
+    569|             sourceRevisionId: source.sourceRevisionId,
+    570|           })
+    571|         for (const alternative of model.model.alternatives)
+       |                                               ^
+    572|           if (alternative.laborBasis)
+    573|             a.sources.push({
+ ❯ DrizzleEnterpriseReviewReader.inspectTcaInputs src/infrastructure/db/repositories/enterprise-review-reader.ts:611:5
+ ❯ DrizzleEnterpriseReviewReader.getFixed src/infrastructure/db/repositories/enterprise-review-reader.ts:393:7
+ ❯ DrizzleEnterpriseReviewReader.getFixed src/infrastructure/db/repositories/enterprise-review-reader.ts:290:34
+ ❯ test/integration/http/enterprise/decision-workflow-reviews.test.ts:109:22
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts > 워크플로 고정 평가의 보고 조회 > 모델 운영 근거의 읽기권이 남아도 내부 보고권 거부는 보고를 차단합니다
+AssertionError: expected 500 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 500
+
+ ❯ test/integration/http/enterprise/decision-workflow-reviews.test.ts:135:35
+    133|     )
+    134|     const before = await fixture.counts()
+    135|     expect((await read()).status).toBe(403)
+       |                                   ^
+    136|     expect(await fixture.counts()).toEqual(before)
+    137|     await reviewer.execute(f.context.actor, context, f.planning.privat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts > 워크플로 고정 평가의 보고 조회 > 처리권만 회수해도 기존 보고는 유지하고 읽기권 회수 뒤 전체 보고는 차단합니다
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/integration/http/enterprise/decision-workflow-reviews.test.ts:163:35
+    161|     )
+    162|     const before = await fixture.counts()
+    163|     expect((await read()).status).toBe(200)
+       |                                   ^
+    164|     await expect(
+    165|       uow.readSnapshot(async (tx) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  08:14:11
+   Duration  23.89s (tests 69%, transform 22%, import 8%)
+

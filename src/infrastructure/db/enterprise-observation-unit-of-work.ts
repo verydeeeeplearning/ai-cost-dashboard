@@ -1,3 +1,4 @@
+import { DrizzleDecisionWorkSignalStore } from './repositories/decision-work-signal-store'
 import {
   evidenceTargets,
   requireEvidenceReferenceAccess,
@@ -185,8 +186,10 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
         packet,
         ['read', 'process', 'internal_report'],
         context.now.toISOString(),
+        context,
       )
-    else
+    else {
+      await reader.requireSourceUses(packet, ['read'], context.now.toISOString(), context)
       for (const source of packet.sources) {
         const control = await this.evidence.getSourceControl(
           source.context,
@@ -202,6 +205,7 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
         )
           throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
       }
+    }
   }
   async require(
     scope: EnterpriseScope,
@@ -236,7 +240,9 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
         await this.evaluationAccess(context, scope, 'economic', id, purpose)
         return
       }
-      const decision = await this.ports.evaluations.getById(scope, id)
+      const decision =
+        (await this.ports.evaluations.getById(scope, id)) ??
+        (await this.ports.evaluations.getWorkflowById(scope, id))
       if (decision) {
         const fixed = await this.ports.cases.getRevision(scope, decision.caseRevisionId)
         if (
@@ -401,6 +407,7 @@ export function createObservationTransactionalPorts(
   const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
   return {
     ...common,
+    workSignals: new DrizzleDecisionWorkSignalStore(db, true),
     observations,
     observationRights: new DrizzleObservationSourceRightsReader(evidence),
     observationReferences: new DrizzleObservationReferenceReader(
@@ -423,6 +430,7 @@ export class DrizzleEnterpriseObservationUnitOfWork implements EnterpriseObserva
       const evidence = new DrizzleEnterpriseEvidenceRepository(db)
       return work({
         ...common,
+        workSignals: new DrizzleDecisionWorkSignalStore(db),
         observations: {
           getRevision: observations.getRevision.bind(observations),
           current: observations.current.bind(observations),

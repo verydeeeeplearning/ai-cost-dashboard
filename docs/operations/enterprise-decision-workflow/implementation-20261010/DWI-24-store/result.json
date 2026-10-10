@@ -1,0 +1,106 @@
+{
+  "status": "implemented_storage_slice_pending_root_gate_and_ui",
+  "migration": "0070_decision_work_signal_occurrences",
+  "red": {
+    "run": "dwi24-store-red01",
+    "actual": "new application module missing"
+  },
+  "green": [
+    {
+      "run": "dwi24-store-green06",
+      "files": 2,
+      "tests": 8
+    },
+    {
+      "run": "dwi24-store-history01",
+      "files": 1,
+      "tests": 2
+    },
+    {
+      "run": "dwi24-store-rights01",
+      "files": 1,
+      "tests": 3
+    },
+    {
+      "run": "dwi24-store-final02",
+      "files": 1,
+      "tests": 3
+    }
+  ],
+  "checks": {
+    "format": ["dwi24-store-format01", "dwi24-store-format02"],
+    "lint": ["dwi24-store-lint01", "dwi24-store-lint02"],
+    "schema_diff": "dwi24-store-metadata-diff02: No schema changes, nothing to migrate"
+  },
+  "sourceHashes": {
+    "src/application/enterprise/ports/decision-work-signal-store.ts": "bbaa4148f344cb0a63099ac3fb36de6ae7c08d080cff5709a38b41d177454087",
+    "src/application/enterprise/ports/observation-unit-of-work.ts": "7353c5a84069c65049e633da9ba7e3124799162c8f246ca752b8decb2dbaa9fe",
+    "src/application/enterprise/use-cases/manage-decision-work-signals.ts": "9cb4b43283aff1881b41d55e6f9bf11e819a84c8be1948d8a7dd3482a9c65ff6",
+    "src/application/enterprise/use-cases/observations.ts": "5db2d42168d2136dbb4082207e2d32febc8f5c4ebdc23fdbb0c911ff3b3c374b",
+    "src/application/enterprise/use-cases/record-billing-correction-signals.ts": "7d28924c98eee04645d270fe5a1339be7140aa769f13c340f3fdd05e7543cac9",
+    "src/infrastructure/persistence/decision-work-signal-schema.ts": "1a9899827d66d337aa52a75b6e0342279a62a9fa709f00486d112015b6a5b741",
+    "src/infrastructure/db/repositories/decision-work-signal-store.ts": "06a796f44f73324ab822620f4e9af4df2ed4fb1a9b808ef00e3ea121b90129b1",
+    "src/infrastructure/db/enterprise-observation-unit-of-work.ts": "3388813feef86eecc54b948ebd1f821e1c33bde49a3f6ce91539fff35f7012a1",
+    "src/infrastructure/db/schema/enterprise-work-signals.ts": "af70a1a526e428ccdd29ca604b306b9884aa61cd1860024de95095b5fc3d6d18",
+    "src/infrastructure/db/schema/index.ts": "cf73c5be829dcf66da3abf1d96a5de69f47b745b3951665064c6018bf6be88eb",
+    "src/infrastructure/http/routes/enterprise-decision-work-signals-api.ts": "477cf5e57f4123514da07a6bf90d1d11c9c8a8d388ddaaece509b4f3c67613a3",
+    "src/domain/platform/audit/audit-action.ts": "cc7060d277704d289bca6d8182b26531ddcf9eb0dd1ff6644178444f302dafcf",
+    "src/presentation/copy.ts": "ddfd9a004bc0e90866a956f2abd88dfe66f952d330c856d30227f9cad953a975",
+    "drizzle/0070_decision_work_signal_occurrences.sql": "a6811fd326b25ab1b6d093aceaeabe534c5b01f642ba7f8a4f6a5ae36494b9ca",
+    "drizzle/meta/0070_snapshot.json": "e5c45c9fcff01f1aa3277fbbc0c19ba3af3e609939e9bc73aebaf8fdd5928f71",
+    "drizzle/meta/_journal.json": "d835ca057c6516906d28b99471fc166ebb2ba9fff7160f7b30eee2d8c0ec50f3",
+    "test/support/decision-work-signal-store.ts": "2c22920a5855d2815ba7c6e3508f7261deaa747526596adb8abfa331cc69fee4",
+    "test/integration/http/enterprise/decision-work-signal-store.test.ts": "9bb82f874be8a5b5dc1afc3d1657255b94ed16fe1a516e10ceb4c6147acd40a2"
+  },
+  "sourceFiles": [
+    "src/application/enterprise/ports/decision-work-signal-store.ts",
+    "src/application/enterprise/ports/observation-unit-of-work.ts",
+    "src/application/enterprise/use-cases/manage-decision-work-signals.ts",
+    "src/application/enterprise/use-cases/observations.ts",
+    "src/application/enterprise/use-cases/record-billing-correction-signals.ts",
+    "src/infrastructure/persistence/decision-work-signal-schema.ts",
+    "src/infrastructure/db/repositories/decision-work-signal-store.ts",
+    "src/infrastructure/db/enterprise-observation-unit-of-work.ts",
+    "src/infrastructure/db/schema/enterprise-work-signals.ts",
+    "src/infrastructure/db/schema/index.ts",
+    "src/infrastructure/http/routes/enterprise-decision-work-signals-api.ts",
+    "src/domain/platform/audit/audit-action.ts",
+    "src/presentation/copy.ts",
+    "drizzle/0070_decision_work_signal_occurrences.sql",
+    "drizzle/meta/0070_snapshot.json",
+    "drizzle/meta/_journal.json",
+    "test/support/decision-work-signal-store.ts",
+    "test/integration/http/enterprise/decision-work-signal-store.test.ts"
+  ],
+  "engineChange": false,
+  "customerIntegration": false,
+  "limitations": [
+    "D01/D04 UI and partial authorized list remain",
+    "strict detail denies when any parent source is unreadable",
+    "source entities per bundle capped at128; revision history retained",
+    "unconfirmed contract date/metric inputs and nonbilling correction cause are not fabricated",
+    "root full quality gates pending",
+    "automatic new cost/quality/normal observation consumer remains; reducer/storage support is separate"
+  ],
+  "rootChecks": {
+    "decision-actions-typecheck-fixed": "PASS",
+    "decision-actions-db-fixed": "PASS",
+    "decision-actions-arch": "PASS",
+    "decision-actions-static": "PASS",
+    "legacy_observation_correction_report_regression": "running at handoff",
+    "integrated_lint": "running at handoff"
+  },
+  "integrationFollowup": {
+    "journalWhenCorrection": {
+      "priorEntry": 1791770400004,
+      "incorrectNew": 1791673196221,
+      "correctedNew": 1791770400005,
+      "oldJournalSha256": "719264a25f4bbe873414d417f6dd45b6a10374f97d1fcef6573c24ce95f244de",
+      "newJournalSha256": "d835ca057c6516906d28b99471fc166ebb2ba9fff7160f7b30eee2d8c0ec50f3"
+    },
+    "run": "decision-actions-migration-order",
+    "testsPassed": 5,
+    "scope": "strict order unit tests and fresh/repeated PGlite migration record checks; not incremental PostgreSQL upgrade",
+    "remainingMetricConsumer": "production reviewData supports fixed outcome valid_outcomes/completion_count only; new cost/quality/normal samples still need a consumer"
+  }
+}

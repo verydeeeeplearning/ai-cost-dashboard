@@ -1,3 +1,4 @@
+import { ManageDecisionWorkSignals } from './manage-decision-work-signals'
 import { readProviderInput } from '@/application/providers/provider-input-access'
 import { providerCommercialCost } from '@/domain/providers/provider-input-consumption'
 import { summarizeRevenue } from '@/domain/enterprise/revenue-dataset'
@@ -612,6 +613,13 @@ export class Observations {
           sourceHash: null,
         },
       )
+      if (fixed.recordKind === 'review_signal')
+        await new ManageDecisionWorkSignals(this.dependencies).capture(
+          { ...c, actor },
+          input.scope,
+          fixed.id,
+          tx,
+        )
       return this.view(fixed)
     })
   }

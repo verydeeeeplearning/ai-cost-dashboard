@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DecisionWorkspaceAnalysis } from './decision-workspace-analysis'
 import { DecisionWorkspaceModelCosts } from './decision-workspace-model-costs'
+import { DecisionWorkspaceLabor } from './decision-workspace-labor'
+import { DecisionWorkspaceRecord } from './decision-workspace-record'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type {
   DecisionWorkspaceDto,
@@ -35,6 +37,7 @@ interface Props {
   readonly evaluationRunId: string | null
   readonly identityKey: string
   readonly canEvaluate: boolean
+  readonly canRecord?: boolean
   readonly onEvaluation: (id: string) => void
 }
 type State =
@@ -52,6 +55,7 @@ export function DecisionWorkspaceClient(props: Props) {
     props.caseId,
     props.evaluationRunId,
     props.canEvaluate,
+    props.canRecord,
   ].join(':')
   return <WorkspaceTarget key={key} {...props} />
 }
@@ -61,12 +65,14 @@ function WorkspaceTarget({
   caseId,
   evaluationRunId,
   canEvaluate,
+  canRecord = false,
   onEvaluation,
 }: Props) {
   const client = useMemo(() => new DecisionWorkspaceApiClient(api), [api])
   const cases = useMemo(() => new EnterpriseDecisionApiClient(api), [api])
   const [state, setState] = useState<State>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
+  const [modelRevision, setModelRevision] = useState(0)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [detail, setDetail] = useState<{
@@ -271,6 +277,7 @@ function WorkspaceTarget({
           view={view}
           analysis={
             <DecisionWorkspaceAnalysis
+              key={modelRevision}
               api={api}
               view={view}
               canEvaluate={canEvaluate}
@@ -278,17 +285,35 @@ function WorkspaceTarget({
             />
           }
           modelCosts={
-            <DecisionWorkspaceModelCosts
-              api={api}
-              view={view}
-              canEvaluate={canEvaluate}
-              onEvaluation={onEvaluation}
-              onDenied={clearForDenied}
-            />
+            <>
+              <DecisionWorkspaceModelCosts
+                key={modelRevision}
+                api={api}
+                view={view}
+                canEvaluate={canEvaluate}
+                onEvaluation={onEvaluation}
+                onDenied={clearForDenied}
+              />
+              <DecisionWorkspaceLabor
+                api={api}
+                view={view}
+                canEvaluate={canEvaluate}
+                onFixed={() => setModelRevision((value) => value + 1)}
+                onDenied={clearForDenied}
+              />
+            </>
           }
           onDetails={(graph, point) => void openDetails(graph, point)}
           onEvaluate={() => void evaluate()}
           busy={busy}
+        />
+      )}
+      {view && (
+        <DecisionWorkspaceRecord
+          api={api}
+          view={view}
+          canRecord={canRecord}
+          onDenied={clearForDenied}
         />
       )}
       {detail && (

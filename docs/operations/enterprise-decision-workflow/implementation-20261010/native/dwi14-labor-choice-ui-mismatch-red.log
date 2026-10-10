@@ -1,0 +1,73 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-labor.test.tsx (5 tests | 1 failed | 4 skipped) 1381ms
+   ❯ 공개 임금의 명시 선택 (5)
+     × 저장 응답과 다시 읽은 근거가 다르면 완료로 표시하지 않는다 1378ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-labor.test.tsx > 공개 임금의 명시 선택 > 저장 응답과 다시 읽은 근거가 다르면 완료로 표시하지 않는다
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33maria-label[39m=[32m"공개 임금으로 인건비 검토"[39m
+      [33mclass[39m=[32m"_workspace_6f8a34"[39m
+    [36m>[39m
+      [36m<h3>[39m
+        [0m공개 임금으로 인건비 검토[0m
+      [36m</h3>[39m
+      [36m<p>[39m
+        [0m통계와 적용 대안을 선택하면 저장된 업무 시간으로 계산합니다. 사내 실측 급여가 아닌 추정이며, 기업 부담금은 미확인으로 남습니다.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0m임금 근거를 고정했습니다. 대안 비용을 다시 검토하고 후속 평가를 저장하세요.[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33maria-label[39m=[32m"공개 임금으로 인건비 검토"[39m
+      [33mclass[39m=[32m"_workspace_6f8a34"[39m
+    [36m>[39m
+      [36m<h3>[39m
+        [0m공개 임금으로 인건비 검토[0m
+      [36m</h3>[39m
+      [36m<p>[39m
+        [0m통계와 적용 대안을 선택하면 저장된 업무 시간으로 계산합니다. 사내 실측 급여가 아닌 추정이며, 기업 부담금은 미확인으로 남습니다.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0m임금 근거를 고정했습니다. 대안 비용을 다시 검토하고 후속 평가를 저장하세요.[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-workspace-labor.test.tsx:104:18
+    102|     const f=await setup([], 'c'.repeat(64))
+    103|     fireEvent.click(screen.getByRole('button',{name:'임금 근거 고정'}))
+    104|     await screen.findByRole('alert')
+       |                  ^
+    105|     expect(f.onFixed).not.toHaveBeenCalled()
+    106|     expect(screen.queryByRole('status')).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  08:04:40
+   Duration  33.20s (environment 73%, setup 14%, transform 5%, tests 4%, import 4%)
+

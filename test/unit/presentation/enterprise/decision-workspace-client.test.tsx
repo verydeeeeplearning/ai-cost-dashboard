@@ -41,7 +41,17 @@ describe('안건 화면의 요청·권한·재시도', () => {
     }
     const api = new PlatformApiClient({
       getToken: async () => 'synthetic-ui-session',
-      fetcher: vi.fn(async (url) => json(String(url).includes('/graphs/') ? detail : view)),
+      fetcher: vi.fn(async (url) =>
+        json(
+          String(url).includes('/graphs/')
+            ? detail
+            : String(url)
+                  .split('?')[0]!
+                  .endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
+              ? view.decisionCase
+              : view,
+        ),
+      ),
     })
     render(
       <DecisionWorkspaceClient
@@ -64,7 +74,11 @@ describe('안건 화면의 요청·권한·재시도', () => {
     const fetcher = vi.fn(async (url: string | URL | Request) =>
       String(url).includes('/graphs/')
         ? json({ code: 'FORBIDDEN', message: '현재 조회 권한이 없습니다.' }, 403)
-        : json(view),
+        : json(
+            String(url).split('?')[0]!.endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
+              ? view.decisionCase
+              : view,
+          ),
     )
     const api = new PlatformApiClient({ getToken: async () => 'synthetic-ui-session', fetcher })
     render(
@@ -79,7 +93,7 @@ describe('안건 화면의 요청·권한·재시도', () => {
       />,
     )
     const button = await screen.findByRole('button', { name: '현행 상담 지원 비용 근거' })
-    expect(screen.queryByRole('combobox')).toBeNull()
+    expect((screen.getByLabelText('검토 결과') as HTMLSelectElement).disabled).toBe(true)
     expect(screen.queryByRole('button', { name: '검토안 고정' })).toBeNull()
     fireEvent.click(button)
     await screen.findByRole('heading', { name: '안건을 불러오지 못했습니다' })
@@ -100,7 +114,17 @@ describe('안건 화면의 요청·권한·재시도', () => {
     }
     const api = new PlatformApiClient({
       getToken: async () => 'synthetic-ui-session',
-      fetcher: vi.fn(async (url) => json(String(url).includes('/graphs/') ? detail : view)),
+      fetcher: vi.fn(async (url) =>
+        json(
+          String(url).includes('/graphs/')
+            ? detail
+            : String(url)
+                  .split('?')[0]!
+                  .endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
+              ? view.decisionCase
+              : view,
+        ),
+      ),
     })
     render(
       <DecisionWorkspaceClient

@@ -1,0 +1,25 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/use-cases/read-decision-labor-options.ts(180,13): error TS2322: Type 'string | null' is not assignable to type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/application/enterprise/use-cases/read-decision-labor-options.ts(186,13): error TS2322: Type 'string | null' is not assignable to type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/infrastructure/http/routes/enterprise-decision-work-signals-api.ts(16,510): error TS2345: Argument of type 'string | string[] | undefined' is not assignable to parameter of type 'string | undefined'.
+  Type 'string[]' is not assignable to type 'string'.
+src/infrastructure/http/routes/enterprise-decision-work-signals-api.ts(16,567): error TS2345: Argument of type 'string | string[] | undefined' is not assignable to parameter of type 'string | undefined'.
+  Type 'string[]' is not assignable to type 'string'.
+src/infrastructure/http/routes/enterprise-decision-work-signals-api.ts(17,214): error TS2345: Argument of type 'string | string[] | undefined' is not assignable to parameter of type 'string | undefined'.
+  Type 'string[]' is not assignable to type 'string'.
+src/infrastructure/http/routes/enterprise-decision-work-signals-api.ts(17,271): error TS2345: Argument of type 'string | string[] | undefined' is not assignable to parameter of type 'string | undefined'.
+  Type 'string[]' is not assignable to type 'string'.
+src/infrastructure/http/routes/enterprise-decision-work-signals-api.ts(17,378): error TS2345: Argument of type 'string | string[] | undefined' is not assignable to parameter of type 'string | undefined'.
+  Type 'string[]' is not assignable to type 'string'.
+src/infrastructure/http/routes/enterprise-decision-work-signals-api.ts(17,435): error TS2345: Argument of type 'string | string[] | undefined' is not assignable to parameter of type 'string | undefined'.
+  Type 'string[]' is not assignable to type 'string'.
+src/presentation/components/platform/audit-log.tsx(134,24): error TS7053: Element implicitly has an 'any' type because expression of type 'ActivityAction' can't be used to index type '{ readonly 'enterprise.quality_binding_registered': "고정 품질 해석 정책 등록"; readonly 'enterprise.quality_binding_withdrawn': "고정 품질 해석 정책 철회"; readonly 'enterprise.analysis_model_fixed': "수요·운영 분석 모델 고정"; ... 129 more ...; readonly 'comparison.created': "저장 비교 생성"; }'.
+  Property 'enterprise.work_signal_changed' does not exist on type '{ readonly 'enterprise.quality_binding_registered': "고정 품질 해석 정책 등록"; readonly 'enterprise.quality_binding_withdrawn': "고정 품질 해석 정책 철회"; readonly 'enterprise.analysis_model_fixed': "수요·운영 분석 모델 고정"; ... 129 more ...; readonly 'comparison.created': "저장 비교 생성"; }'.
+test/integration/http/enterprise/decision-labor-options.test.ts(162,10): error TS2571: Object is of type 'unknown'.
+test/integration/http/enterprise/decision-labor-options.test.ts(182,10): error TS18046: 'result.body' is of type 'unknown'.
+ ELIFECYCLE  Command failed with exit code 2.

@@ -39,6 +39,13 @@ import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
 import { supportChargeSourceId } from '@/domain/tca/support-charge-revision'
 import { tcaDecisionInputReferences } from '@/application/tca/decision-input-access'
 import { readTcaSupportBindings } from '@/application/tca/fixed-support-charges'
+import type { RequestContext } from '@/application/platform/request-context'
+import { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
+import { enterpriseCapabilities } from '@/application/enterprise/capabilities'
+import { createEnterpriseReadPorts, DrizzleEnterpriseUnitOfWork } from '../enterprise-unit-of-work'
+import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
+import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
+import { FixedEnterprisePublicObservationReader } from '@/infrastructure/enterprise/fixed-public-observation-reader'
 const present = <T>(value: T | null | undefined): T => {
   if (value == null) throw new PlatformError('NOT_FOUND')
   return value
@@ -261,7 +268,9 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
       }
     }
     if (kind === 'decision') {
-      const row = await this.common.evaluations.getById(scope, runId)
+      const row =
+        (await this.common.evaluations.getById(scope, runId)) ??
+        (await this.common.evaluations.getWorkflowById(scope, runId))
       if (!row) return null
       const revision = present(await this.common.cases.getRevision(scope, row.caseRevisionId)),
         identity = present(await this.common.cases.getById(scope, revision.entityId))
@@ -274,7 +283,23 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
               ? t.contractRevisionId
               : t.portfolioRevisionId,
       )
-      for (const pinned of row.document.result.inputManifest.alternativeRevisions) {
+      const manifest = row.document.result.inputManifest
+      const caseInput = 'caseInput' in manifest ? manifest.caseInput : manifest
+      if ('tcaInputs' in manifest)
+        for (const ref of manifest.tcaInputs) {
+          const packet = present(await this.getFixed(scope, 'tca', ref.runId))
+          if (
+            packet.fixed?.fingerprint !== ref.fingerprint ||
+            packet.fixed.inputHash !== ref.inputHash ||
+            packet.fixed.resultHash !== ref.resultHash
+          )
+            throw new PlatformError('FINGERPRINT_CHANGED')
+          a.references.push(...packet.references)
+          a.sources.push(...packet.sources)
+          a.engineRefs.push(...packet.engineRefs)
+          a.syntheticDependency ||= packet.syntheticDependency
+        }
+      for (const pinned of caseInput.alternativeRevisions) {
         const alternative = present(
           await this.common.cases.getAlternativeRevision(scope, pinned.id),
         )
@@ -318,6 +343,7 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
                 : 'validation_requested'
             : 'frozen'
       return {
+        scope,
         candidate: {
           key: `decision:${runId}`,
           createdAt: row.createdAt,
@@ -520,6 +546,69 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
     ledger: CostLedgerRevision,
     a: Dependencies,
   ) {
+    const models = new Set<string>()
+    const modelSources = async (source: CostLedgerRevision, depth = 0): Promise<void> => {
+      for (const line of source.lines) {
+        const marker = line.sourceDecisionModel
+        if (!marker || models.has(marker.model.sourceManifestHash)) continue
+        if (depth >= 32) throw new PlatformError('INTEGRITY_VIOLATION')
+        if (!this.common.analysisModels || !this.common.operations)
+          throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+        const model = present(
+          await this.common.analysisModels.getByManifestHash(
+            boundary,
+            marker.model.sourceManifestHash,
+          ),
+        )
+        if (model.id !== marker.model.id || model.payloadHash !== marker.model.hash)
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        models.add(model.sourceManifestHash)
+        for (const source of model.publicSources)
+          a.sources.push({
+            context: { scope: 'public' },
+            sourceRevisionId: source.sourceRevisionId,
+          })
+        for (const alternative of model.model.segments.flatMap((segment) => segment.alternatives))
+          if (alternative.laborBasis)
+            a.sources.push({
+              context: { scope: 'public' },
+              sourceRevisionId: alternative.laborBasis.sourceRevisionId,
+            })
+        for (const pin of model.sourcePins.filter((pin) => pin.kind === 'operating')) {
+          const operating = present(await this.common.operations.getRevision(boundary, pin.id))
+          if (operating.payloadHash !== pin.hash) throw new PlatformError('INTEGRITY_VIOLATION')
+          await this.inspect(boundary, [operating], [operating.serviceRevisionId], a)
+        }
+        const parent = present(
+          await this.common.evaluations.getWorkflowById(boundary, model.selection.evaluationRunId),
+        )
+        for (const ref of parent.document.result.inputManifest.tcaInputs) {
+          const tca = present(await this.common.tcaEvaluations.getById(boundary, ref.runId))
+          if (tca.document.fingerprint !== ref.fingerprint)
+            throw new PlatformError('FINGERPRINT_CHANGED')
+          const parentLedger = present(
+            await this.common.costLedgers.getLedgerRevision(
+              boundary,
+              tca.document.inputManifest.ledgerRevisionId,
+            ),
+          )
+          const parentBoundary = present(
+            await this.common.costLedgers.getBoundaryRevision(
+              boundary,
+              tca.document.inputManifest.boundaryRevisionId,
+            ),
+          )
+          const target =
+            parentBoundary.target.type === 'service'
+              ? parentBoundary.target.serviceRevisionId
+              : parentBoundary.id
+          for (const line of parentLedger.lines)
+            await this.inspect(boundary, [line], [line.id, target], a)
+          await modelSources(parentLedger, depth + 1)
+        }
+      }
+    }
+    await modelSources(ledger)
     const validateFacts = async (
       sourceBoundary: CostBoundaryRevision,
       source: CostLedgerRevision,
@@ -655,7 +744,41 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
     packet: EnterpriseReviewPacket,
     uses: readonly EnterpriseSourceUse[],
     at: string,
+    context?: RequestContext,
   ) {
+    const workflows = packet.engineRefs.filter(
+      (ref) => ref.format === 'ai-cost-dashboard/decision-workflow-evaluation',
+    )
+    if (workflows.length) {
+      if (!context || !packet.scope) throw new PlatformError('FORBIDDEN')
+      const scope = packet.scope
+      const now = new Date(at)
+      const current = createEnterpriseReadPorts(this.database, () => at)
+      const decisions = new EnterpriseDecisions({
+        unitOfWork: new DrizzleEnterpriseUnitOfWork(this.database, () => at),
+        hasher: new NodeSha256Hasher(),
+        ids: new CryptoIdGenerator(),
+        capabilities: enterpriseCapabilities(),
+        publicObservations: new FixedEnterprisePublicObservationReader(),
+      })
+      for (const ref of workflows) {
+        const revision = present(await this.common.cases.getRevision(scope, ref.revisionId))
+        const checked = await decisions.readWorkflowEvaluationInSnapshot(
+          { ...context, now },
+          { scope, caseId: revision.entityId, evaluationRunId: ref.runId },
+          { now: () => at },
+          current,
+          uses.includes('process') ? 'process' : 'read',
+        )
+        if (
+          checked.caseRevisionId !== ref.revisionId ||
+          checked.document.fingerprint !== ref.fingerprint ||
+          checked.document.inputManifestHash !== ref.inputHash ||
+          checked.document.resultHash !== ref.resultHash
+        )
+          throw new PlatformError('FINGERPRINT_CHANGED')
+      }
+    }
     const sources = [
       ...new Map(packet.sources.map((s) => [canonicalJson(s), s])).values(),
     ].toSorted((a, b) => canonicalJson(a).localeCompare(canonicalJson(b)))

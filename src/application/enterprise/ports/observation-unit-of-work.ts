@@ -1,3 +1,7 @@
+import type {
+  DecisionWorkSignalReader,
+  DecisionWorkSignalStore,
+} from './decision-work-signal-store'
 import type { EnterpriseReadPorts, EnterpriseTransactionalPorts } from './enterprise-unit-of-work'
 import type { UnitOfWork } from '@/application/platform/ports/unit-of-work'
 import type { EnterpriseObservationRepository } from './observation-repository'
@@ -35,6 +39,7 @@ export interface ObservationReferenceReader {
   ): Promise<void>
 }
 export interface ObservationReadPorts extends EnterpriseReadPorts {
+  readonly workSignals?: DecisionWorkSignalReader
   readonly observations: Pick<
     EnterpriseObservationRepository,
     'getRevision' | 'current' | 'findSignal' | 'getRevenueImport'
@@ -43,6 +48,7 @@ export interface ObservationReadPorts extends EnterpriseReadPorts {
   readonly observationReferences: ObservationReferenceReader
 }
 export interface ObservationTransactionalPorts extends EnterpriseTransactionalPorts {
+  readonly workSignals?: DecisionWorkSignalStore
   readonly observations: EnterpriseObservationRepository
   readonly observationRights: ObservationSourceRightsReader
   readonly observationReferences: ObservationReferenceReader

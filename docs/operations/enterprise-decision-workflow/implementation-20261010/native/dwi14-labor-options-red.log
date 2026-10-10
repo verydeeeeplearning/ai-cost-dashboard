@@ -1,0 +1,71 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-labor-options.test.ts (4 tests | 4 failed) 15770ms
+   × 원천 숫자를 요구하지 않고 고정 모델의 역할과 공개 임금 후보를 읽기 전용으로 반환한다 10ms
+   × 이미 고정한 모델은 선택 입력을 반환하지 않고 query 중복을 거부한다 1ms
+   × 선택한 통계와 적용 이유만 더해 새 모델을 고정하고 같은 명령을 재전송한다 0ms
+   × 처리권 회수 후 새 후보 금액을 제공하지 않고 기존 평가와 모델은 읽는다 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-labor-options.test.ts > 원천 숫자를 요구하지 않고 고정 모델의 역할과 공개 임금 후보를 읽기 전용으로 반환한다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ read test/integration/http/enterprise/decision-labor-options.test.ts:22:39
+ ❯ test/integration/http/enterprise/decision-labor-options.test.ts:27:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-labor-options.test.ts > 이미 고정한 모델은 선택 입력을 반환하지 않고 query 중복을 거부한다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ read test/integration/http/enterprise/decision-labor-options.test.ts:22:39
+ ❯ test/integration/http/enterprise/decision-labor-options.test.ts:41:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-labor-options.test.ts > 선택한 통계와 적용 이유만 더해 새 모델을 고정하고 같은 명령을 재전송한다
+TypeError: Cannot read properties of undefined (reading 'references')
+ ❯ test/integration/http/enterprise/decision-labor-options.test.ts:48:27
+     46|
+     47| it('선택한 통계와 적용 이유만 더해 새 모델을 고정하고 같은 명령을 재전송한다', async () => {
+     48|   const reference=options.references[0]
+       |                           ^
+     49|   const alternative=options.alternatives.find((row: any) => !row.isBas…
+     50|   const selection={ ...options.selection, laborSelections:[{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-labor-options.test.ts > 처리권 회수 후 새 후보 금액을 제공하지 않고 기존 평가와 모델은 읽는다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ read test/integration/http/enterprise/decision-labor-options.test.ts:22:39
+ ❯ test/integration/http/enterprise/decision-labor-options.test.ts:78:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  07:57:23
+   Duration  29.48s (tests 54%, transform 26%, import 20%)
+

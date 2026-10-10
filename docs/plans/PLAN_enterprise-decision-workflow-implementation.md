@@ -175,3 +175,5 @@ DWI-08의 원천 사슬 조회는 DWI-07 다음에 구현하며, 영향 안건·
 - 2026-10-11 공식 공개 자료 연결: 임금·근로시간의 실제 고정 입력과 공개 출처 등록·권리 조회를 연결했습니다. AWS·한전 자료의 미확인 사용 조건은 계산 차단으로 남겼습니다. [통합 기록](../operations/enterprise-decision-workflow/implementation-20261010/public-sources-20261011/README.md)을 따르며 48개 작업과 기존 55/180 범위를 유지합니다.
 
 - 2026-10-11 공개 임금·고정 검토·결정 기록: 공개 임금의 모델/부분 원장/후속 평가와 기존 검토 화면·workflow 결정 기록을 연결했습니다. [통합 기록](../operations/enterprise-decision-workflow/implementation-20261010/labor-review-20261011/README.md)을 따르며 전체 범위를 유지합니다.
+
+- 2026-10-11 공개 임금 선택·결정 화면·신호 저장: [통합 기록](../operations/enterprise-decision-workflow/implementation-20261010/decision-actions-20261011/README.md)에 화면·저장·보고 연결과 남은 전체 범위를 구분합니다.

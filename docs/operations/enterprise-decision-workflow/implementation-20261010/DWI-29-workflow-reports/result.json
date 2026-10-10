@@ -1,0 +1,106 @@
+{
+  "task": "DWI-29-workflow-reports",
+  "status": "in_progress",
+  "baseline": "28466d13",
+  "completedScope": "workflow fixed report reader, strict DTO/schema, current source rights and report renderer",
+  "sourceFiles": [
+    {
+      "sha256": "0d9aad5cb4d60942d0c7c6c5d107671688e206f81a6a1d343e6a3b776c44d43e",
+      "path": "src/infrastructure/db/repositories/enterprise-review-reader.ts"
+    },
+    {
+      "sha256": "f4bcec10c72fa0a877c5a76cfe2289d2ee02a8a4ab43d7f4382360e8cb4b30ec",
+      "path": "src/application/enterprise/dtos/enterprise-reviews.ts"
+    },
+    {
+      "sha256": "9f333f26a972cf919b6970f4fe0028ad374471f76d2aa29314783df60201f4f6",
+      "path": "src/infrastructure/persistence/enterprise-review-schema.ts"
+    },
+    {
+      "sha256": "c8d0bd9d13e11d07cda5ebf235928c4ea8dc11e027ca7a81cc87950871ca9d12",
+      "path": "src/application/enterprise/ports/enterprise-review-reader.ts"
+    },
+    {
+      "sha256": "39b811dfdd06c4335401f4c47cbe2d9c23b29ed30699e7f26a9dbdbfbef21043",
+      "path": "src/application/enterprise/use-cases/list-enterprise-reviews.ts"
+    },
+    {
+      "sha256": "3388813feef86eecc54b948ebd1f821e1c33bde49a3f6ce91539fff35f7012a1",
+      "path": "src/infrastructure/db/enterprise-observation-unit-of-work.ts"
+    },
+    {
+      "sha256": "c6be2cda809a5057395f53f7f71487935dab98eee86adad10aa8bbbd73ef54e0",
+      "path": "src/infrastructure/enterprise/enterprise-review-pdf.ts"
+    },
+    {
+      "sha256": "0dd9f9db2502d8a13abd84793132301673bacf7484a01298efef08b2684799a5",
+      "path": "test/integration/http/enterprise/decision-workflow-reviews.test.ts"
+    },
+    {
+      "sha256": "b5d25ecbb21db8a1693879d515a0c748e68d84a707a7dfecb2ae7a64f372b2e9",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-29-workflow-reports.md"
+    }
+  ],
+  "evidence": [
+    {
+      "sha256": "a70a88eb4fb7ca20515dd1ac9520c3c8d42b89954ce726ea3bdbf700e93e6c6a",
+      "run": "dwi29-report-red-01",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi29-report-red-01.log"
+    },
+    {
+      "sha256": "a1fe117315351b54dd63287efa8454f74cdbc58749ee90999c583c8141516796",
+      "run": "dwi29-report-green-01",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi29-report-green-01.log"
+    },
+    {
+      "sha256": "ffff40a8cd5befa28988c9534f770c149eeb93e6c5d58f2eb4632c22f973e41c",
+      "run": "dwi29-report-diagnostic-01",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi29-report-diagnostic-01.log"
+    },
+    {
+      "sha256": "5f676094a2396c589a8318d238dab65fcfa4f11a9f03d7f0cc2dfca738901b48",
+      "run": "dwi29-report-green-03",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi29-report-green-03.log"
+    },
+    {
+      "sha256": "72591bb29420832e608fff4b0e64e2db30b67ca6836c6f1b3eccdf3976400431",
+      "run": "dwi29-report-green-07",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi29-report-green-07.log"
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": "dwi29-report-lint-03",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi29-report-lint-03.log"
+    },
+    {
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "run": "dwi29-report-format-06",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi29-report-format-06.log"
+    }
+  ],
+  "testCounts": {
+    "legacyReportHttp": 24,
+    "uniqueTotal": 30,
+    "workflowHttpSql": 6
+  },
+  "verification": {
+    "legacy": "dwi29-report-green-03 PASS 24 legacy + 4 workflow",
+    "format": "dwi29-report-format-06 PASS",
+    "wholeType": "root integration pending",
+    "lint": "dwi29-report-lint-03 PASS",
+    "workflow": "dwi29-report-green-07 PASS 6"
+  },
+  "notes": [
+    "red-01 blocked by concurrent 0070 syntax before fixture; not a functional RED claim",
+    "green-01/diagnostic proved authorization clock was not propagated to native operating rights; corrected in same snapshot",
+    "green-06 proved incorrect demand model alternatives location; corrected to model.segments[].alternatives",
+    "shared observation UoW hash includes another worker workSignals sections; owned changes are rights context/read guard and workflow evaluation fallback only",
+    "no pinned engine, archive, migration or portfolio calculator changes"
+  ],
+  "remaining": [
+    "DWI31 actual workflow cost overlay + fixed manifest/fingerprint + archived portfolio engine + SQL schema contract",
+    "E2-only parent report rights dedicated SQL regression not run",
+    "new PDF bytes browser generation not run; PDF input HTML and CSV verified",
+    "whole repository quality and commit belong to root"
+  ]
+}

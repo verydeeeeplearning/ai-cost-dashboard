@@ -93,6 +93,8 @@ route/query는 안건·고정 평가·필터를 유지합니다. 표시 토글�
 
 - 2026-10-11 모델 대안의 native 원장·후속 평가 연결: 금액 재입력 없이 검토→새 비교 저장→E1 그래프/표/상세→원래 E0 링크를 연결했습니다. 조건부 직접비·미분류금액·전체 비용 미확인과 수집 기준일 제한을 표시합니다. 실제 HTTP/PGlite 데스크톱을 확인했고 실제 Next/Clerk·모바일·전체 화면 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/native-model-20261011/README.md)을 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 결정 화면·신호 저장(DWI-23): 공개 임금의 후보 조회·명시 선택과 고정 모델 재확인, 결정 기록의 저장·재열기를 현재 D02에 연결했습니다. 실제 Next·Clerk·전체 브라우저 여정은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/decision-actions-20261011/README.md)을 따르며 전체 카드 완료는 보류합니다.
+
 ## DWI-24 변화 신호 묶음과 재발 정책
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M4 안건 검토·홈. 책임: 도메인·운영 담당.
@@ -130,6 +132,8 @@ route/query는 안건·고정 평가·필터를 유지합니다. 표시 토글�
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
 
 - 2026-10-11 임금·검토 연결(DWI-24): 신호 묶음·정상 유지·재발·보류 정책의 순수 계산과 시험을 추가했습니다. 기존 원천 신호를 다시 열지 않으며 실제 명령 hook·CAS·감사·현재 권리·D01/D04 연결은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/labor-review-20261011/README.md)을 따르며 전체 카드 완료는 보류합니다.
+
+- 2026-10-11 결정 화면·신호 저장(DWI-24): 기존 원천 저장 명령에서 work_item과 불변 신호 개정을 저장하고 보류·재발을 처리합니다. 상세의 엄격 권리 검사와 D01/D04의 부분 목록·배정·우선순위 미구현을 구분합니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/decision-actions-20261011/README.md)을 따르며 전체 카드 완료는 보류합니다.
 
 ## DWI-25 담당 배정·보류와 우선순위
 
@@ -316,6 +320,8 @@ draft/submitted/changes_requested/reviewed/rejected/withdrawn/superseded의 허�
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
 
 - 2026-10-11 임금·검토 연결(DWI-29): 기존 legacy 평가와 workflow 평가의 선택·보류·기각 기록을 같은 FK·현재 권리·대체/재전송 계약으로 지원합니다. 추천·승인 사건으로 승격하지 않으며 화면 진입과 별도 보고 경로는 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/labor-review-20261011/README.md)을 따르며 전체 카드 완료는 보류합니다.
+
+- 2026-10-11 결정 화면·신호 저장(DWI-29): 고정 workflow 평가의 선택·보류·기각 화면과 보고 조회를 연결합니다. 전체 화면 검증과 투자 조합의 workflow 원가 소비는 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/decision-actions-20261011/README.md)을 따르며 전체 카드 완료는 보류합니다.
 
 ## DWI-30 P06 공급 입력부터 투자 승인·예산 연결
 

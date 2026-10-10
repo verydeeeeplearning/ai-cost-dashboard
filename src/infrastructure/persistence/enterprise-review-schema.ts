@@ -2,6 +2,7 @@ import 'server-only'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { parsePortfolioEvaluationDocument } from './enterprise-portfolio-evaluation-schema'
 import { parseEnterpriseDecisionEvaluationDocument } from './enterprise-evaluation-schema'
+import { parseDecisionWorkflowEvaluation } from './decision-workflow-evaluation-schema'
 import { parseTcaResultDocument } from './tca-result-schema'
 import { economicEvaluationResult1Schema } from './economic-evaluation-schema'
 import { z } from 'zod'
@@ -81,7 +82,9 @@ export const enterpriseReviewFixedRefSchema = z
       economic: ['ai-cost-dashboard/economic-evaluation', 1, 'revision_payload_hash'],
     } as const
     const [format, version, basis] = contract[v.kind]
-    if (v.format !== format || v.version !== version || v.fingerprintBasis !== basis)
+    const workflow =
+      v.kind === 'decision' && v.format === 'ai-cost-dashboard/decision-workflow-evaluation'
+    if ((!workflow && v.format !== format) || v.version !== version || v.fingerprintBasis !== basis)
       c.addIssue({
         code: 'custom',
         message: '지원하는 고정 format/version/fingerprint 기준이 필요합니다.',
@@ -93,6 +96,8 @@ const fixedDocument = z.unknown().superRefine((raw, c) => {
     if (format === 'ai-cost-dashboard/portfolio-evaluation') parsePortfolioEvaluationDocument(raw)
     else if (format === 'ai-cost-dashboard/decision-evaluation')
       parseEnterpriseDecisionEvaluationDocument(raw)
+    else if (format === 'ai-cost-dashboard/decision-workflow-evaluation')
+      parseDecisionWorkflowEvaluation(raw)
     else if (format === 'ai-cost-dashboard/result') parseTcaResultDocument(raw)
     else if (format === 'ai-cost-dashboard/economic-evaluation')
       economicEvaluationResult1Schema.parse(raw)

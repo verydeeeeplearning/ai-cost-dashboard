@@ -7,6 +7,7 @@ import { HydrateDecisionCostGraphs } from '@/application/enterprise/use-cases/hy
 import { ResolveDecisionAnalysisJob } from '@/application/enterprise/use-cases/resolve-decision-analysis-job'
 import { DecisionAnalysisJobs } from '@/application/enterprise/use-cases/run-decision-analysis-job'
 import { ReadDecisionAnalysisStatus } from '@/application/enterprise/use-cases/read-decision-analysis-status'
+import { ReadDecisionLaborOptions } from '@/application/enterprise/use-cases/read-decision-labor-options'
 import { createDecisionAnalysisConsumerRoute } from './enterprise-decision-analysis-consumer-api'
 import { HydrateDecisionSensitivity } from '@/application/enterprise/use-cases/hydrate-decision-sensitivity'
 import { PublishedDecisionAnalysisLaborInputs } from '@/infrastructure/enterprise/published-decision-analysis-labor-inputs'
@@ -86,6 +87,30 @@ export function createDecisionAnalysisJobRoutes(deps: EnterpriseDecisionApiDepen
     now: deps.requestNow?.() ?? new Date(),
   })
   return {
+    analysisModelOptions: defineRoute(
+      {
+        method: 'GET',
+        route: `${base}/decision-cases/:caseId/analysis-models`,
+        requires: ['database', 'auth'],
+        handle: async (ctx) => {
+          const parsed = query(ctx.request, modeSchema.extend({ evaluationRunId: uuid }))
+          return {
+            status: 200,
+            headers,
+            body: await new ReadDecisionLaborOptions({
+              ...deps,
+              decisions,
+              hydrator: sensitivity,
+            }).execute(await context(ctx.requestId), {
+              scope: scope(ctx.params, parsed.dataMode),
+              caseId: id(ctx.params, 'caseId'),
+              evaluationRunId: parsed.evaluationRunId,
+            }),
+          }
+        },
+      },
+      deps,
+    ),
     analysisJobsTick: createDecisionAnalysisConsumerRoute({ ...deps, jobs }),
     analysisModelFix: defineMutationRoute(
       {

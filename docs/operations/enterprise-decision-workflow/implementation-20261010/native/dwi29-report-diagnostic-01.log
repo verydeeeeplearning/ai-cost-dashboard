@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts (4 tests | 1 failed | 3 skipped) 23921ms
+   ❯ 워크플로 고정 평가의 보고 조회 (4)
+     × 원 문서·미확인 부분값·시연 의존과 TCA 참조를 그대로 반환하고 GET은 쓰지 않습니다 1919ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts > 워크플로 고정 평가의 보고 조회 > 원 문서·미확인 부분값·시연 의존과 TCA 참조를 그대로 반환하고 GET은 쓰지 않습니다
+PlatformError: VALIDATION_BLOCKED
+ ❯ DrizzleEnterpriseEvidenceRepository.rightsForUse src/infrastructure/db/repositories/enterprise-evidence-repository.ts:498:15
+    496|     for (const use of new Set<EnterpriseSourceUse>(['read', ...uses]))
+    497|       if (!decideEnterpriseSourceUse(rights, use, at).allowed)
+    498|         throw new PlatformError('VALIDATION_BLOCKED')
+       |               ^
+    499|     return rights
+    500|   }
+ ❯ DrizzleEnterpriseOperatingRepository.evidence src/infrastructure/db/repositories/enterprise-operating-repository.ts:202:7
+ ❯ DrizzleEnterpriseOperatingRepository.validateSources src/infrastructure/db/repositories/enterprise-operating-repository.ts:286:18
+ ❯ HydrateDecisionSensitivity.requireFixedAccess src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts:214:29
+ ❯ src/infrastructure/enterprise/decision-model-cost-access.ts:86:24
+ ❯ DecisionModelCostAccess.authorize src/infrastructure/enterprise/decision-model-cost-access.ts:97:7
+ ❯ DecisionModelCostAccess.requireAccess src/infrastructure/enterprise/decision-model-cost-access.ts:69:7
+ ❯ requireTcaEvidenceAccess src/application/tca/evidence-access.ts:30:5
+ ❯ TcaEvaluations.fixed src/application/tca/evaluations.ts:99:30
+ ❯ TcaEvaluations.readForDecision src/application/tca/evaluations.ts:234:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  08:05:59
+   Duration  36.25s (tests 66%, transform 26%, import 8%)
+

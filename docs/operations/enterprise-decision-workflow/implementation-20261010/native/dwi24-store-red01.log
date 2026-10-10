@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-work-signal-store.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-work-signal-store.test.ts [ test/integration/http/enterprise/decision-work-signal-store.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/manage-decision-work-signals' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/decision-work-signal-store.test.ts
+ ❯ test/integration/http/enterprise/decision-work-signal-store.test.ts:2:1
+      1| import { describe, it, expect } from 'vitest'
+      2| import { ManageDecisionWorkSignals } from '@/application/enterprise/us…
+       | ^
+      3| describe('신호 저장 명령', () => { it('기존 workflow 저장 명령에 연결합니다', () => expe…
+      4|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  07:56:44
+   Duration  235ms (worker 95%, environment 5%)
+

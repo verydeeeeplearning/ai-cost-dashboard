@@ -1,0 +1,2 @@
+DROP INDEX "ix_work_signal_source";--> statement-breakpoint
+CREATE INDEX "ix_work_signal_source" ON "enterprise_work_signal_revisions" USING btree ("work_item_id",("document"->'occurrence'->'lastSample'->'source'->>'revisionId'));

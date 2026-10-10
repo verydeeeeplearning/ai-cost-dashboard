@@ -1,6 +1,7 @@
 import type { EnterpriseScope, EnterprisePeriod } from '@/domain/enterprise/context'
 import type { EnterpriseEvidenceContext } from '@/domain/enterprise/evidence-source'
 import type { EnterpriseSourceUse } from '@/domain/enterprise/source-rights'
+import type { RequestContext } from '@/application/platform/request-context'
 import type { EnterpriseDataReference } from '../access'
 import type { EnterpriseCurrentReadAccessReader } from './current-access-reader'
 import type { EnterpriseReadPorts } from './enterprise-unit-of-work'
@@ -17,6 +18,7 @@ import type {
 } from '../dtos/enterprise-reviews'
 
 export interface EnterpriseReviewPacket {
+  readonly scope?: EnterpriseScope
   readonly candidate: EnterpriseReviewCandidate
   readonly status: EnterpriseReviewStatus
   readonly fixed: EnterpriseReviewFixedRef | null
@@ -47,6 +49,7 @@ export interface EnterpriseReviewReader {
     packet: EnterpriseReviewPacket,
     uses: readonly EnterpriseSourceUse[],
     at: string,
+    context?: RequestContext,
   ): Promise<void>
 }
 export type EnterpriseReviewSources = EnterpriseReadPorts

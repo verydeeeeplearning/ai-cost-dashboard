@@ -49,6 +49,7 @@ export function DecisionWorkspacePageClient({
           caseId={caseId}
           evaluationRunId={evaluationRunId}
           canEvaluate={writerEnabled && organization.permissions.includes('enterprise.write')}
+          canRecord={writerEnabled && organization.permissions.includes('decision.record')}
           onEvaluation={(id) => {
             const next = new URLSearchParams(search.toString())
             next.set('dataMode', 'demo')

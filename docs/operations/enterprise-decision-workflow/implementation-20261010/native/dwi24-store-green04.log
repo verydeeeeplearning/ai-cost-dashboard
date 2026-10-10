@@ -1,0 +1,41 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-work-signal-store.test.ts (1 test | 1 failed) 9873ms
+   ❯ 신호 실제 저장·HTTP 명령 (1)
+     × 동일 원인 열 신호를 한 작업으로 묶고 보류·재개·권한 회수와 GET 무저장을 보존합니다 9871ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-work-signal-store.test.ts > 신호 실제 저장·HTTP 명령 > 동일 원인 열 신호를 한 작업으로 묶고 보류·재개·권한 회수와 GET 무저장을 보존합니다
+Error: Failed query: insert into enterprise_work_signal_revisions (workflow_revision_id,work_item_id,organization_id,data_mode,payload_hash,document) values ($1::uuid,$2::uuid,$3::uuid,$4,$5,$6::jsonb)
+params: 1da617c0-2b51-4590-b7ab-a7acccc07ea9,7e782ee4-d7d5-442e-b93a-6ce4aec64c45,00000000-0000-4000-8000-000000000201,demo,25e30428a998d6124659ac67d8509310bd51e2b1267335143a5bb3e263fc2cda,{"organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","format":"ai-cost-dashboard/decision-work-signal","version":1,"workItemId":"7e782ee4-d7d5-442e-b93a-6ce4aec64c45","workflowRevisionId":"1da617c0-2b51-4590-b7ab-a7acccc07ea9","generation":2,"syntheticDependency":true,"serviceId":"b5a4c0d6-8869-4282-9c0a-ab3391cd5801","targetRevisionId":"759561cd-1b1b-44a5-860b-b153366b44cc","conditionRevisionId":"ece21e6c-deab-4cee-8332-301f9ec9e9f8","policy":{"revisionId":"de240000-0000-4000-8000-000000000001","payloadHash":"4712bfd26a0ca9a1dca74ad9c4ef6c40511d815a553643b935ce384860d2c583","version":"decision-work-signal/1","clearAfterMs":86400000,"reopenAfterMs":86400000,"maxNormalGapMs":21600000},"occurrence":{"bundleKey":"[\"decision-work-signal/1\",\"00000000-0000-4000-8000-000000000201\",\"demo\",\"b5a4c0d6-8869-4282-9c0a-ab3391cd5801\",\"759561cd-1b1b-44a5-860b-b153366b44cc\",\"deadline\",\"ece21e6c-deab-4cee-8332-301f9ec9e9f8\",\"de240000-0000-4000-8000-000000000001\",\"4712bfd26a0ca9a1dca74ad9c4ef6c40511d815a553643b935ce384860d2c583\",\"decision-work-signal/1\"]","policyRevisionId":"de240000-0000-4000-8000-000000000001","policyHash":"4712bfd26a0ca9a1dca74ad9c4ef6c40511d815a553643b935ce384860d2c583","policyVersion":"decision-work-signal/1","occurrence":1,"status":"active","openedAt":"2026-10-10T00:00:00.000Z","clearedAt":null,"normalSince":null,"deferUntil":null,"lastSample":{"source":{"revisionId":"7e95878c-718c-4fbc-9ca6-7073556e73e6","payloadHash":"11e5b28234dd7e2264e3790d0193115bbfe6c3c503c0890817605078511560b0"},"observedAt":"2026-10-10T00:00:00.000Z","match":"matched","severity":"minor"}},"sources":[{"revisionId":"736c123e-e6c7-4c4e-92aa-9e0ffcad77d4","payloadHash":"08b813d39659c452f0659d448888bdae3e77cd9e3e31e551cf07be5b0d40fe78"},{"revisionId":"7e95878c-718c-4fbc-9ca6-7073556e73e6","payloadHash":"11e5b28234dd7e2264e3790d0193115bbfe6c3c503c0890817605078511560b0"}],"transition":"merge","notify":false,"commandId":null,"commandHash":null,"payloadHash":"25e30428a998d6124659ac67d8509310bd51e2b1267335143a5bb3e263fc2cda"}
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleDecisionWorkSignalStore.append src/infrastructure/db/repositories/decision-work-signal-store.ts:14:138
+
+ ❯ ManageDecisionWorkSignals.save src/application/enterprise/use-cases/manage-decision-work-signals.ts:43:3
+ ❯ src/application/enterprise/use-cases/observations.ts:617:9
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: operator does not exist: boolean -> unknown
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 583, severity: 'ERROR', code: '42883', detail: undefined, hint: 'No operator matches the given name and argument types. You might need to add explicit type casts.', position: undefined, internalPosition: '301', internalQuery: 'previous IS NULL OR previous->'policy' IS DISTINCT FROM p OR previous->>'conditionRevisionId' IS DISTINCT FROM d->>'conditionRevisionId' OR previous->>'serviceId' IS DISTINCT FROM d->>'serviceId' OR previous->>'targetRevisionId' IS DISTINCT FROM d->>'targetRevisionId' OR NOT(d->'sources' @> previous->'sources')', where: 'PL/pgSQL function validate_decision_work_signal() line 20 at IF', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_oper.c', routine: 'op_error', query: 'insert into enterprise_work_signal_revisions (workflow_revision_id,work_item_id,organization_id,data_mode,payload_hash,document) values ($1::uuid,$2::uuid,$3::uuid,$4,$5,$6::jsonb)', params: [ '1da617c0-2b51-4590-b7ab-a7acccc07ea9', '7e782ee4-d7d5-442e-b93a-6ce4aec64c45', '00000000-0000-4000-8000-000000000201', 'demo', '25e30428a998d6124659ac67d8509310bd51e2b1267335143a5bb3e263fc2cda', '{"organizationId":"00000000-0000-4000-8000-000000000201","dataMode":"demo","format":"ai-cost-dashboard/decision-work-signal","version":1,"workItemId":"7e782ee4-d7d5-442e-b93a-6ce4aec64c45","workflowRevisionId":"1da617c0-2b51-4590-b7ab-a7acccc07ea9","generation":2,"syntheticDependency":true,"serviceId":"b5a4c0d6-8869-4282-9c0a-ab3391cd5801","targetRevisionId":"759561cd-1b1b-44a5-860b-b153366b44cc","conditionRevisionId":"ece21e6c-deab-4cee-8332-301f9ec9e9f8","policy":{"revisionId":"de240000-0000-4000-8000-000000000001","payloadHash":"4712bfd26a0ca9a1dca74ad9c4ef6c40511d815a553643b935ce384860d2c583","version":"decision-work-signal/1","clearAfterMs":86400000,"reopenAfterMs":86400000,"maxNormalGapMs":21600000},"occurrence":{"bundleKey":"[\"decision-work-signal/1\",\"00000000-0000-4000-8000-000000000201\",\"demo\",\"b5a4c0d6-8869-4282-9c0a-ab3391cd5801\",\"759561cd-1b1b-44a5-860b-b153366b44cc\",\"deadline\",\"ece21e6c-deab-4cee-8332-301f9ec9e9f8\",\"de240000-0000-4000-8000-000000000001\",\"4712bfd26a0ca9a1dca74ad9c4ef6c40511d815a553643b935ce384860d2c583\",\"decision-work-signal/1\"]","policyRevisionId":"de240000-0000-4000-8000-000000000001","policyHash":"4712bfd26a0ca9a1dca74ad9c4ef6c40511d815a553643b935ce384860d2c583","policyVersion":"decision-work-signal/1","occurrence":1,"status":"active","openedAt":"2026-10-10T00:00:00.000Z","clearedAt":null,"normalSince":null,"deferUntil":null,"lastSample":{"source":{"revisionId":"7e95878c-718c-4fbc-9ca6-7073556e73e6","payloadHash":"11e5b28234dd7e2264e3790d0193115bbfe6c3c503c0890817605078511560b0"},"observedAt":"2026-10-10T00:00:00.000Z","match":"matched","severity":"minor"}},"sources":[{"revisionId":"736c123e-e6c7-4c4e-92aa-9e0ffcad77d4","payloadHash":"08b813d39659c452f0659d448888bdae3e77cd9e3e31e551cf07be5b0d40fe78"},{"revisionId":"7e95878c-718c-4fbc-9ca6-7073556e73e6","payloadHash":"11e5b28234dd7e2264e3790d0193115bbfe6c3c503c0890817605078511560b0"}],"transition":"merge","notify":false,"commandId":null,"commandHash":null,"payloadHash":"25e30428a998d6124659ac67d8509310bd51e2b1267335143a5bb3e263fc2cda"}' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:07:50
+   Duration  21.22s (tests 47%, transform 40%, import 13%)
+

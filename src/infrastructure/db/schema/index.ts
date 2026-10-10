@@ -193,3 +193,5 @@ export * from './enterprise-decision-input-snapshots'
 export * from './enterprise-analysis-jobs'
 export * from './enterprise-analysis-models'
 export * from './enterprise-service-quality-bindings'
+
+export * from './enterprise-work-signals'

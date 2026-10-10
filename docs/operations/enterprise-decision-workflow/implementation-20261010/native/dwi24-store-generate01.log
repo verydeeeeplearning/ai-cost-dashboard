@@ -1,0 +1,12 @@
+No config path provided, using default 'drizzle.config.ts'
+Reading config file 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\drizzle.config.ts'
+TypeError: Cannot read properties of undefined (reading 'organizationId')
+    at <anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\infrastructure\db\schema\enterprise-work-signals.ts:7:159)
+    at getTableConfig (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc\node_modules\src\pg-core\utils.ts:34:23)
+    at generatePgSnapshot (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\drizzle-kit@0.31.11\node_modules\drizzle-kit\bin.cjs:16943:48)
+    at serializePg (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\drizzle-kit@0.31.11\node_modules\drizzle-kit\bin.cjs:19687:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async preparePgMigrationSnapshot (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\drizzle-kit@0.31.11\node_modules\drizzle-kit\bin.cjs:19850:26)
+    at async prepareAndMigratePg (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\drizzle-kit@0.31.11\node_modules\drizzle-kit\bin.cjs:32169:48)
+    at async Object.handler (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\drizzle-kit@0.31.11\node_modules\drizzle-kit\bin.cjs:91998:7)
+    at async run (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\drizzle-kit@0.31.11\node_modules\drizzle-kit\bin.cjs:91472:7)

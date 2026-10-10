@@ -1,0 +1,54 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts (4 tests | 2 failed) 30449ms
+   ❯ 워크플로 고정 평가의 보고 조회 (4)
+     × 원 문서·미확인 부분값·시연 의존과 TCA 참조를 그대로 반환하고 GET은 쓰지 않습니다 2820ms
+     × 처리권만 회수해도 기존 보고는 유지하고 읽기권 회수 뒤 전체 보고는 차단합니다 2239ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts > 워크플로 고정 평가의 보고 조회 > 원 문서·미확인 부분값·시연 의존과 TCA 참조를 그대로 반환하고 GET은 쓰지 않습니다
+AssertionError: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ test/integration/http/enterprise/decision-workflow-reviews.test.ts:41:29
+     39|     const before = await fixture.counts()
+     40|     await uow.readSnapshot(async (tx) => {
+     41|       const packet = await tx.enterpriseReviews.getFixed(fixture.input…
+       |                             ^
+     42|       if (!packet) throw new Error('고정 packet 없음')
+     43|       await tx.enterpriseReviews.requireSourceUses(packet, ['read', 'i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts > 워크플로 고정 평가의 보고 조회 > 처리권만 회수해도 기존 보고는 유지하고 읽기권 회수 뒤 전체 보고는 차단합니다
+AssertionError: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ test/integration/http/enterprise/decision-workflow-reviews.test.ts:83:35
+     81|   it('처리권만 회수해도 기존 보고는 유지하고 읽기권 회수 뒤 전체 보고는 차단합니다', async () => {
+     82|     const f = fixture.f
+     83|     const plan = preparePublishedPublicEconomicSources().find((p) => p…
+       |                                   ^
+     84|     const source = f.planning.publicSources.find((p) => p.revisionId =…
+     85|     const reviewer = new ReviewEnterpriseSourceRights({ uow: { run: f.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 26 passed (28)
+   Start at  08:04:06
+   Duration  152.67s (tests 90%, transform 7%, import 3%)
+

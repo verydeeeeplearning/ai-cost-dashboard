@@ -1,3 +1,4 @@
+import { ManageDecisionWorkSignals } from './manage-decision-work-signals'
 import type { BillingConfirmationSignals } from '@/application/platform/ports/billing-confirmation-signals'
 import type { BillingCorrectionImpactReader } from '../ports/billing-correction-impact-reader'
 import type { ObservationTransactionalPorts } from '../ports/observation-unit-of-work'
@@ -86,6 +87,15 @@ export function recordBillingCorrectionSignals(deps: {
         assertObservationRevision(revision)
         if (!(await deps.tx.observations.save(revision, { revisionId: null, generation: 0 })))
           throw new PlatformError('REVISION_CONFLICT')
+        if (deps.tx.workSignals) {
+          await new ManageDecisionWorkSignals(deps).capture(
+            { ...c, actor },
+            scope,
+            revision.id,
+            deps.tx,
+            change.confirmedImport.id,
+          )
+        }
         await deps.audit(
           deps.tx,
           { ...c, actor },

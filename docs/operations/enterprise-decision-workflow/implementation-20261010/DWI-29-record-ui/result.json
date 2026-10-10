@@ -1,0 +1,55 @@
+{
+  "task": "DWI-29 workspace frozen workflow decision record UI",
+  "startingHead": "28466d13",
+  "status": "scoped_verified",
+  "runtimeFrozen": true,
+  "recordApi": "existing EnterpriseDecisionApiClient read/record/readRecord",
+  "permission": "separate decision.record hint; current server authorization remains final",
+  "red": {
+    "run": "dwi29-record-ui-red-01",
+    "observed": "검토 기록 UI 동작 부재"
+  },
+  "green": {
+    "run": "dwi29-record-ui-green-final",
+    "files": 4,
+    "tests": 19,
+    "passed": 19,
+    "domUiTests": 8,
+    "parentTests": 5,
+    "legacyPreviewTests": 5,
+    "actualPGliteHttpTests": 1
+  },
+  "lint": {
+    "run": "dwi29-record-ui-lint-final",
+    "warnings": 0,
+    "exitCode": 0
+  },
+  "formalScope": "DOM tests use mock HTTP and actual API client. Existing separate HTTP test uses PGlite/product routes. No combined Next/Clerk/browser E2E claim.",
+  "preservedCorrections": [
+    "GREEN01 중복 텍스트 조회를 저장 기록 영역으로 한정",
+    "GREEN03 mock URL에서 views 경로를 안건 조회로 잘못 분기한 문제 수정",
+    "Main 초기 조회의 취소 가능한 queueMicrotask 패턴 재사용; render ref write와 동기 effect state update 제거"
+  ],
+  "notVerified": [
+    "실제 브라우저·모바일·Clerk",
+    "과거 기록 전체 목록",
+    "보고서 연결",
+    "실제 고객 연결"
+  ],
+  "parentOwnedIntegration": [
+    "src/app/enterprise/decision-workspace-client.tsx",
+    "src/app/enterprise/decision-workspace-page-client.tsx"
+  ],
+  "ownedFiles": [
+    "src/app/enterprise/decision-workspace-record.tsx",
+    "test/unit/presentation/enterprise/decision-workspace-record.test.tsx",
+    "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-29-record-ui.md"
+  ],
+  "sourceSha256": {
+    "src/app/enterprise/decision-workspace-record.tsx": "64c9b686b656d36ae24e407ff7446f77c1a0ca8a282778d67e0c52988c9ff769",
+    "test/unit/presentation/enterprise/decision-workspace-record.test.tsx": "b2f60970e23a4449d84e7dabdb9ec00cca711f46a9f964ba2670c1cc92dd2ec8",
+    "test/unit/presentation/enterprise/decision-workspace-client.test.tsx": "d77cd2f28296e533b6d8842e6594c7d80b11f62dfa368366dd68c85b09fba283",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-29-record-ui.md": "0796d82da132a7ac19e2021d1a165383c33760c0e8866cb940f3ea0881a5e10a"
+  }
+}

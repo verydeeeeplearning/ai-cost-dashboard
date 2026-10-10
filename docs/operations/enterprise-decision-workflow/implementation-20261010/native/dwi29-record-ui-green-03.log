@@ -1,0 +1,194 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/presentation/enterprise/decision-workspace-record.test.tsx" "test/unit/presentation/enterprise/decision-workspace-client.test.tsx" "test/unit/presentation/enterprise/server-decision-preview.test.tsx" "test/integration/http/enterprise/workflow-decision-record.test.ts" "--maxWorkers=1" "--hookTimeout=60000" "--testTimeout=60000"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/unit/presentation/enterprise/decision-workspace-client.test.tsx > 안건 화면의 요청·권한·재시도 > 그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다
+An error occurred in the <WorkspaceTarget> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+stderr | test/unit/presentation/enterprise/decision-workspace-client.test.tsx > 안건 화면의 요청·권한·재시도 > 상세 조회에서 권한을 잃으면 이전 비용과 열린 근거를 지운다
+An error occurred in the <WorkspaceTarget> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+stderr | test/unit/presentation/enterprise/decision-workspace-client.test.tsx > 안건 화면의 요청·권한·재시도 > 근거를 불러온 뒤 닫아도 원래 그래프 버튼으로 초점을 돌린다
+An error occurred in the <WorkspaceTarget> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx (5 tests | 3 failed) 3411ms
+   ❯ 안건 화면의 요청·권한·재시도 (5)
+     × 그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다 1080ms
+     × 상세 조회에서 권한을 잃으면 이전 비용과 열린 근거를 지운다 1030ms
+     × 근거를 불러온 뒤 닫아도 원래 그래프 버튼으로 초점을 돌린다 1019ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx > 안건 화면의 요청·권한·재시도 > 그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다
+TestingLibraryElementError: Unable to find role="button" and name "현행 상담 지원 비용 근거"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-workspace-client.test.tsx:65:34
+     63|       />,
+     64|     )
+     65|     fireEvent.click(await screen.findByRole('button', { name: '현행 상담 지…
+       |                                  ^
+     66|     await screen.findByRole('alert')
+     67|     expect(screen.queryByRole('dialog')).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx > 안건 화면의 요청·권한·재시도 > 상세 조회에서 권한을 잃으면 이전 비용과 열린 근거를 지운다
+TestingLibraryElementError: Unable to find role="button" and name "현행 상담 지원 비용 근거"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-workspace-client.test.tsx:93:33
+     91|       />,
+     92|     )
+     93|     const button = await screen.findByRole('button', { name: '현행 상담 지원…
+       |                                 ^
+     94|     expect((screen.getByLabelText('검토 결과') as HTMLSelectElement).disab…
+     95|     expect(screen.queryByRole('button', { name: '검토안 고정' })).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx > 안건 화면의 요청·권한·재시도 > 근거를 불러온 뒤 닫아도 원래 그래프 버튼으로 초점을 돌린다
+TestingLibraryElementError: Unable to find role="button" and name "현행 상담 지원 비용 근거"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-workspace-client.test.tsx:136:33
+    134|       />,
+    135|     )
+    136|     const button = await screen.findByRole('button', { name: '현행 상담 지원…
+       |                                 ^
+    137|     button.focus()
+    138|     fireEvent.click(button)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ WorkspaceTarget src/app/enterprise/decision-workspace-client.tsx:217:24
+    215|     <EnterpriseShell
+    216|       dto={{
+    217|         title: record?.revision.name ?? '안건 검토',
+       |                        ^
+    218|         periodLabel: '자동 원천 · 고정 평가',
+    219|         dataMode: scope.dataMode,
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+This error originated in "test/unit/presentation/enterprise/decision-workspace-client.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ WorkspaceTarget src/app/enterprise/decision-workspace-client.tsx:217:24
+    215|     <EnterpriseShell
+    216|       dto={{
+    217|         title: record?.revision.name ?? '안건 검토',
+       |                        ^
+    218|         periodLabel: '자동 원천 · 고정 평가',
+    219|         dataMode: scope.dataMode,
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+This error originated in "test/unit/presentation/enterprise/decision-workspace-client.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "상세 조회에서 권한을 잃으면 이전 비용과 열린 근거를 지운다". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ WorkspaceTarget src/app/enterprise/decision-workspace-client.tsx:217:24
+    215|     <EnterpriseShell
+    216|       dto={{
+    217|         title: record?.revision.name ?? '안건 검토',
+       |                        ^
+    218|         periodLabel: '자동 원천 · 고정 평가',
+    219|         dataMode: scope.dataMode,
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+This error originated in "test/unit/presentation/enterprise/decision-workspace-client.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "근거를 불러온 뒤 닫아도 원래 그래프 버튼으로 초점을 돌린다". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  3 failed | 15 passed (18)
+     Errors  3 errors
+   Start at  08:05:05
+   Duration  43.65s (tests 51%, transform 23%, environment 14%, import 8%, setup 4%)
+
+ ELIFECYCLE  Test failed. See above for more details.

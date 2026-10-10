@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-work-signal-store.test.ts (1 test | 1 failed) 11474ms
+   ❯ 신호 실제 저장·HTTP 명령 (1)
+     × 동일 원인 열 신호를 한 작업으로 묶고 보류·재개·권한 회수와 GET 무저장을 보존합니다 11471ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-work-signal-store.test.ts > 신호 실제 저장·HTTP 명령 > 동일 원인 열 신호를 한 작업으로 묶고 보류·재개·권한 회수와 GET 무저장을 보존합니다
+PlatformError: NOT_FOUND
+ ❯ DrizzleObservationReferenceReader.require src/infrastructure/db/enterprise-observation-unit-of-work.ts:316:25
+    314|       (await this.evidenceTarget(scope, serviceId, id)) ??
+    315|       (kind === 'target_revision' ? await this.evidenceTarget(scope, s…
+    316|     if (!binding) throw new PlatformError('NOT_FOUND')
+       |                         ^
+    317|     await this.access(context, scope, sourceDataKind(binding.source.so…
+    318|     if (purpose === 'process')
+ ❯ src/application/enterprise/use-cases/observations.ts:485:9
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:05:05
+   Duration  24.04s (tests 48%, transform 39%, import 13%)
+

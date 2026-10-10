@@ -68,6 +68,7 @@ import { DrizzlePublishedPublicEconomicBindingReader } from '@/infrastructure/db
 import { ReadPublicEconomicAccess } from '@/application/enterprise/use-cases/read-public-economic-access'
 import { createEnterpriseEvidenceRoutes } from './enterprise-evidence-api'
 import { createEnterpriseObservationRoutes } from './enterprise-observations-api'
+import { createDecisionWorkSignalRoutes } from './enterprise-decision-work-signals-api'
 import { createEnterpriseInvestmentRoutes } from './enterprise-investments-api'
 import { createEnterpriseInvestmentStateRoutes } from './enterprise-investment-state-api'
 import { createEnterpriseInvestmentPlanRoutes } from './enterprise-investment-plans-api'
@@ -302,6 +303,15 @@ export function enterpriseObservationRoute(
   return (request, context) => {
     observationRoutes ??= createEnterpriseObservationRoutes(enterpriseObservationDependencies())
     return observationRoutes[id](request, context)
+  }
+}
+let decisionWorkSignalRoutes: ReturnType<typeof createDecisionWorkSignalRoutes> | null = null
+export function enterpriseDecisionWorkSignalRoute(
+  id: keyof ReturnType<typeof createDecisionWorkSignalRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    decisionWorkSignalRoutes ??= createDecisionWorkSignalRoutes(enterpriseObservationDependencies())
+    return decisionWorkSignalRoutes[id](request, context)
   }
 }
 let investmentRoutes: ReturnType<typeof createEnterpriseInvestmentRoutes> | null = null
