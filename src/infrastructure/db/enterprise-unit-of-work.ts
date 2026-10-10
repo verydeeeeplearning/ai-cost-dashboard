@@ -65,6 +65,8 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
     facts: {
       readLineage: facts.readLineage.bind(facts),
       getCheckpoint: facts.getCheckpoint.bind(facts),
+      getReceipt: facts.getReceipt.bind(facts),
+      listKindActivity: facts.listKindActivity.bind(facts),
       getFact: facts.getFact.bind(facts),
       listReceipts: facts.listReceipts.bind(facts),
     },

@@ -341,7 +341,7 @@ source 업무 key와 지속 업무의 매핑 개정을 사용합니다. 유효 �
 
 ## DWI-10 합성 자동 갱신과 자료 상태 운영
 
-- [ ] 완료 — 상태: `planned`. 단계: M1 최소 자동 연동. 책임: 운영·백엔드 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M1 최소 자동 연동. 책임: 운영·백엔드 담당.
 - 착수 선행: DWI-07, DWI-08, DWI-09
 - 연결: 기존 E02-6, E06-4, E08-5 / 요구 R02, R03, R10 / 주 수용 기준 DBE-05, DBE-39.
 - 화면: D01, D02, D04. 그래프: G01.
@@ -350,12 +350,13 @@ source 업무 key와 지속 업무의 매핑 개정을 사용합니다. 유효 �
 
 - 기존: [src/infrastructure/config/server-container.ts](../../../src/infrastructure/config/server-container.ts)
 - 기존: [src/application/enterprise/use-cases/list-required-evidence.ts](../../../src/application/enterprise/use-cases/list-required-evidence.ts)
-- 제안: `src/application/enterprise/use-cases/sync-decision-fact-feeds.ts`
-- 제안: `test/integration/infrastructure/decision-feed-schedule.test.ts`
+- 구현: [src/application/enterprise/use-cases/sync-decision-fact-feeds.ts](../../../src/application/enterprise/use-cases/sync-decision-fact-feeds.ts)
+- 구현: [src/application/enterprise/dtos/decision-feed-status.ts](../../../src/application/enterprise/dtos/decision-feed-status.ts)
+- 구현: [test/integration/db/enterprise/decision-feed-schedule.test.ts](../../../test/integration/db/enterprise/decision-feed-schedule.test.ts)
 
 **작업·계약 영향**
 
-기존 실행기·예약 수집 패턴에 합성 feed를 연결하고 기준 시각을 이동해 다음 기간 자료를 공급합니다. freshness·마지막 성공·미완료 범위·재시도 가능 여부를 별도 관리합니다. 운영 예약 설정 변경은 이번 로컬 구현 범위에 넣지 않습니다.
+기존 실행기·예약 수집 패턴에 합성 feed를 연결하고 기준 시각을 이동해 다음 기간 자료를 공급합니다. freshness·마지막 성공·미완료 범위·재시도 가능 여부를 별도 관리합니다. 운영 예약 설정 변경은 이번 로컬 구현 범위에 넣지 않습니다. 현재는 `sync-decision-fact-feeds.ts`와 상태 DTO·SQL 확인 시점 저장까지 구현했으며 실행기·HTTP·화면 등록은 남아 있습니다.
 
 **RED: 먼저 실패를 확인할 조건**
 
@@ -374,3 +375,5 @@ bounded retry·격리 오류·마지막 허용 결과를 제공하고 자료 없
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-10 DWI-10 진행: 자동 주기·순환 batch 제한·backoff·영구 오류 중단/명시적 재시도와 읽기 전용 상태를 구현했습니다. 신규 SQL 12개를 포함한 53개 회귀와 타입·변경 lint/format·계층·DB 정합성을 통과했습니다. `0059`는 요청 경계를 canonical hash에 고정하며 빈 성공이 실제 자료 기준일을 바꾸지 않게 합니다. 자료 종류별 지연을 따로 반환합니다. [계약과 남은 연결](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-10-synchronization.md), [증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-10/result.json)를 따릅니다. 실행기·HTTP·새 평가·D02/D01 검증은 아직 완료하지 않았습니다.

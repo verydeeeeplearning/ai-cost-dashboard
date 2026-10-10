@@ -82,6 +82,7 @@ export const enterpriseFactBatches = pgTable(
       .references(() => users.id, { onDelete: 'restrict' }),
     rejectionCode: text('rejection_code'),
     retryAfter: timestamp('retry_after', { withTimezone: true }),
+    requestedThrough: timestamp('requested_through', { withTimezone: true }),
     manifest: jsonb('manifest').notNull(),
     quarantinedPayload: text('quarantined_payload'),
   },
@@ -118,6 +119,10 @@ export const enterpriseFactBatches = pgTable(
     check(
       'ck_fact_batch_hash',
       sql`${t.batchHash} ~ '^[a-f0-9]{64}$' and jsonb_typeof(${t.manifest})='object'`,
+    ),
+    check(
+      'ck_fact_batch_requested_through',
+      sql`${t.requestedThrough} is null or (${t.requestedThrough} <= ${t.receivedAt} and (${t.watermark} is null or ${t.watermark} <= ${t.requestedThrough}) and (${t.dataThrough} is null or ${t.dataThrough} <= ${t.requestedThrough}))`,
     ),
   ],
 )

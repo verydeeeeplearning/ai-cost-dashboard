@@ -15,6 +15,7 @@ import {
   type EnterpriseScope,
 } from '@/domain/enterprise/context'
 import { parseDecisionFact } from '@/infrastructure/persistence/decision-fact-schema'
+import type { DecisionFactKind } from '@/domain/enterprise/decision-fact'
 import {
   assertDecisionFactIdentity,
   MAX_DECISION_FACT_LINEAGE_NODES,
@@ -70,6 +71,8 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
     )
   }
   private receipt(r: Record<string, unknown>): DecisionFactReceipt {
+    const hasMore = (r.manifest as { hasMore?: unknown } | null)?.hasMore
+    if (typeof hasMore !== 'boolean') throw new PlatformError('INTEGRITY_VIOLATION')
     return {
       id: String(r.id),
       organizationId: String(r.organization_id),
@@ -88,6 +91,8 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
       receivedAt: iso(r.received_at),
       rejectionCode: r.rejection_code as string | null,
       retryAfter: date(r.retry_after),
+      requestedThrough: date(r.requested_through),
+      hasMore,
     }
   }
   async getCheckpoint(
@@ -135,6 +140,26 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
       ingestedAt: iso(row.ingested_at),
       parentPresent: row.parent_identity_hash === null ? null : Boolean(row.parent_present),
     }
+  }
+  async getReceipt(scope: EnterpriseScope, sourceId: string, id: string) {
+    scopeCheck(scope, sourceId)
+    assertEnterpriseUuid(id)
+    const result = await this.database.execute(
+      sql`select * from enterprise_fact_batches where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and source_id=${sourceId} and id=${id}`,
+    )
+    return result.rows[0] ? this.receipt(result.rows[0]) : null
+  }
+  async listKindActivity(scope: EnterpriseScope, sourceId: string) {
+    scopeCheck(scope, sourceId)
+    const result = await this.database.execute(
+      sql`select kind,max(event_time) as latest_event_at,max(observed_at) as latest_observed_at,count(*)::text as record_count from enterprise_fact_records where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and source_id=${sourceId} group by kind order by kind`,
+    )
+    return result.rows.map((row) => ({
+      kind: row.kind as DecisionFactKind,
+      latestEventAt: iso(row.latest_event_at),
+      latestObservedAt: iso(row.latest_observed_at),
+      recordCount: String(row.record_count),
+    }))
   }
   private parseFactRow(row: Record<string, unknown>) {
     const fact = parseDecisionFact(row.payload)
@@ -285,6 +310,8 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
       receivedAt: input.receivedAt,
       rejectionCode: rejected,
       retryAfter: input.retryAfter,
+      requestedThrough: input.requestedThrough ?? null,
+      hasMore: batch.hasMore,
     }
     const manifest = {
       ...batch,
@@ -297,7 +324,7 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
           })),
     }
     await this.database.execute(
-      sql`insert into enterprise_fact_batches (id,organization_id,data_mode,source_id,batch_hash,status,generation,accepted_count,duplicate_count,rejected_count,input_cursor,next_cursor,watermark,data_through,received_at,actor_user_id,rejection_code,retry_after,manifest,quarantined_payload) values (${receipt.id},${scope.organizationId},${scope.dataMode},${sourceId},${receipt.batchHash},${receipt.status},${receipt.generation},${receipt.acceptedCount},${receipt.duplicateCount},${receipt.rejectedCount},${batch.cursor},${batch.nextCursor},${batch.watermark === null ? null : new Date(batch.watermark)},${batch.dataThrough === null ? null : new Date(batch.dataThrough)},${new Date(input.receivedAt)},${input.actorUserId},${rejected},${input.retryAfter === null ? null : new Date(input.retryAfter)},${JSON.stringify(manifest)}::jsonb,${rejected ? input.canonicalPayload : null})`,
+      sql`insert into enterprise_fact_batches (id,organization_id,data_mode,source_id,batch_hash,status,generation,accepted_count,duplicate_count,rejected_count,input_cursor,next_cursor,watermark,data_through,received_at,actor_user_id,rejection_code,retry_after,requested_through,manifest,quarantined_payload) values (${receipt.id},${scope.organizationId},${scope.dataMode},${sourceId},${receipt.batchHash},${receipt.status},${receipt.generation},${receipt.acceptedCount},${receipt.duplicateCount},${receipt.rejectedCount},${batch.cursor},${batch.nextCursor},${batch.watermark === null ? null : new Date(batch.watermark)},${batch.dataThrough === null ? null : new Date(batch.dataThrough)},${new Date(input.receivedAt)},${input.actorUserId},${rejected},${input.retryAfter === null ? null : new Date(input.retryAfter)},${input.requestedThrough === undefined ? null : new Date(input.requestedThrough)},${JSON.stringify(manifest)}::jsonb,${rejected ? input.canonicalPayload : null})`,
     )
     if (!rejected) {
       if (pending.size)

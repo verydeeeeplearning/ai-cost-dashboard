@@ -1,0 +1,49 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-feed-schedule.test.ts (9 tests | 2 failed) 10935ms
+   ❯ 합성 원천의 예약 갱신과 읽기 전용 자료 상태 (9)
+     × 현재 읽기 권한과 조직·mode를 확인한 뒤에만 상태를 조회한다 661ms
+     × 조회 중 권한이 회수되면 마지막 검사에서 자료 상태도 반환하지 않는다 637ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 현재 읽기 권한과 조직·mode를 확인한 뒤에만 상태를 조회한다
+PlatformError: FORBIDDEN
+ ❯ accessError src/application/enterprise/access.ts:88:12
+     86|     )
+     87|   ) {
+     88|     return new PlatformError('FORBIDDEN')
+       |            ^
+     89|   }
+     90|   return null
+ ❯ requireEnterpriseAccess src/application/enterprise/access.ts:104:17
+ ❯ DrizzleEnterpriseCurrentAccessReader.authorizeCurrent src/infrastructure/db/repositories/enterprise-current-access-reader.ts:89:5
+ ❯ DrizzleEnterpriseCurrentAccessReader.requireReadAccess src/infrastructure/db/repositories/enterprise-current-access-reader.ts:41:17
+ ❯ SyncDecisionFactFeeds.access src/application/enterprise/use-cases/sync-decision-fact-feeds.ts:72:19
+ ❯ src/application/enterprise/use-cases/sync-decision-fact-feeds.ts:87:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 조회 중 권한이 회수되면 마지막 검사에서 자료 상태도 반환하지 않는다
+error: duplicate key value violates unique constraint "users_pkey"
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 31 passed (33)
+   Start at  18:29:16
+   Duration  29.78s (tests 69%, import 17%, transform 14%)
+

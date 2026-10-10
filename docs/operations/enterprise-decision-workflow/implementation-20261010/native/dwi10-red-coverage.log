@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-feed-schedule.test.ts (10 tests | 1 failed) 8713ms
+   ❯ 합성 원천의 예약 갱신과 읽기 전용 자료 상태 (10)
+     × 같은 연결의 최근 실행 사건이 오래된 청구·사용량을 최신으로 가리지 않는다 489ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 같은 연결의 최근 실행 사건이 오래된 청구·사용량을 최신으로 가리지 않는다
+TypeError: Cannot read properties of undefined (reading 'find')
+ ❯ test/integration/db/enterprise/decision-feed-schedule.test.ts:197:40
+    195|     f.advance('2026-10-27T00:00:00.000Z')
+    196|     const result = await new SyncDecisionFactFeeds({ ...f.deps, regist…
+    197|     expect(result.sources[0]!.coverage.find((item) => item.kind === 'e…
+       |                                        ^
+    198|     expect(result.sources[0]!.coverage.find((item) => item.kind === 'u…
+    199|     expect(result.sources[0]!.freshness).toBe('stale')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  18:31:18
+   Duration  13.54s (tests 65%, transform 26%, import 9%)
+

@@ -19,7 +19,7 @@
 | 작업 브랜치 | `codex/windows-enterprise-integration`. 원본 바탕화면의 dirty 코드·과거 브랜치를 바꾸지 않습니다. |
 | 기존 범위 | [기존 계획](PLAN_enterprise-ai-economics-implementation.md)의 55개 작업·S01~S11·180개 수용 기준 유지 |
 | 완료된 재사용 | Main AppShell·PlatformTabs·디자인 토큰, 중복 셸·탭·표시 코드 정리. [실행 기록](../operations/enterprise-ai-economics/main-reuse-20261010/README.md) |
-| 최신 실행 상태 | DWI-01~05·07·09의7개는 `verified_local`, DWI-06은 `implemented_local`, DWI-08은 `in_progress`, 나머지39개는 `planned`입니다. DWI-09는 원천 매핑·배부 SQL과 고정 참조까지이며, DWI-08의 영향 안건·신호·평가/승인 연결은 남아 있습니다. 작업별 실제 범위·한계는 실행 원장을 따릅니다. |
+| 최신 실행 상태 | DWI-01~05·07·09의7개는 `verified_local`, DWI-06은 `implemented_local`, DWI-08·10은 `in_progress`, 나머지38개는 `planned`입니다. DWI-10은 갱신 서비스·SQL 상태까지이며 실행기/HTTP/새 평가/화면 연결은 남아 있습니다. DWI-08의 영향 안건·신호·평가/승인 연결도 별도로 남아 있습니다. 작업별 실제 범위·한계는 실행 원장을 따릅니다. |
 | 실제 고객 연결 | [현재 범위](enterprise-ai-economics/05-current-delivery-scope.md)의 CUSTOMER-01~05 보류. 합성 자동 feed로 제품 기능 구현 |
 | 운영 반영 | 계획·로컬 구현과 별도입니다. push·운영 migration·환경/연동 설정·태그는 사용자 지시를 별도로 확인합니다. |
 

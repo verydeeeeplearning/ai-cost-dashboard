@@ -1,5 +1,5 @@
 import type { EnterpriseScope } from '@/domain/enterprise/context'
-import type { DecisionFact } from '@/domain/enterprise/decision-fact'
+import type { DecisionFact, DecisionFactKind } from '@/domain/enterprise/decision-fact'
 import type {
   DecisionFactIdentity,
   DecisionFactLineage,
@@ -34,6 +34,8 @@ export interface DecisionFactReceipt extends EnterpriseScope {
   readonly receivedAt: string
   readonly rejectionCode: string | null
   readonly retryAfter: string | null
+  readonly requestedThrough: string | null
+  readonly hasMore: boolean
 }
 export interface CapturedDecisionFact {
   readonly id: string
@@ -50,6 +52,22 @@ export interface DecisionFactReader {
     key: DecisionFactIdentity,
   ): Promise<DecisionFactLineage | null>
   getCheckpoint(scope: EnterpriseScope, sourceId: string): Promise<DecisionFeedCheckpoint | null>
+  getReceipt(
+    scope: EnterpriseScope,
+    sourceId: string,
+    id: string,
+  ): Promise<DecisionFactReceipt | null>
+  listKindActivity(
+    scope: EnterpriseScope,
+    sourceId: string,
+  ): Promise<
+    readonly {
+      readonly kind: DecisionFactKind
+      readonly latestEventAt: string
+      readonly latestObservedAt: string
+      readonly recordCount: string
+    }[]
+  >
   getFact(
     scope: EnterpriseScope,
     sourceId: string,
@@ -74,6 +92,7 @@ export interface CommitDecisionFactBatch {
   readonly actorUserId: string
   readonly rejectionCode: string | null
   readonly retryAfter: string | null
+  readonly requestedThrough?: string
 }
 export interface DecisionFactRepository extends DecisionFactReader {
   /** 호출자의 짧은 writeSnapshot 안에서만 실행합니다. 외부 수집은 포함하지 않습니다. */

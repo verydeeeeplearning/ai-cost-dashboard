@@ -5,15 +5,16 @@ import type { IdGenerator } from '@/application/ports/id-generator'
 import type { RequestContext } from '@/application/platform/request-context'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { recordAuditEvent } from '@/application/platform/audit-recorder'
-import { authorize } from '@/domain/platform/access/authorize'
-import type { Permission } from '@/domain/platform/access/permissions'
 import {
   assertEnterpriseScope,
   assertEnterpriseTimestamp,
   type EnterpriseScope,
 } from '@/domain/enterprise/context'
-import { DECISION_FACT_KINDS, type DecisionFactKind } from '@/domain/enterprise/decision-fact'
-import { decisionFactDataReferences } from '../decision-fact-access'
+import { DECISION_FACT_KINDS } from '@/domain/enterprise/decision-fact'
+import {
+  decisionFactDataReferences,
+  requireDecisionFactCollectionPermissions,
+} from '../decision-fact-access'
 import type { DecisionFeedSource, DecisionFactBatch } from '../dtos/decision-fact-feed'
 import {
   DecisionFeedUnavailableError,
@@ -27,17 +28,6 @@ import type {
   EnterpriseTransactionalPorts,
 } from '../ports/enterprise-unit-of-work'
 
-const permissions: Record<DecisionFactKind, Permission> = {
-  usage: 'measurement.manage',
-  billing: 'billing.manage',
-  outcome: 'measurement.manage',
-  labor: 'measurement.manage',
-  resource: 'resource.manage',
-  contract: 'commercial_contract.manage',
-  budget: 'portfolio.write',
-  execution: 'measurement.manage',
-  revenue: 'value.write',
-}
 function sameScope(expected: EnterpriseScope, actual: EnterpriseScope) {
   if (
     !actual ||
@@ -78,14 +68,7 @@ export class IngestDecisionFacts {
     const actor = write
       ? await (tx as EnterpriseTransactionalPorts).currentAccess.requireWriteAccess(request)
       : await tx.currentAccess.requireReadAccess(request)
-    for (const permission of new Set(source.factKinds.map((kind) => permissions[kind])))
-      if (
-        !authorize(actor, permission, {
-          kind: 'organization',
-          organizationId: scope.organizationId,
-        }).allowed
-      )
-        throw new PlatformError('FORBIDDEN')
+    requireDecisionFactCollectionPermissions(actor, scope, source.factKinds)
     if (!tx.facts) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
     return actor
   }
@@ -128,9 +111,10 @@ export class IngestDecisionFacts {
       readonly limit: number
     },
   ) {
-    const fixed = structuredClone(input),
+    const fixed = { ...structuredClone(input) },
       request = structuredClone(context)
     assertEnterpriseTimestamp(fixed.through, 'through')
+    fixed.through = new Date(fixed.through).toISOString()
     if (
       !Number.isInteger(fixed.limit) ||
       fixed.limit < 1 ||
@@ -185,7 +169,7 @@ export class IngestDecisionFacts {
         batch.records.some((fact) => Date.parse(fact.observedAt) > Date.parse(fixed.through))
       )
         throw new PlatformError('VALIDATION_FAILED')
-      return this.commit(request, fixed.scope, source, batch, null, null)
+      return this.commit(request, fixed.scope, source, batch, null, null, fixed.through)
     }
     const batch: DecisionFactBatch = {
       format: 'ai-cost-dashboard/decision-fact-batch',
@@ -225,7 +209,7 @@ export class IngestDecisionFacts {
     input: DecisionFactBatch,
     failure: string | null,
     retryAfter: string | null,
-    failureThrough?: string,
+    requestedThrough?: string,
   ) {
     if (!input || typeof input !== 'object') throw new PlatformError('MALFORMED_REQUEST')
     sameScope(scope, input.scope)
@@ -269,6 +253,11 @@ export class IngestDecisionFacts {
         throw new PlatformError('MALFORMED_REQUEST')
     const receivedAt = this.deps.clock.now()
     assertEnterpriseTimestamp(receivedAt, 'receivedAt')
+    if (requestedThrough !== undefined) {
+      assertEnterpriseTimestamp(requestedThrough, 'requestedThrough')
+      if (Date.parse(requestedThrough) > Date.parse(receivedAt))
+        throw new PlatformError('VALIDATION_FAILED')
+    }
     for (const date of [input.watermark, input.dataThrough])
       if (date !== null) {
         assertEnterpriseTimestamp(date, 'watermark')
@@ -326,8 +315,12 @@ export class IngestDecisionFacts {
     }
     const preparedBatch = rejectionCode ? batch : { ...batch, records: facts.map((v) => v.fact) }
     const canonicalPayload = failure
-      ? canonicalJson({ batch, failure, through: failureThrough })
-      : canonicalJson(preparedBatch)
+      ? canonicalJson({ batch, failure, through: requestedThrough })
+      : canonicalJson(
+          requestedThrough === undefined
+            ? preparedBatch
+            : { batch: preparedBatch, through: requestedThrough },
+        )
     const batchHash = await this.deps.hasher.sha256Hex(canonicalPayload)
     const receiptId = this.deps.ids.next()
     const result = await this.deps.unitOfWork.writeSnapshot(async (tx) => {
@@ -346,6 +339,7 @@ export class IngestDecisionFacts {
         receivedAt,
         rejectionCode,
         retryAfter,
+        requestedThrough,
       })
       if (!result.replayed)
         await recordAuditEvent(

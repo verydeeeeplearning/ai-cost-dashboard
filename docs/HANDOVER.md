@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-10 자동 갱신 서비스·자료 상태 구현:** DWI-09를 `fb1e202a`에, 상세 계획 보완을 `c4c978b7`에 커밋했습니다. 이어 DWI-10의 합성 갱신 서비스·원천별 주기/재시도·읽기 전용 상태와 요청 경계 저장을 구현했습니다. 신규 SQL 12개를 포함한 53개 회귀, 타입·변경 lint/format·계층·DB 정합성이 통과했습니다. 빈 수집 성공과 실제 자료 기준일을 구분하고 자료 종류별 지연을 반환합니다. [구현 계약과 다음 연결](operations/enterprise-decision-workflow/implementation-20261010/DWI-10-synchronization.md)을 따릅니다.0059는 격리 PGlite에만 적용했으며 DWI-10은 실행기·HTTP·새 평가·화면 연결이 남아 in_progress입니다. 전체 목표와 실제 고객 연결 보류·운영 미반영·기존 시연 서버/자료 보존을 유지합니다.
+
 **2026-10-10 원천 업무 매핑·배부 구현:** DWI-09의 유효기간별 외부 업무 키 매핑과 배부·미배부, 고정 개정 재현을 구현했습니다. 새 도메인10개·SQL11개를 포함한75개 회귀와 타입·변경 lint/format·계층·DB 정합성이 통과했습니다. [매핑 계약](operations/enterprise-decision-workflow/implementation-20261010/DWI-09-contract.md)과 [실행 기록](operations/enterprise-decision-workflow/implementation-20261010/README.md)을 따릅니다.0058은 로컬 시험에만 적용했습니다. 다음은 DWI-10 자동 갱신과 DWI-11~15 공개 추정이며, DWI-16의 고정 평가 입력으로 DWI-08 영향 추적을 연결합니다. 전체7개 작업이 verified_local이고 실제 고객 연결·운영 반영·전체 제품 검증은 남아 있습니다.
 
 **2026-10-10 정정 사슬 조회 구현:** DWI-08의 현재 원천 개정 판정과 SQL 조회를 구현했습니다. 명시적 정정·취소, 원본 미도착, 분기·순환·연결 없는 개정, 현재 자료 권한과 조회 한도를 구분합니다. [구현 범위와 남은 연결](operations/enterprise-decision-workflow/implementation-20261010/DWI-08-lineage.md)을 따릅니다. DWI-08 전체는 in_progress이며, 영향 안건·신호·평가/승인 불변 검증에는 DWI-09·16의 고정 입력 참조가 필요합니다. 다음은 DWI-09 매핑·배부입니다.0057은 조회 인덱스 추가이며 운영에는 적용하지 않았습니다. 전체 목표·고객 연결 보류·사용자 시연 자료 보존을 유지합니다.
