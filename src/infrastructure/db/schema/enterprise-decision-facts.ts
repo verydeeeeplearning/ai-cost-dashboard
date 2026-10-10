@@ -150,6 +150,12 @@ export const enterpriseFactRecords = pgTable(
       t.sourceId,
       t.identityHash,
     ),
+    index('ix_fact_record_logical_key').on(
+      t.organizationId,
+      t.dataMode,
+      t.sourceId,
+      t.sourceRecordKey,
+    ),
     index('ix_fact_record_period').on(
       t.organizationId,
       t.dataMode,

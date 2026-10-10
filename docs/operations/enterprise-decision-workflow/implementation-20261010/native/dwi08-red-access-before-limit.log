@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-fact-lineage.test.ts (6 tests | 1 failed) 9137ms
+   ❯ 원천 정정 사슬의 실제 저장·조회 (6)
+     × 조회 한도를 넘은 결과를 일부만 반환하지 않고 다국어 원천 키를 보존한다 1196ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-fact-lineage.test.ts > 원천 정정 사슬의 실제 저장·조회 > 조회 한도를 넘은 결과를 일부만 반환하지 않고 다국어 원천 키를 보존한다
+AssertionError: expected PlatformError: PAYLOAD_TOO_LARGE { …(5) } to match object { code: 'FORBIDDEN' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "FORBIDDEN",
++ PlatformError {
++   "code": "PAYLOAD_TOO_LARGE",
+  }
+
+ ❯ test/integration/db/enterprise/decision-fact-lineage.test.ts:83:67
+     81|     expect(saved?.fact.sourceRecordKey).toBe(sourceRecordKey)
+     82|     await db.client.query("update memberships set roles=array['viewer'…
+     83|     try { await expect(f.read({ ...f.original, sourceRecordKey })).rej…
+       |                                                                   ^
+     84|     finally { await db.client.query("update memberships set roles=arra…
+     85|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  16:32:50
+   Duration  15.72s (tests 59%, transform 30%, import 11%)
+

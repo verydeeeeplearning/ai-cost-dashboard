@@ -13,7 +13,7 @@ import {
   type EnterpriseScope,
 } from '@/domain/enterprise/context'
 import { DECISION_FACT_KINDS, type DecisionFactKind } from '@/domain/enterprise/decision-fact'
-import type { EnterpriseDataKind, EnterpriseDataReference } from '../access'
+import { decisionFactDataReferences } from '../decision-fact-access'
 import type { DecisionFeedSource, DecisionFactBatch } from '../dtos/decision-fact-feed'
 import {
   DecisionFeedUnavailableError,
@@ -37,17 +37,6 @@ const permissions: Record<DecisionFactKind, Permission> = {
   budget: 'portfolio.write',
   execution: 'measurement.manage',
   revenue: 'value.write',
-}
-const dataKinds: Record<DecisionFactKind, EnterpriseDataKind> = {
-  usage: 'measurement',
-  billing: 'billing',
-  outcome: 'measurement',
-  labor: 'measurement',
-  resource: 'billing',
-  contract: 'commercial_contract',
-  budget: 'billing',
-  execution: 'measurement',
-  revenue: 'value',
 }
 function sameScope(expected: EnterpriseScope, actual: EnterpriseScope) {
   if (
@@ -79,9 +68,7 @@ export class IngestDecisionFacts {
     source: DecisionFeedSource,
     write: boolean,
   ) {
-    const references: EnterpriseDataReference[] = [
-      ...new Set(source.factKinds.map((kind) => dataKinds[kind])),
-    ].map((dataKind) => ({ kind: 'organization', organizationId: scope.organizationId, dataKind }))
+    const references = decisionFactDataReferences(scope, source.factKinds)
     const request = {
       actor: context.actor,
       organizationId: scope.organizationId,

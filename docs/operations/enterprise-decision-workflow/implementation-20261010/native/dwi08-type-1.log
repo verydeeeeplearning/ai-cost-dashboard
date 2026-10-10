@@ -1,0 +1,12 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/support/decision-facts.ts(53,27): error TS2345: Argument of type '{ schemaVersion: 1; sourceId: string; sourceRecordKey: string; sourceRevision: string; serviceKey: string; eventTime: string; observedAt: string; effectivePeriod: EnterprisePeriod; ... 11 more ...; data: { ...; }; } | ... 79 more ... | { ...; }' is not assignable to parameter of type 'Partial<DecisionFact> | undefined'.
+  Type '{ schemaVersion: 1; sourceId: string; sourceRecordKey: string; sourceRevision: string; serviceKey: string; eventTime: string; observedAt: string; effectivePeriod: EnterprisePeriod; ... 11 more ...; data: { ...; } | { ...; }; }' is not assignable to type 'Partial<DecisionFact> | undefined'.
+    Type '{ schemaVersion: 1; sourceId: string; sourceRecordKey: string; sourceRevision: string; serviceKey: string; eventTime: string; observedAt: string; effectivePeriod: EnterprisePeriod; ... 11 more ...; data: { ...; } | { ...; }; }' is not assignable to type 'Partial<DecisionFactEnvelope & { readonly kind: "usage"; readonly data: { readonly providerKey: string | null; readonly modelKey: string | null; readonly quantity: string; readonly unit: "request" | ... 1 more ... | "gpu_hour"; readonly inputTokens: string | null; readonly outputTokens: string | null; readonly cache...'.
+      Type '{ schemaVersion: 1; sourceId: string; sourceRecordKey: string; sourceRevision: string; serviceKey: string; eventTime: string; observedAt: string; effectivePeriod: EnterprisePeriod; ... 11 more ...; data: { ...; } | { ...; }; }' is not assignable to type 'Partial<DecisionFactEnvelope & { readonly kind: "billing"; readonly data: { readonly economicEventKey: string; readonly usageRecordKey: string | null; readonly amount: string; ... 4 more ...; readonly paidAt: string | null; }; }>'.
+        Types of property 'kind' are incompatible.
+          Type '"usage" | "billing"' is not assignable to type '"billing" | undefined'.
+            Type '"usage"' is not assignable to type '"billing"'.
+ ELIFECYCLE  Command failed with exit code 2.

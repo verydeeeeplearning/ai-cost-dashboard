@@ -1,5 +1,9 @@
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { DecisionFact } from '@/domain/enterprise/decision-fact'
+import type {
+  DecisionFactIdentity,
+  DecisionFactLineage,
+} from '@/domain/enterprise/decision-fact-lineage'
 import type { DecisionFactBatch } from '../dtos/decision-fact-feed'
 
 export interface DecisionFeedCheckpoint extends EnterpriseScope {
@@ -39,6 +43,12 @@ export interface CapturedDecisionFact {
   readonly parentPresent: boolean | null
 }
 export interface DecisionFactReader {
+  /** 불변 기록에서 계산한 읽기 전용 결과입니다. 미도착·분기는 임의의 최신 값으로 대체하지 않습니다. */
+  readLineage(
+    scope: EnterpriseScope,
+    sourceId: string,
+    key: DecisionFactIdentity,
+  ): Promise<DecisionFactLineage | null>
   getCheckpoint(scope: EnterpriseScope, sourceId: string): Promise<DecisionFeedCheckpoint | null>
   getFact(
     scope: EnterpriseScope,

@@ -15,6 +15,12 @@ import {
   type EnterpriseScope,
 } from '@/domain/enterprise/context'
 import { parseDecisionFact } from '@/infrastructure/persistence/decision-fact-schema'
+import {
+  assertDecisionFactIdentity,
+  MAX_DECISION_FACT_LINEAGE_NODES,
+  resolveDecisionFactLineage,
+  type DecisionFactIdentity,
+} from '@/domain/enterprise/decision-fact-lineage'
 import type { PlatformDatabase } from './platform-database'
 
 const iso = (value: unknown) => new Date(String(value)).toISOString()
@@ -33,6 +39,36 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
     private readonly database: PlatformDatabase,
     private readonly writable = false,
   ) {}
+  async readLineage(scope: EnterpriseScope, sourceId: string, key: DecisionFactIdentity) {
+    scopeCheck(scope, sourceId)
+    assertDecisionFactIdentity(key)
+    const result = await this.database.execute(sql`
+      with recursive connected(identity_hash,source_record_key) as (
+        select identity_hash,source_record_key from enterprise_fact_records
+        where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and source_id=${sourceId} and identity_hash=${identity(key.sourceRecordKey, key.sourceRevision)}
+        union
+        select n.identity_hash,n.source_record_key from connected c cross join lateral (
+          select f.identity_hash,f.source_record_key from enterprise_fact_records f
+          where f.organization_id=${scope.organizationId} and f.data_mode=${scope.dataMode} and f.source_id=${sourceId}
+            and (f.source_record_key=c.source_record_key or f.parent_identity_hash=c.identity_hash)
+          union
+          select f.parent_identity_hash,f.payload->'supersedes'->>'sourceRecordKey' from enterprise_fact_records f
+          where f.organization_id=${scope.organizationId} and f.data_mode=${scope.dataMode} and f.source_id=${sourceId}
+            and f.identity_hash=c.identity_hash and f.parent_identity_hash is not null
+        ) n
+      ), bounded as materialized (select * from connected limit ${MAX_DECISION_FACT_LINEAGE_NODES + 1})
+      select f.* from bounded b left join enterprise_fact_records f
+        on f.organization_id=${scope.organizationId} and f.data_mode=${scope.dataMode} and f.source_id=${sourceId} and f.identity_hash=b.identity_hash`)
+    if (!result.rows.length) return null
+    if (result.rows.length > MAX_DECISION_FACT_LINEAGE_NODES)
+      throw new PlatformError('PAYLOAD_TOO_LARGE')
+    return resolveDecisionFactLineage(
+      scope,
+      sourceId,
+      key,
+      result.rows.filter((row) => row.id !== null).map((row) => this.parseFactRow(row)),
+    )
+  }
   private receipt(r: Record<string, unknown>): DecisionFactReceipt {
     return {
       id: String(r.id),
@@ -90,6 +126,17 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
     )
     const row = rows.rows[0]
     if (!row) return null
+    const fact = this.parseFactRow(row)
+    if (fact.sourceRecordKey !== key.sourceRecordKey || fact.sourceRevision !== key.sourceRevision)
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return {
+      id: String(row.id),
+      fact,
+      ingestedAt: iso(row.ingested_at),
+      parentPresent: row.parent_identity_hash === null ? null : Boolean(row.parent_present),
+    }
+  }
+  private parseFactRow(row: Record<string, unknown>) {
     const fact = parseDecisionFact(row.payload)
     const expected = {
       organization_id: fact.organizationId,
@@ -112,19 +159,12 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
       observed_at: fact.observedAt,
     }
     if (
-      fact.sourceRecordKey !== key.sourceRecordKey ||
-      fact.sourceRevision !== key.sourceRevision ||
       Object.entries(expected).some(([k, v]) => row[k] !== v) ||
       Object.entries(times).some(([k, v]) => iso(row[k]) !== v) ||
       Date.parse(iso(row.ingested_at)) < Date.parse(fact.observedAt)
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
-    return {
-      id: String(row.id),
-      fact,
-      ingestedAt: iso(row.ingested_at),
-      parentPresent: row.parent_identity_hash === null ? null : Boolean(row.parent_present),
-    }
+    return fact
   }
   async listReceipts(scope: EnterpriseScope, sourceId: string, limit: number) {
     scopeCheck(scope, sourceId)

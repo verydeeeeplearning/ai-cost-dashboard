@@ -1,0 +1,512 @@
+{
+  "taskId": "DWI-08",
+  "status": "in_progress",
+  "localMilestone": "원천 정정 사슬·SQL 조회 verified",
+  "baseCommit": "25f213ff8ed52f20a5624b5945bb51aa711c411f",
+  "previousGoalTurn": "progress: DWI-07 구현·74개 회귀·commit 25f213ff",
+  "scope": "원천 정정 판정·읽기 전용 SQL·현재 조직/자료군 권한. 영향 안건·신호·새 원천 평가/승인 연결은 미완료",
+  "finalRuns": [
+    "dwi08-final-regression",
+    "dwi08-type-2",
+    "dwi08-lint-1",
+    "dwi08-format-check",
+    "dwi08-arch-1",
+    "dwi08-db-1"
+  ],
+  "testFiles": 6,
+  "testsPassed": 56,
+  "newUnitTests": 9,
+  "newSqlTests": 6,
+  "runs": [
+    {
+      "name": "dwi08-arch-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 16.368881225585938,
+      "utcStart": "2026-10-10T07:38:14Z",
+      "utcEnd": "2026-10-10T07:38:30Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-arch-1.log",
+      "logSha256": "ce1a26e2a1ec121e182639964cf84f1d11cad5595ca008ffb7a456673a79ca78"
+    },
+    {
+      "name": "dwi08-db-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "db:check"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 7.954126358032227,
+      "utcStart": "2026-10-10T07:36:34Z",
+      "utcEnd": "2026-10-10T07:36:42Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-db-1.log",
+      "logSha256": "6e118bae62862898df2759d8f245515b9d6d8554b4978810d62c428ca796d54b"
+    },
+    {
+      "name": "dwi08-final-regression",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-fact-lineage.test.ts",
+        "test/integration/db/enterprise/decision-fact-lineage.test.ts",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+        "test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts",
+        "test/integration/db/enterprise/billing-scope-correction-signal.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 49.67677187919617,
+      "utcStart": "2026-10-10T07:41:54Z",
+      "utcEnd": "2026-10-10T07:42:44Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-final-regression.log",
+      "logSha256": "bcc3c2955d158e183fc04014d5011e33595457cd4966d3b416e51c51a39f0524"
+    },
+    {
+      "name": "dwi08-format-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/enterprise/decision-fact-lineage.ts",
+        "src/application/enterprise/decision-fact-access.ts",
+        "src/application/enterprise/use-cases/read-decision-fact-lineage.ts",
+        "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+        "src/application/enterprise/ports/decision-fact-repository.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/schema/enterprise-decision-facts.ts",
+        "test/support/decision-facts.ts",
+        "test/unit/domain/enterprise/decision-fact-lineage.test.ts",
+        "test/integration/db/enterprise/decision-fact-lineage.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 0.8606979846954346,
+      "utcStart": "2026-10-10T07:38:14Z",
+      "utcEnd": "2026-10-10T07:38:15Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-format-check.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "name": "dwi08-format-helper",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "test/support/decision-facts.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 0.5637452602386475,
+      "utcStart": "2026-10-10T07:35:54Z",
+      "utcEnd": "2026-10-10T07:35:54Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-format-helper.log",
+      "logSha256": "acbe6fe932285d6ee3e24cf4b9b7bdacc35e3f587a06b064c29d16c9f27c0cd8"
+    },
+    {
+      "name": "dwi08-format-write",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/enterprise/decision-fact-lineage.ts",
+        "src/application/enterprise/decision-fact-access.ts",
+        "src/application/enterprise/use-cases/read-decision-fact-lineage.ts",
+        "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+        "src/application/enterprise/ports/decision-fact-repository.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/schema/enterprise-decision-facts.ts",
+        "test/support/decision-facts.ts",
+        "test/unit/domain/enterprise/decision-fact-lineage.test.ts",
+        "test/integration/db/enterprise/decision-fact-lineage.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 1.0226011276245117,
+      "utcStart": "2026-10-10T07:33:50Z",
+      "utcEnd": "2026-10-10T07:33:51Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-format-write.log",
+      "logSha256": "d10ea432de5eafc36434f195477f23323cf90fff994f2419c43099dc4f494d21"
+    },
+    {
+      "name": "dwi08-green-lineage-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-fact-lineage.test.ts",
+        "test/integration/db/enterprise/decision-fact-lineage.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 17.1401469707489,
+      "utcStart": "2026-10-10T07:29:33Z",
+      "utcEnd": "2026-10-10T07:29:50Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-green-lineage-1.log",
+      "logSha256": "805b6995749cf99b510975cfaf241aa1618243736f08447dc9e54968e607245e"
+    },
+    {
+      "name": "dwi08-lineage-regression",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-fact-lineage.test.ts",
+        "test/integration/db/enterprise/decision-fact-lineage.test.ts",
+        "test/integration/db/enterprise/decision-fact-ingestion.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-schema.test.ts",
+        "test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts",
+        "test/integration/db/enterprise/billing-scope-correction-signal.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 44.06980299949646,
+      "utcStart": "2026-10-10T07:34:27Z",
+      "utcEnd": "2026-10-10T07:35:11Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-lineage-regression.log",
+      "logSha256": "d4246eacc618ab0f2d3146cfeab77133713e7ff939a2741b84fb20e34f6c4e4e"
+    },
+    {
+      "name": "dwi08-lint-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/domain/enterprise/decision-fact-lineage.ts",
+        "src/application/enterprise/decision-fact-access.ts",
+        "src/application/enterprise/use-cases/read-decision-fact-lineage.ts",
+        "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+        "src/application/enterprise/ports/decision-fact-repository.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/schema/enterprise-decision-facts.ts",
+        "test/support/decision-facts.ts",
+        "test/unit/domain/enterprise/decision-fact-lineage.test.ts",
+        "test/integration/db/enterprise/decision-fact-lineage.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 46.32275414466858,
+      "utcStart": "2026-10-10T07:36:34Z",
+      "utcEnd": "2026-10-10T07:37:21Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-lint-1.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi08-migration-generate",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "drizzle-kit",
+        "generate",
+        "--name=decision_fact_lineage_lookup"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 6.734082221984863,
+      "utcStart": "2026-10-10T07:28:53Z",
+      "utcEnd": "2026-10-10T07:29:00Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-migration-generate.log",
+      "logSha256": "9f82379043eab2951a16047ec615e7436db705e21737c42e07bfb1996eff70a8"
+    },
+    {
+      "name": "dwi08-red-access-before-limit",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/decision-fact-lineage.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 19.514869451522827,
+      "utcStart": "2026-10-10T07:32:46Z",
+      "utcEnd": "2026-10-10T07:33:06Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-red-access-before-limit.log",
+      "logSha256": "805093b70a2364cdba91e410d6d8ba1e2ffd9fcf177e851aa049af65430cec5f"
+    },
+    {
+      "name": "dwi08-red-lineage",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-fact-lineage.test.ts",
+        "test/integration/db/enterprise/decision-fact-lineage.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 3.306445837020874,
+      "utcStart": "2026-10-10T07:26:13Z",
+      "utcEnd": "2026-10-10T07:26:17Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-red-lineage.log",
+      "logSha256": "6c684a3d09bf7652918f1d1ea557f9408aec08a24da83b2f2f84655a4dd2c35d"
+    },
+    {
+      "name": "dwi08-red-lineage-scope",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/decision-fact-lineage.test.ts",
+        "test/integration/db/enterprise/decision-fact-lineage.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 22.22694730758667,
+      "utcStart": "2026-10-10T07:31:09Z",
+      "utcEnd": "2026-10-10T07:31:32Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-red-lineage-scope.log",
+      "logSha256": "5f2927527baa7d715ae7d7b9547f0dc06fa05758f115577ea8ee1108510d04ff"
+    },
+    {
+      "name": "dwi08-type-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 2,
+      "guardStopped": false,
+      "seconds": 50.49541234970093,
+      "utcStart": "2026-10-10T07:34:27Z",
+      "utcEnd": "2026-10-10T07:35:18Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-type-1.log",
+      "logSha256": "35158261513178ac1bee85d40255295b0f46fd582e4f443455be35478808abeb"
+    },
+    {
+      "name": "dwi08-type-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 16.4704430103302,
+      "utcStart": "2026-10-10T07:36:34Z",
+      "utcEnd": "2026-10-10T07:36:51Z",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi08-type-2.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/domain/enterprise/decision-fact-lineage.ts",
+      "sha256": "acb6ee9a816ea3efc4faadd533fcdeecc1be3b7e0f217a1cd1fdf9570f8a9345"
+    },
+    {
+      "path": "src/application/enterprise/decision-fact-access.ts",
+      "sha256": "acee9a8eac0984ac7c665ca0c8be18d07f8f2f3fe34c29d9d7439c7a036cc185"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-fact-lineage.ts",
+      "sha256": "1f942286e7f3900c69093783a337da0bd78fc1074d6b06633accb5d156c224cd"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/ingest-decision-facts.ts",
+      "sha256": "8720b1fd8bf8e3b99eb2ae4b16e1a75478ba84550a296294c2fcfcdcefbbe33f"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-fact-repository.ts",
+      "sha256": "f3b4ddd1dc586aa1138e1c22ca15c8d02af9dd41e37fc93201965f3a1f33c589"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-fact-repository.ts",
+      "sha256": "a4a5996c970f4054293831a9c635e6b3230b0c6d55d22a02e28896392a2e0478"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "sha256": "5b10a2d71c01bc6e85104d2625171fdbf847bbf07d6ac91524a59f66b97170c9"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-decision-facts.ts",
+      "sha256": "ff9a26dd654cedde91e955ad33c250185f485a1b8e0cd1360f6bd521a4bcac85"
+    },
+    {
+      "path": "test/support/decision-facts.ts",
+      "sha256": "aafbf4dd35f8a6af8f27fcf0b4df333aacb33b3d723e79731dc8605b235cd841"
+    },
+    {
+      "path": "test/unit/domain/enterprise/decision-fact-lineage.test.ts",
+      "sha256": "061d9e5972b962a2050f3635543b91473fe084039ef82e8eb91bf4cd5bc10027"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-fact-lineage.test.ts",
+      "sha256": "a1004e311f12b36a7499252823d533f90cd17985a52ae6c5702d8fae75f1f458"
+    },
+    {
+      "path": "drizzle/0057_decision_fact_lineage_lookup.sql",
+      "sha256": "2e635e143cd91cbc6654d39cb9fc96125b40f98e6d97f6e7c1a26a2339f4151b"
+    },
+    {
+      "path": "drizzle/meta/0057_snapshot.json",
+      "sha256": "a5138e8fbc6d16fe3dc2106a474ef3512cfcf48c06987b52d216a61db72026be"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "9a230c740044820d6d67374e61e6315492d0fc9ce9d73e4495f12c0b66d476c7"
+    }
+  ],
+  "migration": {
+    "tag": "0057_decision_fact_lineage_lookup",
+    "change": "동일 원천 키 조회 인덱스 추가",
+    "tables": 174,
+    "previousEntriesPreserved": true,
+    "productionApplied": false
+  },
+  "existingPlanHashes": {
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "d4508f6282a93ae9859c675cd7dd60476480a48c42b75dc24bd067605ca33fcd"
+  },
+  "taskDependencyCycles": false,
+  "storage": {
+    "utc": "2026-10-10T07:42:47Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+        "bytes": 591424
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 19031653
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 4497198758
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+        "bytes": 1599
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+        "bytes": 149840
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2078926109
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+        "bytes": 742844525
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+        "bytes": 27828238
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+        "bytes": 6274112
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+        "bytes": 20866354
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+        "bytes": 188331
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+        "bytes": 3658810
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+        "bytes": 100068426
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+        "bytes": 11926395
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+        "bytes": 748208
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+        "bytes": 22052605
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+        "bytes": 41337
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+        "bytes": 28136
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+        "bytes": 184991
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+        "bytes": 549224
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+        "bytes": 172745
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+        "bytes": 86723933
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+        "bytes": 1931559
+      }
+    ],
+    "totalBytes": 7621987312,
+    "reservationBytes": 0,
+    "maxTotalBytes": 8589934592,
+    "freeBytes": 193612447744,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "customerConnection": "held",
+  "productionRelease": "not_requested",
+  "remaining": [
+    "DWI-09 업무/원가 매핑의 고정 사실 참조",
+    "DWI-16 평가 manifest의 실제 fact/public 참조와 구버전 호환",
+    "DWI-08 영향 현재 안건 조회·신호 원자성/멱등",
+    "DWI-08 청구·공개 가격 정정 전후 과거 평가/양수 승인 hash·금액 불변",
+    "기존 근거 사용권/철회와 새 원천 참조 연결",
+    "HTTP/UI/CSV 및 실제 PostgreSQL 경합·전체 검증"
+  ]
+}

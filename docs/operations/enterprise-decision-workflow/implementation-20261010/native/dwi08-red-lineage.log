@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-fact-lineage.test.ts (0 test)
+ ❯ |node| test/unit/domain/enterprise/decision-fact-lineage.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-fact-lineage.test.ts [ test/integration/db/enterprise/decision-fact-lineage.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/read-decision-fact-lineage' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/db/enterprise/decision-fact-lineage.test.ts
+ ❯ test/integration/db/enterprise/decision-fact-lineage.test.ts:3:1
+      1| import { randomUUID, createHash } from 'node:crypto'
+      2| import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+      3| import { ReadDecisionFactLineage } from '@/application/enterprise/use-…
+       | ^
+      4| import { IngestDecisionFacts } from '@/application/enterprise/use-case…
+      5| import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enter…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-fact-lineage.test.ts [ test/unit/domain/enterprise/decision-fact-lineage.test.ts ]
+Error: Cannot find package '@/domain/enterprise/decision-fact-lineage' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/enterprise/decision-fact-lineage.test.ts
+ ❯ test/unit/domain/enterprise/decision-fact-lineage.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import { resolveDecisionFactLineage, decisionFactChangeFrom, MAX_DECIS…
+       | ^
+      3| import { factScope as scope, makeDecisionFact, correctDecisionFact } f…
+      4|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  16:26:16
+   Duration  394ms (worker 97%, environment 3%)
+

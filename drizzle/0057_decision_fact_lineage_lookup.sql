@@ -1,0 +1,1 @@
+CREATE INDEX "ix_fact_record_logical_key" ON "enterprise_fact_records" USING btree ("organization_id","data_mode","source_id","source_record_key");

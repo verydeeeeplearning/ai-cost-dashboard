@@ -56,6 +56,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const providers = new DrizzleProviderOfferingRepository(db)
   return {
     facts: {
+      readLineage: facts.readLineage.bind(facts),
       getCheckpoint: facts.getCheckpoint.bind(facts),
       getFact: facts.getFact.bind(facts),
       listReceipts: facts.listReceipts.bind(facts),

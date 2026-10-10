@@ -1,0 +1,148 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-fact-lineage.test.ts (9 tests | 2 failed) 29ms
+   ❯ 고정 원천 개정의 정정 사슬 (9)
+     × 같은 부모의 분기와 명시적으로 연결하지 않은 같은 원천 키 개정을 보류한다 9ms
+     × 사슬의 조직·mode와 합성 의존을 고정 비교에서도 유지한다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-fact-lineage.test.ts > 고정 원천 개정의 정정 사슬 > 같은 부모의 분기와 명시적으로 연결하지 않은 같은 원천 키 개정을 보류한다
+AssertionError: expected { sourceId: 'synthetic-lineage', …(9) } to match object { state: 'conflicted', current: null }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "current": null,
+-   "state": "conflicted",
++   "state": "pending",
+  }
+
+ ❯ test/unit/domain/enterprise/decision-fact-lineage.test.ts:30:41
+     28|     expect(resolve([original, makeDecisionFact({ sourceRevision: '2' }…
+     29|     const left = correctDecisionFact(original, '2'), right = correctDe…
+     30|     expect(resolve([left,right], left)).toMatchObject({ state: 'confli…
+       |                                         ^
+     31|   })
+     32|   it('취소는0원이나 원본 복원이 아니라 명시적 철회 상태다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-fact-lineage.test.ts > 고정 원천 개정의 정정 사슬 > 사슬의 조직·mode와 합성 의존을 고정 비교에서도 유지한다
+AssertionError: expected { sourceId: 'synthetic-lineage', …(9) } to match object { …(2) }
+(34 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
++   "anchor": {
++     "sourceRecordKey": "usage-1",
++     "sourceRevision": "1",
++   },
++   "chain": [
++     {
++       "sourceRecordKey": "usage-1",
++       "sourceRevision": "1",
++     },
++   ],
++   "current": {
++     "completeness": "complete",
++     "data": {
++       "cachedTokens": null,
++       "inputTokens": null,
++       "modelKey": "synthetic",
++       "outputTokens": null,
++       "providerKey": "synthetic",
++       "quantity": "100",
++       "unit": "request",
++     },
+      "dataMode": "demo",
++     "effectivePeriod": {
++       "end": "2026-10-01T00:00:00.000Z",
++       "start": "2026-09-01T00:00:00.000Z",
++       "timeZone": "Asia/Seoul",
++     },
++     "eventTime": "2026-10-01T00:00:00.000Z",
++     "kind": "usage",
++     "missingFields": [],
++     "observedAt": "2026-10-02T00:00:00.000Z",
++     "operation": "upsert",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
++     "payloadHash": "6dc7bbe5f2b8713246015ff3aa0c2d446e18419b2f200310c277d695e86b6e57",
++     "provenanceRefs": [],
++     "schemaVersion": 1,
++     "serviceKey": "support",
++     "sourceId": "synthetic-lineage",
++     "sourceKind": "synthetic_fixture",
++     "sourceRecordKey": "usage-1",
++     "sourceRevision": "1",
++     "supersedes": null,
++     "syntheticDependency": true,
++   },
++   "head": {
++     "sourceRecordKey": "usage-1",
++     "sourceRevision": "1",
++   },
++   "issues": [],
++   "missingParents": [],
++   "revisions": [
++     {
++       "completeness": "complete",
++       "data": {
++         "cachedTokens": null,
++         "inputTokens": null,
++         "modelKey": "synthetic",
++         "outputTokens": null,
++         "providerKey": "synthetic",
++         "quantity": "100",
++         "unit": "request",
++       },
++       "dataMode": "demo",
++       "effectivePeriod": {
++         "end": "2026-10-01T00:00:00.000Z",
++         "start": "2026-09-01T00:00:00.000Z",
++         "timeZone": "Asia/Seoul",
++       },
++       "eventTime": "2026-10-01T00:00:00.000Z",
++       "kind": "usage",
++       "missingFields": [],
++       "observedAt": "2026-10-02T00:00:00.000Z",
++       "operation": "upsert",
++       "organizationId": "00000000-0000-4000-8000-000000000201",
++       "payloadHash": "6dc7bbe5f2b8713246015ff3aa0c2d446e18419b2f200310c277d695e86b6e57",
++       "provenanceRefs": [],
++       "schemaVersion": 1,
++       "serviceKey": "support",
++       "sourceId": "synthetic-lineage",
++       "sourceKind": "synthetic_fixture",
++       "sourceRecordKey": "usage-1",
++       "sourceRevision": "1",
++       "supersedes": null,
++       "syntheticDependency": true,
++     },
++   ],
++   "sourceId": "synthetic-lineage",
++   "state": "current",
++   "syntheticDependency": true,
+  }
+
+ ❯ test/unit/domain/enterprise/decision-fact-lineage.test.ts:63:20
+     61|   it('사슬의 조직·mode와 합성 의존을 고정 비교에서도 유지한다', () => {
+     62|     const result = resolve([original])
+     63|     expect(result).toMatchObject(scope)
+       |                    ^
+     64|     expect(() => decisionFactChangeFrom({ ...original, dataMode: 'cust…
+     65|     const realMode = { ...scope, dataMode: 'customer' as const }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 13 passed (15)
+   Start at  16:31:15
+   Duration  16.12s (tests 60%, transform 30%, import 10%)
+

@@ -266,8 +266,9 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 
 ## DWI-08 정정과 불변 개정 및 영향 추적
 
-- [ ] 완료 — 상태: `planned`. 단계: M1 최소 자동 연동. 책임: 도메인·백엔드 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M1 최소 자동 연동. 책임: 도메인·백엔드 담당.
 - 착수 선행: DWI-07
+- 전체 완료 선행: DWI-09의 업무·원가 매핑과 DWI-16의 실제 고정 입력 참조입니다. 두 작업의 착수는 이번 원천 사슬 계약을 사용하며 DWI-08 전체 완료를 기다리지 않습니다.
 - 연결: 기존 E02-2, E06-2, E06-4 / 요구 R13 / 주 수용 기준 DBE-08, DBE-32.
 - 화면: D01, D02, D03, D04. 그래프: 해당 없음 또는 공통 계약.
 
@@ -298,7 +299,7 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 
 **Notes & Learnings**
 
-- 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+- 2026-10-10: 원천 사슬 판정·고정 개정 비교·현재 권한의 읽기 전용 SQL을 구현했습니다. 새15개를 포함한56개 회귀와 타입·변경 lint/format·계층·DB 정합성이 통과했습니다. 영향 안건·신호·새 원천 평가/승인 연결은 미완료여서 in_progress입니다. [구현 범위·다음 작업](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-08-lineage.md), [증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-08/result.json)를 따릅니다.
 
 ## DWI-09 업무 매핑과 원천 비용 배부
 
