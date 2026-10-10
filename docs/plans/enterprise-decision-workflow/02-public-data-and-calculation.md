@@ -1,6 +1,6 @@
 # 02 상세 작업 명세
 
-[전체 구현계획](../PLAN_enterprise-decision-workflow-implementation.md)의 실행 카드입니다. 모든 작업은 작성 시점에 planned입니다. 기존 기능의 재사용 여부와 실제 검증은 착수 후 증거로 갱신합니다.
+[전체 구현계획](../PLAN_enterprise-decision-workflow-implementation.md)의 실행 카드입니다. 모든 작업은 작성 시점에 planned였으며, 이후 상태와 검증 증거는 아래 카드와 실행 원장에 갱신합니다.
 
 기존 파일은 현재 통합 worktree에서 존재를 확인한 출발점입니다. 제안 파일은 미생성 경로이며, 기존 책임과 겹치면 새 파일을 만들지 않고 통합합니다. 본문의 RED/GREEN은 앞으로 수행할 절차입니다.
 
@@ -8,7 +8,7 @@
 
 ## DWI-11 공개 자료의 적용 조건과 출처 registry
 
-- [ ] 완료 — 상태: `planned`. 단계: M2 공개 추정. 책임: 공개 데이터 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M2 공개 추정. 책임: 공개 데이터 담당. 메타데이터·기존 고정 자료 조회·현재 권리·HTTP를 연결했으며, 수치·신규 출처 발행·평가 연결은 남아 있습니다.
 - 착수 선행: DWI-02, DWI-03
 - 연결: 기존 E02-1, E02-3, E02-5 / 요구 R04, R07 / 주 수용 기준 아래 고유 완료 기준 및 기존 기준 재검증.
 - 화면: D02, D03. 그래프: 해당 없음 또는 공통 계약.
@@ -19,6 +19,7 @@
 - 기존: [src/domain/enterprise/public-evidence-observation.ts](../../../src/domain/enterprise/public-evidence-observation.ts)
 - 기존: [src/domain/enterprise/source-rights.ts](../../../src/domain/enterprise/source-rights.ts)
 - 제안: `test/unit/domain/enterprise/public-economic-reference.test.ts`
+- 구현 파일과 실제 시험 목록은 [공개 자료 등록부 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-11-registry.md)과 [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-11/result.json)를 따릅니다.
 
 **작업·계약 영향**
 
@@ -40,6 +41,7 @@ GPU·API·전력·임금·FX·macro별 제공 항목, 효력일, 조회일, hash
 
 **Notes & Learnings**
 
+- 2026-10-10: 8종 목록과 기존 GPU·벤치마크·환율 고정 자료를 연결했습니다. 사용 목적·단위·조건·날짜와 현재 이용권을 검사하며, 국내 전기요금의 효력 기간 검사는 스냅숏 정책으로 우회할 수 없습니다. 신규 21개를 포함한 8개 파일·64개 시험, 타입·변경 lint/format·계층 검사를 통과했습니다. 고정 자료 3종의 출처 개정·현재 이용권 연결이 없어 참고용으로 판정하며, 나머지 5종은 미확보입니다. 수치 정규화·수집/발행·평가·화면은 미완료이므로 in_progress를 유지합니다. 권리·요금 fixture는 합성 시험 자료이며 공식 자료 확보 증거가 아닙니다.
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
 
 ## DWI-12 GPU·API 과금 단위 정규화

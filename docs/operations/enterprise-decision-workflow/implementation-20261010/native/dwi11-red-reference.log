@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/public-economic-reference.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/public-economic-reference.test.ts [ test/unit/domain/enterprise/public-economic-reference.test.ts ]
+Error: Cannot find package '@/domain/enterprise/public-economic-reference' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/enterprise/public-economic-reference.test.ts
+ ❯ test/unit/domain/enterprise/public-economic-reference.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import { assessPublicEconomicReference, type PublicEconomicReferenceMe…
+       | ^
+      3| import type { EnterpriseSourceRightsRevision } from '@/domain/enterpri…
+      4|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  19:36:14
+   Duration  609ms (worker 100%)
+

@@ -1,0 +1,470 @@
+{
+  "taskId": "DWI-11",
+  "status": "in_progress",
+  "baseCommit": "1c2c66ac104dc3dc8dc1e7a04e551419600b4747",
+  "previousGoalTurn": {
+    "classification": "progress",
+    "evidence": "DWI-10-http/result.json",
+    "reason": "DWI-10 실행기·HTTP와 69개 시험을 연결하고 1c2c66ac에 커밋했습니다."
+  },
+  "scope": "공개 자료 8종 메타데이터 계약·기존 고정 자료 3종·현재 권리·읽기 전용 HTTP. 수치 정규화·신규 수집 발행·평가·화면은 남음",
+  "finalRuns": [
+    "dwi11-tests-final",
+    "dwi11-type-final",
+    "dwi11-lint",
+    "dwi11-format-check",
+    "dwi11-arch"
+  ],
+  "uniqueTestsPassed": 64,
+  "newTests": {
+    "domain": 11,
+    "registryUseCase": 4,
+    "sql": 3,
+    "http": 3
+  },
+  "testFiles": [
+    "test/unit/domain/enterprise/public-economic-reference.test.ts",
+    "test/unit/infrastructure/enterprise/public-economic-registry.test.ts",
+    "test/integration/db/enterprise/public-economic-access.test.ts",
+    "test/integration/http/enterprise/public-economic-references-api.test.ts",
+    "test/unit/domain/enterprise/source-rights.test.ts",
+    "test/unit/domain/enterprise/evidence-rights-boundaries.test.ts",
+    "test/unit/infrastructure/enterprise/public-evidence.test.ts",
+    "test/unit/infrastructure/enterprise/public-observations.test.ts"
+  ],
+  "files": [
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/inspect/route.ts",
+      "sha256": "8fe42d8f6b4636417feb6698260366574a64e493ea4c58c86429e9c88f69a921"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/route.ts",
+      "sha256": "9aec9e4553ea0832656222a3b2002f58b6266843bc07fbfbeebe25a622e57b27"
+    },
+    {
+      "path": "src/application/enterprise/ports/public-economic-references.ts",
+      "sha256": "0196821c279d082292b1b9afb7a39efe2034175e4444bfd81acc683b1052f171"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/inspect-public-economic-reference.ts",
+      "sha256": "d91d9859b209c8613af3dff1789a838191fc2db2561a41ed0fcad53aea093e96"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-public-economic-access.ts",
+      "sha256": "93f922e2559ba9d36434c2bf27bcb58e92a59dada0fc6b85145ddf97e9666c29"
+    },
+    {
+      "path": "src/domain/enterprise/public-economic-reference.ts",
+      "sha256": "54613e0e9d062aeddde37d03c09bc27c60f285678cea00053bbceec60678746f"
+    },
+    {
+      "path": "src/infrastructure/enterprise/bundled-public-economic-registry.ts",
+      "sha256": "a71639bfabb22ddd23c0451447d92ada5049d6f3204683bfa45230aa0d2894ed"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "sha256": "5b244922d566a29b4771c2a90aa5b94f5cc05ab92cdaef95f54c5683f40051d6"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-public-economic-references-api.ts",
+      "sha256": "ceb84f7badb8aae649627953e258f62e0ec5d7216f6be5bf4f55a30413c51332"
+    },
+    {
+      "path": "test/integration/db/enterprise/public-economic-access.test.ts",
+      "sha256": "08e60932ca8ee32e7220b92515bcf01adae8b51202d92101f56cbc347b4ec3a1"
+    },
+    {
+      "path": "test/integration/http/enterprise/public-economic-references-api.test.ts",
+      "sha256": "87c26d60528a3ca2cb87a376342ceec577081a9699ab0f843a80388dcdb9d56d"
+    },
+    {
+      "path": "test/unit/domain/enterprise/public-economic-reference.test.ts",
+      "sha256": "1714e87baee8d3804070e6f4799dcc398eb456fc5f5bf52dd653d9703677b311"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/public-economic-registry.test.ts",
+      "sha256": "18d6a5517bf8e96baf339d0d8477cfe35522e8918bf40dcf7b79771b8989e78b"
+    }
+  ],
+  "runs": [
+    {
+      "name": "dwi11-arch",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:07:29Z",
+      "utcEnd": "2026-10-10T11:07:58Z",
+      "seconds": 28.447214603424072,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-arch-result.json",
+      "resultSha256": "3698cdf50b97dbe65e3384ed6dd74a9fc261e9b5c63a8c5956829fb9726e3871",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-arch.log",
+      "logSha256": "21400942dad8222940c6ea92716724e37a24be76439d3c725d71ff2897831b74",
+      "maxObservedBytes": 7623612099
+    },
+    {
+      "name": "dwi11-domain-green",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/public-economic-reference.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:38:46Z",
+      "utcEnd": "2026-10-10T10:38:49Z",
+      "seconds": 3.5926673412323,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-domain-green-result.json",
+      "resultSha256": "31ccc18d936dca3984a9f11c49cf74bdf6e6cc2441a562e6f023ffcf737b1d43",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-domain-green.log",
+      "logSha256": "71dffe0eaefc9336ac712d2c6af50eb1d0c9b7e6bbe9e9b0c44607f2cd39079e",
+      "maxObservedBytes": 7623350573
+    },
+    {
+      "name": "dwi11-format-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/inspect/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/route.ts",
+        "src/application/enterprise/ports/public-economic-references.ts",
+        "src/application/enterprise/use-cases/inspect-public-economic-reference.ts",
+        "src/application/enterprise/use-cases/read-public-economic-access.ts",
+        "src/domain/enterprise/public-economic-reference.ts",
+        "src/infrastructure/enterprise/bundled-public-economic-registry.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-public-economic-references-api.ts",
+        "test/integration/db/enterprise/public-economic-access.test.ts",
+        "test/integration/http/enterprise/public-economic-references-api.test.ts",
+        "test/unit/domain/enterprise/public-economic-reference.test.ts",
+        "test/unit/infrastructure/enterprise/public-economic-registry.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:07:29Z",
+      "utcEnd": "2026-10-10T11:07:30Z",
+      "seconds": 1.316464900970459,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-format-check-result.json",
+      "resultSha256": "fff1e44772c358fd510a60066b5db5fe0abbf5e5d621c09ca1b9a3088d56e528",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-format-check.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "maxObservedBytes": 7623589043
+    },
+    {
+      "name": "dwi11-format-write",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/inspect/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/route.ts",
+        "src/application/enterprise/ports/public-economic-references.ts",
+        "src/application/enterprise/use-cases/inspect-public-economic-reference.ts",
+        "src/application/enterprise/use-cases/read-public-economic-access.ts",
+        "src/domain/enterprise/public-economic-reference.ts",
+        "src/infrastructure/enterprise/bundled-public-economic-registry.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-public-economic-references-api.ts",
+        "test/integration/db/enterprise/public-economic-access.test.ts",
+        "test/integration/http/enterprise/public-economic-references-api.test.ts",
+        "test/unit/domain/enterprise/public-economic-reference.test.ts",
+        "test/unit/infrastructure/enterprise/public-economic-registry.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:00:17Z",
+      "utcEnd": "2026-10-10T11:00:18Z",
+      "seconds": 1.045513391494751,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-format-write-result.json",
+      "resultSha256": "ff3af0e76aef6bb55a96be41fe9d6a6b2de7b048220fad97f5aad7a965de647c",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-format-write.log",
+      "logSha256": "2e2e4b18803bf2aa5d782316ae3a45470af069712c54287b14f38d66fb9019b1",
+      "maxObservedBytes": 7623475412
+    },
+    {
+      "name": "dwi11-http-green",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/public-economic-references-api.test.ts",
+        "test/unit/domain/enterprise/public-economic-reference.test.ts",
+        "test/unit/infrastructure/enterprise/public-economic-registry.test.ts",
+        "test/integration/db/enterprise/public-economic-access.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:56:51Z",
+      "utcEnd": "2026-10-10T10:57:17Z",
+      "seconds": 26.39895796775818,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-http-green-result.json",
+      "resultSha256": "7cd9449a7d7a9140953f7f160f2cf2a84ff9d6d0ba7f4fac19adae314d258b09",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-http-green.log",
+      "logSha256": "8b86ec298899d6cfa001a7474214e126a15a4305505a1fe77ff28c17f234a73d",
+      "maxObservedBytes": 7623460780
+    },
+    {
+      "name": "dwi11-lint",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/inspect/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/route.ts",
+        "src/application/enterprise/ports/public-economic-references.ts",
+        "src/application/enterprise/use-cases/inspect-public-economic-reference.ts",
+        "src/application/enterprise/use-cases/read-public-economic-access.ts",
+        "src/domain/enterprise/public-economic-reference.ts",
+        "src/infrastructure/enterprise/bundled-public-economic-registry.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-public-economic-references-api.ts",
+        "test/integration/db/enterprise/public-economic-access.test.ts",
+        "test/integration/http/enterprise/public-economic-references-api.test.ts",
+        "test/unit/domain/enterprise/public-economic-reference.test.ts",
+        "test/unit/infrastructure/enterprise/public-economic-registry.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:02:46Z",
+      "utcEnd": "2026-10-10T11:04:06Z",
+      "seconds": 80.05937957763672,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-lint-result.json",
+      "resultSha256": "baac4641f728fd646e8333b27fc824070fdc6c9beaf446003998198657264bd4",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxObservedBytes": 7623535133
+    },
+    {
+      "name": "dwi11-red-boundaries",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/public-economic-reference.test.ts",
+        "test/unit/infrastructure/enterprise/public-economic-registry.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:50:26Z",
+      "utcEnd": "2026-10-10T10:50:30Z",
+      "seconds": 4.791327476501465,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-red-boundaries-result.json",
+      "resultSha256": "79fccf9ae219d0698261420febe5fcdb00f422209268786244c378cf4246d250",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-red-boundaries.log",
+      "logSha256": "b26708dcef5fa3d48b520ac259c10e5d1f1f1b3cd4b78f1524a0d55a41048a12",
+      "maxObservedBytes": 7623409654
+    },
+    {
+      "name": "dwi11-red-http",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/public-economic-references-api.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:55:16Z",
+      "utcEnd": "2026-10-10T10:55:19Z",
+      "seconds": 3.0512218475341797,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-red-http-result.json",
+      "resultSha256": "ebf8898fd91aa7e36679897959ff0214f5f5e83b467924ba5dea0ea6e425cc6d",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-red-http.log",
+      "logSha256": "5c0a478a3d9b4c984a24d24056a6bb04f4e0714959e2d7b647b14612c3f1c09a",
+      "maxObservedBytes": 7623436139
+    },
+    {
+      "name": "dwi11-red-reference",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/public-economic-reference.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:36:09Z",
+      "utcEnd": "2026-10-10T10:36:16Z",
+      "seconds": 7.259216547012329,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-red-reference-result.json",
+      "resultSha256": "1d9672e1904be3590fe549b4dca0a806fea2e5846a8ef8f1a339e8fff39b1074",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-red-reference.log",
+      "logSha256": "39a6f443a359df8e462339f5a5c8797e2b6bde111afe7c826a81bf8ef325f5fd",
+      "maxObservedBytes": 7623336680
+    },
+    {
+      "name": "dwi11-registry-sql",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/infrastructure/enterprise/public-economic-registry.test.ts",
+        "test/integration/db/enterprise/public-economic-access.test.ts",
+        "test/unit/domain/enterprise/public-economic-reference.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:45:02Z",
+      "utcEnd": "2026-10-10T10:45:22Z",
+      "seconds": 20.160460710525513,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-registry-sql-result.json",
+      "resultSha256": "d357fab9b168470c9db3220c265609cd6bec22ba77c61fbc6e1bccd30d707f16",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-registry-sql.log",
+      "logSha256": "e3c734bd950bffd5fc6b0fc8671ec6d6bf4b40ab8c5349e4666ebb6167726bbd",
+      "maxObservedBytes": 7623383885
+    },
+    {
+      "name": "dwi11-tests-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/domain/enterprise/public-economic-reference.test.ts",
+        "test/unit/infrastructure/enterprise/public-economic-registry.test.ts",
+        "test/integration/db/enterprise/public-economic-access.test.ts",
+        "test/integration/http/enterprise/public-economic-references-api.test.ts",
+        "test/unit/domain/enterprise/source-rights.test.ts",
+        "test/unit/domain/enterprise/evidence-rights-boundaries.test.ts",
+        "test/unit/infrastructure/enterprise/public-evidence.test.ts",
+        "test/unit/infrastructure/enterprise/public-observations.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:02:46Z",
+      "utcEnd": "2026-10-10T11:03:51Z",
+      "seconds": 65.29282975196838,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-tests-final-result.json",
+      "resultSha256": "e7d281a86dab32849d17dc019f0c1bd250edcd8a2c2e3d278db2beab45747e94",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-tests-final.log",
+      "logSha256": "43c8fa10ca42c13f33afdccfffa88a39c88492d88f2fbbd62af5b24ee7a0eab5",
+      "maxObservedBytes": 7623514120
+    },
+    {
+      "name": "dwi11-type-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T10:45:02Z",
+      "utcEnd": "2026-10-10T10:45:25Z",
+      "seconds": 23.533490419387817,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-type-1-result.json",
+      "resultSha256": "bc402a7db0a404ea43881e9130ac58d530cce7be2162e95db028359f5ad26d75",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-type-1.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7623384160
+    },
+    {
+      "name": "dwi11-type-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T11:02:46Z",
+      "utcEnd": "2026-10-10T11:03:38Z",
+      "seconds": 52.19275426864624,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-type-final-result.json",
+      "resultSha256": "202750a0a00f398d795b600161348dc89cef47f8d11ccaee8e45ad0d78248e0a",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-type-final.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7623513844
+    }
+  ],
+  "preservedNormalizedSha256": {
+    "drizzle/meta/_journal.json": "a2a22259ee0cba2d0a528cb9834369a20d2634ac20ed136d2c5b401cd2abf187",
+    "src/domain/enterprise/source-rights.ts": "6d002f16356349a3b62d4009f8505a0a99b754705738ab0187b624ef0c9ed772",
+    "src/infrastructure/reference-data/gpu-prices/2026-10.json": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+    "src/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492",
+    "src/infrastructure/reference-data/releases/2026-06-workbook.json": "68caabe8809562c11b4dcec7852f9c78508e99414d837744fe2c45f04cb86754",
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/existing-task-map.csv": "70a5d7252605236019218142f1b962e3554fd9fa1cea2a041864ed47ee7be72f",
+    "docs/plans/enterprise-decision-workflow/existing-acceptance-map.csv": "6b39397fb539b710fe5f7cfd8c082184d7983962085de25fb5c87d2fe86039c1",
+    "docs/plans/enterprise-decision-workflow/acceptance-map.csv": "ca987920f5f2400bd9103769c0cb232fd3c97abcbdd671c358b1bfdd528dd4b5"
+  },
+  "redGreen": {
+    "missingModules": "dwi11-red-reference",
+    "boundaryCounterexamples": "dwi11-red-boundaries",
+    "missingHttp": "dwi11-red-http",
+    "final": "dwi11-tests-final",
+    "fixtureRepair": "dwi11-http-green failed on invalid inactive membership fixture; corrected to removed with removed_at"
+  },
+  "publicData": {
+    "fixedKinds": [
+      "gpu_price",
+      "benchmark",
+      "exchange_rate"
+    ],
+    "notCapturedKinds": [
+      "api_price",
+      "gpu_hardware",
+      "korean_electricity",
+      "labor_statistics",
+      "macro_series"
+    ],
+    "newOfficialDataCaptured": false,
+    "newOfficialRightsConfirmed": false,
+    "legacySourceRevisionBinding": null,
+    "numericValuesReturned": false,
+    "testRightsAndTariff": "synthetic contract fixtures only"
+  },
+  "http": {
+    "scope": "Request/Response Route Handler + isolated PGlite; no listening Next server/browser",
+    "readOnly": true,
+    "actualEnvironmentChanged": false
+  },
+  "schemaChanged": false,
+  "storage": {
+    "capBytes": 8589934592,
+    "minimumFreeBytes": 17179869184,
+    "deletedExistingEvidence": false
+  },
+  "customerConnection": "held",
+  "customerEndpointCalls": 0,
+  "productionRelease": "not_requested",
+  "remainingVerification": [
+    "기존 고정 자료의 출처 개정·현재 이용권 연결",
+    "미확보 5종 기존 수집·검토·발행 경로",
+    "DWI-12~15 수치 정규화·추정",
+    "DWI-16 고정 평가 입력",
+    "DWI-23/26 실제 화면과 DWI-39 내보내기",
+    "전체 coverage·build·브라우저·실제 PG·복원"
+  ]
+}

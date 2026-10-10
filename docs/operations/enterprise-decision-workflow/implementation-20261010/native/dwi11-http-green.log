@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/public-economic-references-api.test.ts (3 tests | 1 failed) 6359ms
+   ❯ 공개 경제 자료 등록부·적합성 HTTP (3)
+     × 중복 query·임의 URL·잘못된 origin을 거부하고 조회 중 자격 회수도 적용한다 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-economic-references-api.test.ts > 공개 경제 자료 등록부·적합성 HTTP > 중복 query·임의 URL·잘못된 origin을 거부하고 조회 중 자격 회수도 적용한다
+AssertionError: expected 500 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 500
+
+ ❯ test/integration/http/enterprise/public-economic-references-api.test.ts:55:108
+     53|     })
+     54|     try {
+     55|       expect((await callRoute(routes.inspect, f.request(base + '/inspe…
+       |                                                                                                            ^
+     56|     } finally { await f.database.client.query("update memberships set …
+     57|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 20 passed (21)
+   Start at  19:56:54
+   Duration  22.99s (tests 53%, transform 24%, import 23%)
+

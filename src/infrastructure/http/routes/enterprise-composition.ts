@@ -61,6 +61,9 @@ import { createEnterpriseServiceRoutes } from './enterprise-services-api'
 import { createEnterpriseDecisionRoutes } from './enterprise-decisions-api'
 import { createDecisionFeedSyncRoutes } from './enterprise-decision-feed-sync-api'
 import { SyntheticDecisionFeedSyncRunner } from '@/infrastructure/enterprise/synthetic-decision-feed-sync-runner'
+import { createPublicEconomicReferenceRoutes } from './enterprise-public-economic-references-api'
+import { BundledPublicEconomicRegistry } from '@/infrastructure/enterprise/bundled-public-economic-registry'
+import { ReadPublicEconomicAccess } from '@/application/enterprise/use-cases/read-public-economic-access'
 import { createEnterpriseEvidenceRoutes } from './enterprise-evidence-api'
 import { createEnterpriseObservationRoutes } from './enterprise-observations-api'
 import { createEnterpriseInvestmentRoutes } from './enterprise-investments-api'
@@ -147,6 +150,23 @@ export function enterpriseDependencies() {
 }
 
 let decisionFeedSyncRoutes: ReturnType<typeof createDecisionFeedSyncRoutes> | null = null
+let publicEconomicReferenceRoutes: ReturnType<typeof createPublicEconomicReferenceRoutes> | null =
+  null
+export function enterprisePublicEconomicReferenceRoute(
+  id: keyof ReturnType<typeof createPublicEconomicReferenceRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!publicEconomicReferenceRoutes) {
+      const common = enterpriseDependencies()
+      publicEconomicReferenceRoutes = createPublicEconomicReferenceRoutes({
+        ...common,
+        reader: new BundledPublicEconomicRegistry(),
+        access: new ReadPublicEconomicAccess(common.unitOfWork),
+      })
+    }
+    return publicEconomicReferenceRoutes[id](request, context)
+  }
+}
 export function enterpriseDecisionFeedSyncRoute(
   id: keyof ReturnType<typeof createDecisionFeedSyncRoutes>,
 ): NextRouteHandler {

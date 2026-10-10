@@ -1,0 +1,132 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/public-economic-registry.test.ts (4 tests | 1 failed) 177ms
+   ❯ 기존 공개 고정 자료를 연결한 경제 참조 등록부 (4)
+     × 조회가 끝나는 시각의 만료를 확인하고 metadata에 숨긴 값은 반환하지 않는다 11ms
+ ❯ |node| test/unit/domain/enterprise/public-economic-reference.test.ts (11 tests | 2 failed) 34ms
+   ❯ 공개 경제 자료의 적용 조건 (11)
+     × 잘못된 날짜·변동 별칭·합성 자료를 공개 고정 참조로 받지 않는다 5ms
+     × 대체된 고정 출처는 유효 기간과 현재 권리가 맞으면 경고와 함께 재사용한다 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/public-economic-reference.test.ts > 공개 경제 자료의 적용 조건 > 잘못된 날짜·변동 별칭·합성 자료를 공개 고정 참조로 받지 않는다
+AssertionError: expected [Function] to throw an error
+ ❯ test/unit/domain/enterprise/public-economic-reference.test.ts:85:112
+     83|       { ...metadata, values: { hiddenAmount: '100' } },
+     84|       { ...metadata, timestamps: {} },
+     85|     ]) expect(() => assessPublicEconomicReference(value as PublicEcono…
+       |                                                                                                                ^
+     86|   })
+     87|   it('대체된 고정 출처는 유효 기간과 현재 권리가 맞으면 경고와 함께 재사용한다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/public-economic-reference.test.ts > 공개 경제 자료의 적용 조건 > 대체된 고정 출처는 유효 기간과 현재 권리가 맞으면 경고와 함께 재사용한다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/domain/enterprise/public-economic-reference.test.ts:89:32
+     87|   it('대체된 고정 출처는 유효 기간과 현재 권리가 맞으면 경고와 함께 재사용한다', () => {
+     88|     const result = assessPublicEconomicReference(metadata, request, { …
+     89|     expect(result.canEstimate).toBe(true)
+       |                                ^
+     90|     expect(result.warnings).toContain('SOURCE_SUPERSEDED')
+     91|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/public-economic-registry.test.ts > 기존 공개 고정 자료를 연결한 경제 참조 등록부 > 조회가 끝나는 시각의 만료를 확인하고 metadata에 숨긴 값은 반환하지 않는다
+AssertionError: promise resolved "{ metadata: { …(20) }, …(2) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "assessment": {
++     "automaticPublicationAllowed": false,
++     "canEstimate": false,
++     "coverage": "partial",
++     "customerFactsConfirmed": false,
++     "missingConditions": [],
++     "missingScope": [
++       "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
++     ],
++     "reasons": [
++       "RIGHTS_READ_EXPIRED",
++       "RIGHTS_PROCESS_EXPIRED",
++       "RIGHTS_INTERNAL_REPORT_EXPIRED",
++     ],
++     "status": "reference_only",
++     "warnings": [
++       "SNAPSHOT_ASSUMPTION_REQUIRED",
++       "PARTIAL_REFERENCE_SCOPE",
++       "RAW_CAPTURE_UNAVAILABLE",
++     ],
++   },
++   "checkedAt": "2026-10-10T00:00:00.001Z",
++   "metadata": {
++     "conditions": {
++       "currency": "USD",
++       "gpusPerUnit": "8",
++       "hardwareId": "h100",
++       "pricingCondition": "on_demand",
++       "product": "p5.48xlarge (us-east-1)",
++       "provider": "AWS",
++       "region": "us-east-1",
++       "unit": "gpu_hour",
++     },
++     "coverage": "partial",
++     "currency": "USD",
++     "effectivePeriod": null,
++     "itemId": "aws-h100-on-demand",
++     "kind": "gpu_price",
++     "missingScope": [
++       "이 항목의 공개 요금만 포함하며 고객 할인·세금·지원·약정은 포함하지 않습니다.",
++     ],
++     "normalizedHash": "c6175982a1b6813fa237929df540152a3cc87801972d9c084aa959dfbfe36b86",
++     "parserVersion": "gpu-price-catalog/1",
++     "publisher": "AWS",
++     "rawBytesHash": null,
++     "revisionId": "gpu-prices-2026-10",
++     "sourceKind": "official_price",
++     "sourceLocation": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
++     "sourcePeriod": null,
++     "sourceRevisionId": "00000000-0000-4000-8000-000000002102",
++     "syntheticDependency": false,
++     "timestamps": {
++       "observedAt": null,
++       "publishedAt": null,
++       "retrievedAt": "2026-09-29",
++     },
++     "unit": "gpu_hour",
++     "values": {
++       "amount": "100",
++     },
++   },
+  }
+
+ ❯ test/unit/infrastructure/enterprise/public-economic-registry.test.ts:59:52
+     57|     const forbidden = new InspectPublicEconomicReference({ reader: { l…
+     58|     const before = access.readCurrent.mock.calls.length
+     59|     await expect(forbidden.execute(request, usage)).rejects.toThrow()
+       |                                                    ^
+     60|     expect(access.readCurrent).toHaveBeenCalledTimes(before)
+     61|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 12 passed (15)
+   Start at  19:50:29
+   Duration  1.36s (transform 51%, import 27%, tests 21%, worker 1%)
+
