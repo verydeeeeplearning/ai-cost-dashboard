@@ -1,0 +1,35 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx (4 tests | 1 failed) 1521ms
+   ❯ 저장된 분석의 화면 복원·권한 회수 (4)
+     × 고정 모델의 수요 범위로 분석을 접수하고 공개 출처를 표시합니다 1161ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx > 저장된 분석의 화면 복원·권한 회수 > 고정 모델의 수요 범위로 분석을 접수하고 공개 출처를 표시합니다
+Error: expect(element).not.toBeDisabled()
+
+Received element is disabled:
+  <button
+  class="_button_ab6d17"
+  disabled=""
+  title="이 안건의 수요별 비용 모델이 연결되지 않았거나 분석이 진행 중입니다."
+  type="button"
+/>
+ ❯ test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx:28:47
+     26|     render(<DecisionWorkspaceAnalysis api={api} view={view} canEvaluat…
+     27|     const button = await screen.findByRole('button', {name:'수요 전환 조건 분…
+     28|     await vi.waitFor(() => expect(button).not.toBeDisabled())
+       |                                               ^
+     29|     expect(screen.getByRole('link', {name:'Google'})).toHaveAttribute(…
+     30|     fireEvent.click(button)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:44:52
+   Duration  4.39s (tests 36%, environment 28%, transform 21%, setup 9%, import 6%)
+

@@ -1,0 +1,39 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/application/enterprise/decision-service-quality.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-service-quality.test.ts (11 tests | 1 failed) 29ms
+   ❯ 고정 자동 원천의 공동 품질 (11)
+     × 누락을 빼고 실제 측정 부분만 계산하며 원래 건수를 보존합니다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-service-quality.test.ts > 고정 자동 원천의 공동 품질 > 누락을 빼고 실제 측정 부분만 계산하며 원래 건수를 보존합니다
+AssertionError: expected null to be '0.915789473684' // Object.is equality
+
+- Expected:
+"0.915789473684"
+
++ Received:
+null
+
+ ❯ test/unit/application/enterprise/decision-service-quality.test.ts:239:26
+    237|       ],
+    238|     })
+    239|     expect(result.value).toBe('0.915789473684')
+       |                          ^
+    240|     expect(result.counts?.evaluated).toBe('950')
+    241|     expect(result.counts?.missing).toBe('50')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  05:02:48
+   Duration  381ms (transform 66%, import 20%, tests 12%, worker 2%)
+
+ ELIFECYCLE  Test failed. See above for more details.

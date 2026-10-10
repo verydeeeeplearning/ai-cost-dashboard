@@ -6,6 +6,13 @@ import type { EnterpriseCapabilities } from '../capabilities'
 import type { DecisionAnalysisStatus } from '../dtos/decision-analysis-status'
 import type { EnterpriseDecisions } from './decisions'
 import type { DecisionAnalysisJobs } from './run-decision-analysis-job'
+import type { HydrateDecisionSensitivity } from './hydrate-decision-sensitivity'
+
+const processingUnavailable = (error: unknown) =>
+  error instanceof PlatformError &&
+  ['FORBIDDEN', 'VALIDATION_BLOCKED', 'EVIDENCE_ACCESS_REVOKED', 'VALIDATION_REQUIRED'].includes(
+    error.code,
+  )
 
 export class ReadDecisionAnalysisStatus {
   constructor(
@@ -14,6 +21,7 @@ export class ReadDecisionAnalysisStatus {
       readonly decisions: EnterpriseDecisions
       readonly jobs: DecisionAnalysisJobs
       readonly capabilities: EnterpriseCapabilities
+      readonly sensitivity?: HydrateDecisionSensitivity
     },
   ) {}
   async execute(
@@ -71,37 +79,98 @@ export class ReadDecisionAnalysisStatus {
             analysisKind: 'cost_graphs',
           })
         : null
-      return { writable, comparisonEvaluations, costJobId }
-    })
-    // 목록도 원천 권한이 회수된 응답에는 남기지 않습니다.
-    await this.deps.unitOfWork.readSnapshot(async (tx) => {
-      await this.deps.decisions.readWorkflowEvaluationInSnapshot(context, input, clock, tx)
-      for (const option of status.comparisonEvaluations)
-        await this.deps.decisions.readWorkflowEvaluationInSnapshot(
-          context,
-          { ...input, evaluationRunId: option.id },
-          clock,
-          tx,
-        )
+      const sensitivityJobId = tx.analysisJobs
+        ? await tx.analysisJobs.latest(input.scope, {
+            caseId: input.caseId,
+            evaluationRunId: fixed.id,
+            analysisKind: 'sensitivity',
+          })
+        : null
+      let canProcessCosts = writable
+      if (canProcessCosts) {
+        try {
+          await this.deps.decisions.readWorkflowEvaluationInSnapshot(
+            context,
+            input,
+            clock,
+            tx,
+            'process',
+          )
+        } catch (error) {
+          if (!processingUnavailable(error)) throw error
+          canProcessCosts = false
+        }
+      }
+      return { writable, canProcessCosts, comparisonEvaluations, costJobId, sensitivityJobId }
     })
     const job = status.costJobId
       ? await this.deps.jobs.read(context, input.scope, status.costJobId)
       : null
+    const sensitivityJob = status.sensitivityJobId
+      ? await this.deps.jobs.read(context, input.scope, status.sensitivityJobId)
+      : null
+    const model = this.deps.sensitivity
+      ? await this.deps.sensitivity.readFixed(context, input)
+      : null
+    let canProcessModel = status.writable && model !== null
+    if (canProcessModel && this.deps.sensitivity) {
+      try {
+        await this.deps.sensitivity.readFixed(context, input, 'process')
+      } catch (error) {
+        if (!processingUnavailable(error)) throw error
+        canProcessModel = false
+      }
+    }
+    const demand = model?.policy.parameters.find((parameter) => parameter.id === 'demand')
+    const values = demand
+      ? [
+          ...new Set(
+            [demand.values.low, demand.values.base, demand.values.high].filter(
+              (value): value is string => value !== null,
+            ),
+          ),
+        ]
+      : []
+    // 서로 다른 평가·분석을 모은 뒤 포함한 모든 원천을 같은 최신 snapshot에서 확인합니다.
+    await this.deps.unitOfWork.readSnapshot(async (tx) => {
+      const evaluations = new Set([
+        input.evaluationRunId,
+        ...status.comparisonEvaluations.map((option) => option.id),
+        ...(job?.input.comparisonEvaluationRunId ? [job.input.comparisonEvaluationRunId] : []),
+      ])
+      for (const evaluationRunId of evaluations)
+        await this.deps.decisions.readWorkflowEvaluationInSnapshot(
+          context,
+          { ...input, evaluationRunId },
+          clock,
+          tx,
+        )
+      if (model && this.deps.sensitivity)
+        await this.deps.sensitivity.requireFixedAccess(context, model, tx, 'read')
+    })
     return {
       format: 'ai-cost-dashboard/decision-analysis-status',
       context: { ...input.scope, caseId: input.caseId, evaluationRunId: fixed.id },
       startAvailable: {
         cost_graphs:
-          status.writable &&
+          status.canProcessCosts &&
           fixed.document.result.inputManifest.tcaInputs.some(
             (v) =>
               v.alternativeRevisionId ===
               fixed.document.result.inputManifest.caseInput.baselineAlternativeRevisionId,
           ),
-        sensitivity: false,
+        sensitivity: canProcessModel && values.length > 0,
       },
+      sensitivityModel:
+        model && values.length
+          ? {
+              parameters: { axis: 'monthly_demand', values, searchResolution: '1' },
+              publicSources: model.publicSources,
+              publicConversion: model.publicConversion,
+            }
+          : null,
       comparisonEvaluations: status.comparisonEvaluations,
-      jobs: { cost_graphs: job, sensitivity: null },
+      jobs: { cost_graphs: job, sensitivity: sensitivityJob },
     }
   }
 }

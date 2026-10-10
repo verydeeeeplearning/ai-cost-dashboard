@@ -1,3 +1,4 @@
+import { decisionSensitivityDocumentSchema } from './decision-sensitivity-document-schema'
 import { decisionCostGraphDocumentSchema } from './decision-cost-graph-document-schema'
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
@@ -156,10 +157,16 @@ export const decisionAnalysisJobRevisionSchema: z.ZodType<DecisionAnalysisJobRev
 export function analysisJobHash(value: unknown): string {
   return createHash('sha256').update(canonicalJson(value)).digest('hex')
 }
-const outputSchema = z.strictObject({
-  analysisKind: z.literal('cost_graphs'),
-  document: decisionCostGraphDocumentSchema,
-})
+const outputSchema = z.discriminatedUnion('analysisKind', [
+  z.strictObject({
+    analysisKind: z.literal('cost_graphs'),
+    document: decisionCostGraphDocumentSchema,
+  }),
+  z.strictObject({
+    analysisKind: z.literal('sensitivity'),
+    document: decisionSensitivityDocumentSchema,
+  }),
+])
 const resultSchema = z.strictObject({
   ...scope,
   format: z.literal('ai-cost-dashboard/decision-analysis-job-result'),
@@ -176,8 +183,6 @@ const resultSchema = z.strictObject({
   createdAt: time,
 })
 export function parseDecisionAnalysisJobResult(raw: unknown): DecisionAnalysisJobResult {
-  if (raw && typeof raw === 'object' && 'analysisKind' in raw && raw.analysisKind === 'sensitivity')
-    throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
   const parsed = resultSchema.safeParse(raw)
   if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
   const value = parsed.data,
@@ -191,6 +196,9 @@ export function parseDecisionAnalysisJobResult(raw: unknown): DecisionAnalysisJo
     analysisJobHash(document.inputManifest) !== document.inputManifestHash ||
     analysisJobHash(document.result) !== document.resultHash ||
     analysisJobHash({
+      ...(value.output.analysisKind === 'sensitivity'
+        ? { engineVersion: document.engineVersion }
+        : {}),
       inputManifestHash: document.inputManifestHash,
       resultHash: document.resultHash,
     }) !== document.fingerprint

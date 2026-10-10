@@ -5,9 +5,9 @@ import { canonicalJson } from '@/application/mappers/canonical-json'
 import { operatingToJson } from '@/application/enterprise/dtos/operating-records'
 import type {
   OperatingRepository,
-  OperatingSourcePorts,
   OperatingExecutionReader,
 } from '@/application/enterprise/ports/operating-repository'
+import type { OperatingSourcePorts } from '@/application/enterprise/ports/operating-unit-of-work'
 import type { EnterpriseDataReference } from '@/application/enterprise/access'
 import { PlatformError } from '@/application/platform/platform-errors'
 import {

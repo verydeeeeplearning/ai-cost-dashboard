@@ -1,0 +1,41 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/application/enterprise/decision-service-quality.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-service-quality.test.ts (13 tests | 2 failed) 28ms
+   ❯ 고정 자동 원천의 공동 품질 (13)
+     × 원천이 eligibleCount를 미확인으로 선언하면 값이 있어도 분모를 확정하지 않습니다 20ms
+     × 원천이 missingCount를 미확인으로 선언하면 값이 있어도 분모를 확정하지 않습니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-service-quality.test.ts > 고정 자동 원천의 공동 품질 > 원천이 eligibleCount를 미확인으로 선언하면 값이 있어도 분모를 확정하지 않습니다
+ FAIL  |node| test/unit/application/enterprise/decision-service-quality.test.ts > 고정 자동 원천의 공동 품질 > 원천이 missingCount를 미확인으로 선언하면 값이 있어도 분모를 확정하지 않습니다
+AssertionError: expected '0.93' to be null
+
+- Expected:
+null
+
++ Received:
+"0.93"
+
+ ❯ test/unit/application/enterprise/decision-service-quality.test.ts:96:100
+     94|     const value = input(), entry = value.entries[0]!, fact = entry.fac…
+     95|     expect(deriveDecisionServiceQuality({ ...value, entries: [{ ...ent…
+     96|       fact: { ...fact, completeness: 'partial', missingFields: [`outco…
+       |                                                                                                    ^
+     97|   })
+     98|   it('직접 공동 건수로 표본 비율을 계산하고 전체 성과나 제약 충족으로 승격하지 않습니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  05:09:28
+   Duration  335ms (transform 64%, import 19%, tests 14%, worker 2%)
+
+ ELIFECYCLE  Test failed. See above for more details.

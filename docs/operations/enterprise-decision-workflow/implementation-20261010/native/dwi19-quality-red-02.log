@@ -1,0 +1,39 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/application/enterprise/decision-service-quality.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-service-quality.test.ts (8 tests | 1 failed) 28ms
+   ❯ 고정 자동 원천의 공동 품질 (8)
+     × 같은 고정 입력에 미해결 품질 사슬이 있으면 한 행만으로 확정하지 않습니다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-service-quality.test.ts > 고정 자동 원천의 공동 품질 > 같은 고정 입력에 미해결 품질 사슬이 있으면 한 행만으로 확정하지 않습니다
+AssertionError: expected '0.93' to be null
+
+- Expected:
+null
+
++ Received:
+"0.93"
+
+ ❯ test/unit/application/enterprise/decision-service-quality.test.ts:65:79
+     63|     const value = input(), entry = value.entries[0]!
+     64|     expect(deriveDecisionServiceQuality({ ...value, entries: [...value…
+     65|       { ...entry, capturedId: null, fact: null, state: 'pending' }] })…
+       |                                                                               ^
+     66|   })
+     67|   it('0개의 관측을 0%로 만들지 않습니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  04:35:42
+   Duration  380ms (transform 66%, import 20%, tests 12%, worker 2%)
+
+ ELIFECYCLE  Test failed. See above for more details.

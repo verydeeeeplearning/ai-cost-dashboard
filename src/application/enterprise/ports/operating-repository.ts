@@ -1,7 +1,6 @@
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { EnterpriseDataReference } from '../access'
 import type { OperatingIdentity, OperatingRecord } from '@/domain/enterprise/operating-revisions'
-import type { EnterpriseReadPorts } from './enterprise-unit-of-work'
 import type { EnterprisePeriod } from '@/domain/enterprise/context'
 export interface OperatingExecutionProof {
   readonly revisionId: string
@@ -22,10 +21,6 @@ export interface OperatingExecutionProof {
 export interface OperatingExecutionReader {
   readExecution(scope: EnterpriseScope, revisionId: string): Promise<OperatingExecutionProof | null>
 }
-export type OperatingSourcePorts = Pick<
-  EnterpriseReadPorts,
-  'services' | 'measurements' | 'fixedReferences' | 'evidence'
->
 export interface OperatingRepository {
   insert(identity: OperatingIdentity): Promise<void>
   getById(scope: EnterpriseScope, id: string): Promise<OperatingIdentity | null>

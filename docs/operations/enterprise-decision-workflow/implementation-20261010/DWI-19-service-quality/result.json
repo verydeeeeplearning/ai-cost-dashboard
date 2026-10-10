@@ -1,0 +1,108 @@
+{
+  "task": "DWI-19-service-quality",
+  "date": "2026-10-11",
+  "status": "fixed_quality_reader_and_planning_sql_verified",
+  "customerConnection": "hold",
+  "numericMetric": "jointPassedCount/(eligibleCount-missingCount)",
+  "metricScope": "measured_subset",
+  "populationOutcome": "not_derived",
+  "constraintAssessment": "not_derived",
+  "red": {
+    "run": "dwi19-quality-red-02",
+    "failed": 1,
+    "reason": "unresolved outcome lineage incorrectly returned 0.93"
+  },
+  "initialPassedRunNotRed": "dwi19-quality-red-01",
+  "green": {
+    "run": "dwi19-quality-denominator-green-01",
+    "files": 3,
+    "tests": 23,
+    "exitCode": 0,
+    "maxWorkers": 1
+  },
+  "lint": {
+    "run": "dwi19-quality-denominator-lint-01",
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "typecheck": {
+    "run": "dwi19-quality-owned-types",
+    "exitCode": 2,
+    "ownedNarrowingError": "fixed; root final typecheck pending",
+    "unownedErrors": "sensitivity capacity satisfied/feasible"
+  },
+  "notVerified": [
+    "D02 quality automatic API/mapper/UI integration (held in this slice)",
+    "quality browser integration",
+    "full population outcome or constraint assessment",
+    "real customer connection"
+  ],
+  "ownedFiles": [
+    {
+      "path": "src/application/enterprise/dtos/decision-service-quality.ts",
+      "sha256": "83fa4cc71c4cca5147c0cba0c10012deb752c188c9884aa92e8f3044312ce066"
+    },
+    {
+      "path": "src/application/enterprise/derive-decision-service-quality.ts",
+      "sha256": "cd2a417986d70639f304cb2005819298c897e3ce36aab247663bf971b08207a4"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/hydrate-decision-service-quality.ts",
+      "sha256": "4715e989b96ed7c5a5a824ccc0098dad97d220f2d65180b6de5e3c3035f2500e"
+    },
+    {
+      "path": "test/unit/application/enterprise/decision-service-quality.test.ts",
+      "sha256": "56ce68261c96774d03cdacce5583c5ce2404f27840986acf655c57586aecec56"
+    },
+    {
+      "path": "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts",
+      "sha256": "14e21b5d637cafad93cf8eefb049490e895a824526e8a0d5b239bfa440a7bc54"
+    },
+    {
+      "path": "test/support/decision-workspace-browser-fixture.ts",
+      "sha256": "9c65870ed762ec44b4ddb5da83ef77febb6727d0aa62e98db2ed7a914d5edbb5"
+    }
+  ],
+  "partialRed": {
+    "run": "dwi19-quality-partial-red-01",
+    "failed": 1,
+    "reason": "PARTIAL_FACT blocked a known measured-subset denominator"
+  },
+  "planningRed": {
+    "run": "dwi19-quality-planning-red-01",
+    "failed": 1,
+    "reason": "planning factory was not yet implemented"
+  },
+  "planningFixture": {
+    "export": "createDecisionPlanningBrowserFixture",
+    "fixedModelPath": "analysis-models POST then SQL read",
+    "qualityValue": "0.93",
+    "eligible": "100000",
+    "missing": "1000",
+    "evaluated": "99000",
+    "jointPassed": "92070",
+    "sampleMethod": "synthetic_sample",
+    "correctionDoesNotChangeFixedValue": true,
+    "numericReadDeniedAfterRoleRevocation": true,
+    "baselineAndApiOperatingPricingMatchFixedG05": true,
+    "gpu": "unknown",
+    "schema": "numbered migrations 0033 and 0066; no docs DDL fallback",
+    "clock": "2026-10-11T01:00:00.000Z injected consistently into test UoW",
+    "productionBootstrapComplete": false
+  },
+  "rootReported": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "source": "parent message 2026-10-11; root final regression ongoing",
+    "mobileViewportVerification": "not completed: actual viewport remained 1280 despite request for 390"
+  },
+  "document": {
+    "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-19-service-quality.md",
+    "sha256": "cc2b6c124ee8afa4fa7e9ec334bfeec7f33c69f1ac7535040241c75994c2a009"
+  },
+  "denominatorRed": {
+    "run": "dwi19-quality-denominator-red-01",
+    "failed": 2,
+    "reason": "declared unknown eligibleCount or missingCount was treated as a confirmed denominator"
+  }
+}

@@ -1,0 +1,10 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/app/enterprise/decision-workspace-analysis.tsx(196,50): error TS18047: 'saved' is possibly 'null'.
+src/app/enterprise/decision-workspace-analysis.tsx(198,45): error TS18047: 'saved' is possibly 'null'.
+test/support/decision-workspace-browser-fixture.ts(372,43): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Decimal'.
+test/support/decision-workspace-browser-fixture.ts(372,83): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Decimal'.
+  Type 'string' is not assignable to type 'Decimal'.
+ ELIFECYCLE  Command failed with exit code 2.

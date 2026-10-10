@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.analysis_model_fixed': {
+    target: 'enterprise_analysis_model',
+    details: ['dataMode', 'modelPolicy', 'temporalPolicy'],
+  },
   'enterprise.cost_input_snapshot_captured': {
     target: 'cost_ledger',
     details: ['ledgerRevisionId', 'snapshotHash', 'dataMode'],
@@ -481,6 +485,7 @@ const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
   'scenario.restored': [true, false],
   'budget_baseline.approved': [true, true],
   'budget_baseline.superseded': [true, true],
+  'enterprise.analysis_model_fixed': [false, true],
   'budget_baseline.withdrawn': [true, false],
   'public_link.issued': [false, true],
   'public_link.revoked': [true, false],

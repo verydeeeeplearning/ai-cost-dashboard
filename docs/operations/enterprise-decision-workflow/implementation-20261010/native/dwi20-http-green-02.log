@@ -1,0 +1,39 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-sensitivity-jobs.test.ts (1 test | 1 failed) 7400ms
+   ❯ 공개 단가와 저장 운영 모델의 수요 분석 HTTP (1)
+     × 금액 입력 없이 모델 고정·분석·복원을 수행하고 처리 권리와 조회 권리를 구분합니다 7399ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-sensitivity-jobs.test.ts > 공개 단가와 저장 운영 모델의 수요 분석 HTTP > 금액 입력 없이 모델 고정·분석·복원을 수행하고 처리 권리와 조회 권리를 구분합니다
+AssertionError: {"code":"VALIDATION_BLOCKED","message":"발행을 막는 검증 문제를 먼저 해결해야 한다.","retryable":false,"requestId":"project-http-4"}
+
+422 !== 201
+
+
+- Expected
++ Received
+
+- 201
++ 422
+
+ ❯ createDecisionWorkspaceBrowserFixture test/support/decision-workspace-browser-fixture.ts:697:14
+    695|         { organizationId: ORG_ID, caseId: view.decisionCase.id },
+    696|       )
+    697|       assert.equal(modelResponse.status, 201, JSON.stringify(modelResp…
+       |              ^
+    698|       const sensitivityModel = await unitOfWork.readSnapshot((tx) =>
+    699|         tx.analysisModels!.getByEvaluation(scope, evaluation.id),
+ ❯ createDecisionPlanningBrowserFixture test/support/decision-workspace-browser-fixture.ts:752:19
+ ❯ test/integration/http/enterprise/decision-sensitivity-jobs.test.ts:17:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  04:50:04
+   Duration  17.02s (tests 49%, transform 32%, import 11%, environment 6%, setup 2%)
+

@@ -1,0 +1,35 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts (4 tests | 1 failed) 17890ms
+   ❯ 계획 안건의 실제 고정 정량 품질 (1)
+     × 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다 4558ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts > 계획 안건의 실제 고정 정량 품질 > 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다
+InvalidInputError: 추정의 고정 근거·적용 범위·시나리오 조합과 확인 항목을 점검해야 합니다.
+ ❯ invalid src/domain/enterprise/decision-estimation-policy.ts:87:9
+     85| }
+     86| function invalid(field: string): never {
+     87|   throw new InvalidInputError(
+       |         ^
+     88|     field,
+     89|     '추정의 고정 근거·적용 범위·시나리오 조합과 확인 항목을 점검해야 합니다.',
+ ❯ prepareDecisionEstimation src/domain/enterprise/decision-estimation-policy.ts:193:9
+ ❯ work src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts:124:4
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:53:24
+   Duration  24.11s (tests 75%, transform 19%, import 6%)
+
+ ELIFECYCLE  Test failed. See above for more details.

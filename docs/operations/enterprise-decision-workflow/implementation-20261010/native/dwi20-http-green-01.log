@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-sensitivity-jobs.test.ts (1 test | 1 failed) 6471ms
+   ❯ 공개 단가와 저장 운영 모델의 수요 분석 HTTP (1)
+     × 금액 입력 없이 모델 고정·분석·복원을 수행하고 처리 권리와 조회 권리를 구분합니다 6470ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-sensitivity-jobs.test.ts > 공개 단가와 저장 운영 모델의 수요 분석 HTTP > 금액 입력 없이 모델 고정·분석·복원을 수행하고 처리 권리와 조회 권리를 구분합니다
+InvalidInputError: 현금 사건은 고정 근거가 필요하다.
+ ❯ assertCashEvents src/domain/enterprise/contract-cash-schedule.ts:71:13
+     69|       )
+     70|     if (event.evidence.length === 0)
+     71|       throw new InvalidInputError('evidence', '현금 사건은 고정 근거가 필요하다.')
+       |             ^
+     72|     for (const ref of event.evidence) assertEnterpriseEvidenceRef(ref,…
+     73|   }
+ ❯ cashEventsInPeriod src/domain/enterprise/contract-cash-schedule.ts:83:3
+ ❯ evaluateInvestmentCashFlow src/domain/enterprise/investment-cash-flow.ts:139:20
+ ❯ src/domain/enterprise/decision-sensitivity-economics.ts:140:9
+ ❯ assertDecisionDemandModel src/domain/enterprise/decision-sensitivity-economics.ts:93:18
+ ❯ work src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts:120:4
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  04:48:17
+   Duration  15.34s (tests 48%, transform 32%, import 11%, environment 6%, setup 2%)
+

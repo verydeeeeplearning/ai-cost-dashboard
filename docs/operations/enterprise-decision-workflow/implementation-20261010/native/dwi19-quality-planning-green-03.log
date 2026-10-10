@@ -1,0 +1,35 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts (4 tests | 1 failed) 15840ms
+   ❯ 계획 안건의 실제 고정 정량 품질 (1)
+     × 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다 2384ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts > 계획 안건의 실제 고정 정량 품질 > 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다
+InvalidInputError: 비밀 값이 없는 HTTPS 또는 불투명 문서 식별자가 필요합니다.
+ ❯ assertEvidenceLocation src/domain/enterprise/evidence-source.ts:56:9
+     54|   }
+     55|   if (/^(upload|document):[A-Za-z0-9._:-]{1,200}$/.test(value)) return
+     56|   throw new InvalidInputError(
+       |         ^
+     57|     'location',
+     58|     '비밀 값이 없는 HTTPS 또는 불투명 문서 식별자가 필요합니다.',
+ ❯ assertEnterpriseEvidenceSourceRevision src/domain/enterprise/evidence-source.ts:157:3
+ ❯ src/application/enterprise/use-cases/revise-evidence.ts:93:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:48:38
+   Duration  21.90s (tests 73%, transform 20%, import 7%)
+
+ ELIFECYCLE  Test failed. See above for more details.

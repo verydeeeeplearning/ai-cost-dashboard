@@ -1,0 +1,59 @@
+CREATE TABLE "enterprise_analysis_models" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"data_mode" text NOT NULL,
+	"case_revision_id" uuid NOT NULL,
+	"evaluation_run_id" uuid NOT NULL,
+	"source_manifest_hash" text NOT NULL,
+	"payload_hash" text NOT NULL,
+	"document" jsonb NOT NULL,
+	"created_by" uuid NOT NULL,
+	"created_at" timestamp with time zone NOT NULL,
+	CONSTRAINT "ck_analysis_model_hash" CHECK ("enterprise_analysis_models"."source_manifest_hash" ~ '^[a-f0-9]{64}$' and "enterprise_analysis_models"."payload_hash" ~ '^[a-f0-9]{64}$' and "enterprise_analysis_models"."data_mode" in ('demo','customer'))
+);
+--> statement-breakpoint
+ALTER TABLE "enterprise_analysis_models" ADD CONSTRAINT "enterprise_analysis_models_created_by_users_id_fk" FOREIGN KEY ("created_by") REFERENCES "public"."users"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "enterprise_analysis_models" ADD CONSTRAINT "fk_analysis_model_evaluation" FOREIGN KEY ("organization_id","case_revision_id","data_mode","evaluation_run_id") REFERENCES "public"."enterprise_decision_evaluations"("organization_id","case_revision_id","data_mode","id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+CREATE UNIQUE INDEX "ux_analysis_model_eval" ON "enterprise_analysis_models" USING btree ("organization_id","data_mode","evaluation_run_id");--> statement-breakpoint
+CREATE UNIQUE INDEX "ux_analysis_model_manifest" ON "enterprise_analysis_models" USING btree ("organization_id","data_mode","source_manifest_hash");
+--> statement-breakpoint
+CREATE FUNCTION analysis_model_validate() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE p jsonb:=NEW.document; s jsonb:=p->'selection'; pin jsonb; a jsonb; keys text[]; manifest jsonb;
+BEGIN
+ keys:=ARRAY['organizationId','dataMode','format','version','id','createdAt','createdBy','selection','evaluationFingerprint','sourcePins','publicSnapshotHash','publicConversion','publicSources','modelPolicy','model','policy','sourceManifestHash','payloadHash'];
+ manifest:=jsonb_build_object('selection',s,'evaluationFingerprint',p->'evaluationFingerprint','sourcePins',p->'sourcePins','publicSnapshotHash',p->'publicSnapshotHash','publicSources',p->'publicSources','publicConversion',p->'publicConversion','modelPolicy',p->'modelPolicy','model',p->'model','policy',p->'policy');
+ IF NOT(p ?& keys) OR p-keys<>'{}'::jsonb OR p->>'format' IS DISTINCT FROM 'ai-cost-dashboard/decision-analysis-model' OR p->>'version' IS DISTINCT FROM '1' OR p->>'id' IS DISTINCT FROM NEW.id::text OR p->>'organizationId' IS DISTINCT FROM NEW.organization_id::text OR p->>'dataMode' IS DISTINCT FROM NEW.data_mode OR p->>'createdBy' IS DISTINCT FROM NEW.created_by::text OR (p->>'createdAt')::timestamptz IS DISTINCT FROM NEW.created_at OR s->>'caseRevisionId' IS DISTINCT FROM NEW.case_revision_id::text OR s->>'evaluationRunId' IS DISTINCT FROM NEW.evaluation_run_id::text OR s->'scope'->>'organizationId' IS DISTINCT FROM NEW.organization_id::text OR s->'scope'->>'dataMode' IS DISTINCT FROM NEW.data_mode OR s->>'temporalPolicy' IS DISTINCT FROM 'snapshot_reference' OR p->>'modelPolicy' IS DISTINCT FROM 'decision-analysis-model/1' OR p->>'sourceManifestHash' IS DISTINCT FROM NEW.source_manifest_hash OR p->>'payloadHash' IS DISTINCT FROM NEW.payload_hash OR encode(sha256(convert_to(catalog_canonical_json(p-'payloadHash'),'UTF8')),'hex') IS DISTINCT FROM NEW.payload_hash OR encode(sha256(convert_to(catalog_canonical_json(manifest),'UTF8')),'hex') IS DISTINCT FROM NEW.source_manifest_hash THEN RAISE EXCEPTION 'strict fixed model and manifest required' USING ERRCODE='23514'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM enterprise_decision_evaluations e JOIN enterprise_decision_case_revisions c ON c.id=e.case_revision_id WHERE e.organization_id=NEW.organization_id AND e.data_mode=NEW.data_mode AND e.id=NEW.evaluation_run_id AND e.case_revision_id=NEW.case_revision_id AND e.format='ai-cost-dashboard/decision-workflow-evaluation' AND e.fingerprint=p->>'evaluationFingerprint' AND c.case_id::text=s->>'caseId') THEN RAISE EXCEPTION 'exact fixed model evaluation required' USING ERRCODE='23514'; END IF;
+ IF jsonb_typeof(s->'alternatives') IS DISTINCT FROM 'array' OR jsonb_array_length(s->'alternatives')<2 OR jsonb_array_length(s->'alternatives')>16 OR (SELECT count(*) FROM enterprise_decision_case_alternatives r WHERE r.case_revision_id=NEW.case_revision_id)<>jsonb_array_length(s->'alternatives') OR (SELECT count(DISTINCT x->>'alternativeRevisionId') FROM jsonb_array_elements(s->'alternatives') x)<>jsonb_array_length(s->'alternatives') THEN RAISE EXCEPTION 'all case alternatives required' USING ERRCODE='23514'; END IF;
+ FOR a IN SELECT * FROM jsonb_array_elements(s->'alternatives') LOOP
+  IF NOT EXISTS(SELECT 1 FROM enterprise_decision_case_alternatives r WHERE r.organization_id=NEW.organization_id AND r.data_mode=NEW.data_mode AND r.case_revision_id=NEW.case_revision_id AND r.alternative_revision_id::text=a->>'alternativeRevisionId') THEN RAISE EXCEPTION 'fixed scoped alternative required' USING ERRCODE='23514'; END IF;
+  IF a->>'operatingRevisionId' IS NOT NULL AND NOT EXISTS(SELECT 1 FROM enterprise_operating_revisions r WHERE r.organization_id=NEW.organization_id AND r.data_mode=NEW.data_mode AND r.id::text=a->>'operatingRevisionId' AND r.kind='operating_model') THEN RAISE EXCEPTION 'fixed scoped operating revision required' USING ERRCODE='23514'; END IF;
+ END LOOP;
+ FOR pin IN SELECT * FROM jsonb_array_elements(p->'sourcePins') LOOP
+  IF pin->>'kind'='operating' AND NOT EXISTS(SELECT 1 FROM enterprise_operating_revisions r WHERE r.organization_id=NEW.organization_id AND r.data_mode=NEW.data_mode AND r.id::text=pin->>'id' AND r.payload_hash=pin->>'hash') THEN RAISE EXCEPTION 'operating pin hash required' USING ERRCODE='23514'; END IF;
+  IF pin->>'kind'='alternative' AND NOT EXISTS(SELECT 1 FROM enterprise_decision_alternative_revisions r WHERE r.organization_id=NEW.organization_id AND r.data_mode=NEW.data_mode AND r.case_revision_id=NEW.case_revision_id AND r.id::text=pin->>'id' AND r.payload_hash=pin->>'hash') THEN RAISE EXCEPTION 'alternative pin hash required' USING ERRCODE='23514'; END IF;
+ END LOOP;
+ RETURN NEW;
+END $$;
+--> statement-breakpoint
+CREATE TRIGGER analysis_model_validate BEFORE INSERT ON enterprise_analysis_models FOR EACH ROW EXECUTE FUNCTION analysis_model_validate();
+--> statement-breakpoint
+CREATE TRIGGER analysis_model_immutable BEFORE UPDATE OR DELETE ON enterprise_analysis_models FOR EACH ROW EXECUTE FUNCTION reject_modification();
+--> statement-breakpoint
+CREATE TRIGGER analysis_model_no_truncate BEFORE TRUNCATE ON enterprise_analysis_models FOR EACH STATEMENT EXECUTE FUNCTION reject_truncate();
+
+--> statement-breakpoint
+CREATE OR REPLACE FUNCTION analysis_job_validate_result() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE p jsonb:=NEW.document; revision enterprise_workflow_revisions%ROWTYPE; f jsonb; d jsonb:=NEW.document->'output'->'document'; keys text[];
+BEGIN
+ SELECT * INTO revision FROM enterprise_workflow_revisions WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND entity_id=NEW.job_id AND id=NEW.completed_revision_id;
+ f:=revision.payload->'fields';
+ keys:=ARRAY['organizationId','dataMode','format','version','id','jobId','inputHash','engineArtifactHash','analysisKind','output','resultHash','payloadHash','createdBy','createdAt'];
+ IF NOT(p ?& keys) OR p-keys<>'{}'::jsonb OR p->>'format' IS DISTINCT FROM 'ai-cost-dashboard/decision-analysis-job-result' OR p->>'version' IS DISTINCT FROM '1' OR p->>'organizationId' IS DISTINCT FROM NEW.organization_id::text OR p->>'dataMode' IS DISTINCT FROM NEW.data_mode OR p->>'id' IS DISTINCT FROM NEW.id::text OR p->>'jobId' IS DISTINCT FROM NEW.job_id::text OR p->>'inputHash' IS DISTINCT FROM NEW.input_hash OR p->>'payloadHash' IS DISTINCT FROM NEW.payload_hash OR p->>'createdBy' IS DISTINCT FROM NEW.created_by::text OR (p->>'createdAt')::timestamptz IS DISTINCT FROM NEW.created_at OR revision.schema_version<>2 OR revision.state<>'completed' OR revision.created_at<>NEW.created_at OR revision.created_by<>NEW.created_by OR f->>'inputHash' IS DISTINCT FROM NEW.input_hash OR f->'resultRef'->>'id' IS DISTINCT FROM NEW.id::text OR f->'resultRef'->>'payloadHash' IS DISTINCT FROM NEW.payload_hash OR f->'input'->>'engineArtifactHash' IS DISTINCT FROM p->>'engineArtifactHash' OR f->'input'->>'analysisKind' IS DISTINCT FROM p->>'analysisKind' OR encode(sha256(convert_to(catalog_canonical_json(p-'payloadHash'),'UTF8')),'hex') IS DISTINCT FROM NEW.payload_hash OR encode(sha256(convert_to(catalog_canonical_json(p->'output'),'UTF8')),'hex') IS DISTINCT FROM p->>'resultHash' THEN RAISE EXCEPTION 'strict scoped immutable analysis result required' USING ERRCODE='23514'; END IF;
+ IF p->>'analysisKind'='sensitivity' THEN
+ IF p->'output'->>'analysisKind' IS DISTINCT FROM 'sensitivity' OR NOT(p->'output' ?& ARRAY['analysisKind','document']) OR (p->'output')-ARRAY['analysisKind','document']<>'{}'::jsonb OR d->>'format' IS DISTINCT FROM 'ai-cost-dashboard/decision-sensitivity' OR d->>'version' IS DISTINCT FROM '1' OR d->>'engineVersion' IS DISTINCT FROM 'decision-sensitivity-search/1' OR d->>'engineVersion' IS DISTINCT FROM f->'input'->>'engineVersion' OR d->>'engineArtifactHash' IS DISTINCT FROM p->>'engineArtifactHash' OR f->'input'->>'policyVersion' IS DISTINCT FROM 'decision-analysis-model/1' OR d->>'accessValidation' IS DISTINCT FROM 'required_at_caller' OR encode(sha256(convert_to(catalog_canonical_json(d->'inputManifest'),'UTF8')),'hex') IS DISTINCT FROM d->>'inputManifestHash' OR encode(sha256(convert_to(catalog_canonical_json(d->'result'),'UTF8')),'hex') IS DISTINCT FROM d->>'resultHash' OR encode(sha256(convert_to(catalog_canonical_json(jsonb_build_object('engineVersion',d->'engineVersion','inputManifestHash',d->'inputManifestHash','resultHash',d->'resultHash')),'UTF8')),'hex') IS DISTINCT FROM d->>'fingerprint' OR NOT EXISTS(SELECT 1 FROM enterprise_analysis_models m WHERE m.organization_id=NEW.organization_id AND m.data_mode=NEW.data_mode AND m.evaluation_run_id=revision.evaluation_run_id AND m.case_revision_id=revision.case_revision_id AND m.source_manifest_hash=f->'input'->>'sourceManifestHash' AND m.document->'model'=d->'inputManifest'->'sourceManifest'->'model' AND m.document->'policy'=d->'inputManifest'->'policy') THEN RAISE EXCEPTION 'typed sensitivity bound to fixed server model required' USING ERRCODE='23514'; END IF;
+ ELSE
+ IF p->>'analysisKind'<>'cost_graphs' OR p->'output'->>'analysisKind'<>'cost_graphs' OR NOT(p->'output' ?& ARRAY['analysisKind','document']) OR (p->'output')-ARRAY['analysisKind','document']<>'{}'::jsonb OR d->>'format' IS DISTINCT FROM 'ai-cost-dashboard/decision-cost-graphs' OR d->>'version' IS DISTINCT FROM '1' OR d->>'engineVersion' IS DISTINCT FROM 'decision-cost-graphs/1' OR d->>'engineVersion' IS DISTINCT FROM f->'input'->>'engineVersion' OR d->>'engineArtifactHash' IS DISTINCT FROM p->>'engineArtifactHash' OR d->'inputManifest'->>'policyVersion' IS DISTINCT FROM f->'input'->>'policyVersion' OR d->'persisted' IS DISTINCT FROM 'false'::jsonb OR d->>'accessValidation' IS DISTINCT FROM 'required_at_hydration_and_return' OR encode(sha256(convert_to(catalog_canonical_json(d->'inputManifest'),'UTF8')),'hex') IS DISTINCT FROM d->>'inputManifestHash' OR encode(sha256(convert_to(catalog_canonical_json(d->'result'),'UTF8')),'hex') IS DISTINCT FROM d->>'resultHash' OR encode(sha256(convert_to(catalog_canonical_json(jsonb_build_object('inputManifestHash',d->'inputManifestHash','resultHash',d->'resultHash')),'UTF8')),'hex') IS DISTINCT FROM d->>'fingerprint' THEN RAISE EXCEPTION 'supported typed analysis output and exact hashes required' USING ERRCODE='23514'; END IF;
+ END IF;
+ RETURN NEW;
+END $$;

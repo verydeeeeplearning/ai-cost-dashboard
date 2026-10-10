@@ -46,6 +46,8 @@ GPU·API·전력·임금·FX·macro별 제공 항목, 효력일, 조회일, hash
 
 - 2026-10-11 DWI-11: [고정 공개 입력 자동 발견](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-11-inputs.md)과 기존 가격/환율/벤치마크 소비를 연결하고 50개 시험을 통과했습니다. 실제 권리 미확인과 GPU 효력일 미확인을 유지하며 안건 평가 연결은 남았습니다.
 
+- 2026-10-11 공개 가격·고정 운영 모델 연결: Google API 가격과 ECB 환율을 실제 출처·권리·고정 개정으로 연결했습니다. 효력 기간은 null이며 명시적 snapshot_reference 가정을 사용합니다. 공식 GPU·국내 전력·임금·거시 자료의 실제 발행·소비는 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/planning-20261011/README.md)을 따르며 상태는 in_progress입니다.
+
 ## DWI-12 GPU·API 과금 단위 정규화
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M2 공개 추정. 책임: 가격·계산 담당. 원문 단위 계산·조건 비교·고정 계산 문서를 구현했으며 출처·현재 권리·안건 평가 소비는 남아 있습니다.
@@ -373,6 +375,8 @@ G03의 비용 범위와 비용 범주·누락·시나리오를 연결합니다. 
 
 - 2026-10-11 진행: 실제 고정 평가의 G03/G04·표·상세가 같은 값·평가·정책·근거를 반환합니다. 저장되지 않은 품질 점수/추정 범위는 null이며 정량 품질 고정·브라우저·UI·대사 소비는 남았습니다. [현재 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-19-graphs.md), [실행 증거](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-19/result.json)를 따르며 상태는 in_progress입니다.
 
+- 2026-10-11 공개 가격·고정 운영 모델 연결: 실제 고정 workflow·TCA·원천·명시적 정의 binding에서 기준안의 공동 품질·SLO 비율을 조회합니다. 알려진 누락과 분모 자체의 누락을 구분하며 합성 표본과 전체 성과·제약 충족을 분리합니다. 제품 G04 정책 등록과 자동 연결은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/planning-20261011/README.md)을 따르며 상태는 in_progress입니다.
+
 ## DWI-20 민감도와 불연속·복수 교차
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M3 공통 계산·그래프. 책임: 계산 담당.
@@ -410,6 +414,8 @@ G03의 비용 범위와 비용 범주·누락·시나리오를 연결합니다. 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
 
 - 2026-10-11 후속: 기존 운영·현금·자원 계산기를 시나리오 포트에 연결해 직접비 민감도·증설·접점·복수 교차와 용량 초과를 검증했습니다. 지점·분석의 실제 code artifact와 고정 입력 지문을 연결했습니다. 전체 TCA·다른 축·분석 job·현재 권한·G05 화면은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/analysis-20261011/result.json).
+
+- 2026-10-11 공개 가격·고정 운영 모델 연결: 기존 운영 개정과 공식 API·FX에서 불변 모델을 고정하고 G05 작업·결과·D02를 연결했습니다. 공개 토큰 비용만 한 번 환산하고 GPU는 unknown으로 남깁니다. 재해시 금액·기간 변조를 원천 대사에서 차단합니다. 전체 TCA·다른 축·GPU 자료는 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/planning-20261011/README.md)을 따르며 상태는 in_progress입니다.
 
 ## DWI-21 분석 작업의 저장·lease·재시도
 
@@ -449,3 +455,5 @@ lease 소유자와 generation을 CAS로 확인하고 결과 발행은 한 번만
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
 
 - 2026-10-11 저장·화면 연결: 기존 workflow 저장소의 schemaVersion 2로 작업·lease·재시도·취소·불변 결과·감사를 저장합니다. 중복 접수와 오래된 완료·결과 변조를 차단하고 GET은 저장하지 않습니다. 실제 PostgreSQL 다중 client 경쟁, 자율 작업 소비자, G05 활성화와 운영 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/jobs-20261011/result.json).
+
+- 2026-10-11 공개 가격·고정 운영 모델 연결: 기존 schema2 작업 저장에 sensitivity 결과의 엄격한 schema·정확 엔진 재현·현재 권리를 연결했습니다. 모델 고정·감사·멱등은 같은 transaction입니다. 자율 소비자와 실제 PostgreSQL 경쟁 검증은 남았습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/planning-20261011/README.md)을 따르며 상태는 in_progress입니다.

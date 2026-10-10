@@ -1,0 +1,44 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts (4 tests | 1 failed) 15991ms
+   ❯ 계획 안건의 실제 고정 정량 품질 (1)
+     × 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다 1027ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts > 계획 안건의 실제 고정 정량 품질 > 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다
+AssertionError: Expected values to be strictly equal:
+
+422 !== 201
+
+
+- Expected
++ Received
+
+- 201
++ 422
+
+ ❯ createDecisionWorkspaceBrowserFixture test/support/decision-workspace-browser-fixture.ts:296:12
+    294|       { organizationId: ORG_ID },
+    295|     )
+    296|     assert.equal(created.status, 201)
+       |            ^
+    297|     const view = created.body as DecisionCaseViewDto
+    298|     const saved = await callRoute(
+ ❯ createDecisionPlanningBrowserFixture test/support/decision-workspace-browser-fixture.ts:400:19
+ ❯ test/integration/application/enterprise/hydrate-decision-service-quality.test.ts:89:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:45:32
+   Duration  22.83s (tests 70%, transform 22%, import 7%)
+
+ ELIFECYCLE  Test failed. See above for more details.

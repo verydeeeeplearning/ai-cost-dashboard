@@ -3,6 +3,10 @@ import type { UnitOfWork } from '@/application/platform/ports/unit-of-work'
 import type { OperatingRepository } from './operating-repository'
 import type { RequestContext } from '@/application/platform/request-context'
 import type { OperatingRecordKind } from '@/domain/enterprise/operating-revisions'
+export type OperatingSourcePorts = Pick<
+  EnterpriseReadPorts,
+  'services' | 'measurements' | 'fixedReferences' | 'evidence'
+>
 export interface EnterpriseOperatingReadPorts {
   readonly operations: Pick<
     OperatingRepository,

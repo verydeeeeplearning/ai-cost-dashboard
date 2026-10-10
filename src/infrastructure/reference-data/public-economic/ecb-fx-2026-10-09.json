@@ -1,0 +1,38 @@
+{
+  "revisionId": "ecb-fx-2026-10-09",
+  "kind": "exchange_rate",
+  "publisher": "European Central Bank",
+  "sourceLocation": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+  "retrievedAt": "2026-10-10T19:32:48.000Z",
+  "observedAt": "2026-10-09",
+  "publishedAt": "2026-10-09",
+  "effectivePeriod": null,
+  "unit": "KRW/USD",
+  "currency": "KRW",
+  "quotesAgainstEUR": { "USD": "1.1206", "KRW": "1503.27" },
+  "crossReference": {
+    "itemId": "USD-KRW",
+    "from": "USD",
+    "to": "KRW",
+    "baseUnits": "112060",
+    "quoteAmount": "150327000",
+    "derivation": "EUR quotes multiplied by 100000; USD to KRW ratio remains exact."
+  },
+  "excludedCostComponents": [
+    "transaction_or_settlement_rate",
+    "spread_and_bank_fees",
+    "future_exchange_rate"
+  ],
+  "license": {
+    "evidenceLocation": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+    "licenseLocation": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+    "name": "ECB free-use copyright policy",
+    "attribution": "European Central Bank, euro foreign exchange reference rates, 9 October 2026. USD/KRW is derived from the published EUR quotes. The original information is available free of charge from the ECB website.",
+    "restrictions": [
+      "Reproduce accurately and cite ECB; identify the derived cross rate explicitly.",
+      "For sold documents disclose free availability before payment and at each access.",
+      "Commercial links must open the ECB page in the full browser window; no embedded frame.",
+      "Information reference only; ECB discourages use for transactions."
+    ]
+  }
+}

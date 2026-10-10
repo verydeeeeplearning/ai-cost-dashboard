@@ -1,0 +1,39 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts" "--maxWorkers" "1"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts (4 tests | 1 failed) 15981ms
+   ❯ 계획 안건의 실제 고정 정량 품질 (1)
+     × 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다 4310ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts > 계획 안건의 실제 고정 정량 품질 > 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다
+AssertionError: {"alternativeRevisionId":"fcb4dd6b-9ecd-8b37-89b0-1bb0402aef1b","status":"unknown","value":null,"metric":"joint_quality_slo_pass_rate","scope":"measured_subset","reasonCodes":["OUTCOME_SCOPE_UNRESOLVED"],"syntheticDependency":true,"confidence":"unknown","counts":null,"sampleMethod":null,"populationOutcome":"not_derived","constraintAssessment":"not_derived","manifest":{"policyVersion":"decision-service-quality/1","binding":{"definitionKey":"service-completion/v1","definitionRevisionId":"3ab2117c-57b8-4854-aafd-1c0789df4511","requirementRevisionId":"afe99509-a0ae-4f68-986c-c4ba2c38cf6c","policyVersion":"planning-service-completion-binding/1"},"serviceId":"2b5d4180-ed48-4ca0-9cc8-4fb02cc9498b","serviceRevisionId":"dcde003b-8d61-421d-abe9-b7888638d5a1","period":{"start":"2026-09-01T00:00:00.000Z","end":"2026-10-01T00:00:00.000Z","timeZone":"Asia/Seoul"},"inputSnapshotHash":"2dbfcbd7ff4f78626e267f1e13c47ddce07424eaa4da9b342f18db5981c9e915","facts":[{"id":"e688b385-0eae-4f7c-9294-61eeca64e34c","sourceId":"synthetic-a069d9f3-b138-4bc7-af7d-f0edd1f48f8c","sourceRecordKey":"outcome-1","sourceRevision":"1","payloadHash":"0b4b55ee2337ae67c8cfe9db74576f706e779926eae3da7e45b344a9ee1f96be"}]}}: expected null to be '0.93' // Object.is equality
+
+- Expected:
+"0.93"
+
++ Received:
+null
+
+ ❯ test/integration/application/enterprise/hydrate-decision-service-quality.test.ts:105:64
+    103|       })
+    104|       const value = await reader.execute(f.context, f.bootstrap, f.pla…
+    105|       expect(value.result.value, JSON.stringify(value.result)).toBe('0…
+       |                                                                ^
+    106|       expect(value.result.counts).toMatchObject({
+    107|         eligible: '100000',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  05:01:49
+   Duration  21.59s (tests 74%, transform 19%, import 6%)
+
+ ELIFECYCLE  Test failed. See above for more details.

@@ -1,0 +1,36 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts (4 tests | 1 failed) 16235ms
+   ❯ 계획 안건의 실제 고정 정량 품질 (1)
+     × 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다 3428ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts > 계획 안건의 실제 고정 정량 품질 > 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다
+PlatformError: VALIDATION_BLOCKED
+ ❯ DrizzleEnterpriseEvidenceRepository.rightsForUse src/infrastructure/db/repositories/enterprise-evidence-repository.ts:498:15
+    496|     for (const use of new Set<EnterpriseSourceUse>(['read', ...uses]))
+    497|       if (!decideEnterpriseSourceUse(rights, use, at).allowed)
+    498|         throw new PlatformError('VALIDATION_BLOCKED')
+       |               ^
+    499|     return rights
+    500|   }
+ ❯ DrizzleEnterpriseOperatingRepository.evidence src/infrastructure/db/repositories/enterprise-operating-repository.ts:202:7
+ ❯ DrizzleEnterpriseOperatingRepository.validateSources src/infrastructure/db/repositories/enterprise-operating-repository.ts:286:18
+ ❯ work src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts:104:16
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:51:48
+   Duration  22.13s (tests 74%, transform 20%, import 7%)
+
+ ELIFECYCLE  Test failed. See above for more details.

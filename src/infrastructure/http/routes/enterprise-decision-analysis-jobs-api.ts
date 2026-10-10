@@ -7,6 +7,9 @@ import { HydrateDecisionCostGraphs } from '@/application/enterprise/use-cases/hy
 import { ResolveDecisionAnalysisJob } from '@/application/enterprise/use-cases/resolve-decision-analysis-job'
 import { DecisionAnalysisJobs } from '@/application/enterprise/use-cases/run-decision-analysis-job'
 import { ReadDecisionAnalysisStatus } from '@/application/enterprise/use-cases/read-decision-analysis-status'
+import { HydrateDecisionSensitivity } from '@/application/enterprise/use-cases/hydrate-decision-sensitivity'
+import { PublishedDecisionAnalysisPublicInputs } from '@/infrastructure/enterprise/published-decision-analysis-public-inputs'
+import { decisionAnalysisModelSelectionSchema } from '@/infrastructure/persistence/decision-analysis-model-schema'
 import {
   decisionAnalysisFixedInputSchema,
   decisionAnalysisParametersSchema,
@@ -29,6 +32,9 @@ const enqueueSchema = modeSchema.extend({
   analysisKind: z.enum(['cost_graphs', 'sensitivity']),
   parameters: decisionAnalysisParametersSchema,
 })
+const modelSchema = decisionAnalysisModelSelectionSchema
+  .omit({ scope: true, caseId: true })
+  .extend({ dataMode: enterpriseDataModeSchema })
 function id(params: RouteParams, key: string) {
   const parsed = uuid.safeParse(params[key])
   if (!parsed.success) throw new PlatformError('MALFORMED_REQUEST')
@@ -44,9 +50,15 @@ function query<T>(request: Request, schema: z.ZodType<T>): T {
 }
 export function createDecisionAnalysisJobRoutes(deps: EnterpriseDecisionApiDependencies) {
   const decisions = new EnterpriseDecisions(deps)
+  const sensitivity = new HydrateDecisionSensitivity({
+    ...deps,
+    decisions,
+    publicReferences: new PublishedDecisionAnalysisPublicInputs(deps.unitOfWork),
+  })
   const resolver = new ResolveDecisionAnalysisJob({
     decisions,
     costGraphs: new HydrateDecisionCostGraphs({ ...deps, workflowReader: decisions }),
+    sensitivity,
   })
   const jobs = new DecisionAnalysisJobs({
     ...deps,
@@ -58,7 +70,7 @@ export function createDecisionAnalysisJobRoutes(deps: EnterpriseDecisionApiDepen
       parseResult: parseDecisionAnalysisJobResult,
     },
   })
-  const status = new ReadDecisionAnalysisStatus({ ...deps, decisions, jobs })
+  const status = new ReadDecisionAnalysisStatus({ ...deps, decisions, jobs, sensitivity })
   const headers = { 'Cache-Control': 'private, no-store', 'Retry-After': '2' }
   const base = '/api/organizations/:organizationId/enterprise'
   const scope = (params: RouteParams, dataMode: 'demo' | 'customer') => ({
@@ -71,6 +83,44 @@ export function createDecisionAnalysisJobRoutes(deps: EnterpriseDecisionApiDepen
     now: deps.requestNow?.() ?? new Date(),
   })
   return {
+    analysisModelFix: defineMutationRoute(
+      {
+        method: 'POST',
+        route: `${base}/decision-cases/:caseId/analysis-models`,
+        schema: modelSchema,
+        maxBodyBytes: 16000,
+        authorizeReplay: async (ctx) => {
+          assertEnterpriseWriterEnabled(deps.capabilities, 'decision_evaluations')
+          if (!ctx.transaction) throw new PlatformError('INTEGRITY_VIOLATION')
+          const { dataMode, ...input } = ctx.body
+          await sensitivity.authorizeReplay(
+            ctx,
+            { ...input, scope: scope(ctx.params, dataMode), caseId: id(ctx.params, 'caseId') },
+            ctx.transaction,
+          )
+        },
+        handle: async (ctx) => {
+          assertEnterpriseWriterEnabled(deps.capabilities, 'decision_evaluations')
+          if (!ctx.transaction) throw new PlatformError('INTEGRITY_VIOLATION')
+          const { dataMode, ...input } = ctx.body
+          const fixed = await sensitivity.fix(
+            ctx,
+            { ...input, scope: scope(ctx.params, dataMode), caseId: id(ctx.params, 'caseId') },
+            ctx.transaction,
+          )
+          return {
+            status: 201,
+            headers,
+            body: {
+              id: fixed.id,
+              sourceManifestHash: fixed.sourceManifestHash,
+              evaluationRunId: fixed.selection.evaluationRunId,
+            },
+          }
+        },
+      },
+      deps,
+    ),
     analysisJobsEnqueue: defineMutationRoute(
       {
         method: 'POST',

@@ -10,7 +10,11 @@ import {
   PlatformApiError,
 } from '@/infrastructure/api-client/platform-api-client'
 import { DecisionAnalysisGraphs } from '@/presentation/enterprise/decision-analysis-graphs'
-import { ScreenAction } from '@/presentation/enterprise/screen-primitives'
+import {
+  ScreenAction,
+  ScreenPanel,
+  formatScreenAmount,
+} from '@/presentation/enterprise/screen-primitives'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import workspace from '@/presentation/enterprise/decision-workspace.module.css'
 import controls from '@/presentation/components/context-bar.module.css'
@@ -21,6 +25,8 @@ interface Props {
   readonly canEvaluate: boolean
   readonly onDenied: (error: unknown) => void
 }
+type AnalysisKind = 'cost_graphs' | 'sensitivity'
+const noJobs = { cost_graphs: null, sensitivity: null }
 export function DecisionWorkspaceAnalysis(props: Props) {
   return (
     <AnalysisTarget
@@ -33,7 +39,15 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
   const client = useMemo(() => new DecisionAnalysisApiClient(api), [api])
   const scope = view.context
   const [status, setStatus] = useState<DecisionAnalysisStatus | null>(null)
-  const [job, setJob] = useState<DecisionAnalysisJobView | null>(null)
+  const [jobs, setJobs] = useState<DecisionAnalysisStatus['jobs']>(noJobs)
+  const [lastKind, setLastKind] = useState<AnalysisKind>('cost_graphs')
+  const pendingKind = (['cost_graphs', 'sensitivity'] as const).find((kind) =>
+    ['queued', 'running'].includes(jobs[kind]?.state ?? ''),
+  )
+  const job = jobs[pendingKind ?? lastKind] ?? jobs.cost_graphs ?? jobs.sensitivity
+  const setJob = useCallback((kind: AnalysisKind, value: DecisionAnalysisJobView | null) => {
+    setJobs((previous) => ({ ...previous, [kind]: value }))
+  }, [])
   const [comparison, setComparison] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
@@ -41,12 +55,12 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
   const mutation = useRef<AbortController | null>(null),
     detail = useRef<AbortController | null>(null)
   const poll = useRef<AbortController | null>(null)
-  const command = useRef<{ comparison: string; key: string } | null>(null)
+  const command = useRef<{ kind: AnalysisKind; comparison: string; key: string } | null>(null)
   const fail = useCallback(
     (error: unknown) => {
       setMessage(platformScreenError(error).message)
       if (error instanceof PlatformApiError && [401, 403, 404].includes(error.status)) {
-        setJob(null)
+        setJobs(noJobs)
         setStatus(null)
         onDenied(error)
       }
@@ -62,14 +76,15 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
         if (
           value.format !== 'ai-cost-dashboard/decision-analysis-status' ||
           value.context.evaluationRunId !== scope.evaluationRunId ||
+          value.context.caseId !== scope.caseId ||
           value.context.organizationId !== scope.organizationId ||
           value.context.dataMode !== scope.dataMode
         )
           throw new Error('분석 응답의 대상이 다릅니다.')
         setStatus(value)
-        setJob(value.jobs.cost_graphs)
+        setJobs(value.jobs)
         setComparison(
-          command.current?.comparison ??
+          (command.current?.kind === 'cost_graphs' ? command.current.comparison : undefined) ??
             value.jobs.cost_graphs?.input.comparisonEvaluationRunId ??
             '',
         )
@@ -85,18 +100,18 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
     }
   }, [client, scope, fail, retry])
   useEffect(() => {
-    if (!job || !['queued', 'running'].includes(job.state) || message) return
+    if (!job || !pendingKind || message) return
     const controller = new AbortController()
     poll.current = controller
     const timer = setTimeout(() => {
       // 재시도 시각과 작업 소유권은 서버 시계로 판정합니다.
-      const mayRun = canEvaluate && status?.startAvailable.cost_graphs
+      const mayRun = canEvaluate && status?.startAvailable[pendingKind]
       const request = mayRun
         ? client.run(scope, job.jobId, controller.signal)
         : client.read(scope, job.jobId, controller.signal)
       void request
         .then((value) => {
-          if (!controller.signal.aborted) setJob(value)
+          if (!controller.signal.aborted) setJob(pendingKind, value)
         })
         .catch((error) => {
           if (!controller.signal.aborted) fail(error)
@@ -107,19 +122,26 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
       controller.abort()
       if (poll.current === controller) poll.current = null
     }
-  }, [client, scope, job, canEvaluate, status, message, fail])
+  }, [client, scope, job, pendingKind, canEvaluate, status, message, fail, setJob])
   const start = async (kind: 'cost_graphs' | 'sensitivity') => {
-    if (
-      kind !== 'cost_graphs' ||
-      mutation.current ||
-      !canEvaluate ||
-      !status?.startAvailable.cost_graphs
-    )
-      return
+    if (mutation.current || pendingKind || !canEvaluate || !status?.startAvailable[kind]) return
     const controller = new AbortController()
     mutation.current = controller
-    if (!command.current || command.current.comparison !== comparison)
-      command.current = { comparison, key: crypto.randomUUID() }
+    const selectedComparison = kind === 'cost_graphs' ? comparison : ''
+    const parameters =
+      kind === 'sensitivity'
+        ? status.sensitivityModel?.parameters
+        : { axis: 'none' as const, values: [], searchResolution: null }
+    if (!parameters) {
+      mutation.current = null
+      return
+    }
+    if (
+      !command.current ||
+      command.current.kind !== kind ||
+      command.current.comparison !== selectedComparison
+    )
+      command.current = { kind, comparison: selectedComparison, key: crypto.randomUUID() }
     setBusy(true)
     setMessage('')
     try {
@@ -132,14 +154,15 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
           evaluationFingerprint: view.basis.fingerprint,
           commandId: command.current.key,
           analysisKind: kind,
-          parameters: { axis: 'none', values: [], searchResolution: null },
-          ...(comparison ? { comparisonEvaluationRunId: comparison } : {}),
+          parameters,
+          ...(selectedComparison ? { comparisonEvaluationRunId: selectedComparison } : {}),
         },
         controller.signal,
       )
       controller.signal.throwIfAborted()
       command.current = null
-      setJob(value)
+      setLastKind(kind)
+      setJob(kind, value)
     } catch (error) {
       if (!controller.signal.aborted) {
         if (error instanceof PlatformApiError && error.status < 500 && error.status !== 429)
@@ -152,7 +175,7 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
     }
   }
   const cancel = async () => {
-    if (!job || mutation.current) return
+    if (!job || !pendingKind || mutation.current) return
     poll.current?.abort()
     const controller = new AbortController()
     mutation.current = controller
@@ -160,7 +183,7 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
     try {
       const value = await client.cancel(scope, job.jobId, controller.signal)
       controller.signal.throwIfAborted()
-      setJob(value)
+      setJob(pendingKind, value)
     } catch (error) {
       if (!controller.signal.aborted) fail(error)
     } finally {
@@ -169,24 +192,30 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
     }
   }
   const checkAccess = async () => {
-    if (!job?.result) throw new Error('저장 결과가 없습니다.')
+    const shown = Object.values(jobs).filter(
+      (value): value is DecisionAnalysisJobView => value !== null && value.result !== null,
+    )
+    if (!shown.length) throw new Error('저장 결과가 없습니다.')
     detail.current?.abort()
     const controller = new AbortController()
     detail.current = controller
     try {
-      const current = await client.read(scope, job.jobId, controller.signal)
-      controller.signal.throwIfAborted()
-      if (current.result?.payloadHash !== job.result.payloadHash) {
-        setJob(null)
-        throw new Error('저장 결과가 달라졌습니다.')
+      for (const saved of shown) {
+        const current = await client.read(scope, saved.jobId, controller.signal)
+        controller.signal.throwIfAborted()
+        if (current.result?.payloadHash !== saved.result?.payloadHash) {
+          setJobs(noJobs)
+          throw new Error('저장 결과가 달라졌습니다.')
+        }
       }
     } catch (error) {
       if (!controller.signal.aborted) fail(error)
       throw error
     }
   }
-  const pending = job && ['queued', 'running'].includes(job.state)
-  const output = job?.result?.output
+  const pending = !!pendingKind
+  const costOutput = jobs.cost_graphs?.result?.output
+  const sensitivityOutput = jobs.sensitivity?.result?.output
   return (
     <div className={workspace.workspace}>
       {message && (
@@ -229,9 +258,47 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
           분석 취소
         </ScreenAction>
       )}
+      {status?.sensitivityModel && (
+        <ScreenPanel title="수요별 비용의 산정 근거">
+          <p>
+            저장한 업무량·공수와 공개 가격으로 계산한 계획 가정입니다. 실제 청구나 전체 비용, 대안의
+            품질 충족을 뜻하지 않습니다.
+          </p>
+          <p>
+            공개 가격의 적용 기간은 미확인입니다. 아래 기준일의 가격을 고정해 비교하며, 환율은 함께
+            고정합니다.
+          </p>
+          {status.sensitivityModel.publicConversion && (
+            <p>
+              1 {status.sensitivityModel.publicConversion.quotedCurrency} ={' '}
+              {formatScreenAmount(status.sensitivityModel.publicConversion.fixedRate)}{' '}
+              {status.sensitivityModel.publicConversion.reportCurrency}. 공개 토큰 단가에만 적용하며
+              인건비·고정비는 저장한 통화를 유지합니다.
+            </p>
+          )}
+          <ul>
+            {status.sensitivityModel.publicSources.map((source) => (
+              <li key={source.revisionId}>
+                <a href={source.sourceLocation} target="_blank" rel="noreferrer">
+                  {source.publisher}
+                </a>
+                {' · '}
+                {source.observedAt.slice(0, 10)}
+                {' · '}
+                <a href={source.licenseLocation} target="_blank" rel="noreferrer">
+                  {source.licenseName}
+                </a>
+                <p>{source.attribution}</p>
+              </li>
+            ))}
+          </ul>
+        </ScreenPanel>
+      )}
       <DecisionAnalysisGraphs
-        costGraphs={output?.analysisKind === 'cost_graphs' ? output.document : null}
-        sensitivity={output?.analysisKind === 'sensitivity' ? output.document : null}
+        costGraphs={costOutput?.analysisKind === 'cost_graphs' ? costOutput.document : null}
+        sensitivity={
+          sensitivityOutput?.analysisKind === 'sensitivity' ? sensitivityOutput.document : null
+        }
         job={
           job
             ? {
@@ -248,7 +315,12 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
         }
         startAvailable={{
           cost_graphs: !!status?.startAvailable.cost_graphs && canEvaluate && !busy && !pending,
-          sensitivity: false,
+          sensitivity:
+            !!status?.startAvailable.sensitivity &&
+            !!status.sensitivityModel &&
+            canEvaluate &&
+            !busy &&
+            !pending,
         }}
         onStart={(kind) => void start(kind)}
         onCheckAccess={checkAccess}

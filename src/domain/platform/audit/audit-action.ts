@@ -36,6 +36,12 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.analysis_model_fixed': spec(
+    'enterprise_analysis_model',
+    ['dataMode', 'modelPolicy', 'temporalPolicy'],
+    false,
+    true,
+  ),
   'enterprise.analysis_job_requested': spec('enterprise_analysis_job', [
     'dataMode',
     'generation',
@@ -561,6 +567,11 @@ const observationDetails = {
 }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.analysis_model_fixed': {
+    dataMode: revisionDetails.dataMode,
+    modelPolicy: (value: unknown) => value === 'decision-analysis-model/1',
+    temporalPolicy: (value: unknown) => value === 'snapshot_reference',
+  },
   'enterprise.analysis_job_requested': {
     dataMode: revisionDetails.dataMode,
     generation: count,

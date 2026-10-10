@@ -1,3 +1,5 @@
+import type { HydrateDecisionSensitivity } from './hydrate-decision-sensitivity'
+import { DECISION_ANALYSIS_MODEL_POLICY } from '@/domain/enterprise/decision-analysis-model'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { RequestContext } from '@/application/platform/request-context'
 import type { DecisionAnalysisFixedInput } from '@/domain/enterprise/analysis-job'
@@ -21,6 +23,7 @@ export class ResolveDecisionAnalysisJob
     private readonly deps: {
       readonly decisions: EnterpriseDecisions
       readonly costGraphs: HydrateDecisionCostGraphs
+      readonly sensitivity?: HydrateDecisionSensitivity
     },
   ) {}
   private selection(input: EnqueueDecisionAnalysisJobInput | DecisionAnalysisFixedInput) {
@@ -40,9 +43,37 @@ export class ResolveDecisionAnalysisJob
     context: RequestContext,
     input: EnqueueDecisionAnalysisJobInput,
   ): Promise<DecisionAnalysisFixedInput> {
-    // shortcut: 고정 수요·운영 모델 저장 연결 전에는 민감도 작업을 접수하지 않습니다.
-    if (input.analysisKind !== 'cost_graphs')
-      throw new PlatformError('VALIDATION_REQUIRED', 'FIXED_SENSITIVITY_MODEL_REQUIRED')
+    if (input.analysisKind === 'sensitivity') {
+      if (!this.deps.sensitivity || input.comparisonEvaluationRunId)
+        throw new PlatformError('VALIDATION_REQUIRED', 'FIXED_SENSITIVITY_MODEL_REQUIRED')
+      const fixed = await this.deps.sensitivity.readFixed(
+        context,
+        { scope: input.scope, caseId: input.caseId, evaluationRunId: input.evaluationRunId },
+        'process',
+      )
+      if (!fixed) throw new PlatformError('VALIDATION_REQUIRED', 'FIXED_SENSITIVITY_MODEL_REQUIRED')
+      this.deps.sensitivity.validateParameters(input.parameters)
+      if (
+        fixed.selection.caseRevisionId !== input.expectedCaseRevisionId ||
+        fixed.evaluationFingerprint !== input.evaluationFingerprint
+      )
+        throw new PlatformError('FINGERPRINT_CHANGED')
+      return {
+        ...input.scope,
+        caseId: input.caseId,
+        caseRevisionId: fixed.selection.caseRevisionId,
+        evaluationRunId: input.evaluationRunId,
+        evaluationFingerprint: fixed.evaluationFingerprint,
+        comparisonEvaluationRunId: null,
+        comparisonEvaluationFingerprint: null,
+        sourceManifestHash: fixed.sourceManifestHash,
+        engineArtifactHash: DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH,
+        engineVersion: 'decision-sensitivity-search/1',
+        policyVersion: DECISION_ANALYSIS_MODEL_POLICY,
+        analysisKind: 'sensitivity',
+        parameters: input.parameters,
+      }
+    }
     if (
       input.parameters.axis !== 'none' ||
       input.parameters.values.length ||
@@ -87,6 +118,11 @@ export class ResolveDecisionAnalysisJob
     tx: EnterpriseReadPorts,
     purpose: 'read' | 'process',
   ) {
+    if (input.analysisKind === 'sensitivity') {
+      if (!this.deps.sensitivity) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+      await this.deps.sensitivity.requireAccess(context, input, tx, purpose)
+      return
+    }
     const selection = this.selection(input)
     const clock = { now: () => context.now.toISOString() }
     const primary = await this.deps.decisions.readWorkflowEvaluationInSnapshot(
@@ -114,6 +150,23 @@ export class ResolveDecisionAnalysisJob
     }
   }
   async execute(context: RequestContext, input: DecisionAnalysisFixedInput) {
+    if (input.analysisKind === 'sensitivity') {
+      if (
+        !this.deps.sensitivity ||
+        input.engineArtifactHash !== DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH ||
+        input.engineVersion !== 'decision-sensitivity-search/1' ||
+        input.policyVersion !== DECISION_ANALYSIS_MODEL_POLICY
+      )
+        throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+      const hydrated = await this.deps.sensitivity.execute(context, {
+        scope: { organizationId: input.organizationId, dataMode: input.dataMode },
+        caseId: input.caseId,
+        evaluationRunId: input.evaluationRunId,
+        parameters: input.parameters,
+        sourceManifestHash: input.sourceManifestHash,
+      })
+      return { analysisKind: 'sensitivity' as const, document: hydrated.document }
+    }
     if (
       input.analysisKind !== 'cost_graphs' ||
       input.engineArtifactHash !== DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH ||

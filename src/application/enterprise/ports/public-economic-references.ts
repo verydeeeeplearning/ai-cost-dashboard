@@ -35,6 +35,19 @@ export interface PublicEconomicReferenceAccessReader {
   ): Promise<Omit<PublicEconomicCurrentAccess, 'at'>>
 }
 
+/** 실제 공개 evidence writer가 등록한 출처만 연결합니다. 권리 허용을 부여하는 포트가 아닙니다. */
+export interface PublishedPublicEconomicBindingReader {
+  findSourceRevision(sourceSchemaVersion: string): Promise<string | null>
+}
+
+export interface ObservedApiPriceAssumption {
+  readonly policy: 'observed_snapshot/1'
+  readonly effectivePeriod: null
+  readonly observedAt: string
+  readonly retrievedAt: string
+  readonly excludedCostComponents: readonly string[]
+}
+
 export type PublicEconomicCalculationInput = {
   readonly fixed: {
     readonly revisionId: string
@@ -51,6 +64,11 @@ export type PublicEconomicCalculationInput = {
       }
     }
   | { readonly kind: 'exchange_rate'; readonly reference: DecisionFxReference }
+  | {
+      readonly kind: 'api_price'
+      readonly price: PriceRevision
+      readonly assumption: ObservedApiPriceAssumption
+    }
   | { readonly kind: 'benchmark'; readonly points: readonly (readonly (string | number)[])[] }
 )
 

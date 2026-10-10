@@ -1,0 +1,40 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/db/enterprise/decision-analysis-models.test.ts > 저장 업무·운영 원천과 공개 snapshot의 고정 G05 SQL 경로
+MODEL_SQL_CAUSE strict fixed model and manifest required
+
+ ❯ |db| test/integration/db/enterprise/decision-analysis-models.test.ts (3 tests | 3 skipped) 6082ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-analysis-models.test.ts > 저장 업무·운영 원천과 공개 snapshot의 고정 G05 SQL 경로
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-4"}
+
+500 !== 201
+
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ createDecisionWorkspaceBrowserFixture test/support/decision-workspace-browser-fixture.ts:697:14
+    695|         { organizationId: ORG_ID, caseId: view.decisionCase.id },
+    696|       )
+    697|       assert.equal(modelResponse.status, 201, JSON.stringify(modelResp…
+       |              ^
+    698|       const sensitivityModel = await unitOfWork.readSnapshot((tx) =>
+    699|         tx.analysisModels!.getByEvaluation(scope, evaluation.id),
+ ❯ createDecisionPlanningBrowserFixture test/support/decision-workspace-browser-fixture.ts:752:19
+ ❯ test/integration/db/enterprise/decision-analysis-models.test.ts:27:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 skipped (3)
+   Start at  04:58:15
+   Duration  12.51s (tests 49%, transform 38%, import 13%)
+

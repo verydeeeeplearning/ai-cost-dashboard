@@ -8,6 +8,60 @@ import { decisionWorkspaceScreenFixture } from '../../../support/decision-worksp
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 describe('저장된 분석의 화면 복원·권한 회수', () => {
+  it('고정 모델의 수요 범위로 분석을 접수하고 공개 출처를 표시합니다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const parameters = {
+      axis: 'monthly_demand',
+      values: ['50000', '100000', '200000'],
+      searchResolution: '1',
+    }
+    const bodies: Record<string, unknown>[] = []
+    const status = {
+      format: 'ai-cost-dashboard/decision-analysis-status',
+      context: view.context,
+      startAvailable: { cost_graphs: true, sensitivity: true },
+      comparisonEvaluations: [],
+      jobs: { cost_graphs: null, sensitivity: null },
+      sensitivityModel: {
+        parameters,
+        publicSources: [
+          {
+            revisionId: 'public-1',
+            publisher: 'Google',
+            attribution: 'Google Gemini API pricing, CC BY 4.0',
+            sourceLocation: 'https://ai.google.dev/gemini-api/docs/pricing',
+            licenseLocation: 'https://creativecommons.org/licenses/by/4.0/',
+            licenseName: 'CC BY 4.0',
+            observedAt: '2026-10-10T19:32:48.000Z',
+          },
+        ],
+      },
+    }
+    const api = new PlatformApiClient({
+      getToken: async () => 'demo',
+      fetcher: vi.fn(async (_url, init) => {
+        if (init?.method !== 'POST') return json(status)
+        bodies.push(JSON.parse(String(init.body)))
+        return json({ code: 'INTERNAL_ERROR' }, 500)
+      }),
+    })
+    render(<DecisionWorkspaceAnalysis api={api} view={view} canEvaluate onDenied={vi.fn()} />)
+    const button = await screen.findByRole('button', { name: '수요 전환 조건 분석' })
+    await vi.waitFor(() => expect(button).not.toBeDisabled())
+    expect(screen.getByRole('link', { name: 'Google' })).toHaveAttribute(
+      'href',
+      'https://ai.google.dev/gemini-api/docs/pricing',
+    )
+    fireEvent.click(button)
+    await screen.findByRole('alert')
+    expect(bodies[0]).toMatchObject({
+      analysisKind: 'sensitivity',
+      parameters,
+      evaluationRunId: view.context.evaluationRunId,
+    })
+    expect(bodies[0]).not.toHaveProperty('comparisonEvaluationRunId')
+    expect(bodies[0]).not.toHaveProperty('amount')
+  })
   it('접수 응답이 실패해도 재시도에는 같은 명령 키와 고정 평가를 사용합니다', async () => {
     const view = await decisionWorkspaceScreenFixture()
     const keys: (string | null)[] = [],
@@ -105,5 +159,54 @@ describe('저장된 분석의 화면 복원·권한 회수', () => {
     rendered.unmount()
     complete(json({ format: 'stale' }))
     expect(screen.queryByText('비용 추이')).toBeNull()
+  })
+  it('두 종류의 저장 결과를 함께 복원하고 근거를 열 때 둘 다 현재 권한을 확인합니다', async () => {
+    const view = await decisionWorkspaceScreenFixture(),
+      docs = await decisionAnalysisGraphsFixture()
+    const cost = {
+      jobId: '10000000-0000-4000-8000-000000000009',
+      state: 'completed',
+      input: { comparisonEvaluationRunId: null },
+      result: {
+        payloadHash: 'a'.repeat(64),
+        output: { analysisKind: 'cost_graphs', document: docs.costGraphs },
+      },
+    }
+    const sensitivity = {
+      jobId: '10000000-0000-4000-8000-000000000010',
+      state: 'completed',
+      input: { comparisonEvaluationRunId: null },
+      result: {
+        payloadHash: 'b'.repeat(64),
+        output: { analysisKind: 'sensitivity', document: docs.sensitivity },
+      },
+    }
+    const status = {
+      format: 'ai-cost-dashboard/decision-analysis-status',
+      context: view.context,
+      startAvailable: { cost_graphs: false, sensitivity: false },
+      sensitivityModel: null,
+      comparisonEvaluations: [],
+      jobs: { cost_graphs: cost, sensitivity },
+    }
+    const reads: string[] = []
+    const api = new PlatformApiClient({
+      getToken: async () => 'demo',
+      fetcher: vi.fn(async (url) => {
+        if (String(url).includes('/decision-cases/')) return json(status)
+        reads.push(String(url))
+        return json(String(url).includes(cost.jobId) ? cost : sensitivity)
+      }),
+    })
+    render(
+      <DecisionWorkspaceAnalysis api={api} view={view} canEvaluate={false} onDenied={vi.fn()} />,
+    )
+    expect(await screen.findByText('9,007,199,254,740,993.125 KRW')).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: '수요별 전환 조건' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '관측 청구 비용 근거' }))
+    await screen.findByRole('dialog')
+    expect(reads).toHaveLength(2)
+    expect(reads[0]).toContain(cost.jobId)
+    expect(reads[1]).toContain(sensitivity.jobId)
   })
 })

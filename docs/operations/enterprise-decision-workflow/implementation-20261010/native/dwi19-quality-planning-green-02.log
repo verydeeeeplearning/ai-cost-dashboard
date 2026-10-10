@@ -1,0 +1,38 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts (4 tests | 1 failed) 15117ms
+   ❯ 계획 안건의 실제 고정 정량 품질 (1)
+     × 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다 2634ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts > 계획 안건의 실제 고정 정량 품질 > 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다
+InvalidInputError: 현금 사건은 고정 근거가 필요하다.
+ ❯ assertCashEvents src/domain/enterprise/contract-cash-schedule.ts:71:13
+     69|       )
+     70|     if (event.evidence.length === 0)
+     71|       throw new InvalidInputError('evidence', '현금 사건은 고정 근거가 필요하다.')
+       |             ^
+     72|     for (const ref of event.evidence) assertEnterpriseEvidenceRef(ref,…
+     73|   }
+ ❯ cashEventsInPeriod src/domain/enterprise/contract-cash-schedule.ts:83:3
+ ❯ evaluateInvestmentCashFlow src/domain/enterprise/investment-cash-flow.ts:139:20
+ ❯ src/domain/enterprise/decision-sensitivity-economics.ts:140:9
+ ❯ assertDecisionDemandModel src/domain/enterprise/decision-sensitivity-economics.ts:93:18
+ ❯ work src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts:113:4
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:46:19
+   Duration  21.07s (tests 72%, transform 21%, import 7%)
+
+ ELIFECYCLE  Test failed. See above for more details.

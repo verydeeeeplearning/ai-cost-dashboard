@@ -1,0 +1,23 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/published-public-economic.test.ts (3 tests | 1 failed) 34214ms
+   ❯ 실제 공개 evidence writer와 수치 적용의 SQL 경계 (3)
+     × same-tx adapter가 실제 가격·FX만 반환하고 권리 개정으로 고정 지문을 바꾸지 않는다 30006ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/published-public-economic.test.ts > 실제 공개 evidence writer와 수치 적용의 SQL 경계 > same-tx adapter가 실제 가격·FX만 반환하고 권리 개정으로 고정 지문을 바꾸지 않는다
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/db/enterprise/published-public-economic.test.ts:56:3
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 7 passed (8)
+   Start at  04:38:02
+   Duration  39.98s (tests 86%, transform 10%, import 4%)
+

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/published-public-economic.test.ts (5 tests | 1 failed) 29ms
+   ❯ 확인한 공개 가격과 환율의 고정 입력 (5)
+     × 등록되지 않은 출처를 임의로 권리 승인하지 않고 효력일을 유지한다 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/published-public-economic.test.ts > 확인한 공개 가격과 환율의 고정 입력 > 등록되지 않은 출처를 임의로 권리 승인하지 않고 효력일을 유지한다
+AssertionError: expected { …(19) } to match object { effectiveFrom: null, …(2) }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "effectiveDateStatus": "unknown",
+    "effectiveFrom": null,
+-   "rate": "0.1",
++   "rate": "0.10",
+  }
+
+ ❯ test/unit/infrastructure/enterprise/published-public-economic.test.ts:15:56
+     13|     expect(meta).toMatchObject({ sourceRevisionId: null, effectivePeri…
+     14|     const input = await price('input_token')
+     15|     expect(input?.kind === 'api_price' && input.price).toMatchObject({…
+       |                                                        ^
+     16|   })
+     17|   it('명시한 snapshot 가정으로 기존 공통 산식에 실제 단가를 대입한다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  04:36:38
+   Duration  793ms (transform 65%, import 29%, tests 5%, worker 1%)
+

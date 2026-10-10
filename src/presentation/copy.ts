@@ -29,6 +29,7 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.analysis_model_fixed': '수요·운영 분석 모델 고정',
   'enterprise.feed_mapping_revised': '원천 업무 배부 매핑 개정',
   'enterprise.feed_sync_requested': '합성 원천 갱신 요청',
   'enterprise.analysis_job_requested': '고정 평가 분석 요청',

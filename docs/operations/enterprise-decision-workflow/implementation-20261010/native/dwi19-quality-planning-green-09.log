@@ -1,0 +1,39 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts" "--maxWorkers" "1"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts (4 tests | 1 failed) 18047ms
+   ❯ 계획 안건의 실제 고정 정량 품질 (1)
+     × 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다 4520ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts > 계획 안건의 실제 고정 정량 품질 > 합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다
+AssertionError: expected null to be '0.93' // Object.is equality
+
+- Expected:
+"0.93"
+
++ Received:
+null
+
+ ❯ test/integration/application/enterprise/hydrate-decision-service-quality.test.ts:105:34
+    103|       })
+    104|       const value = await reader.execute(f.context, f.bootstrap, f.pla…
+    105|       expect(value.result.value).toBe('0.93')
+       |                                  ^
+    106|       expect(value.result.counts).toMatchObject({
+    107|         eligible: '100000',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  05:00:23
+   Duration  23.68s (tests 77%, transform 17%, import 6%)
+
+ ELIFECYCLE  Test failed. See above for more details.

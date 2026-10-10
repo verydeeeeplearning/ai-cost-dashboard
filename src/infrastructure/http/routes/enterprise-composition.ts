@@ -63,6 +63,8 @@ import { createDecisionFeedSyncRoutes } from './enterprise-decision-feed-sync-ap
 import { SyntheticDecisionFeedSyncRunner } from '@/infrastructure/enterprise/synthetic-decision-feed-sync-runner'
 import { createPublicEconomicReferenceRoutes } from './enterprise-public-economic-references-api'
 import { BundledPublicEconomicRegistry } from '@/infrastructure/enterprise/bundled-public-economic-registry'
+import { PublishedPublicEconomicRegistry } from '@/infrastructure/enterprise/published-public-economic-registry'
+import { DrizzlePublishedPublicEconomicBindingReader } from '@/infrastructure/db/repositories/published-public-economic-binding-reader'
 import { ReadPublicEconomicAccess } from '@/application/enterprise/use-cases/read-public-economic-access'
 import { createEnterpriseEvidenceRoutes } from './enterprise-evidence-api'
 import { createEnterpriseObservationRoutes } from './enterprise-observations-api'
@@ -169,9 +171,14 @@ export function enterprisePublicEconomicReferenceRoute(
   return (request, context) => {
     if (!publicEconomicReferenceRoutes) {
       const common = enterpriseDependencies()
+      const database = getDatabase(getServerContainer().config)
       publicEconomicReferenceRoutes = createPublicEconomicReferenceRoutes({
         ...common,
-        reader: new BundledPublicEconomicRegistry(),
+        reader: database.ok
+          ? new PublishedPublicEconomicRegistry(
+              new DrizzlePublishedPublicEconomicBindingReader(database.db),
+            )
+          : new BundledPublicEconomicRegistry(),
         access: new ReadPublicEconomicAccess(common.unitOfWork),
       })
     }

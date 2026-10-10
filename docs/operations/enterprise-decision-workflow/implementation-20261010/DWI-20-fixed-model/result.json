@@ -1,0 +1,145 @@
+{
+  "task": "DWI-20-fixed-model",
+  "baseline": "b4852ef3",
+  "status": "verified_local_source_hydration_and_sensitivity_jobs",
+  "overallDWI15": "in_progress",
+  "overallDWI20": "in_progress",
+  "modelFormat": "ai-cost-dashboard/decision-analysis-model/1",
+  "modelPolicy": "decision-analysis-model/1",
+  "temporalPolicy": "snapshot_reference",
+  "migration": "0066_decision_analysis_models.sql",
+  "storageReuse": [
+    "enterprise_operating_records",
+    "enterprise_operating_revisions",
+    "measurement definitions/evidence revisions",
+    "enterprise_workflow_records/revisions schemaVersion2",
+    "enterprise_analysis_job_results"
+  ],
+  "newStorage": "immutable cross-binding enterprise_analysis_models",
+  "jobSchemaChanged": false,
+  "pureCalculationSourceChanged": false,
+  "engineArtifactHash": "f411bb7041a360d53e017bc5c2f7becc0036b573dd048d585bc7204e6fd499f4",
+  "red": {
+    "run": "dwi20-model-codec-red",
+    "failed": 1,
+    "actual": "ENGINE_VERSION_UNAVAILABLE for actual sensitivity result"
+  },
+  "green": {
+    "run": "dwi20-model-scoped-final",
+    "files": 3,
+    "passed": 6,
+    "tests": [
+      "test/integration/db/enterprise/decision-analysis-models.test.ts",
+      "test/unit/infrastructure/persistence/decision-sensitivity-job-result.test.ts",
+      "test/unit/domain/platform/audit/audit-action.test.ts"
+    ]
+  },
+  "regressions": [
+    {
+      "run": "dwi20-model-codec-regression",
+      "passed": 8
+    },
+    {
+      "run": "dwi20-model-jobs-regression",
+      "passed": 6
+    }
+  ],
+  "checks": ["dwi20-model-format", "dwi20-model-lint"],
+  "rootIntegration": [
+    {
+      "run": "dwi20-http-green-06",
+      "passed": 1
+    },
+    {
+      "run": "dwi19-quality-planning-green-11",
+      "passed": 21,
+      "owner": "quality fixture worker"
+    }
+  ],
+  "expectedActual": {
+    "actualStoredSource": "operating revisions + private synthetic evidence + public registry writer",
+    "baselineAndApi": "calculated",
+    "gpu": "unknown preserved",
+    "humanPricePerMinute": "400 KRW retained",
+    "tokenFx": "USD to KRW once; source model KRW/KRW and FX1",
+    "sourceCorrection": "old model payloadHash and result unchanged",
+    "getAndReplayWrites": 0,
+    "rehashHuman401": "codec hash valid, source comparison INTEGRITY_VIOLATION",
+    "rehashWrongPeriod": "codec and policy hash valid, case comparison INTEGRITY_VIOLATION",
+    "crossMode": "NOT_FOUND",
+    "processDeniedReadAllowed": "old result read unchanged, new execute FORBIDDEN",
+    "resultReceiptCount": 1
+  },
+  "earlierFailures": [
+    {
+      "run": "dwi20-model-sql-red",
+      "actual": "future fixture clock vs rights validFrom",
+      "featureRedClaim": false
+    },
+    {
+      "run": "dwi19-quality-planning-green-06",
+      "actual": "scenario_range statistical-only method field rejected"
+    },
+    {
+      "run": "dwi20-model-sql-diagnostic",
+      "actual": "strict fixed model and manifest required; SQL manifest key/value omission",
+      "diagnosticWrapperRetained": false
+    }
+  ],
+  "remaining": [
+    "full TCA sensitivity",
+    "other axes including varying FX",
+    "missing GPU operating/resource model",
+    "actual PostgreSQL multi-client verification",
+    "autonomous server job consumer",
+    "customer connection and production release"
+  ],
+  "ownedFiles": [
+    "src/domain/enterprise/decision-analysis-model.ts",
+    "src/application/enterprise/ports/decision-analysis-models.ts",
+    "src/application/enterprise/ports/decision-analysis-public-inputs.ts",
+    "src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts",
+    "src/application/enterprise/use-cases/resolve-decision-analysis-job.ts",
+    "src/infrastructure/db/schema/enterprise-analysis-models.ts",
+    "src/infrastructure/db/repositories/decision-analysis-model-repository.ts",
+    "src/infrastructure/db/repositories/decision-analysis-job-repository.ts",
+    "src/infrastructure/persistence/decision-analysis-model-schema.ts",
+    "src/infrastructure/persistence/decision-sensitivity-document-schema.ts",
+    "src/infrastructure/persistence/decision-analysis-job-schema.ts",
+    "src/domain/platform/audit/audit-action.ts",
+    "src/presentation/copy.ts",
+    "test/unit/domain/platform/audit/audit-action.test.ts",
+    "test/unit/infrastructure/persistence/decision-sensitivity-job-result.test.ts",
+    "test/integration/db/enterprise/decision-analysis-models.test.ts",
+    "drizzle/0066_decision_analysis_models.sql",
+    "drizzle/meta/0066_snapshot.json",
+    "drizzle/meta/_journal.json"
+  ],
+  "sourceHashes": {
+    "src/domain/enterprise/decision-analysis-model.ts": "0e54e1c3dcde6ad1892d37b0a6a894a4111883b849053c6c3a20604fa039412b",
+    "src/application/enterprise/ports/decision-analysis-models.ts": "be7c531a77b656826dfd6bb24ad412e384277e76828d61cbc9a1ac6e2897a3b2",
+    "src/application/enterprise/ports/decision-analysis-public-inputs.ts": "ddc6d6bfb236e02b84715042eb8428d2f9d9c5bec5c9e42156f9bcb99bb3a5d5",
+    "src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts": "747ae47ff30e4bf6a28858901ddc333dbd847ea4a9067724977f01dc791cc4bc",
+    "src/application/enterprise/use-cases/resolve-decision-analysis-job.ts": "0603f2d52ac637aee35f5ff03348f1f3f2976d05cc9800b2503e0f28c8a55fac",
+    "src/infrastructure/db/schema/enterprise-analysis-models.ts": "586fae5e94baa65117b5aff3b8c8eee7b2a3d63b0a793db37f017337c18c9c73",
+    "src/infrastructure/db/repositories/decision-analysis-model-repository.ts": "a0cc1739648c87e6022caaabc635103f196d651ce60b53a59e7785ae296c40e7",
+    "src/infrastructure/db/repositories/decision-analysis-job-repository.ts": "72175099398dbadac3e221ea7d55aa5e5de069c2d302dc6b63694bdf387078d3",
+    "src/infrastructure/persistence/decision-analysis-model-schema.ts": "978d8d3496b99f1da31c84de0174a45a114c83c1793efb5b383ed571ad965f5d",
+    "src/infrastructure/persistence/decision-sensitivity-document-schema.ts": "fe9cf9aa0fdd3eb04456a6d1a1c419544cbd3b5ea5f59bd5ea4645d4c415491a",
+    "src/infrastructure/persistence/decision-analysis-job-schema.ts": "a4bf0b4fa5b546359ce2b0dd1a03b8c0b366f5876b41c2f4ece4ca85b646d0a0",
+    "src/domain/platform/audit/audit-action.ts": "7f246489cd6cdcc4023b687c7f60ea2f4a46680c3d52848d6980e3aa1a466d67",
+    "src/presentation/copy.ts": "94ec5a3929ae32d49f00c4e503ed3d34b107ab0ade3b96c1f4fe140f08c761ba",
+    "test/unit/domain/platform/audit/audit-action.test.ts": "1ca7c6bad5168e9c4509d6c2370b70b7b84398b7952f86d662aee5ae0fb24463",
+    "test/unit/infrastructure/persistence/decision-sensitivity-job-result.test.ts": "37c14456954d3b8261f5dd97678924decb862bf6b010be9452ef7e6b33de4854",
+    "test/integration/db/enterprise/decision-analysis-models.test.ts": "d03d81666c694552fabd6ce624502dc1ae70a1bd87c29255e94000149b81562d",
+    "drizzle/0066_decision_analysis_models.sql": "a1cec767c9e4417170f4bd0b66e84094eb79870914d182781b1f5605ffd0dc9e",
+    "drizzle/meta/0066_snapshot.json": "98e9c4ffda15d3ffcb2bbc497557077bb1d905c4c578918f639e02e015cc481d",
+    "drizzle/meta/_journal.json": "597ae3c0d5b2f245941443d7f10f32a753297f7beb2a7f08ee2daea95d0308f0"
+  },
+  "storageGuard": {
+    "lastRun": "dwi20-model-scoped-final",
+    "maxTotalBytes": 8589934592,
+    "totalBytes": 7781739218,
+    "originalEvidenceDeleted": false
+  }
+}

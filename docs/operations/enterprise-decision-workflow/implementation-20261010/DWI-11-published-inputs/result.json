@@ -1,0 +1,184 @@
+{
+  "status": "in_progress",
+  "scope": "DWI-11/12 published public API and FX input adapters",
+  "baseline": "b4852ef3",
+  "finalTests": {
+    "run": "dwi11-published-green-05",
+    "files": 6,
+    "tests": 28,
+    "newTests": 8,
+    "passed": true
+  },
+  "verification": [
+    "DB current price_publisher",
+    "existing source/rights/state command registration",
+    "effectivePeriod unknown and explicit snapshot assumption",
+    "actual API rates through common calculateApiCost",
+    "exact ECB cross ratio and explicit decimal12 half-even FX normalization",
+    "rights expiry and read denial reject read/process",
+    "process-only denial allows fixed read and rejects new processing",
+    "withdrawal rejects both",
+    "allowed rights revision preserves immutable snapshotHash",
+    "source read writes zero source revisions"
+  ],
+  "sources": [
+    {
+      "path": "src/application/enterprise/ports/public-economic-references.ts",
+      "sha256": "3b7e6f698966f5b8199a1cddfe2a57d79dbe2c3e9fc9b01daabcab984d72900c"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-public-economic-access.ts",
+      "sha256": "51f076aad70f265aabbe3e45188d75d1a9ab27a04a3b5bff772f0d5d2d7dfff4"
+    },
+    {
+      "path": "src/application/enterprise/mappers/observed-api-token-pricing.ts",
+      "sha256": "2f34b4e03373376b21be265b9640a53fd7ff091c22e7fdb5db7d996659ebb2aa"
+    },
+    {
+      "path": "src/infrastructure/enterprise/published-public-economic-registry.ts",
+      "sha256": "afc8f9bcc2780a71fed7af31a5d5ed6cdc7b534eb0574325981f3318b2e079dd"
+    },
+    {
+      "path": "src/infrastructure/enterprise/published-decision-analysis-public-inputs.ts",
+      "sha256": "1485f8e6417d3d724cbfe82549c1138e7717a2047d5bbdb7b5d140d063ea4709"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/published-public-economic-binding-reader.ts",
+      "sha256": "561cc61447a69ecb520120983492a4da2f12ae26c77b68dd74efd5b6442c287d"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "sha256": "2c8ed626ed777f7cc400fd4ee9152b50f8c89039205e204da1c965e930d4b88c"
+    },
+    {
+      "path": "src/infrastructure/reference-data/public-economic/gemini-api-2026-10-11.json",
+      "sha256": "81696660c857cca8e71086ffae15bae47401a4d095fa91642418ca6e2245f719"
+    },
+    {
+      "path": "src/infrastructure/reference-data/public-economic/ecb-fx-2026-10-09.json",
+      "sha256": "e9a44839cbd8a105ac8040dfc3ea6ee4962111a0ad85643af9be0a5f4805b4f1"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/published-public-economic.test.ts",
+      "sha256": "eda355e5be4e622a88579f1c11894a2645d99e980146ac4bb216cd3be1a9bdb3"
+    },
+    {
+      "path": "test/integration/db/enterprise/published-public-economic.test.ts",
+      "sha256": "9ea41b239b7bbccee74261a530032239f8f81b78ccce2d48625362f97dfe3755"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-11-published-inputs.md",
+      "sha256": "a0c4fcec21681fcbd50e0ea43908b3d1f59705cadcf62a3d60aa34ff09b044c2"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-11-inputs.md",
+      "sha256": "9c26edc64261a2d904666ae3ee09b12c4871d73e15365bdfa0ac260ca0919958"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-12-unit-cost.md",
+      "sha256": "695a73b069b0ce95e3453f467e673e4ad6ba06d3d2f018faf34fabe897dd868c"
+    }
+  ],
+  "preserved": [
+    {
+      "path": "src/infrastructure/reference-data/gpu-prices/2026-10.json",
+      "sha256": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+      "matchesBaselineBytes": true
+    },
+    {
+      "path": "src/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json",
+      "sha256": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492",
+      "matchesBaselineBytes": true
+    },
+    {
+      "path": "src/infrastructure/reference-data/releases/2026-06-workbook.json",
+      "sha256": "68caabe8809562c11b4dcec7852f9c78508e99414d837744fe2c45f04cb86754",
+      "matchesBaselineBytes": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.json",
+      "sha256": "b9c34da9ccc67bf6913dd52bf12c2559b1effc5be91914e8fd4a279ecd4255b3",
+      "matchesBaselineBytes": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.mjs",
+      "sha256": "3d3137333399d532d4644d07ffadb3f830153264e70edd4eba2051a6e3d362a2",
+      "matchesBaselineBytes": true
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-b03f.d.mts",
+      "sha256": "6f682dd5b0e17c2a8e2a8ec2c361d06b53059975900f26c92562ac7a08bafde2",
+      "matchesBaselineBytes": true
+    }
+  ],
+  "runs": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-format-01-result.json",
+      "sha256": "76acb022701ab9a24549372132f69fec7bcbb8ea99dd79f9dffdc4609f87cd05",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-format-02-result.json",
+      "sha256": "59ce019fd71ed6ed06fdd1f34b960f3c01d14a01bfc3200c23d1760e3ac20990",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-format-03-result.json",
+      "sha256": "63e3d30e8a7b6bb384bd22d21023c2e8ecccc39b067b737b08167b47e9ed43af",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-format-04-result.json",
+      "sha256": "4327f56527f3a5312424fe789ce97ed85116f5f78924455e63e57bbc20efcbef",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-green-01-result.json",
+      "sha256": "e71274bbea5743cb8d3023d3a55b5839803a81b203486446b1916e9331a867af",
+      "exitCode": 1
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-green-02-result.json",
+      "sha256": "7164d02b58a1bc5f2e1793ca9aa9e8aeae5fd59075f166ae6e7fd216c898e124",
+      "exitCode": 1
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-green-03-result.json",
+      "sha256": "140b595332b284333d7a5ec43e84e132b156477040dc31c00983ab8ae240a940",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-green-04-result.json",
+      "sha256": "f30a454e0c4d073b9a6d9c3d66ed54540820dd665611309e7750a72f11e93bfd",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-green-05-result.json",
+      "sha256": "636fe431793428085311d3d6c7c81d30877a52ef06c150e5a560fb4b87bf493c",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-lint-01-result.json",
+      "sha256": "a2dfdffb286cc1e4ecd757936e81afd73ad33554a833f903f8ea0c51458ce79f",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-lint-02-result.json",
+      "sha256": "60d9a943b957bdc9c579dd5c06dcc4890482723d8655875518c595de9d4d43b1",
+      "exitCode": 0
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi11-published-red-01-result.json",
+      "sha256": "cc814bbc09d8d9f3f97027b5fdf657b9a4c9062ea05316a43fbf9d6cd911e48e",
+      "exitCode": 1
+    }
+  ],
+  "limitations": [
+    "No operational DB or customer connection",
+    "No HTML raw-byte capture; rawBytesHash remains null",
+    "Price effective start unknown",
+    "Cache/grounding/contract/tax costs excluded",
+    "KEPCO exact tariff and labor statistic cells not captured",
+    "Server/model/HTTP/UI integration and whole quality tracked by root"
+  ]
+}

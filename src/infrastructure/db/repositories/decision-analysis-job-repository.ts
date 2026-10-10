@@ -1,4 +1,9 @@
-import { reproduceDecisionCostGraphs } from '@/infrastructure/enterprise/decision-analysis-engine-registry'
+import { DrizzleDecisionAnalysisModelRepository } from './decision-analysis-model-repository'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import {
+  reproduceDecisionSensitivity,
+  reproduceDecisionCostGraphs,
+} from '@/infrastructure/enterprise/decision-analysis-engine-registry'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import 'server-only'
 import { sql } from 'drizzle-orm'
@@ -41,9 +46,8 @@ export class DrizzleDecisionAnalysisJobRepository implements DecisionAnalysisJob
     const row = rows.rows[0]
     if (!row) return null
     const result = parseDecisionAnalysisJobResult(row.document)
-    if (result.output.analysisKind !== 'cost_graphs')
-      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
-    await reproduceDecisionCostGraphs(result.output.document, new NodeSha256Hasher())
+    if (result.output.analysisKind === 'cost_graphs')
+      await reproduceDecisionCostGraphs(result.output.document, new NodeSha256Hasher())
     const revision = await new DrizzleDecisionWorkflowRepository(this.database).getRevision(
       scope,
       String(row.completed_revision_id),
@@ -68,14 +72,44 @@ export class DrizzleDecisionAnalysisJobRepository implements DecisionAnalysisJob
       new Date(row.created_at as string | Date).toISOString() !== result.createdAt
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
+    if (result.output.analysisKind === 'sensitivity')
+      await this.reproduceSensitivity(result, revision)
     return result
+  }
+  private async reproduceSensitivity(
+    result: DecisionAnalysisJobResult,
+    revision: DecisionAnalysisJobRevision,
+  ) {
+    if (result.output.analysisKind !== 'sensitivity') return
+    const model = await new DrizzleDecisionAnalysisModelRepository(this.database).getByManifestHash(
+      revision,
+      revision.fields.input.sourceManifestHash,
+    )
+    if (
+      !model ||
+      model.selection.evaluationRunId !== revision.evaluationRunId ||
+      model.selection.caseRevisionId !== revision.caseRevisionId ||
+      canonicalJson(model.model) !==
+        canonicalJson(result.output.document.inputManifest.sourceManifest.model) ||
+      canonicalJson(model.policy) !== canonicalJson(result.output.document.inputManifest.policy)
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    await reproduceDecisionSensitivity(
+      result.output.document,
+      model.model,
+      {
+        points: revision.fields.input.parameters.values,
+        searchResolution: revision.fields.input.parameters.searchResolution!,
+      },
+      new NodeSha256Hasher(),
+    )
   }
   async insertResult(raw: DecisionAnalysisJobResult, completed: DecisionAnalysisJobRevision) {
     if (!this.writable) throw new PlatformError('INTEGRITY_VIOLATION')
     const result = parseDecisionAnalysisJobResult(raw)
-    if (result.output.analysisKind !== 'cost_graphs')
-      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
-    await reproduceDecisionCostGraphs(result.output.document, new NodeSha256Hasher())
+    if (result.output.analysisKind === 'cost_graphs')
+      await reproduceDecisionCostGraphs(result.output.document, new NodeSha256Hasher())
+    else await this.reproduceSensitivity(result, completed)
     if (
       completed.fields.state !== 'completed' ||
       completed.entityId !== result.jobId ||

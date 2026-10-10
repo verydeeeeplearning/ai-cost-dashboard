@@ -1,0 +1,37 @@
+{
+  "revisionId": "gemini-api-2026-10-11",
+  "kind": "api_price",
+  "publisher": "Google",
+  "sourceLocation": "https://ai.google.dev/gemini-api/docs/pricing",
+  "retrievedAt": "2026-10-10T19:32:48.000Z",
+  "observedAt": "2026-10-10T19:32:48.000Z",
+  "publishedAt": "2026-10-09",
+  "effectivePeriod": null,
+  "unit": "USD/1M tokens",
+  "currency": "USD",
+  "provider": "google",
+  "channel": "direct",
+  "billingMode": "standard_paid_text",
+  "models": [
+    { "model": "gemini-2.5-flash-lite", "input_token": "0.10", "output_token": "0.40" },
+    { "model": "gemini-2.5-flash", "input_token": "0.30", "output_token": "2.50" }
+  ],
+  "excludedCostComponents": [
+    "context_cache_read_and_storage",
+    "batch_or_flex_or_priority",
+    "audio_and_image_generation",
+    "search_and_maps_grounding",
+    "taxes_and_contract_discounts",
+    "provider_availability_and_customer_quality"
+  ],
+  "license": {
+    "evidenceLocation": "https://developers.google.com/terms/site-policies",
+    "licenseLocation": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "CC BY 4.0",
+    "attribution": "Google, Gemini Developer API pricing, https://ai.google.dev/gemini-api/docs/pricing, CC BY 4.0. Selected paid standard text token rates were normalized into decimal fields; other charges are excluded.",
+    "restrictions": [
+      "Attribute Google and link the original pricing page and license; disclose normalization and exclusions.",
+      "No Google trademark, logo, multimedia or third-party content reuse is included."
+    ]
+  }
+}

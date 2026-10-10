@@ -37,9 +37,17 @@ import { DrizzleDecisionServiceInputSnapshotRepository } from './repositories/de
 import { DrizzleDecisionFeedMappingRepository } from './repositories/decision-feed-mapping-repository'
 import { DrizzleDecisionFeedSyncRunRepository } from './repositories/decision-feed-sync-run-repository'
 import { DrizzleDecisionAnalysisJobRepository } from './repositories/decision-analysis-job-repository'
+import { DrizzleDecisionAnalysisModelRepository } from './repositories/decision-analysis-model-repository'
+import { DrizzleEnterpriseOperatingRepository } from './repositories/enterprise-operating-repository'
+import { DrizzlePublishedPublicEconomicBindingReader } from './repositories/published-public-economic-binding-reader'
+import { PublishedPublicEconomicRegistry } from '@/infrastructure/enterprise/published-public-economic-registry'
 
 /** 호출자가 연 transaction에 포트를 결합한다. 이 함수는 새 transaction을 열지 않는다. */
-export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadPorts {
+export function createEnterpriseReadPorts(
+  db: PlatformDatabase,
+  now?: () => string,
+): EnterpriseReadPorts {
+  const analysisModels = new DrizzleDecisionAnalysisModelRepository(db)
   const analysisJobs = new DrizzleDecisionAnalysisJobRepository(db)
   const feedSyncRuns = new DrizzleDecisionFeedSyncRunRepository(db)
   const feedMappings = new DrizzleDecisionFeedMappingRepository(db)
@@ -62,7 +70,14 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
   const recognition = new DrizzleContractRecognitionPolicyRepository(db)
   const providers = new DrizzleProviderOfferingRepository(db)
-  return {
+  const common: EnterpriseReadPorts = {
+    publicEconomicInputs: new PublishedPublicEconomicRegistry(
+      new DrizzlePublishedPublicEconomicBindingReader(db),
+    ),
+    analysisModels: {
+      getByEvaluation: analysisModels.getByEvaluation.bind(analysisModels),
+      getByManifestHash: analysisModels.getByManifestHash.bind(analysisModels),
+    },
     analysisJobs: {
       getResult: analysisJobs.getResult.bind(analysisJobs),
       latest: analysisJobs.latest.bind(analysisJobs),
@@ -220,16 +235,32 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
       listWorkloadBindingRevisions: services.listWorkloadBindingRevisions.bind(services),
     },
   }
+  const operations = new DrizzleEnterpriseOperatingRepository(db, false, common, now)
+  return {
+    ...common,
+    operations: {
+      getById: operations.getById.bind(operations),
+      getRevision: operations.getRevision.bind(operations),
+      list: operations.list.bind(operations),
+      listRevisions: operations.listRevisions.bind(operations),
+      validateSources: operations.validateSources.bind(operations),
+    },
+  }
 }
 
 export function createEnterpriseTransactionalPorts(
   db: PlatformDatabase,
+  now?: () => string,
 ): EnterpriseTransactionalPorts {
   const resources = new DrizzleEnterpriseResourceRepository(db, true)
   const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
   const supportCharges = new DrizzleSupportChargeRepository(db, true)
-  return {
+  const common: EnterpriseTransactionalPorts = {
+    publicEconomicInputs: new PublishedPublicEconomicRegistry(
+      new DrizzlePublishedPublicEconomicBindingReader(db),
+    ),
+    analysisModels: new DrizzleDecisionAnalysisModelRepository(db, true),
     analysisJobs: new DrizzleDecisionAnalysisJobRepository(db, true),
     inputSnapshots: new DrizzleDecisionServiceInputSnapshotRepository(db, true),
     feedMappings: new DrizzleDecisionFeedMappingRepository(db, true),
@@ -262,18 +293,22 @@ export function createEnterpriseTransactionalPorts(
     audit: new DrizzleAuditLog(db),
     idempotency: new DrizzleIdempotencyStore(db),
   }
+  return { ...common, operations: new DrizzleEnterpriseOperatingRepository(db, true, common, now) }
 }
 
 /** 평가 입력·결과·감사·멱등 완료를 같은 쓰기 snapshot에서 처리한다. */
 export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
-  constructor(private readonly database: PlatformDatabase) {}
+  constructor(
+    private readonly database: PlatformDatabase,
+    private readonly now?: () => string,
+  ) {}
 
   readSnapshot<T>(work: (tx: EnterpriseReadPorts) => Promise<T>): Promise<T> {
     return this.retryTransaction(() =>
       this.database.transaction(async (transaction) => {
         const db = transaction as unknown as PlatformDatabase
         await db.execute(sql`set transaction isolation level repeatable read read only`)
-        return work(createEnterpriseReadPorts(db))
+        return work(createEnterpriseReadPorts(db, this.now))
       }),
     )
   }
@@ -283,7 +318,7 @@ export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
       this.database.transaction(async (transaction) => {
         const db = transaction as unknown as PlatformDatabase
         await db.execute(sql`set transaction isolation level repeatable read read write`)
-        return work(createEnterpriseTransactionalPorts(db))
+        return work(createEnterpriseTransactionalPorts(db, this.now))
       }),
     )
   }

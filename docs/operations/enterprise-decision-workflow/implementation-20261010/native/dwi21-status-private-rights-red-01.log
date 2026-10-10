@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/read-decision-analysis-status.test.ts (3 tests | 1 failed) 10ms
+   ❯ 분석 status의 전체 현재 권리와 처리 가능 표시 (3)
+     × process만 VALIDATION_BLOCKED로 거부되면 비용 그래프 시작은 막고 기존 고정 결과 read는 유지한다 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-decision-analysis-status.test.ts > 분석 status의 전체 현재 권리와 처리 가능 표시 > process만 VALIDATION_BLOCKED로 거부되면 비용 그래프 시작은 막고 기존 고정 결과 read는 유지한다
+PlatformError: VALIDATION_BLOCKED
+ ❯ Object.<anonymous> test/unit/application/enterprise/read-decision-analysis-status.test.ts:104:40
+    102|     const f = fixture()
+    103|     f.readInSnapshot.mockImplementation(async (...args: unknown[]) => {
+    104|       if (args[4] === 'process') throw new PlatformError(code)
+       |                                        ^
+    105|       return f.fixed
+    106|     })
+ ❯ src/application/enterprise/use-cases/read-decision-analysis-status.ts:86:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  05:00:19
+   Duration  220ms (transform 55%, import 27%, tests 12%, worker 6%)
+

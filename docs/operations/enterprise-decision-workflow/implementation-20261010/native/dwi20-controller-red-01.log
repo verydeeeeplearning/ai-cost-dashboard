@@ -1,0 +1,165 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx (4 tests | 1 failed) 1567ms
+   ❯ 저장된 분석의 화면 복원·권한 회수 (4)
+     × 고정 모델의 수요 범위로 분석을 접수하고 공개 출처를 표시합니다 1055ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx > 저장된 분석의 화면 복원·권한 회수 > 고정 모델의 수요 범위로 분석을 접수하고 공개 출처를 표시합니다
+TestingLibraryElementError: Unable to find role="button" and name "수요 민감도 분석"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_workspace_6f8a34"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_analysis_800e0a"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"분석 상태"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m분석 상태[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m아직 제공되는 고정 분석이 없습니다. 수집된 자료로 분석을 요청하면 비용 추이·변화 요인과 지원되는 전환 조건을 확인할 수 있습니다.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_actions_800e0a"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m비용 추이·변화 분석[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtitle[39m=[32m"이 안건의 수요별 비용 모델이 연결되지 않았거나 분석이 진행 중입니다."[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m수요 전환 조건 분석[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0m수집 자료와 고정 가정을 사용합니다. 원천 금액이나 식별자를 다시 입력할 필요가 없습니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"비용 추이·변화 자료 대기"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m비용 추이·변화 자료 대기[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m현재 안건에 연결된 고정 비용 분석이 없습니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"전환 조건 자료 대기"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m전환 조건 자료 대기[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m현재 안건에 사용할 수요별 비용 모델과 고정 분석이 필요합니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_workspace_6f8a34"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_analysis_800e0a"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"분석 상태"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m분석 상태[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m아직 제공되는 고정 분석이 없습니다. 수집된 자료로 분석을 요청하면 비용 추이·변화 요인과 지원되는 전환 조건을 확인할 수 있습니다.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_actions_800e0a"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m비용 추이·변화 분석[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtitle[39m=[32m"이 안건의 수요별 비용 모델이 연결되지 않았거나 분석이 진행 중입니다."[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m수요 전환 조건 분석[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0m수집 자료와 고정 가정을 사용합니다. 원천 금액이나 식별자를 다시 입력할 필요가 없습니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"비용 추이·변화 자료 대기"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m비용 추이·변화 자료 대기[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m현재 안건에 연결된 고정 비용 분석이 없습니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"전환 조건 자료 대기"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m전환 조건 자료 대기[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m현재 안건에 사용할 수요별 비용 모델과 고정 분석이 필요합니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx:27:33
+     25|     }) })
+     26|     render(<DecisionWorkspaceAnalysis api={api} view={view} canEvaluat…
+     27|     const button = await screen.findByRole('button', {name:'수요 민감도 분석'…
+       |                                 ^
+     28|     await vi.waitFor(() => expect(button).not.toBeDisabled())
+     29|     expect(screen.getByRole('link', {name:'Google'})).toHaveAttribute(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:43:54
+   Duration  12.63s (environment 72%, tests 13%, transform 8%, setup 5%, import 3%)
+
