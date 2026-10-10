@@ -25,9 +25,14 @@ import type { EnterpriseEvidenceRepository } from './evidence-repository'
 import type { EnterpriseEvidenceWriteContext } from './evidence-unit-of-work'
 import type { DecisionTargetReader } from './decision-target-reader'
 import type { SupportChargeRepository } from '@/application/tca/ports/support-charge-repository'
+import type {
+  DecisionWorkflowReader,
+  DecisionWorkflowRepository,
+} from './decision-workflow-repository'
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly workflow?: DecisionWorkflowReader
   readonly providerOfferings?: ProviderOfferingReader
   readonly contractRecognitionPolicies?: Pick<ContractRecognitionPolicyRepository, 'getRevision'>
   readonly supportCharges?: Pick<
@@ -105,6 +110,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly workflow?: DecisionWorkflowRepository
   readonly providerOfferings?: ProviderOfferingRepository
   readonly contractRecognitionPolicies?: ContractRecognitionPolicyRepository
   readonly supportCharges?: SupportChargeRepository

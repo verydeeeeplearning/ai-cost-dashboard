@@ -116,7 +116,7 @@ summary/charts/evidenceNeeds/actions/notices/requestId와 format/version을 정�
 
 ## DWI-04 추가 저장 책임과 UoW 계약
 
-- [ ] 완료 — 상태: `planned`. 단계: M0 기준선·계약. 책임: DB·백엔드 담당.
+- [x] 완료 — 상태: `verified_local`. 단계: M0 기준선·계약. 책임: DB·백엔드 담당.
 - 착수 선행: DWI-02, DWI-03
 - 연결: 기존 E01-5, E01-6 / 요구 R12, R13, R15, R16 / 주 수용 기준 아래 고유 완료 기준 및 기존 기준 재검증.
 - 화면: D01, D02, D03, D04. 그래프: 해당 없음 또는 공통 계약.
@@ -150,7 +150,7 @@ WorkItem·ReviewRequest·ExecutionPlan·AnalysisJob·Projection의 필요한 필
 
 **Notes & Learnings**
 
-- 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+- 2026-10-10: 네 자료군의 typed revision·SQL adapter·기존 UoW 연결과0055 추가형 이행을 구현했습니다. 신규18개 포함71개 시험, 타입·변경 lint/format·DB 정합성·계층 검사 통과. 실제 시험은 `test/integration/db/enterprise/decision-workflow-*.test.ts`에 있습니다. [저장 계약과 남은 업무 전이](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-04-contract.md)를 따릅니다. 운영 DB는 적용하지 않았습니다.
 
 ## DWI-05 최소 자동 연동 프로필과 정규화 포트
 

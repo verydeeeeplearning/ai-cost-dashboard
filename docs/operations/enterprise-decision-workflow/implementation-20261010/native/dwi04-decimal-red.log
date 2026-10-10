@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/persistence/decision-workflow-schema.test.ts (6 tests | 1 failed) 24ms
+   ❯ 의사결정 작업의 고정 저장 형식 (6)
+     × 분석 작업은 실행 상태와 lease·완료 참조가 일치해야 한다 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/decision-workflow-schema.test.ts > 의사결정 작업의 고정 저장 형식 > 분석 작업은 실행 상태와 lease·완료 참조가 일치해야 한다
+AssertionError: expected [Function] to not throw an error but 'InvalidInputError: 소수점 이하 12자리까지의 10진…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"InvalidInputError: 소수점 이하 12자리까지의 10진수 문자열이어야 한다."
+
+ ❯ test/unit/infrastructure/persistence/decision-workflow-schema.test.ts:106:173
+    104|     expect(decisionWorkflowRevisionSchema.safeParse(job).success).toBe…
+    105|     for (const axis of ['gpu_utilization', 'fx_rate']) {
+    106|       expect(() => decisionWorkflowRevisionSchema.safeParse({ ...job, …
+       |                                                                                                                                                                             ^
+    107|       expect(decisionWorkflowRevisionSchema.safeParse({ ...job, fields…
+    108|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  13:58:10
+   Duration  377ms (transform 46%, import 41%, tests 11%, worker 2%)
+

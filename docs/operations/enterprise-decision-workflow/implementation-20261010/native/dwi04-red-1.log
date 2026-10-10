@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-workflow-storage.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-workflow-storage.test.ts [ test/integration/db/enterprise/decision-workflow-storage.test.ts ]
+Error: Cannot find package '@/infrastructure/db/repositories/decision-workflow-repository' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/db/enterprise/decision-workflow-storage.test.ts
+ ❯ test/integration/db/enterprise/decision-workflow-storage.test.ts:4:1
+      2| import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+      3| import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enter…
+      4| import { DrizzleDecisionWorkflowRepository } from '@/infrastructure/db…
+       | ^
+      5| import { decisionWorkflowRevisionHash } from '@/infrastructure/persist…
+      6| import { DrizzleIdempotencyStore } from '@/infrastructure/db/repositor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  13:36:55
+   Duration  8.43s (worker 99%, environment 1%)
+

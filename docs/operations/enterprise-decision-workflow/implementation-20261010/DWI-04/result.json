@@ -1,0 +1,207 @@
+{
+  "taskId": "DWI-04",
+  "status": "verified_local",
+  "previousGoalTurn": "progress: DWI-01~03 구현·시험·로컬 commit",
+  "scope": "typed workflow 저장, 실제 PGlite SQL/UoW; 운영 Postgres 미적용",
+  "runs": [
+    {
+      "name": "dwi04-red-1",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 14.11776065826416,
+      "maxObservedBytes": 7620274297,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-red-1.log",
+      "logSha256": "ac9bec6cd7847588981c7ac1f4a406ebfd287288de9cd4fa79b966d6c89d867f"
+    },
+    {
+      "name": "dwi04-type-1",
+      "exitCode": 2,
+      "guardStopped": false,
+      "seconds": 36.02411389350891,
+      "maxObservedBytes": 7620340045,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-type-1.log",
+      "logSha256": "f13227d5094eba5da494f2b1df0433abb964503d313646cefd118817c4614c9d"
+    },
+    {
+      "name": "dwi04-parameters-red",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 2.715101480484009,
+      "maxObservedBytes": 7620513632,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-parameters-red.log",
+      "logSha256": "144195ddb4c41ca8f2dc93bcb84420494edcaae1d6f096978b12c39becf6060d"
+    },
+    {
+      "name": "dwi04-decimal-red",
+      "exitCode": 1,
+      "guardStopped": false,
+      "seconds": 3.3021483421325684,
+      "maxObservedBytes": 7620581043,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-decimal-red.log",
+      "logSha256": "8d469fd1c5b2ad5f55c80ef40bb61788d45b279542a8660dbd8e2b4127336f8f"
+    },
+    {
+      "name": "dwi04-final-3",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 59.82270097732544,
+      "maxObservedBytes": 7620605286,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-final-3.log",
+      "logSha256": "4291d2c684ac4a1db19db2a0a8bbf2cb3388e2a8623f0f47c23d3fe1cfbdb732"
+    },
+    {
+      "name": "dwi04-type-4",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 15.199151754379272,
+      "maxObservedBytes": 7620621636,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-type-4.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d"
+    },
+    {
+      "name": "dwi04-lint-1",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 38.65592360496521,
+      "maxObservedBytes": 7620435597,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-lint-1.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi04-lint-final",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 4.718308448791504,
+      "maxObservedBytes": 7620497025,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-lint-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi04-lint-3",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 30.216077089309692,
+      "maxObservedBytes": 7620570565,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-lint-3.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi04-lint-4",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 7.524444818496704,
+      "maxObservedBytes": 7620637197,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-lint-4.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dwi04-format-final",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 0.8371009826660156,
+      "maxObservedBytes": 7620648865,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-format-final.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "name": "dwi04-db-final",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 4.906791687011719,
+      "maxObservedBytes": 7620665879,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-db-final.log",
+      "logSha256": "a759f8e253bbf9841d11c94ae25c067266d281864f31c0c4d1f62b70ab569cfb"
+    },
+    {
+      "name": "dwi04-arch-final",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 15.019837617874146,
+      "maxObservedBytes": 7620697128,
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi04-arch-final.log",
+      "logSha256": "ec55dc944a9dd3599dd5687529592cba7f34b18210991a33926d2188c2bd3459"
+    }
+  ],
+  "tests": {
+    "new": 18,
+    "relatedRegression": 53,
+    "total": 71
+  },
+  "sourceFiles": [
+    {
+      "path": "src/domain/enterprise/decision-workflow.ts",
+      "sha256": "c2951bc5610457f88ac0a2cded28421f45676804aae704850a4cd4380e98d735"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-workflow-repository.ts",
+      "sha256": "d0ad00d526937f93735a08dbcf809e22cd85f60e507b997ede7104d3537fab56"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "sha256": "12e3ec40c8cbe505205ebb001b5a96b3d75003156b3d3c21abae3fb95fc0215f"
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-workflow-schema.ts",
+      "sha256": "20044d9c86446b126398229ee26e6cc9e5b7e04029ad47bee5cccc3d23a64385"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-decision-workflow.ts",
+      "sha256": "be5677aebf272ea12713efe5075b61f2b29a9ae3c37ca4f949be9f15cc882f79"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "sha256": "466d01ed6f1c0ce57d705349d6994235ffd5d86eb5739aa065acb35e49690d7a"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-workflow-repository.ts",
+      "sha256": "02bc3227ccdac731f82f7bec3176f83ee3ec37f495b6bd90df81c27bc3bf846c"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "sha256": "0ba71e63e3770a212877fc0f36a945d228d46d87d19cec0a93f5088c1e7d5be7"
+    },
+    {
+      "path": "drizzle/0055_enterprise_decision_workflow.sql",
+      "sha256": "a0ed1bf39286fe6429a2a44086d7a1a8860775a403e87d2882237fade6104540"
+    },
+    {
+      "path": "drizzle/meta/0055_snapshot.json",
+      "sha256": "67502ec4d1831828accd69b3dfc215d45809b91154eac435c0bc4078fa935e4b"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "4488bd5f7f4185fc2bfb49b469ede62543a8eb7e6128387079440f53dffa9e76"
+    },
+    {
+      "path": "test/support/decision-workflow.ts",
+      "sha256": "0bafedf4cbc3cdfc4e784492361da52d0dd6bde91026f89ecd5a443e13ae3a78"
+    },
+    {
+      "path": "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts",
+      "sha256": "3ffbeae72ac59173f213ab071ceafc63d0b006e25c0827ecd2e411beafb5ce55"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-workflow-storage.test.ts",
+      "sha256": "e91b45749a2025c0d952f67be3961b3d5fd995a46c4f93dfa8161d36a574bb58"
+    },
+    {
+      "path": "test/integration/db/enterprise/decision-workflow-references.test.ts",
+      "sha256": "5b99b75dd26f67dadaf257e97ca7f9c844cc0b09fbc5e3f11862358016a3f629"
+    }
+  ],
+  "migration": {
+    "new": "0055_enterprise_decision_workflow",
+    "baseline": "95982fa7",
+    "previousFilesVerified": 110,
+    "previousJournalEntriesPreserved": 55,
+    "productionApplied": false
+  },
+  "limitations": [
+    "자료군별 업무 전이는 DWI-21/25/28/32",
+    "실제 API·화면 연결 후속",
+    "실제 PostgreSQL 동시성·복원 DWI-44/46",
+    "전체 품질/180기준 미완료"
+  ],
+  "customerConnection": "held",
+  "productionRelease": "not_requested"
+}

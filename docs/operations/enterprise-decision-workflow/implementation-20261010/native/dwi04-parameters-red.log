@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/persistence/decision-workflow-schema.test.ts (6 tests | 1 failed) 23ms
+   ❯ 의사결정 작업의 고정 저장 형식 (6)
+     × 분석 작업은 실행 상태와 lease·완료 참조가 일치해야 한다 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/decision-workflow-schema.test.ts > 의사결정 작업의 고정 저장 형식 > 분석 작업은 실행 상태와 lease·완료 참조가 일치해야 한다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/infrastructure/persistence/decision-workflow-schema.test.ts:104:67
+    102|       },
+    103|     }
+    104|     expect(decisionWorkflowRevisionSchema.safeParse(job).success).toBe…
+       |                                                                   ^
+    105|     const { parameters: omitted, ...withoutParameters } = job.fields
+    106|     void omitted
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  13:55:10
+   Duration  357ms (transform 44%, import 43%, tests 11%, worker 2%)
+

@@ -30,9 +30,11 @@ import { DrizzleTcaEvaluationRepository } from './repositories/tca-evaluation-re
 import { DrizzleDecisionTargetReader } from './repositories/decision-target-reader'
 import { DrizzleSupportChargeRepository } from './repositories/support-charge-repository'
 import { classifyDatabaseError } from './errors'
+import { DrizzleDecisionWorkflowRepository } from './repositories/decision-workflow-repository'
 
 /** 호출자가 연 transaction에 포트를 결합한다. 이 함수는 새 transaction을 열지 않는다. */
 export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadPorts {
+  const workflow = new DrizzleDecisionWorkflowRepository(db)
   const supportCharges = new DrizzleSupportChargeRepository(db)
   const legacyPlanProjections = new DrizzleLegacyPlanProjectionRepository(db)
   const access = new DrizzleEnterpriseCurrentAccessReader(db)
@@ -51,6 +53,12 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const recognition = new DrizzleContractRecognitionPolicyRepository(db)
   const providers = new DrizzleProviderOfferingRepository(db)
   return {
+    workflow: {
+      getById: workflow.getById.bind(workflow),
+      findByNaturalKey: workflow.findByNaturalKey.bind(workflow),
+      getRevision: workflow.getRevision.bind(workflow),
+      list: workflow.list.bind(workflow),
+    },
     providerOfferings: {
       listPrices: providers.listPrices.bind(providers),
       list: providers.list.bind(providers),
@@ -183,6 +191,7 @@ export function createEnterpriseTransactionalPorts(
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
   const supportCharges = new DrizzleSupportChargeRepository(db, true)
   return {
+    workflow: new DrizzleDecisionWorkflowRepository(db, true),
     contractRecognitionPolicies: new DrizzleContractRecognitionPolicyRepository(db, true),
     supportCharges,
     legacyPlanReplay: new DrizzleLegacyPlanReplayReader(db),
