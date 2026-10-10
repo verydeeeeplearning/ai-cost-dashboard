@@ -1,0 +1,119 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-service-inputs.test.ts (22 tests | 5 failed) 29818ms
+   ❯ 서비스 문맥에서 원천 입력 자동 조립 HTTP (22)
+     × 고정 사용량으로 API 청구를 분류하고 TCA 부분합과 재조회 지문을 유지한다 6465ms
+     × 사용량의 새 GPU 개정이 도착해도 청구에 고정된 API 근거를 바꾸지 않는다 1286ms
+     × GPU 사용량 연결·환산 누락과 원통화 조회를 구분한다 1298ms
+     × 기간 원가를 현금으로 바꾸지 않고 현금 자료의 지급일 미확인을 유지한다 1118ms
+     × credit은 음수로 반영하고 실제 0원 청구를 미확인과 구분한다 1293ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > 고정 사용량으로 API 청구를 분류하고 TCA 부분합과 재조회 지문을 유지한다
+AssertionError: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ readCosts test/integration/http/enterprise/decision-service-inputs.test.ts:182:29
+    180|   async function readCosts(overrides: Record<string, string> = {}) {
+    181|     const response = await callRoute(routes.serviceDecisionCosts, requ…
+    182|     expect(response.status).toBe(200)
+       |                             ^
+    183|     return response.body as Costs
+    184|   }
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:200:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > 사용량의 새 GPU 개정이 도착해도 청구에 고정된 API 근거를 바꾸지 않는다
+AssertionError: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ readCosts test/integration/http/enterprise/decision-service-inputs.test.ts:182:29
+    180|   async function readCosts(overrides: Record<string, string> = {}) {
+    181|     const response = await callRoute(routes.serviceDecisionCosts, requ…
+    182|     expect(response.status).toBe(200)
+       |                             ^
+    183|     return response.body as Costs
+    184|   }
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:218:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > GPU 사용량 연결·환산 누락과 원통화 조회를 구분한다
+AssertionError: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ readCosts test/integration/http/enterprise/decision-service-inputs.test.ts:182:29
+    180|   async function readCosts(overrides: Record<string, string> = {}) {
+    181|     const response = await callRoute(routes.serviceDecisionCosts, requ…
+    182|     expect(response.status).toBe(200)
+       |                             ^
+    183|     return response.body as Costs
+    184|   }
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:230:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > 기간 원가를 현금으로 바꾸지 않고 현금 자료의 지급일 미확인을 유지한다
+AssertionError: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ readCosts test/integration/http/enterprise/decision-service-inputs.test.ts:182:29
+    180|   async function readCosts(overrides: Record<string, string> = {}) {
+    181|     const response = await callRoute(routes.serviceDecisionCosts, requ…
+    182|     expect(response.status).toBe(200)
+       |                             ^
+    183|     return response.body as Costs
+    184|   }
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:239:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > credit은 음수로 반영하고 실제 0원 청구를 미확인과 구분한다
+AssertionError: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ readCosts test/integration/http/enterprise/decision-service-inputs.test.ts:182:29
+    180|   async function readCosts(overrides: Record<string, string> = {}) {
+    181|     const response = await callRoute(routes.serviceDecisionCosts, requ…
+    182|     expect(response.status).toBe(200)
+       |                             ^
+    183|     return response.body as Costs
+    184|   }
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:251:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 17 passed (22)
+   Start at  00:22:06
+   Duration  37.57s (tests 80%, transform 15%, import 5%)
+

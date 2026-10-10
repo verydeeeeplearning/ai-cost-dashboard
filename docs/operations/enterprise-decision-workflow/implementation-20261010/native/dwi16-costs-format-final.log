@@ -1,0 +1,23 @@
+src/domain/tca/cost-line.ts 124ms (unchanged)
+src/domain/tca/decision-fact-cost-source.ts 15ms (unchanged)
+src/application/enterprise/decision-service-costs.ts 91ms
+src/application/enterprise/use-cases/read-decision-service-costs.ts 13ms (unchanged)
+src/application/enterprise/use-cases/materialize-decision-service-costs.ts 19ms
+src/application/enterprise/use-cases/read-decision-service-inputs.ts 52ms (unchanged)
+src/application/enterprise/ports/decision-fact-repository.ts 10ms (unchanged)
+src/application/enterprise/ports/enterprise-unit-of-work.ts 7ms (unchanged)
+src/application/tca/ports/cost-ledger-repository.ts 9ms (unchanged)
+src/infrastructure/db/enterprise-unit-of-work.ts 27ms (unchanged)
+src/infrastructure/db/repositories/decision-fact-repository.ts 43ms (unchanged)
+src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts 16ms
+src/infrastructure/db/repositories/tca-ledger-store.ts 82ms (unchanged)
+src/infrastructure/db/schema/tca-ledger.ts 18ms (unchanged)
+src/infrastructure/http/routes/enterprise-services-api.ts 24ms (unchanged)
+src/infrastructure/persistence/tca-ledger-schema.ts 20ms (unchanged)
+src/infrastructure/tca/engine-artifact-registry.ts 4ms (unchanged)
+src/infrastructure/tca/legacy-projection-artifact-registry.ts 5ms (unchanged)
+src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-costs/route.ts 2ms (unchanged)
+test/integration/http/enterprise/decision-service-inputs.test.ts 76ms
+scripts/archive-tca-5aca7d-engine.mjs 35ms (unchanged)
+scripts/archive-legacy-projection-735568.mjs 14ms (unchanged)
+eslint.config.mjs 3ms (unchanged)

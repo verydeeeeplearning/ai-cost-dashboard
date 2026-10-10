@@ -51,6 +51,7 @@ export interface DecisionFactReader {
     input: {
       readonly serviceKey: string
       readonly period: EnterprisePeriod
+      readonly periodBasis?: 'service' | 'cash'
       readonly kinds: readonly DecisionFactKind[]
       readonly limit: number
     },

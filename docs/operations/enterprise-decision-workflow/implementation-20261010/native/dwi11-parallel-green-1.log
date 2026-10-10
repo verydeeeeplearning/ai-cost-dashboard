@@ -1,0 +1,135 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/public-economic-inputs.test.ts (3 tests | 1 failed) 349ms
+   ❯ 고정 공개 자료의 항목 발견과 계산 입력 (3)
+     × 검사한 고정 단가를 기존 공급 엔진의 공개 가격 개정으로 전달한다 110ms
+ ❯ |db| test/integration/db/enterprise/public-economic-access.test.ts (3 tests | 3 failed) 5807ms
+   ❯ 기존 공개 출처의 현재 권리를 사용하는 경제 참조 검사 (3)
+     × 새 권리 테이블 없이 기존 공개 출처·권리 개정을 읽는다 44ms
+     × 다른 출처의 URL·발행자를 같은 권리로 승인하지 않는다 18ms
+     × 조회 중 철회하면 현재 제한만 바꾸고 고정 metadata와 이전 상태를 보존한다 6ms
+ ❯ |db| test/integration/http/enterprise/public-economic-references-api.test.ts (3 tests | 3 failed) 6353ms
+   ❯ 공개 경제 자료 등록부·적합성 HTTP (3)
+     × 조직 권한 아래 실제 고정본과 미확보 자료군 8개를 반환한다 57ms
+     × 검사는 저장·발행 없이 참고용 판단과 원래 날짜를 반환한다 34ms
+     × 중복 query·임의 URL·잘못된 origin을 거부하고 조회 중 자격 회수도 적용한다 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/public-economic-access.test.ts > 기존 공개 출처의 현재 권리를 사용하는 경제 참조 검사 > 새 권리 테이블 없이 기존 공개 출처·권리 개정을 읽는다
+ FAIL  |db| test/integration/db/enterprise/public-economic-access.test.ts > 기존 공개 출처의 현재 권리를 사용하는 경제 참조 검사 > 조회 중 철회하면 현재 제한만 바꾸고 고정 metadata와 이전 상태를 보존한다
+TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ createEnterpriseReadPorts src/infrastructure/db/enterprise-unit-of-work.ts:170:74
+    168|       readChargeConversion: costLedgers.readChargeConversion.bind(cost…
+    169|       validateProviderInputs: costLedgers.validateProviderInputs.bind(…
+    170|       validateDecisionFactInputs: costLedgers.validateDecisionFactInpu…
+       |                                                                          ^
+    171|       validateLegacyServiceMappings: costLedgers.validateLegacyService…
+    172|       getLedger: costLedgers.getLedger.bind(costLedgers),
+ ❯ src/infrastructure/db/enterprise-unit-of-work.ts:263:21
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |db| test/integration/db/enterprise/public-economic-access.test.ts > 기존 공개 출처의 현재 권리를 사용하는 경제 참조 검사 > 다른 출처의 URL·발행자를 같은 권리로 승인하지 않는다
+AssertionError: expected TypeError: Cannot read properties of unde… to match object { code: 'INTEGRITY_VIOLATION' }
+
+- Expected
++ Received
+
+- {
+-   "code": "INTEGRITY_VIOLATION",
++ TypeError {
++   "message": "Cannot read properties of undefined (reading 'bind')",
+  }
+
+ ❯ test/integration/db/enterprise/public-economic-access.test.ts:122:6
+    120|     await expect(
+    121|       access.readCurrent({ ...metadata, sourceLocation: 'https://diffe…
+    122|     ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+       |      ^
+    123|     await expect(
+    124|       access.readCurrent({ ...metadata, publisher: '다른 발행자' }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-economic-references-api.test.ts > 공개 경제 자료 등록부·적합성 HTTP > 조직 권한 아래 실제 고정본과 미확보 자료군 8개를 반환한다
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/integration/http/enterprise/public-economic-references-api.test.ts:45:27
+     43|   it('조직 권한 아래 실제 고정본과 미확보 자료군 8개를 반환한다', async () => {
+     44|     const result = await callRoute(routes.inventory, f.request(base + …
+     45|     expect(result.status).toBe(200)
+       |                           ^
+     46|     expect((result.body as { items: unknown[] }).items).toHaveLength(8)
+     47|     expect(result.headers.get('cache-control')).toContain('no-store')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-economic-references-api.test.ts > 공개 경제 자료 등록부·적합성 HTTP > 검사는 저장·발행 없이 참고용 판단과 원래 날짜를 반환한다
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/integration/http/enterprise/public-economic-references-api.test.ts:58:27
+     56|       params,
+     57|     )
+     58|     expect(result.status).toBe(200)
+       |                           ^
+     59|     expect(result.body).toMatchObject({
+     60|       metadata: { timestamps: { retrievedAt: '2026-09-29' }, sourceRev…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-economic-references-api.test.ts > 공개 경제 자료 등록부·적합성 HTTP > 중복 query·임의 URL·잘못된 origin을 거부하고 조회 중 자격 회수도 적용한다
+AssertionError: expected 500 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 500
+
+ ❯ test/integration/http/enterprise/public-economic-references-api.test.ts:111:9
+    109|         (await callRoute(routes.inspect, f.request(base + '/inspect', …
+    110|           .status,
+    111|       ).toBe(404)
+       |         ^
+    112|     } finally {
+    113|       await f.database.client.query(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/public-economic-inputs.test.ts > 고정 공개 자료의 항목 발견과 계산 입력 > 검사한 고정 단가를 기존 공급 엔진의 공개 가격 개정으로 전달한다
+AssertionError: expected 'unknown' to be 'calculated' // Object.is equality
+
+Expected: "calculated"
+Received: "unknown"
+
+ ❯ test/unit/infrastructure/enterprise/public-economic-inputs.test.ts:47:38
+     45|       usage: { kind: 'gpu', units: '1', gpusPerUnit: 8, billingPeriod:…
+     46|     })
+     47|     expect(computed.subtotal.status).toBe('calculated')
+       |                                      ^
+     48|     if (computed.subtotal.status === 'calculated') expect(computed.sub…
+     49|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  7 failed | 6 passed (13)
+   Start at  00:28:26
+   Duration  14.03s (tests 50%, transform 34%, import 15%)
+

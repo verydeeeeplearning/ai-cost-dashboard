@@ -1,0 +1,1111 @@
+{
+  "taskId": "DWI-16",
+  "status": "in_progress",
+  "baseCommit": "dd324225bc60bb34d69ef64604506d2d5afe9a9f",
+  "previousGoalTurn": {
+    "classification": "progress",
+    "commit": "dd324225",
+    "evidence": "DWI-16-inputs/result.json"
+  },
+  "scope": "서비스 자동 원천→기존 TCA 계산→고정 native 원장 저장→기존 TCA 평가 소비",
+  "policyVersions": [
+    "decision-service-inputs/2",
+    "decision-fact-costs/1"
+  ],
+  "finalRuns": [
+    "dwi16-costs-integration-final",
+    "dwi16-costs-type-verified",
+    "dwi16-costs-lint-final",
+    "dwi16-costs-format-verified",
+    "dwi16-costs-arch",
+    "dwi16-costs-db-check",
+    "dwi16-costs-artifacts",
+    "dwi16-costs-decision-artifact"
+  ],
+  "uniqueTestsPassed": 115,
+  "newDwi16Tests": {
+    "httpAndSql": 16,
+    "derivedAccess": 8,
+    "archives": 7
+  },
+  "parallel": {
+    "authorization": "2026-10-11 사용자 병렬 세션 요청",
+    "preferredModelForNewSessions": "gpt-6.1-sol",
+    "modelAppliedToNewArchiveAndSqlSession": true,
+    "workers": {
+      "DWI-10-tick": {
+        "status": "in_progress",
+        "uniqueTestsPassed": 37,
+        "evidence": "DWI-10-tick/result.json"
+      },
+      "DWI-11-inputs": {
+        "status": "in_progress",
+        "uniqueTestsPassed": 50,
+        "evidence": "DWI-11-inputs/result.json"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": ".prettierignore",
+      "sha256": "72fbbe3016c5ad976ddf8638f3380fe099e278fbdf3c18dc59207ba4253576e8"
+    },
+    {
+      "path": "drizzle/0062_decision_fact_cost_sources.sql",
+      "sha256": "72d5aae4f61d8019c0d71b844fd61f982c8b12dfa481553c4e195ee47af1de8f"
+    },
+    {
+      "path": "drizzle/meta/0062_snapshot.json",
+      "sha256": "368af27fe0bc4b34098813245c23e4b5082f03a64ac7fcf98199322a388a1ef0"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "3d0d9c72b1f14f477aab4b66a4d0a05293fe4e025f0393cd725f96fe41eced60"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "a28638d5433be09e8f59cbef00f598507c1370f755abe4f8465e8fee4ce51115"
+    },
+    {
+      "path": "package.json",
+      "sha256": "e7040c1e9b9b3d910610b5e940f88124c014926779057ca1dde56aca889ab263"
+    },
+    {
+      "path": "scripts/archive-legacy-projection-735568.d.mts",
+      "sha256": "d34cc51a27ad06469120be7eb8440d913ec72ded4f5dfcfd3ed6a51d990af534"
+    },
+    {
+      "path": "scripts/archive-legacy-projection-735568.mjs",
+      "sha256": "1befe0246b02dc8606dfc2d7f0d37defa5b947bde20c4f6807f5e7a07793276d"
+    },
+    {
+      "path": "scripts/archive-tca-5aca7d-engine.d.mts",
+      "sha256": "9e3bc4f0242d1b9eb7a72fa9fa888eea8eccba25135bd33a864b98cf5f35c932"
+    },
+    {
+      "path": "scripts/archive-tca-5aca7d-engine.mjs",
+      "sha256": "60c2ab6df93c696516328e446ada8d03a5bb60d335cca80ced6a37399fbc0771"
+    },
+    {
+      "path": "scripts/decision-feed-poll.ts",
+      "sha256": "da0be32bbd694fdce9bb62809957317e4dc800ed2317ed9255690b6eb7d9a9b7"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/tick/route.ts",
+      "sha256": "064222078cba2323ae4ff4f08f788f0cbb1b55c41926a1564a3eb1fd63d770c1"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/inputs/route.ts",
+      "sha256": "d317b1ebccae740b549a60bfad3f9fa4be48dcab9708fa2cafae86ee33fdea1c"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-costs/route.ts",
+      "sha256": "6a50dcf531afa404cce0d6ec60a93eda644ef0bcdee5077bd93bdbffc5d71587"
+    },
+    {
+      "path": "src/application/enterprise/decision-service-costs.ts",
+      "sha256": "5dc5175b29df7e6e52426960b2271032098ce9dc285dfdff4b65074be18759fc"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-fact-repository.ts",
+      "sha256": "c165c69ab14d6fd720fd25c354dc21a79e327401fa703f6698b0d6a00443f99c"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-feed-sync-runs.ts",
+      "sha256": "13e81a78140f4ec5cd3b53d8cb9e50226c0ed03e1a202f9be3202a5b14358afe"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "sha256": "fb0725464139f67ebd88869da335df1f0d30f49dfba62cb14701259c3ee9aa9d"
+    },
+    {
+      "path": "src/application/enterprise/ports/public-economic-references.ts",
+      "sha256": "78cfff3028bdfb949a41361d8472f32e4ce7433a4be3f5f518a9d4f1fde4606d"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decision-feed-sync-runs.ts",
+      "sha256": "a7c8cc2e23daf1cddf4c8eab319fc3eef0dd0122e6589a3dae40bfd6f0b05780"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+      "sha256": "0dd53744cc178db1e9f57ae0575857ac2aefd26723c1adc516074249015d9211"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-service-costs.ts",
+      "sha256": "0b8c7cdaadd85fca0ed6add3ebd79825c6a025494504f9b331500592358828e5"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-service-inputs.ts",
+      "sha256": "e96fca94d3005436d5c8c7c0a6e8a43647277407c1f4901a53058c6761d754a8"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-public-economic-inputs.ts",
+      "sha256": "cdb6a24a8b9a6901d20173d265662414b1e6978930d3eb4bd01625168499e5c5"
+    },
+    {
+      "path": "src/application/tca/engine-artifact.json",
+      "sha256": "9899f331bf94bc017945618404fcaf023144846e7fa4ed3387aa166d6cbf2b96"
+    },
+    {
+      "path": "src/application/tca/engine-artifact.ts",
+      "sha256": "19669ae3ef5a230e6f6caf292e5fb35eac9b72ed7ed5d1010404fd73086888ac"
+    },
+    {
+      "path": "src/application/tca/evidence-access.ts",
+      "sha256": "114f5614bff93f1341ca2dd436128510ac09691be4a00c82e5e491a40686fac4"
+    },
+    {
+      "path": "src/application/tca/ledger-fields.ts",
+      "sha256": "b78573cfe57194e2f5b47924f5be8dbc3eed021d87fe761f7f5a59ac8d948e9a"
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.json",
+      "sha256": "9e92f432ab499ce902785481203b915fc172fe658b48ebd269433b3bec0a985c"
+    },
+    {
+      "path": "src/application/tca/legacy-plan-projection-artifact.ts",
+      "sha256": "a300a6f9cde61a1c0af202151d414485632d9409333a76c1ca42f2dc9ec22043"
+    },
+    {
+      "path": "src/application/tca/ports/cost-ledger-repository.ts",
+      "sha256": "43062618db3b824433b12586a7ea7d92bd5d3986688184db9d4124fe3eeb30fa"
+    },
+    {
+      "path": "src/domain/tca/cost-line.ts",
+      "sha256": "9c4f0b3a2839f279a4618b91de6ed13af801efadc62e5dc0eff05b623898428b"
+    },
+    {
+      "path": "src/domain/tca/decision-fact-cost-source.ts",
+      "sha256": "e060ef966aabb4d980fb788e553df9e781c3a9c33c374f8506e0dcc5264f2e4a"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "sha256": "d8de06453584c28641f116bd3d8f6000ff890d54a394de2b5507c230e4d725ed"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-fact-repository.ts",
+      "sha256": "2a826fd8ebb8f48478702114c0ee57f4766fd68308bd7bd809290e8e410e7858"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-review-reader.ts",
+      "sha256": "7b801040f11cd85daa14ffc37a61c8da325bbc737490743bbd115bce3d0a6488"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts",
+      "sha256": "d8304710ce0466002ea5745956981ba8df25d2bb28029da89c4a6b9a5612dcd8"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-ledger-store.ts",
+      "sha256": "43456ab1b8458b2e8d008813df906e0918243e8c34c57c1cde37430f4262dba2"
+    },
+    {
+      "path": "src/infrastructure/db/schema/tca-ledger.ts",
+      "sha256": "b9ad5772fd4e3a9e5d6816f8e5d81a85af5e1c9ed65e630a0d94639da60bbd2d"
+    },
+    {
+      "path": "src/infrastructure/enterprise/bundled-public-economic-registry.ts",
+      "sha256": "70fad1ff44dde9e491a2dc13fec349467c4f8440fc6051d8d9ed872b741bb54e"
+    },
+    {
+      "path": "src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts",
+      "sha256": "9043a0e93964f84e04e8a1cc80faa04cbcf61daabeea32b417d31784a738cd52"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-feed-sync-api.ts",
+      "sha256": "f0e6cd566364197bf6fb2d03dda1358752e3f5399cf980e8585fc0c7b7e4a5ce"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-public-economic-references-api.ts",
+      "sha256": "3d9b75e7ad218f026a42bff82c28f7a9772bab0e20a06c427f483ae5f2547c57"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-services-api.ts",
+      "sha256": "11e98efee83f7c5e8584c3f579c1194a356011f96704dde724c87097f1f1447c"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-tca-ledgers-api.ts",
+      "sha256": "12c9e9138823c76ac88c4db01d2ce3018df00e0adbe608def11926535d71d375"
+    },
+    {
+      "path": "src/infrastructure/persistence/tca-ledger-schema.ts",
+      "sha256": "2cd551180f671f48d4301dd45a4ead9eae164102ab5b4053c47ec6007e33add4"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-735568.d.mts",
+      "sha256": "71415307cc4571c5d302bfe00e4df189989df0f2852dfaff1f63dfdb73cb8a0c"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-735568.json",
+      "sha256": "bf807d3541c312a5b4c68b468a78737c9f370865f72e31b63803fc64b04c846b"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/legacy-projection-735568.mjs",
+      "sha256": "831de3df0e99d7a8e23462363cdac735eeda463ace463bcc20bd2331ebbaf572"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-5aca7d.d.mts",
+      "sha256": "b2547d8c7196e98f590880cf9a07fa74608c6a31ff1fc8d24941780e97a8ca6b"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-5aca7d.json",
+      "sha256": "953c322b990049cdf2a1b758037c2c0ac80283ffcb93bbacf9f9741a097db4be"
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-5aca7d.mjs",
+      "sha256": "bad68115da823a130568b5a6e87f987bdebaad1db0ddaf983b53a71cb0ca8384"
+    },
+    {
+      "path": "src/infrastructure/tca/engine-artifact-registry.ts",
+      "sha256": "c2131b23de838d2641260907ed38964c3fd1e6606da215f80af2a2b2f9068081"
+    },
+    {
+      "path": "src/infrastructure/tca/legacy-projection-artifact-registry.ts",
+      "sha256": "c647611be0fc12bdb48b06347d27e3782a89cb3a6b9d7901180a82cabad073bc"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-feed-tick-api.test.ts",
+      "sha256": "c8ed3e072d9661dab89d8328f91920450362bb816fdaae7bdf2384aff517f862"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-service-inputs.test.ts",
+      "sha256": "2494a64b28d59be6b80a0bb3e264b248007b42dd99f209bafea1216ea4451083"
+    },
+    {
+      "path": "test/integration/http/enterprise/public-economic-references-api.test.ts",
+      "sha256": "be153b34924a705c484f79b31e0c4bb587da24c35bebce9b7b5d7dece700a28b"
+    },
+    {
+      "path": "test/unit/application/tca/decision-fact-access.test.ts",
+      "sha256": "466c61f869350a030a94af7ac4489dc3284ca0ec3385d56bdbd1c97c07b9106a"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/decision-feed-poll.test.ts",
+      "sha256": "80708247491f601d333ca999b78315b4a62c4a9f042fdc7702d11ebf5c09379b"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/public-economic-inputs.test.ts",
+      "sha256": "216294dbb7776a17c32259d3eb6b783d5bb1afedd75bdcc029d3d4bafacb19d4"
+    },
+    {
+      "path": "test/unit/infrastructure/persistence/decision-fact-source-archives.test.ts",
+      "sha256": "0865d10680a2d6959ef1cba07798dad7766efe553535b03ea7d6b645870691b4"
+    }
+  ],
+  "runs": [
+    {
+      "name": "dwi16-costs-arch",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:59:30Z",
+      "utcEnd": "2026-10-10T15:59:50Z",
+      "seconds": 19.48474359512329,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-arch-result.json",
+      "resultSha256": "afed10992a64437c67608c0769d34da4eb791edd18b0367eb00fe806e14ec993",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-arch.log",
+      "logSha256": "dae5d0a220a753ba75e7146aa953e023b487c6f9ad4615b58455f0a19c50b9a9",
+      "maxObservedBytes": 7636612324
+    },
+    {
+      "name": "dwi16-costs-artifacts",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "tca:artifact:check"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:59:30Z",
+      "utcEnd": "2026-10-10T15:59:34Z",
+      "seconds": 3.433151960372925,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-artifacts-result.json",
+      "resultSha256": "583c1305a4649a09bb508a046530bc9585023b9966a19240e24f2b9672800b9c",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-artifacts.log",
+      "logSha256": "821094716c66ae2e085a9faf848673940e41c1c0e8112a744746a237c597e058",
+      "maxObservedBytes": 7636561652
+    },
+    {
+      "name": "dwi16-costs-db-check",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "db:check"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:59:30Z",
+      "utcEnd": "2026-10-10T15:59:39Z",
+      "seconds": 8.435598611831665,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-db-check-result.json",
+      "resultSha256": "1d19e3ae3d33803e099eab6057b90a4fe140365217b8965662837908e92d6a87",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-db-check.log",
+      "logSha256": "239a41dad3c20f874a5953dd3feaa0e2109a4f71364e2903a343fba52478fbee",
+      "maxObservedBytes": 7674620947
+    },
+    {
+      "name": "dwi16-costs-db-generate",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "drizzle-kit",
+        "generate",
+        "--name=decision_fact_cost_sources"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:32:17Z",
+      "utcEnd": "2026-10-10T15:32:25Z",
+      "seconds": 8.032665491104126,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-db-generate-result.json",
+      "resultSha256": "0658462bb99462a3c173bfa5b1c3ea2d8d651f1b12a58cc43d2d57e332d544f7",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-db-generate.log",
+      "logSha256": "2cdcb7bc4639390aa3ecdbed0ec2fd37fe3391fd86d5425893f81b96f9f0259d",
+      "maxObservedBytes": 7634283055
+    },
+    {
+      "name": "dwi16-costs-decision-artifact",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "decision:artifact:check"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T16:09:17Z",
+      "utcEnd": "2026-10-10T16:09:18Z",
+      "seconds": 0.8266918659210205,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-decision-artifact-result.json",
+      "resultSha256": "69a10a446086a66fea02c60983b33b4ea2b55a8d0eb89df21c52ea55d720a7fd",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-decision-artifact.log",
+      "logSha256": "350065e6d982523c5d457645bf3483234aa77bd078eb7771232a701ec1928a73",
+      "maxObservedBytes": 7636760813
+    },
+    {
+      "name": "dwi16-costs-diagnose",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "-t",
+        "고정 사용량으로 API"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:24:02Z",
+      "utcEnd": "2026-10-10T15:24:20Z",
+      "seconds": 17.82804799079895,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-diagnose-result.json",
+      "resultSha256": "305bc19c21b721410424906ae5ea67137b99a742ead6aa4abcfdbb7f9e01f37f",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-diagnose.log",
+      "logSha256": "0eee6df42bf534b49bb8a64d8dc795af45ce4a23f2df2acd26626767d33044a2",
+      "maxObservedBytes": 7632720610
+    },
+    {
+      "name": "dwi16-costs-format-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/tca/cost-line.ts",
+        "src/domain/tca/decision-fact-cost-source.ts",
+        "src/application/enterprise/decision-service-costs.ts",
+        "src/application/enterprise/use-cases/read-decision-service-costs.ts",
+        "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+        "src/application/enterprise/use-cases/read-decision-service-inputs.ts",
+        "src/application/enterprise/ports/decision-fact-repository.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/tca/ports/cost-ledger-repository.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts",
+        "src/infrastructure/db/repositories/tca-ledger-store.ts",
+        "src/infrastructure/db/schema/tca-ledger.ts",
+        "src/infrastructure/http/routes/enterprise-services-api.ts",
+        "src/infrastructure/persistence/tca-ledger-schema.ts",
+        "src/infrastructure/tca/engine-artifact-registry.ts",
+        "src/infrastructure/tca/legacy-projection-artifact-registry.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-costs/route.ts",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "scripts/archive-tca-5aca7d-engine.mjs",
+        "scripts/archive-legacy-projection-735568.mjs",
+        "eslint.config.mjs"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:59:19Z",
+      "utcEnd": "2026-10-10T15:59:21Z",
+      "seconds": 1.6976079940795898,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-format-final-result.json",
+      "resultSha256": "16817bf304620853b06cc872a07efbe95767a9c737c3afb550060fb0eb803247",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-format-final.log",
+      "logSha256": "6f48fbe340e97eba643fde4111f5e408a3bf72b83df9fe1b6f001fd6c9df5d57",
+      "maxObservedBytes": 7636541195
+    },
+    {
+      "name": "dwi16-costs-format-verified",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "src/domain/tca/cost-line.ts",
+        "src/domain/tca/decision-fact-cost-source.ts",
+        "src/application/enterprise/decision-service-costs.ts",
+        "src/application/enterprise/use-cases/read-decision-service-costs.ts",
+        "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+        "src/application/enterprise/use-cases/read-decision-service-inputs.ts",
+        "src/application/enterprise/ports/decision-fact-repository.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/tca/ports/cost-ledger-repository.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts",
+        "src/infrastructure/db/repositories/tca-ledger-store.ts",
+        "src/infrastructure/db/schema/tca-ledger.ts",
+        "src/infrastructure/http/routes/enterprise-services-api.ts",
+        "src/infrastructure/persistence/tca-ledger-schema.ts",
+        "src/infrastructure/tca/engine-artifact-registry.ts",
+        "src/infrastructure/tca/legacy-projection-artifact-registry.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-costs/route.ts",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "scripts/archive-tca-5aca7d-engine.mjs",
+        "scripts/archive-legacy-projection-735568.mjs",
+        "eslint.config.mjs"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T16:05:59Z",
+      "utcEnd": "2026-10-10T16:06:00Z",
+      "seconds": 1.37532377243042,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-format-verified-result.json",
+      "resultSha256": "3eacb015c48cb148a08bb5767eef6f0f15759a4817c2937800df170728ea95af",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-format-verified.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "maxObservedBytes": 7636728040
+    },
+    {
+      "name": "dwi16-costs-format-write",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--write",
+        "src/domain/tca/cost-line.ts",
+        "src/domain/tca/decision-fact-cost-source.ts",
+        "src/application/enterprise/decision-service-costs.ts",
+        "src/application/enterprise/use-cases/read-decision-service-costs.ts",
+        "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+        "src/application/enterprise/use-cases/read-decision-service-inputs.ts",
+        "src/application/enterprise/ports/decision-fact-repository.ts",
+        "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+        "src/application/tca/ports/cost-ledger-repository.ts",
+        "src/infrastructure/db/enterprise-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-fact-repository.ts",
+        "src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts",
+        "src/infrastructure/db/repositories/tca-ledger-store.ts",
+        "src/infrastructure/db/schema/tca-ledger.ts",
+        "src/infrastructure/http/routes/enterprise-services-api.ts",
+        "src/infrastructure/persistence/tca-ledger-schema.ts",
+        "src/infrastructure/tca/engine-artifact-registry.ts",
+        "src/infrastructure/tca/legacy-projection-artifact-registry.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/services/[serviceId]/decision-costs/route.ts",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "scripts/archive-tca-5aca7d-engine.mjs",
+        "scripts/archive-legacy-projection-735568.mjs"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:40:46Z",
+      "utcEnd": "2026-10-10T15:40:48Z",
+      "seconds": 1.5009055137634277,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-format-write-result.json",
+      "resultSha256": "8d7efb4091a53688fea96efbac3ed7ecd51989981dab4837f704bea0b782d1cf",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-format-write.log",
+      "logSha256": "046d2d161cf200f1a226277591d2326b27a4afdc4629d4c49e66241d7774e19a",
+      "maxObservedBytes": 7634799762
+    },
+    {
+      "name": "dwi16-costs-green-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "-t",
+        "서비스 원천을 기존 TCA"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:20:18Z",
+      "utcEnd": "2026-10-10T15:20:37Z",
+      "seconds": 19.732200622558594,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-green-1-result.json",
+      "resultSha256": "a4feed833fa82f8ef70d459895297215c2dfffab55889bd2e30e0698464cca8f",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-green-1.log",
+      "logSha256": "0b489fba7fb2bc3de32b11644974f8df7151c5db3f62d52454abc55ffa8b9ce4",
+      "maxObservedBytes": 7632668723
+    },
+    {
+      "name": "dwi16-costs-integration-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "test/integration/http/enterprise/services-api.test.ts",
+        "test/integration/http/enterprise/decision-workflow-evaluation.test.ts",
+        "test/integration/http/enterprise-tca.test.ts",
+        "test/integration/http/enterprise-tca-ledgers.test.ts",
+        "test/integration/db/tca-ledger-repository.test.ts",
+        "test/integration/db/tca-evaluation-repository.test.ts",
+        "test/integration/db/shared-resource-native-tca.test.ts",
+        "test/unit/application/tca/decision-fact-access.test.ts",
+        "test/unit/infrastructure/persistence/decision-fact-source-archives.test.ts",
+        "test/unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts",
+        "test/unit/infrastructure/persistence/support-consumer-archive-replay.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T16:00:33Z",
+      "utcEnd": "2026-10-10T16:03:52Z",
+      "seconds": 198.91190648078918,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-integration-final-result.json",
+      "resultSha256": "9f84f4c15925266b1cca263b9f93f61d5dfe12269fdcd4db81c7cca6f818ce2b",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-integration-final.log",
+      "logSha256": "4f01ec0e5f947488cea11b02780382ab96b8926264328dcf4fcef21a68c2a047",
+      "maxObservedBytes": 7636708385
+    },
+    {
+      "name": "dwi16-costs-lint-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T16:00:33Z",
+      "utcEnd": "2026-10-10T16:02:54Z",
+      "seconds": 141.10657715797424,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-lint-final-result.json",
+      "resultSha256": "823b73a8dc221110fb089c63a2d4d7a39dfb2d60262af440bf750a8d010ae9ec",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-lint-final.log",
+      "logSha256": "f58efeb1d092a349c5cdde21ddaa17b2f84351cbf30ae6dc5b2b2a9a12d5c5e5",
+      "maxObservedBytes": 7636644296
+    },
+    {
+      "name": "dwi16-costs-lint",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:52:53Z",
+      "utcEnd": "2026-10-10T15:54:51Z",
+      "seconds": 117.94684505462646,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-lint-result.json",
+      "resultSha256": "9022a6ab17f973db85a1f22837765884e71bc0b406f0480eb13dac1775791dc9",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-lint.log",
+      "logSha256": "ad5a527e42a2c195e1ec0b049faf4fd042d1b1c3d46ccae8e68feba71b222e98",
+      "maxObservedBytes": 7634972577
+    },
+    {
+      "name": "dwi16-costs-native-diagnose-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "-t",
+        "자동 비용 원장을 저장"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:42:52Z",
+      "utcEnd": "2026-10-10T15:43:13Z",
+      "seconds": 20.910165309906006,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-diagnose-2-result.json",
+      "resultSha256": "4238c02c754bf57a063e526362ab45481440cc05264ce2d7e4f143eca9c19531",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-diagnose-2.log",
+      "logSha256": "6c75d0a8d1a88e631362d7c3ec5d15028bc72823d8074b6a148bc0f4d7d8e55b",
+      "maxObservedBytes": 7634849219
+    },
+    {
+      "name": "dwi16-costs-native-diagnose",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "-t",
+        "자동 비용 원장을 저장"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:41:51Z",
+      "utcEnd": "2026-10-10T15:42:09Z",
+      "seconds": 17.897262573242188,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-diagnose-result.json",
+      "resultSha256": "4e2d4398955623711ca6d46495e5a8c569113e174fce31df9dcf408fbb4dd88c",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-diagnose.log",
+      "logSha256": "f2481bf3870f503322a91d9b7c43d094090916cb5a8b7f4dc75569add5f1a6ed",
+      "maxObservedBytes": 7634826943
+    },
+    {
+      "name": "dwi16-costs-native-green-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "-t",
+        "자동 비용 원장을 저장"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:47:21Z",
+      "utcEnd": "2026-10-10T15:47:38Z",
+      "seconds": 17.129711866378784,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-green-1-result.json",
+      "resultSha256": "ab60bdb8b945dc4ee8dc1dda5cf6374dd09a13fe81a36180959299cf53e21efb",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-green-1.log",
+      "logSha256": "22f0467cbef7664e5d5b561ddb74edc0473cba1724d77ee977e7f7f47dc0141c",
+      "maxObservedBytes": 7634914918
+    },
+    {
+      "name": "dwi16-costs-native-green-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "-t",
+        "자동 비용 원장을 저장"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:48:44Z",
+      "utcEnd": "2026-10-10T15:49:04Z",
+      "seconds": 19.982698917388916,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-green-2-result.json",
+      "resultSha256": "8feff528a6f84854556e6bea4b6a21cac100fcb249e17b4b41153258b055e431",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-green-2.log",
+      "logSha256": "179eed36666d26f77d9c7ef90002c7623845ae6082b0e53d96bc692c15e36744",
+      "maxObservedBytes": 7634934087
+    },
+    {
+      "name": "dwi16-costs-native-tests-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:38:10Z",
+      "utcEnd": "2026-10-10T15:39:01Z",
+      "seconds": 50.70865797996521,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-tests-1-result.json",
+      "resultSha256": "2e0075682b9dd0ff289938e4f76931352c4a07ff78bb6eda2fa504bce9ee07c0",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-tests-1.log",
+      "logSha256": "92edf9fbd672dc816bd3b2d0bbc9e7018c6802c16c45f426e4cea09ff41237a9",
+      "maxObservedBytes": 7634754348
+    },
+    {
+      "name": "dwi16-costs-native-tests-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:39:52Z",
+      "utcEnd": "2026-10-10T15:40:36Z",
+      "seconds": 43.93612194061279,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-tests-2-result.json",
+      "resultSha256": "884de5ebfb90e18ef05cc5714e8391a6197c96f7111036ba64d12e0acb519d00",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-tests-2.log",
+      "logSha256": "401042037a7c7fb055e27c9415ef68be55f9511837d711bf4ab73d9be02e87bd",
+      "maxObservedBytes": 7634786205
+    },
+    {
+      "name": "dwi16-costs-native-tests-3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:45:26Z",
+      "utcEnd": "2026-10-10T15:45:47Z",
+      "seconds": 21.436310052871704,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-tests-3-result.json",
+      "resultSha256": "44fb04e6a3d665979c6fdd361854ce8f42f3d5a53c8ea57c400bbfde2fecc863",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-tests-3.log",
+      "logSha256": "c2255667bfb8a017045090edfbc285abc5a40f38f761a9ec2bafa0b4cd19b599",
+      "maxObservedBytes": 7634869432
+    },
+    {
+      "name": "dwi16-costs-native-tests-4",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:52:41Z",
+      "utcEnd": "2026-10-10T15:53:34Z",
+      "seconds": 53.00747752189636,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-tests-4-result.json",
+      "resultSha256": "b33819946110b3b41bff51d094c37f50462e473e04f24a758ce912c3b277d23f",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-tests-4.log",
+      "logSha256": "7c279f90353385e646aff10b4fde5fdb868408435415156af0690149f31afda0",
+      "maxObservedBytes": 7634960831
+    },
+    {
+      "name": "dwi16-costs-native-tests-5",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:57:58Z",
+      "utcEnd": "2026-10-10T15:58:53Z",
+      "seconds": 55.24670100212097,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-tests-5-result.json",
+      "resultSha256": "c1b3c9180338feab942c921cb7efd7e3ff521ee709d282cf27c64bed0cbffab7",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-native-tests-5.log",
+      "logSha256": "9fa81362242c1b33182d30b2b421d3344b24fa39a267a7da03b05cd4141d44f8",
+      "maxObservedBytes": 7636528873
+    },
+    {
+      "name": "dwi16-costs-red",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts",
+        "-t",
+        "서비스 원천을 기존 TCA"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:18:30Z",
+      "utcEnd": "2026-10-10T15:18:59Z",
+      "seconds": 28.596718788146973,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-red-result.json",
+      "resultSha256": "8d35576864a9e3f34c10f426ba4bb382b924faa1a9e7c36ad81adff1a7b46917",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-red.log",
+      "logSha256": "506c0105711e5583cf4690e4c2c871a315836370e4b6ae0da8252c3423812d37",
+      "maxObservedBytes": 7632645637
+    },
+    {
+      "name": "dwi16-costs-tests-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts"
+      ],
+      "exitCode": 1,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:22:03Z",
+      "utcEnd": "2026-10-10T15:22:44Z",
+      "seconds": 41.02941966056824,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-tests-1-result.json",
+      "resultSha256": "650581190b3af728bcb45249a9a208b600e7325fc96a49116d11f010b2cfb7ea",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-tests-1.log",
+      "logSha256": "fdbf95658b10642b4ef117e321657dcb7cc139b155bf2b5e64a2e8c5f942fb25",
+      "maxObservedBytes": 7632697751
+    },
+    {
+      "name": "dwi16-costs-tests-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-service-inputs.test.ts"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:32:49Z",
+      "utcEnd": "2026-10-10T15:33:48Z",
+      "seconds": 58.549283027648926,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-tests-2-result.json",
+      "resultSha256": "8ce17b05bf6ea8c3163c5068c047cd81bb0cf71e7cc857a15d28b92e23f30aab",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-tests-2.log",
+      "logSha256": "be9c44e27b8ac13e70b75a9630d2cb17b0ed5f3d35f7c94fe9b683297312e743",
+      "maxObservedBytes": 7634399793
+    },
+    {
+      "name": "dwi16-costs-type-1",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 2,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:20:18Z",
+      "utcEnd": "2026-10-10T15:20:45Z",
+      "seconds": 27.42940855026245,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-1-result.json",
+      "resultSha256": "3bdfad09622b1a9c39aab2ca1e8df74c4993090f48f72543cffb42b0b114c8f1",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-1.log",
+      "logSha256": "db40de4e7b14dde0092be2ead7a224ee1f50317ed48c81942c2a55408778ec40",
+      "maxObservedBytes": 7632669010
+    },
+    {
+      "name": "dwi16-costs-type-2",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 2,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:30:56Z",
+      "utcEnd": "2026-10-10T15:31:33Z",
+      "seconds": 37.03120756149292,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-2-result.json",
+      "resultSha256": "fa7ec66b79a970a25b23c9d8611bfab027e55522a0f45f6259d59a5f2ac9d786",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-2.log",
+      "logSha256": "1478a68c2c47e6b22ff89f178e8ac9655b2381764557a64b01835984b82de948",
+      "maxObservedBytes": 7634183314
+    },
+    {
+      "name": "dwi16-costs-type-3",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:32:50Z",
+      "utcEnd": "2026-10-10T15:33:43Z",
+      "seconds": 53.12518382072449,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-3-result.json",
+      "resultSha256": "6eacd90e03e4af7ce9f225434d463e384c31bda7305097639c1e3020395cc828",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-3.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7634393944
+    },
+    {
+      "name": "dwi16-costs-type-4",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 2,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:38:42Z",
+      "utcEnd": "2026-10-10T15:39:15Z",
+      "seconds": 32.93297290802002,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-4-result.json",
+      "resultSha256": "131ec780da206696af5b8e06602275ca11308b9a213f1e2e7c0e250826b9ac05",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-4.log",
+      "logSha256": "07c71819c52a7b5bf2dc1e99ab8cbf6f6e43dca82e6ae81eac169744497a8568",
+      "maxObservedBytes": 7634768779
+    },
+    {
+      "name": "dwi16-costs-type-final",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T15:56:10Z",
+      "utcEnd": "2026-10-10T15:56:58Z",
+      "seconds": 47.616761684417725,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-final-result.json",
+      "resultSha256": "e9beb73516ecf986f1863b94d75f8d62a7e3b3b55fe49ac0450490d45fe4a3a6",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-final.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7636511035
+    },
+    {
+      "name": "dwi16-costs-type-verified",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "guardStopped": false,
+      "utcStart": "2026-10-10T16:05:48Z",
+      "utcEnd": "2026-10-10T16:06:21Z",
+      "seconds": 32.869030475616455,
+      "resultPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-verified-result.json",
+      "resultSha256": "5a7d07c2f3f7cd0667aeccfc7a2b6014ad8d12af18ed15fb431a4597c53e0d85",
+      "logPath": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi16-costs-type-verified.log",
+      "logSha256": "187534042c2bd0e770e9ca08174841314c5819d0a692db52159b68966d29c86d",
+      "maxObservedBytes": 7636747090
+    }
+  ],
+  "preservedNormalizedSha256": {
+    "docs/plans/enterprise-ai-economics/execution-ledger.csv": "0c17177012507cd9f24cc66bc48b76f5933cb14b1d0c917fe221fa930d1ff39d",
+    "docs/plans/enterprise-ai-economics/acceptance-task-map.csv": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d",
+    "docs/plans/enterprise-decision-workflow/existing-task-map.csv": "70a5d7252605236019218142f1b962e3554fd9fa1cea2a041864ed47ee7be72f",
+    "docs/plans/enterprise-decision-workflow/existing-acceptance-map.csv": "6b39397fb539b710fe5f7cfd8c082184d7983962085de25fb5c87d2fe86039c1",
+    "src/domain/platform/catalog/resolve-price.ts": "44919cc84e6f44090992916e62c4ec61661e1b14433969a096cb38c59e08c984",
+    "src/application/tca/evaluate-tca.ts": "cc6b6df8df37bed3a1ff0a715ae2551efc482c059a0beed648c452a3b840769d",
+    "src/application/enterprise/use-cases/evaluate-decision-workflow.ts": "ee8f50f0d7b091180d610521c1037cf67964ceb416608d3934a1e80f254042f0",
+    "src/infrastructure/reference-data/gpu-prices/2026-10.json": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2",
+    "src/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492"
+  },
+  "archives": {
+    "tca-5aca7d": {
+      "artifactHash": "5aca7d3702b53dcf11930e7772e6a44d83ebccd0d51c4f153fd90ba3dec9d786",
+      "bundleHash": "bad68115da823a130568b5a6e87f987bdebaad1db0ddaf983b53a71cb0ca8384",
+      "sourceCount": 63
+    },
+    "legacy-projection-735568": {
+      "artifactHash": "7355685c0b622137b09714332641408827ac178b986bb15ac25688bc04942f77",
+      "bundleHash": "831de3df0e99d7a8e23462363cdac735eeda463ace463bcc20bd2331ebbaf572",
+      "sourceCount": 108
+    }
+  },
+  "currentTcaArtifact": "e2b887b09c54fe6b3ace2cfcc1fbff32588d161740f7054df4046612ff924ff5",
+  "currentLegacyProjectionArtifact": "aed0b33b1ab58487b7b26ee2fa7664a558d1aca48d0459c87e0e585b5e39abd5",
+  "oracles": [
+    {
+      "case": "고정 사용량·청구·60% 배부",
+      "expected": "100→60, 120 정정→72, 별도 -5 credit 합계57",
+      "actual": "HTTP/SQL assertions passed"
+    },
+    {
+      "case": "cash 지급월과 서비스 제공월 다름",
+      "expected": "제공월 배부와 조회월 지급 금액60 유지",
+      "actual": "passed"
+    },
+    {
+      "case": "정상 사건 A + 충돌 사건 B",
+      "expected": "B만 제외하고 A 부분합60 보존",
+      "actual": "passed"
+    },
+    {
+      "case": "1원 음수 credit, 50% share/unallocated tie",
+      "expected": "-1원 target, SQL 저장 성공",
+      "actual": "passed"
+    },
+    {
+      "case": "원장 저장·멱등·고정 TCA·정정 후 재조회",
+      "expected": "고정60 유지, 새 입력72 별도 저장, 새 명령 stale 거부",
+      "actual": "passed"
+    },
+    {
+      "case": "금액/사건/분류/원천키/근거수준 재해시 위조",
+      "expected": "저장소와 SQL 함수 모두 거부",
+      "actual": "passed"
+    },
+    {
+      "case": "누락근거 unknown 승격·과거 시점·history 축약",
+      "expected": "거부, 원본 불변",
+      "actual": "passed"
+    },
+    {
+      "case": "감사 실패",
+      "expected": "원장·비용행 rollback",
+      "actual": "passed"
+    },
+    {
+      "case": "합성 fact의 billing/measurement 현재권한 회수",
+      "expected": "TCA·원장·Review·지원료 파생 반환 거부",
+      "actual": "SQL/HTTP + 전용 current-access/Review 시험 passed"
+    }
+  ],
+  "notes": {
+    "fullSourceManifestPersisted": false,
+    "inputFingerprint": "원천 조회 anchor이며 독립적 전체 manifest 진위 증명이 아님",
+    "classification": "고정 usage 단위의 model_api/compute 버전 정책",
+    "emptyLedger": "계산 가능한 행이 없으면 VALIDATION_REQUIRED",
+    "lint": "0 errors, 400 warnings; 과거 생성 React bundle/임시CJS 5경로만 ignore, 자료 보존",
+    "redFailuresPreserved": [
+      "missing handler",
+      "고정 evidence 필수 경계→native source 도입",
+      "SQL native metadata/CASE/jsonb 연산 보완",
+      "fixture header/기간/status 기대 수정",
+      "생성 자료 lint 범위 수정"
+    ]
+  },
+  "migration": {
+    "name": "0062_decision_fact_cost_sources",
+    "target": "isolated PGlite only",
+    "previousFilesPreserved": true
+  },
+  "storage": {
+    "capBytes": 8589934592,
+    "minimumFreeBytes": 17179869184,
+    "deletedExistingEvidence": false,
+    "maxObservedBytes": 7674620947
+  },
+  "fullBuildVerified": false,
+  "browserVerified": false,
+  "realPostgresVerified": false,
+  "customerConnection": "held",
+  "customerEndpointCalls": 0,
+  "productionRelease": "not_requested",
+  "remaining": [
+    "전체 입력 manifest·영향 안건 역조회",
+    "수집→안건별 TCA 평가 자동 고정 조립",
+    "실제 공개 출처/권리·국내 전력/임금/FX/추정 연결",
+    "나머지 인식 기준·36개월 설계 oracle",
+    "그래프/화면·검토/승인/성과 추적·전체48/기존55/180 최종검증"
+  ]
+}

@@ -1,0 +1,113 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts (5 tests | 5 failed) 37010ms
+   ❯ 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 (5)
+     × 입력 시점 없이 서버 시각으로 공급하고 같은 주기의 재전송은 새 실행을 만들지 않는다 34ms
+     × 다음 주기는 새 원천 개정을 저장하고 빈 확인으로 자료 기준일을 전진시키지 않는다 184ms
+     × 저장 직후 중단된 queued 실행을 다시 시작하며 유효 lease는 중복 수집하지 않는다 30003ms
+     × 실행기 오류는 주기를 기다린 뒤 같은 실행을 최대 세 번 재개하고 무한 새 실행을 만들지 않는다 2ms
+     × 현재 권한·조직·mode·strict body·origin·writer 비활성을 기존 경계로 거부한다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 입력 시점 없이 서버 시각으로 공급하고 같은 주기의 재전송은 새 실행을 만들지 않는다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ tick test/integration/http/enterprise/decision-feed-tick-api.test.ts:26:89
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:31:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 다음 주기는 새 원천 개정을 저장하고 빈 확인으로 자료 기준일을 전진시키지 않는다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ tick test/integration/http/enterprise/decision-feed-tick-api.test.ts:26:89
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:47:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 저장 직후 중단된 queued 실행을 다시 시작하며 유효 lease는 중복 수집하지 않는다
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:58:3
+     56|   })
+     57|
+     58|   it('저장 직후 중단된 queued 실행을 다시 시작하며 유효 lease는 중복 수집하지 않는다', async () =>…
+       |   ^
+     59|     at = new Date('2026-10-28T00:00:00.000Z')
+     60|     const h = fixture(), context = { actor: await f.deps.currentActor.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 실행기 오류는 주기를 기다린 뒤 같은 실행을 최대 세 번 재개하고 무한 새 실행을 만들지 않는다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ tick test/integration/http/enterprise/decision-feed-tick-api.test.ts:26:89
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:84:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 현재 권한·조직·mode·strict body·origin·writer 비활성을 기존 경계로 거부한다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ tick test/integration/http/enterprise/decision-feed-tick-api.test.ts:26:89
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:101:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ tick test/integration/http/enterprise/decision-feed-tick-api.test.ts:26:89
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:71:19
+ ❯ node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20
+
+This error originated in "test/integration/http/enterprise/decision-feed-tick-api.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "저장 직후 중단된 queued 실행을 다시 시작하며 유효 lease는 중복 수집하지 않는다". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+     Errors  1 error
+   Start at  00:25:29
+   Duration  45.56s (tests 82%, transform 14%, import 5%)
+

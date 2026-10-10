@@ -38,6 +38,7 @@ import { supportChargeSourceId } from '@/domain/tca/support-charge-revision'
 import { readFixedChargeConversion, validateFixedUnitCharge } from './tca-unit-charge-binding'
 import { DrizzleSharedResourceAllocationReader } from './tca-shared-resource-allocation-reader'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
+import { DrizzleTcaDecisionFactInputReader } from './tca-decision-fact-input-reader'
 
 type Row = Record<string, unknown>
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
@@ -109,7 +110,8 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
       (value.origin === 'engine_projection' && value.sourceProjection === undefined) ||
       (value.origin !== 'manual_assumption' &&
         value.evidence.length === 0 &&
-        value.sourceProjection === undefined)
+        value.sourceProjection === undefined &&
+        value.sourceDecisionFact === undefined)
     )
       throw new PlatformError(
         writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',
@@ -177,6 +179,7 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
     writing: boolean,
     at = value.createdAt,
   ) {
+    await this.validateDecisionFactInputs(boundary, [value])
     await new DrizzleProviderInputReader(this.database).validateLines(
       boundary,
       [value],
@@ -325,6 +328,9 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
     at: string,
   ) {
     return new DrizzleProviderInputReader(this.database).validateLines(boundary, lines, purpose, at)
+  }
+  validateDecisionFactInputs(boundary: CostBoundaryRevision, lines: readonly CostLineRevision[]) {
+    return new DrizzleTcaDecisionFactInputReader(this.database).validate(boundary, lines)
   }
   async validateLegacyServiceMappings(
     boundary: CostBoundaryRevision,

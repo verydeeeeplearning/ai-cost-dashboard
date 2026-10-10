@@ -135,10 +135,32 @@ export const costBoundaryRevisionSchema = z
   })
   .superRefine(check(assertCostBoundaryRevision))
 
+const factCostPinSchema = z.strictObject({
+  sourceId: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/),
+  sourceRecordKey: z.string().min(1).max(512),
+  sourceRevision: z.string().min(1).max(512),
+  payloadHash: z.string().regex(/^[a-f0-9]{64}$/),
+})
 export const costLineRevisionSchema = z
   .strictObject({
     ...metadata,
-    schemaVersion: z.union([z.literal(1), z.literal(2)]),
+    schemaVersion: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+    sourceDecisionFact: z
+      .strictObject({
+        policyVersion: z.literal('decision-fact-costs/1'),
+        inputFingerprint: z.string().regex(/^[a-f0-9]{64}$/),
+        fact: factCostPinSchema.extend({ recordId: enterpriseUuidSchema }),
+        mapping: z.strictObject({
+          revisionId: enterpriseUuidSchema,
+          payloadHash: z.string().regex(/^[a-f0-9]{64}$/),
+        }),
+        dependencies: z
+          .array(factCostPinSchema.extend({ recordId: enterpriseUuidSchema }))
+          .max(1000),
+        history: z.array(factCostPinSchema).min(1).max(256),
+        limitations: z.array(z.string().regex(/^[A-Z][A-Z0-9_]{0,99}$/)).max(100),
+      })
+      .optional(),
     unitCharge: unitChargeLineSchema.optional(),
     boundaryRevisionId: enterpriseUuidSchema,
     economicEventId: enterpriseUuidSchema,

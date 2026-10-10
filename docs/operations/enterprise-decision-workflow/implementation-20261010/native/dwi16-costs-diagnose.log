@@ -1,0 +1,35 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-service-inputs.test.ts (22 tests | 1 failed | 21 skipped) 6202ms
+   ❯ 서비스 문맥에서 원천 입력 자동 조립 HTTP (22)
+     × 고정 사용량으로 API 청구를 분류하고 TCA 부분합과 재조회 지문을 유지한다 6200ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > 고정 사용량으로 API 청구를 분류하고 TCA 부분합과 재조회 지문을 유지한다
+AssertionError: {"code":"VALIDATION_FAILED","message":"입력 항목을 확인한다.","retryable":false,"requestId":"project-http-2","fieldErrors":[{"path":"evidence","code":"INVALID_INPUT","message":"입력 값의 범위·단위·참조 관계를 확인합니다."}]}: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ readCosts test/integration/http/enterprise/decision-service-inputs.test.ts:182:60
+    180|   async function readCosts(overrides: Record<string, string> = {}) {
+    181|     const response = await callRoute(routes.serviceDecisionCosts, requ…
+    182|     expect(response.status, JSON.stringify(response.body)).toBe(200)
+       |                                                            ^
+    183|     return response.body as Costs
+    184|   }
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:200:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 skipped (22)
+   Start at  00:24:06
+   Duration  13.93s (tests 45%, transform 41%, import 14%)
+

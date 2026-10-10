@@ -30,6 +30,12 @@ const requestCopy = (context: RequestContext): RequestContext => ({
   now: new Date(context.now),
 })
 
+export interface DecisionFeedTickResult {
+  readonly status: 'processed' | 'waiting' | 'blocked' | 'exhausted' | 'outside_window'
+  readonly nextAttemptAt: string | null
+  readonly run: DecisionFeedSyncRun | null
+}
+
 export class DecisionFeedSyncRuns {
   constructor(
     private readonly deps: {
@@ -76,6 +82,7 @@ export class DecisionFeedSyncRuns {
       readonly commandId: string
       readonly through: string
       readonly retryFailed: boolean
+      readonly expectedPreviousRunId?: string | null
     },
   ) {
     const request = requestCopy(context),
@@ -106,6 +113,11 @@ export class DecisionFeedSyncRuns {
         return { run: prior, replayed: true }
       }
       const previous = await tx.feedSyncRuns!.latest(scope)
+      if (
+        fixed.expectedPreviousRunId !== undefined &&
+        (previous?.id ?? null) !== fixed.expectedPreviousRunId
+      )
+        throw new PlatformError('REVISION_CONFLICT')
       if (
         previous &&
         (previous.state === 'queued' || previous.state === 'running' || previous.through > through)
@@ -163,6 +175,83 @@ export class DecisionFeedSyncRuns {
     })
     await this.deps.unitOfWork.readSnapshot((tx) => this.access(tx, request, scope))
     return result
+  }
+  async tick(context: RequestContext, input: EnterpriseScope): Promise<DecisionFeedTickResult> {
+    const scope = this.scope(input),
+      request = requestCopy(context),
+      config = this.deps.runner.configuration,
+      now = this.now()
+    const latest = await this.deps.unitOfWork.writeSnapshot(async (tx) => {
+      await this.access(tx, request, scope, true)
+      return tx.feedSyncRuns!.latest(scope)
+    })
+    const respond = async (result: DecisionFeedTickResult) => {
+      await this.deps.unitOfWork.writeSnapshot((tx) => this.access(tx, request, scope, true))
+      return result
+    }
+    const retryAt = (run: DecisionFeedSyncRun) =>
+      new Date(Date.parse(run.updatedAt) + config.intervalMs).toISOString()
+    const execute = async (run: DecisionFeedSyncRun) => {
+      const current = await this.execute(request, scope, run.id, true)
+      if (current.state === 'running' || current.state === 'queued')
+        return respond({ status: 'waiting', nextAttemptAt: current.leaseUntil, run: current })
+      if (current.state === 'failed')
+        return respond({
+          status: current.attempt >= 3 ? 'exhausted' : 'waiting',
+          nextAttemptAt: current.attempt >= 3 ? null : retryAt(current),
+          run: current,
+        })
+      return respond({ status: 'processed', nextAttemptAt: retryAt(current), run: current })
+    }
+    if (latest?.state === 'queued' || latest?.state === 'running') return execute(latest)
+    if (latest?.state === 'failed') {
+      if (latest.attempt >= 3)
+        return respond({ status: 'exhausted', nextAttemptAt: null, run: latest })
+      if (retryAt(latest) > now)
+        return respond({ status: 'waiting', nextAttemptAt: retryAt(latest), run: latest })
+      return execute(latest)
+    }
+    if (now < config.minimumThrough)
+      return respond({
+        status: 'outside_window',
+        nextAttemptAt: config.minimumThrough,
+        run: latest,
+      })
+    // 수동 시연이 먼저 전진한 시점을 되돌리거나 합성 생성기의 유효 구간을 늘리지 않습니다.
+    const through = [
+      now > config.maximumThrough ? config.maximumThrough : now,
+      ...(latest ? [latest.through] : []),
+    ]
+      .sort()
+      .at(-1)!
+    const status = await this.deps.runner.read(request, scope, through)
+    const due = status.sources.some(
+      (source) => source.nextAttemptAt !== null && source.nextAttemptAt <= through,
+    )
+    if (!due) {
+      const nextAttemptAt =
+        status.sources
+          .flatMap((source) => (source.nextAttemptAt ? [source.nextAttemptAt] : []))
+          .sort()[0] ?? null
+      return respond({
+        status:
+          nextAttemptAt === null
+            ? 'blocked'
+            : through >= config.maximumThrough
+              ? 'outside_window'
+              : 'waiting',
+        nextAttemptAt: through >= config.maximumThrough ? null : nextAttemptAt,
+        run: latest,
+      })
+    }
+    const created = await this.create(request, {
+      scope,
+      commandId: this.deps.ids.next(),
+      through,
+      retryFailed: false,
+      expectedPreviousRunId: latest?.id ?? null,
+    })
+    return execute(created.run)
   }
   async feeds(context: RequestContext, input: EnterpriseScope) {
     const scope = this.scope(input),

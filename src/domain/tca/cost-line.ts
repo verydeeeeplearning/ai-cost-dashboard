@@ -22,6 +22,10 @@ import type { CostValue } from '@/domain/value-objects/cost-value'
 import { Money } from '@/domain/value-objects/money'
 import { type TcaCategory } from './cost-boundary-revision'
 import { assertUnitChargeLine, type UnitChargeLine } from './unit-charge-line'
+import {
+  assertDecisionFactCostSource,
+  type DecisionFactCostSource,
+} from './decision-fact-cost-source'
 
 export const TCA_LEGACY_COMPONENTS = {
   model_api: ['compute'],
@@ -38,6 +42,7 @@ export const TCA_LEGACY_COMPONENTS = {
 } as const satisfies Readonly<Record<TcaCategory, readonly CostComponent[]>>
 
 export interface CostLineRevision extends EnterpriseScope, EnterpriseRevision {
+  readonly sourceDecisionFact?: DecisionFactCostSource
   readonly unitCharge?: UnitChargeLine
   readonly boundaryRevisionId: string
   readonly economicEventId: string
@@ -92,10 +97,29 @@ export function assertCostLineRevision(line: CostLineRevision): void {
   assertEnterpriseScope(line)
   assertEnterpriseRevision(line)
   assertEnterpriseProvenance(line.provenance)
-  if (line.schemaVersion !== 1 && line.schemaVersion !== 2)
+  if (![1, 2, 3].includes(line.schemaVersion))
     throw new InvalidInputError('schemaVersion', '지원하지 않는 비용 행 형식이다.')
   if ((line.schemaVersion === 2) !== (line.unitCharge !== undefined))
     throw new InvalidInputError('unitCharge', 'v2에만 명시 단위 계산을 저장한다.')
+  if ((line.schemaVersion === 3) !== (line.sourceDecisionFact !== undefined))
+    throw new InvalidInputError('sourceDecisionFact', 'v3에만 자동 수집 원천을 고정합니다.')
+  if (line.sourceDecisionFact !== undefined) {
+    assertDecisionFactCostSource(line.sourceDecisionFact)
+    if (
+      line.origin !== 'organization_record' ||
+      line.evidence.length !== 0 ||
+      line.sourceProjection !== undefined ||
+      line.fx !== null ||
+      line.quantity !== null ||
+      line.rate !== null ||
+      line.rateUnitQuantity !== null ||
+      line.recognitionPolicy !== 'as_reported'
+    )
+      throw new InvalidInputError(
+        'sourceDecisionFact',
+        '고정 수집 원천과 다른 비용 생성·환산 경로를 혼합할 수 없습니다.',
+      )
+  }
   if (line.unitCharge !== undefined) {
     if (
       line.quantity !== null ||
@@ -221,7 +245,8 @@ export function assertCostLineRevision(line: CostLineRevision): void {
   if (
     line.origin !== 'manual_assumption' &&
     line.evidence.length === 0 &&
-    line.sourceProjection === undefined
+    line.sourceProjection === undefined &&
+    line.sourceDecisionFact === undefined
   )
     throw new InvalidInputError('evidence', '계산·공시·조직 비용에는 고정 근거가 필요하다.')
   if (

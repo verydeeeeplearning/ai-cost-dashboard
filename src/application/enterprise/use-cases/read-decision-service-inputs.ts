@@ -76,7 +76,9 @@ export class ReadDecisionServiceInputs {
       readonly scope: EnterpriseScope
       readonly serviceId: string
       readonly period: EnterprisePeriod
+      readonly periodBasis?: 'service' | 'cash'
     },
+    transaction?: EnterpriseReadPorts,
   ) {
     const selected = structuredClone(input)
     assertEnterpriseScope(selected.scope)
@@ -87,7 +89,9 @@ export class ReadDecisionServiceInputs {
       organizationId: selected.scope.organizationId,
       action: 'enterprise.read' as const,
     }
-    const result = await this.deps.unitOfWork.readSnapshot(async (tx) => {
+    const read = <T>(work: (tx: EnterpriseReadPorts) => Promise<T>) =>
+      transaction ? work(transaction) : this.deps.unitOfWork.readSnapshot(work)
+    const result = await read(async (tx) => {
       await tx.currentAccess.requireReadAccess(access)
       const service = await tx.services.getById(selected.scope, selected.serviceId)
       if (!service?.currentRevisionId) throw new PlatformError('NOT_FOUND')
@@ -146,6 +150,7 @@ export class ReadDecisionServiceInputs {
           })
         }
         const candidates = await tx.facts.listServiceCandidates(selected.scope, sourceId, {
+          periodBasis: selected.periodBasis ?? 'service',
           serviceKey: initialMapping.serviceKey,
           period: selected.period,
           kinds,
@@ -182,8 +187,13 @@ export class ReadDecisionServiceInputs {
           if (fact) {
             if (
               fact.effectivePeriod.timeZone !== selected.period.timeZone ||
-              Date.parse(fact.effectivePeriod.start) < Date.parse(selected.period.start) ||
-              Date.parse(fact.effectivePeriod.end) > Date.parse(selected.period.end)
+              (!(
+                selected.periodBasis === 'cash' &&
+                fact.kind === 'billing' &&
+                fact.data.recognitionBasis === 'cash'
+              ) &&
+                (Date.parse(fact.effectivePeriod.start) < Date.parse(selected.period.start) ||
+                  Date.parse(fact.effectivePeriod.end) > Date.parse(selected.period.end)))
             )
               issues.push('FACT_PERIOD_NOT_CONTAINED')
             const target = allocation?.allocations.find(
@@ -302,7 +312,8 @@ export class ReadDecisionServiceInputs {
         payloadHash: revision.payloadHash,
       }
       const inputManifest = {
-        policyVersion: 'decision-service-inputs/1',
+        periodBasis: selected.periodBasis ?? 'service',
+        policyVersion: 'decision-service-inputs/2',
         ...selected.scope,
         service: serviceRef,
         period: selected.period,
@@ -363,7 +374,7 @@ export class ReadDecisionServiceInputs {
         references: decisionFactDataReferences(selected.scope, [...usedKinds]),
       }
     })
-    await this.deps.unitOfWork.readSnapshot(async (tx) => {
+    await read(async (tx) => {
       await tx.currentAccess.requireReadAccess({ ...access, references: result.references })
       const current = await tx.services.getById(selected.scope, selected.serviceId)
       if (current?.currentRevisionId !== result.value.service.revisionId)

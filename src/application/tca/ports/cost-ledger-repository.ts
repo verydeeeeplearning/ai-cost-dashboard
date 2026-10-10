@@ -18,6 +18,10 @@ export interface CostLedgerIdentity extends EnterpriseScope {
 
 /** 현재 사용자·멤버십 권한은 서버 유스케이스가 같은 transaction 안에서 검사한다. */
 export interface CostLedgerRepository {
+  validateDecisionFactInputs?(
+    boundary: CostBoundaryRevision,
+    lines: readonly CostLineRevision[],
+  ): Promise<readonly EnterpriseDataReference[]>
   validateProviderInputs?(
     boundary: CostBoundaryRevision,
     lines: readonly CostLineRevision[],

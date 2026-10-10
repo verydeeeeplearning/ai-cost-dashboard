@@ -1,0 +1,436 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-feed-schedule.test.ts (12 tests | 11 failed) 5851ms
+   ❯ 합성 원천의 예약 갱신과 읽기 전용 자료 상태 (12)
+     × 상태 조회는 원천 호출이나 업무 쓰기 없이 미수집 상태를 반환한다 172ms
+     × 자동 갱신 뒤 다음 합성 시점과 재시작에서도 cursor를 이어간다 47ms
+     × 빈 수집 성공은 확인 시각만 갱신하고 실제 자료 지연을 숨기지 않는다 37ms
+     × 제한한 batch만 처리하고 모든 원천에 순서대로 기회를 준다 30ms
+     × 한 원천 장애가 다른 원천 수집을 중단하지 않고 재시도 시각을 보존한다 41ms
+     × 영구 오류는 자동 반복하지 않고 명시적 재시도에서도 기존 사실을 보존한다 35ms
+     × 현재 읽기 권한과 조직·mode를 확인한 뒤에만 상태를 조회한다 42ms
+     × 조회 중 권한이 회수되면 마지막 검사에서 자료 상태도 반환하지 않는다 39ms
+     × 같은 연결의 최근 실행 사건이 오래된 청구·사용량을 최신으로 가리지 않는다 39ms
+     × 예약 수집 경계가 canonical hash와 다르면 SQL에서 저장 전체를 거부한다 34ms
+     × 같은 시각을 UTC와 국내 offset으로 표시해도 수집 요청 hash가 달라지지 않는다 30ms
+ ❯ |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts (7 tests | 7 failed) 5769ms
+   ❯ 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 (7)
+     × 입력 시점 없이 서버 시각으로 공급하고 같은 주기의 재전송은 새 실행을 만들지 않는다 157ms
+     × 다음 주기는 새 원천 개정을 저장하고 빈 확인으로 자료 기준일을 전진시키지 않는다 5ms
+     × 저장 직후 중단된 queued 실행을 다시 시작하며 유효 lease는 중복 수집하지 않는다 65ms
+     × 실행기 오류는 주기를 기다린 뒤 같은 실행을 최대 세 번 재개하고 무한 새 실행을 만들지 않는다 38ms
+     × 현재 권한·조직·mode·strict body·origin·writer 비활성을 기존 경계로 거부한다 56ms
+     × 만료한 lease를 새 구성에서 이어받고 주기 호출기로 여러 차례 HTTP와 checkpoint를 갱신한다 81ms
+     × 영구 원천 오류와 합성 구간 종료는 새 실행 없이 상태만 반환한다 15ms
+ ❯ |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts (12 tests | 12 failed) 4943ms
+   ❯ 합성 자동 갱신 실행 HTTP와 저장된 재개 (12)
+     × 명령을 먼저 저장하고 transaction 밖에서 수집하며 같은 key는 같은 실행을 반환한다 209ms
+     × 재생성한 서버 구성으로 다음 합성 시점부터 이어받고 GET은 수집하지 않는다 97ms
+     × 현재 권한을 재검사해 완료 명령의 replay와 조회도 제한한다 89ms
+     × 실행 도중 중단돼도 저장한 실행을 다시 읽고 재개한다 86ms
+     × 같은 실행의 유효 lease는 중복 처리하지 않고 만료 뒤 새 세대만 완료한다 33ms
+     × 다른 조직·customer·원천 URL·중복 query·잘못된 origin과 미활성 쓰기를 거부한다 7ms
+     × 요청·실행 시각의 밀리초를 보존하고 실행 소유 토큰은 응답에서 제외한다 8ms
+     × 실제 시간이 진행해도 GET은 새 수집 없이 자료의 오래됨만 갱신한다 3ms
+     × 감사 실패는 새 실행 요청을 함께 되돌리고 같은 key로 다시 요청할 수 있다 9ms
+     × 완료 기록의 수정·삭제와 canonical 요청 hash 위조를 SQL에서 거부한다 7ms
+     × 세 번 중단된 실행은 만료 후 실패로 종료해 다음 갱신을 막지 않는다 7ms
+     × 상태 조회 중 합성 시점이 전진하면 새 실행 경계로 한 번 재조회한다 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 상태 조회는 원천 호출이나 업무 쓰기 없이 미수집 상태를 반환한다
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 자동 갱신 뒤 다음 합성 시점과 재시작에서도 cursor를 이어간다
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 빈 수집 성공은 확인 시각만 갱신하고 실제 자료 지연을 숨기지 않는다
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 제한한 batch만 처리하고 모든 원천에 순서대로 기회를 준다
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 한 원천 장애가 다른 원천 수집을 중단하지 않고 재시도 시각을 보존한다
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 영구 오류는 자동 반복하지 않고 명시적 재시도에서도 기존 사실을 보존한다
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 현재 읽기 권한과 조직·mode를 확인한 뒤에만 상태를 조회한다
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 조회 중 권한이 회수되면 마지막 검사에서 자료 상태도 반환하지 않는다
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 같은 연결의 최근 실행 사건이 오래된 청구·사용량을 최신으로 가리지 않는다
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 예약 수집 경계가 canonical hash와 다르면 SQL에서 저장 전체를 거부한다
+ FAIL  |db| test/integration/db/enterprise/decision-feed-schedule.test.ts > 합성 원천의 예약 갱신과 읽기 전용 자료 상태 > 같은 시각을 UTC와 국내 offset으로 표시해도 수집 요청 hash가 달라지지 않는다
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 다음 주기는 새 원천 개정을 저장하고 빈 확인으로 자료 기준일을 전진시키지 않는다
+TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ createEnterpriseReadPorts src/infrastructure/db/enterprise-unit-of-work.ts:170:74
+    168|       readChargeConversion: costLedgers.readChargeConversion.bind(cost…
+    169|       validateProviderInputs: costLedgers.validateProviderInputs.bind(…
+    170|       validateDecisionFactInputs: costLedgers.validateDecisionFactInpu…
+       |                                                                          ^
+    171|       validateLegacyServiceMappings: costLedgers.validateLegacyService…
+    172|       getLedger: costLedgers.getLedger.bind(costLedgers),
+ ❯ src/infrastructure/db/enterprise-unit-of-work.ts:263:21
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 명령을 먼저 저장하고 transaction 밖에서 수집하며 같은 key는 같은 실행을 반환한다
+AssertionError: expected { …(20) } to match object { state: 'completed', …(2) }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "outcome": "checked",
+-   "state": "completed",
++   "outcome": null,
++   "state": "failed",
+    "through": "2026-10-10T00:00:00.000Z",
+  }
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:78:17
+     76|     expect(first.status).toBe(201)
+     77|     const job = first.body as { id: string; state: string; outcome: st…
+     78|     expect(job).toMatchObject({ state: 'completed', outcome: 'checked'…
+       |                 ^
+     79|     expect(run).toHaveBeenCalledTimes(1)
+     80|     const replay = await create(h.routes, key)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 재생성한 서버 구성으로 다음 합성 시점부터 이어받고 GET은 수집하지 않는다
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:108:26
+    106|       params,
+    107|     )
+    108|     expect(state.status).toBe(200)
+       |                          ^
+    109|     expect(state.headers.get('cache-control')).toContain('no-store')
+    110|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 현재 권한을 재검사해 완료 명령의 replay와 조회도 제한한다
+AssertionError: expected 500 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:138:9
+    136|           )
+    137|         ).status,
+    138|       ).toBe(403)
+       |         ^
+    139|       expect(
+    140|         (await callRoute(h.routes.feedsRead, f.request(base + '?dataMo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 실행 도중 중단돼도 저장한 실행을 다시 읽고 재개한다
+AssertionError: expected { …(20) } to match object { …(3) }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "attempt": 2,
+    "id": "fe9d5d3d-19a5-4777-9752-0b30c664714c",
+-   "state": "completed",
++   "state": "failed",
+  }
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:169:26
+    167|     )
+    168|     expect(resumed.status).toBe(200)
+    169|     expect(resumed.body).toMatchObject({ id: job.id, state: 'completed…
+       |                          ^
+    170|   })
+    171|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 같은 실행의 유효 lease는 중복 처리하지 않고 만료 뒤 새 세대만 완료한다
+AssertionError: expected 500 to be 202 // Object.is equality
+
+- Expected
++ Received
+
+- 202
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:190:30
+    188|     expect(ready).toBe(true)
+    189|     const duplicate = await create(h.routes, key, '2026-10-30T00:00:00…
+    190|     expect(duplicate.status).toBe(202)
+       |                              ^
+    191|     const job = duplicate.body as { id: string; leaseGeneration: numbe…
+    192|     expect(duplicate.body).toMatchObject({ state: 'running', attempt: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 다른 조직·customer·원천 URL·중복 query·잘못된 origin과 미활성 쓰기를 거부한다
+AssertionError: expected 500 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:252:7
+    250|         )
+    251|       ).status,
+    252|     ).toBe(404)
+       |       ^
+    253|   })
+    254|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 요청·실행 시각의 밀리초를 보존하고 실행 소유 토큰은 응답에서 제외한다
+AssertionError: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:260:27
+    258|       target = '2026-10-31T00:00:00.123Z'
+    259|     const result = await create(h.routes, randomUUID(), target)
+    260|     expect(result.status).toBe(201)
+       |                           ^
+    261|     expect(result.body).toMatchObject({
+    262|       through: target,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 실제 시간이 진행해도 GET은 새 수집 없이 자료의 오래됨만 갱신한다
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:276:27
+    274|       run = vi.spyOn(h.runner, 'run')
+    275|     const result = await callRoute(h.routes.feedsRead, f.request(base …
+    276|     expect(result.status).toBe(200)
+       |                           ^
+    277|     expect(result.body).toMatchObject({
+    278|       generatedAt: at.toISOString(),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 감사 실패는 새 실행 요청을 함께 되돌리고 같은 key로 다시 요청할 수 있다
+AssertionError: expected 409 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 409
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:309:27
+    307|       '2026-12-10T00:00:00.000Z',
+    308|     )
+    309|     expect(result.status).toBe(500)
+       |                           ^
+    310|     expect(
+    311|       (
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 완료 기록의 수정·삭제와 canonical 요청 hash 위조를 SQL에서 거부한다
+AssertionError: expected [Function] to throw error including 'immutable' but got 'sync lease must claim the current eli…'
+
+Expected: "immutable"
+Received: "sync lease must claim the current eligible command"
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:332:6
+    330|         row.id,
+    331|       ]),
+    332|     ).rejects.toThrow('immutable')
+       |      ^
+    333|     await expect(
+    334|       f.database.client.query('delete from enterprise_feed_sync_runs w…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 세 번 중단된 실행은 만료 후 실패로 종료해 다음 갱신을 막지 않는다
+PlatformError: REVISION_CONFLICT
+ ❯ src/application/enterprise/use-cases/decision-feed-sync-runs.ts:125:15
+    123|         (previous.state === 'queued' || previous.state === 'running' |…
+    124|       )
+    125|         throw new PlatformError('REVISION_CONFLICT')
+       |               ^
+    126|       const now = this.now()
+    127|       const run: DecisionFeedSyncRun = {
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-sync-api.test.ts > 합성 자동 갱신 실행 HTTP와 저장된 재개 > 상태 조회 중 합성 시점이 전진하면 새 실행 경계로 한 번 재조회한다
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-sync-api.test.ts:387:29
+    385|     })
+    386|     const response = await callRoute(h.routes.feedsRead, f.request(bas…
+    387|     expect(response.status).toBe(200)
+       |                             ^
+    388|     expect(response.body).toMatchObject({
+    389|       latestRun: { through: '2026-12-13T00:00:00.000Z', state: 'comple…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 입력 시점 없이 서버 시각으로 공급하고 같은 주기의 재전송은 새 실행을 만들지 않는다
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:33:26
+     31|     const h = fixture(), run = vi.spyOn(h.runner, 'run')
+     32|     const first = await tick(h)
+     33|     expect(first.status).toBe(200)
+       |                          ^
+     34|     expect(first.body).toMatchObject({ status: 'processed', syntheticD…
+     35|     const n = await count()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 저장 직후 중단된 queued 실행을 다시 시작하며 유효 lease는 중복 수집하지 않는다
+AssertionError: expected 500 to be 202 // Object.is equality
+
+- Expected
++ Received
+
+- 202
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:75:30
+     73|     expect(await Promise.race([ready.then(() => true), first])).toBe(t…
+     74|     const duplicate = await tick(fixture())
+     75|     expect(duplicate.status).toBe(202)
+       |                              ^
+     76|     expect(duplicate.body).toMatchObject({ status: 'waiting', run: { i…
+     77|     release()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 실행기 오류는 주기를 기다린 뒤 같은 실행을 최대 세 번 재개하고 무한 새 실행을 만들지 않는다
+AssertionError: expected { status: 'waiting', …(3) } to match object { status: 'waiting', run: { …(2) } }
+(20 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "run": {
+-     "attempt": 1,
++     "attempt": 2,
+      "state": "failed",
+    },
+    "status": "waiting",
+  }
+
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:86:24
+     84|     const h = fixture(), failed = vi.spyOn(h.runner, 'run').mockReject…
+     85|     const first = await tick(h), n = await count()
+     86|     expect(first.body).toMatchObject({ status: 'waiting', run: { state…
+       |                        ^
+     87|     expect((await tick(h)).body).toMatchObject({ status: 'waiting', ru…
+     88|     for (let attempt = 2; attempt <= 3; attempt++) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 현재 권한·조직·mode·strict body·origin·writer 비활성을 기존 경계로 거부한다
+AssertionError: expected 500 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 500
+
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:107:139
+    105|     request.headers.set('origin', 'https://other.invalid')
+    106|     expect((await callRoute(h.routes.syncTick, request, { organization…
+    107|     expect((await callRoute(h.routes.syncTick, f.request(base, 'POST',…
+       |                                                                                                                                           ^
+    108|     const disabled = createDecisionFeedSyncRoutes({ ...h.deps, writerE…
+    109|     expect((await callRoute(disabled.syncTick, f.request(base, 'POST',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 만료한 lease를 새 구성에서 이어받고 주기 호출기로 여러 차례 HTTP와 checkpoint를 갱신한다
+AssertionError: expected { status: 'waiting', …(3) } to match object { status: 'processed', run: { …(2) } }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "run": {
+      "attempt": 2,
+      "id": "f2a9fdea-034d-47ad-b1da-d9a53a235ca3",
+    },
+-   "status": "processed",
++   "status": "waiting",
+  }
+
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:121:42
+    119|     await uow.writeSnapshot((tx) => tx.feedSyncRuns!.claim(scope, save…
+    120|     at = new Date(at.getTime() + 121000)
+    121|     expect((await tick(fixture())).body).toMatchObject({ status: 'proc…
+       |                                          ^
+    122|     const n = await count(), reports: unknown[] = []
+    123|     const result = await pollDecisionFeeds(parseDecisionFeedPollOption…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/30]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 영구 원천 오류와 합성 구간 종료는 새 실행 없이 상태만 반환한다
+AssertionError: expected { status: 'waiting', …(3) } to match object { status: 'blocked', …(1) }
+(22 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "nextAttemptAt": null,
+-   "status": "blocked",
++   "nextAttemptAt": "2026-11-01T00:03:01.000Z",
++   "status": "waiting",
+  }
+
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:141:34
+    139|       return { ...result, sources: result.sources.map((source) => ({ .…
+    140|     })
+    141|     expect((await tick(h)).body).toMatchObject({ status: 'blocked', ne…
+       |                                  ^
+    142|     expect(await count()).toBe(n)
+    143|     read.mockRestore()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/30]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  30 failed | 6 passed (36)
+   Start at  00:29:36
+   Duration  17.86s (tests 57%, transform 27%, import 16%)
+

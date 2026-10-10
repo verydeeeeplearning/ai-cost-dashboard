@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-service-inputs.test.ts (30 tests | 1 failed) 40681ms
+   ❯ 서비스 문맥에서 원천 입력 자동 조립 HTTP (30)
+     × 분류할 수 있는 원천이 없으면 빈 원장을 실제 계산으로 저장하지 않는다 1142ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > 분류할 수 있는 원천이 없으면 빈 원장을 실제 계산으로 저장하지 않는다
+AssertionError: expected 409 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 409
+
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:352:57
+    350|   it('분류할 수 있는 원천이 없으면 빈 원장을 실제 계산으로 저장하지 않는다', async () => {
+    351|     const preview = await readCosts()
+    352|     expect((await saveCosts(preview.inputHash)).status).toBe(422)
+       |                                                         ^
+    353|     expect((await f.database.client.query('select count(*)::int as cou…
+    354|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+   Start at  00:58:01
+   Duration  49.55s (tests 82%, transform 13%, import 5%)
+

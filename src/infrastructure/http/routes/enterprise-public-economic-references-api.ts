@@ -13,10 +13,11 @@ import type {
   EnterpriseUnitOfWork,
 } from '@/application/enterprise/ports/enterprise-unit-of-work'
 import type {
-  PublicEconomicReferenceMetadataReader,
+  PublicEconomicInputReader,
   PublicEconomicReferenceAccessReader,
 } from '@/application/enterprise/ports/public-economic-references'
 import { InspectPublicEconomicReference } from '@/application/enterprise/use-cases/inspect-public-economic-reference'
+import { ReadPublicEconomicInputs } from '@/application/enterprise/use-cases/read-public-economic-inputs'
 import {
   enterpriseDataModeSchema,
   enterprisePeriodSchema,
@@ -31,7 +32,7 @@ import {
 
 export interface PublicEconomicReferenceApiDependencies extends MutationRouteDependencies<EnterpriseTransactionalPorts> {
   readonly unitOfWork: EnterpriseUnitOfWork
-  readonly reader: PublicEconomicReferenceMetadataReader
+  readonly reader: PublicEconomicInputReader
   readonly access: PublicEconomicReferenceAccessReader
   readonly clock: Clock
 }
@@ -55,6 +56,9 @@ const bodySchema = querySchema.extend({
     .refine((value) => Object.keys(value).length <= 64),
   temporalPolicy: z.enum(['effective_period', 'snapshot_reference']),
 })
+const inputsSchema = bodySchema
+  .omit({ reference: true })
+  .extend({ kind: z.enum(PUBLIC_ECONOMIC_KINDS) })
 function scope(params: RouteParams, dataMode: 'demo' | 'customer'): EnterpriseScope {
   const parsed = enterpriseUuidSchema.safeParse(params.organizationId)
   if (!parsed.success) throw new PlatformError('MALFORMED_REQUEST')
@@ -73,6 +77,27 @@ export function createPublicEconomicReferenceRoutes(d: PublicEconomicReferenceAp
       }),
     )
   return {
+    inputs: defineMutationRoute(
+      {
+        method: 'POST',
+        route: base + '/inputs',
+        schema: inputsSchema,
+        idempotencyExempt: true,
+        authorizeReplay: async () => {},
+        handle: async (c) => {
+          const { dataMode, ...usage } = c.body,
+            target = scope(c.params, dataMode)
+          await authorize(c.actor, target)
+          const result = await new ReadPublicEconomicInputs(d).execute({
+            ...usage,
+            use: 'internal_report',
+          })
+          await authorize(c.actor, target)
+          return { status: 200, body: { context: target, ...result }, headers }
+        },
+      },
+      d,
+    ),
     inventory: defineRoute(
       {
         method: 'GET',

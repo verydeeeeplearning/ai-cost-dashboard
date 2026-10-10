@@ -1,0 +1,301 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/tca/decision-fact-access.test.ts (8 tests | 8 failed) 84ms
+   ❯ 고정 fact 비용의 현재 권한과 파생 검토 경로 (8)
+     × 합성 자료도 read 시점에 실제 billing·usage 권한을 확인한다 19ms
+     × 합성 자료도 process 시점에 실제 billing·usage 권한을 확인한다 2ms
+     × 고정 fact 검증 포트가 없으면 계산·조회에서 허용하지 않는다 2ms
+     × 지원료 재귀 여부 false에서도 Review·보고서의 현재권한에 원천을 포함한다 9ms
+     × 지원료 재귀 여부 true에서도 Review·보고서의 현재권한에 원천을 포함한다 2ms
+     × Review 검증 포트가 없으면 직접·지원료(false) 자료를 반환하지 않는다 4ms
+     × Review 검증 포트가 없으면 직접·지원료(true) 자료를 반환하지 않는다 2ms
+     × 수동 원장 입력으로 자동 원천 참조를 주입할 수 없다 41ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > 합성 자료도 read 시점에 실제 billing·usage 권한을 확인한다
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > 합성 자료도 process 시점에 실제 billing·usage 권한을 확인한다
+AssertionError: promise resolved "[]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[]
+
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:95:95
+     93|     expect(await requireTcaEvidenceAccess(f.common, f.context, f.bound…
+     94|     f.revoke()
+     95|     await expect(requireTcaEvidenceAccess(f.common, f.context, f.bound…
+       |                                                                                               ^
+     96|   })
+     97|   it('고정 fact 검증 포트가 없으면 계산·조회에서 허용하지 않는다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > 고정 fact 검증 포트가 없으면 계산·조회에서 허용하지 않는다
+AssertionError: promise resolved "[]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[]
+
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:100:94
+     98|     const f = setup()
+     99|     delete f.common.costLedgers.validateDecisionFactInputs
+    100|     await expect(requireTcaEvidenceAccess(f.common, f.context, f.bound…
+       |                                                                                              ^
+    101|   })
+    102|   it.each([false, true])('지원료 재귀 여부 %s에서도 Review·보고서의 현재권한에 원천을 포함한다',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > 지원료 재귀 여부 false에서도 Review·보고서의 현재권한에 원천을 포함한다
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > 지원료 재귀 여부 true에서도 Review·보고서의 현재권한에 원천을 포함한다
+AssertionError: expected [] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   {
+-     "dataKind": "billing",
+-     "kind": "organization",
+-     "organizationId": "00000000-0000-4000-8000-000000000001",
+-   },
+-   {
+-     "dataKind": "measurement",
+-     "kind": "organization",
+-     "organizationId": "00000000-0000-4000-8000-000000000001",
+-   },
+- ]
++ []
+
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:105:32
+    103|     const f = setup(nested)
+    104|     const packet = await f.reader.getFixed(f.scope, 'tca', f.runId)
+    105|     expect(packet?.references).toEqual(expect.arrayContaining(f.billin…
+       |                                ^
+    106|     for (const report of [false, true])
+    107|       expect(await reviewFullAccess({ currentAccess: f.currentAccess, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > Review 검증 포트가 없으면 직접·지원료(false) 자료를 반환하지 않는다
+AssertionError: promise resolved "{ candidate: { …(9) }, …(7) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "candidate": {
++     "createdAt": "2026-10-11T00:00:00.000Z",
++     "currency": "KRW",
++     "key": "tca:00000000-0000-4000-8000-000000000850",
++     "name": "고정 TCA 검토",
++     "period": {
++       "end": "2026-11-01T00:00:00Z",
++       "start": "2026-10-01T00:00:00Z",
++       "timeZone": "UTC",
++     },
++     "report": {
++       "kind": "tca",
++       "runId": "00000000-0000-4000-8000-000000000850",
++     },
++     "revisionId": "00000000-0000-4000-8000-000000000006",
++     "targetId": "00000000-0000-4000-8000-000000000005",
++     "targetKind": "business_service",
++   },
++   "document": {
++     "engineVersion": "test",
++     "fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++     "format": "ai-cost-dashboard/result",
++     "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++     "inputManifest": {
++       "boundaryHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++       "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
++       "costLineRevisions": [
++         {
++           "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++           "id": "00000000-0000-4000-8000-000000000020",
++         },
++       ],
++       "evidenceBindings": [],
++       "ledgerHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++       "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
++     },
++     "result": {
++       "syntheticDependency": true,
++     },
++     "resultHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++     "version": 3,
++   },
++   "engineRefs": [
++     {
++       "engineVersion": "test",
++       "fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++       "fingerprintBasis": "document_fingerprint",
++       "format": "ai-cost-dashboard/result",
++       "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++       "kind": "tca",
++       "resultHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++       "revisionId": "00000000-0000-4000-8000-000000000006",
++       "runId": "00000000-0000-4000-8000-000000000850",
++       "version": 3,
++     },
++   ],
++   "fixed": {
++     "engineVersion": "test",
++     "fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++     "fingerprintBasis": "document_fingerprint",
++     "format": "ai-cost-dashboard/result",
++     "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++     "kind": "tca",
++     "resultHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++     "revisionId": "00000000-0000-4000-8000-000000000006",
++     "runId": "00000000-0000-4000-8000-000000000850",
++     "version": 3,
++   },
++   "references": [],
++   "sources": [],
++   "status": "frozen",
++   "syntheticDependency": true,
+  }
+
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:115:61
+    113|     const f = setup(nested)
+    114|     delete f.common.costLedgers.validateDecisionFactInputs
+    115|     await expect(f.reader.getFixed(f.scope, 'tca', f.runId)).rejects.t…
+       |                                                             ^
+    116|   })
+    117|   it('수동 원장 입력으로 자동 원천 참조를 주입할 수 없다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > Review 검증 포트가 없으면 직접·지원료(true) 자료를 반환하지 않는다
+AssertionError: promise resolved "{ candidate: { …(9) }, …(7) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "candidate": {
++     "createdAt": "2026-10-11T00:00:00.000Z",
++     "currency": "KRW",
++     "key": "tca:00000000-0000-4000-8000-000000000850",
++     "name": "고정 TCA 검토",
++     "period": {
++       "end": "2026-11-01T00:00:00Z",
++       "start": "2026-10-01T00:00:00Z",
++       "timeZone": "UTC",
++     },
++     "report": {
++       "kind": "tca",
++       "runId": "00000000-0000-4000-8000-000000000850",
++     },
++     "revisionId": "00000000-0000-4000-8000-000000000006",
++     "targetId": "00000000-0000-4000-8000-000000000005",
++     "targetKind": "business_service",
++   },
++   "document": {
++     "engineVersion": "test",
++     "fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++     "format": "ai-cost-dashboard/result",
++     "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++     "inputManifest": {
++       "boundaryHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++       "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
++       "costLineRevisions": [
++         {
++           "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++           "id": "00000000-0000-4000-8000-000000000821",
++         },
++       ],
++       "evidenceBindings": [],
++       "ledgerHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++       "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
++     },
++     "result": {
++       "syntheticDependency": true,
++     },
++     "resultHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++     "version": 3,
++   },
++   "engineRefs": [
++     {
++       "engineVersion": "test",
++       "fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++       "fingerprintBasis": "document_fingerprint",
++       "format": "ai-cost-dashboard/result",
++       "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++       "kind": "tca",
++       "resultHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++       "revisionId": "00000000-0000-4000-8000-000000000006",
++       "runId": "00000000-0000-4000-8000-000000000850",
++       "version": 3,
++     },
++   ],
++   "fixed": {
++     "engineVersion": "test",
++     "fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++     "fingerprintBasis": "document_fingerprint",
++     "format": "ai-cost-dashboard/result",
++     "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++     "kind": "tca",
++     "resultHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++     "revisionId": "00000000-0000-4000-8000-000000000006",
++     "runId": "00000000-0000-4000-8000-000000000850",
++     "version": 3,
++   },
++   "references": [],
++   "sources": [],
++   "status": "frozen",
++   "syntheticDependency": true,
+  }
+
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:115:61
+    113|     const f = setup(nested)
+    114|     delete f.common.costLedgers.validateDecisionFactInputs
+    115|     await expect(f.reader.getFixed(f.scope, 'tca', f.runId)).rejects.t…
+       |                                                             ^
+    116|   })
+    117|   it('수동 원장 입력으로 자동 원천 참조를 주입할 수 없다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 fact 비용의 현재 권한과 파생 검토 경로 > 수동 원장 입력으로 자동 원천 참조를 주입할 수 없다
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:122:123
+    120|     const fields = { ...Object.fromEntries(Object.entries(JSON.parse(J…
+    121|     expect(tcaAssumptionLineFieldsSchema.safeParse(fields).success).to…
+    122|     expect(tcaAssumptionLineFieldsSchema.safeParse({ ...fields, source…
+       |                                                                                                                           ^
+    123|   })
+    124| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  00:30:13
+   Duration  1.96s (transform 61%, import 33%, tests 5%)
+

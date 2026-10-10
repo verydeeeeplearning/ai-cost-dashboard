@@ -34,6 +34,10 @@ import {
   type EnterpriseSourceUse,
 } from '@/domain/enterprise/source-rights'
 import type { PlatformDatabase } from './platform-database'
+import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
+import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
+import { supportChargeSourceId } from '@/domain/tca/support-charge-revision'
+import { readTcaSupportBindings } from '@/application/tca/fixed-support-charges'
 const present = <T>(value: T | null | undefined): T => {
   if (value == null) throw new PlatformError('NOT_FOUND')
   return value
@@ -359,6 +363,7 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
         if (line.payloadHash !== pinned.hash) throw new PlatformError('INTEGRITY_VIOLATION')
         await this.inspect(scope, [line], [line.id, targetRevisionId], a)
       }
+      await this.inspectTcaInputs(boundary, ledger, a)
       await this.inspect(
         scope,
         [d.inputManifest.evidenceBindings.map((b) => b.ref)],
@@ -508,6 +513,40 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
   }
   private unique(refs: EnterpriseReviewFixedRef[]) {
     return [...new Map(refs.map((r) => [`${r.kind}:${r.runId}`, r])).values()]
+  }
+  private async inspectTcaInputs(
+    boundary: CostBoundaryRevision,
+    ledger: CostLedgerRevision,
+    a: Dependencies,
+  ) {
+    const validateFacts = async (
+      sourceBoundary: CostBoundaryRevision,
+      source: CostLedgerRevision,
+    ) => {
+      if (!source.lines.some((line) => line.sourceDecisionFact !== undefined)) return
+      if (!this.common.costLedgers.validateDecisionFactInputs)
+        throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+      a.references.push(
+        ...(await this.common.costLedgers.validateDecisionFactInputs(sourceBoundary, source.lines)),
+      )
+    }
+    await validateFacts(boundary, ledger)
+    if (!ledger.lines.some((line) => supportChargeSourceId(line.tags) !== null)) return
+    if (!this.common.supportCharges) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    const supports = await readTcaSupportBindings(
+      this.common.supportCharges,
+      this.common.costLedgers,
+      ledger.lines,
+    )
+    for (const fixed of supports) {
+      await validateFacts(fixed.boundary, fixed.sourceLedger)
+      const targetRevisionId =
+        fixed.boundary.target.type === 'service'
+          ? fixed.boundary.target.serviceRevisionId
+          : fixed.boundary.id
+      for (const line of fixed.sourceLedger.lines)
+        await this.inspect(fixed.boundary, [line], [line.id, targetRevisionId], a)
+    }
   }
   private async inspect(
     scope: EnterpriseScope,

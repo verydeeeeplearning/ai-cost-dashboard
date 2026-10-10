@@ -8,6 +8,8 @@ import {
 } from '@/application/enterprise/capabilities'
 import { BusinessServices } from '@/application/enterprise/use-cases/services'
 import { ReadDecisionServiceInputs } from '@/application/enterprise/use-cases/read-decision-service-inputs'
+import { ReadDecisionServiceCosts } from '@/application/enterprise/use-cases/read-decision-service-costs'
+import { MaterializeDecisionServiceCosts } from '@/application/enterprise/use-cases/materialize-decision-service-costs'
 import type {
   EnterpriseTransactionalPorts,
   EnterpriseUnitOfWork,
@@ -63,6 +65,14 @@ const inputsQuery = z.strictObject({
   dataMode: enterpriseDataModeSchema,
   ...enterprisePeriodSchema.shape,
 })
+const costsQuery = inputsQuery.extend({
+  currency: z
+    .string()
+    .regex(/^[A-Z]{3}$/)
+    .default('KRW'),
+  recognitionBasis: z.enum(['nominal_cash', 'period_cost']).default('period_cost'),
+})
+const costSaveBody = costsQuery.extend({ expectedInputHash: z.string().regex(/^[a-f0-9]{64}$/) })
 const cursorSchema = z.strictObject({
   version: z.literal(1),
   organizationId: enterpriseUuidSchema,
@@ -124,6 +134,83 @@ export function createEnterpriseServiceRoutes(dependencies: EnterpriseServiceApi
       throw new PlatformError('NOT_FOUND')
   }
   return {
+    serviceDecisionCostsSave: defineMutationRoute(
+      {
+        method: 'POST',
+        route: `${base}/:serviceId/decision-costs`,
+        schema: costSaveBody,
+        authorizeReplay: (context) => {
+          if (!context.transaction) throw new PlatformError('INTEGRITY_VIOLATION')
+          const { dataMode, currency, recognitionBasis, expectedInputHash, ...period } =
+            context.body
+          return new MaterializeDecisionServiceCosts(dependencies).authorizeReplay(
+            context,
+            {
+              scope: { organizationId: routeId(context.params, 'organizationId'), dataMode },
+              serviceId: routeId(context.params, 'serviceId'),
+              period,
+              currency,
+              recognitionBasis,
+              expectedInputHash,
+            },
+            context.transaction,
+          )
+        },
+        handle: async (context) => {
+          if (!context.transaction) throw new PlatformError('INTEGRITY_VIOLATION')
+          const { dataMode, currency, recognitionBasis, expectedInputHash, ...period } =
+            context.body
+          return {
+            status: 201,
+            body: await new MaterializeDecisionServiceCosts(dependencies).execute(
+              context,
+              {
+                scope: { organizationId: routeId(context.params, 'organizationId'), dataMode },
+                serviceId: routeId(context.params, 'serviceId'),
+                period,
+                currency,
+                recognitionBasis,
+                expectedInputHash,
+              },
+              context.transaction,
+            ),
+          }
+        },
+      },
+      dependencies,
+    ),
+    serviceDecisionCosts: defineRoute(
+      {
+        method: 'GET',
+        route: `${base}/:serviceId/decision-costs`,
+        requires: ['database', 'auth'],
+        handle: async (context) => {
+          const { dataMode, currency, recognitionBasis, ...period } = query(
+            context.request,
+            costsQuery,
+          )
+          return {
+            status: 200,
+            body: await new ReadDecisionServiceCosts(dependencies).execute(
+              {
+                actor: await dependencies.currentActor.current(),
+                requestId: context.requestId,
+                now: dependencies.requestNow?.() ?? new Date(),
+              },
+              {
+                scope: { organizationId: routeId(context.params, 'organizationId'), dataMode },
+                serviceId: routeId(context.params, 'serviceId'),
+                period,
+                currency,
+                recognitionBasis,
+              },
+            ),
+            headers: { 'Cache-Control': 'private, no-store' },
+          }
+        },
+      },
+      dependencies,
+    ),
     serviceDecisionInputs: defineRoute(
       {
         method: 'GET',

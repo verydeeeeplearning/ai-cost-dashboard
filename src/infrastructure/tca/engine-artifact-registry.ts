@@ -1,5 +1,9 @@
 import 'server-only'
 import {
+  evaluateArchivedTca as evaluate5acaTca,
+  normalizeArchivedTcaScenario as normalize5acaTca,
+} from './archives/tca-5aca7d.mjs'
+import {
   evaluateArchivedTca as evaluateA906Tca,
   normalizeArchivedTcaScenario as normalizeA906Tca,
 } from './archives/tca-a9065b.mjs'
@@ -43,6 +47,7 @@ export const ARCHIVED_TCA_ARTIFACT_HASH =
 export const ARCHIVED_95FE_TCA_ARTIFACT_HASH =
   '95fe799e6dd1df97f220770cea85ada3b581120b59c059346b5ce0127b5a7968'
 export const KNOWN_TCA_ARTIFACT_HASHES = [
+  '5aca7d3702b53dcf11930e7772e6a44d83ebccd0d51c4f153fd90ba3dec9d786',
   ARCHIVED_A906_TCA_ARTIFACT_HASH,
   TCA_ENGINE_ARTIFACT_HASH,
   ARCHIVED_TCA_ARTIFACT_HASH,
@@ -54,6 +59,8 @@ export const KNOWN_TCA_ARTIFACT_HASHES = [
 
 /** 보관된 정확 버전만 선택한다. 파일 경로나 임의 모듈을 요청값에서 해석하지 않는다. */
 function engine(artifactHash: string | undefined) {
+  if (artifactHash === '5aca7d3702b53dcf11930e7772e6a44d83ebccd0d51c4f153fd90ba3dec9d786')
+    return { evaluate: evaluate5acaTca, normalize: normalize5acaTca }
   if (artifactHash === ARCHIVED_A906_TCA_ARTIFACT_HASH)
     return { evaluate: evaluateA906Tca, normalize: normalizeA906Tca }
   if (artifactHash === undefined || artifactHash === ARCHIVED_TCA_ARTIFACT_HASH)

@@ -40,6 +40,7 @@ export interface DecisionFeedSyncRunner {
     readonly policyVersion: string
     readonly minimumThrough: string
     readonly maximumThrough: string
+    readonly intervalMs: number
   }
   run(
     context: RequestContext,

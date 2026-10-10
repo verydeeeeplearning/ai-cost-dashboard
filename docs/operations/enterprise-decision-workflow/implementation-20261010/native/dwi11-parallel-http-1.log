@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/public-economic-references-api.test.ts (5 tests | 1 failed) 6762ms
+   ❯ 공개 경제 자료 등록부·적합성 HTTP (5)
+     × 고정 항목 ID 입력 없이 조건으로 후보를 찾고 사용권 미확인 수치를 노출하지 않는다 111ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-economic-references-api.test.ts > 공개 경제 자료 등록부·적합성 HTTP > 고정 항목 ID 입력 없이 조건으로 후보를 찾고 사용권 미확인 수치를 노출하지 않는다
+AssertionError: expected 422 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 422
+
+ ❯ test/integration/http/enterprise/public-economic-references-api.test.ts:87:148
+     85|     expect((await f.database.client.query<{ n: number }>('select count…
+     86|     expect((await callRoute(routes.inputs, f.request(base + '/inputs',…
+     87|     expect((await callRoute(routes.inputs, f.request(base + '/inputs',…
+       |                                                                                                                                                    ^
+     88|   })
+     89|   it('후보 조회 중 조직 자격이 회수되면 공개 입력 응답도 반환하지 않는다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 7 passed (8)
+   Start at  00:31:26
+   Duration  15.44s (tests 47%, transform 37%, import 15%)
+

@@ -43,6 +43,7 @@ export const tcaAssumptionLineFieldsSchema = z
     evidenceLevel: true,
     includedInLineId: true,
     unitCharge: true,
+    sourceDecisionFact: true,
   })
   .extend({ includedInLineKey: z.string().min(1).max(200).nullable() })
 const unitChargeFields = tcaAssumptionLineFieldsSchema

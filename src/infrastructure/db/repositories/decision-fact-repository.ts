@@ -57,13 +57,17 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
       input.kinds.length < 1 ||
       input.kinds.length > DECISION_FACT_KINDS.length ||
       new Set(input.kinds).size !== input.kinds.length ||
-      input.kinds.some((kind) => !DECISION_FACT_KINDS.includes(kind))
+      input.kinds.some((kind) => !DECISION_FACT_KINDS.includes(kind)) ||
+      (input.periodBasis !== undefined && !['service', 'cash'].includes(input.periodBasis))
     )
       throw new PlatformError('MALFORMED_REQUEST')
     const rows = await this.database.execute(sql`
       select * from enterprise_fact_records where organization_id=${scope.organizationId} and data_mode=${scope.dataMode}
       and source_id=${sourceId} and service_key=${input.serviceKey}
-      and period_start < ${new Date(input.period.end)} and period_end > ${new Date(input.period.start)}
+      and ((period_start < ${new Date(input.period.end)} and period_end > ${new Date(input.period.start)})
+        or (${input.periodBasis === 'cash'} and kind='billing' and payload->'data'->>'recognitionBasis'='cash'
+          and (payload->'data'->>'paidAt')::timestamptz >= ${new Date(input.period.start)}
+          and (payload->'data'->>'paidAt')::timestamptz < ${new Date(input.period.end)}))
       and kind in (${sql.join(
         input.kinds.map((kind) => sql`${kind}`),
         sql`,`,

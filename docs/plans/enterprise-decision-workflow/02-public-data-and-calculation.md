@@ -8,7 +8,7 @@
 
 ## DWI-11 공개 자료의 적용 조건과 출처 registry
 
-- [ ] 완료 — 상태: `in_progress`. 단계: M2 공개 추정. 책임: 공개 데이터 담당. 메타데이터·기존 고정 자료 조회·현재 권리·HTTP를 연결했으며, 수치·신규 출처 발행·평가 연결은 남아 있습니다.
+- [ ] 완료 — 상태: `in_progress`. 단계: M2 공개 추정. 책임: 공개 데이터 담당. 메타데이터·기존 고정 자료 조회·현재 권리·HTTP를 연결했으며, 고정 수치 입력을 연결했습니다. 실제 출처/권리 발행·평가 연결은 남아 있습니다.
 - 착수 선행: DWI-02, DWI-03
 - 연결: 기존 E02-1, E02-3, E02-5 / 요구 R04, R07 / 주 수용 기준 아래 고유 완료 기준 및 기존 기준 재검증.
 - 화면: D02, D03. 그래프: 해당 없음 또는 공통 계약.
@@ -43,6 +43,8 @@ GPU·API·전력·임금·FX·macro별 제공 항목, 효력일, 조회일, hash
 
 - 2026-10-10: 8종 목록과 기존 GPU·벤치마크·환율 고정 자료를 연결했습니다. 사용 목적·단위·조건·날짜와 현재 이용권을 검사하며, 국내 전기요금의 효력 기간 검사는 스냅숏 정책으로 우회할 수 없습니다. 신규 21개를 포함한 8개 파일·64개 시험, 타입·변경 lint/format·계층 검사를 통과했습니다. 고정 자료 3종의 출처 개정·현재 이용권 연결이 없어 참고용으로 판정하며, 나머지 5종은 미확보입니다. 수치 정규화·수집/발행·평가·화면은 미완료이므로 in_progress를 유지합니다. 권리·요금 fixture는 합성 시험 자료이며 공식 자료 확보 증거가 아닙니다.
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-11 DWI-11: [고정 공개 입력 자동 발견](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-11-inputs.md)과 기존 가격/환율/벤치마크 소비를 연결하고 50개 시험을 통과했습니다. 실제 권리 미확인과 GPU 효력일 미확인을 유지하며 안건 평가 연결은 남았습니다.
 
 ## DWI-12 GPU·API 과금 단위 정규화
 
@@ -243,6 +245,8 @@ Main/TC와 Enterprise 기존 계산을 고정 입력으로 연결합니다. 현�
 - 2026-10-10 DWI-16 후속: 공통 평가·TCA 연결·감사·멱등의 원자 저장과 현재 권리·정확 아티팩트 재현을 구현했습니다. 124개 시험, 정적·DB·아티팩트 검사 증거는 [저장 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-storage.md)과 [실행 결과](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-store/result.json)를 따릅니다. 0061은 격리 시험에만 적용했습니다. 원본 불일치가 있던 TCA/계획 투영은 과거 엔진을 보관해 수정했습니다. 자동 원천 조립과 나머지 비용·화면 연결이 남아 상태는 in_progress입니다.
 
 - 2026-10-11 DWI-16 후속: 서비스·기간만으로 현재 원천·매핑·정정 이력·고정 근거와 청구 부분합을 자동 조회하는 HTTP를 구현했습니다. 신규 14개 포함 58개 시험과 정적 검사는 [입력 계약](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-inputs.md)과 [결과](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-inputs/result.json)를 따릅니다. 전체 TCA가 아니며 원장/TCA 자동 저장과 공개 입력·후속 화면 연결이 남아 in_progress입니다.
+
+- 2026-10-11 DWI-16: [자동 비용 원장 저장](../../operations/enterprise-decision-workflow/implementation-20261010/DWI-16-costs.md)을 기존 TCA에 연결했습니다. native source v3·현재 권한·SQL 배부/위조 거부와 과거 엔진 보관을 포함한 115개 통합 회귀를 통과했습니다. 전체 manifest/영향 추적·공개 입력·자동 안건 평가·나머지 비용/화면은 남아 in_progress입니다.
 
 ## DWI-17 계획 비용과 확정 청구의 대사
 

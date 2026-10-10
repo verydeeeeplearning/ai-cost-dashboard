@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts (5 tests | 1 failed) 10189ms
+   ❯ 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 (5)
+     × 현재 권한·조직·mode·strict body·origin·writer 비활성을 기존 경계로 거부한다 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-feed-tick-api.test.ts > 자동 주기 호출은 저장한 실행과 원천 상태를 이어받는다 > 현재 권한·조직·mode·strict body·origin·writer 비활성을 기존 경계로 거부한다
+AssertionError: expected 422 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 422
+
+ ❯ test/integration/http/enterprise/decision-feed-tick-api.test.ts:102:62
+    100|     const h = fixture()
+    101|     expect((await tick(h, { dataMode: 'demo', through: at.toISOString(…
+    102|     expect((await tick(h, { dataMode: 'customer' })).status).toBe(400)
+       |                                                              ^
+    103|     const request = f.request(base, 'POST', { dataMode: 'demo' })
+    104|     request.headers.set('origin', 'https://other.invalid')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 16 passed (17)
+   Start at  00:27:11
+   Duration  18.53s (tests 58%, transform 30%, import 12%)
+

@@ -117,6 +117,29 @@ export function createDecisionFeedSyncRoutes(d: DecisionFeedSyncApiDependencies)
     if (!d.writerEnabled) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
   }
   return {
+    syncTick: defineMutationRoute(
+      {
+        method: 'POST',
+        route: base + '/sync-runs/tick',
+        schema: querySchema,
+        idempotencyExempt: true,
+        authorizeReplay: async () => {},
+        handle: async (c) => {
+          writer()
+          const result = await runs.tick(c, scope(c.params))
+          return {
+            status: result.run?.state === 'running' || result.run?.state === 'queued' ? 202 : 200,
+            body: {
+              ...result,
+              run: result.run ? runView(result.run) : null,
+              syntheticDependency: true,
+            },
+            headers,
+          }
+        },
+      },
+      d,
+    ),
     syncCreate: defineMutationRoute(
       {
         method: 'POST',

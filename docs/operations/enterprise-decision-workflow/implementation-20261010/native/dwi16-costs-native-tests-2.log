@@ -1,0 +1,54 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-service-inputs.test.ts (27 tests | 2 failed) 32124ms
+   ❯ 서비스 문맥에서 원천 입력 자동 조립 HTTP (27)
+     × 자동 비용 원장을 저장하고 같은 명령을 재현하며 실제 저장 TCA로 계산한다 5900ms
+     × 다시 해시한 원금·경제 사건 위조를 고정 fact와 배부로 거부한다 1285ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > 자동 비용 원장을 저장하고 같은 명령을 재현하며 실제 저장 TCA로 계산한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-3"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:215:54
+    213|     const input = await readCosts(), key = randomUUID()
+    214|     const saved = await saveCosts(input.inputHash, key)
+    215|     expect(saved.status, JSON.stringify(saved.body)).toBe(201)
+       |                                                      ^
+    216|     const record = saved.body as { ledgerId: string; ledgerRevisionId:…
+    217|     expect((await saveCosts(input.inputHash, key)).body).toEqual(saved…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > 다시 해시한 원금·경제 사건 위조를 고정 fact와 배부로 거부한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-3"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:248:54
+    246|     const input = await readCosts()
+    247|     const saved = await saveCosts(input.inputHash)
+    248|     expect(saved.status, JSON.stringify(saved.body)).toBe(201)
+       |                                                      ^
+    249|     const ledger = await uow.readSnapshot(tx => tx.costLedgers.getLedg…
+    250|     const line = ledger!.lines[0]!
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 25 passed (27)
+   Start at  00:39:55
+   Duration  40.66s (tests 79%, transform 15%, import 5%)
+

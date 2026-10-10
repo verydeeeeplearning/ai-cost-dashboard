@@ -24,6 +24,16 @@ export async function requireTcaEvidenceAccess(
   lines: readonly CostLineRevision[],
   purpose: 'read' | 'process',
 ): Promise<readonly TcaFixedEvidence[]> {
+  if (lines.some((line) => line.sourceDecisionFact !== undefined)) {
+    if (!tx.costLedgers.validateDecisionFactInputs)
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    await tx.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: boundary.organizationId,
+      action: 'enterprise.read',
+      references: await tx.costLedgers.validateDecisionFactInputs(boundary, lines),
+    })
+  }
   if (boundary.fxPolicyRevisionId !== null) {
     const fx = await tx.costLedgers.readFxReference?.(boundary, boundary.fxPolicyRevisionId)
     if (fx === undefined) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')

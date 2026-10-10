@@ -1,0 +1,114 @@
+{
+  "taskId": "DWI-10",
+  "status": "in_progress",
+  "dateKst": "2026-10-11",
+  "baseCommit": "dd324225bc60bb34d69ef64604506d2d5afe9a9f",
+  "scope": "서버 시각 기반 자동 tick, 저장 실행·checkpoint 재개, 제한된 로컬 HTTP 반복 호출기. 평가·화면 연결은 남음",
+  "newHttpTests": 7,
+  "newLocalPollTests": 6,
+  "existingRegressionTests": 24,
+  "uniqueTestsPassed": 37,
+  "fixture": {
+    "generatorVersion": "commerce-decision-facts/1",
+    "policyVersion": "synthetic-monthly-feed/1",
+    "seed": "server-decision-demo/1",
+    "dataMode": "demo",
+    "initialClock": "2026-10-10T00:00:00.000Z",
+    "database": "isolated in-memory PGlite"
+  },
+  "runs": [
+    {
+      "name": "dwi10-parallel-final-tests",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10-parallel-final-tests-result.json",
+      "exitCode": 0,
+      "seconds": 44.77350687980652
+    },
+    {
+      "name": "dwi10-parallel-type-final",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10-parallel-type-final-result.json",
+      "exitCode": 0,
+      "seconds": 34.42900371551514
+    },
+    {
+      "name": "dwi10-parallel-lint",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10-parallel-lint-result.json",
+      "exitCode": 0,
+      "seconds": 54.027955293655396
+    },
+    {
+      "name": "dwi10-parallel-lint-final",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10-parallel-lint-final-result.json",
+      "exitCode": 0,
+      "seconds": 7.917840957641602
+    },
+    {
+      "name": "dwi10-parallel-format-check",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10-parallel-format-check-result.json",
+      "exitCode": 0,
+      "seconds": 0.991417407989502
+    },
+    {
+      "name": "dwi10-parallel-arch",
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi10-parallel-arch-result.json",
+      "exitCode": 0,
+      "seconds": 23.6745662689209
+    }
+  ],
+  "files": [
+    {
+      "path": "src/application/enterprise/ports/decision-feed-sync-runs.ts",
+      "sha256": "13e81a78140f4ec5cd3b53d8cb9e50226c0ed03e1a202f9be3202a5b14358afe"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decision-feed-sync-runs.ts",
+      "sha256": "a7c8cc2e23daf1cddf4c8eab319fc3eef0dd0122e6589a3dae40bfd6f0b05780"
+    },
+    {
+      "path": "src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts",
+      "sha256": "9043a0e93964f84e04e8a1cc80faa04cbcf61daabeea32b417d31784a738cd52"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decision-feed-sync-api.ts",
+      "sha256": "f0e6cd566364197bf6fb2d03dda1358752e3f5399cf980e8585fc0c7b7e4a5ce"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/fact-feeds/sync-runs/tick/route.ts",
+      "sha256": "064222078cba2323ae4ff4f08f788f0cbb1b55c41926a1564a3eb1fd63d770c1"
+    },
+    {
+      "path": "scripts/decision-feed-poll.ts",
+      "sha256": "da0be32bbd694fdce9bb62809957317e4dc800ed2317ed9255690b6eb7d9a9b7"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/decision-feed-poll.test.ts",
+      "sha256": "80708247491f601d333ca999b78315b4a62c4a9f042fdc7702d11ebf5c09379b"
+    },
+    {
+      "path": "test/integration/http/enterprise/decision-feed-tick-api.test.ts",
+      "sha256": "c8ed3e072d9661dab89d8328f91920450362bb816fdaae7bdf2384aff517f862"
+    }
+  ],
+  "earlierRuns": {
+    "dwi10-parallel-tick-red": "tick handler 미구현 RED. 준비 promise가 handler 오류를 기다리지 못한 시험 대기도 후속에서 수정",
+    "dwi10-parallel-tick-green-1": "16 통과, customer body 오류 코드 기대 400을 기존 계약의 422로 수정",
+    "dwi10-parallel-tick-green-2": "공통 UoW 편집 중 validateDecisionFactInputs 메서드 미구현으로 연쇄 실패. 소유 밖 파일을 변경하지 않고 재검증",
+    "dwi10-parallel-tick-green-3": "35 통과, 두 번째 조직에도 admin 회원인 fixture를 반영해 권한 있는 조직 성공과 미등록 조직 거부를 분리",
+    "dwi10-parallel-tick-green-4": "36 통과",
+    "dwi10-parallel-cli-reject": "실제 tsx 진입에서 top-level await/CJS 오류 확인 후 main 함수·CommonJS 진입 검사를 사용하고 CLI 시험 추가",
+    "dwi10-parallel-type": "병렬 편집 중 DWI-16 source reader 타입 오류. 최종 typecheck 통과"
+  },
+  "remaining": [
+    "실제 Next 서버 네트워크 호출·브라우저",
+    "새 고정 평가·영향 안건·신호·화면 최신성 연결",
+    "실제 PostgreSQL 다중 연결 경합",
+    "전체 빌드·coverage·운영 게이트"
+  ],
+  "boundaries": [
+    "운영 스케줄·환경·계정·DB 미변경",
+    "실제 고객 연결 없음",
+    "사용자 시연 서버 3192/3193 보존",
+    "새 migration 없음",
+    "기존 저장 자료와 로그 보존",
+    "8GiB 상한·16GiB 여유 조건 유지"
+  ]
+}

@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-service-inputs.test.ts (15 tests | 1 failed | 14 skipped) 9664ms
+   ❯ 서비스 문맥에서 원천 입력 자동 조립 HTTP (15)
+     × 서비스 원천을 기존 TCA 엔진에 연결하고 분류 근거가 없으면 전체 금액을 확정하지 않는다 9661ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-service-inputs.test.ts > 서비스 문맥에서 원천 입력 자동 조립 HTTP > 서비스 원천을 기존 TCA 엔진에 연결하고 분류 근거가 없으면 전체 금액을 확정하지 않는다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ test/integration/http/enterprise/decision-service-inputs.test.ts:179:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 skipped (15)
+   Start at  00:18:35
+   Duration  19.94s (tests 49%, transform 37%, import 14%)
+

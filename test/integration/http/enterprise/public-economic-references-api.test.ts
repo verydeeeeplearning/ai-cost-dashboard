@@ -73,6 +73,88 @@ describe('공개 경제 자료 등록부·적합성 HTTP', () => {
       'PURPOSE_NOT_SUPPORTED',
     )
   })
+  it('고정 항목 ID 입력 없이 조건으로 후보를 찾고 사용권 미확인 수치를 노출하지 않는다', async () => {
+    const usage: Partial<typeof body> = { ...body }
+    delete usage.reference
+    const requestBody = {
+      ...usage,
+      kind: 'gpu_price',
+      conditions: {
+        provider: 'AWS',
+        hardwareId: 'h100',
+        region: 'us-east-1',
+        pricingCondition: 'on_demand',
+      },
+    }
+    const before = (
+      await f.database.client.query<{ n: number }>('select count(*)::int as n from audit_events')
+    ).rows[0]!.n
+    const result = await callRoute(
+      routes.inputs,
+      f.request(base + '/inputs', 'POST', requestBody),
+      params,
+    )
+    expect(result.status).toBe(200)
+    expect(result.headers.get('cache-control')).toContain('no-store')
+    expect(result.body).toMatchObject({
+      selection: 'candidates_only',
+      items: [
+        { metadata: { itemId: 'aws-h100-on-demand' }, input: null, inputStatus: 'restricted' },
+      ],
+    })
+    expect(JSON.stringify(result.body)).not.toContain('6.88')
+    expect(
+      (await f.database.client.query<{ n: number }>('select count(*)::int as n from audit_events'))
+        .rows[0]!.n,
+    ).toBe(before)
+    expect(
+      (
+        await callRoute(
+          routes.inputs,
+          f.request(base + '/inputs', 'POST', { ...requestBody, reference: body.reference }),
+          params,
+        )
+      ).status,
+    ).toBe(400)
+    expect(
+      (
+        await callRoute(
+          routes.inputs,
+          f.request(base + '/inputs', 'POST', { ...requestBody, kind: 'secret_customer_data' }),
+          params,
+        )
+      ).status,
+    ).toBe(422)
+  })
+  it('후보 조회 중 조직 자격이 회수되면 공개 입력 응답도 반환하지 않는다', async () => {
+    const usage: Partial<typeof body> = { ...body }
+    delete usage.reference
+    const read = reader.listFixedItems.bind(reader)
+    vi.spyOn(reader, 'listFixedItems').mockImplementationOnce(async (request) => {
+      const value = await read(request)
+      await f.database.client.query(
+        "update memberships set status='removed', removed_at=now() where organization_id=$1 and user_id=$2",
+        [ORG_ID, USER_ID],
+      )
+      return value
+    })
+    try {
+      expect(
+        (
+          await callRoute(
+            routes.inputs,
+            f.request(base + '/inputs', 'POST', { ...usage, kind: 'gpu_price' }),
+            params,
+          )
+        ).status,
+      ).toBe(404)
+    } finally {
+      await f.database.client.query(
+        "update memberships set status='active', removed_at=null where organization_id=$1 and user_id=$2",
+        [ORG_ID, USER_ID],
+      )
+    }
+  })
   it('중복 query·임의 URL·잘못된 origin을 거부하고 조회 중 자격 회수도 적용한다', async () => {
     expect(
       (

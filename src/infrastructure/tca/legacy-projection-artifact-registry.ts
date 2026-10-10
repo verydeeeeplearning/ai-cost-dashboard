@@ -1,5 +1,9 @@
 import 'server-only'
 import {
+  replayArchivedLegacyPlan as replay735LegacyPlan,
+  buildArchivedLegacyPlanProjection as build735LegacyProjection,
+} from './archives/legacy-projection-735568.mjs'
+import {
   replayArchivedLegacyPlan as replayB93LegacyPlan,
   buildArchivedLegacyPlanProjection as buildB93LegacyProjection,
 } from './archives/legacy-projection-b93c41.mjs'
@@ -28,6 +32,7 @@ export const ARCHIVED_LEGACY_PROJECTION_AAA_HASH =
 export const ARCHIVED_LEGACY_PROJECTION_92_HASH =
   '92e21d7b0987ae19ac216565af5f1fde6e41b646c482c413b28400c56d2d5f0e'
 export const KNOWN_LEGACY_PROJECTION_ARTIFACT_HASHES = [
+  '7355685c0b622137b09714332641408827ac178b986bb15ac25688bc04942f77',
   ARCHIVED_LEGACY_PROJECTION_B93_HASH,
   ARCHIVED_LEGACY_PROJECTION_92_HASH,
   LEGACY_PLAN_PROJECTION_ARTIFACT_HASH,
@@ -35,6 +40,8 @@ export const KNOWN_LEGACY_PROJECTION_ARTIFACT_HASHES = [
   ARCHIVED_LEGACY_PROJECTION_7BF_HASH,
 ] as const
 function engine(artifactHash: string) {
+  if (artifactHash === '7355685c0b622137b09714332641408827ac178b986bb15ac25688bc04942f77')
+    return { replay: replay735LegacyPlan, build: build735LegacyProjection }
   if (artifactHash === ARCHIVED_LEGACY_PROJECTION_B93_HASH)
     return { replay: replayB93LegacyPlan, build: buildB93LegacyProjection }
   if (artifactHash === ARCHIVED_LEGACY_PROJECTION_92_HASH)

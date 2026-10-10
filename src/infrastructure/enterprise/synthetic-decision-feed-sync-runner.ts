@@ -20,6 +20,7 @@ export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
     policyVersion: 'synthetic-monthly-feed/1',
     minimumThrough: '2026-04-01T00:00:00.000Z',
     maximumThrough: '2027-04-30T00:00:00.000Z',
+    intervalMs: 60000,
   })
   constructor(
     private readonly deps: {
@@ -45,7 +46,7 @@ export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
         source: (await feed.describe(scope)).source,
         policy: {
           version: this.configuration.policyVersion,
-          intervalMs: 60000,
+          intervalMs: this.configuration.intervalMs,
           maxDataLagMs: 35 * 86400000,
           batchSize: 500,
         },
