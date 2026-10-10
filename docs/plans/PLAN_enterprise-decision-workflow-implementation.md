@@ -6,6 +6,8 @@
 
 최초 요청의 산출물은 구현계획입니다. 아래 작업 체크박스는 새 계획의 실행 여부이며 기존 기능이 모두 미구현이라는 뜻이 아닙니다. 이미 완료한 기능은 재사용하고 필요한 차이만 구현합니다. 이 문서를 작성하면서 제품 코드·DB·배포를 변경하지 않았습니다.
 
+2026-10-10 계획 상세화 요청에 따라 [개발 착수 순서와 기능별 인계 기준](enterprise-decision-workflow/07-development-sequence-and-handoff.md)을 보완했습니다. 현재 HEAD `5685b6c0`의 구현 기록과 DWI-07 미커밋 초안을 구분하고, 다음 수집 작업의 세부 순서·화면/그래프 인계·최소 연동·Main 재사용·제거 조건을 연결합니다. 기존 작업 상태와 제품 파일은 이번 문서 작업에서 변경하지 않습니다.
+
 ## 1 계획의 기준과 범위
 
 | 항목 | 기준 |
@@ -47,6 +49,7 @@
 | [04 실행·성과·통합 검증](enterprise-decision-workflow/04-followup-and-delivery.md) | DWI-32~48: D04·X01/X02·호환·제거·품질·복원·인수인계 |
 | [05 계약·파일·화면 연결](enterprise-decision-workflow/05-contracts-and-reuse.md) | API 도입 순서, DB 책임, Main 재사용, 기존 화면·그래프 연결 |
 | [06 검증·이행·운영](enterprise-decision-workflow/06-verification-and-rollout.md) | 시험 계층·산술 oracle·전체 여정·저장 제약·위험·복원·완료 판정 |
+| [07 개발 착수 순서·인계](enterprise-decision-workflow/07-development-sequence-and-handoff.md) | 다음 작업의 세부 순서, 필요한 선행 산출물, 화면·그래프별 인계, 최소 연동·재사용·제거 기준 |
 | [48개 실행 원장](enterprise-decision-workflow/execution-ledger.csv) | 책임·선행/완료 의존·기존 파일/제안 파일·R/DBE·상태·증거 |
 | [DBE40 연결표](enterprise-decision-workflow/acceptance-map.csv) | 설계의 입력·기대 결과 원문, 유일한 주 책임 작업, 검증 상태 |
 | [기존55 작업 연결표](enterprise-decision-workflow/existing-task-map.csv) | 기존 E 작업별 후속 작업과 기존 주 수용 기준 |
@@ -117,7 +120,7 @@ flowchart LR
 5. `implemented_local → verified_local`은 해당 카드의 SQL/HTTP/브라우저 요건까지 충족했을 때만 사용합니다. 전체 품질·사용자 확인·운영 반영 상태는 별도입니다.
 6. 하위 작업마다 통합 브랜치에 변경 파일만 국소 commit하고 `feat: … (DWI-23)` 같은 작업 ID를 붙입니다. 기존 E/2C/2D 이력은 바꾸지 않습니다. push는 자동 실행하지 않습니다.
 
-`blocked`는 특정 시험·작업을 실행할 수 없는 구체적 조건이 있을 때 사유와 다음 행동을 기록합니다. 실제 고객 연결 보류는 CUSTOMER-01~05의 `held`이며 합성 제품 작업 전체를 막는 상태가 아닙니다. 완료 의존 관계는 착수 의존 관계와 동일하게 기록했고, 최종 작업은 모든 선행의 실제 증거가 있어야 완료할 수 있습니다.
+`blocked`는 특정 시험·작업을 실행할 수 없는 구체적 조건이 있을 때 사유와 다음 행동을 기록합니다. 실제 고객 연결 보류는 CUSTOMER-01~05의 `held`이며 합성 제품 작업 전체를 막는 상태가 아닙니다. 원장의 의존 관계는 필요한 산출물의 생산 작업을 가리킵니다. 착수와 완료에 필요한 증거의 범위는 [선행 산출물 표](enterprise-decision-workflow/07-development-sequence-and-handoff.md)의 2절을 따르며, 선행 작업의 최종 CSV·브라우저 검증을 일괄 대기하는 조건으로 해석하지 않습니다. 최종 제품 검증에서는 모든 작업의 남은 연결 증거를 대사합니다.
 
 ## 8 계획 단계에서 확정할 수 있는 것과 계측 후 정할 것
 
@@ -144,6 +147,7 @@ flowchart LR
 
 ## 10 계획 자체의 검증과 Notes & Learnings
 
+- 2026-10-10: 개발 순서·화면별 인계·그래프별 확인 행동·최소 연동 비용·legacy 제거 절차를 부속 07에 상세화했습니다. DWI-06의 후속 SQL/CSV 검증과 DWI-07 착수 조건을 분리해 순환 대기를 방지합니다. 미커밋 DWI-07 초안은 보존하며 완료 상태를 올리지 않았습니다. [상세화 검증 기록](../operations/enterprise-decision-workflow/plan-detail-20261010/README.md)에 현재 상태를 반영한 문서 검사와 보존 확인을 기록합니다.
 - 2026-10-10: 48개 작업의 의존 관계, 기존55/180 연결, DBE40 주 책임, R01~R16·D01~D04·X01/X02·G01~G10 포함 여부를 기계적으로 검사하도록 구성했습니다.
 - 2026-10-10: Main 재사용은 완료 기준선으로 두고, 현재 계획의 새 화면·전체 Next 회귀와 분리했습니다.
 - 2026-10-10: 과거 J01~J10과 신규 설계 J01~J08의 충돌을 피하려고 실행 증거에 DWJ01~DWJ08을 사용합니다.
