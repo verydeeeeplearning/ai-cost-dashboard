@@ -1,0 +1,193 @@
+{
+  "task": "DWI-30-portfolio-workflow-costs",
+  "planLinks": ["DWI30 P06", "DWI36 X01"],
+  "status": "in_progress",
+  "baseline": "f188095e",
+  "completedScope": "exact fixed workflow/TCA cost overlay, v1 archive replay, v2 immutable provenance, current source authorization and SQL guard",
+  "sourceFiles": [
+    {
+      "path": "scripts/archive-enterprise-portfolio-v1-engine.mjs",
+      "sha256": "f24e8a9800f0ef05675e10b4ea4e1775ca8809f6fbfeed361635d929d72c7b08"
+    },
+    {
+      "path": "scripts/portfolio-engine-artifact.mjs",
+      "sha256": "98349af78c35afb781a1cbdf8198af4b2cf1da787ed3b8eb4b2bd6471e077894"
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/enterprise-portfolio-v1.json",
+      "sha256": "f8a82b510f4a07765cd1067c56a87cce51b9346f92ce5faad81e4d40f16f7b72"
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/enterprise-portfolio-v1.mjs",
+      "sha256": "3df82bd7928847b58dd9be930fd31a61143d8620990376c0c0e3bf06a1cbbee3"
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/enterprise-portfolio-v1.d.mts",
+      "sha256": "696c2410f8f276c7423b3c37db15687fb9e95cc89acaf12674b438c897834b72"
+    },
+    {
+      "path": "src/domain/enterprise/portfolio-evaluation.ts",
+      "sha256": "2958350af58f2aebaccf059149cd7a3a581eb760c64d8e7029150f69b42b1eb7"
+    },
+    {
+      "path": "src/application/enterprise/dtos/portfolio-evaluation.ts",
+      "sha256": "5197d40caa4a8af109b3096ebca0a6c4b8c59b145fab2f14bc0fb9083bdf6f95"
+    },
+    {
+      "path": "src/application/enterprise/mappers/portfolio-workflow-costs.ts",
+      "sha256": "6d647c959687e361bb9c4a88851be931afc9e7c518dc10a7f5ef8f7db4930941"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/evaluate-portfolio.ts",
+      "sha256": "3bc80e591adc7545271b52ee3af33ba9795ee46df19336bc4208e808d33e8dca"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/investments.ts",
+      "sha256": "9af4526b87e1454d7ffba2905fb9f2869eb24ec5afba0735b4f86061057aba87"
+    },
+    {
+      "path": "src/application/enterprise/portfolio-engine-artifact.json",
+      "sha256": "6cf0375ee22d19a8693a78d50aa93af854d7e43955e45ade2544fac488a1d396"
+    },
+    {
+      "path": "src/application/enterprise/portfolio-engine-artifact.ts",
+      "sha256": "8b832d813ec33833c62e9c68e7170dac27b9f987506e2dbdca42e9a35a9825d2"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-portfolio-repository.ts",
+      "sha256": "d85e34ddedbdd9be42ee9d1e096fe1b2c7306e1c1d81932b6444842d95bc1a52"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-review-reader.ts",
+      "sha256": "1ac0a60018e40ed92699564abda772d6b7a0b2cb2dff31e66cd0e10ca6c3708b"
+    },
+    {
+      "path": "src/infrastructure/persistence/enterprise-portfolio-evaluation-schema.ts",
+      "sha256": "4d3b87ee3fdc7d8f6f47dc5a17803e2c41b541f2fcbbc700d44584f83f59c161"
+    },
+    {
+      "path": "src/infrastructure/persistence/enterprise-review-schema.ts",
+      "sha256": "28d7351ce29156f515dc927c31763aa2360a8c5dc4a94b4e0575b316855dad57"
+    },
+    {
+      "path": "drizzle/0072_portfolio_workflow_costs.sql",
+      "sha256": "0861fc12ba33048aea046d5f11a8134fa7893ec12cc2980eabcba2e9ae62b2a2"
+    },
+    {
+      "path": "drizzle/meta/0072_snapshot.json",
+      "sha256": "9900415ef1bae3968b0e317de7d659a4302cdeb8c075d692c3c0bccfd8458609"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "0f2dc8718b89439865e0e682116c181036f4565e36bb80d0ced6d0eb3be6cb7a"
+    },
+    {
+      "path": "test/unit/domain/enterprise/portfolio-workflow-costs.test.ts",
+      "sha256": "82ffb9dc880f1c6b796cb24a8d23fce6d69774fc3e3aa48818dcd30e22cc1222"
+    },
+    {
+      "path": "test/unit/application/enterprise/portfolio-workflow-source.test.ts",
+      "sha256": "1045e91bdf1e9b61bd7967bb3a6526af64d9e0274f844c4896d4ca6257b842ab"
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/portfolio-v1-archive.test.ts",
+      "sha256": "437041f9bcecd49863f11f2a3f95dc45437dcd98c15c874962a9bd52d4a2d510"
+    },
+    {
+      "path": "test/integration/db/enterprise/portfolio-decimal-guard.test.ts",
+      "sha256": "09d9254b91956fdbe9ead3930416f2feabf6b6a791f3fd485293b826e649a37c"
+    },
+    {
+      "path": "test/integration/db/enterprise/investment-portfolios.test.ts",
+      "sha256": "531313adf35addee71a0d3b842a344373b36d95e8236ff61a65c9e330263f162"
+    },
+    {
+      "path": "test/integration/http/enterprise/portfolio-workflow-costs.test.ts",
+      "sha256": "edd9046d227d10b3f4cdb32024e4008d8fd18b1c3dd10d7b03b60e722f07b56e"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/DWI-30-portfolio-workflow-costs.md",
+      "sha256": "e0f755e70c1f8acbfe0857b243f2eed2616e551563e0d7f67f59e37c7dd70634"
+    }
+  ],
+  "sourceListNotes": "Shared files record full bytes at evidence capture. HTTP workflow test is owned by snapshot_rights. Root owns package and prettierignore integration.",
+  "engineArtifactHash": "e5787ac1f7995ee00a66dc0f06d98aaa21d11931fbb7b88bbea3636179dc4293",
+  "archive": {
+    "artifactHash": "292036d1777c6705b81d3a7b16fb53a9daf86cfed0b8148987631522b34b92fe",
+    "originalSources": 22,
+    "jsonSha256": "f8a82b510f4a07765cd1067c56a87cce51b9346f92ce5faad81e4d40f16f7b72",
+    "bundleSha256": "3df82bd7928847b58dd9be930fd31a61143d8620990376c0c0e3bf06a1cbbee3"
+  },
+  "checks": [
+    {
+      "run": "dwi30-portfolio-unit-green-04",
+      "files": 9,
+      "passed": 50,
+      "failed": 1,
+      "note": "Legacy tamper test omitted v2 engineArtifactHash in fingerprint. Runtime remained frozen."
+    },
+    {
+      "run": "dwi30-portfolio-legacy-green-05",
+      "files": 1,
+      "passed": 2,
+      "failed": 0,
+      "note": "Correctly rehashed v2 envelope still rejected by original-source recomputation."
+    },
+    {
+      "run": "dwi30-portfolio-sql-tamper-green02",
+      "files": 1,
+      "passed": 5,
+      "failed": 0,
+      "owner": "snapshot_rights",
+      "note": "Actual isolated SQL/HTTP, five rehashed mutations, CSV/report/fresh rights/v1 replay."
+    },
+    {
+      "run": "dwi30-portfolio-decimal-green-01",
+      "files": 1,
+      "passed": 2,
+      "failed": 0,
+      "note": "Also included in 9-file regression; do not sum duplicate counts."
+    },
+    {
+      "run": "dwi30-portfolio-lint-01",
+      "status": "PASS"
+    },
+    {
+      "run": "dwi30-portfolio-final-leaf-format",
+      "status": "PASS"
+    }
+  ],
+  "rootReportedChecks": [
+    "type-final02 PASS",
+    "db:check-final01 PASS",
+    "check:static-final01 PASS",
+    "portfolio artifact final01 PASS",
+    "scope format-final02 PASS"
+  ],
+  "boundaries": {
+    "nativeScale": "1 only",
+    "nativePeriod": "exact fixed source period",
+    "pinZero": "unknown without amount or knownPartial",
+    "directOnly": "never full TCA",
+    "overlap": "same event and both parent/child directions become unknown without invented partial",
+    "cash": "period cost not promoted to cash",
+    "customer": "synthetic only; live connection on hold",
+    "writes": "no GET source writes; freeze same transaction guards",
+    "freshRights": "final fixed source reload; read withdrawal blocks read, process-only withdrawal blocks new computation"
+  },
+  "remaining": [
+    "Root final combined regression and commit evidence",
+    "Full DWI30/DWI36 screens and delivery acceptance",
+    "Separate G06 cash calculation",
+    "PDF visual export validation",
+    "Production deployment/user confirmation; actual customer connection remains on hold"
+  ],
+  "constraints": {
+    "memoryCapGiB": 8,
+    "minFreeGiB": 16,
+    "commit": false,
+    "push": false,
+    "productionAccess": false,
+    "priorEvidencePreserved": true
+  }
+}

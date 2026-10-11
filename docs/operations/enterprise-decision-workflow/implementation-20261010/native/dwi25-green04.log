@@ -1,0 +1,58 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-work-items.test.ts (3 tests | 2 failed) 15187ms
+   ❯ 실제 작업 관리 SQL·HTTP (3)
+     × 관리 CAS·재전송·서버 정렬·종료 보호와 보류 재개를 저장합니다 5863ms
+     × 페이지 cursor·부분 권리·탈퇴 담당자를 현재 서버 자료로 판정합니다 7204ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-work-items.test.ts > 실제 작업 관리 SQL·HTTP > 관리 CAS·재전송·서버 정렬·종료 보호와 보류 재개를 저장합니다
+AssertionError: expected { …(4) } to match object { Object (error) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+    "code": "INVALID_CHANGE_SET_TRANSITION",
+-   },
++   "message": "현재 상태의 변경 세트에서는 요청한 동작을 수행할 수 없다.",
++   "requestId": "project-http-11",
++   "retryable": false,
+  }
+
+ ❯ test/integration/http/enterprise/decision-work-items.test.ts:37:187
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-work-items.test.ts > 실제 작업 관리 SQL·HTTP > 페이지 cursor·부분 권리·탈퇴 담당자를 현재 서버 자료로 판정합니다
+AssertionError: expected { code: 'FINGERPRINT_CHANGED', …(3) } to match object { Object (error) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+    "code": "FINGERPRINT_CHANGED",
+-   },
++   "message": "화면에서 확인한 실행과 요청 대상이 다릅니다. 고정 실행을 다시 선택합니다.",
++   "requestId": "project-http-7",
++   "retryable": false,
+  }
+
+ ❯ test/integration/http/enterprise/decision-work-items.test.ts:72:200
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 4 passed (6)
+   Start at  09:11:42
+   Duration  22.93s (tests 67%, transform 25%, import 8%)
+

@@ -1,0 +1,41 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/presentation/enterprise/decision-home-trend.test.tsx"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-home-trend.test.tsx (2 tests | 1 failed) 420ms
+   ❯ 홈에서 고정 비용 추이 재사용 (2)
+     × 실제 G01만 표시하고 분석 시작·G02·G05 패널을 만들지 않습니다 303ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-home-trend.test.tsx > 홈에서 고정 비용 추이 재사용 > 실제 G01만 표시하고 분석 시작·G02·G05 패널을 만들지 않습니다
+AssertionError: expected <button …(4)></button> to be null
+
+- Expected:
+null
+
++ Received:
+<button
+  class="_button_ab6d17"
+  disabled=""
+  title="이 안건에 사용할 고정 비용 자료가 없거나 분석이 진행 중입니다."
+  type="button"
+>
+  비용 추이·변화 분석
+</button>
+
+ ❯ test/unit/presentation/enterprise/decision-home-trend.test.tsx:10:63
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  08:56:27
+   Duration  23.66s (environment 68%, setup 21%, transform 5%, import 3%, tests 2%)
+
+ ELIFECYCLE  Test failed. See above for more details.

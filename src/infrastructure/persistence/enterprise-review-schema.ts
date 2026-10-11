@@ -84,7 +84,16 @@ export const enterpriseReviewFixedRefSchema = z
     const [format, version, basis] = contract[v.kind]
     const workflow =
       v.kind === 'decision' && v.format === 'ai-cost-dashboard/decision-workflow-evaluation'
-    if ((!workflow && v.format !== format) || v.version !== version || v.fingerprintBasis !== basis)
+    const currentPortfolio =
+      v.kind === 'portfolio' &&
+      v.format === format &&
+      v.version === 2 &&
+      v.engineVersion === 'enterprise-portfolio-2.0.0'
+    if (
+      (!workflow && v.format !== format) ||
+      (v.version !== version && !currentPortfolio) ||
+      v.fingerprintBasis !== basis
+    )
       c.addIssue({
         code: 'custom',
         message: '지원하는 고정 format/version/fingerprint 기준이 필요합니다.',

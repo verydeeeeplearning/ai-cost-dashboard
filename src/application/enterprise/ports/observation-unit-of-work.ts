@@ -1,3 +1,4 @@
+import type { DecisionWorkItemReader, DecisionWorkItemStore } from './decision-work-items'
 import type {
   DecisionWorkSignalReader,
   DecisionWorkSignalStore,
@@ -20,6 +21,7 @@ export interface ObservationSourceRightsReader {
   ): Promise<EnterpriseSourceRightsRevision>
 }
 export interface ObservationReferenceReader {
+  isolated?(): ObservationReferenceReader
   requiredReadReferences?(): readonly EnterpriseDataReference[]
   /** 현재 접근과 대상 범위를 검사한 typed 판단 자료만 반환합니다. 미연결·자료 부족은 빈 자료로 남깁니다. */
   reviewData?(
@@ -39,6 +41,7 @@ export interface ObservationReferenceReader {
   ): Promise<void>
 }
 export interface ObservationReadPorts extends EnterpriseReadPorts {
+  readonly workItems?: DecisionWorkItemReader
   readonly workSignals?: DecisionWorkSignalReader
   readonly observations: Pick<
     EnterpriseObservationRepository,
@@ -48,6 +51,7 @@ export interface ObservationReadPorts extends EnterpriseReadPorts {
   readonly observationReferences: ObservationReferenceReader
 }
 export interface ObservationTransactionalPorts extends EnterpriseTransactionalPorts {
+  readonly workItems?: DecisionWorkItemStore
   readonly workSignals?: DecisionWorkSignalStore
   readonly observations: EnterpriseObservationRepository
   readonly observationRights: ObservationSourceRightsReader

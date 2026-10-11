@@ -17,6 +17,7 @@ import {
 } from './context'
 import {
   assertAlternativeRevision,
+  assertEnterpriseCostValue,
   sameEnterprisePeriod,
   type AlternativeRevision,
   type EnterpriseEconomicCostLine,
@@ -34,7 +35,75 @@ import {
   type ResourceUsageRevision,
 } from './resource-pool'
 
-export const ENTERPRISE_PORTFOLIO_ENGINE_VERSION = 'enterprise-portfolio-1.0.0'
+export const ENTERPRISE_PORTFOLIO_ENGINE_VERSION = 'enterprise-portfolio-2.0.0'
+export interface PortfolioWorkflowCostOverlay extends EnterpriseScope {
+  readonly choiceId: string
+  readonly alternativeRevisionId: string
+  readonly alternativePayloadHash: string
+  readonly evaluationRunId: string
+  readonly evaluationFingerprint: string
+  readonly inputManifestHash: string
+  readonly resultHash: string
+  readonly engineArtifactHash: string
+  readonly period: EnterprisePeriod
+  readonly currency: string
+  readonly recognitionBasis: EnterpriseRecognitionBasis
+  readonly costScope: 'full_tca' | 'direct_only' | 'unknown'
+  readonly cost: CostValue
+  readonly syntheticDependency: boolean
+  readonly tcaInputs: readonly {
+    readonly alternativeRevisionId: string
+    readonly runId: string
+    readonly fingerprint: string
+    readonly inputHash: string
+    readonly resultHash: string
+    readonly engineVersion: string
+    readonly engineArtifactHash: string | null
+    readonly policyVersion: string
+    readonly boundaryRevisionId: string
+    readonly boundaryHash: string
+    readonly ledgerRevisionId: string
+    readonly ledgerHash: string
+    readonly economicEventIds: readonly string[]
+    readonly includedInEconomicEventIds: readonly string[]
+  }[]
+}
+export type PortfolioPinnedCost =
+  | {
+      readonly status: 'calculated'
+      readonly value: { readonly amount: string; readonly currency: string }
+    }
+  | { readonly status: 'not_applicable'; readonly reasonCode: string }
+  | {
+      readonly status: 'unknown'
+      readonly reasonCode: string
+      readonly missingFields: readonly string[]
+      readonly knownPartial?: { readonly amount: string; readonly currency: string }
+    }
+export type PortfolioWorkflowCostManifest = Omit<PortfolioWorkflowCostOverlay, 'cost'> & {
+  readonly cost: PortfolioPinnedCost
+}
+const pinnedCost = (cost: CostValue): PortfolioPinnedCost =>
+  cost.status === 'calculated'
+    ? {
+        status: 'calculated',
+        value: { amount: cost.value.amount.toString(), currency: cost.value.currency },
+      }
+    : cost.status === 'not_applicable'
+      ? cost
+      : {
+          status: 'unknown',
+          reasonCode: cost.reasonCode,
+          missingFields: [...cost.missingFields],
+          ...(cost.knownPartial === undefined
+            ? {}
+            : {
+                knownPartial: {
+                  amount: cost.knownPartial.amount.toString(),
+                  currency: cost.knownPartial.currency,
+                },
+              }),
+        }
 export type PortfolioConstraintManifest = PortfolioConstraint extends infer Constraint
   ? Constraint extends { readonly limit: Money | null }
     ? Omit<Constraint, 'limit'> & {
@@ -59,6 +128,7 @@ export interface PortfolioEvaluationResult extends EnterpriseScope {
     readonly choices: readonly (PortfolioChoice & { readonly alternativePayloadHash: string })[]
     readonly resourceRevisions: readonly { readonly id: string; readonly payloadHash: string }[]
     readonly usageRevisions: readonly { readonly id: string; readonly payloadHash: string }[]
+    readonly workflowCostOverlays: readonly PortfolioWorkflowCostManifest[]
   }
   readonly syntheticDependency: boolean
   readonly costs: Readonly<Record<EnterpriseRecognitionBasis, CostValue>>
@@ -84,6 +154,7 @@ export interface EvaluatePortfolioDomainInput {
   readonly alternatives: readonly AlternativeRevision[]
   readonly resources: readonly ResourcePoolRevision[]
   readonly usages: readonly ResourceUsageRevision[]
+  readonly workflowCostOverlays?: readonly PortfolioWorkflowCostOverlay[]
 }
 
 function scaledCost(cost: CostValue, scale: Decimal): CostValue {
@@ -163,6 +234,44 @@ export function evaluatePortfolio(input: EvaluatePortfolioDomainInput): Portfoli
   if (resources.size !== portfolio.resourcePoolRevisionIds.length)
     throw new InvalidInputError('resources', '고정 자원 개정이 누락됐다.')
   const lines = new Map<string, EnterpriseEconomicCostLine>()
+  const overlays = new Map<string, PortfolioWorkflowCostOverlay>()
+  for (const overlay of input.workflowCostOverlays ?? []) {
+    assertSameEnterpriseScope(portfolio, overlay)
+    assertEnterpriseCostValue(overlay.cost, portfolio.currency)
+    const choice = choices.find(
+      (choice) => choice.id.toLowerCase() === overlay.choiceId.toLowerCase(),
+    )
+    const alternative = choice && alternatives.get(choice.alternativeRevisionId.toLowerCase())
+    if (
+      !choice ||
+      !alternative ||
+      overlays.has(choice.id.toLowerCase()) ||
+      overlay.alternativeRevisionId.toLowerCase() !== choice.alternativeRevisionId.toLowerCase() ||
+      overlay.alternativePayloadHash !== alternative.payloadHash ||
+      overlay.evaluationRunId.toLowerCase() !== choice.evaluationRunId.toLowerCase() ||
+      overlay.evaluationFingerprint !== choice.evaluationFingerprint ||
+      overlay.currency !== portfolio.currency ||
+      !parseEnterpriseDecimal(choice.scale).equals(Decimal.ONE) ||
+      Date.parse(choice.startsAt) !== Date.parse(overlay.period.start) ||
+      !sameEnterprisePeriod(overlay.period, alternative.period) ||
+      !sameEnterprisePeriod(overlay.period, portfolio.period) ||
+      !['cash', 'period_cost'].includes(overlay.recognitionBasis)
+    )
+      throw new InvalidInputError(
+        'workflowCostOverlays',
+        '원가 overlay는 같은 선택·고정 대안·평가·기간·통화와 규모 1이 필요하며 변경 시 다시 계산해야 한다.',
+      )
+    overlays.set(
+      choice.id.toLowerCase(),
+      overlay.tcaInputs.length
+        ? overlay
+        : {
+            ...overlay,
+            costScope: 'unknown',
+            cost: unknownCost('TCA_SOURCE_UNCONFIRMED', ['workflowTcaSources']),
+          },
+    )
+  }
   const labor = new Map<
     string,
     { roleId: string; period: EnterprisePeriod; value: Decimal | null }
@@ -222,10 +331,16 @@ export function evaluatePortfolio(input: EvaluatePortfolioDomainInput): Portfoli
       )
         throw new InvalidInputError('labor', '같은 원천 인력 시간의 역할·기간·규모가 다르다.')
       labor.set(laborKey, { roleId: choice.laborRoleId, period: component.period, value: human })
-      for (const raw of component.costLines) addSourceLine(lines, raw, scale)
+      if (!overlays.has(choice.id.toLowerCase()))
+        for (const raw of component.costLines) addSourceLine(lines, raw, scale)
     }
-    if (alternative.missingCostFields.length > 0 || alternative.costCoverage === 'unknown')
+    if (
+      !overlays.has(choice.id.toLowerCase()) &&
+      (alternative.missingCostFields.length > 0 || alternative.costCoverage === 'unknown')
+    )
       append(choice.id, 'unknown', 'COST_BOUNDARY_UNCONFIRMED')
+    if (overlays.get(choice.id.toLowerCase())?.cost.status === 'unknown')
+      append(choice.id, 'unknown', 'COST_UNCONFIRMED')
     if (alternative.qualityRatio === null || alternative.requirementRevisionId === null)
       append(choice.id, 'unknown', 'QUALITY_REQUIREMENT_UNCONFIRMED')
   }
@@ -254,12 +369,16 @@ export function evaluatePortfolio(input: EvaluatePortfolioDomainInput): Portfoli
   const selectedAlternatives = choices.map((choice) =>
     alternatives.get(choice.alternativeRevisionId.toLowerCase())!,
   )
-  const costScope = selectedAlternatives.some(
-    (alternative) =>
-      alternative.costCoverage === 'unknown' || alternative.missingCostFields.length > 0,
+  const scopes = choices.map(
+    (choice) =>
+      overlays.get(choice.id.toLowerCase())?.costScope ??
+      (alternatives.get(choice.alternativeRevisionId.toLowerCase())!.missingCostFields.length > 0
+        ? 'unknown'
+        : alternatives.get(choice.alternativeRevisionId.toLowerCase())!.costCoverage),
   )
+  const costScope = scopes.includes('unknown')
     ? ('unknown' as const)
-    : selectedAlternatives.some((alternative) => alternative.costCoverage === 'direct_only')
+    : scopes.includes('direct_only')
       ? ('direct_only' as const)
       : ('full_tca' as const)
   const aggregate = (
@@ -274,24 +393,87 @@ export function evaluatePortfolio(input: EvaluatePortfolioDomainInput): Portfoli
     )
     if (period !== undefined && matching.some((line) => !periodContained(line.period, period)))
       return unknownCost('PERIOD_BREAKDOWN_UNAVAILABLE', ['cost.period'])
-    if (matching.length === 0)
+    const overlayCosts = [...overlays.values()].map((overlay) => {
+      if (overlay.recognitionBasis !== basis)
+        return unknownCost('COST_SCOPE_UNCONFIRMED', [`workflowCost.${basis}`])
+      if (
+        period &&
+        (!intersects(overlay.period, period) || !periodContained(overlay.period, period))
+      )
+        return unknownCost('PERIOD_BREAKDOWN_UNAVAILABLE', ['workflowCost.period'])
+      return scaledCost(
+        overlay.cost,
+        parseEnterpriseDecimal(
+          choices.find((choice) => choice.id.toLowerCase() === overlay.choiceId.toLowerCase())!
+            .scale,
+        ),
+      )
+    })
+    const events = new Set(matching.map((line) => line.economicEventId.toLowerCase()))
+    const parents = new Set(
+      matching.flatMap((line) =>
+        line.includedInEconomicEventId === null
+          ? []
+          : [line.includedInEconomicEventId.toLowerCase()],
+      ),
+    )
+    for (const overlay of overlays.values()) {
+      if (overlay.recognitionBasis !== basis) continue
+      for (const event of new Set(
+        overlay.tcaInputs
+          .flatMap((pin) => pin.economicEventIds)
+          .map((event) => event.toLowerCase()),
+      )) {
+        if (events.has(event) || parents.has(event))
+          return unknownCost('ECONOMIC_EVENT_OVERLAP_UNCONFIRMED', ['economicEventId'])
+        events.add(event)
+      }
+      for (const parent of new Set(
+        overlay.tcaInputs
+          .flatMap((pin) => pin.includedInEconomicEventIds)
+          .map((id) => id.toLowerCase()),
+      )) {
+        if (
+          matching.some((line) => line.economicEventId.toLowerCase() === parent) ||
+          [...overlays.values()].some(
+            (other) =>
+              other !== overlay &&
+              other.recognitionBasis === basis &&
+              other.tcaInputs.some((pin) =>
+                pin.economicEventIds.some((id) => id.toLowerCase() === parent),
+              ),
+          )
+        )
+          return unknownCost('ECONOMIC_EVENT_OVERLAP_UNCONFIRMED', ['includedInEconomicEventId'])
+        parents.add(parent)
+      }
+    }
+    if (matching.length === 0 && overlayCosts.length === 0)
       return choices.length === 0
         ? calculatedCost(Money.zero(portfolio.currency))
         : unknownCost('COST_SCOPE_UNCONFIRMED', [basis])
-    const total = sumCosts(
-      matching.map((line) =>
+    const total = sumCosts([
+      ...matching.map((line) =>
         line.inclusion === 'unknown'
           ? unknownCost('INCLUSION_UNCONFIRMED', [line.sourceLineKey])
           : line.cost,
       ),
-    )
+      ...overlayCosts,
+    ])
     if (costScope === 'unknown' || (requiredScope === 'full_tca' && costScope !== 'full_tca')) {
       const fields = [
         ...new Set(
-          selectedAlternatives.flatMap((alternative) => [
-            ...alternative.missingCostFields,
-            ...(alternative.costCoverage !== 'full_tca' ? ['costCoverage'] : []),
-          ]),
+          selectedAlternatives
+            .flatMap((alternative) => [
+              ...alternative.missingCostFields,
+              ...(alternative.costCoverage !== 'full_tca' ? ['costCoverage'] : []),
+            ])
+            .concat(
+              [...overlays.values()].flatMap((overlay) =>
+                overlay.costScope === 'full_tca' ? [] : ['workflowCostScope'],
+              ),
+              total.status === 'unknown' ? [...total.missingFields] : [],
+            ),
         ),
       ]
       return unknownCost(
@@ -470,12 +652,16 @@ export function evaluatePortfolio(input: EvaluatePortfolioDomainInput): Portfoli
       usageRevisions: usages
         .toSorted((a, b) => (a.id < b.id ? -1 : 1))
         .map((usage) => ({ id: usage.id, payloadHash: usage.payloadHash })),
+      workflowCostOverlays: [...overlays.values()]
+        .toSorted((a, b) => a.choiceId.localeCompare(b.choiceId))
+        .map((overlay) => ({ ...overlay, cost: pinnedCost(overlay.cost) })),
     },
     syntheticDependency:
       choices.some(
         (choice) =>
           alternatives.get(choice.alternativeRevisionId.toLowerCase())!.syntheticDependency,
       ) ||
+      [...overlays.values()].some((overlay) => overlay.syntheticDependency) ||
       [...resources.values()].some((resource) =>
         resource.costLines.some((line) => line.provenance.syntheticDependency),
       ),
@@ -487,7 +673,15 @@ export function evaluatePortfolio(input: EvaluatePortfolioDomainInput): Portfoli
       outcome: alternatives.get(choice.alternativeRevisionId.toLowerCase())!.outcome,
     })),
     sourceEconomicEventIds: [
-      ...new Set([...lines.values()].map((line) => line.economicEventId)),
+      ...new Set(
+        [...lines.values()]
+          .map((line) => line.economicEventId)
+          .concat(
+            [...overlays.values()].flatMap((overlay) =>
+              overlay.tcaInputs.flatMap((pin) => pin.economicEventIds),
+            ),
+          ),
+      ),
     ].sort(),
     constraints: constraints.toSorted((a, b) =>
       a.id < b.id

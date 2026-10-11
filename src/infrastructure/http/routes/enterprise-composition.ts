@@ -69,6 +69,8 @@ import { ReadPublicEconomicAccess } from '@/application/enterprise/use-cases/rea
 import { createEnterpriseEvidenceRoutes } from './enterprise-evidence-api'
 import { createEnterpriseObservationRoutes } from './enterprise-observations-api'
 import { createDecisionWorkSignalRoutes } from './enterprise-decision-work-signals-api'
+import { createDecisionWorkItemRoutes } from './enterprise-decision-work-items-api'
+import { createDecisionHomeRoute } from './enterprise-decision-home-api'
 import { createEnterpriseInvestmentRoutes } from './enterprise-investments-api'
 import { createEnterpriseInvestmentStateRoutes } from './enterprise-investment-state-api'
 import { createEnterpriseInvestmentPlanRoutes } from './enterprise-investment-plans-api'
@@ -306,6 +308,20 @@ export function enterpriseObservationRoute(
   }
 }
 let decisionWorkSignalRoutes: ReturnType<typeof createDecisionWorkSignalRoutes> | null = null
+let decisionWorkItemRoutes: ReturnType<typeof createDecisionWorkItemRoutes> | null = null
+export function enterpriseDecisionWorkItemRoute(
+  id: keyof ReturnType<typeof createDecisionWorkItemRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    decisionWorkItemRoutes ??= createDecisionWorkItemRoutes(enterpriseObservationDependencies())
+    return decisionWorkItemRoutes[id](request, context)
+  }
+}
+let decisionHomeRoute: ReturnType<typeof createDecisionHomeRoute> | null = null
+export const enterpriseDecisionHomeRoute: NextRouteHandler = (request, context) => {
+  decisionHomeRoute ??= createDecisionHomeRoute(enterpriseObservationDependencies())
+  return decisionHomeRoute(request, context)
+}
 export function enterpriseDecisionWorkSignalRoute(
   id: keyof ReturnType<typeof createDecisionWorkSignalRoutes>,
 ): NextRouteHandler {

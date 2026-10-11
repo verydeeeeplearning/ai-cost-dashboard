@@ -1,0 +1,22 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-work-items.test.ts (3 tests | 1 failed) 23353ms
+   ❯ 실제 작업 관리 SQL·HTTP (3)
+     × 페이지 cursor·부분 권리·탈퇴 담당자를 현재 서버 자료로 판정합니다 14571ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-work-items.test.ts > 실제 작업 관리 SQL·HTTP > 페이지 cursor·부분 권리·탈퇴 담당자를 현재 서버 자료로 판정합니다
+AssertionError: expected undefined to be defined
+ ❯ test/integration/http/enterprise/decision-work-items.test.ts:84:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  09:13:33
+   Duration  31.93s (tests 74%, transform 20%, import 6%)
+

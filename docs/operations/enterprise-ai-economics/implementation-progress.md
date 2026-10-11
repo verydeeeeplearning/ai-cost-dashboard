@@ -1,5 +1,7 @@
 # 전사 기능 로컬 구현 기록
 
+**2026-10-11 담당 작업·검토 홈·투자 원가 연결:** 담당·기한·보류·상태 관리와 고정 안건의 비용 추이를 검토 홈에 연결했습니다. portfolio v1을 보관하고 v2에 workflow/TCA 원가와 현재 권리 검사를 연결했습니다. [통합 기록](../enterprise-decision-workflow/implementation-20261010/work-home-20261011/README.md)의 최종 증거와 남은 항목을 따릅니다. 전체 현황·자동 변화 소비자·G08/G09·전체 승인 여정과 최종 검증은 남았습니다. 48 DWI는 verified_local 7개/implemented_local 1개/in_progress 22개/planned 18개이며 기존 55/180 범위는 유지합니다. 실제 고객·운영 DB·push·배포는 하지 않습니다. 앞으로도 병렬 작업은 GPT-6.1 Sol을 사용합니다.
+
 2026-10-07 사용자의 구현 지시에 따라 시작했습니다. 작업 브랜치는 `codex/phase2c-data-integration`이며 운영 반영과 분리합니다. 작업 전체의 상태는 [실행 원장](../../plans/enterprise-ai-economics/execution-ledger.csv)으로 확인합니다.
 
 **현재 범위 변경:** 같은 날 사용자가 실제 고객 데이터 연결을 보류했습니다. [보류 범위와 재개 조건](../../plans/enterprise-ai-economics/05-current-delivery-scope.md)을 적용합니다. 공개/합성 자료의 제품 흐름·계산·저장·검증은 계속하며 고객 진입은 연결 보류 상태로 전환합니다.

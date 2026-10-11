@@ -1,0 +1,118 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |db| test/integration/http/enterprise/portfolio-state-read.test.ts (26 tests) 45599ms
+   ✓ 현재 투자 승인·예약 GET의 독립 저장·권한 oracle (26)
+     ✓ 승인 없음은 실제 0원 승인이나 예산으로 바꾸지 않는다 3462ms
+     ✓ 현재 승인의 원래 평가·fingerprint·기간·기준·한도를 재방문 조회한다 1363ms
+     ✓ 한도 1000만·사용 400만·지급 100만·잔여 600만을 별도 집계한다 2780ms
+     ✓ 취소 사건은 보존하고 현재 사용액에서 제외한다 1492ms
+     ✓ authorization의 조회 중 자격 회수를 반환 전에 다시 검사한다 794ms
+     ✓ budget의 조회 중 자격 회수를 반환 전에 다시 검사한다 898ms
+     ✓ authorization의 중복·미등록 query·잘못된 UUID와 조직·mode 혼합을 거부한다 821ms
+     ✓ budget의 중복·미등록 query·잘못된 UUID와 조직·mode 혼합을 거부한다 768ms
+     ✓ 승인된 평가 개정은 portfolio head가 바뀌어도 원래 평가로 조회한다 1515ms
+     ✓ mapping head 교체 후에도 링크의 고정 mapping FK와 구형 승인 snapshot을 보존한다 2124ms
+     ✓ missing_mapping projection은 mapping head로 추정하거나 응답하지 않는다 1966ms
+     ✓ foreign_mapping projection은 mapping head로 추정하거나 응답하지 않는다 1953ms
+     ✓ missing_target projection은 mapping head로 추정하거나 응답하지 않는다 2035ms
+     ✓ foreign_row projection은 mapping head로 추정하거나 응답하지 않는다 1901ms
+     ✓ 조회 도중 고정 근거의 현재 denied 권리가 바뀌면 payload를 반환하지 않는다 2112ms
+     ✓ 조회 도중 고정 근거의 현재 expired 권리가 바뀌면 payload를 반환하지 않는다 2015ms
+     ✓ 조회 도중 고정 근거의 현재 restricted 권리가 바뀌면 payload를 반환하지 않는다 2034ms
+     ✓ authorization의 재방문은 write snapshot·감사·멱등 완료를 호출하지 않는다 2161ms
+     ✓ budget의 재방문은 write snapshot·감사·멱등 완료를 호출하지 않는다 2580ms
+     ✓ authorization는 승인 평가 fingerprint가 다르면 값을 반환하지 않는다 850ms
+     ✓ budget는 승인 평가 fingerprint가 다르면 값을 반환하지 않는다 925ms
+     ✓ 금액 변경은 새 배정으로 기록하고 해제·대체 이력과 현재 합계를 보존한다 1939ms
+     ✓ 예약 해제 후 승인 교체는 현재 승인을 조회하고 이전 사건은 저장된 채 보존한다 2294ms
+     ✓ 구형 불투명 근거 조회는 유지하되 고정 target 없는 새 GET은 검증 필요로 거부한다 2298ms
+     ✓ authorization는 기존 평가 reader의 재검사 이후 회수된 권한도 마지막 snapshot에서 거부한다 1175ms
+     ✓ budget는 기존 평가 reader의 재검사 이후 회수된 권한도 마지막 snapshot에서 거부한다 1340ms
+ ✓ |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts (5 tests) 53117ms
+   ✓ 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 (4)
+     ✓ 실제 E1 원가로 preview·freeze하고 component를 더하지 않으며 현금은 미확인입니다 25823ms
+     ✓ 공개 처리권만 회수하면 기존 고정 GET·보고는 유지하고 새 preview와 동일키 freeze도 거부합니다 7566ms
+     ✓ 첫 읽기 종료 후 원천 읽기권을 회수하면 마지막 snapshot이 고정 GET과 보고를 거부합니다 5868ms
+   ✓ 기존 v1 포트폴리오 SQL 원문 보존 (1)
+     ✓ 보관 계산으로 만든 기존 문서를 신규 repository와 HTTP GET에서 그대로 읽습니다 1274ms
+ ✓ |db| test/integration/http/enterprise/decision-workflow-reviews.test.ts (6 tests) 24088ms
+   ✓ 워크플로 고정 평가의 보고 조회 (6)
+     ✓ 원 문서·미확인 부분값·시연 의존과 TCA 참조를 그대로 반환하고 GET은 쓰지 않습니다 2587ms
+     ✓ 워크플로 packet의 요청자 없는 권리 검사는 닫힌 상태로 실패합니다 421ms
+     ✓ 고정 fingerprint와 자료 모드 불일치는 보고를 반환하지 않습니다 411ms
+     ✓ 워크플로 선택 기록은 selected로 조회하고 고정 비교를 승인이나 실현 절감으로 바꾸지 않습니다 2877ms
+     ✓ 모델 운영 근거의 읽기권이 남아도 내부 보고권 거부는 보고를 차단합니다 3273ms
+     ✓ 처리권만 회수해도 기존 보고는 유지하고 읽기권 회수 뒤 전체 보고는 차단합니다 4459ms
+ ✓ |db| test/integration/http/enterprise/decision-work-signal-store.test.ts (3 tests) 21829ms
+   ✓ 신호 실제 저장·HTTP 명령 (3)
+     ✓ 동일 원인 열 신호를 한 작업으로 묶고 보류·재개·권한 회수와 GET 무저장을 보존합니다 11396ms
+     ✓ 한 원천의 반복 개정은 현재 참조를 교체하고 128회 이후에도 이력을 보존합니다 6618ms
+     ✓ 원천 process만 회수하면 기존 읽기는 유지하고 새 보류와 캐시 재전송은 거부합니다 3814ms
+ ✓ |db| test/integration/http/enterprise/decision-work-items.test.ts (3 tests) 16251ms
+   ✓ 실제 작업 관리 SQL·HTTP (3)
+     ✓ 관리 CAS·재전송·서버 정렬·종료 보호와 보류 재개를 저장합니다 5984ms
+     ✓ 페이지 cursor·부분 권리·탈퇴 담당자를 현재 서버 자료로 판정합니다 8502ms
+     ✓ 원천 없는 legacy 작업도 불변 receipt로 직접 명령 재전송을 보존합니다 1763ms
+ ✓ |db| test/integration/http/enterprise/decision-home.test.ts (1 test) 11538ms
+   ✓ 검토 홈 실제 SQL·HTTP 연결 (1)
+     ✓ 고정 신호에서 안건·저장 그래프를 조회하고 권한 회수 뒤 파생 값을 숨깁니다 11537ms
+ ✓ |db| test/integration/http/enterprise/investment-portfolios-api.test.ts (3 tests) 9039ms
+   ✓ 고정 투자 조합 HTTP와 독립 선택 (3)
+     ✓ 같은 안건의 미선택 후보를 중복 입력해도 고정 평가를 한 번만 해석하고 선택은 승인하지 않는다 5922ms
+     ✓ 범위가 달라진 cursor는 거부하며 GET은 평가·선택 행을 추가하지 않는다 1309ms
+     ✓ 의존 포함 미리보기와 취소는 원본 선택·예약을 보존하고 포함은 기대 개정으로 저장한다 1807ms
+ ✓ |db| test/integration/http/enterprise/portfolio-current-decision.test.ts (4 tests) 8424ms
+   ✓ 현재 투자 선택 재방문 조회의 실제 저장·격리·권한 경계 (4)
+     ✓ 선택 없는 조합은 null이며 반복 GET이 선택·승인·예산·감사·멱등을 추가하지 않는다 4019ms
+     ✓ 선택→보류→검증 요청을 현재 head로 읽고 과거 선택과 평가 문서는 그대로 보존한다 2906ms
+     ✓ 고정 snapshot을 읽은 뒤 자격을 회수하면 새 읽기 범위에서 다시 확인하여 반환하지 않는다 776ms
+     ✓ 중복·미등록 query와 잘못된 UUID를 거부하고 조직·모드·대상을 섞지 않는다 721ms
+ ✓ |db| test/integration/http/enterprise/decision-analysis-jobs.test.ts (1 test) 10730ms
+   ✓ 고정 평가 분석 작업 실제 SQL·HTTP 연결 (1)
+     ✓ 202 접수 → 계산 → 새 GET 결과와 재전송이 같고 GET은 저장하지 않습니다 10729ms
+ ✓ |db| test/integration/http/enterprise-portfolio-state-entry.test.ts (3 tests) 7047ms
+   ✓ 현재 투자 승인·예약의 실제 Next entry와 중앙 구성 등록 (3)
+     ✓ 실제 중앙 구성은 1000/400/100/600만과 링크의 고정 mapping identity를 대사한다 2045ms
+ ✓ |db| test/integration/db/migrations.test.ts (3 tests) 7563ms
+   ✓ 마이그레이션 적용 (3)
+     ✓ 모든 마이그레이션을 빈 DB에 적용하고, 적용 기록 수가 파일 수와 같다 2724ms
+     ✓ 마이그레이션 적용을 다시 실행해도, 적용 기록 수와 스키마 객체가 변경되지 않는다 2521ms
+     ✓ 적용 기록의 해시와 시각은 마이그레이션 파일과 같고, 적용 기록이 파일과 다르면, 대조가 차이를 보고한다 2316ms
+ ✓ |db| test/integration/db/enterprise/investment-portfolios.test.ts (2 tests) 4928ms
+   ✓ 조합 고정 평가·선택·승인 DB (2)
+     ✓ 고정 원본을 검증해 평가를 저장하고 선택·승인은 독립 append 사건으로 보존한다 4118ms
+     ✓ 해시를 고친 위조 평가도 실제 원본 재계산과 다르면 저장하지 않는다 808ms
+ ✓ |db| test/integration/db/enterprise/portfolio-decimal-guard.test.ts (2 tests) 3342ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-home-client.test.tsx (15 tests) 1802ms
+   ✓ 결정할 일의 서버 목록과 변경 (15)
+     ✓ 그래프 근거의 현재 조회가 거부되면 이전 금액과 작업도 지웁니다 305ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx (10 tests) 1528ms
+   ✓ D02 고정 분석 그래프와 작업 상태 (10)
+     ✓ 실제 문서의 관측 부분합·전망 미확인·예산 0과 변화 기여·잔차를 표에도 그대로 표시합니다 324ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-screen.test.tsx (4 tests) 865ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx (5 tests) 635ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-home-trend.test.tsx (2 tests) 305ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-page.test.tsx (2 tests) 148ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-home-page.test.tsx (2 tests) 148ms
+ ✓ |node| test/unit/application/enterprise/portfolio-evaluation.test.ts (4 tests) 65ms
+ ✓ |node| test/unit/infrastructure/enterprise/portfolio-v1-archive.test.ts (1 test) 43ms
+ ✓ |node| test/unit/domain/enterprise/portfolio-boundaries.test.ts (17 tests) 35ms
+ ✓ |node| test/unit/domain/enterprise/shared-resource-portfolio.test.ts (11 tests) 31ms
+ ✓ |node| test/unit/application/enterprise/demo-portfolio.test.ts (3 tests) 28ms
+ ✓ |node| test/unit/domain/enterprise/portfolio-workflow-costs.test.ts (10 tests) 29ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts (3 tests) 21ms
+ ✓ |node| test/unit/application/enterprise/portfolio-workflow-source.test.ts (1 test) 23ms
+ ✓ |node| test/unit/domain/enterprise/decision-work-signal.test.ts (7 tests) 25ms
+ ✓ |node| test/unit/application/enterprise/read-decision-home.test.ts (6 tests) 9ms
+ ✓ |node| test/unit/application/enterprise/read-decision-analysis-status.test.ts (5 tests) 8ms
+ ✓ |node| test/unit/infrastructure/db/migration-order.test.ts (2 tests) 5ms
+ ✓ |node| test/unit/presentation/enterprise/decision-home-date-time.test.ts (3 tests) 4ms
+ ✓ |node| test/unit/domain/enterprise/decision-work-item.test.ts (3 tests) 4ms
+
+ Test Files  34 passed (34)
+      Tests  178 passed (178)
+   Start at  09:44:03
+   Duration  272.99s (tests 85%, import 9%, transform 3%, environment 2%, setup 1%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-tests-final-01.json

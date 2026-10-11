@@ -1,0 +1,910 @@
+{
+  "baseCommit": "f188095ed733bbbdfd445b4eb2e1c82b2029adc1",
+  "recordedAtUtc": "2026-10-11T00:58:15.730878+00:00",
+  "status": "in_progress",
+  "parallelModel": "gpt-6.1-sol",
+  "scope": [
+    "DWI-24",
+    "DWI-25",
+    "DWI-26",
+    "DWI-30",
+    "DWI-36"
+  ],
+  "sourceFiles": {
+    ".prettierignore": {
+      "sha256": "cc899502069e715f91d04bcf93f71f1d0b7da341509186f7cc53dea0539c8eca",
+      "normalizedLfSha256": "d4b43d91b5cbe975424fc38a55506bcf2dbb542ef3b70a202536b695c9529ec4"
+    },
+    "drizzle/0071_decision_work_item_management.sql": {
+      "sha256": "4ae867d103b8edc47d8418381067ac9ff670359f57e6cdd87021af89875d8c4f",
+      "normalizedLfSha256": "5be1b18a0c69578e1480869a01782f7bbf8e604d56b622178923e3023bafab6a"
+    },
+    "drizzle/0072_portfolio_workflow_costs.sql": {
+      "sha256": "6d5a4e3bdd2122ea938532b89860916edb018abe8a9c1cee96801ff44f815e44",
+      "normalizedLfSha256": "6d5a4e3bdd2122ea938532b89860916edb018abe8a9c1cee96801ff44f815e44"
+    },
+    "drizzle/meta/0071_snapshot.json": {
+      "sha256": "67d4e420f23c3af04c2197301ad87e01bed5178f3ff15f8e855ce0f8856905d4",
+      "normalizedLfSha256": "67d4e420f23c3af04c2197301ad87e01bed5178f3ff15f8e855ce0f8856905d4"
+    },
+    "drizzle/meta/0072_snapshot.json": {
+      "sha256": "9900415ef1bae3968b0e317de7d659a4302cdeb8c075d692c3c0bccfd8458609",
+      "normalizedLfSha256": "83c9e616ef72a9d19e3215e5dcb32eaf155a66d5255331babc53d7a5a1f59d08"
+    },
+    "drizzle/meta/_journal.json": {
+      "sha256": "b946bf72262b534d89e4b78934ce85e7b45d40ec9c70a9e48c3c6102b589a905",
+      "normalizedLfSha256": "d78bcfa93dfb9ea9ca12edc1c855345e40839a3109bc72eb94e6aba1540aa2f1"
+    },
+    "package.json": {
+      "sha256": "44f26c23adbd5009db5df4bf95e9856401736af2af98c11cd2f2906651678fbf",
+      "normalizedLfSha256": "44f26c23adbd5009db5df4bf95e9856401736af2af98c11cd2f2906651678fbf"
+    },
+    "scripts/archive-enterprise-portfolio-v1-engine.mjs": {
+      "sha256": "f24e8a9800f0ef05675e10b4ea4e1775ca8809f6fbfeed361635d929d72c7b08",
+      "normalizedLfSha256": "f24e8a9800f0ef05675e10b4ea4e1775ca8809f6fbfeed361635d929d72c7b08"
+    },
+    "scripts/portfolio-engine-artifact.mjs": {
+      "sha256": "98349af78c35afb781a1cbdf8198af4b2cf1da787ed3b8eb4b2bd6471e077894",
+      "normalizedLfSha256": "98349af78c35afb781a1cbdf8198af4b2cf1da787ed3b8eb4b2bd6471e077894"
+    },
+    "src/app/api/organizations/[organizationId]/enterprise/views/decision-home/route.ts": {
+      "sha256": "4a3753f06df30157ba9ebb0325c9a150689a285529ea517bd0124b11dfdfda8e",
+      "normalizedLfSha256": "4a3753f06df30157ba9ebb0325c9a150689a285529ea517bd0124b11dfdfda8e"
+    },
+    "src/app/api/organizations/[organizationId]/enterprise/work-items/[workItemId]/manage/route.ts": {
+      "sha256": "4ce113d5c8917b17cde89e9daff3a666d8af347253a4a38a1fd935f4be5e1eb7",
+      "normalizedLfSha256": "4ce113d5c8917b17cde89e9daff3a666d8af347253a4a38a1fd935f4be5e1eb7"
+    },
+    "src/app/api/organizations/[organizationId]/enterprise/work-items/[workItemId]/route.ts": {
+      "sha256": "d845492d1a9a2f4f597b2cfd00a85ff52309d741da8c7583118ed2530a1db2af",
+      "normalizedLfSha256": "d845492d1a9a2f4f597b2cfd00a85ff52309d741da8c7583118ed2530a1db2af"
+    },
+    "src/app/api/organizations/[organizationId]/enterprise/work-items/route.ts": {
+      "sha256": "144b6ff2bd55c6d9808710b17f5ae757a09bb437bebcdeb17340c84ad987aa40",
+      "normalizedLfSha256": "144b6ff2bd55c6d9808710b17f5ae757a09bb437bebcdeb17340c84ad987aa40"
+    },
+    "src/app/enterprise/[organizationId]/decision-home/page.tsx": {
+      "sha256": "664f2a1f32581ac52792836066884cc25371098bcc3db986bc032850b6cbf382",
+      "normalizedLfSha256": "664f2a1f32581ac52792836066884cc25371098bcc3db986bc032850b6cbf382"
+    },
+    "src/app/enterprise/decision-home-client.tsx": {
+      "sha256": "3edd701ba853ce7319bd8382ef257f44a3e7ba0f9429da17e59897e61cd2a01e",
+      "normalizedLfSha256": "3edd701ba853ce7319bd8382ef257f44a3e7ba0f9429da17e59897e61cd2a01e"
+    },
+    "src/app/enterprise/decision-home-page-client.tsx": {
+      "sha256": "65bba02b8bb1868d7ea676cba2635a6955b8780a4d78a8728c96d9b97ec06419",
+      "normalizedLfSha256": "65bba02b8bb1868d7ea676cba2635a6955b8780a4d78a8728c96d9b97ec06419"
+    },
+    "src/app/enterprise/decision-workspace-client.tsx": {
+      "sha256": "b7722fd273174478c2fb812c571abb32f9bf49f7ba4588f990b90a7b5f35d143",
+      "normalizedLfSha256": "b7722fd273174478c2fb812c571abb32f9bf49f7ba4588f990b90a7b5f35d143"
+    },
+    "src/application/enterprise/dtos/decision-home.ts": {
+      "sha256": "fe863af09115e96274987d830e458fb9877f75e49e5fc647a6f60050e021e555",
+      "normalizedLfSha256": "fe863af09115e96274987d830e458fb9877f75e49e5fc647a6f60050e021e555"
+    },
+    "src/application/enterprise/dtos/decision-work-items.ts": {
+      "sha256": "91439df94bc10f3526890faa5e32e17661552c7383f4f1f0941969c49cb058c7",
+      "normalizedLfSha256": "91439df94bc10f3526890faa5e32e17661552c7383f4f1f0941969c49cb058c7"
+    },
+    "src/application/enterprise/dtos/portfolio-evaluation.ts": {
+      "sha256": "5197d40caa4a8af109b3096ebca0a6c4b8c59b145fab2f14bc0fb9083bdf6f95",
+      "normalizedLfSha256": "5197d40caa4a8af109b3096ebca0a6c4b8c59b145fab2f14bc0fb9083bdf6f95"
+    },
+    "src/application/enterprise/mappers/portfolio-workflow-costs.ts": {
+      "sha256": "6d647c959687e361bb9c4a88851be931afc9e7c518dc10a7f5ef8f7db4930941",
+      "normalizedLfSha256": "6d647c959687e361bb9c4a88851be931afc9e7c518dc10a7f5ef8f7db4930941"
+    },
+    "src/application/enterprise/portfolio-engine-artifact.json": {
+      "sha256": "6cf0375ee22d19a8693a78d50aa93af854d7e43955e45ade2544fac488a1d396",
+      "normalizedLfSha256": "6cf0375ee22d19a8693a78d50aa93af854d7e43955e45ade2544fac488a1d396"
+    },
+    "src/application/enterprise/portfolio-engine-artifact.ts": {
+      "sha256": "8b832d813ec33833c62e9c68e7170dac27b9f987506e2dbdca42e9a35a9825d2",
+      "normalizedLfSha256": "8b832d813ec33833c62e9c68e7170dac27b9f987506e2dbdca42e9a35a9825d2"
+    },
+    "src/application/enterprise/ports/decision-work-items.ts": {
+      "sha256": "c2a25054908988e05b0b5897ffcddbcd4a1e53ee2d5136615b50dfdbe49dd6e5",
+      "normalizedLfSha256": "c2a25054908988e05b0b5897ffcddbcd4a1e53ee2d5136615b50dfdbe49dd6e5"
+    },
+    "src/application/enterprise/ports/decision-work-signal-store.ts": {
+      "sha256": "81d10cd32b7337116a7114672b0ce353f169f8eb9ca87d1fb278217da1326ef0",
+      "normalizedLfSha256": "81d10cd32b7337116a7114672b0ce353f169f8eb9ca87d1fb278217da1326ef0"
+    },
+    "src/application/enterprise/ports/observation-unit-of-work.ts": {
+      "sha256": "e613aca0a99f57c8f7ad931103e613b12d103be32a92fb547cd6ba11984f818c",
+      "normalizedLfSha256": "e613aca0a99f57c8f7ad931103e613b12d103be32a92fb547cd6ba11984f818c"
+    },
+    "src/application/enterprise/use-cases/evaluate-portfolio.ts": {
+      "sha256": "3bc80e591adc7545271b52ee3af33ba9795ee46df19336bc4208e808d33e8dca",
+      "normalizedLfSha256": "3bc80e591adc7545271b52ee3af33ba9795ee46df19336bc4208e808d33e8dca"
+    },
+    "src/application/enterprise/use-cases/investments.ts": {
+      "sha256": "9af4526b87e1454d7ffba2905fb9f2869eb24ec5afba0735b4f86061057aba87",
+      "normalizedLfSha256": "9af4526b87e1454d7ffba2905fb9f2869eb24ec5afba0735b4f86061057aba87"
+    },
+    "src/application/enterprise/use-cases/manage-decision-work-items.ts": {
+      "sha256": "6571edc61f710534ce3c813ea93adc23c4d6ac21105d6324fc51a1938e3c9612",
+      "normalizedLfSha256": "6571edc61f710534ce3c813ea93adc23c4d6ac21105d6324fc51a1938e3c9612"
+    },
+    "src/application/enterprise/use-cases/manage-decision-work-signals.ts": {
+      "sha256": "97895fca9fc39a61f441f379748de52fc9f85d7ac5dda637fdea5da5e81d1009",
+      "normalizedLfSha256": "97895fca9fc39a61f441f379748de52fc9f85d7ac5dda637fdea5da5e81d1009"
+    },
+    "src/application/enterprise/use-cases/read-decision-home.ts": {
+      "sha256": "d2342ea3f2c9225ff36890f6ac8f1a0658d8f886557898d015ff88aea2e589a4",
+      "normalizedLfSha256": "d2342ea3f2c9225ff36890f6ac8f1a0658d8f886557898d015ff88aea2e589a4"
+    },
+    "src/application/enterprise/use-cases/run-decision-analysis-job.ts": {
+      "sha256": "c2b3050b2a786fad6dbd5326ec8d8a99cd95972f3be1cf43be1879fea826225a",
+      "normalizedLfSha256": "c2b3050b2a786fad6dbd5326ec8d8a99cd95972f3be1cf43be1879fea826225a"
+    },
+    "src/domain/enterprise/decision-work-item.ts": {
+      "sha256": "ee9283e23d7fc2e40a64f27c7f96393f7c8c20ea99a3ffec6fc79581c6aba5fc",
+      "normalizedLfSha256": "ee9283e23d7fc2e40a64f27c7f96393f7c8c20ea99a3ffec6fc79581c6aba5fc"
+    },
+    "src/domain/enterprise/portfolio-evaluation.ts": {
+      "sha256": "2958350af58f2aebaccf059149cd7a3a581eb760c64d8e7029150f69b42b1eb7",
+      "normalizedLfSha256": "2958350af58f2aebaccf059149cd7a3a581eb760c64d8e7029150f69b42b1eb7"
+    },
+    "src/domain/platform/audit/audit-action.ts": {
+      "sha256": "c33a06207f4059bba3256011eeb84ca5b111359f485cc56c1dc3bf7389afbb34",
+      "normalizedLfSha256": "c33a06207f4059bba3256011eeb84ca5b111359f485cc56c1dc3bf7389afbb34"
+    },
+    "src/infrastructure/api-client/decision-home-api-client.ts": {
+      "sha256": "1602a5e4a95a7bcc0fa793a428538b05e2e651c82eac4c4e77239133b7cef60f",
+      "normalizedLfSha256": "1602a5e4a95a7bcc0fa793a428538b05e2e651c82eac4c4e77239133b7cef60f"
+    },
+    "src/infrastructure/db/enterprise-observation-unit-of-work.ts": {
+      "sha256": "fdb9e8d4eb69fa7bad56f6d2b0e32d4bb8bc3fd3e61ab37e5d2aac1e20223014",
+      "normalizedLfSha256": "fdb9e8d4eb69fa7bad56f6d2b0e32d4bb8bc3fd3e61ab37e5d2aac1e20223014"
+    },
+    "src/infrastructure/db/repositories/decision-work-item-reader.ts": {
+      "sha256": "ba2e5f80e8c3daefe504a8abd35541720c78db5a2d2548fcf429206bd71bfbf2",
+      "normalizedLfSha256": "ba2e5f80e8c3daefe504a8abd35541720c78db5a2d2548fcf429206bd71bfbf2"
+    },
+    "src/infrastructure/db/repositories/decision-work-signal-store.ts": {
+      "sha256": "d08820a30a36cbf8ad3d9b7b34c0bef0c6141764229a363bd7ed58e9795c4987",
+      "normalizedLfSha256": "d08820a30a36cbf8ad3d9b7b34c0bef0c6141764229a363bd7ed58e9795c4987"
+    },
+    "src/infrastructure/db/repositories/enterprise-portfolio-repository.ts": {
+      "sha256": "d85e34ddedbdd9be42ee9d1e096fe1b2c7306e1c1d81932b6444842d95bc1a52",
+      "normalizedLfSha256": "d85e34ddedbdd9be42ee9d1e096fe1b2c7306e1c1d81932b6444842d95bc1a52"
+    },
+    "src/infrastructure/db/repositories/enterprise-review-reader.ts": {
+      "sha256": "1ac0a60018e40ed92699564abda772d6b7a0b2cb2dff31e66cd0e10ca6c3708b",
+      "normalizedLfSha256": "1ac0a60018e40ed92699564abda772d6b7a0b2cb2dff31e66cd0e10ca6c3708b"
+    },
+    "src/infrastructure/db/schema/enterprise-work-items.ts": {
+      "sha256": "f62d6f98655eea4f9fa2fa08f5966f16ec923fc492677ebe9a643778f9c47656",
+      "normalizedLfSha256": "f62d6f98655eea4f9fa2fa08f5966f16ec923fc492677ebe9a643778f9c47656"
+    },
+    "src/infrastructure/db/schema/index.ts": {
+      "sha256": "7cfbc38e8601d706069542f317fb116e65bef2f7ae0e75c8af04755b699c881e",
+      "normalizedLfSha256": "7cfbc38e8601d706069542f317fb116e65bef2f7ae0e75c8af04755b699c881e"
+    },
+    "src/infrastructure/enterprise/archives/enterprise-portfolio-v1.d.mts": {
+      "sha256": "696c2410f8f276c7423b3c37db15687fb9e95cc89acaf12674b438c897834b72",
+      "normalizedLfSha256": "696c2410f8f276c7423b3c37db15687fb9e95cc89acaf12674b438c897834b72"
+    },
+    "src/infrastructure/enterprise/archives/enterprise-portfolio-v1.json": {
+      "sha256": "f8a82b510f4a07765cd1067c56a87cce51b9346f92ce5faad81e4d40f16f7b72",
+      "normalizedLfSha256": "f8a82b510f4a07765cd1067c56a87cce51b9346f92ce5faad81e4d40f16f7b72"
+    },
+    "src/infrastructure/enterprise/archives/enterprise-portfolio-v1.mjs": {
+      "sha256": "3df82bd7928847b58dd9be930fd31a61143d8620990376c0c0e3bf06a1cbbee3",
+      "normalizedLfSha256": "3df82bd7928847b58dd9be930fd31a61143d8620990376c0c0e3bf06a1cbbee3"
+    },
+    "src/infrastructure/http/routes/enterprise-composition.ts": {
+      "sha256": "7f24506d761043c9b1823d6587993eb9defecbaec43b63b94fd35b1b15137b30",
+      "normalizedLfSha256": "7f24506d761043c9b1823d6587993eb9defecbaec43b63b94fd35b1b15137b30"
+    },
+    "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts": {
+      "sha256": "4ec9662dce6d6b5c95cf2916aa61137c11e10c61677a8a069d83282a0f70f678",
+      "normalizedLfSha256": "4ec9662dce6d6b5c95cf2916aa61137c11e10c61677a8a069d83282a0f70f678"
+    },
+    "src/infrastructure/http/routes/enterprise-decision-home-api.ts": {
+      "sha256": "c63865b22332d37b3693d82c8a2f1016ed474f560ebd9ced74837dc976300a25",
+      "normalizedLfSha256": "c63865b22332d37b3693d82c8a2f1016ed474f560ebd9ced74837dc976300a25"
+    },
+    "src/infrastructure/http/routes/enterprise-decision-work-items-api.ts": {
+      "sha256": "005ac487bd02bd7fcca7d6db6c68d3aee683167c69782f849efad64bf73b3d78",
+      "normalizedLfSha256": "005ac487bd02bd7fcca7d6db6c68d3aee683167c69782f849efad64bf73b3d78"
+    },
+    "src/infrastructure/persistence/decision-work-signal-schema.ts": {
+      "sha256": "4d551979eab13a74275a3f0251b7fa3d0d11c0299be7cff22a712d6a029aea97",
+      "normalizedLfSha256": "4d551979eab13a74275a3f0251b7fa3d0d11c0299be7cff22a712d6a029aea97"
+    },
+    "src/infrastructure/persistence/enterprise-portfolio-evaluation-schema.ts": {
+      "sha256": "4d3b87ee3fdc7d8f6f47dc5a17803e2c41b541f2fcbbc700d44584f83f59c161",
+      "normalizedLfSha256": "4d3b87ee3fdc7d8f6f47dc5a17803e2c41b541f2fcbbc700d44584f83f59c161"
+    },
+    "src/infrastructure/persistence/enterprise-review-schema.ts": {
+      "sha256": "28d7351ce29156f515dc927c31763aa2360a8c5dc4a94b4e0575b316855dad57",
+      "normalizedLfSha256": "28d7351ce29156f515dc927c31763aa2360a8c5dc4a94b4e0575b316855dad57"
+    },
+    "src/presentation/copy.ts": {
+      "sha256": "59cc356b84d830bb9c5df3f941fb9a71d9ae607e0862d038cb5f128a309613be",
+      "normalizedLfSha256": "59cc356b84d830bb9c5df3f941fb9a71d9ae607e0862d038cb5f128a309613be"
+    },
+    "src/presentation/enterprise/decision-analysis-graphs.tsx": {
+      "sha256": "23d0592f364be6ad9d490307b66c611151afdf895534b03288f4d45114e337e5",
+      "normalizedLfSha256": "23d0592f364be6ad9d490307b66c611151afdf895534b03288f4d45114e337e5"
+    },
+    "src/presentation/enterprise/decision-home-date-time.ts": {
+      "sha256": "b44b080a6900b3139aa0f05a3a9aea980e1c48713e3712c5e28b0f37ac34ad3a",
+      "normalizedLfSha256": "b44b080a6900b3139aa0f05a3a9aea980e1c48713e3712c5e28b0f37ac34ad3a"
+    },
+    "src/presentation/enterprise/decision-home-screen.tsx": {
+      "sha256": "9f30b7efddddad9374f7e10415d6f9940de069c87167bc828429584de4e2c01f",
+      "normalizedLfSha256": "9f30b7efddddad9374f7e10415d6f9940de069c87167bc828429584de4e2c01f"
+    },
+    "test/integration/db/enterprise/investment-portfolios.test.ts": {
+      "sha256": "531313adf35addee71a0d3b842a344373b36d95e8236ff61a65c9e330263f162",
+      "normalizedLfSha256": "531313adf35addee71a0d3b842a344373b36d95e8236ff61a65c9e330263f162"
+    },
+    "test/integration/db/enterprise/portfolio-decimal-guard.test.ts": {
+      "sha256": "09d9254b91956fdbe9ead3930416f2feabf6b6a791f3fd485293b826e649a37c",
+      "normalizedLfSha256": "09d9254b91956fdbe9ead3930416f2feabf6b6a791f3fd485293b826e649a37c"
+    },
+    "test/integration/http/enterprise/decision-home.test.ts": {
+      "sha256": "d94b983271ccd9aadfdde6f681f75a1fcf0b29b46c319deeed7c8838ad680f32",
+      "normalizedLfSha256": "d94b983271ccd9aadfdde6f681f75a1fcf0b29b46c319deeed7c8838ad680f32"
+    },
+    "test/integration/http/enterprise/decision-work-items.test.ts": {
+      "sha256": "0c4a20bc07a31366a80c07a8ed64070b8727dea776bf05ccb13380023f209a10",
+      "normalizedLfSha256": "0c4a20bc07a31366a80c07a8ed64070b8727dea776bf05ccb13380023f209a10"
+    },
+    "test/integration/http/enterprise/portfolio-workflow-costs.test.ts": {
+      "sha256": "edd9046d227d10b3f4cdb32024e4008d8fd18b1c3dd10d7b03b60e722f07b56e",
+      "normalizedLfSha256": "edd9046d227d10b3f4cdb32024e4008d8fd18b1c3dd10d7b03b60e722f07b56e"
+    },
+    "test/support/decision-home-screen.ts": {
+      "sha256": "283184b05d1fc64558578b5887914d61ade702a09c63d537eaeba6d98a408c87",
+      "normalizedLfSha256": "283184b05d1fc64558578b5887914d61ade702a09c63d537eaeba6d98a408c87"
+    },
+    "test/unit/application/enterprise/portfolio-workflow-source.test.ts": {
+      "sha256": "1045e91bdf1e9b61bd7967bb3a6526af64d9e0274f844c4896d4ca6257b842ab",
+      "normalizedLfSha256": "1045e91bdf1e9b61bd7967bb3a6526af64d9e0274f844c4896d4ca6257b842ab"
+    },
+    "test/unit/application/enterprise/read-decision-home.test.ts": {
+      "sha256": "9fcb88d78a2844a42d9ec3691bd5c5c1185f35b6fc884e8731bb4016942485ee",
+      "normalizedLfSha256": "9fcb88d78a2844a42d9ec3691bd5c5c1185f35b6fc884e8731bb4016942485ee"
+    },
+    "test/unit/domain/enterprise/decision-work-item.test.ts": {
+      "sha256": "43b06b091bdbfc1ea9c833d7e140282b55ee32f7851caff82a399d6101a99242",
+      "normalizedLfSha256": "43b06b091bdbfc1ea9c833d7e140282b55ee32f7851caff82a399d6101a99242"
+    },
+    "test/unit/domain/enterprise/portfolio-workflow-costs.test.ts": {
+      "sha256": "82ffb9dc880f1c6b796cb24a8d23fce6d69774fc3e3aa48818dcd30e22cc1222",
+      "normalizedLfSha256": "82ffb9dc880f1c6b796cb24a8d23fce6d69774fc3e3aa48818dcd30e22cc1222"
+    },
+    "test/unit/infrastructure/enterprise/portfolio-v1-archive.test.ts": {
+      "sha256": "437041f9bcecd49863f11f2a3f95dc45437dcd98c15c874962a9bd52d4a2d510",
+      "normalizedLfSha256": "437041f9bcecd49863f11f2a3f95dc45437dcd98c15c874962a9bd52d4a2d510"
+    },
+    "test/unit/presentation/enterprise/decision-home-client.test.tsx": {
+      "sha256": "e5336c6195917cff4c3b0fd742882cbb76ed2d2a452a1aa5bb79fea72fa1c364",
+      "normalizedLfSha256": "e5336c6195917cff4c3b0fd742882cbb76ed2d2a452a1aa5bb79fea72fa1c364"
+    },
+    "test/unit/presentation/enterprise/decision-home-date-time.test.ts": {
+      "sha256": "7b7e4cc882a69cbd674f0958c5a3aed17710ed336d9e2f2779e243d0fd5998cf",
+      "normalizedLfSha256": "7b7e4cc882a69cbd674f0958c5a3aed17710ed336d9e2f2779e243d0fd5998cf"
+    },
+    "test/unit/presentation/enterprise/decision-home-page.test.tsx": {
+      "sha256": "0b2fd4b1726019b1c0e0c3a37553c9778da390dc46d318d701b5a53157fc4b97",
+      "normalizedLfSha256": "0b2fd4b1726019b1c0e0c3a37553c9778da390dc46d318d701b5a53157fc4b97"
+    },
+    "test/unit/presentation/enterprise/decision-home-trend.test.tsx": {
+      "sha256": "f033720bddda78ec037dab4954da4264854b1372fd091fb8f47fd60e126c1a09",
+      "normalizedLfSha256": "f033720bddda78ec037dab4954da4264854b1372fd091fb8f47fd60e126c1a09"
+    }
+  },
+  "commands": [
+    {
+      "name": "work-home-tests-final-01",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/enterprise/investment-portfolios.test.ts",
+        "test/integration/db/enterprise/portfolio-decimal-guard.test.ts",
+        "test/integration/db/migrations.test.ts",
+        "test/integration/http/enterprise-portfolio-state-entry.test.ts",
+        "test/integration/http/enterprise/decision-analysis-jobs.test.ts",
+        "test/integration/http/enterprise/decision-home.test.ts",
+        "test/integration/http/enterprise/decision-work-items.test.ts",
+        "test/integration/http/enterprise/decision-work-signal-store.test.ts",
+        "test/integration/http/enterprise/decision-workflow-reviews.test.ts",
+        "test/integration/http/enterprise/investment-portfolios-api.test.ts",
+        "test/integration/http/enterprise/portfolio-current-decision.test.ts",
+        "test/integration/http/enterprise/portfolio-state-read.test.ts",
+        "test/integration/http/enterprise/portfolio-workflow-costs.test.ts",
+        "test/unit/application/enterprise/demo-portfolio.test.ts",
+        "test/unit/application/enterprise/portfolio-evaluation.test.ts",
+        "test/unit/application/enterprise/portfolio-workflow-source.test.ts",
+        "test/unit/application/enterprise/read-decision-analysis-status.test.ts",
+        "test/unit/application/enterprise/read-decision-home.test.ts",
+        "test/unit/domain/enterprise/decision-work-item.test.ts",
+        "test/unit/domain/enterprise/decision-work-signal.test.ts",
+        "test/unit/domain/enterprise/portfolio-boundaries.test.ts",
+        "test/unit/domain/enterprise/portfolio-workflow-costs.test.ts",
+        "test/unit/domain/enterprise/shared-resource-portfolio.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts",
+        "test/unit/infrastructure/db/migration-order.test.ts",
+        "test/unit/infrastructure/enterprise/portfolio-v1-archive.test.ts",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx",
+        "test/unit/presentation/enterprise/decision-home-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-home-date-time.test.ts",
+        "test/unit/presentation/enterprise/decision-home-page.test.tsx",
+        "test/unit/presentation/enterprise/decision-home-trend.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-page.test.tsx",
+        "test/unit/presentation/enterprise/portfolio-screen.test.tsx",
+        "--maxWorkers",
+        "1",
+        "--hookTimeout",
+        "60000",
+        "--testTimeout",
+        "60000",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-tests-final-01.json"
+      ],
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-tests-final-01-result.json",
+      "sha256": "d3782585c086422ad8d4d975e740f1fd6ca86ed11a0e9549032ecdf131b2ce74",
+      "normalizedLfSha256": "46e9d7f50a3459134b892b8dd6311b9bf0248ea64055ec25bb81f86f1c0908b2"
+    },
+    {
+      "name": "work-home-type-final-03",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "typecheck"
+      ],
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-type-final-03-result.json",
+      "sha256": "9057a61cf4e97846d7475f4f3544c4bc49bbe52d428c4d27ceea1b04bbd6e709",
+      "normalizedLfSha256": "6dcd9750506599a2afec78311e377ea4daaafa566c93d8fc7564d7b13c5a0554"
+    },
+    {
+      "name": "work-home-arch-final-01",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "lint:arch"
+      ],
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-arch-final-01-result.json",
+      "sha256": "2583309e59fdcd155cf40eedf4358281cf023533566b3bc9e993dfe6fcca14a5",
+      "normalizedLfSha256": "88a2b45ab60337ce95d9c0f71afce1748c82c90139a2fe42ee45968c87dca7a8"
+    },
+    {
+      "name": "work-home-db-final-01",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "db:check"
+      ],
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-db-final-01-result.json",
+      "sha256": "c856a1c26177fb19dfcae656e79d5b4327e57e9cd7a6cf3c46bed78ffc8c2ca8",
+      "normalizedLfSha256": "0ff708cf4cf032648cb55439b0ab01fbd2d962b77a0445fb4872b98b9fa30ba9"
+    },
+    {
+      "name": "work-home-static-final-01",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "check:static"
+      ],
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-static-final-01-result.json",
+      "sha256": "0c2108c3bb98ecba4298147e524eed2c5b4ab8e89984c023071547b90e5f688f",
+      "normalizedLfSha256": "0f35824d22acb8e1a8d0a5d14ff5056be436171dde4e98c4d912e0961a917038"
+    },
+    {
+      "name": "work-home-lint-final-03",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "eslint",
+        "scripts/archive-enterprise-portfolio-v1-engine.mjs",
+        "scripts/portfolio-engine-artifact.mjs",
+        "src/app/api/organizations/[organizationId]/enterprise/views/decision-home/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/work-items/[workItemId]/manage/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/work-items/[workItemId]/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/work-items/route.ts",
+        "src/app/enterprise/[organizationId]/decision-home/page.tsx",
+        "src/app/enterprise/decision-home-client.tsx",
+        "src/app/enterprise/decision-home-page-client.tsx",
+        "src/app/enterprise/decision-workspace-client.tsx",
+        "src/application/enterprise/dtos/decision-home.ts",
+        "src/application/enterprise/dtos/decision-work-items.ts",
+        "src/application/enterprise/dtos/portfolio-evaluation.ts",
+        "src/application/enterprise/mappers/portfolio-workflow-costs.ts",
+        "src/application/enterprise/portfolio-engine-artifact.ts",
+        "src/application/enterprise/ports/decision-work-items.ts",
+        "src/application/enterprise/ports/decision-work-signal-store.ts",
+        "src/application/enterprise/ports/observation-unit-of-work.ts",
+        "src/application/enterprise/use-cases/evaluate-portfolio.ts",
+        "src/application/enterprise/use-cases/investments.ts",
+        "src/application/enterprise/use-cases/manage-decision-work-items.ts",
+        "src/application/enterprise/use-cases/manage-decision-work-signals.ts",
+        "src/application/enterprise/use-cases/read-decision-home.ts",
+        "src/application/enterprise/use-cases/run-decision-analysis-job.ts",
+        "src/domain/enterprise/decision-work-item.ts",
+        "src/domain/enterprise/portfolio-evaluation.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/api-client/decision-home-api-client.ts",
+        "src/infrastructure/db/enterprise-observation-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-work-item-reader.ts",
+        "src/infrastructure/db/repositories/decision-work-signal-store.ts",
+        "src/infrastructure/db/repositories/enterprise-portfolio-repository.ts",
+        "src/infrastructure/db/repositories/enterprise-review-reader.ts",
+        "src/infrastructure/db/schema/enterprise-work-items.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts",
+        "src/infrastructure/http/routes/enterprise-decision-home-api.ts",
+        "src/infrastructure/http/routes/enterprise-decision-work-items-api.ts",
+        "src/infrastructure/persistence/decision-work-signal-schema.ts",
+        "src/infrastructure/persistence/enterprise-portfolio-evaluation-schema.ts",
+        "src/infrastructure/persistence/enterprise-review-schema.ts",
+        "src/presentation/copy.ts",
+        "src/presentation/enterprise/decision-analysis-graphs.tsx",
+        "src/presentation/enterprise/decision-home-date-time.ts",
+        "src/presentation/enterprise/decision-home-screen.tsx",
+        "test/integration/db/enterprise/investment-portfolios.test.ts",
+        "test/integration/db/enterprise/portfolio-decimal-guard.test.ts",
+        "test/integration/http/enterprise/decision-home.test.ts",
+        "test/integration/http/enterprise/decision-work-items.test.ts",
+        "test/integration/http/enterprise/portfolio-workflow-costs.test.ts",
+        "test/support/decision-home-screen.ts",
+        "test/unit/application/enterprise/portfolio-workflow-source.test.ts",
+        "test/unit/application/enterprise/read-decision-home.test.ts",
+        "test/unit/domain/enterprise/decision-work-item.test.ts",
+        "test/unit/domain/enterprise/portfolio-workflow-costs.test.ts",
+        "test/unit/infrastructure/enterprise/portfolio-v1-archive.test.ts",
+        "test/unit/presentation/enterprise/decision-home-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-home-date-time.test.ts",
+        "test/unit/presentation/enterprise/decision-home-page.test.tsx",
+        "test/unit/presentation/enterprise/decision-home-trend.test.tsx"
+      ],
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-lint-final-03-result.json",
+      "sha256": "7022b3b348a680dd90c8e9b86ede55834b61f253e2610c6af7029628fd7c7eaf",
+      "normalizedLfSha256": "fe5ec58b6f76e62901e65a9688ffd02505caf17c9d390cfc21eea15f7138d7a2"
+    },
+    {
+      "name": "work-home-format-final-03",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "prettier",
+        "--check",
+        "drizzle/meta/0071_snapshot.json",
+        "drizzle/meta/0072_snapshot.json",
+        "drizzle/meta/_journal.json",
+        "package.json",
+        "scripts/archive-enterprise-portfolio-v1-engine.mjs",
+        "scripts/portfolio-engine-artifact.mjs",
+        "src/app/api/organizations/[organizationId]/enterprise/views/decision-home/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/work-items/[workItemId]/manage/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/work-items/[workItemId]/route.ts",
+        "src/app/api/organizations/[organizationId]/enterprise/work-items/route.ts",
+        "src/app/enterprise/[organizationId]/decision-home/page.tsx",
+        "src/app/enterprise/decision-home-client.tsx",
+        "src/app/enterprise/decision-home-page-client.tsx",
+        "src/app/enterprise/decision-workspace-client.tsx",
+        "src/application/enterprise/dtos/decision-home.ts",
+        "src/application/enterprise/dtos/decision-work-items.ts",
+        "src/application/enterprise/dtos/portfolio-evaluation.ts",
+        "src/application/enterprise/mappers/portfolio-workflow-costs.ts",
+        "src/application/enterprise/portfolio-engine-artifact.json",
+        "src/application/enterprise/portfolio-engine-artifact.ts",
+        "src/application/enterprise/ports/decision-work-items.ts",
+        "src/application/enterprise/ports/decision-work-signal-store.ts",
+        "src/application/enterprise/ports/observation-unit-of-work.ts",
+        "src/application/enterprise/use-cases/evaluate-portfolio.ts",
+        "src/application/enterprise/use-cases/investments.ts",
+        "src/application/enterprise/use-cases/manage-decision-work-items.ts",
+        "src/application/enterprise/use-cases/manage-decision-work-signals.ts",
+        "src/application/enterprise/use-cases/read-decision-home.ts",
+        "src/application/enterprise/use-cases/run-decision-analysis-job.ts",
+        "src/domain/enterprise/decision-work-item.ts",
+        "src/domain/enterprise/portfolio-evaluation.ts",
+        "src/domain/platform/audit/audit-action.ts",
+        "src/infrastructure/api-client/decision-home-api-client.ts",
+        "src/infrastructure/db/enterprise-observation-unit-of-work.ts",
+        "src/infrastructure/db/repositories/decision-work-item-reader.ts",
+        "src/infrastructure/db/repositories/decision-work-signal-store.ts",
+        "src/infrastructure/db/repositories/enterprise-portfolio-repository.ts",
+        "src/infrastructure/db/repositories/enterprise-review-reader.ts",
+        "src/infrastructure/db/schema/enterprise-work-items.ts",
+        "src/infrastructure/db/schema/index.ts",
+        "src/infrastructure/http/routes/enterprise-composition.ts",
+        "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts",
+        "src/infrastructure/http/routes/enterprise-decision-home-api.ts",
+        "src/infrastructure/http/routes/enterprise-decision-work-items-api.ts",
+        "src/infrastructure/persistence/decision-work-signal-schema.ts",
+        "src/infrastructure/persistence/enterprise-portfolio-evaluation-schema.ts",
+        "src/infrastructure/persistence/enterprise-review-schema.ts",
+        "src/presentation/copy.ts",
+        "src/presentation/enterprise/decision-analysis-graphs.tsx",
+        "src/presentation/enterprise/decision-home-date-time.ts",
+        "src/presentation/enterprise/decision-home-screen.tsx",
+        "test/integration/db/enterprise/investment-portfolios.test.ts",
+        "test/integration/db/enterprise/portfolio-decimal-guard.test.ts",
+        "test/integration/http/enterprise/decision-home.test.ts",
+        "test/integration/http/enterprise/decision-work-items.test.ts",
+        "test/integration/http/enterprise/portfolio-workflow-costs.test.ts",
+        "test/support/decision-home-screen.ts",
+        "test/unit/application/enterprise/portfolio-workflow-source.test.ts",
+        "test/unit/application/enterprise/read-decision-home.test.ts",
+        "test/unit/domain/enterprise/decision-work-item.test.ts",
+        "test/unit/domain/enterprise/portfolio-workflow-costs.test.ts",
+        "test/unit/infrastructure/enterprise/portfolio-v1-archive.test.ts",
+        "test/unit/presentation/enterprise/decision-home-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-home-date-time.test.ts",
+        "test/unit/presentation/enterprise/decision-home-page.test.tsx",
+        "test/unit/presentation/enterprise/decision-home-trend.test.tsx"
+      ],
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-format-final-03-result.json",
+      "sha256": "191aea5bea1a86b4ec26f5eb51b905481d3554961555b7e4fc42f305c4648f9e",
+      "normalizedLfSha256": "21d28e94a8438aadda579109cf918ce1b972d4af9a5149f98eb71f6860df9d5f"
+    },
+    {
+      "name": "work-home-portfolio-artifact-final-01",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "portfolio:artifact:check"
+      ],
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-portfolio-artifact-final-01-result.json",
+      "sha256": "42b34d6bfd108080999f5d09bd503464cc0c832b983665f7bfc47d3bdbbe03a4",
+      "normalizedLfSha256": "1f5ed5a5f791c8326d34e01b47e824d4575576ce8825eb2a5930fa64cbed59be"
+    },
+    {
+      "name": "work-home-migrations-final-01",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/db/migrations.test.ts",
+        "test/unit/infrastructure/db/migration-order.test.ts",
+        "--maxWorkers",
+        "1",
+        "--hookTimeout",
+        "60000",
+        "--testTimeout",
+        "60000"
+      ],
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-migrations-final-01-result.json",
+      "sha256": "634ca12c3ddfa265e87886bb25328610192e50c44529f4e57e84580d53a91f56",
+      "normalizedLfSha256": "16b7d795b7952f8213f8badb1e02221da66d992a986318976b90dbbb7ee4d647"
+    }
+  ],
+  "tests": {
+    "report": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/work-home-tests-final-01.json",
+    "reportSha256": "935f03f9110f5c0b51a3f57864c4789f4ce5beb73fe9e3e51aad9828c1c997bf",
+    "fileCount": 34,
+    "passed": 178,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      {
+        "path": "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx",
+        "passed": 10
+      },
+      {
+        "path": "test/unit/presentation/enterprise/decision-home-client.test.tsx",
+        "passed": 15
+      },
+      {
+        "path": "test/unit/presentation/enterprise/decision-home-page.test.tsx",
+        "passed": 2
+      },
+      {
+        "path": "test/unit/presentation/enterprise/decision-home-trend.test.tsx",
+        "passed": 2
+      },
+      {
+        "path": "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+        "passed": 5
+      },
+      {
+        "path": "test/unit/presentation/enterprise/decision-workspace-page.test.tsx",
+        "passed": 2
+      },
+      {
+        "path": "test/unit/presentation/enterprise/portfolio-screen.test.tsx",
+        "passed": 4
+      },
+      {
+        "path": "test/integration/db/migrations.test.ts",
+        "passed": 3
+      },
+      {
+        "path": "test/integration/http/enterprise-portfolio-state-entry.test.ts",
+        "passed": 3
+      },
+      {
+        "path": "test/integration/db/enterprise/investment-portfolios.test.ts",
+        "passed": 2
+      },
+      {
+        "path": "test/integration/db/enterprise/portfolio-decimal-guard.test.ts",
+        "passed": 2
+      },
+      {
+        "path": "test/integration/http/enterprise/decision-analysis-jobs.test.ts",
+        "passed": 1
+      },
+      {
+        "path": "test/integration/http/enterprise/decision-home.test.ts",
+        "passed": 1
+      },
+      {
+        "path": "test/integration/http/enterprise/decision-work-items.test.ts",
+        "passed": 3
+      },
+      {
+        "path": "test/integration/http/enterprise/decision-work-signal-store.test.ts",
+        "passed": 3
+      },
+      {
+        "path": "test/integration/http/enterprise/decision-workflow-reviews.test.ts",
+        "passed": 6
+      },
+      {
+        "path": "test/integration/http/enterprise/investment-portfolios-api.test.ts",
+        "passed": 3
+      },
+      {
+        "path": "test/integration/http/enterprise/portfolio-current-decision.test.ts",
+        "passed": 4
+      },
+      {
+        "path": "test/integration/http/enterprise/portfolio-state-read.test.ts",
+        "passed": 26
+      },
+      {
+        "path": "test/integration/http/enterprise/portfolio-workflow-costs.test.ts",
+        "passed": 5
+      },
+      {
+        "path": "test/unit/application/enterprise/demo-portfolio.test.ts",
+        "passed": 3
+      },
+      {
+        "path": "test/unit/application/enterprise/portfolio-evaluation.test.ts",
+        "passed": 4
+      },
+      {
+        "path": "test/unit/application/enterprise/portfolio-workflow-source.test.ts",
+        "passed": 1
+      },
+      {
+        "path": "test/unit/application/enterprise/read-decision-analysis-status.test.ts",
+        "passed": 5
+      },
+      {
+        "path": "test/unit/application/enterprise/read-decision-home.test.ts",
+        "passed": 6
+      },
+      {
+        "path": "test/unit/domain/enterprise/decision-work-item.test.ts",
+        "passed": 3
+      },
+      {
+        "path": "test/unit/domain/enterprise/decision-work-signal.test.ts",
+        "passed": 7
+      },
+      {
+        "path": "test/unit/domain/enterprise/portfolio-boundaries.test.ts",
+        "passed": 17
+      },
+      {
+        "path": "test/unit/domain/enterprise/portfolio-workflow-costs.test.ts",
+        "passed": 10
+      },
+      {
+        "path": "test/unit/domain/enterprise/shared-resource-portfolio.test.ts",
+        "passed": 11
+      },
+      {
+        "path": "test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts",
+        "passed": 3
+      },
+      {
+        "path": "test/unit/infrastructure/db/migration-order.test.ts",
+        "passed": 2
+      },
+      {
+        "path": "test/unit/infrastructure/enterprise/portfolio-v1-archive.test.ts",
+        "passed": 1
+      },
+      {
+        "path": "test/unit/presentation/enterprise/decision-home-date-time.test.ts",
+        "passed": 3
+      }
+    ]
+  },
+  "engineArtifacts": {
+    "portfolioV2": "e5787ac1f7995ee00a66dc0f06d98aaa21d11931fbb7b88bbea3636179dc4293",
+    "portfolioV1": "292036d1777c6705b81d3a7b16fb53a9daf86cfed0b8148987631522b34b92fe",
+    "portfolioV1Bundle": "3df82bd7928847b58dd9be930fd31a61143d8620990376c0c0e3bf06a1cbbee3"
+  },
+  "preservation": {
+    "previousMigrationSqlUnchanged": true,
+    "journalBasePrefixUnchanged": true,
+    "newMigrations": [
+      "0071_decision_work_item_management",
+      "0072_portfolio_workflow_costs"
+    ],
+    "storage": {
+      "utc": "2026-10-11T00:53:12Z",
+      "roots": [
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+          "bytes": 1164676
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+          "bytes": 19031653
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+          "bytes": 4497982198
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+          "bytes": 1599
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+          "bytes": 149840
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+          "bytes": 2116168635
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+          "bytes": 742883973
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+          "bytes": 27828238
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+          "bytes": 6274112
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+          "bytes": 20866354
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+          "bytes": 188331
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+          "bytes": 3658810
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+          "bytes": 100068426
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+          "bytes": 11926787
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+          "bytes": 748208
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+          "bytes": 22053307
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+          "bytes": 41337
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+          "bytes": 28136
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+          "bytes": 184991
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+          "bytes": 549224
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+          "bytes": 172745
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+          "bytes": 86723933
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+          "bytes": 192353098
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+          "bytes": 12802370
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-01",
+          "bytes": 2217903
+        },
+        {
+          "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-02",
+          "bytes": 1132110
+        }
+      ],
+      "totalBytes": 7867200994,
+      "reservationBytes": 369098752,
+      "maxTotalBytes": 8589934592,
+      "freeBytes": 193907609600,
+      "minFreeBytes": 17179869184,
+      "cleanup": false,
+      "formalNodeGuardMeasurement": true
+    },
+    "protectedServers": [
+      {
+        "LocalPort": 3193,
+        "OwningProcess": 70116
+      },
+      {
+        "LocalPort": 3192,
+        "OwningProcess": 14192
+      }
+    ],
+    "actualCustomerConnection": false,
+    "productionDatabaseChanges": false,
+    "pushOrDeployment": false
+  },
+  "dwiCounts": {
+    "verified_local": 7,
+    "implemented_local": 1,
+    "in_progress": 22,
+    "planned": 18
+  },
+  "originalTasks": 55,
+  "originalCriteria": 180,
+  "review": [
+    "별도 Sol 세션이 Home API·현재 권리·같은 고정 문맥·Next gate를 검토하고 P1/P2를 발견하지 않았습니다.",
+    "부분 원천의 누적 권한, 조회409의 이전 화면, 원천 없는 부분금액과 포함 부모 중복을 찾아 보완했습니다.",
+    "v1 실행 원문을 보관했고 v2 재해시 변조 5종을 실제 SQL에서 거부합니다."
+  ],
+  "notVerified": [
+    "실제 Next·Clerk·브라우저·모바일 사용자 여정",
+    "실제 PostgreSQL 동시 경쟁과 운영 DB 증분 upgrade",
+    "전체 빌드·coverage·전체 E2E·platform E2E·prod audit 재실행",
+    "전체 전사 집계·수집 지연·확인된 영향 정렬·시간/비용/품질 자동 소비자",
+    "DWI-30 전체 P06 승인·예산 연결 및 DWI-36 G08/G09 전체 화면"
+  ],
+  "buildReservation": {
+    "requiredBytes": 1073741824,
+    "wouldExceedApprovedCap": true
+  }
+}

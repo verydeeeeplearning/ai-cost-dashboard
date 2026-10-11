@@ -225,7 +225,11 @@ function WorkspaceTarget({
       readOnlyComparison={
         record ? { currency: record.revision.currency, costBasis: record.revision.costBasis } : null
       }
-      navHrefs={{ case: currentHref, cost: `${currentHref}#decision-comparison` }}
+      navHrefs={{
+        home: `/enterprise/${scope.organizationId}/decision-home?dataMode=${scope.dataMode}`,
+        case: currentHref,
+        cost: `${currentHref}#decision-comparison`,
+      }}
     >
       {message && (
         <div>

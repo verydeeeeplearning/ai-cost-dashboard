@@ -1,3 +1,4 @@
+import { DrizzleDecisionWorkItemReader } from './repositories/decision-work-item-reader'
 import { DrizzleDecisionWorkSignalStore } from './repositories/decision-work-signal-store'
 import {
   evidenceTargets,
@@ -71,6 +72,14 @@ export class DrizzleObservationSourceRightsReader implements ObservationSourceRi
 /** 등록한 typed reader로 같은 서비스의 고정 대상을 대사한다. */
 export class DrizzleObservationReferenceReader implements ObservationReferenceReader {
   private readonly references = new Map<string, EnterpriseDataReference>()
+  isolated() {
+    return new DrizzleObservationReferenceReader(
+      this.database,
+      this.ports,
+      this.observations,
+      this.evidence,
+    )
+  }
   requiredReadReferences() {
     return [...this.references.values()]
   }
@@ -407,6 +416,7 @@ export function createObservationTransactionalPorts(
   const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
   return {
     ...common,
+    workItems: new DrizzleDecisionWorkItemReader(db, true),
     workSignals: new DrizzleDecisionWorkSignalStore(db, true),
     observations,
     observationRights: new DrizzleObservationSourceRightsReader(evidence),
@@ -430,6 +440,7 @@ export class DrizzleEnterpriseObservationUnitOfWork implements EnterpriseObserva
       const evidence = new DrizzleEnterpriseEvidenceRepository(db)
       return work({
         ...common,
+        workItems: new DrizzleDecisionWorkItemReader(db),
         workSignals: new DrizzleDecisionWorkSignalStore(db),
         observations: {
           getRevision: observations.getRevision.bind(observations),

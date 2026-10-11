@@ -1,0 +1,48 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/investment-portfolios.test.ts (2 tests | 1 failed) 6127ms
+   ❯ 조합 고정 평가·선택·승인 DB (2)
+     × 해시를 고친 위조 평가도 실제 원본 재계산과 다르면 저장하지 않는다 948ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/investment-portfolios.test.ts > 조합 고정 평가·선택·승인 DB > 해시를 고친 위조 평가도 실제 원본 재계산과 다르면 저장하지 않는다
+AssertionError: expected ZodError: [
+  {
+    "code": "custom",
+   … { …(2) } to match object { code: 'INTEGRITY_VIOLATION' }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "INTEGRITY_VIOLATION",
++ ZodError {
++   "message": "[
++   {
++     \"code\": \"custom\",
++     \"message\": \"고정 조합 v2의 원본 엔진·입력·결과 hash가 일치해야 합니다.\",
++     \"path\": []
++   }
++ ]",
++   "name": "ZodError",
+  }
+
+ ❯ test/integration/db/enterprise/investment-portfolios.test.ts:135:6
+    133|         }),
+    134|       ),
+    135|     ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+       |      ^
+    136|     expect(
+    137|       (await fixture.database.client.query('select id from enterprise_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 50 passed (51)
+   Start at  09:45:13
+   Duration  18.66s (tests 61%, transform 24%, import 15%)
+

@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/read-decision-home.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-decision-home.test.ts [ test/unit/application/enterprise/read-decision-home.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/read-decision-home' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/application/enterprise/read-decision-home.test.ts
+ ❯ test/unit/application/enterprise/read-decision-home.test.ts:2:1
+      1| import { describe, expect, it, vi } from 'vitest'
+      2| import { ReadDecisionHome } from '@/application/enterprise/use-cases/r…
+       | ^
+      3| import { PlatformError } from '@/application/platform/platform-errors'
+      4| import type { ObservationReadPorts } from '@/application/enterprise/po…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  08:58:00
+   Duration  195ms (worker 96%, environment 4%)
+

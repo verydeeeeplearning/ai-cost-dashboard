@@ -20,6 +20,7 @@ import styles from './decision-analysis-graphs.module.css'
 type SensitivityDocument = Awaited<ReturnType<typeof evaluateDecisionSensitivity>>
 type AnalysisKind = 'cost_graphs' | 'sensitivity'
 export interface DecisionAnalysisGraphsProps {
+  readonly display?: 'all' | 'trend_only'
   readonly costGraphs: DecisionCostGraphsDto | null
   readonly sensitivity: SensitivityDocument | null
   readonly job: {
@@ -140,7 +141,12 @@ function Pins({
 export function DecisionAnalysisGraphs(props: DecisionAnalysisGraphsProps) {
   return (
     <AnalysisTarget
-      key={[props.job?.id, props.costGraphs?.fingerprint, props.sensitivity?.fingerprint].join(':')}
+      key={[
+        props.job?.id,
+        props.costGraphs?.fingerprint,
+        props.sensitivity?.fingerprint,
+        props.display ?? 'all',
+      ].join(':')}
       {...props}
     />
   )
@@ -153,6 +159,7 @@ function AnalysisTarget({
   onStart,
   onCheckAccess,
   alternativeName,
+  display = 'all',
 }: DecisionAnalysisGraphsProps) {
   const [detail, setDetail] = useState<Detail | null>(null),
     [checking, setChecking] = useState(false),
@@ -185,70 +192,75 @@ function AnalysisTarget({
   const busy = job?.status === 'queued' || job?.status === 'running'
   return (
     <div className={styles.analysis}>
-      <ScreenPanel title="분석 상태">
-        {job && (
-          <p role={job.status === 'failed' ? 'alert' : 'status'}>
-            {job.status === 'queued'
-              ? '고정 자료의 분석을 대기하고 있습니다.'
-              : job.status === 'running'
-                ? '고정 자료로 비용과 전환 조건을 계산하고 있습니다.'
-                : job.status === 'completed'
-                  ? '분석 작업이 완료됐습니다.'
-                  : job.status === 'cancelled'
-                    ? '분석 작업이 취소됐습니다. 현재 자료로 다시 요청할 수 있습니다.'
-                    : (job.errorLabel ??
-                      '분석을 완료하지 못했습니다. 현재 자료로 다시 요청할 수 있습니다.')}
-          </p>
-        )}
-        {!costGraphs && !sensitivity && (
+      {display === 'all' && (
+        <ScreenPanel title="분석 상태">
+          {job && (
+            <p role={job.status === 'failed' ? 'alert' : 'status'}>
+              {job.status === 'queued'
+                ? '고정 자료의 분석을 대기하고 있습니다.'
+                : job.status === 'running'
+                  ? '고정 자료로 비용과 전환 조건을 계산하고 있습니다.'
+                  : job.status === 'completed'
+                    ? '분석 작업이 완료됐습니다.'
+                    : job.status === 'cancelled'
+                      ? '분석 작업이 취소됐습니다. 현재 자료로 다시 요청할 수 있습니다.'
+                      : (job.errorLabel ??
+                        '분석을 완료하지 못했습니다. 현재 자료로 다시 요청할 수 있습니다.')}
+            </p>
+          )}
+          {!costGraphs && !sensitivity && (
+            <p>
+              아직 제공되는 고정 분석이 없습니다. 수집된 자료로 분석을 요청하면 비용 추이·변화
+              요인과 지원되는 전환 조건을 확인할 수 있습니다.
+            </p>
+          )}
+          <div className={styles.actions}>
+            <ScreenAction
+              unavailable={busy || !startAvailable.cost_graphs}
+              unavailableReason="이 안건에 사용할 고정 비용 자료가 없거나 분석이 진행 중입니다."
+              onClick={() => onStart('cost_graphs')}
+            >
+              비용 추이·변화 분석
+            </ScreenAction>
+            <ScreenAction
+              unavailable={busy || !startAvailable.sensitivity}
+              unavailableReason="이 안건의 수요별 비용 모델이 연결되지 않았거나 분석이 진행 중입니다."
+              onClick={() => onStart('sensitivity')}
+            >
+              수요 전환 조건 분석
+            </ScreenAction>
+          </div>
           <p>
-            아직 제공되는 고정 분석이 없습니다. 수집된 자료로 분석을 요청하면 비용 추이·변화 요인과
-            지원되는 전환 조건을 확인할 수 있습니다.
+            수집 자료와 고정 가정을 사용합니다. 원천 금액이나 식별자를 다시 입력할 필요가 없습니다.
           </p>
-        )}
-        <div className={styles.actions}>
-          <ScreenAction
-            unavailable={busy || !startAvailable.cost_graphs}
-            unavailableReason="이 안건에 사용할 고정 비용 자료가 없거나 분석이 진행 중입니다."
-            onClick={() => onStart('cost_graphs')}
-          >
-            비용 추이·변화 분석
-          </ScreenAction>
-          <ScreenAction
-            unavailable={busy || !startAvailable.sensitivity}
-            unavailableReason="이 안건의 수요별 비용 모델이 연결되지 않았거나 분석이 진행 중입니다."
-            onClick={() => onStart('sensitivity')}
-          >
-            수요 전환 조건 분석
-          </ScreenAction>
-        </div>
-        <p>
-          수집 자료와 고정 가정을 사용합니다. 원천 금액이나 식별자를 다시 입력할 필요가 없습니다.
-        </p>
-      </ScreenPanel>
+        </ScreenPanel>
+      )}
       {checking && <p role="status">근거를 열기 전에 현재 접근 권한을 확인하고 있습니다.</p>}
       {message && <p role="alert">{message}</p>}
       {costGraphs ? (
         <>
           <TrendGraph document={costGraphs} onDetails={(value) => void open(value)} />
-          <WaterfallGraph document={costGraphs} onDetails={(value) => void open(value)} />
+          {display === 'all' && (
+            <WaterfallGraph document={costGraphs} onDetails={(value) => void open(value)} />
+          )}
         </>
       ) : (
         <ScreenPanel title="비용 추이·변화 자료 대기">
           <p>현재 안건에 연결된 고정 비용 분석이 없습니다.</p>
         </ScreenPanel>
       )}
-      {sensitivity ? (
-        <SensitivityGraph
-          document={sensitivity}
-          alternativeName={alternativeName}
-          onDetails={(value) => void open(value)}
-        />
-      ) : (
-        <ScreenPanel title="전환 조건 자료 대기">
-          <p>현재 안건에 사용할 수요별 비용 모델과 고정 분석이 필요합니다.</p>
-        </ScreenPanel>
-      )}
+      {display === 'all' &&
+        (sensitivity ? (
+          <SensitivityGraph
+            document={sensitivity}
+            alternativeName={alternativeName}
+            onDetails={(value) => void open(value)}
+          />
+        ) : (
+          <ScreenPanel title="전환 조건 자료 대기">
+            <p>현재 안건에 사용할 수요별 비용 모델과 고정 분석이 필요합니다.</p>
+          </ScreenPanel>
+        ))}
       {detail && (
         <SideDrawer
           title={detail.title}

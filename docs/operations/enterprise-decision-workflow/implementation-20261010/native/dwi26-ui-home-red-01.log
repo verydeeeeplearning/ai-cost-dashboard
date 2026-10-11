@@ -1,0 +1,44 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/presentation/enterprise/decision-home-client.test.tsx"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-home-client.test.tsx (1 test | 1 failed) 1033ms
+   ❯ 결정할 일의 서버 목록과 변경 (1)
+     × 서버 순서와 권한 범위를 표시하고 같은 고정 안건으로 이동합니다 1032ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-home-client.test.tsx > 결정할 일의 서버 목록과 변경 > 서버 순서와 권한 범위를 표시하고 같은 고정 안건으로 이동합니다
+TestingLibraryElementError: Unable to find role="table" and name "우선 작업"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-home-client.test.tsx:12:16
+     10|   const home=decisionHomeFixture(),api=new PlatformApiClient({getToken…
+     11|   render(<DecisionHomeClient api={api} scope={home.context} identityKe…
+     12|   await screen.findByRole('table',{name:'우선 작업'})
+       |                ^
+     13|   const rows=screen.getAllByRole('row')
+     14|   expect(rows[1]!.textContent).toContain('청구 정정 확인')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  09:01:41
+   Duration  2.82s (environment 44%, tests 39%, setup 13%, transform 2%, import 1%)
+
+ ELIFECYCLE  Test failed. See above for more details.

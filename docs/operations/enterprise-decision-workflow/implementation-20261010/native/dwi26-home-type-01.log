@@ -1,0 +1,9 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/mappers/portfolio-workflow-costs.ts(30,86): error TS2339: Property 'currency' does not exist on type 'CostBoundaryRevision'.
+src/application/enterprise/use-cases/manage-decision-work-items.ts(85,73): error TS2367: This comparison appears to be unintentional because the types '"open" | "in_progress" | "resolved" | "dismissed"' and '"waiting"' have no overlap.
+src/infrastructure/http/routes/enterprise-composition.ts(72,46): error TS2307: Cannot find module './enterprise-decision-work-items-api' or its corresponding type declarations.
+test/integration/http/enterprise/decision-work-items.test.ts(2,44): error TS2307: Cannot find module '@/infrastructure/http/routes/enterprise-decision-work-items-api' or its corresponding type declarations.
+ ELIFECYCLE  Command failed with exit code 2.

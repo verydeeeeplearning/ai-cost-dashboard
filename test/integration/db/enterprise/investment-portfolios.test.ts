@@ -118,6 +118,7 @@ describe('조합 고정 평가·선택·승인 DB', () => {
     const resultHash = investmentDigest(changed.result),
       fingerprint = investmentDigest({
         engineVersion: changed.engineVersion,
+        ...(changed.version === 2 ? { engineArtifactHash: changed.engineArtifactHash } : {}),
         inputManifestHash: changed.inputManifestHash,
         resultHash,
       })

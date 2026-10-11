@@ -3,7 +3,7 @@ import { canonicalJson } from '@/application/mappers/canonical-json'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import type {
   EvaluatePortfolioInput,
-  PortfolioEvaluationDocument,
+  CurrentPortfolioEvaluationDocument,
   PortfolioEvaluationDto,
 } from '../dtos/portfolio-evaluation'
 import type { EnterpriseCostValueDto } from '../dtos/context'
@@ -18,6 +18,8 @@ import {
 } from '@/domain/enterprise/context'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import type { CostValue } from '@/domain/value-objects/cost-value'
+import { portfolioWorkflowCosts } from '../mappers/portfolio-workflow-costs'
+import { PORTFOLIO_ENGINE_ARTIFACT_HASH } from '../portfolio-engine-artifact'
 
 function costDto(cost: CostValue): EnterpriseCostValueDto {
   if (cost.status === 'calculated')
@@ -46,7 +48,7 @@ function costDto(cost: CostValue): EnterpriseCostValueDto {
 export async function evaluatePortfolioReview(
   input: EvaluatePortfolioInput,
   hasher: Hasher,
-): Promise<PortfolioEvaluationDocument> {
+): Promise<CurrentPortfolioEvaluationDocument> {
   const selected = new Set(input.portfolio.selectedChoiceIds.map((id) => id.toLowerCase()))
   for (const choice of input.portfolio.choices.filter((choice) =>
     selected.has(choice.id.toLowerCase()),
@@ -57,6 +59,8 @@ export async function evaluatePortfolioReview(
     if (matches.length !== 1)
       throw new InvalidInputError('decisionDocuments', '선택한 안건의 고정 평가가 없거나 중복됐다.')
     const { document } = matches[0]!
+    const manifest = document.result.inputManifest
+    const caseInput = 'caseInput' in manifest ? manifest.caseInput : manifest
     assertSameEnterpriseScope(input.portfolio, document.result)
     const manifestHash = await hasher.sha256Hex(canonicalJson(document.result.inputManifest))
     const resultHash = await hasher.sha256Hex(canonicalJson(document.result))
@@ -71,16 +75,17 @@ export async function evaluatePortfolioReview(
       (row) => row.id.toLowerCase() === choice.alternativeRevisionId.toLowerCase(),
     )
     if (
-      document.format !== 'ai-cost-dashboard/decision-evaluation' ||
       document.version !== 1 ||
-      document.engineVersion !== 'enterprise-decision-1.0.0' ||
+      (document.format === 'ai-cost-dashboard/decision-evaluation'
+        ? document.engineVersion !== 'enterprise-decision-1.0.0'
+        : document.format !== 'ai-cost-dashboard/decision-workflow-evaluation' ||
+          document.engineVersion !== 'decision-workflow/1') ||
       document.inputManifestHash !== manifestHash ||
       document.resultHash !== resultHash ||
       document.fingerprint !== fingerprint ||
       fingerprint !== choice.evaluationFingerprint ||
-      document.result.inputManifest.caseRevisionId.toLowerCase() !==
-        choice.caseRevisionId.toLowerCase() ||
-      !document.result.inputManifest.alternativeRevisions.some(
+      caseInput.caseRevisionId.toLowerCase() !== choice.caseRevisionId.toLowerCase() ||
+      !caseInput.alternativeRevisions.some(
         (row) =>
           row.id.toLowerCase() === choice.alternativeRevisionId.toLowerCase() &&
           row.payloadHash === alternative?.payloadHash,
@@ -91,9 +96,16 @@ export async function evaluatePortfolioReview(
         '안건 평가의 범위·대안 개정·해시가 선택과 다르다.',
       )
   }
-  const evaluated = evaluatePortfolio(input)
+  const evaluated = evaluatePortfolio({
+    ...input,
+    workflowCostOverlays: portfolioWorkflowCosts(input),
+  })
   const result: PortfolioEvaluationDto = {
     ...evaluated,
+    inputManifest: {
+      ...evaluated.inputManifest,
+      engineArtifactHash: PORTFOLIO_ENGINE_ARTIFACT_HASH,
+    },
     costs: Object.fromEntries(
       ENTERPRISE_RECOGNITION_BASES.map((basis) => [basis, costDto(evaluated.costs[basis])]),
     ) as Record<EnterpriseRecognitionBasis, EnterpriseCostValueDto>,
@@ -109,13 +121,15 @@ export async function evaluatePortfolioReview(
   const fingerprint = await hasher.sha256Hex(
     canonicalJson({
       engineVersion: ENTERPRISE_PORTFOLIO_ENGINE_VERSION,
+      engineArtifactHash: PORTFOLIO_ENGINE_ARTIFACT_HASH,
       inputManifestHash,
       resultHash,
     }),
   )
-  const document: PortfolioEvaluationDocument = {
+  const document: CurrentPortfolioEvaluationDocument = {
     format: 'ai-cost-dashboard/portfolio-evaluation',
-    version: 1,
+    version: 2,
+    engineArtifactHash: PORTFOLIO_ENGINE_ARTIFACT_HASH,
     engineVersion: ENTERPRISE_PORTFOLIO_ENGINE_VERSION,
     inputManifestHash,
     resultHash,

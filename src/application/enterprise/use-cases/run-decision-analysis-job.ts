@@ -312,15 +312,21 @@ export class DecisionAnalysisJobs {
     }
   }
   async read(context: RequestContext, scope: EnterpriseScope, id: string) {
-    const work = async (tx: EnterpriseReadPorts) => {
-      const request = this.request(context)
-      await this.access(tx, request, scope)
-      const { revision } = await this.load(tx, scope, id)
-      await this.deps.resolver.requireAccess(request, revision.fields.input, tx, 'read')
-      return this.view(tx, revision)
-    }
+    const work = (tx: EnterpriseReadPorts) => this.readInSnapshot(context, scope, id, tx)
     await this.deps.unitOfWork.readSnapshot(work)
     return this.deps.unitOfWork.readSnapshot(work)
+  }
+  async readInSnapshot(
+    context: RequestContext,
+    scope: EnterpriseScope,
+    id: string,
+    tx: EnterpriseReadPorts,
+  ) {
+    const request = this.request(context)
+    await this.access(tx, request, scope)
+    const { revision } = await this.load(tx, scope, id)
+    await this.deps.resolver.requireAccess(request, revision.fields.input, tx, 'read')
+    return this.view(tx, revision)
   }
   async cancel(context: RequestContext, scope: EnterpriseScope, id: string) {
     await this.deps.unitOfWork.writeSnapshot(async (tx) => {

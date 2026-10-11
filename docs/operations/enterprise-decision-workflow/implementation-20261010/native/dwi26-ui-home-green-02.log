@@ -1,0 +1,37 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/presentation/enterprise/decision-home-client.test.tsx" "test/unit/presentation/enterprise/decision-home-date-time.test.ts" "test/unit/presentation/enterprise/decision-home-trend.test.tsx" "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx" "--maxWorkers=1" "--hookTimeout=60000" "--testTimeout=60000"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-home-client.test.tsx (11 tests | 1 failed) 1499ms
+   ❯ 결정할 일의 서버 목록과 변경 (11)
+     × 별도 변경 권한이 없는 사용자는 현재 작업을 읽어도 저장할 수 없습니다 72ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-home-client.test.tsx > 결정할 일의 서버 목록과 변경 > 별도 변경 권한이 없는 사용자는 현재 작업을 읽어도 저장할 수 없습니다
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <textarea
+  maxlength="1000"
+/>
+ ❯ test/unit/presentation/enterprise/decision-home-client.test.tsx:248:44
+    246|   it('별도 변경 권한이 없는 사용자는 현재 작업을 읽어도 저장할 수 없습니다', async () => {
+    247|     const f = await setupHome([], false)
+    248|     expect(screen.getByLabelText('변경 이유')).toBeDisabled()
+       |                                            ^
+    249|     expect(screen.getByRole('button', { name: '변경 저장' })).toBeDisabled…
+    250|     expect(f.bodies).toHaveLength(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 25 passed (26)
+   Start at  09:11:39
+   Duration  28.76s (environment 66%, setup 14%, tests 13%, transform 5%, import 3%)
+
+ ELIFECYCLE  Test failed. See above for more details.

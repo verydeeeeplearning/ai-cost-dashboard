@@ -60,6 +60,8 @@ import type {
 import type { StoredPortfolioEvaluation } from '../ports/portfolio-repository'
 import { investmentToJson } from '../dtos/investment-json'
 import { evaluatePortfolioReview } from './evaluate-portfolio'
+import { EnterpriseDecisions } from './decisions'
+import type { EvaluatePortfolioInput } from '../dtos/portfolio-evaluation'
 
 type Fields<T> = Omit<T, keyof EnterpriseScope | keyof EnterpriseRevision>
 export type ResourceFields = Fields<ResourcePoolRevision>
@@ -422,9 +424,21 @@ export class EnterpriseInvestments {
       )
       return { identity, revision }
     })
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess(this.request(context, input.scope, action, references)),
-    )
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess(
+        this.request(context, input.scope, action, references),
+      )
+      if (kind === 'portfolio') {
+        const fresh = await this.target(tx, {
+          scope: input.scope,
+          portfolioId: value.identity.id,
+          revisionId: value.revision.id,
+        })
+        if (fresh.revision.payloadHash !== value.revision.payloadHash)
+          throw new PlatformError('FINGERPRINT_CHANGED')
+        await this.loadPortfolioInputs(tx, context, fresh.revision, 'enterprise.read')
+      }
+    })
     return value
   }
   private async loadPortfolioInputs(
@@ -441,12 +455,16 @@ export class EnterpriseInvestments {
       resources = [],
       usages = [],
       decisionDocuments = [],
+      workflowTcaSources: NonNullable<EvaluatePortfolioInput['workflowTcaSources']>[number][] = [],
       references: EnterpriseDataReference[] = []
     for (const choice of portfolio.choices) {
       const alternative = present(
         await tx.cases.getAlternativeRevision(portfolio, choice.alternativeRevisionId),
       )
-      const evaluation = present(await tx.evaluations.getById(portfolio, choice.evaluationRunId))
+      const evaluation = present(
+        (await tx.evaluations.getById(portfolio, choice.evaluationRunId)) ??
+          (await tx.evaluations.getWorkflowById(portfolio, choice.evaluationRunId)),
+      )
       if (
         !same(alternative.caseRevisionId, choice.caseRevisionId) ||
         !same(evaluation.caseRevisionId, choice.caseRevisionId) ||
@@ -454,6 +472,35 @@ export class EnterpriseInvestments {
       )
         throw new PlatformError('FINGERPRINT_CHANGED')
       const owner = present(await tx.cases.getRevision(portfolio, choice.caseRevisionId))
+      if (evaluation.document.format === 'ai-cost-dashboard/decision-workflow-evaluation') {
+        await new EnterpriseDecisions(this.dependencies).readWorkflowEvaluationInSnapshot(
+          context,
+          { scope: portfolio, caseId: owner.entityId, evaluationRunId: evaluation.id },
+          { now: () => context.now.toISOString() },
+          tx,
+          purpose,
+        )
+        for (const pin of evaluation.document.result.inputManifest.tcaInputs) {
+          if (workflowTcaSources.some((source) => source.runId === pin.runId)) continue
+          const tca = present(await tx.tcaEvaluations.getById(portfolio, pin.runId))
+          workflowTcaSources.push({
+            runId: tca.id,
+            document: tca.document,
+            boundary: present(
+              await tx.costLedgers.getBoundaryRevision(
+                portfolio,
+                tca.document.inputManifest.boundaryRevisionId,
+              ),
+            ),
+            ledger: present(
+              await tx.costLedgers.getLedgerRevision(
+                portfolio,
+                tca.document.inputManifest.ledgerRevisionId,
+              ),
+            ),
+          })
+        }
+      }
       // 비교 문서는 선택하지 않은 대안도 포함하므로 고정 안건의 전체 근거를 검사한다.
       const candidates = await tx.cases.listAlternativeRevisions(portfolio, choice.caseRevisionId)
       references.push(
@@ -547,6 +594,7 @@ export class EnterpriseInvestments {
         ).values(),
       ],
       references,
+      workflowTcaSources,
     }
   }
   private async target(tx: EnterpriseReadPorts, input: PortfolioTarget) {
@@ -574,7 +622,18 @@ export class EnterpriseInvestments {
     })
     await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
       const { revision } = await this.target(tx, input)
-      await this.loadPortfolioInputs(tx, context, revision, 'enterprise.read', 'process')
+      const loaded = await this.loadPortfolioInputs(
+        tx,
+        context,
+        revision,
+        'enterprise.read',
+        'process',
+      )
+      if (
+        (await evaluatePortfolioReview(loaded, this.dependencies.hasher)).fingerprint !==
+        result.fingerprint
+      )
+        throw new PlatformError('FINGERPRINT_CHANGED')
       await tx.currentAccess.requireReadAccess(
         this.request(context, input.scope, 'enterprise.read', refs),
       )
@@ -617,7 +676,7 @@ export class EnterpriseInvestments {
         runId: evaluation.id,
         inputHash: document.inputManifestHash,
         resultHash: document.resultHash,
-        schemaVersion: 1,
+        schemaVersion: document.version,
         restrictionCodes: document.result.constraints
           .filter((x) => x.status !== 'feasible')
           .map((x) => x.reasonCode ?? 'UNCONFIRMED'),
@@ -962,11 +1021,29 @@ export class EnterpriseInvestments {
       }
       return page
     })
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess(
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess(
         this.request(context, input.scope, 'enterprise.read', references),
-      ),
-    )
+      )
+      for (const evaluation of result.items) {
+        const revision = present(
+          await tx.portfolios.getRevision(input.scope, evaluation.portfolioRevisionId),
+        )
+        const fresh = await this.fixed(
+          tx,
+          context,
+          {
+            scope: input.scope,
+            portfolioId: revision.entityId,
+            evaluationRunId: evaluation.id,
+            fingerprint: evaluation.document.fingerprint,
+          },
+          'enterprise.read',
+        )
+        if (fresh.evaluation.document.fingerprint !== evaluation.document.fingerprint)
+          throw new PlatformError('FINGERPRINT_CHANGED')
+      }
+    })
     return result
   }
   async authorizeReplay(
@@ -1552,11 +1629,14 @@ export class EnterpriseInvestments {
     const result = await this.dependencies.unitOfWork.readSnapshot((tx) =>
       this.dependencyPreview(tx, context, input),
     )
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess(
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess(
         this.request(context, input.scope, 'portfolio.write', result.references),
-      ),
-    )
+      )
+      const fresh = await this.dependencyPreview(tx, context, input)
+      if (fresh.preview.fingerprint !== result.preview.fingerprint)
+        throw new PlatformError('FINGERPRINT_CHANGED')
+    })
     return result.preview
   }
   async includeDependencies(
@@ -1611,6 +1691,7 @@ export class EnterpriseInvestments {
     input: { scope: EnterpriseScope; portfolioId: string },
   ): Promise<PortfolioDecisionRecord | null> {
     let references: readonly EnterpriseDataReference[] = []
+    let unselectedRevisionId: string | null = null
     const record = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
       await tx.currentAccess.requireReadAccess(
         this.request(context, input.scope, 'enterprise.read'),
@@ -1636,14 +1717,28 @@ export class EnterpriseInvestments {
         if (!same(revision.entityId, identity.id)) throw new PlatformError('INTEGRITY_VIOLATION')
         references = (await this.loadPortfolioInputs(tx, context, revision, 'enterprise.read'))
           .references
+        unselectedRevisionId = revision.id
       }
       return decision
     })
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess(
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess(
         this.request(context, input.scope, 'enterprise.read', references),
-      ),
-    )
+      )
+      const current = await tx.portfolios.getCurrentDecision(input.scope, input.portfolioId)
+      if (current?.id !== record?.id) throw new PlatformError('STALE_REVISION')
+      if (record)
+        await this.fixed(
+          tx,
+          context,
+          { ...input, evaluationRunId: record.evaluationRunId, fingerprint: record.fingerprint },
+          'enterprise.read',
+        )
+      else if (unselectedRevisionId) {
+        const fresh = await this.target(tx, { ...input, revisionId: unselectedRevisionId })
+        await this.loadPortfolioInputs(tx, context, fresh.revision, 'enterprise.read')
+      }
+    })
     return record
   }
   async readEvaluation(
@@ -1664,11 +1759,14 @@ export class EnterpriseInvestments {
       references = fixed.references
       return fixed.evaluation
     })
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess(
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess(
         this.request(context, input.scope, 'enterprise.read', references),
-      ),
-    )
+      )
+      const fresh = await this.fixed(tx, context, input, 'enterprise.read')
+      if (fresh.evaluation.document.fingerprint !== value.document.fingerprint)
+        throw new PlatformError('FINGERPRINT_CHANGED')
+    })
     return value
   }
   async exportCsv(
@@ -1699,11 +1797,14 @@ export class EnterpriseInvestments {
       })
       return loaded.evaluation
     })
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess(
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess(
         this.request(context, input.scope, 'enterprise.read', references),
-      ),
-    )
+      )
+      const fresh = await this.fixed(tx, context, input, 'enterprise.read')
+      if (fresh.evaluation.document.fingerprint !== fixed.document.fingerprint)
+        throw new PlatformError('FINGERPRINT_CHANGED')
+    })
     const result = fixed.document.result
     const cell = (value: string) =>
       '"' + (/^[=+\-@\t\r]/.test(value) ? "'" + value : value).replaceAll('"', '""') + '"'

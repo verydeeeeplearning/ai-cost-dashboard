@@ -1,0 +1,85 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/presentation/enterprise/decision-home-date-time.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/presentation/enterprise/decision-home-date-time.test.ts (4 tests | 4 failed) 11ms
+   ❯ 작업 기한의 업무 시간대 입력 (4)
+     × 서울의 날짜·시각을 UTC로 정확히 저장하고 같은 지역 시각으로 다시 엽니다 6ms
+     × 분 단위·빈 기한과 45분 시차를 정확히 처리합니다 1ms
+     × 존재하지 않는 날짜와 DST 시각을 거부합니다 2ms
+     × DST로 두 번 나타나는 시각을 임의로 고르지 않습니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/decision-home-date-time.test.ts > 작업 기한의 업무 시간대 입력 > 서울의 날짜·시각을 UTC로 정확히 저장하고 같은 지역 시각으로 다시 엽니다
+AssertionError: expected null to be '2026-10-11T00:10:11.000Z' // Object.is equality
+
+- Expected:
+"2026-10-11T00:10:11.000Z"
+
++ Received:
+null
+
+ ❯ test/unit/presentation/enterprise/decision-home-date-time.test.ts:5:69
+      3| describe('작업 기한의 업무 시간대 입력',()=>{
+      4|   it('서울의 날짜·시각을 UTC로 정확히 저장하고 같은 지역 시각으로 다시 엽니다',()=>{
+      5|     expect(homeDateTimeInstant('2026-10-11T09:10:11','Asia/Seoul')).to…
+       |                                                                     ^
+      6|     expect(homeDateTimeInput('2026-10-11T00:10:11.000Z','Asia/Seoul'))…
+      7|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/decision-home-date-time.test.ts > 작업 기한의 업무 시간대 입력 > 분 단위·빈 기한과 45분 시차를 정확히 처리합니다
+AssertionError: expected null to be '2026-10-11T03:25:00.000Z' // Object.is equality
+
+- Expected:
+"2026-10-11T03:25:00.000Z"
+
++ Received:
+null
+
+ ❯ test/unit/presentation/enterprise/decision-home-date-time.test.ts:10:70
+      8|   it('분 단위·빈 기한과 45분 시차를 정확히 처리합니다',()=>{
+      9|     expect(homeDateTimeInstant('','Asia/Seoul')).toBeNull()
+     10|     expect(homeDateTimeInstant('2026-10-11T09:10','Asia/Kathmandu')).t…
+       |                                                                      ^
+     11|   })
+     12|   it('존재하지 않는 날짜와 DST 시각을 거부합니다',()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/decision-home-date-time.test.ts > 작업 기한의 업무 시간대 입력 > 존재하지 않는 날짜와 DST 시각을 거부합니다
+AssertionError: expected [Function] to throw an error
+ ❯ test/unit/presentation/enterprise/decision-home-date-time.test.ts:13:70
+     11|   })
+     12|   it('존재하지 않는 날짜와 DST 시각을 거부합니다',()=>{
+     13|     expect(()=>homeDateTimeInstant('2026-02-30T09:10','Asia/Seoul')).t…
+       |                                                                      ^
+     14|     expect(()=>homeDateTimeInstant('2026-03-08T02:30','America/New_Yor…
+     15|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/decision-home-date-time.test.ts > 작업 기한의 업무 시간대 입력 > DST로 두 번 나타나는 시각을 임의로 고르지 않습니다
+AssertionError: expected [Function] to throw an error
+ ❯ test/unit/presentation/enterprise/decision-home-date-time.test.ts:17:76
+     15|   })
+     16|   it('DST로 두 번 나타나는 시각을 임의로 고르지 않습니다',()=>{
+     17|     expect(()=>homeDateTimeInstant('2026-11-01T01:30','America/New_Yor…
+       |                                                                            ^
+     18|     expect(homeDateTimeInstant('2026-11-01T02:30','America/New_York'))…
+     19|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  08:49:49
+   Duration  216ms (transform 45%, import 27%, tests 18%, worker 9%)
+
+ ELIFECYCLE  Test failed. See above for more details.

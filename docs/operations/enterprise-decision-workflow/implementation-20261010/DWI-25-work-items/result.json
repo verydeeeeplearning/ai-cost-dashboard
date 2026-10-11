@@ -1,0 +1,116 @@
+{
+  "migration": {
+    "file": "drizzle/0071_decision_work_item_management.sql",
+    "actualPostgresUpgradeVerified": false,
+    "when": 1791770400006,
+    "existing0070Unchanged": true
+  },
+  "task": "DWI-25 work-item management backend",
+  "status": "implemented_scoped_verified",
+  "recordedAt": "2026-10-11T00:18:47.411808Z",
+  "tests": {
+    "lint": "dwi25-lint-final01",
+    "partialRightsRed": "dwi25-green05",
+    "tests": 9,
+    "red": "dwi25-red01",
+    "files": 3,
+    "green": "dwi25-final-green02",
+    "format": "dwi25-format-check02"
+  },
+  "boundaries": {
+    "cursorLifetimeMinutes": 15,
+    "actualPostgresConcurrentRaceVerified": false,
+    "maximumAssignees": 200,
+    "uiAndHome": "separate worker integration",
+    "enginePinnedFilesChanged": false,
+    "maximumScanned": 500,
+    "customerConnection": "held",
+    "automaticMetricConsumerImplemented": false
+  },
+  "sources": [
+    {
+      "sha256": "ee9283e23d7fc2e40a64f27c7f96393f7c8c20ea99a3ffec6fc79581c6aba5fc",
+      "path": "src/domain/enterprise/decision-work-item.ts"
+    },
+    {
+      "sha256": "91439df94bc10f3526890faa5e32e17661552c7383f4f1f0941969c49cb058c7",
+      "path": "src/application/enterprise/dtos/decision-work-items.ts"
+    },
+    {
+      "sha256": "c2a25054908988e05b0b5897ffcddbcd4a1e53ee2d5136615b50dfdbe49dd6e5",
+      "path": "src/application/enterprise/ports/decision-work-items.ts"
+    },
+    {
+      "sha256": "e613aca0a99f57c8f7ad931103e613b12d103be32a92fb547cd6ba11984f818c",
+      "path": "src/application/enterprise/ports/observation-unit-of-work.ts"
+    },
+    {
+      "sha256": "81d10cd32b7337116a7114672b0ce353f169f8eb9ca87d1fb278217da1326ef0",
+      "path": "src/application/enterprise/ports/decision-work-signal-store.ts"
+    },
+    {
+      "sha256": "6571edc61f710534ce3c813ea93adc23c4d6ac21105d6324fc51a1938e3c9612",
+      "path": "src/application/enterprise/use-cases/manage-decision-work-items.ts"
+    },
+    {
+      "sha256": "97895fca9fc39a61f441f379748de52fc9f85d7ac5dda637fdea5da5e81d1009",
+      "path": "src/application/enterprise/use-cases/manage-decision-work-signals.ts"
+    },
+    {
+      "sha256": "ba2e5f80e8c3daefe504a8abd35541720c78db5a2d2548fcf429206bd71bfbf2",
+      "path": "src/infrastructure/db/repositories/decision-work-item-reader.ts"
+    },
+    {
+      "sha256": "d08820a30a36cbf8ad3d9b7b34c0bef0c6141764229a363bd7ed58e9795c4987",
+      "path": "src/infrastructure/db/repositories/decision-work-signal-store.ts"
+    },
+    {
+      "sha256": "fdb9e8d4eb69fa7bad56f6d2b0e32d4bb8bc3fd3e61ab37e5d2aac1e20223014",
+      "path": "src/infrastructure/db/enterprise-observation-unit-of-work.ts"
+    },
+    {
+      "sha256": "f62d6f98655eea4f9fa2fa08f5966f16ec923fc492677ebe9a643778f9c47656",
+      "path": "src/infrastructure/db/schema/enterprise-work-items.ts"
+    },
+    {
+      "sha256": "7cfbc38e8601d706069542f317fb116e65bef2f7ae0e75c8af04755b699c881e",
+      "path": "src/infrastructure/db/schema/index.ts"
+    },
+    {
+      "sha256": "4d551979eab13a74275a3f0251b7fa3d0d11c0299be7cff22a712d6a029aea97",
+      "path": "src/infrastructure/persistence/decision-work-signal-schema.ts"
+    },
+    {
+      "sha256": "005ac487bd02bd7fcca7d6db6c68d3aee683167c69782f849efad64bf73b3d78",
+      "path": "src/infrastructure/http/routes/enterprise-decision-work-items-api.ts"
+    },
+    {
+      "sha256": "c33a06207f4059bba3256011eeb84ca5b111359f485cc56c1dc3bf7389afbb34",
+      "path": "src/domain/platform/audit/audit-action.ts"
+    },
+    {
+      "sha256": "59cc356b84d830bb9c5df3f941fb9a71d9ae607e0862d038cb5f128a309613be",
+      "path": "src/presentation/copy.ts"
+    },
+    {
+      "sha256": "43b06b091bdbfc1ea9c833d7e140282b55ee32f7851caff82a399d6101a99242",
+      "path": "test/unit/domain/enterprise/decision-work-item.test.ts"
+    },
+    {
+      "sha256": "0c4a20bc07a31366a80c07a8ed64070b8727dea776bf05ccb13380023f209a10",
+      "path": "test/integration/http/enterprise/decision-work-items.test.ts"
+    },
+    {
+      "sha256": "4ae867d103b8edc47d8418381067ac9ff670359f57e6cdd87021af89875d8c4f",
+      "path": "drizzle/0071_decision_work_item_management.sql"
+    },
+    {
+      "sha256": "67d4e420f23c3af04c2197301ad87e01bed5178f3ff15f8e855ce0f8856905d4",
+      "path": "drizzle/meta/0071_snapshot.json"
+    },
+    {
+      "sha256": "82ca5b231d15a1f8fbf72a1506bfc4570d7c608d6ff720e46d6a671b139fbf3b",
+      "path": "drizzle/meta/_journal.json"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-work-items.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-work-items.test.ts [ test/integration/http/enterprise/decision-work-items.test.ts ]
+Error: Cannot find package '@/infrastructure/http/routes/enterprise-decision-work-items-api' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/decision-work-items.test.ts
+ ❯ test/integration/http/enterprise/decision-work-items.test.ts:2:1
+      1| import {describe,it,expect} from 'vitest'
+      2| import {createDecisionWorkItemRoutes} from '@/infrastructure/http/rout…
+       | ^
+      3| describe('실제 작업 관리 경로',()=>{it('기존 업무 CAS 명령에 연결합니다',()=>expect(create…
+      4|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 passed (2)
+   Start at  09:01:41
+   Duration  419ms (transform 62%, import 23%, worker 10%, tests 5%)
+

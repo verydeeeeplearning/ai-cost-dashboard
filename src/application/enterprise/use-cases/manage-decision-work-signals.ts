@@ -1,3 +1,4 @@
+import { advanceWorkItemManagement } from '@/domain/enterprise/decision-work-item'
 import { assertEnterpriseWriterEnabled, type EnterpriseCapabilities } from '../capabilities'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import type { Hasher } from '@/application/ports/hasher'
@@ -51,7 +52,7 @@ export class ManageDecisionWorkSignals {
       ),
     }
   }
-  private async access(
+  async requireSourceAccess(
     c: RequestContext,
     scope: EnterpriseScope,
     ids: readonly string[],
@@ -169,13 +170,14 @@ export class ManageDecisionWorkSignals {
       syntheticDependency: value.syntheticDependency,
       fields: {
         state:
-          value.occurrence.status === 'cleared'
+          value.management?.stateOverride ??
+          (value.occurrence.status === 'cleared'
             ? 'resolved'
             : value.occurrence.status === 'deferred'
               ? 'waiting'
               : fields?.state === 'in_progress'
                 ? 'in_progress'
-                : 'open',
+                : 'open'),
         title: fields?.title ?? '고정 원천의 변화 신호 검토',
         ownerRole: fields?.ownerRole ?? 'enterprise-review',
         assigneeUserId: fields?.assigneeUserId ?? null,
@@ -243,7 +245,7 @@ export class ManageDecisionWorkSignals {
     confirmedCorrection: string | null = null,
   ) {
     if (!tx.workSignals || this.deps.capabilities?.decisions === false) return null
-    await this.access(c, scope, [sourceRevisionId], tx, 'process')
+    await this.requireSourceAccess(c, scope, [sourceRevisionId], tx, 'process')
     const source = await tx.observations.getRevision(scope, 'review_signal', sourceRevisionId)
     if (!source || source.recordKind !== 'review_signal') throw new PlatformError('NOT_FOUND')
     const condition = await tx.observations.getRevision(
@@ -306,7 +308,7 @@ export class ManageDecisionWorkSignals {
     if (!bundle) return null
     const prior = await tx.workSignals.find(scope, bundle.naturalKey)
     if (prior) {
-      await this.access(
+      await this.requireSourceAccess(
         c,
         scope,
         prior.sources.map((s) => s.revisionId),
@@ -340,7 +342,16 @@ export class ManageDecisionWorkSignals {
       {
         ...scope,
         format: 'ai-cost-dashboard/decision-work-signal',
-        version: 1,
+        version: prior?.version ?? 1,
+        ...(prior?.management
+          ? {
+              management: advanceWorkItemManagement(
+                prior.management,
+                reduction.state.occurrence,
+                reduction.action === 'resume',
+              ),
+            }
+          : {}),
         workItemId: prior?.workItemId ?? this.deps.ids.next(),
         syntheticDependency: bundle.syntheticDependency || prior?.syntheticDependency === true,
         serviceId: source.serviceId,
@@ -379,7 +390,7 @@ export class ManageDecisionWorkSignals {
     const work = async (tx: ObservationTransactionalPorts) => {
       const prior = await tx.workSignals?.get(input.scope, input.workItemId)
       if (!prior) throw new PlatformError('NOT_FOUND')
-      await this.access(
+      await this.requireSourceAccess(
         c,
         input.scope,
         prior.sources.map((s) => s.revisionId),
@@ -401,13 +412,27 @@ export class ManageDecisionWorkSignals {
         prior.generation !== input.expectedGeneration
       )
         throw new PlatformError('REVISION_CONFLICT')
-      if (prior.occurrence.status === 'cleared')
+      if (
+        prior.occurrence.status === 'cleared' ||
+        (prior.management?.stateOverride &&
+          ['resolved', 'dismissed'].includes(prior.management.stateOverride))
+      )
         throw new PlatformError('INVALID_CHANGE_SET_TRANSITION')
       return this.save(
         c,
         tx,
         {
           ...prior,
+          ...(prior.version === 2
+            ? {
+                management: {
+                  stateOverride: 'waiting' as const,
+                  occurrence: prior.occurrence.occurrence,
+                  commandId: input.commandId,
+                  commandHash,
+                },
+              }
+            : {}),
           occurrence: { ...prior.occurrence, status: 'deferred', deferUntil: input.deferUntil },
           transition: 'defer',
           notify: false,
@@ -435,7 +460,7 @@ export class ManageDecisionWorkSignals {
       organizationId: input.scope.organizationId,
       action: 'enterprise.write',
     })
-    await this.access(
+    await this.requireSourceAccess(
       c,
       input.scope,
       v.sources.map((s) => s.revisionId),
@@ -447,7 +472,7 @@ export class ManageDecisionWorkSignals {
     const check = async (tx: ObservationReadPorts) => {
       const v = await tx.workSignals?.get(input.scope, input.workItemId)
       if (!v) throw new PlatformError('NOT_FOUND')
-      await this.access(
+      await this.requireSourceAccess(
         c,
         input.scope,
         v.sources.map((s) => s.revisionId),

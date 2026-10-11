@@ -11,6 +11,9 @@ import type { EvaluatePortfolioInput } from '@/application/enterprise/dtos/portf
 import type { AlternativeRevision } from '@/domain/enterprise/alternative'
 import type { ResourcePoolRevision, ResourceUsageRevision } from '@/domain/enterprise/resource-pool'
 import { evaluatePortfolioReview } from '@/application/enterprise/use-cases/evaluate-portfolio'
+import { evaluateArchivedPortfolioReview } from '@/infrastructure/enterprise/archives/enterprise-portfolio-v1.mjs'
+import { DrizzleTcaEvaluationRepository } from './tca-evaluation-repository'
+import { DrizzleCostLedgerRepository } from './tca-ledger-repository'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import { assertSameEnterpriseScope, type EnterpriseScope } from '@/domain/enterprise/context'
 import type { BusinessService } from '@/domain/enterprise/business-service'
@@ -80,22 +83,45 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
     const alternatives: AlternativeRevision[] = [],
       decisionDocuments: EvaluatePortfolioInput['decisionDocuments'][number][] = [],
       pools: ResourcePoolRevision[] = [],
-      usages: ResourceUsageRevision[] = []
+      usages: ResourceUsageRevision[] = [],
+      workflowTcaSources: NonNullable<EvaluatePortfolioInput['workflowTcaSources']>[number][] = []
+    const tcaEvaluations = new DrizzleTcaEvaluationRepository(this.database)
+    const costLedgers = new DrizzleCostLedgerRepository(this.database)
     for (const choice of value.choices) {
       const alternative = await cases.getAlternativeRevision(value, choice.alternativeRevisionId),
-        evaluation = await evaluations.getById(value, choice.evaluationRunId)
+        evaluation =
+          (await evaluations.getById(value, choice.evaluationRunId)) ??
+          (await evaluations.getWorkflowById(value, choice.evaluationRunId))
+      const manifest = evaluation?.document.result.inputManifest
+      const caseInput = manifest && ('caseInput' in manifest ? manifest.caseInput : manifest)
       if (
         !alternative ||
         !evaluation ||
         !sameInvestmentId(alternative.caseRevisionId, choice.caseRevisionId) ||
         !sameInvestmentId(evaluation.caseRevisionId, choice.caseRevisionId) ||
         evaluation.document.fingerprint !== choice.evaluationFingerprint ||
-        !evaluation.document.result.inputManifest.alternativeRevisions.some(
+        !caseInput?.alternativeRevisions.some(
           (ref) =>
             sameInvestmentId(ref.id, alternative.id) && ref.payloadHash === alternative.payloadHash,
         )
       )
         throw new PlatformError('NOT_FOUND')
+      if (evaluation.document.format === 'ai-cost-dashboard/decision-workflow-evaluation')
+        for (const pin of evaluation.document.result.inputManifest.tcaInputs) {
+          if (workflowTcaSources.some((source) => source.runId === pin.runId)) continue
+          const tca = await tcaEvaluations.getById(value, pin.runId)
+          if (!tca) throw new PlatformError('INTEGRITY_VIOLATION')
+          const boundary = await costLedgers.getBoundaryRevision(
+            value,
+            tca.document.inputManifest.boundaryRevisionId,
+          )
+          const ledger = await costLedgers.getLedgerRevision(
+            value,
+            tca.document.inputManifest.ledgerRevisionId,
+          )
+          if (!boundary || !ledger) throw new PlatformError('INTEGRITY_VIOLATION')
+          workflowTcaSources.push({ runId: tca.id, document: tca.document, boundary, ledger })
+        }
       if (!alternatives.some((row) => sameInvestmentId(row.id, alternative.id)))
         alternatives.push(alternative)
       if (!decisionDocuments.some((row) => sameInvestmentId(row.evaluationRunId, evaluation.id)))
@@ -140,7 +166,14 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
       )
         throw new PlatformError('VALIDATION_FAILED')
     }
-    return { portfolio: value, alternatives, resources: pools, usages, decisionDocuments }
+    return {
+      portfolio: value,
+      alternatives,
+      resources: pools,
+      usages,
+      decisionDocuments,
+      workflowTcaSources,
+    }
   }
   async getRevision(scope: EnterpriseScope, id: string): Promise<PortfolioRevision | null> {
     const rows = await this.database.execute(
@@ -280,10 +313,9 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
       document.result.inputManifest.portfolioPayloadHash !== portfolio.payloadHash
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
-    const recomputed = await evaluatePortfolioReview(
-      await this.inputs(portfolio),
-      new NodeSha256Hasher(),
-    )
+    const recomputed = await (
+      document.version === 1 ? evaluateArchivedPortfolioReview : evaluatePortfolioReview
+    )(await this.inputs(portfolio), new NodeSha256Hasher())
     assertInvestmentRows(document, recomputed)
     return document
   }
@@ -293,7 +325,7 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
     enterpriseUuidSchema.parse(value.createdBy)
     const document = await this.validateEvaluation(value)
     await this.database.execute(
-      sql`insert into enterprise_portfolio_evaluations (id,organization_id,data_mode,portfolio_revision_id,fingerprint,input_manifest_hash,result_hash,format,version,engine_version,created_at,created_by,payload) values (${value.id},${value.organizationId},${value.dataMode},${value.portfolioRevisionId},${document.fingerprint},${document.inputManifestHash},${document.resultHash},${document.format},1,${document.engineVersion},${new Date(value.createdAt)},${value.createdBy},${JSON.stringify(document)}::jsonb)`,
+      sql`insert into enterprise_portfolio_evaluations (id,organization_id,data_mode,portfolio_revision_id,fingerprint,input_manifest_hash,result_hash,format,version,engine_version,created_at,created_by,payload) values (${value.id},${value.organizationId},${value.dataMode},${value.portfolioRevisionId},${document.fingerprint},${document.inputManifestHash},${document.resultHash},${document.format},${document.version},${document.engineVersion},${new Date(value.createdAt)},${value.createdBy},${JSON.stringify(document)}::jsonb)`,
     )
   }
   async getEvaluation(

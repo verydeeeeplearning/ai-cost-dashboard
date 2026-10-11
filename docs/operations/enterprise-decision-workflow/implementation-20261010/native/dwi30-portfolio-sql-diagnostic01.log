@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts (5 tests | 1 failed | 4 skipped) 15009ms
+   ❯ 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 (4)
+     × 실제 E1 원가로 preview·freeze하고 component를 더하지 않으며 현금은 미확인입니다 3588ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 > 실제 E1 원가로 preview·freeze하고 component를 더하지 않으며 현금은 미확인입니다
+AssertionError: {"code":"INTERNAL_ERROR","message":"작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-7"} operator does not exist: boolean -> unknown: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/portfolio-workflow-costs.test.ts:200:71
+    198|     const diagnosticSpy=vi.spyOn(fixture.f.unitOfWork,'writeSnapshot')…
+    199|     const stored=await freeze(document.fingerprint).finally(()=>diagno…
+    200|     expect(stored.status, JSON.stringify(stored.body)+' '+sqlFailure).…
+       |                                                                       ^
+    201|     fixed = stored.body as StoredPortfolioEvaluation
+    202|     const audit = await fixture.f.f.database.client.query<{ details: {…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  09:39:57
+   Duration  22.62s (tests 67%, transform 24%, import 9%)
+

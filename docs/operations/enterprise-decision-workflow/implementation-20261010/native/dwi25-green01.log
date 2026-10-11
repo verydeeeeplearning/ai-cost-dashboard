@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-work-items.test.ts (1 test | 1 failed) 6052ms
+   ❯ 실제 작업 관리 SQL·HTTP (1)
+     × 관리 CAS·재전송·서버 정렬·종료 보호와 보류 재개를 저장합니다 6051ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-work-items.test.ts > 실제 작업 관리 SQL·HTTP > 관리 CAS·재전송·서버 정렬·종료 보호와 보류 재개를 저장합니다
+AssertionError: expected 409 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 409
+
+ ❯ test/integration/http/enterprise/decision-work-items.test.ts:51:129
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  09:04:32
+   Duration  13.54s (tests 46%, transform 41%, import 13%)
+

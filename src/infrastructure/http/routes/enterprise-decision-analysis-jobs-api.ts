@@ -51,7 +51,7 @@ function query<T>(request: Request, schema: z.ZodType<T>): T {
   if (!result.success) throw new PlatformError('MALFORMED_REQUEST')
   return result.data
 }
-export function createDecisionAnalysisJobRoutes(deps: EnterpriseDecisionApiDependencies) {
+export function createDecisionAnalysisServices(deps: EnterpriseDecisionApiDependencies) {
   const decisions = new EnterpriseDecisions(deps)
   const sensitivity = new HydrateDecisionSensitivity({
     ...deps,
@@ -75,6 +75,10 @@ export function createDecisionAnalysisJobRoutes(deps: EnterpriseDecisionApiDepen
     },
   })
   const status = new ReadDecisionAnalysisStatus({ ...deps, decisions, jobs, sensitivity })
+  return { decisions, sensitivity, jobs, status }
+}
+export function createDecisionAnalysisJobRoutes(deps: EnterpriseDecisionApiDependencies) {
+  const { decisions, sensitivity, jobs, status } = createDecisionAnalysisServices(deps)
   const headers = { 'Cache-Control': 'private, no-store', 'Retry-After': '2' }
   const base = '/api/organizations/:organizationId/enterprise'
   const scope = (params: RouteParams, dataMode: 'demo' | 'customer') => ({

@@ -44,6 +44,12 @@ export class DrizzleDecisionWorkSignalStore implements DecisionWorkSignalStore {
     )
     return r.rows.length === 1
   }
+  async getRevision(scope: EnterpriseScope, id: string) {
+    const r = await this.db.execute(
+      sql`select * from enterprise_work_signal_revisions where organization_id=${scope.organizationId}::uuid and data_mode=${scope.dataMode} and workflow_revision_id=${id}::uuid`,
+    )
+    return r.rows[0] ? this.row(r.rows[0], scope) : null
+  }
   async get(scope: EnterpriseScope, id: string) {
     const r = await this.db.execute(
       sql`select s.* from enterprise_workflow_records w join enterprise_work_signal_revisions s on s.workflow_revision_id=w.current_revision_id and s.work_item_id=w.id and s.organization_id=w.organization_id and s.data_mode=w.data_mode where w.organization_id=${scope.organizationId}::uuid and w.data_mode=${scope.dataMode} and w.id=${id}::uuid and w.kind='work_item'`,

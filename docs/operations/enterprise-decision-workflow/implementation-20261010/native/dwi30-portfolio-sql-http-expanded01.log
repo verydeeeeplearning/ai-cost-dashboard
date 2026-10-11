@@ -1,0 +1,75 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts (4 tests | 4 failed) 14700ms
+   ❯ 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 (3)
+     × 실제 E1 원가로 preview·freeze하고 component를 더하지 않으며 현금은 미확인입니다 2157ms
+     × 공개 처리권만 회수하면 기존 고정 GET·보고는 유지하고 새 preview와 동일키 freeze도 거부합니다 19ms
+     × 첫 읽기 종료 후 원천 읽기권을 회수하면 마지막 snapshot이 고정 GET과 보고를 거부합니다 2ms
+   ❯ 기존 v1 포트폴리오 SQL 원문 보존 (1)
+     × 보관 계산으로 만든 기존 문서를 신규 repository와 HTTP GET에서 그대로 읽습니다 1030ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 > 실제 E1 원가로 preview·freeze하고 component를 더하지 않으며 현금은 미확인입니다
+TypeError: tx.costLedgers.getRevision is not a function
+ ❯ test/integration/http/enterprise/portfolio-workflow-costs.test.ts:73:83
+     71|       const original = workflow.document.result.inputManifest.tcaInput…
+     72|       expect(pin).toMatchObject(original)
+     73|       const ledger = await fixture.f.unitOfWork.readSnapshot(tx => tx.…
+       |                                                                                   ^
+     74|       expect(ledger?.payloadHash).toBe(pin.ledgerHash)
+     75|       expect(pin.economicEventIds).toEqual([...new Set(ledger!.lines.m…
+ ❯ src/infrastructure/db/enterprise-unit-of-work.ts:356:16
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 > 공개 처리권만 회수하면 기존 고정 GET·보고는 유지하고 새 preview와 동일키 freeze도 거부합니다
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ read test/integration/http/enterprise/portfolio-workflow-costs.test.ts:33:146
+
+ ❯ test/integration/http/enterprise/portfolio-workflow-costs.test.ts:117:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 > 첫 읽기 종료 후 원천 읽기권을 회수하면 마지막 snapshot이 고정 GET과 보고를 거부합니다
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ read test/integration/http/enterprise/portfolio-workflow-costs.test.ts:33:146
+
+ ❯ test/integration/http/enterprise/portfolio-workflow-costs.test.ts:140:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 기존 v1 포트폴리오 SQL 원문 보존 > 보관 계산으로 만든 기존 문서를 신규 repository와 HTTP GET에서 그대로 읽습니다
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  {
+-   "createdAt": "2026-10-07T00:00:00Z",
++   "createdAt": "2026-10-07T00:00:00.000Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "dataMode": "demo",
+    "document": {
+      "engineVersion": "enterprise-portfolio-1.0.0",
+      "fingerprint": "533a512f2014638381965becff8ba23693c8211182e902b528055ce8a998c39b",
+
+ ❯ test/integration/http/enterprise/portfolio-workflow-costs.test.ts:164:29
+    162|       const response=await callRoute(routes.portfolioEvaluationRead,f.…
+    163|       expect(response.status,JSON.stringify(response.body)).toBe(200)
+    164|       expect(response.body).toEqual(fixed)
+       |                             ^
+    165|       expect(document.version).toBe(1)
+    166|       expect('workflowCostOverlays' in document.result.inputManifest).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  09:22:30
+   Duration  21.59s (tests 69%, transform 23%, import 8%)
+

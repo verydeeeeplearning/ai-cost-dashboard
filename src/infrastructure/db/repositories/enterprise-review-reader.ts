@@ -247,6 +247,7 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
         status = links.some((l) => l.status === 'linked') ? 'budget_linked' : 'authorized'
       }
       return {
+        scope,
         candidate: {
           key: `portfolio:${runId}`,
           createdAt: row.createdAt,

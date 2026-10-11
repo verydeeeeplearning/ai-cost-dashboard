@@ -1,0 +1,11 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/enterprise/portfolio-workflow-costs.test.ts(218,19): error TS2339: Property 'approvals' does not exist on type '{}'.
+test/integration/http/enterprise/portfolio-workflow-costs.test.ts(219,19): error TS2339: Property 'budgets' does not exist on type '{}'.
+test/unit/presentation/enterprise/decision-home-client.test.tsx(69,9): error TS2322: Type '{ reason: any; revisionId: string; generation: number; ownerRole: any; assigneeUserId: any; assignmentStatus: string; dueAt: string | null; state: "open" | "in_progress" | "waiting" | "resolved" | "dismissed"; ... 10 more ...; canManage: boolean; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'DecisionWorkItemDto'.
+  Type '{ reason: any; revisionId: string; generation: number; ownerRole: any; assigneeUserId: any; assignmentStatus: string; dueAt: string | null; state: DecisionWorkItemState; ... 10 more ...; canManage: boolean; }' is not assignable to type 'DecisionWorkItemDto'.
+    Types of property 'assignmentStatus' are incompatible.
+      Type 'string' is not assignable to type '"assigned" | "role_unassigned" | "assignee_inactive"'.
+ ELIFECYCLE  Command failed with exit code 2.

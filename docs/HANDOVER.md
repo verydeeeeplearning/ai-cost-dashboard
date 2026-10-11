@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-11 담당 작업·검토 홈·투자 원가 연결:** 담당·기한·보류·상태 관리와 고정 안건의 비용 추이를 검토 홈에 연결했습니다. portfolio v1을 보관하고 v2에 workflow/TCA 원가와 현재 권리 검사를 연결했습니다. [통합 기록](operations/enterprise-decision-workflow/implementation-20261010/work-home-20261011/README.md)의 최종 증거와 남은 항목을 따릅니다. 전체 현황·자동 변화 소비자·G08/G09·전체 승인 여정과 최종 검증은 남았습니다. 48 DWI는 verified_local 7개/implemented_local 1개/in_progress 22개/planned 18개이며 기존 55/180 범위는 유지합니다. 실제 고객·운영 DB·push·배포는 하지 않습니다. 앞으로도 병렬 작업은 GPT-6.1 Sol을 사용합니다.
+
 **2026-10-11 공개 임금 선택·결정 화면·신호 저장:** 공개 임금의 후보 조회·명시 선택과 고정 근거 재조회, D02 선택·보류·기각 화면, workflow 보고 조회와 변화 신호의 저장 명령을 연결했습니다. [통합 기록](operations/enterprise-decision-workflow/implementation-20261010/decision-actions-20261011/README.md)의 최종 증거를 따릅니다. 다중 역할·거시, 신호 목록·담당·우선순위, 투자 조합의 workflow 원가 소비와 전체 검증은 남았습니다. 실제 고객·운영 반영은 하지 않으며 전체 48 DWI·기존 55/180 범위를 유지합니다. 병렬 작업 모델은 GPT-6.1 Sol입니다.
 
 **2026-10-11 공개 임금·고정 검토·결정 기록:** 공개 임금을 명시 채택한 모델2에서 확인된 임금 부분과 미확인 사용자 부담을 원장·TCA·후속 평가로 연결했습니다. 기존 운영 단가와 고정 결과는 보존합니다. D03 미리보기·충돌 처리와 workflow 결정 기록 지원도 추가했습니다. [통합 기록](operations/enterprise-decision-workflow/implementation-20261010/labor-review-20261011/README.md)을 따릅니다. 신호 정책의 실제 저장·화면, 임금 선택 화면·다중 역할, 보고 경로와 전체 검증은 남아 있습니다. CUA 브라우저 연결 부재로 실화면 검증은 미완료이며 운영 반영은 하지 않았습니다. 전체 48 DWI·기존 55/180 범위와 GPT-6.1 Sol 병렬 작업을 유지합니다.

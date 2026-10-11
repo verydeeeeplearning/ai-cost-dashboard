@@ -195,3 +195,5 @@ export * from './enterprise-analysis-models'
 export * from './enterprise-service-quality-bindings'
 
 export * from './enterprise-work-signals'
+
+export * from './enterprise-work-items'

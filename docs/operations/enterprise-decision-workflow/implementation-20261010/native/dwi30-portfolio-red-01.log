@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/portfolio-workflow-costs.test.ts (1 test | 1 failed) 60ms
+   ❯ 워크플로 실제 원가를 고정 투자조합에 적용 (1)
+     × component 400만원을 더하지 않고 공개 임금 부분 원가 700만원과 부담 미확인을 유지합니다 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 원가를 고정 투자조합에 적용 > component 400만원을 더하지 않고 공개 임금 부분 원가 700만원과 부담 미확인을 유지합니다
+AssertionError: expected 'calculated' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "calculated"
+
+ ❯ test/unit/domain/enterprise/portfolio-workflow-costs.test.ts:21:25
+     19|     const result = evaluatePortfolio({ portfolio: portfolioFixture([0]…
+     20|     const cost = result.costs.period_cost
+     21|     expect(cost.status).toBe('unknown')
+       |                         ^
+     22|     if (cost.status !== 'unknown') throw new Error('부담 미확인이 유지되지 않았습니다…
+     23|     expect(cost.knownPartial?.amount.toString()).toBe('7000000')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:55:37
+   Duration  425ms (transform 61%, tests 22%, import 15%, worker 2%)
+

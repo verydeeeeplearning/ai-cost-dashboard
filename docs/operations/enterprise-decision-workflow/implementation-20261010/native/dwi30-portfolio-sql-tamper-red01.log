@@ -1,0 +1,61 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts (5 tests | 2 failed) 43621ms
+   ❯ 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 (4)
+     × 실제 E1 원가로 preview·freeze하고 component를 더하지 않으며 현금은 미확인입니다 17943ms
+     × 원문을 다시 해시해도 부분 금액·완전성·native pin·부모 사건 변조는 SQL에서 거부합니다 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 > 실제 E1 원가로 preview·freeze하고 component를 더하지 않으며 현금은 미확인입니다
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/integration/http/enterprise/portfolio-workflow-costs.test.ts:236:29
+    234|     try {
+    235|       expect((await read()).status).toBe(403)
+    236|       expect(readSnapshots).toBe(2)
+       |                             ^
+    237|       expect(await counts()).toEqual(before)
+    238|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 > 원문을 다시 해시해도 부분 금액·완전성·native pin·부모 사건 변조는 SQL에서 거부합니다
+AssertionError: promise resolved "{ rows: [], fields: [], …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "affectedRows": 1,
++   "command": "INSERT",
++   "fields": [],
++   "rowCount": 1,
++   "rows": [],
+  }
+
+ ❯ test/integration/http/enterprise/portfolio-workflow-costs.test.ts:328:8
+    326|           ],
+    327|         ),
+    328|       ).rejects.toThrow()
+       |        ^
+    329|     }
+    330|     expect(await counts()).toEqual(before)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  09:27:04
+   Duration  50.40s (tests 87%, transform 10%, import 4%)
+

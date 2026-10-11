@@ -2,7 +2,12 @@ import 'server-only'
 import { z } from 'zod'
 import type { PortfolioConstraint } from '@/domain/enterprise/portfolio'
 import type { PortfolioConstraintManifest } from '@/domain/enterprise/portfolio-evaluation'
-import type { PortfolioEvaluationDocument } from '@/application/enterprise/dtos/portfolio-evaluation'
+import type {
+  PortfolioEvaluationDocument,
+  LegacyPortfolioEvaluationDocument,
+  CurrentPortfolioEvaluationDocument,
+} from '@/application/enterprise/dtos/portfolio-evaluation'
+import { PORTFOLIO_ENGINE_ARTIFACT_HASH } from '@/application/enterprise/portfolio-engine-artifact'
 import {
   enterpriseCostValueSchema,
   enterpriseDecimalSchema,
@@ -87,7 +92,7 @@ const result = z.strictObject({
     realizedRoi: z.literal(false),
   }),
 })
-export const portfolioEvaluationDocumentSchema = z
+const legacyPortfolioEvaluationDocumentSchema = z
   .strictObject({
     format: z.literal('ai-cost-dashboard/portfolio-evaluation'),
     version: z.literal(1),
@@ -111,7 +116,86 @@ export const portfolioEvaluationDocumentSchema = z
       value.fingerprint !== fingerprint
     )
       context.addIssue({ code: 'custom', message: '고정 조합 평가의 해시가 일치하지 않습니다.' })
-  }) satisfies z.ZodType<PortfolioEvaluationDocument>
+  }) satisfies z.ZodType<LegacyPortfolioEvaluationDocument>
+const overlay = z.strictObject({
+  ...enterpriseScopeSchema.shape,
+  choiceId: enterpriseUuidSchema,
+  alternativeRevisionId: enterpriseUuidSchema,
+  alternativePayloadHash: investmentHashSchema,
+  evaluationRunId: enterpriseUuidSchema,
+  evaluationFingerprint: investmentHashSchema,
+  inputManifestHash: investmentHashSchema,
+  resultHash: investmentHashSchema,
+  engineArtifactHash: investmentHashSchema,
+  period: enterprisePeriodSchema,
+  currency: investmentCurrencySchema,
+  recognitionBasis: z.enum(['cash', 'period_cost']),
+  costScope: z.enum(['full_tca', 'direct_only', 'unknown']),
+  cost: enterpriseCostValueSchema,
+  syntheticDependency: z.boolean(),
+  tcaInputs: z
+    .array(
+      z.strictObject({
+        alternativeRevisionId: enterpriseUuidSchema,
+        runId: enterpriseUuidSchema,
+        fingerprint: investmentHashSchema,
+        inputHash: investmentHashSchema,
+        resultHash: investmentHashSchema,
+        engineVersion: z.string().min(1),
+        engineArtifactHash: investmentHashSchema.nullable(),
+        policyVersion: z.string().min(1),
+        boundaryRevisionId: enterpriseUuidSchema,
+        boundaryHash: investmentHashSchema,
+        ledgerRevisionId: enterpriseUuidSchema,
+        ledgerHash: investmentHashSchema,
+        economicEventIds: z.array(enterpriseUuidSchema).max(10000),
+        includedInEconomicEventIds: z.array(enterpriseUuidSchema).max(10000),
+      }),
+    )
+    .max(100),
+})
+const currentPortfolioEvaluationDocumentSchema = z
+  .strictObject({
+    format: z.literal('ai-cost-dashboard/portfolio-evaluation'),
+    version: z.literal(2),
+    engineVersion: z.literal('enterprise-portfolio-2.0.0'),
+    engineArtifactHash: investmentHashSchema,
+    inputManifestHash: investmentHashSchema,
+    resultHash: investmentHashSchema,
+    fingerprint: investmentHashSchema,
+    result: result.extend({
+      inputManifest: result.shape.inputManifest.extend({
+        engineVersion: z.literal('enterprise-portfolio-2.0.0'),
+        engineArtifactHash: investmentHashSchema,
+        workflowCostOverlays: z.array(overlay).max(1000),
+      }),
+    }),
+  })
+  .superRefine((value, context) => {
+    const inputManifestHash = investmentDigest(value.result.inputManifest)
+    const resultHash = investmentDigest(value.result)
+    const fingerprint = investmentDigest({
+      engineVersion: value.engineVersion,
+      engineArtifactHash: value.engineArtifactHash,
+      inputManifestHash,
+      resultHash,
+    })
+    if (
+      value.engineArtifactHash !== PORTFOLIO_ENGINE_ARTIFACT_HASH ||
+      value.result.inputManifest.engineArtifactHash !== value.engineArtifactHash ||
+      value.inputManifestHash !== inputManifestHash ||
+      value.resultHash !== resultHash ||
+      value.fingerprint !== fingerprint
+    )
+      context.addIssue({
+        code: 'custom',
+        message: '고정 조합 v2의 원본 엔진·입력·결과 hash가 일치해야 합니다.',
+      })
+  }) satisfies z.ZodType<CurrentPortfolioEvaluationDocument>
+export const portfolioEvaluationDocumentSchema = z.union([
+  legacyPortfolioEvaluationDocumentSchema,
+  currentPortfolioEvaluationDocumentSchema,
+]) satisfies z.ZodType<PortfolioEvaluationDocument>
 export function parsePortfolioEvaluationDocument(value: unknown): PortfolioEvaluationDocument {
   return portfolioEvaluationDocumentSchema.parse(value)
 }

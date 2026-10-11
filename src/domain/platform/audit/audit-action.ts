@@ -36,6 +36,12 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.work_item_managed': spec(
+    'enterprise_work_item',
+    ['revisionId', 'generation', 'commandKind'],
+    true,
+    true,
+  ),
   'enterprise.work_signal_changed': spec(
     'enterprise_work_item',
     ['revisionId', 'generation', 'occurrence', 'transition', 'notify'],
@@ -575,6 +581,11 @@ const observationDetails = {
 }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.work_item_managed': {
+    revisionId: uuid,
+    generation: count,
+    commandKind: (v: unknown) => ['assign', 'state', 'due', 'defer'].includes(String(v)),
+  },
   'enterprise.work_signal_changed': {
     revisionId: uuid,
     generation: count,
