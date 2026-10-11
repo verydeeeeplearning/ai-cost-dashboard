@@ -1,0 +1,11 @@
+src/app/enterprise/decision-portfolio-client.tsx 82ms
+[error] src/presentation/enterprise/decision-portfolio-screen.tsx: SyntaxError: Identifier expected. (70:73)
+[error]   68 |   const evaluationHref = (entry: DecisionPortfolioEvaluationView) => `/enterprise/${dto.organizationId}/portfolios/${dto.portfolio.identity.id}/decision?${new URLSearchParams({ dataMode: dto.dataMode, evaluationId: entry.id, fingerprint: entry.document.fingerprint })}`
+[error]   69 |   return <div className={shared.stack}>
+[error] > 70 |     <PageHeader title={dto.portfolio.revision.name} description="保存した組合".replace('保存した組合', '저장된 투자 조합의 비용·공유 자원·제약과 현재 선택·승인·배정을 확인합니다.')} />
+[error]      |                                                                         ^
+[error]   71 |     <ScreenNotice title={dto.dataMode === 'demo' ? '합성 시연 · 저장 평가 조회' : '저장 평가 조회'}>실제 고객 연동은 보류합니다. 계획 비용과 투자 선택, 한도 승인, 예산 배정, 지급은 서로 다른 사건입니다. 최적 투자·실현 ROI·기술 SLO를 보장하지 않습니다.</ScreenNotice>
+[error]   72 |     <ScreenPanel title="검토할 저장 평가 선택"><p>{dto.portfolio.revision.purpose}</p><div className={styles.controls}>
+[error]   73 |       <label>고정 조합 평가<select value={selected?.id ?? ''} disabled={busy || checking} onChange={(event) => onSelect(event.target.value)}><option value="">평가를 선택하세요</option>{dto.evaluations.items.map((item, index) => <option key={item.id} value={item.id}>저장 평가 {index + 1} · {item.createdAt} · {item.document.engineVersion}</option>)}</select></label>
+src/presentation/enterprise/decision-portfolio-screen.module.css 29ms
+src/infrastructure/api-client/decision-portfolio-api-client.ts 8ms (unchanged)

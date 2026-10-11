@@ -71,6 +71,8 @@ import { createEnterpriseObservationRoutes } from './enterprise-observations-api
 import { createDecisionWorkSignalRoutes } from './enterprise-decision-work-signals-api'
 import { createDecisionWorkItemRoutes } from './enterprise-decision-work-items-api'
 import { createDecisionHomeRoute } from './enterprise-decision-home-api'
+import { createDecisionReviewRoutes } from './enterprise-decision-review-api'
+import { createDecisionPortfolioRoute } from './enterprise-decision-portfolio-api'
 import { createEnterpriseInvestmentRoutes } from './enterprise-investments-api'
 import { createEnterpriseInvestmentStateRoutes } from './enterprise-investment-state-api'
 import { createEnterpriseInvestmentPlanRoutes } from './enterprise-investment-plans-api'
@@ -318,6 +320,20 @@ export function enterpriseDecisionWorkItemRoute(
   }
 }
 let decisionHomeRoute: ReturnType<typeof createDecisionHomeRoute> | null = null
+let decisionReviewRoutes: ReturnType<typeof createDecisionReviewRoutes> | null = null
+export function enterpriseDecisionReviewRoute(
+  id: keyof ReturnType<typeof createDecisionReviewRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    decisionReviewRoutes ??= createDecisionReviewRoutes(enterpriseObservationDependencies())
+    return decisionReviewRoutes[id](request, context)
+  }
+}
+let decisionPortfolioRoute: ReturnType<typeof createDecisionPortfolioRoute> | null = null
+export const enterpriseDecisionPortfolioRoute: NextRouteHandler = (request, context) => {
+  decisionPortfolioRoute ??= createDecisionPortfolioRoute(enterpriseDependencies())
+  return decisionPortfolioRoute(request, context)
+}
 export const enterpriseDecisionHomeRoute: NextRouteHandler = (request, context) => {
   decisionHomeRoute ??= createDecisionHomeRoute(enterpriseObservationDependencies())
   return decisionHomeRoute(request, context)

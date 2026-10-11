@@ -37,6 +37,7 @@ export interface DecisionWorkItemDto {
   }
   readonly syntheticDependency: boolean
   readonly canManage: boolean
+  readonly managementKind?: 'work_item' | 'review_request'
 }
 export interface DecisionWorkAssigneeOptions {
   readonly users: readonly {

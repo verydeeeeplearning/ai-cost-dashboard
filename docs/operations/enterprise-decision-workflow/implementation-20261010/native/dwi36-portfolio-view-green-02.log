@@ -1,0 +1,458 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-portfolio-view.test.ts (5 tests | 2 failed) 7980ms
+   ❯ 고정 투자 조합 조회 (5)
+     × GET factory가 명시 평가를 반환하고 중복 query를 거부합니다 765ms
+     × 첫 snapshot 뒤 실제 membership을 회수하면 응답 전체를 거부합니다 757ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 투자 조합 조회 > GET factory가 명시 평가를 반환하고 중복 query를 거부합니다
+TypeError: response.json is not a function
+ ❯ test/integration/application/enterprise/decision-portfolio-view.test.ts:104:28
+    102|     )
+    103|     expect(response.status).toBe(200)
+    104|     expect((await response.json()).evaluation.id).toBe(id)
+       |                            ^
+    105|     expect(
+    106|       (await callRoute(route, f.request(`${path}?dataMode=demo&dataMod…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 투자 조합 조회 > 첫 snapshot 뒤 실제 membership을 회수하면 응답 전체를 거부합니다
+AssertionError: promise resolved "{ …(8) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "claimEligibility": {
++     "optimal": false,
++     "realizedRoi": false,
++     "technicalSloValidated": false,
++   },
++   "comparison": null,
++   "current": {
++     "authorization": null,
++     "budget": null,
++     "decision": null,
++     "matchesAuthorizedEvaluation": false,
++     "matchesSelectedEvaluation": false,
++   },
++   "dataMode": "demo",
++   "evaluation": {
++     "choices": [
++       {
++         "alternativeRevisionId": "07734486-62d2-895c-8931-0e8b6089d459",
++         "caseRevisionId": "8050ac58-1d4e-8865-8a29-adede517be7b",
++         "dependsOnChoiceIds": [],
++         "evaluationFingerprint": "f74386e8cadea15f3bb3c8a4e210414d58b9ee5afd0994321bcbf4792401ef85",
++         "evaluationRunId": "6a1ac5ed-e00d-8453-8c7c-e92d8f44bb26",
++         "exclusiveGroupId": null,
++         "id": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++         "laborRoleId": "operator",
++         "readyAt": "2026-10-01T00:00:00Z",
++         "required": false,
++         "resourceUsageRevisionIds": [],
++         "scale": "1",
++         "selected": true,
++         "startsAt": "2026-10-01T00:00:00Z",
++       },
++     ],
++     "createdAt": "2026-10-07T00:00:00.000Z",
++     "document": {
++       "engineArtifactHash": "e5787ac1f7995ee00a66dc0f06d98aaa21d11931fbb7b88bbea3636179dc4293",
++       "engineVersion": "enterprise-portfolio-2.0.0",
++       "fingerprint": "67e4f6b809fb4e5a79591de99de0ff2a97723d5e741b2a047e3b48bf029a60d0",
++       "format": "ai-cost-dashboard/portfolio-evaluation",
++       "inputManifestHash": "bfdd3505b09f0ce38cdec4e54ecbe671896de73b0a99fea5cbc678e5b2337ca8",
++       "result": {
++         "claimEligibility": {
++           "optimal": false,
++           "organizationUnitCost": false,
++           "realizedRoi": false,
++           "technicalSloValidated": false,
++         },
++         "constraints": [
++           {
++             "id": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++             "reasonCode": "COST_BOUNDARY_UNCONFIRMED",
++             "status": "unknown",
++           },
++           {
++             "id": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++             "reasonCode": "QUALITY_REQUIREMENT_UNCONFIRMED",
++             "status": "unknown",
++           },
++         ],
++         "costScope": "unknown",
++         "costs": {
++           "avoidable": {
++             "missingFields": [
++               "avoidable",
++             ],
++             "reasonCode": "COST_SCOPE_UNCONFIRMED",
++             "status": "unknown",
++           },
++           "cash": {
++             "missingFields": [
++               "cash",
++             ],
++             "reasonCode": "COST_SCOPE_UNCONFIRMED",
++             "status": "unknown",
++           },
++           "commitment": {
++             "missingFields": [
++               "commitment",
++             ],
++             "reasonCode": "COST_SCOPE_UNCONFIRMED",
++             "status": "unknown",
++           },
++           "incremental": {
++             "missingFields": [
++               "incremental",
++             ],
++             "reasonCode": "COST_SCOPE_UNCONFIRMED",
++             "status": "unknown",
++           },
++           "period_cost": {
++             "missingFields": [
++               "period_cost",
++             ],
++             "reasonCode": "COST_SCOPE_UNCONFIRMED",
++             "status": "unknown",
++           },
++         },
++         "dataMode": "demo",
++         "humanMinutesByRole": {
++           "operator": "40",
++         },
++         "inputManifest": {
++           "baselineRevisionId": null,
++           "choices": [
++             {
++               "alternativePayloadHash": "829c68fa932059e2223256db706b9595c1533c301b5ab44ed9f2b399d4013306",
++               "alternativeRevisionId": "07734486-62d2-895c-8931-0e8b6089d459",
++               "caseRevisionId": "8050ac58-1d4e-8865-8a29-adede517be7b",
++               "dependsOnChoiceIds": [],
++               "evaluationFingerprint": "f74386e8cadea15f3bb3c8a4e210414d58b9ee5afd0994321bcbf4792401ef85",
++               "evaluationRunId": "6a1ac5ed-e00d-8453-8c7c-e92d8f44bb26",
++               "exclusiveGroupId": null,
++               "id": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++               "laborRoleId": "operator",
++               "readyAt": "2026-10-01T00:00:00Z",
++               "required": false,
++               "resourceUsageRevisionIds": [],
++               "scale": "1",
++               "startsAt": "2026-10-01T00:00:00Z",
++             },
++           ],
++           "constraints": [],
++           "currency": "KRW",
++           "engineArtifactHash": "e5787ac1f7995ee00a66dc0f06d98aaa21d11931fbb7b88bbea3636179dc4293",
++           "engineVersion": "enterprise-portfolio-2.0.0",
++           "period": {
++             "end": "2027-10-01T00:00:00Z",
++             "start": "2026-10-01T00:00:00Z",
++             "timeZone": "UTC",
++           },
++           "portfolioPayloadHash": "0627f56ee79e95f06f69100a15637e5ca69720c3b5b158a974697325b6acac5f",
++           "portfolioRevisionId": "c79cd7d9-cd82-4191-8a71-06e76a25aa7d",
++           "resourceRevisions": [],
++           "usageRevisions": [],
++           "workflowCostOverlays": [],
++         },
++         "missingDependencyChoiceIds": [],
++         "organizationId": "00000000-0000-4000-8000-000000000201",
++         "outcomes": [
++           {
++             "choiceId": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++             "outcome": {
++               "reasonCode": "OUTCOME_UNCONFIRMED",
++               "status": "unknown",
++             },
++           },
++         ],
++         "sourceEconomicEventIds": [],
++         "status": "unknown",
++         "syntheticDependency": true,
++       },
++       "resultHash": "5943d4a3796c7234e4c711d4b59ee36671a8ea559f32c820bb788d74b5bfd81b",
++       "version": 2,
++     },
++     "g08": {
++       "constraints": [
++         {
++           "id": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++           "reasonCode": "COST_BOUNDARY_UNCONFIRMED",
++           "status": "unknown",
++         },
++         {
++           "id": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++           "reasonCode": "QUALITY_REQUIREMENT_UNCONFIRMED",
++           "status": "unknown",
++         },
++       ],
++       "costs": {
++         "avoidable": {
++           "missingFields": [
++             "avoidable",
++           ],
++           "reasonCode": "COST_SCOPE_UNCONFIRMED",
++           "status": "unknown",
++         },
++         "cash": {
++           "missingFields": [
++             "cash",
++           ],
++           "reasonCode": "COST_SCOPE_UNCONFIRMED",
++           "status": "unknown",
++         },
++         "commitment": {
++           "missingFields": [
++             "commitment",
++           ],
++           "reasonCode": "COST_SCOPE_UNCONFIRMED",
++           "status": "unknown",
++         },
++         "incremental": {
++           "missingFields": [
++             "incremental",
++           ],
++           "reasonCode": "COST_SCOPE_UNCONFIRMED",
++           "status": "unknown",
++         },
++         "period_cost": {
++           "missingFields": [
++             "period_cost",
++           ],
++           "reasonCode": "COST_SCOPE_UNCONFIRMED",
++           "status": "unknown",
++         },
++       },
++       "currency": "KRW",
++       "humanMinutesByRole": {
++         "operator": "40",
++       },
++       "period": {
++         "end": "2027-10-01T00:00:00Z",
++         "start": "2026-10-01T00:00:00Z",
++         "timeZone": "UTC",
++       },
++     },
++     "g09": {
++       "resources": [],
++       "technicalSloValidated": false,
++       "usages": [],
++     },
++     "id": "aefcd519-bd1c-4b44-b95d-66a2d4ce9d42",
++     "portfolioRevisionId": "c79cd7d9-cd82-4191-8a71-06e76a25aa7d",
++   },
++   "evaluations": {
++     "items": [
++       {
++         "createdAt": "2026-10-07T00:00:00.000Z",
++         "document": {
++           "engineArtifactHash": "e5787ac1f7995ee00a66dc0f06d98aaa21d11931fbb7b88bbea3636179dc4293",
++           "engineVersion": "enterprise-portfolio-2.0.0",
++           "fingerprint": "67e4f6b809fb4e5a79591de99de0ff2a97723d5e741b2a047e3b48bf029a60d0",
++           "format": "ai-cost-dashboard/portfolio-evaluation",
++           "inputManifestHash": "bfdd3505b09f0ce38cdec4e54ecbe671896de73b0a99fea5cbc678e5b2337ca8",
++           "result": {
++             "claimEligibility": {
++               "optimal": false,
++               "organizationUnitCost": false,
++               "realizedRoi": false,
++               "technicalSloValidated": false,
++             },
++             "constraints": [
++               {
++                 "id": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++                 "reasonCode": "COST_BOUNDARY_UNCONFIRMED",
++                 "status": "unknown",
++               },
++               {
++                 "id": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++                 "reasonCode": "QUALITY_REQUIREMENT_UNCONFIRMED",
++                 "status": "unknown",
++               },
++             ],
++             "costScope": "unknown",
++             "costs": {
++               "avoidable": {
++                 "missingFields": [
++                   "avoidable",
++                 ],
++                 "reasonCode": "COST_SCOPE_UNCONFIRMED",
++                 "status": "unknown",
++               },
++               "cash": {
++                 "missingFields": [
++                   "cash",
++                 ],
++                 "reasonCode": "COST_SCOPE_UNCONFIRMED",
++                 "status": "unknown",
++               },
++               "commitment": {
++                 "missingFields": [
++                   "commitment",
++                 ],
++                 "reasonCode": "COST_SCOPE_UNCONFIRMED",
++                 "status": "unknown",
++               },
++               "incremental": {
++                 "missingFields": [
++                   "incremental",
++                 ],
++                 "reasonCode": "COST_SCOPE_UNCONFIRMED",
++                 "status": "unknown",
++               },
++               "period_cost": {
++                 "missingFields": [
++                   "period_cost",
++                 ],
++                 "reasonCode": "COST_SCOPE_UNCONFIRMED",
++                 "status": "unknown",
++               },
++             },
++             "dataMode": "demo",
++             "humanMinutesByRole": {
++               "operator": "40",
++             },
++             "inputManifest": {
++               "baselineRevisionId": null,
++               "choices": [
++                 {
++                   "alternativePayloadHash": "829c68fa932059e2223256db706b9595c1533c301b5ab44ed9f2b399d4013306",
++                   "alternativeRevisionId": "07734486-62d2-895c-8931-0e8b6089d459",
++                   "caseRevisionId": "8050ac58-1d4e-8865-8a29-adede517be7b",
++                   "dependsOnChoiceIds": [],
++                   "evaluationFingerprint": "f74386e8cadea15f3bb3c8a4e210414d58b9ee5afd0994321bcbf4792401ef85",
++                   "evaluationRunId": "6a1ac5ed-e00d-8453-8c7c-e92d8f44bb26",
++                   "exclusiveGroupId": null,
++                   "id": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++                   "laborRoleId": "operator",
++                   "readyAt": "2026-10-01T00:00:00Z",
++                   "required": false,
++                   "resourceUsageRevisionIds": [],
++                   "scale": "1",
++                   "startsAt": "2026-10-01T00:00:00Z",
++                 },
++               ],
++               "constraints": [],
++               "currency": "KRW",
++               "engineArtifactHash": "e5787ac1f7995ee00a66dc0f06d98aaa21d11931fbb7b88bbea3636179dc4293",
++               "engineVersion": "enterprise-portfolio-2.0.0",
++               "period": {
++                 "end": "2027-10-01T00:00:00Z",
++                 "start": "2026-10-01T00:00:00Z",
++                 "timeZone": "UTC",
++               },
++               "portfolioPayloadHash": "0627f56ee79e95f06f69100a15637e5ca69720c3b5b158a974697325b6acac5f",
++               "portfolioRevisionId": "c79cd7d9-cd82-4191-8a71-06e76a25aa7d",
++               "resourceRevisions": [],
++               "usageRevisions": [],
++               "workflowCostOverlays": [],
++             },
++             "missingDependencyChoiceIds": [],
++             "organizationId": "00000000-0000-4000-8000-000000000201",
++             "outcomes": [
++               {
++                 "choiceId": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++                 "outcome": {
++                   "reasonCode": "OUTCOME_UNCONFIRMED",
++                   "status": "unknown",
++                 },
++               },
++             ],
++             "sourceEconomicEventIds": [],
++             "status": "unknown",
++             "syntheticDependency": true,
++           },
++           "resultHash": "5943d4a3796c7234e4c711d4b59ee36671a8ea559f32c820bb788d74b5bfd81b",
++           "version": 2,
++         },
++         "id": "aefcd519-bd1c-4b44-b95d-66a2d4ce9d42",
++         "portfolioRevisionId": "c79cd7d9-cd82-4191-8a71-06e76a25aa7d",
++       },
++     ],
++     "nextCursor": null,
++   },
++   "organizationId": "00000000-0000-4000-8000-000000000201",
++   "portfolio": {
++     "identity": {
++       "archivedAt": null,
++       "createdAt": "2026-10-07T00:00:00.000Z",
++       "createdBy": "00000000-0000-4000-8000-000000000101",
++       "currentRevisionId": "c79cd7d9-cd82-4191-8a71-06e76a25aa7d",
++       "dataMode": "demo",
++       "generation": 1,
++       "id": "5e667974-2f57-4028-b396-f719e63b1e50",
++       "organizationId": "00000000-0000-4000-8000-000000000201",
++       "updatedAt": "2026-10-07T00:00:00.000Z",
++     },
++     "revision": {
++       "baselineRevisionId": null,
++       "choices": [
++         {
++           "alternativeRevisionId": "07734486-62d2-895c-8931-0e8b6089d459",
++           "caseRevisionId": "8050ac58-1d4e-8865-8a29-adede517be7b",
++           "dependsOnChoiceIds": [],
++           "evaluationFingerprint": "f74386e8cadea15f3bb3c8a4e210414d58b9ee5afd0994321bcbf4792401ef85",
++           "evaluationRunId": "6a1ac5ed-e00d-8453-8c7c-e92d8f44bb26",
++           "exclusiveGroupId": null,
++           "id": "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++           "laborRoleId": "operator",
++           "readyAt": "2026-10-01T00:00:00Z",
++           "required": false,
++           "resourceUsageRevisionIds": [],
++           "scale": "1",
++           "startsAt": "2026-10-01T00:00:00Z",
++         },
++       ],
++       "constraints": [],
++       "createdAt": "2026-10-07T00:00:00Z",
++       "createdBy": "00000000-0000-4000-8000-000000000101",
++       "currency": "KRW",
++       "dataMode": "demo",
++       "entityId": "5e667974-2f57-4028-b396-f719e63b1e50",
++       "id": "c79cd7d9-cd82-4191-8a71-06e76a25aa7d",
++       "name": "고정 투자 조합",
++       "organizationId": "00000000-0000-4000-8000-000000000201",
++       "parentRevisionId": null,
++       "payloadHash": "0627f56ee79e95f06f69100a15637e5ca69720c3b5b158a974697325b6acac5f",
++       "period": {
++         "end": "2027-10-01T00:00:00Z",
++         "start": "2026-10-01T00:00:00Z",
++         "timeZone": "UTC",
++       },
++       "purpose": "사용자가 고른 조합",
++       "resourcePoolRevisionIds": [],
++       "revisionNo": 1,
++       "schemaVersion": 1,
++       "selectedChoiceIds": [
++         "01634e55-d4fb-49e9-95e4-e3c9e06c284e",
++       ],
++     },
++   },
+  }
+
+ ❯ test/integration/application/enterprise/decision-portfolio-view.test.ts:124:150
+    122|     } })
+    123|     try {
+    124|       await expect(service.execute(f.context, { scope: f.scope, portfo…
+       |                                                                                                                                                      ^
+    125|       expect(reads).toBe(1)
+    126|     } finally { await f.database.client.query('update memberships set …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  10:09:00
+   Duration  14.63s (tests 55%, transform 34%, import 11%)
+

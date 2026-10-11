@@ -1,0 +1,72 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |db| test/integration/http/enterprise/decision-review-requests.test.ts (1 test) 28671ms
+   ✓ 고정 평가의 검토 요청 SQL·HTTP (1)
+     ✓ draft·제출·검토를 불변 저장하고 CAS·재전송·현재권리와 감사 rollback을 확인합니다 28669ms
+ ✓ |db| test/integration/http/enterprise/decision-work-items.test.ts (3 tests) 19714ms
+   ✓ 실제 작업 관리 SQL·HTTP (3)
+     ✓ 관리 CAS·재전송·서버 정렬·종료 보호와 보류 재개를 저장합니다 6732ms
+     ✓ 페이지 cursor·부분 권리·탈퇴 담당자를 현재 서버 자료로 판정합니다 10738ms
+     ✓ 원천 없는 legacy 작업도 불변 receipt로 직접 명령 재전송을 보존합니다 2243ms
+ ✓ |db| test/integration/http/enterprise/decision-home.test.ts (1 test) 18317ms
+   ✓ 검토 홈 실제 SQL·HTTP 연결 (1)
+     ✓ 고정 신호에서 안건·저장 그래프를 조회하고 권한 회수 뒤 파생 값을 숨깁니다 18316ms
+ ✓ |db| test/integration/http/enterprise/portfolio-current-decision.test.ts (4 tests) 12648ms
+   ✓ 현재 투자 선택 재방문 조회의 실제 저장·격리·권한 경계 (4)
+     ✓ 선택 없는 조합은 null이며 반복 GET이 선택·승인·예산·감사·멱등을 추가하지 않는다 6173ms
+     ✓ 선택→보류→검증 요청을 현재 head로 읽고 과거 선택과 평가 문서는 그대로 보존한다 4168ms
+     ✓ 고정 snapshot을 읽은 뒤 자격을 회수하면 새 읽기 범위에서 다시 확인하여 반환하지 않는다 1020ms
+     ✓ 중복·미등록 query와 잘못된 UUID를 거부하고 조직·모드·대상을 섞지 않는다 1285ms
+ ✓ |db| test/integration/http/enterprise/investment-portfolios-api.test.ts (3 tests) 12110ms
+   ✓ 고정 투자 조합 HTTP와 독립 선택 (3)
+     ✓ 같은 안건의 미선택 후보를 중복 입력해도 고정 평가를 한 번만 해석하고 선택은 승인하지 않는다 7667ms
+     ✓ 범위가 달라진 cursor는 거부하며 GET은 평가·선택 행을 추가하지 않는다 2052ms
+     ✓ 의존 포함 미리보기와 취소는 원본 선택·예약을 보존하고 포함은 기대 개정으로 저장한다 2389ms
+ ✓ |db| test/integration/http/enterprise-portfolio-state-entry.test.ts (3 tests) 10111ms
+   ✓ 현재 투자 승인·예약의 실제 Next entry와 중앙 구성 등록 (3)
+     ✓ 실제 중앙 구성은 1000/400/100/600만과 링크의 고정 mapping identity를 대사한다 2490ms
+ ✓ |db| test/integration/db/enterprise/investment-portfolios.test.ts (2 tests) 5407ms
+   ✓ 조합 고정 평가·선택·승인 DB (2)
+     ✓ 고정 원본을 검증해 평가를 저장하고 선택·승인은 독립 append 사건으로 보존한다 4392ms
+     ✓ 해시를 고친 위조 평가도 실제 원본 재계산과 다르면 저장하지 않는다 1014ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-home-client.test.tsx (15 tests) 1995ms
+   ✓ 결정할 일의 서버 목록과 변경 (15)
+     ✓ 그래프 근거의 현재 조회가 거부되면 이전 금액과 작업도 지웁니다 314ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx (6 tests) 963ms
+   ✓ 안건 화면의 요청·권한·재시도 (6)
+     ✓ 검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다 374ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx (10 tests) 602ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-client.test.tsx (5 tests) 842ms
+   ✓ 저장된 투자 조합 조회 세션 (5)
+     ✓ 목록 다음 페이지에서도 고정 선택을 보존하고 명시 선택을 URL에 전달합니다 345ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx (9 tests) 625ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-home-review.test.tsx (1 test) 317ms
+   ✓ 홈의 검토 요청 작업 연결 (1)
+     ✓ 일반 변경 폼 대신 현재 접근 가능한 고정 안건의 검토 요청을 엽니다 316ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-page-client.test.tsx (2 tests) 234ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-page.test.tsx (8 tests) 161ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-home-page.test.tsx (2 tests) 162ms
+ ✓ |dom| test/unit/presentation/enterprise/enterprise-shell-comparison.test.tsx (3 tests) 75ms
+ ✓ |node| test/integration/application/enterprise/decision-portfolio-workflow-view.test.ts (1 test) 50582ms
+   ✓ E1 부분 원가와 처리권 회수 후 읽기를 보존하고 응답 직전 공개 읽기권 회수를 거부합니다 50580ms
+ ✓ |node| test/integration/application/enterprise/decision-portfolio-view.test.ts (5 tests) 10859ms
+   ✓ 고정 투자 조합 조회 (5)
+     ✓ 평가를 임의로 선택하지 않고 저장 목록과 현재 선택을 별도로 제공합니다 636ms
+     ✓ 지정한 원문 비용과 미확인 역할·용량을 보존하며 GET으로 쓰지 않습니다 1203ms
+     ✓ 명시 비교만 제공하고 다른 mode와 잘못된 fingerprint를 거부합니다 2648ms
+     ✓ GET factory가 명시 평가를 반환하고 중복 query를 거부합니다 1240ms
+     ✓ 첫 snapshot 뒤 실제 membership을 회수하면 응답 전체를 거부합니다 573ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-portfolio-api-client.test.ts (2 tests) 27ms
+ ✓ |node| test/unit/presentation/enterprise/decision-review-api-client.test.ts (2 tests) 21ms
+ ✓ |node| test/unit/application/enterprise/review-work-items.test.ts (4 tests) 11ms
+ ✓ |node| test/unit/application/enterprise/read-decision-home.test.ts (6 tests) 10ms
+ ✓ |node| test/unit/domain/enterprise/decision-review-request.test.ts (3 tests) 9ms
+ ✓ |node| test/unit/application/enterprise/decision-portfolio-view.test.ts (5 tests) 4ms
+
+ Test Files  25 passed (25)
+      Tests  106 passed (106)
+   Start at  16:36:44
+   Duration  218.02s (tests 81%, import 8%, environment 4%, transform 4%, setup 1%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/review-portfolio-tests-final-02-tests.json

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { DecisionWorkspaceClient } from '@/app/enterprise/decision-workspace-client'
 import { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
+import type { DecisionWorkspaceDto } from '@/application/enterprise/dtos/decision-workspace'
 import { decisionWorkspaceScreenFixture } from '../../../support/decision-workspace-screen'
 
 vi.mock('next/link', () => ({
@@ -12,7 +13,67 @@ vi.mock('next/link', () => ({
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
+const reviewList = (view: DecisionWorkspaceDto) => ({
+  ...view.context,
+  evaluationFingerprint: view.basis.fingerprint,
+  items: [],
+  canCreate: false,
+  reviewerOptions: { roles: ['editor', 'admin'], users: [] },
+  reviewedMeans: 'review_only',
+})
 describe('안건 화면의 요청·권한·재시도', () => {
+  it('검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    let denied = false
+    const api = new PlatformApiClient({
+      getToken: async () => 'synthetic',
+      fetcher: vi.fn(async (url) => {
+        if (String(url).includes('/review-requests'))
+          return denied
+            ? json(
+                { code: 'VALIDATION_REQUIRED', message: '현재 원천 사용권을 확인해야 합니다.' },
+                409,
+              )
+            : json(reviewList(view))
+        if (String(url).includes('/graphs/'))
+          return json({
+            format: 'ai-cost-dashboard/decision-graph-detail',
+            version: 1,
+            context: view.context,
+            basis: view.basis,
+            comparisonScope: view.comparisonScope,
+            syntheticDependency: true,
+            graphId: 'G03',
+            point: view.table[0],
+          })
+        return json(
+          String(url).split('?')[0]!.endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
+            ? view.decisionCase
+            : view,
+        )
+      }),
+    })
+    render(
+      <DecisionWorkspaceClient
+        api={api}
+        scope={view.context}
+        caseId={view.context.caseId}
+        evaluationRunId={view.context.evaluationRunId}
+        identityKey="session"
+        canEvaluate
+        onEvaluation={vi.fn()}
+      />,
+    )
+    await screen.findByText('아직 검토 요청이 없습니다.')
+    fireEvent.click(await screen.findByRole('button', { name: '현행 상담 지원 비용 근거' }))
+    await screen.findByRole('heading', { name: '현행 상담 지원 · 비용 근거' })
+    denied = true
+    fireEvent.click(screen.getByRole('button', { name: '검토 요청 다시 조회' }))
+    await screen.findByRole('heading', { name: '안건을 불러오지 못했습니다' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.queryByText('12,345.678901234567 KRW')).toBeNull()
+    expect(screen.queryByRole('region', { name: '고정 평가 검토 요청' })).toBeNull()
+  })
   it('그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다', async () => {
     const view = await decisionWorkspaceScreenFixture()
     const point = view.table[0]!
@@ -43,13 +104,15 @@ describe('안건 화면의 요청·권한·재시도', () => {
       getToken: async () => 'synthetic-ui-session',
       fetcher: vi.fn(async (url) =>
         json(
-          String(url).includes('/graphs/')
-            ? detail
-            : String(url)
-                  .split('?')[0]!
-                  .endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
-              ? view.decisionCase
-              : view,
+          String(url).includes('/review-requests')
+            ? reviewList(view)
+            : String(url).includes('/graphs/')
+              ? detail
+              : String(url)
+                    .split('?')[0]!
+                    .endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
+                ? view.decisionCase
+                : view,
         ),
       ),
     })
@@ -64,6 +127,8 @@ describe('안건 화면의 요청·권한·재시도', () => {
         onEvaluation={vi.fn()}
       />,
     )
+    expect(await screen.findByText('아직 검토 요청이 없습니다.')).toBeTruthy()
+    expect(screen.getByRole('region', { name: '고정 평가 검토 요청' }).id).toBe('review-requests')
     fireEvent.click(await screen.findByRole('button', { name: '현행 상담 지원 비용 근거' }))
     await screen.findByRole('alert')
     expect(screen.queryByRole('dialog')).toBeNull()
@@ -72,13 +137,17 @@ describe('안건 화면의 요청·권한·재시도', () => {
   it('상세 조회에서 권한을 잃으면 이전 비용과 열린 근거를 지운다', async () => {
     const view = await decisionWorkspaceScreenFixture()
     const fetcher = vi.fn(async (url: string | URL | Request) =>
-      String(url).includes('/graphs/')
-        ? json({ code: 'FORBIDDEN', message: '현재 조회 권한이 없습니다.' }, 403)
-        : json(
-            String(url).split('?')[0]!.endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
-              ? view.decisionCase
-              : view,
-          ),
+      String(url).includes('/review-requests')
+        ? json(reviewList(view))
+        : String(url).includes('/graphs/')
+          ? json({ code: 'FORBIDDEN', message: '현재 조회 권한이 없습니다.' }, 403)
+          : json(
+              String(url)
+                .split('?')[0]!
+                .endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
+                ? view.decisionCase
+                : view,
+            ),
     )
     const api = new PlatformApiClient({ getToken: async () => 'synthetic-ui-session', fetcher })
     render(
@@ -116,13 +185,15 @@ describe('안건 화면의 요청·권한·재시도', () => {
       getToken: async () => 'synthetic-ui-session',
       fetcher: vi.fn(async (url) =>
         json(
-          String(url).includes('/graphs/')
-            ? detail
-            : String(url)
-                  .split('?')[0]!
-                  .endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
-              ? view.decisionCase
-              : view,
+          String(url).includes('/review-requests')
+            ? reviewList(view)
+            : String(url).includes('/graphs/')
+              ? detail
+              : String(url)
+                    .split('?')[0]!
+                    .endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
+                ? view.decisionCase
+                : view,
         ),
       ),
     })

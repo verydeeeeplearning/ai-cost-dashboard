@@ -1,0 +1,44 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-review-requests.test.ts (1 test | 1 failed) 9432ms
+   ❯ 고정 평가의 검토 요청 SQL·HTTP (1)
+     × draft·제출·검토를 불변 저장하고 CAS·재전송·현재권리와 감사 rollback을 확인합니다 9430ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-review-requests.test.ts > 고정 평가의 검토 요청 SQL·HTTP > draft·제출·검토를 불변 저장하고 CAS·재전송·현재권리와 감사 rollback을 확인합니다
+AssertionError: expected { item: { …(19) }, …(1) } to match object { item: { …(4) } }
+(22 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "item": {
+-     "canManage": false,
+-     "managementKind": "review_request",
+-     "serviceId": "3bbfb7a1-26e3-4059-a3f7-67a07f55cce1",
+-     "targetRevisionId": "ea5ae3b3-0fa1-4b0e-aa2e-ef04c1b3d902",
++     "canManage": true,
++     "serviceId": null,
++     "targetRevisionId": null,
+    },
+  }
+
+ ❯ test/integration/http/enterprise/decision-review-requests.test.ts:36:25
+     34|   const workRead=await callRoute(workRoutes.read,f.f.request(`${workBa…
+     35|   expect(workRead.status,JSON.stringify(workRead.body)).toBe(200)
+     36|   expect(workRead.body).toMatchObject({item:{managementKind:'review_re…
+       |                         ^
+     37|   const workList=await callRoute(workRoutes.list,f.f.request(`${workBa…
+     38|   expect(workList.body).toMatchObject({items:expect.arrayContaining([e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  16:07:13
+   Duration  22.49s (tests 43%, import 29%, transform 29%)
+

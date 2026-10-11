@@ -176,6 +176,8 @@ route/query는 안건·고정 평가·필터를 유지합니다. 표시 토글�
 
 - 2026-10-11 담당 작업·검토 홈·투자 원가 연결(DWI-25): 현재 활성 담당자·기한·상태·보류 명령과 CAS·요청 재전송·원자적 감사를 연결했습니다. 서버 우선순위·현재 권리의 부분 표시·안정적인 cursor를 검증했습니다. 확인된 금액 영향 정렬과 실제 PostgreSQL 경쟁은 남아 있습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/work-home-20261011/README.md)을 따르며 전체 카드 완료는 보류합니다.
 
+- 2026-10-11 재개 구현(DWI-25): 검토 요청 작업의 일반 변경·재전송 차단과 고정 평가 연결을 구현했습니다. 관련 회귀 25개 파일·106건과 타입·계층·정적 검사, 실제 합성 SQL/HTTP·React 브라우저 증거는 [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/README.md)을 따릅니다. 실제 Next·Clerk·전체 품질·운영 검증은 남아 있습니다.
+
 ## DWI-26 D01 결정할 일 조회와 화면
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M4 안건 검토·홈. 책임: 프런트엔드·애플리케이션 담당.
@@ -216,6 +218,8 @@ Main 셸·header·차트 표현을 사용하고 안건 행에 질문/이유/영�
 
 - 2026-10-11 담당 작업·검토 홈·투자 원가 연결(DWI-26): 저장 신호→담당 작업→명시 연결 안건→고정 G01을 한 Home 조회와 기존 Main 셸에 연결했습니다. 현재 페이지의 연결 안건 한 개의 추이이며 전사 집계가 아닙니다. 조회 범위 변경 시 화면의 이전 금액과 초안을 지웁니다. 전체 현황·수집 지연과 실제 Next/Clerk/브라우저 검증은 남아 있습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/work-home-20261011/README.md)을 따르며 전체 카드 완료는 보류합니다.
 
+- 2026-10-11 재개 구현(DWI-26): 검토 요청 작업에서 같은 고정 안건의 검토 화면으로 이동을 구현했습니다. 관련 회귀 25개 파일·106건과 타입·계층·정적 검사, 실제 합성 SQL/HTTP·React 브라우저 증거는 [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/README.md)을 따릅니다. 실제 Next·Clerk·전체 품질·운영 검증은 남아 있습니다.
+
 ## DWI-27 미리보기와 고정 검토의 일치
 
 - [ ] 완료 — 상태: `in_progress`. 단계: M5 검토·선택·승인. 책임: 평가·백엔드 담당.
@@ -255,7 +259,7 @@ preview 후 대안·가격 참조·품질 조건 변경, 동일 command 재전�
 
 ## DWI-28 검토 요청과 수정·대체 상태
 
-- [ ] 완료 — 상태: `planned`. 단계: M5 검토·선택·승인. 책임: 업무·백엔드 담당.
+- [ ] 완료 — 상태: `implemented_local`. 단계: M5 검토·선택·승인. 책임: 업무·백엔드 담당.
 - 착수 선행: DWI-04, DWI-25, DWI-27
 - 연결: 기존 E05-4, E05-6, E07-5 / 요구 R12, R13, R15 / 주 수용 기준 아래 고유 완료 기준 및 기존 기준 재검증.
 - 화면: D01, D03. 그래프: 해당 없음 또는 공통 계약.
@@ -289,6 +293,8 @@ draft/submitted/changes_requested/reviewed/rejected/withdrawn/superseded의 허�
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-11 재개 구현(DWI-28): 고정 요청·담당·전이·대체·충돌·재전송과 실제 API·화면 연결을 구현했습니다. 관련 회귀 25개 파일·106건과 타입·계층·정적 검사, 실제 합성 SQL/HTTP·React 브라우저 증거는 [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/README.md)을 따릅니다. 실제 Next·Clerk·전체 품질·운영 검증은 남아 있습니다.
 
 ## DWI-29 선택·보류·기각 기록
 

@@ -1,0 +1,91 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/review-work-items.test.ts (4 tests | 3 failed) 22ms
+   ❯ 검토 요청과 일반 담당 작업의 변경 경계 (4)
+     × 검토 작업은 고정 평가에 연결하고 일반 관리 권한을 제공하지 않습니다 13ms
+     × 안건 개정이 다른 평가를 가리키면 제목과 연결 대상을 제한합니다 3ms
+     × 일반 상태 변경과 재전송 권한 검사를 모두 거부하고 작업을 쓰지 않습니다 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/review-work-items.test.ts > 검토 요청과 일반 담당 작업의 변경 경계 > 검토 작업은 고정 평가에 연결하고 일반 관리 권한을 제공하지 않습니다
+AssertionError: expected { …(19) } to match object { …(5) }
+(18 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "canManage": false,
+-   "managementKind": "review_request",
+-   "serviceId": "00000000-0000-4000-8000-000000000006",
++   "canManage": true,
++   "serviceId": null,
+    "sourcesVisibility": "complete",
+-   "targetRevisionId": "00000000-0000-4000-8000-000000000005",
++   "targetRevisionId": null,
+  }
+
+ ❯ test/unit/application/enterprise/review-work-items.test.ts:39:27
+     37|     const f = fixture()
+     38|     const list = await f.service.list(context, { scope })
+     39|     expect(list.items[0]).toMatchObject({ managementKind: 'review_requ…
+       |                           ^
+     40|   })
+     41|   it('안건 개정이 다른 평가를 가리키면 제목과 연결 대상을 제한합니다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/review-work-items.test.ts > 검토 요청과 일반 담당 작업의 변경 경계 > 안건 개정이 다른 평가를 가리키면 제목과 연결 대상을 제한합니다
+AssertionError: expected { …(19) } to match object { title: '자료 접근이 제한된 작업', …(4) }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "canManage": false,
++   "canManage": true,
+    "serviceId": null,
+-   "sourcesVisibility": "restricted",
++   "sourcesVisibility": "complete",
+    "targetRevisionId": null,
+-   "title": "자료 접근이 제한된 작업",
++   "title": "고정 평가 검토",
+  }
+
+ ❯ test/unit/application/enterprise/review-work-items.test.ts:45:18
+     43|     f.evaluation.caseRevisionId = id(99)
+     44|     const { item } = await f.service.read(context, { scope, workItemId…
+     45|     expect(item).toMatchObject({ title: '자료 접근이 제한된 작업', serviceId: nu…
+       |                  ^
+     46|   })
+     47|   it('원천 권리가 없으면 검토 작업의 고정 평가를 노출하지 않습니다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/review-work-items.test.ts > 검토 요청과 일반 담당 작업의 변경 경계 > 일반 상태 변경과 재전송 권한 검사를 모두 거부하고 작업을 쓰지 않습니다
+AssertionError: expected PlatformError: REVISION_CONFLICT { …(5) } to match object { code: 'FORBIDDEN' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "FORBIDDEN",
++ PlatformError {
++   "code": "REVISION_CONFLICT",
+  }
+
+ ❯ test/unit/application/enterprise/review-work-items.test.ts:55:218
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  16:06:18
+   Duration  1.15s (transform 60%, import 20%, worker 12%, tests 8%)
+

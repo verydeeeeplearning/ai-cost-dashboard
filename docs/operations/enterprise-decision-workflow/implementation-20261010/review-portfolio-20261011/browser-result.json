@@ -1,0 +1,176 @@
+{
+  "backend": "isolated PGlite and actual product HTTP factories",
+  "frontend": "actual React components in StrictMode harness; not Next/Clerk",
+  "runs": {
+    "review-portfolio-browser": {
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/review-portfolio-browser/server-final.json",
+      "sha256": "65763e6ad2efc5643b136710152947d99e681b22786cee2c7b47cad6c178de77",
+      "before": {
+        "review": {
+          "enterprise_workflow_records": 2,
+          "enterprise_workflow_revisions": 4,
+          "audit_events": 11
+        },
+        "portfolio": {
+          "enterprise_portfolios": 1,
+          "enterprise_portfolio_evaluations": 2,
+          "audit_events": 5
+        }
+      },
+      "after": {
+        "review": {
+          "enterprise_workflow_records": 4,
+          "enterprise_workflow_revisions": 11,
+          "audit_events": 15
+        },
+        "portfolio": {
+          "enterprise_portfolios": 1,
+          "enterprise_portfolio_evaluations": 2,
+          "audit_events": 5
+        }
+      },
+      "postStatuses": [
+        201,
+        200,
+        200
+      ],
+      "requestCount": 20
+    },
+    "review-portfolio-browser-v3": {
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/review-portfolio-browser-v3/server-final.json",
+      "sha256": "797b57a03fb0bf907c92e53e281dccf635fe6fcd4955b6fe1cc63341e28452fe",
+      "before": {
+        "review": {
+          "enterprise_workflow_records": 2,
+          "enterprise_workflow_revisions": 4,
+          "audit_events": 11
+        },
+        "portfolio": {
+          "enterprise_portfolios": 1,
+          "enterprise_portfolio_evaluations": 2,
+          "audit_events": 5
+        }
+      },
+      "after": {
+        "review": {
+          "enterprise_workflow_records": 4,
+          "enterprise_workflow_revisions": 13,
+          "audit_events": 16
+        },
+        "portfolio": {
+          "enterprise_portfolios": 1,
+          "enterprise_portfolio_evaluations": 2,
+          "audit_events": 5
+        }
+      },
+      "postStatuses": [
+        201,
+        200,
+        409,
+        200
+      ],
+      "requestCount": 25
+    },
+    "review-portfolio-browser-v4": {
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/review-portfolio-browser-v4/server-final.json",
+      "sha256": "1bc68d9078e1403f10c7602068c7f488ec1186030180694d1662af972787ac6b",
+      "before": {
+        "review": {
+          "enterprise_workflow_records": 2,
+          "enterprise_workflow_revisions": 4,
+          "audit_events": 11
+        },
+        "portfolio": {
+          "enterprise_portfolios": 1,
+          "enterprise_portfolio_evaluations": 2,
+          "audit_events": 5
+        }
+      },
+      "after": {
+        "review": {
+          "enterprise_workflow_records": 2,
+          "enterprise_workflow_revisions": 4,
+          "audit_events": 11
+        },
+        "portfolio": {
+          "enterprise_portfolios": 1,
+          "enterprise_portfolio_evaluations": 2,
+          "audit_events": 5
+        }
+      },
+      "postStatuses": [],
+      "requestCount": 7
+    }
+  },
+  "buildOnly": [
+    "review-portfolio-browser-v2"
+  ],
+  "observations": [
+    {
+      "flow": "대체 요청",
+      "result": "초안 저장 시 이전 수정 요청 유지; 제출 시 이전 요청 대체; 검토 완료 유지"
+    },
+    {
+      "flow": "409 충돌",
+      "result": "충돌 의견 입력 유지·변경 잠금; 명시적 조회 후 같은 의견을 최신 개정에 저장"
+    },
+    {
+      "flow": "검토 권리 회수",
+      "result": "오류 안내 표시; 상세 0개·사유 입력 0개"
+    },
+    {
+      "flow": "투자 조회",
+      "result": "명시적 평가·비교; 공유 GPU 수요100/용량80과 조건 위반; 고정 근거 열기"
+    },
+    {
+      "flow": "투자 권리 회수",
+      "result": "오류 안내 표시; figure 0개·dialog 0개"
+    },
+    {
+      "flow": "직접 링크",
+      "result": "동일 평가 ID·지문 URL 복원과 figure 2개 확인"
+    },
+    {
+      "flow": "모바일",
+      "requestedWidth": 390,
+      "observedViewportWidth": 368,
+      "documentWidth": 354,
+      "horizontalOverflow": false
+    },
+    {
+      "flow": "v4 다크모드 안내",
+      "foreground": "rgb(162, 171, 183)",
+      "background": "rgb(16, 35, 61)",
+      "measuredContrastRatio": 6.8
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/review-portfolio-browser-v3/review-complete.jpg",
+      "sha256": "8464c5410f1e7571c27b2e7deac2cc5e1cbed1d035e50d1ad4fac2f12d1fd26d"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/review-portfolio-browser-v3/review-access-denied.jpg",
+      "sha256": "1a18ffaa0ab26f205641774064a6ce7d2ecee6dee97ec25f4ef2a9dc4baf39f3"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/review-portfolio-browser-v3/portfolio-mobile-graph.jpg",
+      "sha256": "404ccd2175a3c2c7a60854e241dbc061ceea0c61bd9ec9a7f8b5d074107288d5"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/review-portfolio-browser-v4/portfolio-final.jpg",
+      "sha256": "a891cb74d2c83a05da59c2b4406684589d4eee0af8e6f1054b3d3cbddf749c49"
+    }
+  ],
+  "notVerified": [
+    "실제 Next routing runtime·Clerk 인증",
+    "실제 고객 환경",
+    "모든 모바일·접근성·화면 상태"
+  ],
+  "temporaryServersStopped": [
+    3195,
+    3196
+  ],
+  "viewportOverrideRestored": true,
+  "temporaryTabClosed": true
+}

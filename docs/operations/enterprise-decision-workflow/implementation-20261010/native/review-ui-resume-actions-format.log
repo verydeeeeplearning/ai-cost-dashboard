@@ -1,0 +1,9 @@
+[error] src/app/enterprise/decision-workspace-review-requests.tsx: SyntaxError: '}' expected. (453:51)
+[error]   451 |             onClick={() => transition(state as TransitionDecisionReviewInput['state'])}
+[error]   452 |           >
+[error] > 453 |             {state === 'submitted' ? '이 요청 제출' : ${labels[state]} 기록}
+[error]       |                                                   ^
+[error]   454 |           </ScreenAction>
+[error]   455 |         ))}
+[error]   456 |       {detail?.item.canAssign && (
+test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx 81ms

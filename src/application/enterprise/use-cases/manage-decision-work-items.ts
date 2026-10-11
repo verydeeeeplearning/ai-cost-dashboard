@@ -114,6 +114,20 @@ export class ManageDecisionWorkItems {
       ].includes(error.code)
     )
   }
+  private async reviewTarget(tx: ObservationReadPorts, revision: Revision) {
+    if (!revision.caseRevisionId || !revision.evaluationRunId)
+      throw new PlatformError('VALIDATION_REQUIRED')
+    const evaluation =
+      (await tx.evaluations.getWorkflowById(revision, revision.evaluationRunId)) ??
+      (await tx.evaluations.getById(revision, revision.evaluationRunId))
+    const item = await tx.cases.getRevision(revision, revision.caseRevisionId)
+    if (!evaluation || evaluation.caseRevisionId !== revision.caseRevisionId || !item)
+      throw new PlatformError('VALIDATION_REQUIRED')
+    const target = item.targets.length === 1 ? item.targets[0] : null
+    return target?.type === 'service'
+      ? { serviceId: target.serviceId, targetRevisionId: evaluation.id }
+      : null
+  }
   private async project(
     c: RequestContext,
     tx: ObservationReadPorts,
@@ -121,7 +135,10 @@ export class ManageDecisionWorkItems {
     signal: StoredDecisionWorkSignal | null,
     asOf: string,
     options: Awaited<ReturnType<NonNullable<ObservationReadPorts['workItems']>['assignees']>>,
+    naturalKey: string,
   ): Promise<DecisionWorkItemDto> {
+    const managementKind = naturalKey.startsWith('review-request:') ? 'review_request' : 'work_item'
+    let reviewTarget: { serviceId: string; targetRevisionId: string } | null = null
     const sources: DecisionWorkItemDto['sources'][number][] = [],
       known = signal?.sources ?? []
     for (const ref of known) {
@@ -152,14 +169,26 @@ export class ManageDecisionWorkItems {
     let complete = known.length === sources.length
     if (!signal) {
       try {
-        await this.sourceAccess(c, tx, revision, null, 'read')
+        await this.sourceAccess(
+          c,
+          {
+            ...tx,
+            observationReferences:
+              tx.observationReferences.isolated?.() ?? tx.observationReferences,
+          },
+          revision,
+          null,
+          'read',
+        )
+        if (managementKind === 'review_request')
+          reviewTarget = await this.reviewTarget(tx, revision)
       } catch (error) {
         if (!this.denied(error)) throw error
         complete = false
       }
     }
     const sourcesVisibility = complete ? 'complete' : sources.length ? 'partial' : 'restricted'
-    let canManage = this.deps.capabilities.decisions
+    let canManage = this.deps.capabilities.decisions && managementKind === 'work_item'
     if (canManage) {
       try {
         await tx.currentAccess.requireReadAccess({
@@ -210,14 +239,18 @@ export class ManageDecisionWorkItems {
       dueAt: revision.fields.dueAt,
       deferUntil: revision.fields.deferUntil,
       reason: complete ? revision.fields.reason : '현재 접근 가능한 원천만 표시합니다.',
-      serviceId: sources.length && signal ? signal.serviceId : null,
-      targetRevisionId: sources.length && signal ? signal.targetRevisionId : null,
+      serviceId: sources.length && signal ? signal.serviceId : (reviewTarget?.serviceId ?? null),
+      targetRevisionId:
+        sources.length && signal
+          ? signal.targetRevisionId
+          : (reviewTarget?.targetRevisionId ?? null),
       occurrence,
       sources,
       sourcesVisibility,
       priority: { tier: priority.tier, reasonCodes: priority.reasonCodes, impact: null },
       syntheticDependency: revision.syntheticDependency,
       canManage,
+      managementKind,
     }
   }
   async listInSnapshot(
@@ -289,6 +322,7 @@ export class ManageDecisionWorkItems {
           (await tx.workSignals?.getRevision(input.scope, row.revision.id)) ?? null,
           asOf,
           options,
+          row.identity.naturalKey,
         ),
       )
     all.sort(
@@ -377,6 +411,7 @@ export class ManageDecisionWorkItems {
           row.signal,
           c.now.toISOString(),
           assigneeOptions,
+          row.identity.naturalKey,
         ),
         assigneeOptions,
       }
@@ -399,6 +434,7 @@ export class ManageDecisionWorkItems {
       action: 'enterprise.write',
     })
     const row = await this.loaded(tx, input.scope, input.workItemId)
+    if (row.identity.naturalKey.startsWith('review-request:')) throw new PlatformError('FORBIDDEN')
     await this.sourceAccess(c, tx, row.revision, row.signal, 'process')
   }
   async manage(
@@ -428,6 +464,8 @@ export class ManageDecisionWorkItems {
         action: 'enterprise.write',
       })
       const current = await this.loaded(tx, input.scope, input.workItemId)
+      if (current.identity.naturalKey.startsWith('review-request:'))
+        throw new PlatformError('FORBIDDEN')
       await this.sourceAccess(c, tx, current.revision, current.signal, 'process')
       const commandHash = await this.deps.hasher.sha256Hex(
         canonicalJson({ ...input, actorId: actor.userId }),
@@ -446,6 +484,7 @@ export class ManageDecisionWorkItems {
             row.signal,
             c.now.toISOString(),
             assigneeOptions,
+            row.identity.naturalKey,
           ),
           assigneeOptions,
         }
@@ -591,6 +630,7 @@ export class ManageDecisionWorkItems {
           current.signal ? await tx.workSignals!.get(input.scope, input.workItemId) : null,
           c.now.toISOString(),
           assigneeOptions,
+          current.identity.naturalKey,
         ),
         assigneeOptions,
       }

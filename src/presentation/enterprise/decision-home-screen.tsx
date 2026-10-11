@@ -218,7 +218,18 @@ export function DecisionHomeScreen(props: DecisionHomeScreenProps) {
             </ScreenAction>
           )}
         </ScreenPanel>
-        {detail ? (
+        {detail?.item.managementKind === 'review_request' ? (
+          <ScreenPanel title="검토 요청 작업">
+            <p>담당 변경과 검토 결과는 연결된 고정 안건에서 함께 관리합니다.</p>
+            {dto.caseLinks[detail.item.workItemId] ? (
+              <ScreenLink href={`${dto.caseLinks[detail.item.workItemId]!.href}#review-requests`}>
+                검토 요청 열기
+              </ScreenLink>
+            ) : (
+              <p>현재 접근 가능한 고정 안건 연결이 없습니다.</p>
+            )}
+          </ScreenPanel>
+        ) : detail ? (
           <WorkEditor
             key={`${detail.item.workItemId}:${props.editorVersion}`}
             {...props}

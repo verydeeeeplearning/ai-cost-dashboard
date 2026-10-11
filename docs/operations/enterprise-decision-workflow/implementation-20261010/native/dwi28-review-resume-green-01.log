@@ -1,0 +1,42 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-review-requests.test.ts (1 test | 1 failed) 11021ms
+   ❯ 고정 평가의 검토 요청 SQL·HTTP (1)
+     × draft·제출·검토를 불변 저장하고 CAS·재전송·현재권리와 감사 rollback을 확인합니다 11019ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-review-requests.test.ts > 고정 평가의 검토 요청 SQL·HTTP > draft·제출·검토를 불변 저장하고 CAS·재전송·현재권리와 감사 rollback을 확인합니다
+AssertionError: expected { item: { …(20) }, …(1) } to match object { item: { …(4) } }
+(22 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "item": {
+      "canManage": false,
+      "managementKind": "review_request",
+      "serviceId": "4f019ba1-894b-4704-927a-e414822efdcb",
+-     "targetRevisionId": "9a143527-6ef4-4475-8435-e0fb76165e5f",
++     "targetRevisionId": "c26215c9-41d7-89d0-8862-b6952b8b51ba",
+    },
+  }
+
+ ❯ test/integration/http/enterprise/decision-review-requests.test.ts:125:27
+    123|     )
+    124|     expect(workRead.status, JSON.stringify(workRead.body)).toBe(200)
+    125|     expect(workRead.body).toMatchObject({
+       |                           ^
+    126|       item: {
+    127|         managementKind: 'review_request',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  16:11:48
+   Duration  19.87s (tests 56%, transform 34%, import 10%)
+

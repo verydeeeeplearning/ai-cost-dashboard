@@ -684,6 +684,29 @@ export class EnterpriseInvestments {
       return evaluation
     })
   }
+  async readPortfolioInSnapshot(
+    context: RequestContext,
+    input: PortfolioTarget,
+    tx: EnterpriseReadPorts,
+  ) {
+    await tx.currentAccess.requireReadAccess(this.request(context, input.scope, 'enterprise.read'))
+    const { revision } = await this.target(tx, input)
+    await this.loadPortfolioInputs(tx, context, revision, 'enterprise.read')
+    return revision
+  }
+  async readEvaluationInSnapshot(
+    context: RequestContext,
+    input: {
+      scope: EnterpriseScope
+      portfolioId: string
+      evaluationRunId: string
+      fingerprint: string
+    },
+    tx: EnterpriseReadPorts,
+  ) {
+    await tx.currentAccess.requireReadAccess(this.request(context, input.scope, 'enterprise.read'))
+    return (await this.fixed(tx, context, input, 'enterprise.read')).evaluation
+  }
   private async fixed(
     tx: EnterpriseReadPorts,
     context: RequestContext,

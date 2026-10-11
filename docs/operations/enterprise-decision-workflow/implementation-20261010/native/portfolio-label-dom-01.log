@@ -1,0 +1,60 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx (10 tests | 1 failed) 1308ms
+   ❯ 저장된 투자 조합 그래프 (10)
+     × 고정 제약과 선택 대안을 한국어로 설명하고 원문은 근거에 보존합니다 464ms
+ ❯ |dom| test/unit/presentation/enterprise/enterprise-shell-comparison.test.tsx (3 tests | 3 failed) 55ms
+   ❯ 고정 비교 문맥 표시 (3)
+     × cash 기준과 확인한 통화를 표시합니다 37ms
+     × period_cost 기준과 확인한 통화를 표시합니다 8ms
+     × multiple 기준과 확인한 통화를 표시합니다 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 고정 제약과 선택 대안을 한국어로 설명하고 원문은 근거에 보존합니다
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  선택 대안 1의 비용 범위
+Received:
+  제약판정사유현금 한도조건 위반고정한 한도 또는 기준을 충족하지 못했습니다.선택 대안 2의 비용 범위미확인대안의 비용 범위와 누락된 비용 항목을 확인해야 합니다.선택 대안 2의 품질 기준미확인대안의 품질 측정값과 요구 기준을 확인해야 합니다.고정 제약 조건미확인판정에 필요한 조건을 확인해야 합니다. 고정 근거에서 원문을 확인하세요.
+ ❯ test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx:55:19
+     53|     const table = screen.getByRole('table', { name: '고정 제약 판정' })
+     54|     expect(table).toHaveTextContent('현금 한도')
+     55|     expect(table).toHaveTextContent('선택 대안 1의 비용 범위')
+       |                   ^
+     56|     expect(table).toHaveTextContent('선택 대안 1의 품질 기준')
+     57|     expect(table).toHaveTextContent('고정한 한도 또는 기준을 충족하지 못했습니다.')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/enterprise-shell-comparison.test.tsx > 고정 비교 문맥 표시 > cash 기준과 확인한 통화를 표시합니다
+ FAIL  |dom| test/unit/presentation/enterprise/enterprise-shell-comparison.test.tsx > 고정 비교 문맥 표시 > period_cost 기준과 확인한 통화를 표시합니다
+ FAIL  |dom| test/unit/presentation/enterprise/enterprise-shell-comparison.test.tsx > 고정 비교 문맥 표시 > multiple 기준과 확인한 통화를 표시합니다
+TypeError: Cannot read properties of undefined (reading 'reason')
+ ❯ EnterpriseShell src/presentation/enterprise/enterprise-shell.tsx:441:39
+    439|                 )}
+    440|                 <small className={styles.connection} id="enterprise-co…
+    441|                   {dto.actions.freeze.reason}
+       |                                       ^
+    442|                 </small>
+    443|               </header>
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 14 passed (18)
+   Start at  16:33:32
+   Duration  14.13s (environment 44%, tests 26%, setup 14%, transform 9%, import 7%)
+

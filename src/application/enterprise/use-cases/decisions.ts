@@ -1361,6 +1361,14 @@ export class EnterpriseDecisions {
     })
     return result
   }
+  readDecisionEvaluationInSnapshot(
+    context: RequestContext,
+    input: { scope: EnterpriseScope; caseId: string; evaluationRunId: string },
+    tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process' = 'read',
+  ) {
+    return this.recordEvaluationAccess(context, input, tx, purpose)
+  }
   private async recordEvaluationAccess(
     context: RequestContext,
     input: { scope: EnterpriseScope; caseId: string; evaluationRunId: string },

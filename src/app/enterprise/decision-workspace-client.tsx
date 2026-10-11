@@ -5,6 +5,7 @@ import { DecisionWorkspaceAnalysis } from './decision-workspace-analysis'
 import { DecisionWorkspaceModelCosts } from './decision-workspace-model-costs'
 import { DecisionWorkspaceLabor } from './decision-workspace-labor'
 import { DecisionWorkspaceRecord } from './decision-workspace-record'
+import { DecisionWorkspaceReviewRequests } from './decision-workspace-review-requests'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type {
   DecisionWorkspaceDto,
@@ -65,6 +66,7 @@ function WorkspaceTarget({
   caseId,
   evaluationRunId,
   canEvaluate,
+  identityKey,
   canRecord = false,
   onEvaluation,
 }: Props) {
@@ -112,6 +114,12 @@ function WorkspaceTarget({
       setState({ status: 'error', message: platformScreenError(error).message })
       setDetail(null)
     }
+  }, [])
+  const clearForReviewDenied = useCallback((error: unknown) => {
+    detailRequest.current?.abort()
+    mutation.current?.abort()
+    setDetail(null)
+    setState({ status: 'error', message: platformScreenError(error).message })
   }, [])
   const readAgain = () => {
     setState({ status: 'loading' })
@@ -318,6 +326,14 @@ function WorkspaceTarget({
           view={view}
           canRecord={canRecord}
           onDenied={clearForDenied}
+        />
+      )}
+      {view && (
+        <DecisionWorkspaceReviewRequests
+          api={api}
+          view={view}
+          identityKey={identityKey}
+          onDenied={clearForReviewDenied}
         />
       )}
       {detail && (

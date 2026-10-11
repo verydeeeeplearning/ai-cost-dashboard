@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-portfolio-view.test.ts (5 tests | 5 skipped) 4393ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 투자 조합 조회
+ZodError: [
+  {
+    "origin": "array",
+    "code": "too_small",
+    "minimum": 1,
+    "inclusive": true,
+    "path": [
+      "evidence"
+    ],
+    "message": "Too small: expected array to have >=1 items"
+  }
+]
+ ❯ DrizzleEnterpriseResourceRepository.registerUsageSource src/infrastructure/db/repositories/enterprise-resource-repository.ts:243:45
+    241|   async registerUsageSource(source: ResourceUsageSource) {
+    242|     requireInvestmentWrite(this.writable)
+    243|     const value = resourceUsageSourceSchema.parse(source)
+       |                                             ^
+    244|     await this.validateSource(value)
+    245|     await this.database.execute(
+ ❯ src/application/enterprise/use-cases/investments.ts:1534:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 passed | 5 skipped (10)
+   Start at  10:11:31
+   Duration  11.39s (transform 46%, tests 39%, import 15%)
+

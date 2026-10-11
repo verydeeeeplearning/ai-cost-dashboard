@@ -1,0 +1,13 @@
+
+> ai-cost-dashboard@0.1.0 lint:arch C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> depcruise src --config .dependency-cruiser.cjs
+
+
+  error presentation-uses-application-dtos-only: src/presentation/enterprise/decision-workspace-review-requests.tsx → src/infrastructure/api-client/platform-api-client.ts
+  error presentation-uses-application-dtos-only: src/presentation/enterprise/decision-workspace-review-requests.tsx → src/infrastructure/api-client/decision-review-api-client.ts
+  error api-client-in-app-only: src/presentation/enterprise/decision-workspace-review-requests.tsx → src/infrastructure/api-client/platform-api-client.ts
+  error api-client-in-app-only: src/presentation/enterprise/decision-workspace-review-requests.tsx → src/infrastructure/api-client/decision-review-api-client.ts
+
+x 4 dependency violations (4 errors, 0 warnings). 2107 modules, 11548 dependencies cruised.
+
+ ELIFECYCLE  Command failed with exit code 4.

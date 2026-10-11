@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-portfolio-view.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-portfolio-view.test.ts [ test/integration/application/enterprise/decision-portfolio-view.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/read-decision-portfolio' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/application/enterprise/decision-portfolio-view.test.ts
+ ❯ test/integration/application/enterprise/decision-portfolio-view.test.ts:4:1
+      2| import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+      3| import { createInvestmentFixture } from '../../../support/enterprise-i…
+      4| import { ReadDecisionPortfolio } from '@/application/enterprise/use-ca…
+       | ^
+      5| import { USER_ID } from '../../../support/platform-db'
+      6|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  10:05:27
+   Duration  5.97s (worker 96%, environment 4%)
+

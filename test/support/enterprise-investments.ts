@@ -26,6 +26,7 @@ export async function createInvestmentFixture(
   const dependencies = {
     ...fixture.deps,
     unitOfWork,
+    idempotency: { ...fixture.deps.idempotency, unitOfWork },
     capabilities: enterpriseCapabilities({
       services: true,
       decisions: true,

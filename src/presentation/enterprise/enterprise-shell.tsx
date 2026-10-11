@@ -180,7 +180,7 @@ export function EnterpriseShell({
 }: {
   readonly readOnlyComparison?: {
     readonly currency: string
-    readonly costBasis: 'cash' | 'period_cost'
+    readonly costBasis: 'cash' | 'period_cost' | 'multiple'
   } | null
   readonly context?: EnterpriseShellWorkspaceContext
   readonly dto: EnterpriseScreenContextDto
@@ -365,7 +365,11 @@ export function EnterpriseShell({
                     {readOnlyComparison ? (
                       <>
                         <span>
-                          {readOnlyComparison.costBasis === 'cash' ? '현금 지출' : '기간 원가'}
+                          {readOnlyComparison.costBasis === 'multiple'
+                            ? '비용 기준별 비교 · 합산하지 않음'
+                            : readOnlyComparison.costBasis === 'cash'
+                              ? '현금 지출'
+                              : '기간 원가'}
                         </span>
                         <strong>{readOnlyComparison.currency}</strong>
                       </>
