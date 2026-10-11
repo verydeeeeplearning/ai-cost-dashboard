@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-review-view.test.ts (1 test | 1 failed) 9618ms
+   ❯ 고정 계약 현금 검토 SQL·HTTP (1)
+     × 같은 고정 평가의 선납 지급·기간 원가·의무를 분리하고 GET에서 쓰지 않습니다 4197ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-review-view.test.ts > 고정 계약 현금 검토 SQL·HTTP > 같은 고정 평가의 선납 지급·기간 원가·의무를 분리하고 GET에서 쓰지 않습니다
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ test/integration/http/enterprise/decision-review-view.test.ts:69:71
+     67|     expect((await callRoute(route, f.f.request(path + '?dataMode=demo'…
+     68|     await f.f.database.client.query("update memberships set status='re…
+     69|     expect((await callRoute(route, f.f.request(url), params)).status).…
+       |                                                                       ^
+     70|     expect(await counts()).toEqual(before)
+     71|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 6 passed (7)
+   Start at  17:29:02
+   Duration  59.30s (tests 83%, transform 11%, import 7%)
+

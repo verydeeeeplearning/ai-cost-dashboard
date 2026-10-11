@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-review-client.test.tsx (2 tests | 1 failed) 291ms
+   × 고정 평가 링크를 유지하고 권한 재조회 실패 때 금액과 검토 내용을 지웁니다 266ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-review-client.test.tsx > 고정 평가 링크를 유지하고 권한 재조회 실패 때 금액과 검토 내용을 지웁니다
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  권한 회수
+Received:
+  예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.
+ ❯ test/unit/presentation/enterprise/decision-review-client.test.tsx:21:44
+     19|   expect(screen.getByText('초기 지출: 미확인')).toBeInTheDocument()
+     20|   await user.click(screen.getByRole('button', { name: '현재 권한으로 다시 조회' …
+     21|   expect(await screen.findByRole('alert')).toHaveTextContent('권한 회수')
+       |                                            ^
+     22|   expect(screen.queryByRole('figure')).not.toBeInTheDocument()
+     23|   expect(screen.queryByText('검토 요청')).not.toBeInTheDocument()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  17:26:00
+   Duration  2.20s (environment 44%, transform 19%, tests 14%, setup 13%, import 9%)
+

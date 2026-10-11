@@ -11,11 +11,13 @@ export function DecisionWorkspacePageClient({
   organizationId,
   caseId,
   evaluationRunId,
+  expectedFingerprint,
   writerEnabled,
 }: {
   readonly organizationId: string
   readonly caseId: string
   readonly evaluationRunId: string | null
+  readonly expectedFingerprint?: string
   readonly writerEnabled: boolean
 }) {
   const api = usePlatformApiClient(),
@@ -48,12 +50,14 @@ export function DecisionWorkspacePageClient({
           identityKey={key}
           caseId={caseId}
           evaluationRunId={evaluationRunId}
+          expectedFingerprint={expectedFingerprint}
           canEvaluate={writerEnabled && organization.permissions.includes('enterprise.write')}
           canRecord={writerEnabled && organization.permissions.includes('decision.record')}
           onEvaluation={(id) => {
             const next = new URLSearchParams(search.toString())
             next.set('dataMode', 'demo')
             next.set('evaluationRunId', id)
+            next.delete('fingerprint')
             router.push(`${pathname}?${next}`)
           }}
         />

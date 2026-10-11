@@ -1,0 +1,15 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/use-cases/read-decision-review.ts(44,150): error TS2345: Argument of type 'readonly DecisionTarget[]' is not assignable to parameter of type 'readonly EnterpriseApplicabilityTarget[]'.
+  Type 'DecisionTarget' is not assignable to type 'EnterpriseApplicabilityTarget'.
+    Type 'EnterpriseScope & { readonly type: "service"; readonly serviceId: string; readonly serviceRevisionId: string; }' is not assignable to type 'EnterpriseApplicabilityTarget'.
+      Property 'revisionId' is missing in type 'EnterpriseScope & { readonly type: "service"; readonly serviceId: string; readonly serviceRevisionId: string; }' but required in type '{ readonly type: "catalog_reference"; readonly revisionId: string; }'.
+test/support/provider-to-authorization.ts(239,74): error TS2345: Argument of type '{ now: () => Date; }' is not assignable to parameter of type 'Clock'.
+  The types returned by 'now()' are incompatible between these types.
+    Type 'Date' is not assignable to type 'string'.
+test/support/provider-to-authorization.ts(247,7): error TS2345: Argument of type '{ now: () => Date; }' is not assignable to parameter of type 'Clock'.
+  The types returned by 'now()' are incompatible between these types.
+    Type 'Date' is not assignable to type 'string'.
+ ELIFECYCLE  Command failed with exit code 2.

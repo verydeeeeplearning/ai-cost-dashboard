@@ -29,6 +29,7 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.execution_plan_changed': '실행 계획과 적용 증거 변경',
   'enterprise.review_request_changed': '고정 평가 검토 요청 변경',
   'enterprise.work_item_managed': '검토 작업 관리',
   'enterprise.work_signal_changed': '변화 신호 갱신',

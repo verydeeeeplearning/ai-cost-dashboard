@@ -1,0 +1,382 @@
+{
+  "baseCommit": "8b41bbd5eaacee00bda5770ef4420a04fde39868",
+  "recordedAtKst": "2026-10-11T17:46:45.575883+09:00",
+  "status": "in_progress",
+  "parallelModel": "gpt-6.1-sol",
+  "scope": [
+    "DWI-30",
+    "DWI-31",
+    "DWI-32"
+  ],
+  "sourceFiles": {
+    "drizzle/0073_decision_execution_observations.sql": {
+      "sha256": "bc70c8fcbbd3c860087adcf9502a7c01c60387c6ab4e577ed3bd540efdb87c8e",
+      "normalizedLfSha256": "bc70c8fcbbd3c860087adcf9502a7c01c60387c6ab4e577ed3bd540efdb87c8e"
+    },
+    "drizzle/meta/0073_snapshot.json": {
+      "sha256": "a6ff8a66a689df85fc4f88dadb5fa43af2675a776ac770be908f5b1a271742f7",
+      "normalizedLfSha256": "a6ff8a66a689df85fc4f88dadb5fa43af2675a776ac770be908f5b1a271742f7"
+    },
+    "drizzle/meta/_journal.json": {
+      "sha256": "f57cfeb46278b362de359cb6685ada718bf7faae10bc514a0d2a8407e9424861",
+      "normalizedLfSha256": "c79f405156829ac0310076cd76ceb2c7c9262a69209d707f933c7e0d525381a4"
+    },
+    "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/execution-plans/[planId]/observations/route.ts": {
+      "sha256": "03d5fcc52318a141b4bd8acfa2c89077b676b2885be2e5b01ef3d260fe6e6273",
+      "normalizedLfSha256": "03d5fcc52318a141b4bd8acfa2c89077b676b2885be2e5b01ef3d260fe6e6273"
+    },
+    "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/execution-plans/[planId]/route.ts": {
+      "sha256": "8568c11f080f7a8ebf0ec2dc890da4516635913c65f693b99c32df340eb038a3",
+      "normalizedLfSha256": "8568c11f080f7a8ebf0ec2dc890da4516635913c65f693b99c32df340eb038a3"
+    },
+    "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/execution-plans/[planId]/transitions/route.ts": {
+      "sha256": "f6d4b7b3438912dc07ccc611d60b6811275e0cb773a79594c45b098369c80b44",
+      "normalizedLfSha256": "f6d4b7b3438912dc07ccc611d60b6811275e0cb773a79594c45b098369c80b44"
+    },
+    "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/execution-plans/route.ts": {
+      "sha256": "def516b67d7a11d56933cecf97a37d887f17048e6377685db307f3b851245c70",
+      "normalizedLfSha256": "def516b67d7a11d56933cecf97a37d887f17048e6377685db307f3b851245c70"
+    },
+    "src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/review/route.ts": {
+      "sha256": "ed6d16f029b2415f284145b0f2c595d1aa79cd24848a8224101108dd15cf0984",
+      "normalizedLfSha256": "ed6d16f029b2415f284145b0f2c595d1aa79cd24848a8224101108dd15cf0984"
+    },
+    "src/app/enterprise/[organizationId]/decision-cases/[caseId]/review/page.tsx": {
+      "sha256": "e2697b2cb57c320376b022cc9f1b0557e2cdcf61b28849c83a4ae0316cda8659",
+      "normalizedLfSha256": "e2697b2cb57c320376b022cc9f1b0557e2cdcf61b28849c83a4ae0316cda8659"
+    },
+    "src/app/enterprise/[organizationId]/decision-cases/[caseId]/workspace/page.tsx": {
+      "sha256": "32a557ecdcc7f9e1b6ef285b5db95c78140121dcd6b89273d5e4bae4e6506756",
+      "normalizedLfSha256": "32a557ecdcc7f9e1b6ef285b5db95c78140121dcd6b89273d5e4bae4e6506756"
+    },
+    "src/app/enterprise/decision-review-client.tsx": {
+      "sha256": "3af147bd3bf4ebb7320e94ddf55f8bfb774756c1a026f822d582b6b3c446b43c",
+      "normalizedLfSha256": "3af147bd3bf4ebb7320e94ddf55f8bfb774756c1a026f822d582b6b3c446b43c"
+    },
+    "src/app/enterprise/decision-review-page-client.tsx": {
+      "sha256": "cbc55de4a5c9496dbfe1c077512bbc7e353fc6dacb1f756f10ff0df889500115",
+      "normalizedLfSha256": "cbc55de4a5c9496dbfe1c077512bbc7e353fc6dacb1f756f10ff0df889500115"
+    },
+    "src/app/enterprise/decision-workspace-client.tsx": {
+      "sha256": "884c43e05a7fea6869221326d702edb3644d9b909427af3f14778ce0b951f39c",
+      "normalizedLfSha256": "884c43e05a7fea6869221326d702edb3644d9b909427af3f14778ce0b951f39c"
+    },
+    "src/app/enterprise/decision-workspace-page-client.tsx": {
+      "sha256": "bb536cda13807363170fdd545a57869d749e06cc1e38ed097bf1e4ae2415e5b4",
+      "normalizedLfSha256": "bb536cda13807363170fdd545a57869d749e06cc1e38ed097bf1e4ae2415e5b4"
+    },
+    "src/application/enterprise/dtos/decision-execution-plan.ts": {
+      "sha256": "b65a9df479a65c303be981e92110804beea71fd2cb04cb6432d788ddd07f84b5",
+      "normalizedLfSha256": "b65a9df479a65c303be981e92110804beea71fd2cb04cb6432d788ddd07f84b5"
+    },
+    "src/application/enterprise/dtos/decision-review.ts": {
+      "sha256": "5ce5c51e171fd3ed5257ee68ffaea712ea71691f2d44f610508ab4e397391416",
+      "normalizedLfSha256": "5ce5c51e171fd3ed5257ee68ffaea712ea71691f2d44f610508ab4e397391416"
+    },
+    "src/application/enterprise/use-cases/investments.ts": {
+      "sha256": "1ed2ab01e122e9d2a395a8bf9a780cbc8bb44e572c874aba793aabb7d6424dab",
+      "normalizedLfSha256": "1ed2ab01e122e9d2a395a8bf9a780cbc8bb44e572c874aba793aabb7d6424dab"
+    },
+    "src/application/enterprise/use-cases/manage-decision-execution.ts": {
+      "sha256": "7a29c31a4832370fabead1f1a340c483d2db688653149d3a7f9b3cdecb5347dd",
+      "normalizedLfSha256": "7a29c31a4832370fabead1f1a340c483d2db688653149d3a7f9b3cdecb5347dd"
+    },
+    "src/application/enterprise/use-cases/observations.ts": {
+      "sha256": "e72f4dcd13f78994fad5c5167999fb3e296d39796e41b445a54b5acfa817ddd4",
+      "normalizedLfSha256": "e72f4dcd13f78994fad5c5167999fb3e296d39796e41b445a54b5acfa817ddd4"
+    },
+    "src/application/enterprise/use-cases/read-decision-portfolio.ts": {
+      "sha256": "79929cbb597e4d4542bd207c36645c0d9d2fc4765e9de3147dabd2914720f5dc",
+      "normalizedLfSha256": "79929cbb597e4d4542bd207c36645c0d9d2fc4765e9de3147dabd2914720f5dc"
+    },
+    "src/application/enterprise/use-cases/read-decision-review.ts": {
+      "sha256": "cc2b832b86b358b39844c5e23ffe4ee51771f092300e8259420427de84228f1f",
+      "normalizedLfSha256": "cc2b832b86b358b39844c5e23ffe4ee51771f092300e8259420427de84228f1f"
+    },
+    "src/domain/enterprise/decision-execution-plan.ts": {
+      "sha256": "2881ed9d11757c31028db66fe192004a985052e3d5d40daa7e425281249b8f22",
+      "normalizedLfSha256": "2881ed9d11757c31028db66fe192004a985052e3d5d40daa7e425281249b8f22"
+    },
+    "src/domain/enterprise/observation-record.ts": {
+      "sha256": "9d838cee6c15b6c10f8eb5b36af43af01b05c3a055a8f90834f77fce5fdefc29",
+      "normalizedLfSha256": "9d838cee6c15b6c10f8eb5b36af43af01b05c3a055a8f90834f77fce5fdefc29"
+    },
+    "src/domain/platform/audit/audit-action.ts": {
+      "sha256": "dc7cbfae0946f0b3b70b931579dc6d8a556aa9da47728a2100e3de0b105e6163",
+      "normalizedLfSha256": "dc7cbfae0946f0b3b70b931579dc6d8a556aa9da47728a2100e3de0b105e6163"
+    },
+    "src/infrastructure/api-client/decision-review-view-api-client.ts": {
+      "sha256": "008dad8ffb4851af20f20d0631d3a235fe4aefe4c62a33713233e9c8becb9b2d",
+      "normalizedLfSha256": "008dad8ffb4851af20f20d0631d3a235fe4aefe4c62a33713233e9c8becb9b2d"
+    },
+    "src/infrastructure/db/schema/enterprise-observations.ts": {
+      "sha256": "a3719d331958ed7cf67ea4d8368e9f8a1fcbe79dd24711427aea8800e8ca082b",
+      "normalizedLfSha256": "a3719d331958ed7cf67ea4d8368e9f8a1fcbe79dd24711427aea8800e8ca082b"
+    },
+    "src/infrastructure/http/routes/enterprise-composition.ts": {
+      "sha256": "d13d58dcb458f7ee40dafe4d00ed0a1867407b1ddedf1c58e740ed17f57bcc31",
+      "normalizedLfSha256": "d13d58dcb458f7ee40dafe4d00ed0a1867407b1ddedf1c58e740ed17f57bcc31"
+    },
+    "src/infrastructure/http/routes/enterprise-decision-execution-api.ts": {
+      "sha256": "dfe1bdc623a0a6275b13c0a60bf66762a26523ec4c0cd4145c59141aa5700464",
+      "normalizedLfSha256": "dfe1bdc623a0a6275b13c0a60bf66762a26523ec4c0cd4145c59141aa5700464"
+    },
+    "src/infrastructure/http/routes/enterprise-decision-review-view-api.ts": {
+      "sha256": "e6d5249e03484105c6e80519dc7621fe0db03e3009e686acf678b813981de132",
+      "normalizedLfSha256": "e6d5249e03484105c6e80519dc7621fe0db03e3009e686acf678b813981de132"
+    },
+    "src/infrastructure/persistence/enterprise-observation-schema.ts": {
+      "sha256": "3d076565d959b7172ff8347c85ae6ebc8ba51c1e3f48c0f15e9c453b665f8506",
+      "normalizedLfSha256": "3d076565d959b7172ff8347c85ae6ebc8ba51c1e3f48c0f15e9c453b665f8506"
+    },
+    "src/presentation/copy.ts": {
+      "sha256": "4e927b3fd64135ddd1f7905a3082656d8126aeb960c574b83017680f714daf51",
+      "normalizedLfSha256": "4e927b3fd64135ddd1f7905a3082656d8126aeb960c574b83017680f714daf51"
+    },
+    "src/presentation/enterprise/decision-review-screen.tsx": {
+      "sha256": "00976185a5da1cb4ee8dde5757fbb265759c11f011f4eaaf4893661338d11f7b",
+      "normalizedLfSha256": "00976185a5da1cb4ee8dde5757fbb265759c11f011f4eaaf4893661338d11f7b"
+    },
+    "test/integration/http/enterprise/decision-execution-plans.test.ts": {
+      "sha256": "c71a607ee4d8461ad87cad4872f80dbc7a110e06052d82b9ccbd3859a27c9094",
+      "normalizedLfSha256": "c71a607ee4d8461ad87cad4872f80dbc7a110e06052d82b9ccbd3859a27c9094"
+    },
+    "test/integration/http/enterprise/decision-review-view.test.ts": {
+      "sha256": "9613402a34364097fe6a60c122ffdf1e38c98a0004d960037115cc47f245ef87",
+      "normalizedLfSha256": "9613402a34364097fe6a60c122ffdf1e38c98a0004d960037115cc47f245ef87"
+    },
+    "test/integration/http/enterprise/provider-to-authorization.test.ts": {
+      "sha256": "e62c8c5ae4a85ec0d521dcd0f55958d16bdabde894c4a78eb9737797a0ce3107",
+      "normalizedLfSha256": "e62c8c5ae4a85ec0d521dcd0f55958d16bdabde894c4a78eb9737797a0ce3107"
+    },
+    "test/support/decision-review-cash.ts": {
+      "sha256": "03190c11e7e5799d220e3a434710cbff9622ba68ef63200047a237c246215b20",
+      "normalizedLfSha256": "03190c11e7e5799d220e3a434710cbff9622ba68ef63200047a237c246215b20"
+    },
+    "test/support/decision-review-ui.ts": {
+      "sha256": "c3676ca92dbbb4e939276f51425e69df93478b8fda9644801d20e7575ec21d58",
+      "normalizedLfSha256": "c3676ca92dbbb4e939276f51425e69df93478b8fda9644801d20e7575ec21d58"
+    },
+    "test/support/provider-to-authorization.ts": {
+      "sha256": "c6222116bff85c31bab33b2f92e89ba13cf76b67f3e6b5e0b26c0116429c3d57",
+      "normalizedLfSha256": "c6222116bff85c31bab33b2f92e89ba13cf76b67f3e6b5e0b26c0116429c3d57"
+    },
+    "test/unit/application/enterprise/decision-review-view.test.ts": {
+      "sha256": "fae2700abdf5edabb85722dcdefcbd2a270e845f373620a4b3afb42a713da375",
+      "normalizedLfSha256": "fae2700abdf5edabb85722dcdefcbd2a270e845f373620a4b3afb42a713da375"
+    },
+    "test/unit/domain/enterprise/decision-execution-plan.test.ts": {
+      "sha256": "d45b59e5a3aae918ef9769eed4a0ba214fb51f4f2c278d783a11760faea74bf9",
+      "normalizedLfSha256": "d45b59e5a3aae918ef9769eed4a0ba214fb51f4f2c278d783a11760faea74bf9"
+    },
+    "test/unit/domain/platform/audit/audit-action.test.ts": {
+      "sha256": "686f6b628c48a9b45d3aed247956e13c08fcff64df2c7541a7a9c10398c76ac7",
+      "normalizedLfSha256": "686f6b628c48a9b45d3aed247956e13c08fcff64df2c7541a7a9c10398c76ac7"
+    },
+    "test/unit/infrastructure/api-client/decision-review-view-api-client.test.ts": {
+      "sha256": "a7eaa7558b81a08f3faf6b5a94994a74c47fe1ba20964b2db4e4943e4b884ab0",
+      "normalizedLfSha256": "a7eaa7558b81a08f3faf6b5a94994a74c47fe1ba20964b2db4e4943e4b884ab0"
+    },
+    "test/unit/presentation/enterprise/decision-review-client.test.tsx": {
+      "sha256": "ed1492aabea360560df3d7380085886875ffc2469c9edafeaff6ae97564357b9",
+      "normalizedLfSha256": "ed1492aabea360560df3d7380085886875ffc2469c9edafeaff6ae97564357b9"
+    },
+    "test/unit/presentation/enterprise/decision-review-page.test.tsx": {
+      "sha256": "24fd7a63fc52d41fd66fa72f6343baf5512421e60daada0ef93f95417095b5d6",
+      "normalizedLfSha256": "24fd7a63fc52d41fd66fa72f6343baf5512421e60daada0ef93f95417095b5d6"
+    },
+    "test/unit/presentation/enterprise/decision-review-screen.test.tsx": {
+      "sha256": "d0f81de35ed13e24176303a104cb0ee1be4eead53302ad970c8688edc04069cd",
+      "normalizedLfSha256": "d0f81de35ed13e24176303a104cb0ee1be4eead53302ad970c8688edc04069cd"
+    }
+  },
+  "commandRecords": {
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi-next-tests-final-01-result.json": {
+      "sha256": "591eb895b57441957f6d5b35ea0d9e24449965bdc7f86323ff514abe44eb86df",
+      "normalizedLfSha256": "06151785d1f004d0bb7d3844dec6bd883ffe58d22c4cf60e1cf81ea82d530f76",
+      "exitCode": 0
+    },
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi-next-type-final-03-result.json": {
+      "sha256": "0557fbb9f35c2c123c066f17988ae6f8581f3617046094027e5ce75184edfcd0",
+      "normalizedLfSha256": "d5377ec164cb104cdd5f63dec95347be92ba6cb1ab2a6b311cd783a0e3ed2191",
+      "exitCode": 0
+    },
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi-next-lint-final-01-result.json": {
+      "sha256": "19e760100f29c7927a99a25d10659bf81f4f6c2f32bdf5aadc99c120ac745589",
+      "normalizedLfSha256": "dbcd60d22b1b075a076a8607e1268acc002ded692def83d46c20dba56691049c",
+      "exitCode": 0
+    },
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi-next-format-final-01-result.json": {
+      "sha256": "e774e26a62d0086424fc3ab0f1c16e8729c0ff960b4f654326f48cc568239b9e",
+      "normalizedLfSha256": "ee047ae2238304500460d7f70908b4c7e4cdf46a486a524c276edd8dff4a6fb7",
+      "exitCode": 0
+    },
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi-next-arch-final-01-result.json": {
+      "sha256": "76de456ac2f0d2445cc937da2a74b00f78ffd2ed9311b1a5416556c5962c56c8",
+      "normalizedLfSha256": "81f8107c9ba62d25cd44bd05393f503bd5d3c846b1df803f3c635961c4f46b21",
+      "exitCode": 0
+    },
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi-next-static-final-01-result.json": {
+      "sha256": "152d23dc481a536c6af7ef374d8a1466e0dfdf6dd44da8c956e403b8b28ebb50",
+      "normalizedLfSha256": "2f21d5c24577f1fb8141043e4600ef4aab30e10f55e8032e73ed221ac3c36a4b",
+      "exitCode": 0
+    },
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi-next-db-final-02-result.json": {
+      "sha256": "f79ba46186cb080a1058e98706aea1c6ea02676c8adadebfc16ab8fdc8e142e5",
+      "normalizedLfSha256": "bebb0e2f867322fb66383bca4d10ef2d1778943dda2f529d2f371cade82f95be",
+      "exitCode": 0
+    }
+  },
+  "regression": {
+    "files": 25,
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0,
+    "report": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi-next-tests-final-01-tests.json"
+  },
+  "browser": "docs/operations/enterprise-decision-workflow/implementation-20261010/approval-review-execution-20261011/browser-result.json",
+  "ledgerStatus": {
+    "verified_local": 7,
+    "implemented_local": 2,
+    "in_progress": 25,
+    "planned": 14
+  },
+  "storage": {
+    "utc": "2026-10-11T08:46:45Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+        "bytes": 1164676
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 19031653
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 4497982198
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+        "bytes": 1599
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+        "bytes": 149840
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2303252486
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+        "bytes": 742883866
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+        "bytes": 27828238
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+        "bytes": 6274112
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+        "bytes": 20866354
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+        "bytes": 188331
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+        "bytes": 3658810
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+        "bytes": 100068426
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+        "bytes": 11928836
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+        "bytes": 748208
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+        "bytes": 22053330
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+        "bytes": 41337
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+        "bytes": 28136
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+        "bytes": 184991
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+        "bytes": 549224
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+        "bytes": 172745
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+        "bytes": 86723933
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+        "bytes": 284939470
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+        "bytes": 12802370
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-01",
+        "bytes": 2217903
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-02",
+        "bytes": 1132110
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi32-schema-drift-01",
+        "bytes": 2226385
+      }
+    ],
+    "totalBytes": 8149099567,
+    "reservationBytes": 369098752,
+    "maxTotalBytes": 8589934592,
+    "freeBytes": 191261102080,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "migration": "0073_decision_execution_observations; isolated SQL only; new0073 snapshot; no old migration changed",
+  "engineSourceChanges": false,
+  "deployment": false,
+  "realCustomerIntegration": false,
+  "remaining": [
+    "DWI30/31 approval/budget options and mutation UI",
+    "initial and capital payment classification",
+    "DWI32 multi/nonservice targets and automatic feed",
+    "DWI33-35 actual comparison and financial benefits/D04",
+    "remaining automatic collection and full11 screens",
+    "actual PostgreSQL concurrency",
+    "Next/Clerk and full coverage/build/operating gates"
+  ],
+  "redGreen": {
+    "DWI30": "zero reservation HTTP201 before vs422 after",
+    "DWI31": "case-level contracts caused keep6100000 vs expected3000000; per-alternative fixed",
+    "DWI32": "domain code preceded first test; no test-first claim; SQL counterexamples pass; missing audit fixture and migration snapshot repaired"
+  }
+}

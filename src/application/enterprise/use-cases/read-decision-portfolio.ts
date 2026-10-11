@@ -121,7 +121,7 @@ export class ReadDecisionPortfolio {
       },
     }
   }
-  private async project(
+  async readInSnapshot(
     context: RequestContext,
     input: ReadDecisionPortfolioInput,
     tx: EnterpriseReadPorts,
@@ -313,10 +313,12 @@ export class ReadDecisionPortfolio {
       (!Number.isInteger(input.limit) || input.limit < 1 || input.limit > 100)
     )
       throw new PlatformError('MALFORMED_REQUEST')
-    const view = await this.deps.unitOfWork.readSnapshot((tx) => this.project(context, input, tx))
+    const view = await this.deps.unitOfWork.readSnapshot((tx) =>
+      this.readInSnapshot(context, input, tx),
+    )
     await this.deps.unitOfWork.readSnapshot(async (tx) => {
       const freshContext = { ...context, now: this.deps.requestNow?.() ?? context.now }
-      const fresh = await this.project(freshContext, input, tx)
+      const fresh = await this.readInSnapshot(freshContext, input, tx)
       if (canonicalJson(view) !== canonicalJson(fresh)) throw new PlatformError('STALE_REVISION')
     })
     return structuredClone(view)

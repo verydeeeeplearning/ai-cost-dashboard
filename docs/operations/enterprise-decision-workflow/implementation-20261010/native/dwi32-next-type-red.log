@@ -1,0 +1,19 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/use-cases/read-decision-review.ts(43,150): error TS2345: Argument of type 'readonly DecisionTarget[]' is not assignable to parameter of type 'readonly EnterpriseApplicabilityTarget[]'.
+  Type 'DecisionTarget' is not assignable to type 'EnterpriseApplicabilityTarget'.
+    Type 'EnterpriseScope & { readonly type: "service"; readonly serviceId: string; readonly serviceRevisionId: string; }' is not assignable to type 'EnterpriseApplicabilityTarget'.
+      Property 'revisionId' is missing in type 'EnterpriseScope & { readonly type: "service"; readonly serviceId: string; readonly serviceRevisionId: string; }' but required in type '{ readonly type: "catalog_reference"; readonly revisionId: string; }'.
+src/presentation/components/platform/audit-log.tsx(134,24): error TS7053: Element implicitly has an 'any' type because expression of type 'ActivityAction' can't be used to index type '{ readonly 'enterprise.review_request_changed': "고정 평가 검토 요청 변경"; readonly 'enterprise.work_item_managed': "검토 작업 관리"; readonly 'enterprise.work_signal_changed': "변화 신호 갱신"; readonly 'enterprise.quality_binding_registered': "고정 품질 해석 정책 등록"; ... 131 more ...; readonly 'comparison.created': "저장 비교 생성"; }'.
+  Property 'enterprise.execution_plan_changed' does not exist on type '{ readonly 'enterprise.review_request_changed': "고정 평가 검토 요청 변경"; readonly 'enterprise.work_item_managed': "검토 작업 관리"; readonly 'enterprise.work_signal_changed': "변화 신호 갱신"; readonly 'enterprise.quality_binding_registered': "고정 품질 해석 정책 등록"; ... 131 more ...; readonly 'comparison.created': "저장 비교 생성"; }'.
+test/support/provider-to-authorization.ts(179,36): error TS2345: Argument of type '{ capabilities: Readonly<Record<"revenue" | "values" | "services" | "decisions" | "decision_evaluations" | "resources" | "commercial_contracts" | "portfolios" | "measurements" | "tca" | "operations" | "workload_mappings" | "billing_scope" | "provider_offerings", boolean>>; ... 13 more ...; json: JsonResultExporter; }' is not assignable to parameter of type 'TcaEvaluationDependencies'.
+  Property 'currentAccess' is missing in type '{ capabilities: Readonly<Record<"revenue" | "values" | "services" | "decisions" | "decision_evaluations" | "resources" | "commercial_contracts" | "portfolios" | "measurements" | "tca" | "operations" | "workload_mappings" | "billing_scope" | "provider_offerings", boolean>>; ... 13 more ...; json: JsonResultExporter; }' but required in type 'TcaEvaluationDependencies'.
+test/support/provider-to-authorization.ts(259,74): error TS2345: Argument of type '{ now: () => Date; }' is not assignable to parameter of type 'Clock'.
+  The types returned by 'now()' are incompatible between these types.
+    Type 'Date' is not assignable to type 'string'.
+test/support/provider-to-authorization.ts(267,7): error TS2345: Argument of type '{ now: () => Date; }' is not assignable to parameter of type 'Clock'.
+  The types returned by 'now()' are incompatible between these types.
+    Type 'Date' is not assignable to type 'string'.
+ ELIFECYCLE  Command failed with exit code 2.

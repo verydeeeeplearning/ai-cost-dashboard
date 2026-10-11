@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-review-view.test.ts (1 test | 1 skipped) 5324ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-review-view.test.ts > 고정 계약 현금 검토 SQL·HTTP
+InvalidInputError: 지급 사건·서비스 기간·명시 제외 사유를 중복 없이 대사해야 한다.
+ ❯ validatePacket src/domain/enterprise/contract-transition-timeline.ts:98:13
+     96|       (line.inclusion === 'included' && line.exclusionReason !== null)
+     97|     )
+     98|       throw new InvalidInputError(
+       |             ^
+     99|         'recognition.lines',
+    100|         '지급 사건·서비스 기간·명시 제외 사유를 중복 없이 대사해야 한다.',
+ ❯ packets src/domain/enterprise/contract-transition-timeline.ts:115:5
+ ❯ evaluateContractTransitionTimeline src/domain/enterprise/contract-transition-timeline.ts:219:22
+ ❯ work src/application/enterprise/use-cases/contract-recognition-policies.ts:165:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 skipped (1)
+   Start at  17:25:39
+   Duration  13.20s (transform 44%, tests 41%, import 15%)
+

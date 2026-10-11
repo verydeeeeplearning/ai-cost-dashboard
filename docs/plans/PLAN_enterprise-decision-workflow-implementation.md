@@ -1,5 +1,7 @@
 # Enterprise 의사결정 시스템 상세 구현계획
 
+**2026-10-11 투자 승인·현금 검토·실행 증거:** GPT-6.1 Sol 병렬 작업으로 DWI-30의 양수 승인·예산 SQL/HTTP 경로, DWI-31의 고정 D03 화면과 G06 지급 일정, DWI-32의 실행 계획·불변 적용 증거 API를 연결했습니다. 관련 회귀 25개 파일·117건과 타입·lint·format·계층·정적·DB 스키마 검사를 통과했습니다. [최신 통합 기록](../operations/enterprise-decision-workflow/implementation-20261010/approval-review-execution-20261011/README.md)을 먼저 읽습니다. 48 DWI는 verified_local 7개/implemented_local 2개/in_progress 25개/planned 14개이며 기존 55/180 범위를 유지합니다. 승인 명령 UI·초기/자본 지급 분류·자동 실행 feed·D04와 전체 검증은 남았습니다. 8GiB·고객 연결 보류를 유지했고 push·운영 반영은 하지 않았습니다.
+
 **2026-10-11 담당 작업·검토 홈·투자 원가 연결:** 담당·기한·보류·상태 관리와 고정 안건의 비용 추이를 검토 홈에 연결했습니다. portfolio v1을 보관하고 v2에 workflow/TCA 원가와 현재 권리 검사를 연결했습니다. [통합 기록](../operations/enterprise-decision-workflow/implementation-20261010/work-home-20261011/README.md)의 최종 증거와 남은 항목을 따릅니다. 전체 현황·자동 변화 소비자·G08/G09·전체 승인 여정과 최종 검증은 남았습니다. 48 DWI는 verified_local 7개/implemented_local 1개/in_progress 22개/planned 18개이며 기존 55/180 범위는 유지합니다. 실제 고객·운영 DB·push·배포는 하지 않습니다. 앞으로도 병렬 작업은 GPT-6.1 Sol을 사용합니다.
 
 작성일은 2026-10-10입니다. 이 계획은 [화면·백엔드 상세 설계](../design/DESIGN_enterprise-decision-backend.md)를 **8개 단계·48개 실행 작업**으로 구체화합니다. 기존 Enterprise의 계산·저장·권한·11개 화면 책임을 활용하고, Main의 공통 UI 위에 최소 자동 연동과 그래프 중심 의사결정 흐름을 구현하는 계획입니다.
@@ -21,7 +23,7 @@
 | 작업 브랜치 | `codex/windows-enterprise-integration`. 원본 바탕화면의 dirty 코드·과거 브랜치를 바꾸지 않습니다. |
 | 기존 범위 | [기존 계획](PLAN_enterprise-ai-economics-implementation.md)의 55개 작업·S01~S11·180개 수용 기준 유지 |
 | 완료된 재사용 | Main AppShell·PlatformTabs·디자인 토큰, 중복 셸·탭·표시 코드 정리. [실행 기록](../operations/enterprise-ai-economics/main-reuse-20261010/README.md) |
-| 최신 실행 상태 | verified_local 7개, implemented_local 1개, in_progress 22개, planned 18개입니다. 담당 작업·검토 홈·투자 조합 원가 연결의 최종 증거는 [통합 기록](../operations/enterprise-decision-workflow/implementation-20261010/work-home-20261011/README.md)을 따릅니다. 전체 현황·자동 변화 소비자·투자 그래프·전체 승인 여정과 실제 Next/Clerk·PostgreSQL 경쟁·전체 품질은 남았습니다. |
+| 최신 실행 상태 | verified_local 7개, implemented_local 2개, in_progress 25개, planned 14개입니다. 이번 승인·현금·실행 증거 연결의 범위와 미완료 항목은 상단 최신 통합 기록을 따릅니다. |
 | 실제 고객 연결 | [현재 범위](enterprise-ai-economics/05-current-delivery-scope.md)의 CUSTOMER-01~05 보류. 합성 자동 feed로 제품 기능 구현 |
 | 운영 반영 | 계획·로컬 구현과 별도입니다. push·운영 migration·환경/연동 설정·태그는 사용자 지시를 별도로 확인합니다. |
 

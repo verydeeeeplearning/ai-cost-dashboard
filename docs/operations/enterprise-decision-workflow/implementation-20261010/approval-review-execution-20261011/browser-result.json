@@ -1,0 +1,77 @@
+{
+  "environment": "product React + isolated PGlite + HTTP factories; synthetic actor; not Next/Clerk",
+  "builtOnly": [
+    "decision-review-browser"
+  ],
+  "runs": {
+    "v2": {
+      "final": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-review-browser-v2/server-final.json",
+      "statuses": [
+        200,
+        404
+      ],
+      "before": {
+        "workflow": 0,
+        "audits": 14,
+        "observations": 1
+      },
+      "after": {
+        "workflow": 0,
+        "audits": 14,
+        "observations": 1
+      },
+      "stopped": true
+    },
+    "v3": {
+      "final": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-review-browser-v3/server-final.json",
+      "statuses": [
+        200
+      ],
+      "before": {
+        "workflow": 0,
+        "audits": 14,
+        "observations": 1
+      },
+      "after": {
+        "workflow": 0,
+        "audits": 14,
+        "observations": 1
+      },
+      "stopped": true
+    }
+  },
+  "observedViewport": {
+    "desktop": {
+      "width": 1358,
+      "height": 1132,
+      "documentWidth": 1344
+    },
+    "mobile": {
+      "width": 368,
+      "height": 796,
+      "documentWidth": 354
+    }
+  },
+  "screenshots": {
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-review-browser-v2/access-revoked.jpg": "9a3dc672221a527d11ba1c5f21b205739f70ae0948c64daeec38c095f5ec2758",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-review-browser-v2/cash-desktop.jpg": "391913f9129993c7b7e3f6d4530baf3cd8431209e0fe4b4188da3ebbffa650d9",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-review-browser-v3/cash-dark.jpg": "77edfc45d8ea692a6f79e1120f33fcb8d2d61831a9f57a7c1a8108b18e285ebd",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-review-browser-v3/cash-final.jpg": "dc1101deda7bc45d7330446d13a63bd054017ba7d98346ae3143bf1b0a9b18f3",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-review-browser-v3/cash-mobile.jpg": "5be353cb0f66f9e4f182a6862282a4902417e1827961b69a99ef3597217576b2",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-review-browser-v3/cash-summary.jpg": "4dbf977959280fa7d4598f403c0be578cbb681c322f46151ddd86425e9025b34"
+  },
+  "verified": [
+    "fixed payment graph and event table",
+    "cash6100000 vs periodcost3050000 kept separate",
+    "hypothetical obligations not added to cash",
+    "v2 revoked membership clears graph and values",
+    "v3 light/dark and mobile layout",
+    "no console warnings/errors observed in v3"
+  ],
+  "notVerified": [
+    "Next/Clerk routing",
+    "D02 to D03 full browser journey",
+    "positive authorization/budget browser mutations",
+    "all screens and accessibility matrix"
+  ]
+}

@@ -23,7 +23,11 @@ export default async function Page({
     !uuid.test(route.caseId) ||
     (query.evaluationRunId !== undefined &&
       (typeof query.evaluationRunId !== 'string' || !uuid.test(query.evaluationRunId))) ||
-    (query.dataMode !== undefined && query.dataMode !== 'demo' && query.dataMode !== 'customer')
+    (query.dataMode !== undefined && query.dataMode !== 'demo' && query.dataMode !== 'customer') ||
+    (query.fingerprint !== undefined &&
+      (typeof query.fingerprint !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(query.fingerprint) ||
+        typeof query.evaluationRunId !== 'string'))
   )
     notFound()
   if (query.dataMode === 'customer')
@@ -64,6 +68,7 @@ export default async function Page({
         typeof query.evaluationRunId === 'string' ? query.evaluationRunId.toLowerCase() : null
       }
       writerEnabled={capabilities.tca && capabilities.decision_evaluations}
+      expectedFingerprint={typeof query.fingerprint === 'string' ? query.fingerprint : undefined}
     />
   )
 }

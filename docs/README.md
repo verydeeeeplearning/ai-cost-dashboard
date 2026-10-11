@@ -1,5 +1,7 @@
 # 문서 안내
 
+**2026-10-11 투자 승인·현금 검토·실행 증거:** GPT-6.1 Sol 병렬 작업으로 DWI-30의 양수 승인·예산 SQL/HTTP 경로, DWI-31의 고정 D03 화면과 G06 지급 일정, DWI-32의 실행 계획·불변 적용 증거 API를 연결했습니다. 관련 회귀 25개 파일·117건과 타입·lint·format·계층·정적·DB 스키마 검사를 통과했습니다. [최신 통합 기록](operations/enterprise-decision-workflow/implementation-20261010/approval-review-execution-20261011/README.md)을 먼저 읽습니다. 48 DWI는 verified_local 7개/implemented_local 2개/in_progress 25개/planned 14개이며 기존 55/180 범위를 유지합니다. 승인 명령 UI·초기/자본 지급 분류·자동 실행 feed·D04와 전체 검증은 남았습니다. 8GiB·고객 연결 보류를 유지했고 push·운영 반영은 하지 않았습니다.
+
 **2026-10-11 구현을 재개했습니다.** [검토 요청·투자 조합 통합 기록](operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/README.md)에서 현재 구현·검증·남은 범위를 확인합니다.
 
 **아래는 2026-10-11 재개 전 중단 기록입니다.** [2026-10-11 중단 인수인계](handoff/20261011-pause/README.md)에 마지막 검증 완료 커밋과 후속 미커밋 작업, 실패·중지 시험, 재개 순서를 기록했습니다. 다음 담당자는 이 기록을 먼저 확인합니다.

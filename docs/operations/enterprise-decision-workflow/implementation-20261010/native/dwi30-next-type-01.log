@@ -1,0 +1,18 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/app/enterprise/decision-review-client.tsx(33,333): error TS2322: Type 'string | null' is not assignable to type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/presentation/enterprise/decision-review-screen.tsx(46,279): error TS2339: Property 'missingCostFields' does not exist on type '{ pointId: string; evaluationRunId: string; alternativeRevisionId: string; modelCostOrigin: DecisionModelCostOrigin | null; cost: EnterpriseCostValueDto; ... 8 more ...; tcaInputs: { ...; }[]; }'.
+src/presentation/enterprise/decision-review-screen.tsx(46,310): error TS2339: Property 'missingCostFields' does not exist on type '{ pointId: string; evaluationRunId: string; alternativeRevisionId: string; modelCostOrigin: DecisionModelCostOrigin | null; cost: EnterpriseCostValueDto; ... 8 more ...; tcaInputs: { ...; }[]; }'.
+test/support/decision-review-cash.ts(67,64): error TS2345: Argument of type '{ capabilities: Readonly<Record<"values" | "services" | "decisions" | "decision_evaluations" | "resources" | "commercial_contracts" | "portfolios" | "measurements" | "revenue" | "tca" | "operations" | "workload_mappings" | "billing_scope" | "provider_offerings", boolean>>; ... 17 more ...; json: JsonResultExporter; }' is not assignable to parameter of type 'ContractRecognitionDependencies'.
+  Property 'currentAccess' is missing in type '{ capabilities: Readonly<Record<"values" | "services" | "decisions" | "decision_evaluations" | "resources" | "commercial_contracts" | "portfolios" | "measurements" | "revenue" | "tca" | "operations" | "workload_mappings" | "billing_scope" | "provider_offerings", boolean>>; ... 17 more ...; json: JsonResultExporter; }' but required in type 'ContractRecognitionDependencies'.
+test/support/decision-review-ui.ts(18,193): error TS2739: Type 'never[]' is missing the following properties from type 'DecisionWorkAssigneeOptions': users, roles
+test/support/provider-to-authorization.ts(314,74): error TS2345: Argument of type '{ now: () => Date; }' is not assignable to parameter of type 'Clock'.
+  The types returned by 'now()' are incompatible between these types.
+    Type 'Date' is not assignable to type 'string'.
+test/support/provider-to-authorization.ts(322,7): error TS2345: Argument of type '{ now: () => Date; }' is not assignable to parameter of type 'Clock'.
+  The types returned by 'now()' are incompatible between these types.
+    Type 'Date' is not assignable to type 'string'.
+ ELIFECYCLE  Command failed with exit code 2.

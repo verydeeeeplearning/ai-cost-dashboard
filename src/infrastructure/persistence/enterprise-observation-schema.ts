@@ -1,4 +1,5 @@
 import { economicEvaluationResult1Schema } from './economic-evaluation-schema'
+import { EXECUTION_OUTCOMES } from '@/domain/enterprise/decision-execution-plan'
 import 'server-only'
 import { z } from 'zod'
 import { assertObservationRevision } from '@/domain/enterprise/observation-record'
@@ -165,6 +166,17 @@ export const observationFieldsSchema = z.discriminatedUnion('recordKind', [
     serviceId: uuid,
     document: economicEvaluationResult1Schema,
   }),
+  z.strictObject({
+    recordKind: z.literal('execution_observation'),
+    serviceId: uuid,
+    executionPlanId: uuid,
+    decisionRecordId: uuid,
+    occurredAt: z.string(),
+    outcome: z.enum(EXECUTION_OUTCOMES),
+    description: z.string().trim().min(1).max(2000),
+    correctsObservationRevisionId: uuid.nullable(),
+    syntheticDependency: z.literal(true),
+  }),
 ])
 export const observationRevisionSchema = z
   .discriminatedUnion('recordKind', [
@@ -175,6 +187,7 @@ export const observationRevisionSchema = z
     observationFieldsSchema.options[4].extend(base),
     observationFieldsSchema.options[5].extend(base),
     observationFieldsSchema.options[6].extend(base),
+    observationFieldsSchema.options[7].extend(base),
   ])
   .superRefine((v, c) => {
     try {

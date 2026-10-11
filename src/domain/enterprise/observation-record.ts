@@ -1,4 +1,8 @@
 import type { EconomicEvaluationRevision } from './economic-evaluation'
+import {
+  assertDecisionExecutionObservation,
+  type DecisionExecutionObservation,
+} from './decision-execution-plan'
 import { assertEnterpriseScope, assertEnterpriseUuid } from './context'
 import { assertEnterpriseRevision } from './revision'
 import { assertValueClaim, type ValueClaimRevision } from './realized-value'
@@ -16,6 +20,7 @@ import {
 import { assertRevenueDataset, type RevenueDatasetRevision } from './revenue-dataset'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 export type ObservationRevision =
+  | DecisionExecutionObservation
   | EconomicEvaluationRevision
   | (ValueClaimRevision & { readonly recordKind: 'value_claim' })
   | (ReviewConditionRevision & { readonly recordKind: 'review_condition' })
@@ -33,6 +38,9 @@ export function assertObservationRevision(value: ObservationRevision): void {
   assertEnterpriseScope(value)
   assertEnterpriseUuid(value.serviceId)
   switch (value.recordKind) {
+    case 'execution_observation':
+      assertDecisionExecutionObservation(value)
+      break
     case 'economic_evaluation':
       if (
         value.serviceId !== value.document.serviceId ||

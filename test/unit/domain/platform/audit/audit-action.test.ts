@@ -2,6 +2,24 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.execution_plan_changed': {
+    target: 'enterprise_execution_plan',
+    details: ['revisionId', 'generation', 'state'],
+  },
+  'enterprise.review_request_changed': {
+    target: 'enterprise_review_request',
+    details: ['revisionId', 'generation', 'state'],
+  },
+  'enterprise.work_item_managed': {
+    target: 'enterprise_work_item',
+    details: ['revisionId', 'generation', 'commandKind'],
+  },
+  'enterprise.work_signal_changed': {
+    target: 'enterprise_work_item',
+    details: ['revisionId', 'generation', 'occurrence', 'transition', 'notify'],
+  },
+  'enterprise.quality_binding_registered': { target: 'enterprise_quality_binding', details: [] },
+  'enterprise.quality_binding_withdrawn': { target: 'enterprise_quality_binding', details: [] },
   'enterprise.analysis_model_fixed': {
     target: 'enterprise_analysis_model',
     details: ['dataMode', 'modelPolicy', 'temporalPolicy'],
@@ -418,6 +436,12 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
 }
 
 const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
+  'enterprise.execution_plan_changed': [false, true],
+  'enterprise.review_request_changed': [false, true],
+  'enterprise.work_item_managed': [true, true],
+  'enterprise.work_signal_changed': [false, true],
+  'enterprise.quality_binding_registered': [false, true],
+  'enterprise.quality_binding_withdrawn': [true, true],
   'provider.offering.created': [false, true],
   'provider.offering.revised': [false, true],
   'provider.price.recorded': [false, true],

@@ -36,6 +36,7 @@ interface Props {
   readonly scope: EnterpriseScope
   readonly caseId: string
   readonly evaluationRunId: string | null
+  readonly expectedFingerprint?: string
   readonly identityKey: string
   readonly canEvaluate: boolean
   readonly canRecord?: boolean
@@ -55,6 +56,7 @@ export function DecisionWorkspaceClient(props: Props) {
     props.scope.dataMode,
     props.caseId,
     props.evaluationRunId,
+    props.expectedFingerprint,
     props.canEvaluate,
     props.canRecord,
   ].join(':')
@@ -65,6 +67,7 @@ function WorkspaceTarget({
   scope,
   caseId,
   evaluationRunId,
+  expectedFingerprint,
   canEvaluate,
   identityKey,
   canRecord = false,
@@ -90,7 +93,11 @@ function WorkspaceTarget({
     const read = evaluationRunId
       ? client
           .read(targetScope, caseId, evaluationRunId, controller.signal)
-          .then((value): State => ({ status: 'ready', value }))
+          .then((value): State => {
+            if (expectedFingerprint && value.basis.fingerprint !== expectedFingerprint)
+              throw new Error('고정 평가의 지문이 다릅니다.')
+            return { status: 'ready', value }
+          })
       : cases
           .read(targetScope, caseId, { signal: controller.signal })
           .then((value): State => ({ status: 'case', value }))
@@ -108,7 +115,16 @@ function WorkspaceTarget({
       detailRequest.current?.abort()
       mutation.current?.abort()
     }
-  }, [client, cases, scope.organizationId, scope.dataMode, caseId, evaluationRunId, attempt])
+  }, [
+    client,
+    cases,
+    scope.organizationId,
+    scope.dataMode,
+    caseId,
+    evaluationRunId,
+    expectedFingerprint,
+    attempt,
+  ])
   const clearForDenied = useCallback((error: unknown) => {
     if (error instanceof PlatformApiError && [401, 403, 404].includes(error.status)) {
       setState({ status: 'error', message: platformScreenError(error).message })
@@ -282,6 +298,13 @@ function WorkspaceTarget({
           href={`/enterprise/${scope.organizationId}/decision-cases/${caseId}/workspace?dataMode=demo`}
         >
           현재 안건에서 다시 검토
+        </ScreenLink>
+      )}
+      {view && (
+        <ScreenLink
+          href={`/enterprise/${scope.organizationId}/decision-cases/${caseId}/review?${new URLSearchParams({ dataMode: scope.dataMode, evaluationRunId: view.context.evaluationRunId, fingerprint: view.basis.fingerprint })}`}
+        >
+          이 고정 평가로 결정 검토
         </ScreenLink>
       )}
       {view && (

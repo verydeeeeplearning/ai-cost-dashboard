@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-review-view.test.ts (1 test | 1 skipped) 5790ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-review-view.test.ts > 고정 계약 현금 검토 SQL·HTTP
+PlatformError: NOT_FOUND
+ ❯ DrizzleDecisionCaseRepository.validateComponentRefs src/infrastructure/db/repositories/decision-case-repository.ts:335:17
+    333|         await this.validateTargets(scope, [target], value.period, valu…
+    334|         if (!caseValue.targets.some((ref) => canonicalJson(ref) === ca…
+    335|           throw new PlatformError('NOT_FOUND')
+       |                 ^
+    336|       }
+    337|       const run = component.execution
+ ❯ DrizzleDecisionCaseRepository.saveAlternative src/infrastructure/db/repositories/decision-case-repository.ts:372:5
+ ❯ EnterpriseDecisions.save src/application/enterprise/use-cases/decisions.ts:697:7
+ ❯ src/application/enterprise/use-cases/decisions.ts:509:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 skipped (1)
+   Start at  17:27:00
+   Duration  12.75s (tests 46%, transform 41%, import 13%)
+

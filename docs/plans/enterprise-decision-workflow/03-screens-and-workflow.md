@@ -374,9 +374,11 @@ draft/submitted/changes_requested/reviewed/rejected/withdrawn/superseded의 허�
 
 - 2026-10-11 담당 작업·검토 홈·투자 원가 연결(DWI-30): portfolio v1을 보관하고 v2에서 고정 workflow/TCA 원가를 소비합니다. 신규 조합 평가·고정·재조회·보고에서 현재 원천을 확인합니다. 전체 P06의 양수 승인·예산 연결과 실제 PostgreSQL 경쟁·브라우저 검증은 남아 있습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/work-home-20261011/README.md)을 따르며 전체 카드 완료는 보류합니다.
 
+- 2026-10-11 승인·현금 검토·실행 증거: 공급 입력→TCA→업무 평가→조합→양수 승인→실제 프로젝트 예산 연결을 SQL/HTTP로 검증하고 0원 신규 예약을 거절했습니다. 승인·예산 명령 UI와 실제 PostgreSQL 경쟁·전체 브라우저 여정은 남아 있습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/approval-review-execution-20261011/README.md)을 따르며 전체 완료 체크는 보류합니다.
+
 ## DWI-31 G06 현금 일정과 D03 검토 화면
 
-- [ ] 완료 — 상태: `planned`. 단계: M5 검토·선택·승인. 책임: 프런트엔드·계산 담당.
+- [ ] 완료 — 상태: `in_progress`. 단계: M5 검토·선택·승인. 책임: 프런트엔드·계산 담당.
 - 착수 선행: DWI-28, DWI-29, DWI-30
 - 연결: 기존 E04-4, E04-5, E04-7, E04-8, E07-5 / 요구 R08, R12, R14 / 주 수용 기준 아래 고유 완료 기준 및 기존 기준 재검증.
 - 화면: D03. 그래프: G06.
@@ -411,3 +413,5 @@ draft/submitted/changes_requested/reviewed/rejected/withdrawn/superseded의 허�
 **Notes & Learnings**
 
 - 2026-10-10: 설계에서 실행 작업으로 분해했습니다. 구현·제품 검증은 아직 이 계획의 완료 증거로 기록하지 않았습니다.
+
+- 2026-10-11 승인·현금 검토·실행 증거: 고정 D03 조회·페이지와 G06 지급 사건 그래프/표를 연결했습니다. D02와 근거 링크는 평가 ID·지문을 유지하며 현재 권리 실패 때 자료를 지웁니다. 대안별 계약 포함 범위를 수정했고 지급·기간 원가·미지급 의무를 구분했습니다. 초기·자본 지급 분류와 승인 명령 UI는 남아 있습니다. [통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/approval-review-execution-20261011/README.md)을 따르며 전체 완료 체크는 보류합니다.

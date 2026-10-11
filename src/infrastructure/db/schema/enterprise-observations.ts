@@ -35,6 +35,10 @@ export const observationEntities = pgTable(
     causeKey: text('cause_key'),
   },
   (t): PgTableExtraConfigValue[] => [
+    check(
+      'observation_entities_record_kind_check',
+      sql`${t.recordKind} in ('value_claim','review_condition','review_signal','customer_segment','commercial_plan','revenue_dataset','economic_evaluation','execution_observation')`,
+    ),
     check('ck_observation_entity_mode', sql`${t.dataMode} in ('demo','customer')`),
     check('ck_observation_entity_generation', sql`${t.generation}>=0`),
     foreignKey({
@@ -272,6 +276,11 @@ export const observationRevisions = pgTable(
       t.id,
     ),
     uniqueIndex('ux_observation_revision_no').on(t.entityId, t.revisionNo),
+    uniqueIndex('ux_execution_observation_correction')
+      .on(t.organizationId, t.dataMode, sql`(${t.payload}->>'correctsObservationRevisionId')`)
+      .where(
+        sql`${t.recordKind}='execution_observation' and ${t.payload}->>'correctsObservationRevisionId' is not null`,
+      ),
     foreignKey({
       name: 'fk_observation_revision_entity',
       columns: [t.organizationId, t.dataMode, t.serviceId, t.recordKind, t.entityId],

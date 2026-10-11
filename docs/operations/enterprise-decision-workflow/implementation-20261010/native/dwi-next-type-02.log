@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/app/enterprise/decision-review-client.tsx(33,410): error TS2322: Type '{ children: Element[]; dto: { title: string; periodLabel: string; dataMode: EnterpriseDataMode; actions: { freeze: { reason: string; }; }; }; tabs: never[]; activeArea: "case"; statusLabel: string; readOnlyComparison: { ...; } | null; navigationHrefs: { ...; }; }' is not assignable to type 'IntrinsicAttributes & { readonly readOnlyComparison?: { readonly currency: string; readonly costBasis: "cash" | "period_cost" | "multiple"; } | null | undefined; ... 7 more ...; readonly navHrefs?: Partial<...> | undefined; }'.
+  Property 'navigationHrefs' does not exist on type 'IntrinsicAttributes & { readonly readOnlyComparison?: { readonly currency: string; readonly costBasis: "cash" | "period_cost" | "multiple"; } | null | undefined; ... 7 more ...; readonly navHrefs?: Partial<...> | undefined; }'.
+ ELIFECYCLE  Command failed with exit code 2.

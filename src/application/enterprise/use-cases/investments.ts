@@ -827,7 +827,9 @@ export class EnterpriseInvestments {
         decision.fingerprint !== input.fingerprint ||
         fixed.evaluation.document.result.status !== 'feasible' ||
         fixed.evaluation.document.result.costScope !== 'full_tca' ||
-        input.limit.currency !== fixed.revision.currency
+        input.limit.currency !== fixed.revision.currency ||
+        input.limit.isZero() ||
+        input.limit.isNegative()
       )
         throw new PlatformError('VALIDATION_FAILED')
       const cost = fixed.evaluation.document.result.costs[input.budgetBasis]
@@ -917,7 +919,8 @@ export class EnterpriseInvestments {
           ? { ...current, status: 'superseded' }
           : null
       if (input.command === 'reserve') {
-        if (!input.amount || current) throw new PlatformError('VALIDATION_FAILED')
+        if (!input.amount || input.amount.isZero() || input.amount.isNegative() || current)
+          throw new PlatformError('VALIDATION_FAILED')
         next = {
           ...input.scope,
           id: this.dependencies.ids.next(),

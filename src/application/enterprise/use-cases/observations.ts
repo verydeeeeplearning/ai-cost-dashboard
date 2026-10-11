@@ -418,7 +418,11 @@ export class Observations {
     },
     transaction?: ObservationTransactionalPorts | null,
   ): Promise<ObservationViewDto> {
-    if (['revenue_dataset', 'economic_evaluation'].includes(input.fields.recordKind))
+    if (
+      ['revenue_dataset', 'economic_evaluation', 'execution_observation'].includes(
+        input.fields.recordKind,
+      )
+    )
       throw new PlatformError('INVALID_CHANGE_SET_TRANSITION')
     assertEnterpriseWriterEnabled(
       this.dependencies.capabilities,
@@ -645,6 +649,8 @@ export class Observations {
       readonly revisionId?: string
     },
   ) {
+    if (input.recordKind === 'execution_observation')
+      throw new PlatformError('INVALID_CHANGE_SET_TRANSITION')
     return this.readCurrent(
       c,
       input.scope,

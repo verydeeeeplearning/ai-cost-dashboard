@@ -1,0 +1,41 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-review-view.test.ts (2 tests | 1 failed) 44ms
+   ❯ 고정 검토 현금 투영 (2)
+     × 실제 고정 지급과 기간 원가·잔여 의무를 서로 더하지 않고 유지합니다 42ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-review-view.test.ts > 고정 검토 현금 투영 > 실제 고정 지급과 기간 원가·잔여 의무를 서로 더하지 않고 유지합니다
+AssertionError: expected { amount: '6100000', currency: 'KRW' } to match object { status: 'calculated', …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "status": "calculated",
+-   "value": {
+-     "amount": "8100000",
++   "amount": "6100000",
+    "currency": "KRW",
+-   },
+  }
+
+ ❯ test/unit/application/enterprise/decision-review-view.test.ts:28:49
+     26|     const f = setup(), value = await f.service.execute(f.c, f.input), …
+     27|     expect(change.contracts).toHaveLength(2)
+     28|     expect(change.timeline?.cash.switchOutflow).toMatchObject({ status…
+       |                                                 ^
+     29|     expect(change.timeline?.periodCost).toMatchObject({ status: 'calcu…
+     30|     expect(change.timeline?.changeObligations.hypothetical.amount).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  17:21:47
+   Duration  912ms (transform 75%, import 18%, tests 6%, worker 1%)
+

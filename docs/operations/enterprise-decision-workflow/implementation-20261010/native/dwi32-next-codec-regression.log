@@ -1,0 +1,100 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/platform/audit/audit-action.test.ts (2 tests | 2 failed) 16ms
+   ❯ 감사 동작 표 (2)
+     × 계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다 11ms
+     × 개정 ID가 필요한 동작을 계획의 표와 같이 표시한다 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/platform/audit/audit-action.test.ts > 감사 동작 표 > 계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다
+AssertionError: expected [ 'actuals.periods_created', …(133) ] to deeply equal [ 'actuals.periods_created', …(127) ]
+
+- Expected
++ Received
+
+@@ -46,10 +46,11 @@
+    "enterprise.evidence.retention_revised",
+    "enterprise.evidence.rights_reviewed",
+    "enterprise.evidence.source_created",
+    "enterprise.evidence.source_revised",
+    "enterprise.evidence.state_changed",
++   "enterprise.execution_plan_changed",
+    "enterprise.fact_batch_recorded",
+    "enterprise.feed_mapping_revised",
+    "enterprise.feed_sync_requested",
+    "enterprise.feed_sync_transitioned",
+    "enterprise.measurement.confirmed",
+@@ -67,10 +68,12 @@
+    "enterprise.portfolio_budget_reserved",
+    "enterprise.portfolio_decided",
+    "enterprise.portfolio_evaluated",
+    "enterprise.portfolio_revised",
+    "enterprise.project_workload_registered",
++   "enterprise.quality_binding_registered",
++   "enterprise.quality_binding_withdrawn",
+    "enterprise.redeployment_event_recorded",
+    "enterprise.redeployment_plan_revised",
+    "enterprise.requirement_revised",
+    "enterprise.resource_allocation_revised",
+    "enterprise.resource_pool_revised",
+@@ -78,15 +81,18 @@
+    "enterprise.revenue_import_confirmed",
+    "enterprise.revenue_import_previewed",
+    "enterprise.revenue_import_replaced",
+    "enterprise.review_export_share_revoked",
+    "enterprise.review_export_shared",
++   "enterprise.review_request_changed",
+    "enterprise.service.created",
+    "enterprise.service.revised",
+    "enterprise.support_charge_recorded",
+    "enterprise.support_policy_revised",
+    "enterprise.tca_evaluated",
++   "enterprise.work_item_managed",
++   "enterprise.work_signal_changed",
+    "enterprise.workload_binding_revised",
+    "enterprise.workload_split_policy_revised",
+    "fx.manual_created",
+    "fx.policy_changed",
+    "fx.revisions_created",
+
+ ❯ test/unit/domain/platform/audit/audit-action.test.ts:496:52
+    494| describe('감사 동작 표', () => {
+    495|   it('계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다', () => {
+    496|     expect(Object.keys(AUDIT_ACTION_SPECS).sort()).toEqual(Object.keys…
+       |                                                    ^
+    497|     for (const [action, specification] of Object.entries(expected)) {
+    498|       expect(AUDIT_ACTION_SPECS[action as keyof typeof AUDIT_ACTION_SP…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/platform/audit/audit-action.test.ts > 감사 동작 표 > 개정 ID가 필요한 동작을 계획의 표와 같이 표시한다
+AssertionError: expected { …(4) } to match object { beforeRevision: false, …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "afterRevision": false,
++   "afterRevision": true,
+    "beforeRevision": false,
+  }
+
+ ❯ test/unit/domain/platform/audit/audit-action.test.ts:507:29
+    505|     for (const [action, specification] of Object.entries(AUDIT_ACTION_…
+    506|       const [beforeRevision, afterRevision] = revisions[action] ?? [fa…
+    507|       expect(specification).toMatchObject({ beforeRevision, afterRevis…
+       |                             ^
+    508|     }
+    509|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 8 passed (10)
+   Start at  17:25:40
+   Duration  993ms (transform 70%, import 23%, tests 6%, worker 2%)
+

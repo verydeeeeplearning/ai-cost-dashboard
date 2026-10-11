@@ -1,5 +1,7 @@
 # 개발 착수 순서와 기능별 인계 기준
 
+**2026-10-11 투자 승인·현금 검토·실행 증거:** GPT-6.1 Sol 병렬 작업으로 DWI-30의 양수 승인·예산 SQL/HTTP 경로, DWI-31의 고정 D03 화면과 G06 지급 일정, DWI-32의 실행 계획·불변 적용 증거 API를 연결했습니다. 관련 회귀 25개 파일·117건과 타입·lint·format·계층·정적·DB 스키마 검사를 통과했습니다. [최신 통합 기록](../../operations/enterprise-decision-workflow/implementation-20261010/approval-review-execution-20261011/README.md)을 먼저 읽습니다. 48 DWI는 verified_local 7개/implemented_local 2개/in_progress 25개/planned 14개이며 기존 55/180 범위를 유지합니다. 승인 명령 UI·초기/자본 지급 분류·자동 실행 feed·D04와 전체 검증은 남았습니다. 8GiB·고객 연결 보류를 유지했고 push·운영 반영은 하지 않았습니다.
+
 [상세 구현계획](../PLAN_enterprise-decision-workflow-implementation.md)의 48개 작업을 실제 개발 순서로 연결합니다. 작업을 추가하거나 기존 완료 상태를 초기화하는 문서는 아닙니다. 개발자는 이 문서에서 다음 작업과 인계 자료를 확인한 뒤, 01~04의 해당 작업 카드에서 수정 파일·RED/GREEN·완료 조건을 읽습니다.
 
 2026-10-10 이번 상세화에서 확인한 통합 HEAD는 `e218b6ee`입니다. 현재 원장에는 DWI-01~05·07·09가 `verified_local`, DWI-06이 `implemented_local`, DWI-08이 `in_progress`, 나머지 39개가 `planned`로 기록되어 있습니다. DWI-09의 코드·시험·기록은 stage 상태이며 아직 commit되지 않았습니다. 이번 문서 작업에서는 해당 변경과 원장 상태를 보존합니다. 실제 구현 근거와 한계는 [구현 기록](../../operations/enterprise-decision-workflow/implementation-20261010/README.md)을 따릅니다. 이전 `5685b6c0` 시점의 DWI-07 초안 설명은 [당시 상세화 기록](../../operations/enterprise-decision-workflow/plan-detail-20261010/README.md)에 보존되어 있습니다.
