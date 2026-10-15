@@ -1,4 +1,6 @@
-최신 E06 기한 전·경과의 안건·고정 평가·보류·작업·홈 조회는 [갱신 구현 기록](renewal-implementation.md)과 source-checkpoint-11.json을 따릅니다. 한국 시간 기한의 native 저장 오류도 수정했습니다. 아래 E06 미연결 문구는 조사 당시 이력이며 장기 시연의 업무 기준일·고객 화면/CSV·전체 receipt/runtime·E03·A전체·J06 중단 복구·전체 품질은 계속 남습니다.
+최신 E03은 [전환 구현 기록](transition-implementation.md)과 source-checkpoint-12.json을 따릅니다. 한 달 운영 중복을 한 번만 포함한 조건부 지급 계획과 남은 의무 미확인을 정상 원장·TCA·workflow 평가에 분리했습니다. 계약의 분기 서비스 기간과 미지급 의무를 임의 축소하지 않습니다. 다음 구현은 A전체와 고객 화면/CSV·전체 receipt/runtime/업무 기준일·J06 중단 복구·전체 품질입니다.
+
+이전 E06 기한 전·경과의 안건·고정 평가·보류·작업·홈 조회는 [갱신 구현 기록](renewal-implementation.md)과 source-checkpoint-11.json을 따릅니다. 한국 시간 기한의 native 저장 오류도 수정했습니다. 아래 E06 미연결 문구는 조사 당시 이력입니다.
 
 이전 E05 두 공개 환율의 정상 수집·원장·평가 연결은 [환율 구현 기록](contract-fx-implementation.md)과 source-checkpoint-10.json을 따릅니다. 아래 한 판만 있다는 조사 문구는 당시 이력입니다. 기존9일 기본 선택은 보존하고15일은 명시 선택합니다.
 

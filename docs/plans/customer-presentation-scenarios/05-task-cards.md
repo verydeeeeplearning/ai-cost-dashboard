@@ -607,3 +607,7 @@ E02의 고정 지급·인식 정책에서 기존 recognizeContractPrepayment를 
 ## Notes & Learnings — 2026-10-16 갱신 기한·보류
 
 E06의 기한 전·경과 조건을 정상 안건·workflow 고정 평가·보류 선택·관측·일반 작업·홈 조회로 연결했습니다. 검토 시작과 실제 마감을 구분하고 기한이 지난 작업은 대기 상태여도 OVERDUE를 유지합니다. 기존 계약 개정·미체결·해지 조건 미확인과 전체 TCA 비교 제한을 보존합니다. +09:00 기한을 저장하기 전 UTC로 정규화해 native hash 오류를 수정했습니다. 재실행·조회 무쓰기·CAS·권리 회수·viewer 거부와 관련 DB6파일10시험·단위4파일23시험이 통과했습니다. [갱신 구현 기록](../../operations/customer-presentation-scenarios/implementation-20261016/renewal-implementation.md)과 source-checkpoint-11.json을 따릅니다. 장기 시연의 업무 기준일 분리·고객 화면/CSV·전체 receipt/runtime·E03·A전체·J06·전체 품질은 남습니다. 전체 기준5/84개와 작업의 in_progress 상태를 유지합니다.
+
+## Notes & Learnings — 2026-10-16 전환 지급 계획과 의무
+
+E03의 조건부 전환 계획과 의무 미확인을 정상 원장·고정 TCA·workflow 평가에 분리했습니다. 원장 없이 workflow에 초안 비용만 연결한 첫 시도는 COST_SCOPE_UNCONFIRMED였습니다. 기존 보호를 유지하고 대안3개의 원장과 고정 평가를 연결했습니다. 기존10월 지급과 중복 비용의 별칭을 한 번만 합산하고, 운영 중복1개월을 계약의 분기 서비스 기간과 혼동하지 않습니다. 계약 지급 의무나 체결 상태를 바꾸지 않습니다. [전환 구현 기록](../../operations/customer-presentation-scenarios/implementation-20261016/transition-implementation.md)과 source-checkpoint-12.json을 따릅니다. 고객 화면·전체60개 대사·runtime와 공통 품질이 남으므로 전체5/84기준과 관련 작업의 in_progress를 유지합니다.

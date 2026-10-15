@@ -1,0 +1,44 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-transition-seed.test.ts (1 test | 1 failed) 16301ms
+   ❯ 전환 직접 지급 계획과 기존 미지급 의무의 분리 (1)
+     × 한 달 운영 중복을 한 번 포함하고 계약 의무 해제를 확정하지 않는다 8959ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-transition-seed.test.ts > 전환 직접 지급 계획과 기존 미지급 의무의 분리 > 한 달 운영 중복을 한 번 포함하고 계약 의무 해제를 확정하지 않는다
+AssertionError: expected { status: 'unknown', …(2) } to deeply equal { status: 'calculated', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "status": "calculated",
+-   "value": {
+-     "amount": "3000000",
+-     "currency": "KRW",
+-   },
++   "missingFields": [
++     "cash",
++   ],
++   "reasonCode": "COST_SCOPE_UNCONFIRMED",
++   "status": "unknown",
+  }
+
+ ❯ test/integration/http/enterprise/presentation-transition-seed.test.ts:48:40
+     46|           value.draft.alternatives.find((alt) => alt.name === key)?.id,
+     47|       )!
+     48|     expect(get('현재 지급 계획').costs.cash).toEqual({
+       |                                        ^
+     49|       status: 'calculated',
+     50|       value: { amount: '3000000', currency: 'KRW' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:31:21
+   Duration  29.99s (tests 55%, transform 35%, import 10%)
+

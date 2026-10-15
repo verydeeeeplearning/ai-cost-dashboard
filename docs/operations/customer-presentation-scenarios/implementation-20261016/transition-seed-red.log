@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-transition-seed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-transition-seed.test.ts [ test/integration/http/enterprise/presentation-transition-seed.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-transition-seed' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/presentation-transition-seed.test.ts
+ ❯ test/integration/http/enterprise/presentation-transition-seed.test.ts:5:1
+      3| import { seedPresentationContractCases } from '@/infrastructure/enterp…
+      4| import { seedPresentationContractAnalysisCases } from '@/infrastructur…
+      5| import { seedPresentationTransitionCase } from '@/infrastructure/enter…
+       | ^
+      6|
+      7| describe('전환 직접 지급 계획과 기존 미지급 의무의 분리', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  08:29:19
+   Duration  14.34s (worker 96%, environment 4%)
+
