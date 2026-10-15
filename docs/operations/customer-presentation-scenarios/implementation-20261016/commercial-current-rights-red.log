@@ -1,0 +1,61 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-commercial-seed.test.ts (2 tests | 1 failed) 10778ms
+   ❯ 상품 조건과 매출 기록의 실제 API 저장 (2)
+     × 여섯 사례의 입력·개정·환산 미확인·매출 정정을 구분한다 7849ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-commercial-seed.test.ts > 상품 조건과 매출 기록의 실제 API 저장 > 여섯 사례의 입력·개정·환산 미확인·매출 정정을 구분한다
+AssertionError: expected { status: 200, …(2) } to match object { status: 403, …(1) }
+(25 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "code": "EVIDENCE_ACCESS_REVOKED",
++     "planRevisionId": "c5b49c8f-c540-4e57-a4e5-a5683f0c166a",
++     "result": {
++       "conclusion": "assumed_scope_margin",
++       "costPerEffectiveCompletion": "150",
++       "currency": "KRW",
++       "deliveredUnits": "1000",
++       "effectiveCompletionUnits": "1000",
++       "expectedRevenue": "280000",
++       "incrementalCost": "150000",
++       "observedRevenue": null,
++       "scopeMargin": "130000",
++       "status": "calculated",
++       "supportStatus": "specified",
++       "unit": "effective_completion",
++       "unitCost": "150",
+      },
+-   "status": 403,
++     "revenue": {
++       "basis": "assumed",
++       "currency": "KRW",
++       "datasetRevisionId": "f1d7cae8-b923-43ac-82c5-e9d9dc81d718",
++       "payloadHash": "937adcf7145edeac5a6173eef3d43ad73ddc8e9c62b3563455dd17cb4b0085ca",
++       "revenue": "250000",
++       "status": "calculated",
++       "syntheticDependency": true,
++     },
++     "syntheticDependency": true,
++   },
++   "status": 200,
+  }
+
+ ❯ test/integration/http/enterprise/presentation-commercial-seed.test.ts:151:52
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  03:49:04
+   Duration  24.02s (tests 45%, transform 43%, import 12%)
+

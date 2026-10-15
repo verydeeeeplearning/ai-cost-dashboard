@@ -1,0 +1,50 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/published-public-economic.test.ts (5 tests | 1 failed) 10061ms
+   ❯ 실제 공개 evidence writer와 수치 적용의 SQL 경계 (5)
+     × 조건부 가격은 실제 출처·이용권을 확인하고 일반 요금 소비자의 오채택을 거부한다 129ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/published-public-economic.test.ts > 실제 공개 evidence writer와 수치 적용의 SQL 경계 > 조건부 가격은 실제 출처·이용권을 확인하고 일반 요금 소비자의 오채택을 거부한다
+AssertionError: expected { metadata: { …(19) }, …(3) } to match object { inputStatus: 'available', …(2) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "input": {
+-     "price": {
+-       "conditions": {
+-         "cacheTtlSeconds": 300,
+-       },
+-       "rate": "1.25",
+-     },
+-   },
+-   "inputStatus": "available",
++   "input": null,
++   "inputStatus": "restricted",
+    "metadata": {
+      "effectivePeriod": null,
+      "sourceRevisionId": "9b18d3b1-064c-44e6-bb25-3a5e4b9608c1",
+    },
+  }
+
+ ❯ test/integration/db/enterprise/published-public-economic.test.ts:311:29
+    309|     const result = await reader.execute(selection)
+    310|     expect(result.items).toHaveLength(1)
+    311|     expect(result.items[0]).toMatchObject({
+       |                             ^
+    312|       inputStatus: 'available',
+    313|       metadata: { sourceRevisionId: sourceIds[index], effectivePeriod:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 10 passed (11)
+   Start at  03:32:41
+   Duration  37.87s (tests 61%, transform 28%, import 10%)
+

@@ -1,0 +1,68 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-commercial-inputs.test.ts (2 tests | 2 failed) 26ms
+   ❯ 계정 청구와 완료 단위의 구분 (2)
+     × 환산이 없으면 저장 가능한 입력이며 결과는 미확인으로 남는다 23ms
+     × 계정당10개 완료의 명시적 매핑은 계정100개와 완료1000개를 구분한다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-commercial-inputs.test.ts > 계정 청구와 완료 단위의 구분 > 환산이 없으면 저장 가능한 입력이며 결과는 미확인으로 남는다
+ZodError: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "conversation",
+      "action",
+      "credit",
+      "effective_completion"
+    ],
+    "path": [
+      "unit"
+    ],
+    "message": "Invalid option: expected one of \"conversation\"|\"action\"|\"credit\"|\"effective_completion\""
+  }
+]
+ ❯ test/unit/infrastructure/enterprise/presentation-commercial-inputs.test.ts:15:45
+     13| describe('계정 청구와 완료 단위의 구분', () => {
+     14|   it('환산이 없으면 저장 가능한 입력이며 결과는 미확인으로 남는다', () => {
+     15|     const plan = commercialPlanFieldsSchema.parse(fields)
+       |                                             ^
+     16|     expect(evaluateCommercialPlan(plan)).toMatchObject({ status: 'unkn…
+     17|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-commercial-inputs.test.ts > 계정 청구와 완료 단위의 구분 > 계정당10개 완료의 명시적 매핑은 계정100개와 완료1000개를 구분한다
+ZodError: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "conversation",
+      "action",
+      "credit",
+      "effective_completion"
+    ],
+    "path": [
+      "unit"
+    ],
+    "message": "Invalid option: expected one of \"conversation\"|\"action\"|\"credit\"|\"effective_completion\""
+  }
+]
+ ❯ test/unit/infrastructure/enterprise/presentation-commercial-inputs.test.ts:19:45
+     17|   })
+     18|   it('계정당10개 완료의 명시적 매핑은 계정100개와 완료1000개를 구분한다', () => {
+     19|     const plan = commercialPlanFieldsSchema.parse({ ...fields, outcome…
+       |                                             ^
+     20|     expect(evaluateCommercialPlan(plan)).toMatchObject({ status: 'calc…
+     21|       deliveredUnits: '100', effectiveCompletionUnits: '1000', unitCos…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  03:33:46
+   Duration  663ms (transform 57%, import 37%, tests 5%, worker 1%)
+

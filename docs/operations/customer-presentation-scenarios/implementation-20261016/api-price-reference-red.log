@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts [ test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/claude-api-public-reference' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts
+ ❯ test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts:2:1
+      1| import { describe, expect, it, vi } from 'vitest'
+      2| import { ClaudeApiPublicReference, CLAUDE_API_REVISION_ID, prepareClau…
+       | ^
+      3| import { PublishedPublicEconomicRegistry } from '@/infrastructure/ente…
+      4|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:18:04
+   Duration  276ms (worker 95%, environment 5%)
+

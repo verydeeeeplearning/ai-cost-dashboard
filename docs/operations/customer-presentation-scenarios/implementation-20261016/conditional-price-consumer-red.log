@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts [ test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts ]
+Error: Cannot find package '@/application/enterprise/plain-decision-api-price' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts
+ ❯ test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts:8:1
+      6| } from '@/infrastructure/enterprise/claude-api-public-reference'
+      7| import { PublishedPublicEconomicRegistry, publishedPublicEconomicAttri…
+      8| import { assertPlainDecisionApiPrice } from '@/application/enterprise/…
+       | ^
+      9|
+     10| describe('캐시·배치의 고정 공개 가격 참조', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:23:35
+   Duration  1.03s (worker 97%, environment 3%)
+

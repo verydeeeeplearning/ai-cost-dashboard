@@ -104,7 +104,7 @@
 
 ## CDP-06. 공개 가격·성능·환율 참조 고정
 
-단계: P2. 선행: CDP-04. 상태: planned.
+단계: P2. 선행: CDP-04. 상태: in_progress.
 
 기존 확인/수정 대상: [reference-data](../../../src/infrastructure/reference-data), [bundled-public-evidence-reader.ts](../../../src/infrastructure/enterprise/bundled-public-evidence-reader.ts), [public-analysis-client.tsx](../../../src/app/enterprise/public-analysis-client.tsx). 제안 신규 파일은 [연결 설계](01-baseline-and-architecture.md)의 책임표를 따릅니다.
 
@@ -565,3 +565,8 @@
 ## 원장 갱신 규칙
 
 [task-ledger.json](task-ledger.json)과 [acceptance.csv](acceptance.csv)에 planned → in_progress → implemented_local → verified_local 상태와 실제 증거를 기록합니다. implemented_local은 검증 완료가 아닙니다. 고객 연결·운영 미검증은 별도 필드/보고로 남기며 기존 계획 원장을 일괄 완료 처리하지 않습니다. 파일 경로가 실제 구현에서 달라지면 기존 재사용 책임과 새 경로를 함께 기록합니다.
+
+
+## Notes & Learnings — 2026-10-16 상품·공개 요금
+
+CDP-06은 일반/캐시/배치14개 가격의 출처·조건·현재 권리 검사까지 진행했습니다. A전체 사례와 GPU·환율·정책의 통합 고정은 남습니다. CDP-07/08/16은 I6사례의 정식 API 저장·매출 정정·계정 환산 미확인과 입력 보완을 확인했습니다. CDP-21/22는 독립 금액·과거 개정·멱등·원문 hash·쓰기/처리 권한을 확인했습니다. UI·CSV·36개 월 관측·전체60개 대사는 미완료이므로 관련 수용 기준을 완료로 바꾸지 않습니다. 상세 RED/GREEN과 소유72개 파일은 구현 기록의 source-checkpoint-03.json을 확인합니다.

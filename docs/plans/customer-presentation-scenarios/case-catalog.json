@@ -21,12 +21,7 @@
       "title": "소량 문의의 API 비교",
       "inputs": "월 2,000건; 입력 3,000·출력 500토큰; 같은 지역·처리 모드의 공개 고정 후보 2개",
       "expected": "같은 업무량의 API 비용을 재계산하고 구축·운영 포함 범위를 함께 표시합니다.",
-      "screens": [
-        "D02",
-        "S03",
-        "S04",
-        "AN"
-      ],
+      "screens": ["D02", "S03", "S04", "AN"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/decision-workspace-client.tsx",
@@ -47,12 +42,7 @@
       "title": "대량 문서 검색의 API·GPU 비교",
       "inputs": "월 200,000건; 공개 GPU 운영점; API와 관리형 GPU 후보",
       "expected": "처리 용량·품질 근거가 있는 범위의 비용을 비교하며 단순 월평균을 피크 용량으로 쓰지 않습니다.",
-      "screens": [
-        "D02",
-        "S03",
-        "S04",
-        "AN"
-      ],
+      "screens": ["D02", "S03", "S04", "AN"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/decision-workspace-client.tsx",
@@ -73,12 +63,7 @@
       "title": "영업 제안의 긴 문맥",
       "inputs": "월 5,000건; 입력 3,000→30,000토큰; 출력 1,000토큰",
       "expected": "입력 비용 변화를 반영하고 모델 문맥 한도·측정 범위 밖이면 비교 제한을 표시합니다.",
-      "screens": [
-        "D02",
-        "S03",
-        "S04",
-        "AN"
-      ],
+      "screens": ["D02", "S03", "S04", "AN"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/decision-workspace-client.tsx",
@@ -99,12 +84,7 @@
       "title": "개발 지원의 캐시 적용",
       "inputs": "동일 요청 집단; 캐시 적용 전·후; 지원되는 공개 가격 항목과 적중률 0.6",
       "expected": "캐시 읽기·쓰기·일반 입력을 각 과금 조건으로 계산하고 같은 토큰을 중복 청구하지 않습니다.",
-      "screens": [
-        "D02",
-        "S03",
-        "S04",
-        "AN"
-      ],
+      "screens": ["D02", "S03", "S04", "AN"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/decision-workspace-client.tsx",
@@ -125,12 +105,7 @@
       "title": "정산 문서의 일괄 처리",
       "inputs": "월 12,000건; 즉시 처리와 기한 내 일괄 처리; 지원 후보의 배치 단가",
       "expected": "기존 배치 가격 계약이 지원하는 후보만 비교하고 결과 제공 기한 차이를 함께 표시합니다.",
-      "screens": [
-        "D02",
-        "S03",
-        "S04",
-        "AN"
-      ],
+      "screens": ["D02", "S03", "S04", "AN"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/decision-workspace-client.tsx",
@@ -151,12 +126,7 @@
       "title": "번역의 품질·응답시간 제약",
       "inputs": "월 8,000건; 품질 기준 0.95; 응답 목표 3초; 비용이 낮지만 기준 미달인 후보 포함",
       "expected": "가격 순위와 요구 기준 충족 상태를 구분하고 미달 후보를 자동 선택하지 않습니다.",
-      "screens": [
-        "D02",
-        "S03",
-        "S04",
-        "AN"
-      ],
+      "screens": ["D02", "S03", "S04", "AN"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/decision-workspace-client.tsx",
@@ -177,11 +147,7 @@
       "title": "문의 초안 채택률 70%",
       "inputs": "대상 20,000건; 기존 8분; 검토 3분; 채택 수정 3분; 미채택 8분; 운영 80시간; 채택률 0.7",
       "expected": "기존 160,000분·변경 154,800분·확보 5,200분이며 확보 시간을 현금 절감으로 바꾸지 않습니다.",
-      "screens": [
-        "S05",
-        "D02",
-        "S04"
-      ],
+      "screens": ["S05", "D02", "S04"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/domain/enterprise/operating-time.ts",
@@ -204,11 +170,7 @@
       "title": "채택률 하락으로 공수 증가",
       "inputs": "B01에서 채택률만 0.6으로 변경",
       "expected": "변경 164,800분·추가 4,800분으로 결과가 바뀌고 이전 고정안은 그대로 남습니다.",
-      "screens": [
-        "S05",
-        "D02",
-        "S04"
-      ],
+      "screens": ["S05", "D02", "S04"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/domain/enterprise/operating-time.ts",
@@ -231,11 +193,7 @@
       "title": "공수 손익분기 조건",
       "inputs": "B01에서 채택률만 0.648로 변경",
       "expected": "기존·변경 모두 160,000분이며 금전 손익분기와 구분합니다.",
-      "screens": [
-        "S05",
-        "D02",
-        "S04"
-      ],
+      "screens": ["S05", "D02", "S04"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/domain/enterprise/operating-time.ts",
@@ -258,11 +216,7 @@
       "title": "재시도에 따른 호출 증가",
       "inputs": "20,000건; 추가 시도 최대 1회; 재시도율 0.1→0.25; 입력 3,000·출력 500",
       "expected": "호출 22,000→25,000회; 입력 66,000,000→75,000,000; 출력 11,000,000→12,500,000토큰입니다.",
-      "screens": [
-        "S05",
-        "D02",
-        "S04"
-      ],
+      "screens": ["S05", "D02", "S04"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/domain/enterprise/operating-time.ts",
@@ -285,11 +239,7 @@
       "title": "캠페인 업무량 증가",
       "inputs": "월 10,000→20,000건; 기존 역할별 가용 시간 고정",
       "expected": "수요·공수·용량 부족이 연결되며 초과분을 자동 처리 완료로 표시하지 않습니다.",
-      "screens": [
-        "S05",
-        "D02",
-        "S04"
-      ],
+      "screens": ["S05", "D02", "S04"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/domain/enterprise/operating-time.ts",
@@ -312,11 +262,7 @@
       "title": "확보 시간의 재투입",
       "inputs": "확보 가능 시간 60시간; 계획 A 40시간; 계획 B 30시간",
       "expected": "동일 확보분 70시간 예약을 허용하지 않고 계획과 실행·성과 상태를 구분합니다.",
-      "screens": [
-        "S05",
-        "D02",
-        "S04"
-      ],
+      "screens": ["S05", "D02", "S04"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/domain/enterprise/operating-time.ts",
@@ -339,11 +285,7 @@
       "title": "API 비용만 확인된 검토",
       "inputs": "모델 API 비용은 있음; 검수·운영·지원 비용은 미확인",
       "expected": "확인된 부분합만 표시하고 전체 비용·ROI를 확정하지 않습니다.",
-      "screens": [
-        "S04",
-        "D02",
-        "D03"
-      ],
+      "screens": ["S04", "D02", "D03"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/server/server-ledger-tca-panel.tsx",
@@ -363,11 +305,7 @@
       "title": "구축비와 기간 원가",
       "inputs": "구축비 12,000,000원; 적용 가능한 기존 인식 정책; 지급일과 사용 기간 분리",
       "expected": "현금과 기간 원가를 별도 기준으로 계산하고 정책 없는 기간 원가는 미확인으로 남깁니다.",
-      "screens": [
-        "S04",
-        "D02",
-        "D03"
-      ],
+      "screens": ["S04", "D02", "D03"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/server/server-ledger-tca-panel.tsx",
@@ -387,11 +325,7 @@
       "title": "공급자 변경의 중복 운영",
       "inputs": "전환 기간 1개월; 이전·신규 운영비 및 이관비를 별도 원천으로 등록",
       "expected": "전환 기간의 추가 비용이 비교에 포함되고 정상 월 비용과 구분됩니다.",
-      "screens": [
-        "S04",
-        "D02",
-        "D03"
-      ],
+      "screens": ["S04", "D02", "D03"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/server/server-ledger-tca-panel.tsx",
@@ -411,11 +345,7 @@
       "title": "공유 GPU 비용의 중복 방지",
       "inputs": "동일 GPU 원천 비용이 공급 비용과 공유 배부에 연결",
       "expected": "원천 사건·포함 범위를 대사해 한 번만 합산하거나 중복 사유를 반환합니다.",
-      "screens": [
-        "S04",
-        "D02",
-        "D03"
-      ],
+      "screens": ["S04", "D02", "D03"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/server/server-ledger-tca-panel.tsx",
@@ -435,11 +365,7 @@
       "title": "환율 고정과 환산 불가",
       "inputs": "USD 원가·KRW 예산; 고정 환율이 있는 개정과 없는 개정",
       "expected": "고정 환율 참조가 있을 때만 환산하며 환율 누락을 0원으로 바꾸지 않습니다.",
-      "screens": [
-        "S04",
-        "D02",
-        "D03"
-      ],
+      "screens": ["S04", "D02", "D03"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/server/server-ledger-tca-panel.tsx",
@@ -459,11 +385,7 @@
       "title": "교육·보안 비용 누락",
       "inputs": "보안·교육 필수 범주; 비용 미입수; 기타 비용 입력 완료",
       "expected": "누락 항목과 계산 가능한 부분합을 표시하고 해당 항목 보완 후 새 평가를 만듭니다.",
-      "screens": [
-        "S04",
-        "D02",
-        "D03"
-      ],
+      "screens": ["S04", "D02", "D03"],
       "implementationTask": "CDP-14",
       "reuse": [
         "src/app/enterprise/server/server-ledger-tca-panel.tsx",
@@ -483,11 +405,7 @@
       "title": "고정 비율과 미배분",
       "inputs": "원천 1,000,000원; 업무 A 0.6·B 0.3; 최소 단위 1원",
       "expected": "600,000원·300,000원·미배분 100,000원으로 원천과 일치합니다.",
-      "screens": [
-        "S06",
-        "S04",
-        "X01"
-      ],
+      "screens": ["S06", "S04", "X01"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/resource-allocation.ts",
@@ -510,11 +428,7 @@
       "title": "사용량 가중 배부",
       "inputs": "원천 1,000,000원; 가중치 2:3:5; 최소 단위 1원",
       "expected": "200,000원·300,000원·500,000원으로 배부하고 원천 총액은 유지합니다.",
-      "screens": [
-        "S06",
-        "S04",
-        "X01"
-      ],
+      "screens": ["S06", "S04", "X01"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/resource-allocation.ts",
@@ -537,11 +451,7 @@
       "title": "최소 금액 반올림",
       "inputs": "원천 101원; 동일 가중치 3개; 고정 대상 ID 순서",
       "expected": "34원·34원·33원으로 합계 101원을 보존하고 동률 배정은 결정적입니다.",
-      "screens": [
-        "S06",
-        "S04",
-        "X01"
-      ],
+      "screens": ["S06", "S04", "X01"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/resource-allocation.ts",
@@ -564,11 +474,7 @@
       "title": "여러 업무가 같은 기반 사용",
       "inputs": "사내 검색·개발 지원이 공유 기반 S를 동시에 선택",
       "expected": "조합의 S 비용·인력을 한 번만 합산하며 업무별 의존은 모두 표시합니다.",
-      "screens": [
-        "S06",
-        "S04",
-        "X01"
-      ],
+      "screens": ["S06", "S04", "X01"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/resource-allocation.ts",
@@ -591,11 +497,7 @@
       "title": "예약 용량 초과",
       "inputs": "가용 100단위; 두 업무 요청 60·50단위; 같은 기간·단위",
       "expected": "초과 10단위를 표시하고 미측정 기술 성능을 보장하지 않습니다.",
-      "screens": [
-        "S06",
-        "S04",
-        "X01"
-      ],
+      "screens": ["S06", "S04", "X01"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/resource-allocation.ts",
@@ -618,11 +520,7 @@
       "title": "배부 정책 변경",
       "inputs": "총원천 1,000,000원 유지; 부서별 가중치 2:3→3:2",
       "expected": "부서 부담만 달라지며 전사 지출 절감으로 표시하지 않습니다.",
-      "screens": [
-        "S06",
-        "S04",
-        "X01"
-      ],
+      "screens": ["S06", "S04", "X01"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/resource-allocation.ts",
@@ -645,11 +543,7 @@
       "title": "종량제의 수요 변화",
       "inputs": "같은 공급 조건; 월 수요 20,000·40,000건",
       "expected": "사용량에 따른 지급 계획 변화를 비교하고 체결·지급 사건을 생성하지 않습니다.",
-      "screens": [
-        "S07",
-        "D03",
-        "S04"
-      ],
+      "screens": ["S07", "D03", "S04"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/contract-cash-schedule.ts",
@@ -672,11 +566,7 @@
       "title": "선납과 미사용 약정",
       "inputs": "선납 3,000,000원; 다음 지급 1,000,000원; 약정 소비량 부족",
       "expected": "현금·기간 원가·잔여 의무·미사용 약정을 구분하며 미사용을 환급으로 계산하지 않습니다.",
-      "screens": [
-        "S07",
-        "D03",
-        "S04"
-      ],
+      "screens": ["S07", "D03", "S04"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/contract-cash-schedule.ts",
@@ -699,11 +589,7 @@
       "title": "해지 비용이 있는 전환",
       "inputs": "신규 단가 인하; 해지비 2,000,000원; 중복 운영 1개월",
       "expected": "단가 인하와 전환 증분 현금의 방향이 다를 수 있음을 계산합니다.",
-      "screens": [
-        "S07",
-        "D03",
-        "S04"
-      ],
+      "screens": ["S07", "D03", "S04"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/contract-cash-schedule.ts",
@@ -726,11 +612,7 @@
       "title": "전환 시점 비교",
       "inputs": "동일 계약 개정; 10월·11월·12월 전환일",
       "expected": "선택한 날짜의 지급·잔여 의무·전환 결과가 함께 바뀌며 늦은 응답은 현재 결과를 덮지 않습니다.",
-      "screens": [
-        "S07",
-        "D03",
-        "S04"
-      ],
+      "screens": ["S07", "D03", "S04"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/contract-cash-schedule.ts",
@@ -753,11 +635,7 @@
       "title": "계약 통화와 예산 통화",
       "inputs": "USD 계약; KRW 예산; 서로 다른 고정 환율 개정",
       "expected": "각 평가가 사용한 환율과 결과를 보존하고 새 환율로 과거 고정 금액을 바꾸지 않습니다.",
-      "screens": [
-        "S07",
-        "D03",
-        "S04"
-      ],
+      "screens": ["S07", "D03", "S04"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/contract-cash-schedule.ts",
@@ -780,11 +658,7 @@
       "title": "갱신 기한과 보류",
       "inputs": "갱신 검토 기한 전·경과 업무; 확인하지 못한 해지 조건",
       "expected": "기한과 보류 사유를 기존 작업 상태로 표시하고 자동 갱신·해지하지 않습니다.",
-      "screens": [
-        "S07",
-        "D03",
-        "S04"
-      ],
+      "screens": ["S07", "D03", "S04"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/contract-cash-schedule.ts",
@@ -807,11 +681,7 @@
       "title": "예산·인력 이내 조합",
       "inputs": "공통 기반을 한 번 포함한 B+C+S=11,000,000원·150시간; 한도 12,000,000원·160시간",
       "expected": "남은 현금 1,000,000원·시간 10시간을 표시하며 전체 경제성 통과와 구분합니다.",
-      "screens": [
-        "S08",
-        "X01",
-        "D03"
-      ],
+      "screens": ["S08", "X01", "D03"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/portfolio-evaluation.ts",
@@ -834,11 +704,7 @@
       "title": "현금 한도 초과",
       "inputs": "F01과 같은 조합; 예산만 10,000,000원",
       "expected": "초과 1,000,000원을 표시하고 한도를 초과한 선택의 제한을 설명합니다.",
-      "screens": [
-        "S08",
-        "X01",
-        "D03"
-      ],
+      "screens": ["S08", "X01", "D03"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/portfolio-evaluation.ts",
@@ -861,11 +727,7 @@
       "title": "역할별 인력 부족",
       "inputs": "현금 여유; 특정 역할 요구 150시간·가용 120시간",
       "expected": "해당 역할의 30시간 부족을 표시하고 다른 역할의 여유로 상쇄하지 않습니다.",
-      "screens": [
-        "S08",
-        "X01",
-        "D03"
-      ],
+      "screens": ["S08", "X01", "D03"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/portfolio-evaluation.ts",
@@ -888,11 +750,7 @@
       "title": "필수 공유 기반 누락",
       "inputs": "B·C 선택; 의존 S 미선택",
       "expected": "누락 의존을 이름으로 안내하고 선택 보완 뒤 같은 원천을 중복 합산하지 않습니다.",
-      "screens": [
-        "S08",
-        "X01",
-        "D03"
-      ],
+      "screens": ["S08", "X01", "D03"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/portfolio-evaluation.ts",
@@ -915,11 +773,7 @@
       "title": "상호 배제 투자안",
       "inputs": "같은 업무의 외부 구매안·자체 구축안 동시 선택",
       "expected": "상호 배제 충돌을 표시하고 둘 중 하나를 제외한 조합을 재평가합니다.",
-      "screens": [
-        "S08",
-        "X01",
-        "D03"
-      ],
+      "screens": ["S08", "X01", "D03"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/portfolio-evaluation.ts",
@@ -942,11 +796,7 @@
       "title": "할인율·현금 근거 부족",
       "inputs": "다년 현금 흐름; 할인 정책 미확인 개정과 확인된 개정",
       "expected": "현재 가치 계산 가능 범위를 구분하고 근거 없는 확정 NPV를 만들지 않습니다.",
-      "screens": [
-        "S08",
-        "X01",
-        "D03"
-      ],
+      "screens": ["S08", "X01", "D03"],
       "implementationTask": "CDP-15",
       "reuse": [
         "src/domain/enterprise/portfolio-evaluation.ts",
@@ -969,11 +819,7 @@
       "title": "예산 대비 사용 비용 증가",
       "inputs": "같은 범위 계획 1,000,000원·관측 1,200,000원",
       "expected": "차이 +200,000원을 표시하고 요인이 없으면 원인 미분류로 남깁니다.",
-      "screens": [
-        "S10",
-        "D04",
-        "S04"
-      ],
+      "screens": ["S10", "D04", "S04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/actuals-comparison.ts",
@@ -994,11 +840,7 @@
       "title": "비용 감소와 품질 하락",
       "inputs": "비용 1,000,000→800,000원; 품질 0.95→0.85",
       "expected": "비용 감소와 품질 미달을 함께 보여주고 성공으로 단정하지 않습니다.",
-      "screens": [
-        "S10",
-        "D04",
-        "S04"
-      ],
+      "screens": ["S10", "D04", "S04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/actuals-comparison.ts",
@@ -1019,11 +861,7 @@
       "title": "수입 자료 정정",
       "inputs": "동일 사건 관측 1,200,000→1,100,000원; 새 정정 개정",
       "expected": "과거 고정 1,200,000원은 보존하고 새 평가에만 정정액을 적용합니다.",
-      "screens": [
-        "S10",
-        "D04",
-        "S04"
-      ],
+      "screens": ["S10", "D04", "S04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/actuals-comparison.ts",
@@ -1044,11 +882,7 @@
       "title": "기간 자료 일부 누락",
       "inputs": "월 계획은 있음; 해당 기간 관측은 없음",
       "expected": "실적을 0으로 표시하지 않고 자료가 없는 기간을 구분합니다.",
-      "screens": [
-        "S10",
-        "D04",
-        "S04"
-      ],
+      "screens": ["S10", "D04", "S04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/actuals-comparison.ts",
@@ -1069,11 +903,7 @@
       "title": "비교 기간 불일치",
       "inputs": "월간 계획과 서로 다른 기간·시간대의 관측",
       "expected": "불일치 이유를 표시하며 같은 기간 자료를 선택해야 비교합니다.",
-      "screens": [
-        "S10",
-        "D04",
-        "S04"
-      ],
+      "screens": ["S10", "D04", "S04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/actuals-comparison.ts",
@@ -1094,11 +924,7 @@
       "title": "같은 비용의 중복 표현",
       "inputs": "같은 사건의 사용 추정·청구 비용을 수입 미리보기에 함께 제공",
       "expected": "이중 합산을 막고 적합한 표현을 선택한 뒤 확정합니다. 잘못된 원장을 seed하지 않습니다.",
-      "screens": [
-        "S10",
-        "D04",
-        "S04"
-      ],
+      "screens": ["S10", "D04", "S04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/actuals-comparison.ts",
@@ -1119,12 +945,7 @@
       "title": "품질 기준 미달",
       "inputs": "같은 모집단 1,000건; 품질 통과 900건; 기준 0.95",
       "expected": "통과율 0.9와 기준 미달을 표시합니다.",
-      "screens": [
-        "D02",
-        "D04",
-        "S02",
-        "S05"
-      ],
+      "screens": ["D02", "D04", "S02", "S05"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/application/enterprise/use-cases/service-outcomes.ts",
@@ -1145,12 +966,7 @@
       "title": "응답시간 기준 미달",
       "inputs": "같은 1,000건; 품질 통과 980건; 응답 목표 충족 850건; 교집합 명시",
       "expected": "개별 지표와 공동 완료 기준을 구분하며 통과 수를 서로 곱해 추정하지 않습니다.",
-      "screens": [
-        "D02",
-        "D04",
-        "S02",
-        "S05"
-      ],
+      "screens": ["D02", "D04", "S02", "S05"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/application/enterprise/use-cases/service-outcomes.ts",
@@ -1171,12 +987,7 @@
       "title": "재시도를 포함한 완료 분모",
       "inputs": "고유 1,000건·호출 1,250회·최종 완료 950건",
       "expected": "완료율 분모는 고유 1,000건이며 호출을 성과 건수로 세지 않습니다.",
-      "screens": [
-        "D02",
-        "D04",
-        "S02",
-        "S05"
-      ],
+      "screens": ["D02", "D04", "S02", "S05"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/application/enterprise/use-cases/service-outcomes.ts",
@@ -1197,12 +1008,7 @@
       "title": "사람 재처리를 포함한 결과",
       "inputs": "자동 초안과 사람 재처리; 완료·검수·운영 시간을 각각 제공",
       "expected": "최종 품질과 사람 부담을 함께 비교하고 자동 처리율을 완료율과 혼동하지 않습니다.",
-      "screens": [
-        "D02",
-        "D04",
-        "S02",
-        "S05"
-      ],
+      "screens": ["D02", "D04", "S02", "S05"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/application/enterprise/use-cases/service-outcomes.ts",
@@ -1223,12 +1029,7 @@
       "title": "다른 업무 집단의 평가",
       "inputs": "서로 다른 모집단·완료 정의·표본 범위의 두 자료",
       "expected": "동일 조건 비교가 불가함을 표시하고 공개 모델 점수를 내부 품질로 대입하지 않습니다.",
-      "screens": [
-        "D02",
-        "D04",
-        "S02",
-        "S05"
-      ],
+      "screens": ["D02", "D04", "S02", "S05"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/application/enterprise/use-cases/service-outcomes.ts",
@@ -1249,12 +1050,7 @@
       "title": "확보 시간과 실현 가치",
       "inputs": "공수 감소 60시간; 초과근무·외주·채용 변동 근거 없음",
       "expected": "확보 시간은 표시하되 현금 절감·실현 ROI는 미확인입니다.",
-      "screens": [
-        "D02",
-        "D04",
-        "S02",
-        "S05"
-      ],
+      "screens": ["D02", "D04", "S02", "S05"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/application/enterprise/use-cases/service-outcomes.ts",
@@ -1275,23 +1071,22 @@
       "title": "기본료와 포함량",
       "inputs": "수요 1,000·품질 1; 기본료 100,000원; 포함 100단위; 초과 200원; 원가 150,000원",
       "expected": "예상 매출 280,000원·범위 이익 130,000원이며 관측 매출과 구분합니다.",
-      "screens": [
-        "S11",
-        "X02",
-        "D04"
-      ],
+      "screens": ["S11", "X02", "D04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/product-unit-economics.ts",
         "src/app/enterprise/server/server-product-panel.tsx",
         "src/app/enterprise/server/server-product-revenue-panel.tsx"
       ],
-      "status": "planned",
-      "seedStatus": "not_created",
-      "verificationStatus": "not_run",
+      "status": "in_progress",
+      "seedStatus": "verified_local_fixture",
+      "verificationStatus": "api_db_verified_browser_not_run",
       "selection": "existing-list-or-catalog",
       "persistedReferences": "organizationId,dataMode,serviceId,primaryTargetId,revisionId,evaluationRunId(optional),fingerprint(optional)",
-      "evidence": []
+      "evidence": [
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-regression-01.log",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-price-db-green.log"
+      ]
     },
     {
       "id": "CS-I02",
@@ -1300,23 +1095,22 @@
       "title": "구간별 요금",
       "inputs": "제공 1,200단위; 포함 200; 초과 첫 500단위 200원·다음 500단위 100원; 기본료 0",
       "expected": "예상 매출 150,000원이며 구간 경계에서 전체 수량에 마지막 단가를 적용하지 않습니다.",
-      "screens": [
-        "S11",
-        "X02",
-        "D04"
-      ],
+      "screens": ["S11", "X02", "D04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/product-unit-economics.ts",
         "src/app/enterprise/server/server-product-panel.tsx",
         "src/app/enterprise/server/server-product-revenue-panel.tsx"
       ],
-      "status": "planned",
-      "seedStatus": "not_created",
-      "verificationStatus": "not_run",
+      "status": "in_progress",
+      "seedStatus": "verified_local_fixture",
+      "verificationStatus": "api_db_verified_browser_not_run",
       "selection": "existing-list-or-catalog",
       "persistedReferences": "organizationId,dataMode,serviceId,primaryTargetId,revisionId,evaluationRunId(optional),fingerprint(optional)",
-      "evidence": []
+      "evidence": [
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-regression-01.log",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-price-db-green.log"
+      ]
     },
     {
       "id": "CS-I03",
@@ -1325,23 +1119,22 @@
       "title": "할인과 환불 반영",
       "inputs": "I01의 할인 20,000원·환불 10,000원",
       "expected": "예상 매출 250,000원이며 비용과 매출을 각각 표시합니다.",
-      "screens": [
-        "S11",
-        "X02",
-        "D04"
-      ],
+      "screens": ["S11", "X02", "D04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/product-unit-economics.ts",
         "src/app/enterprise/server/server-product-panel.tsx",
         "src/app/enterprise/server/server-product-revenue-panel.tsx"
       ],
-      "status": "planned",
-      "seedStatus": "not_created",
-      "verificationStatus": "not_run",
+      "status": "in_progress",
+      "seedStatus": "verified_local_fixture",
+      "verificationStatus": "api_db_verified_browser_not_run",
       "selection": "existing-list-or-catalog",
       "persistedReferences": "organizationId,dataMode,serviceId,primaryTargetId,revisionId,evaluationRunId(optional),fingerprint(optional)",
-      "evidence": []
+      "evidence": [
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-regression-01.log",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-price-db-green.log"
+      ]
     },
     {
       "id": "CS-I04",
@@ -1350,23 +1143,22 @@
       "title": "지원비로 수익성 변화",
       "inputs": "I01에서 원가 외 지원비 180,000원 추가; 기존 원가에는 미포함",
       "expected": "총원가 330,000원·범위 손실 50,000원이며 지원비 포함 여부로 중복을 방지합니다.",
-      "screens": [
-        "S11",
-        "X02",
-        "D04"
-      ],
+      "screens": ["S11", "X02", "D04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/product-unit-economics.ts",
         "src/app/enterprise/server/server-product-panel.tsx",
         "src/app/enterprise/server/server-product-revenue-panel.tsx"
       ],
-      "status": "planned",
-      "seedStatus": "not_created",
-      "verificationStatus": "not_run",
+      "status": "in_progress",
+      "seedStatus": "verified_local_fixture",
+      "verificationStatus": "api_db_verified_browser_not_run",
       "selection": "existing-list-or-catalog",
       "persistedReferences": "organizationId,dataMode,serviceId,primaryTargetId,revisionId,evaluationRunId(optional),fingerprint(optional)",
-      "evidence": []
+      "evidence": [
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-regression-01.log",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-price-db-green.log"
+      ]
     },
     {
       "id": "CS-I05",
@@ -1375,23 +1167,22 @@
       "title": "청구 단위와 결과 단위 불일치",
       "inputs": "과금은 계정·성과는 완료 건; 환산 근거 없음",
       "expected": "성과당 비용은 미확인이고 임의 환산값을 만들지 않습니다.",
-      "screens": [
-        "S11",
-        "X02",
-        "D04"
-      ],
+      "screens": ["S11", "X02", "D04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/product-unit-economics.ts",
         "src/app/enterprise/server/server-product-panel.tsx",
         "src/app/enterprise/server/server-product-revenue-panel.tsx"
       ],
-      "status": "planned",
-      "seedStatus": "not_created",
-      "verificationStatus": "not_run",
+      "status": "in_progress",
+      "seedStatus": "verified_local_fixture",
+      "verificationStatus": "api_db_verified_browser_not_run",
       "selection": "existing-list-or-catalog",
       "persistedReferences": "organizationId,dataMode,serviceId,primaryTargetId,revisionId,evaluationRunId(optional),fingerprint(optional)",
-      "evidence": []
+      "evidence": [
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-regression-01.log",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-price-db-green.log"
+      ]
     },
     {
       "id": "CS-I06",
@@ -1400,23 +1191,22 @@
       "title": "예상과 매출 기록 비교",
       "inputs": "예상·청구·환불 기록을 같은 상품·기간·단위에 연결",
       "expected": "수입 미리보기→검증→확정→정정과 과거 기록 조회를 기존 경로로 확인합니다.",
-      "screens": [
-        "S11",
-        "X02",
-        "D04"
-      ],
+      "screens": ["S11", "X02", "D04"],
       "implementationTask": "CDP-16",
       "reuse": [
         "src/domain/enterprise/product-unit-economics.ts",
         "src/app/enterprise/server/server-product-panel.tsx",
         "src/app/enterprise/server/server-product-revenue-panel.tsx"
       ],
-      "status": "planned",
-      "seedStatus": "not_created",
-      "verificationStatus": "not_run",
+      "status": "in_progress",
+      "seedStatus": "verified_local_fixture",
+      "verificationStatus": "api_db_verified_browser_not_run",
       "selection": "existing-list-or-catalog",
       "persistedReferences": "organizationId,dataMode,serviceId,primaryTargetId,revisionId,evaluationRunId(optional),fingerprint(optional)",
-      "evidence": []
+      "evidence": [
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-regression-01.log",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-price-db-green.log"
+      ]
     },
     {
       "id": "CS-J01",
@@ -1425,13 +1215,7 @@
       "title": "자료를 준비 중인 초안",
       "inputs": "필수 가정 일부 누락; 초안 저장; 담당자 미배정",
       "expected": "저장된 초안과 남은 입력을 표시하고 평가 완료로 올리지 않습니다.",
-      "screens": [
-        "D01",
-        "D02",
-        "D03",
-        "D04",
-        "S09"
-      ],
+      "screens": ["D01", "D02", "D03", "D04", "S09"],
       "implementationTask": "CDP-17",
       "reuse": [
         "src/app/enterprise/decision-home-client.tsx",
@@ -1453,13 +1237,7 @@
       "title": "평가 고정 후 대안 선택",
       "inputs": "정상 평가 2개 대안; 고정→검토→선택; 승인 미실행",
       "expected": "고정·선택·승인의 별도 상태가 재방문 후 유지됩니다.",
-      "screens": [
-        "D01",
-        "D02",
-        "D03",
-        "D04",
-        "S09"
-      ],
+      "screens": ["D01", "D02", "D03", "D04", "S09"],
       "implementationTask": "CDP-17",
       "reuse": [
         "src/app/enterprise/decision-home-client.tsx",
@@ -1481,13 +1259,7 @@
       "title": "투자 한도와 예산 연결",
       "inputs": "조합 선택·투자 한도 승인·프로젝트 예산 연결을 단계별 실행",
       "expected": "한 사건이 다음 사건을 자동 생성하지 않으며 동일 요청 재전송은 한 번만 반영합니다.",
-      "screens": [
-        "D01",
-        "D02",
-        "D03",
-        "D04",
-        "S09"
-      ],
+      "screens": ["D01", "D02", "D03", "D04", "S09"],
       "implementationTask": "CDP-17",
       "reuse": [
         "src/app/enterprise/decision-home-client.tsx",
@@ -1509,13 +1281,7 @@
       "title": "실행 계획만 있는 안건",
       "inputs": "선택 완료; 적용 일정은 미래; 완료 증거 없음",
       "expected": "실행 예정과 완료를 구분하고 성과를 미리 생성하지 않습니다.",
-      "screens": [
-        "D01",
-        "D02",
-        "D03",
-        "D04",
-        "S09"
-      ],
+      "screens": ["D01", "D02", "D03", "D04", "S09"],
       "implementationTask": "CDP-17",
       "reuse": [
         "src/app/enterprise/decision-home-client.tsx",
@@ -1537,13 +1303,7 @@
       "title": "후속 자료로 재검토",
       "inputs": "과거 고정 평가·선택은 유지; 다음 기간 비용 증가 신호",
       "expected": "새 검토와 이전 결과의 연결을 표시하며 과거 판단을 수정하지 않습니다.",
-      "screens": [
-        "D01",
-        "D02",
-        "D03",
-        "D04",
-        "S09"
-      ],
+      "screens": ["D01", "D02", "D03", "D04", "S09"],
       "implementationTask": "CDP-17",
       "reuse": [
         "src/app/enterprise/decision-home-client.tsx",
@@ -1565,13 +1325,7 @@
       "title": "근거 접근 제한과 복구",
       "inputs": "특정 근거의 현재 접근 회수; 별도 적법한 근거 개정으로 복구",
       "expected": "제한된 원문·파생 금액을 감추고 권한 확인 또는 새 근거로 복구합니다. 권리 검사 자체는 완화하지 않습니다.",
-      "screens": [
-        "D01",
-        "D02",
-        "D03",
-        "D04",
-        "S09"
-      ],
+      "screens": ["D01", "D02", "D03", "D04", "S09"],
       "implementationTask": "CDP-17",
       "reuse": [
         "src/app/enterprise/decision-home-client.tsx",

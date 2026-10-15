@@ -2,7 +2,7 @@
 
 2026-10-16. 사용자 지시 “계획에 맞게 전부 구현”에 따라 구현을 재개했습니다. 목표는 [원래 계획](../../../plans/PLAN_customer-presentation-scenarios.md)의 60개 사례·28개 작업·84개 기준 전체입니다. 현재는 기초 계약과 업무 준비 경로를 구현한 상태이며 전체 완료가 아닙니다.
 
-최신 상태: 운영 B·자원 D·공급 조건 E·투자 조합 F의 원시 자료 경로를 준비했습니다. 조합 F01~F06은 실제 API의 저장·고정 평가·반복 준비를 확인했습니다. 처리 권한 철회 후 새 NPV 계산은422로 거부하고 과거 원문 열람은200으로 유지합니다. 최신 관련6파일12시험·타입·대상lint·계층 검사가 통과했습니다. source-checkpoint-02.json이 소유56개 파일과 검증을 연결합니다. 고객 화면·전체60사례·84기준 완료가 아닙니다.
+최신 상태: 상품 I01~I06의 기존 API·DB 준비를 추가했습니다. 상품4개·상품 개정6개·이용 부서2개·월별 완료 정의3개와 매출 수입/확정/정정2개를 저장합니다. 기본료·구간 요금·할인·환불·지원비·계정 환산 미확인/보완, 과거 개정·원문 hash·멱등·권한 회수를 검증했습니다. 공개 API 가격14항목의 일반/캐시/배치 조건도 분리했습니다. 관련5파일16시험과 추가2파일8시험이 통과했습니다. 전체60사례·고객 화면·CSV·디스크 runtime·84기준 완료는 아닙니다. source-checkpoint-03.json은 이번 소유72개 파일의 부분 구현을 기록합니다.
 
 ## 현재 구현
 
@@ -85,3 +85,22 @@ F06 후속: 원래 5개만 생성하던 RED를 확인하고, 장기 구축 안�
 ## 처리 권한 후속 검증
 
 처리 권한을 denied로 바꾼 후에도 자본 계획의 새 NPV 계산이200으로 반환되는 실패를 재현했습니다(portfolio-processing-rights-red.log). 새 계산용 getCapitalRevisionForProcessing을 읽기 포트와 실제 저장소에 연결해 read/process/internal_report를 확인합니다. 계산 후에는 현재 접근과 처리 권리를 다시 조회합니다. 과거 열람은 기존 읽기 경로로 유지합니다. RED 후 해당 실제 API 시험과 자본·계약 관련6파일12시험이 통과했습니다(processing-rights-regression.log). 기존 public 참조를 포함한 전체 권리 소비 검증은 후속 CDP-06/J06 범위입니다.
+
+
+## 상품·매출 및 공개 요금 후속 진행
+
+I01~I06은 정식 observation/revenue HTTP factory와 DrizzleEnterpriseObservationUnitOfWork를 사용합니다. 별도 결과표를 INSERT하지 않습니다. I01/I03/I04는 같은 상품의 세 개 개정이며 I02·I05·I06은 각각 별도 상품입니다. I05는 U11, 나머지는 U12에 연결합니다. 월별 완료 정의는 U11 10월·U12 9월/10월을 실제 저장하며 모든 업무에 고객지원 profile을 복사하지 않습니다. 등록 시각을 과거로 바꾸지 않았습니다.
+
+기존 계산 엔진의 독립 oracle은 I01 매출280,000원/범위 이익130,000원, I02 구간 매출150,000원, I03 할인·환불 후 매출250,000원, I04 지원비를 포함한 범위 손실50,000원입니다. I05는 계정100개와 완료 건의 환산이 없으면 UNIT_MAPPING_UNKNOWN으로 저장·조회합니다. 정상 개정으로 계정당10완료를 명시한 뒤에만 완료1000건·완료당150원을 계산합니다. 과거 미확인 개정도 보존합니다.
+
+I06은 9월의 같은 상품·정의·기간·단위에 예상280,000원과 매출 기록250,000원을 연결합니다. 추가 환불5,000원을 기존 검증/확정 경로로 정정해 새 기록245,000원을 만들며 원 기록250,000원을 보존합니다. 두 원문 raw_bytes와 hash를 직접 대조했습니다. datumBasis=assumed와 syntheticDependency를 유지하고 result.observedRevenue는 null입니다. mapping ID는 완료 정의 ID를 재사용하지 않고 자체 입력 문서에 고정한 parser/필드 매핑을 가리킵니다.
+
+저장 계층은 이전에 환산이 없는 상품을 거부했습니다(commercial-unmapped-api-red.log). 업무·정의·기간 경계는 그대로 두고 이 미확인 상태의 저장을 허용했습니다. 기존 도메인의 unknown 결과를 사용하며 환산값을 임의 생성하지 않습니다. 고객지원 고정 profile의 기존 네 단위 계약은 원문 hash가 같습니다(commercial-legacy-profile-preservation.json).
+
+새 매출 비교는 처리 권한 철회 후에도200을 반환하는 문제가 있었습니다(commercial-current-rights-red.log). 현재 read/process/internal_report 권리와 사용 가능 상태를 확인하고 응답 직전 새 snapshot에서 다시 대조합니다. 과거 원문 열람은200, 새 계산은403 EVIDENCE_ACCESS_REVOKED입니다. 계산 중 권한이 바뀐 경우도 실제 DB에서 확인했습니다. 이 보완은 전체 제품의 이용권 감사 완료를 뜻하지 않습니다.
+
+공개 가격은 [Anthropic 공식 가격표](https://platform.claude.com/docs/en/about-claude/pricing)의 Haiku4.5/Sonnet4.6 숫자14항목을 별도 고정 자료판으로 추가했습니다. 일반 입력/출력, 캐시 읽기·5분/1시간 쓰기, 배치 입력/출력을 구분합니다. 원문 문서의 포괄 라이선스를 허용한 것으로 기록하지 않으며 수치·조건 참조 범위를 명시합니다. 기존 두 단가 기반 공수 모델은 캐시/배치 입력을 거부하고 전용 billing mix 계산이 필요하다고 반환합니다. A유형의 전체 계산·저장·화면은 아직 연결하지 않았습니다.
+
+처음 공개 API 고정 DB 검사는 billingMode 누락으로 제한 상태가 되어 실패했습니다(api-price-db-regression.log). 필요한 적용 조건을 추가한 뒤 기존 공개 자료 준비·현재 권리 검사·귀속 표시에 실제 DB5개 시험이 통과했습니다(api-price-db-green.log). 상품 회귀는5파일16시험(commercial-regression-01.log), 후속 원문/권한 동시 변경과 공개 가격 DB는2파일8시험(commercial-price-db-green.log)입니다. 상품 모듈 부재·단위 enum 부재·조건부 단가 guard 부재의 RED와 초기 타입 오류도 보존합니다.
+
+최신 대상 lint와 계층 검사2574개 모듈은 통과했습니다. Prettier의 첫 소유 파일 검사는 지원하지 않는 SQL parser 때문에 종료1이었으며 SQL을 수정하거나 검사 성공으로 바꾸지 않았습니다. 지원 형식 검사는 별도 로그로 기록합니다. 전체 coverage/build/browser/platform 품질은 이번 묶음에서 실행하지 않았습니다.
