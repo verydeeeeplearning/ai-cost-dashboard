@@ -1,4 +1,6 @@
-최신 E05 두 공개 환율의 정상 수집·원장·평가 연결은 [환율 구현 기록](contract-fx-implementation.md)과 source-checkpoint-10.json을 따릅니다. 아래 한 판만 있다는 조사 문구는 당시 이력입니다. 기존9일 기본 선택은 보존하고15일은 명시 선택합니다. E03/E06·A전체·고객 화면/CSV·전체 receipt/runtime·전체 품질은 계속 남습니다.
+최신 E06 기한 전·경과의 안건·고정 평가·보류·작업·홈 조회는 [갱신 구현 기록](renewal-implementation.md)과 source-checkpoint-11.json을 따릅니다. 한국 시간 기한의 native 저장 오류도 수정했습니다. 아래 E06 미연결 문구는 조사 당시 이력이며 장기 시연의 업무 기준일·고객 화면/CSV·전체 receipt/runtime·E03·A전체·J06 중단 복구·전체 품질은 계속 남습니다.
+
+이전 E05 두 공개 환율의 정상 수집·원장·평가 연결은 [환율 구현 기록](contract-fx-implementation.md)과 source-checkpoint-10.json을 따릅니다. 아래 한 판만 있다는 조사 문구는 당시 이력입니다. 기존9일 기본 선택은 보존하고15일은 명시 선택합니다.
 
 최신 선납 정상 소비·계약 화면 연결은 [선납 구현 기록](prepayment-implementation.md)과 source-checkpoint-09.json을 따릅니다. 아래 E02 소비 미연결 문구는 조사 당시 이력이며 새 경로가 추가됐습니다. A와 E03/E05/E06, 전체 화면·runtime·전체 품질은 계속 남습니다.
 

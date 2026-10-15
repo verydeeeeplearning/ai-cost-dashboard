@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/enterprise/presentation-renewal-seed.test.ts(74,25): error TS2339: Property 'costLines' does not exist on type '{ readonly id: string; readonly target: DecisionTarget | null; readonly execution: FixedEvaluationRunRef | null; readonly economicEventIds: readonly string[]; }'.
+test/integration/http/enterprise/presentation-renewal-seed.test.ts(74,41): error TS7006: Parameter 'line' implicitly has an 'any' type.
+ ELIFECYCLE  Command failed with exit code 2.

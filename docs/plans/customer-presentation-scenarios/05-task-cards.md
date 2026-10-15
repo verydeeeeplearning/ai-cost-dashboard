@@ -603,3 +603,7 @@ E02의 고정 지급·인식 정책에서 기존 recognizeContractPrepayment를 
 ## 2026-10-16 두 고정 환율의 E05 평가 후속
 
 공식 ECB15일 인용과1,547바이트 XML 원문을 확인·보존하고9일 자료와 별도로 정상 출처·수집·native FX를 준비합니다. 같은 USD1,000 지급3개를 하나의 원장 identity/개정2개·평가2개로 고정합니다. 원장 사건 ID·과거 평가·조직 기본 환율을 보존하고15일 처리 권리 회수는 그 자료의 새 계산만 차단합니다. 관련7파일21시험과 정적 검사가 통과했습니다. contract-fx-implementation.md/source-checkpoint-10.json을 따르며 UI·CSV·전체60개 receipt·runtime·공통 품질·수용 기준5/84개의 미완료는 유지합니다.
+
+## Notes & Learnings — 2026-10-16 갱신 기한·보류
+
+E06의 기한 전·경과 조건을 정상 안건·workflow 고정 평가·보류 선택·관측·일반 작업·홈 조회로 연결했습니다. 검토 시작과 실제 마감을 구분하고 기한이 지난 작업은 대기 상태여도 OVERDUE를 유지합니다. 기존 계약 개정·미체결·해지 조건 미확인과 전체 TCA 비교 제한을 보존합니다. +09:00 기한을 저장하기 전 UTC로 정규화해 native hash 오류를 수정했습니다. 재실행·조회 무쓰기·CAS·권리 회수·viewer 거부와 관련 DB6파일10시험·단위4파일23시험이 통과했습니다. [갱신 구현 기록](../../operations/customer-presentation-scenarios/implementation-20261016/renewal-implementation.md)과 source-checkpoint-11.json을 따릅니다. 장기 시연의 업무 기준일 분리·고객 화면/CSV·전체 receipt/runtime·E03·A전체·J06·전체 품질은 남습니다. 전체 기준5/84개와 작업의 in_progress 상태를 유지합니다.
