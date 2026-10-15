@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-resource-seed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-resource-seed.test.ts [ test/integration/http/enterprise/presentation-resource-seed.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-resource-seed' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/presentation-resource-seed.test.ts
+ ❯ test/integration/http/enterprise/presentation-resource-seed.test.ts:3:1
+      1| import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+      2| import { EnterpriseInvestments } from '@/application/enterprise/use-ca…
+      3| import { seedPresentationResourceCases } from '@/infrastructure/enterp…
+       | ^
+      4| import { createPresentationFixture } from '../../../support/enterprise…
+      5|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  02:11:38
+   Duration  2.52s (worker 96%, environment 4%)
+

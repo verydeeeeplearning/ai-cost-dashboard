@@ -1,0 +1,133 @@
+{
+  "format": "customer-presentation-plan-validation/1",
+  "checkedAt": "2026-10-15T15:28:50.538424+00:00",
+  "status": "pass",
+  "sourceHead": "ca176a641ec14bd0edee45ea78e32f881e7f7d38",
+  "includesUncommittedSource": true,
+  "scope": "planning_documents_only",
+  "counts": {
+    "cases": 60,
+    "families": 10,
+    "services": 12,
+    "tasks": 28,
+    "acceptance": 84,
+    "uniqueExistingPaths": 82,
+    "markdownLinks": 208,
+    "planningArithmeticChecks": 20
+  },
+  "checks": {
+    "idsAndCounts": true,
+    "dependencyDag": true,
+    "jsonCsvMarkdownAgreement": true,
+    "existingPathsAndLinks": true,
+    "noFalseCompletion": true,
+    "utf8AndFences": true
+  },
+  "errors": [],
+  "planningArithmetic": {
+    "B01_baseline_minutes": {
+      "actual": 160000,
+      "expected": 160000
+    },
+    "B01_alternative_minutes": {
+      "actual": 154800,
+      "expected": 154800
+    },
+    "B02_alternative_minutes": {
+      "actual": 164800,
+      "expected": 164800
+    },
+    "B03_alternative_minutes": {
+      "actual": 160000,
+      "expected": 160000
+    },
+    "B04_input_tokens_before": {
+      "actual": 66000000,
+      "expected": 66000000
+    },
+    "B04_input_tokens_after": {
+      "actual": 75000000,
+      "expected": 75000000
+    },
+    "B04_output_tokens_before": {
+      "actual": 11000000,
+      "expected": 11000000
+    },
+    "B04_output_tokens_after": {
+      "actual": 12500000,
+      "expected": 12500000
+    },
+    "D01_total": {
+      "actual": 1000000,
+      "expected": 1000000
+    },
+    "D02_total": {
+      "actual": 1000000,
+      "expected": 1000000
+    },
+    "D03_total": {
+      "actual": 101,
+      "expected": 101
+    },
+    "F01_cash_remaining": {
+      "actual": 1000000,
+      "expected": 1000000
+    },
+    "F01_hours_remaining": {
+      "actual": 10,
+      "expected": 10
+    },
+    "F03_role_shortage": {
+      "actual": 30,
+      "expected": 30
+    },
+    "G01_delta": {
+      "actual": 200000,
+      "expected": 200000
+    },
+    "I01_revenue": {
+      "actual": 280000,
+      "expected": 280000
+    },
+    "I01_margin": {
+      "actual": 130000,
+      "expected": 130000
+    },
+    "I02_revenue": {
+      "actual": 150000,
+      "expected": 150000
+    },
+    "I03_revenue": {
+      "actual": 250000,
+      "expected": 250000
+    },
+    "I04_margin": {
+      "actual": -50000,
+      "expected": -50000
+    }
+  },
+  "documentSha256": {
+    "docs/plans/customer-presentation-scenarios/01-baseline-and-architecture.md": "1520ac17aa9f4bd775095e978d36f55eab2d3a559d526ede6aa6540e418953e9",
+    "docs/plans/customer-presentation-scenarios/02-case-catalog.md": "663d98248e5b4a35c5460ef1db62d07d8730ca2fe215f307e7c3ed3125673774",
+    "docs/plans/customer-presentation-scenarios/03-data-and-seeding.md": "49ad08e6fb54a4d5adcdb8309908285cca368d8534019f2cf57bd098ca89fe7e",
+    "docs/plans/customer-presentation-scenarios/04-screens-and-navigation.md": "65ac6a08d30436f69dc8e563d1ac2b5fb038c4f30c722e0f4fbd43b03fcd5c7c",
+    "docs/plans/customer-presentation-scenarios/05-task-cards.md": "2b697ca5840cb202998e375cd489b145e5536ca75fdbb6ce94de71f75656d2f9",
+    "docs/plans/customer-presentation-scenarios/06-verification-and-delivery.md": "bc30db1739a181d78395d86c95ab076fc3b56edfc32c46aea839db247c1e0881",
+    "docs/plans/customer-presentation-scenarios/acceptance.csv": "3110ac73acf75725cc9821abb4f96ea12c6a35f7fc7a3c71d37e5c50f1aa905c",
+    "docs/plans/customer-presentation-scenarios/case-catalog.csv": "4db05c64cf68175cc61d0e14f4335eb9f1c3a833fd45aa664cb81cf036caafff",
+    "docs/plans/customer-presentation-scenarios/case-catalog.json": "fe363475cb8881182dc78b8288598963c57d6fc53c68ed666c3e2f2d0414ca24",
+    "docs/plans/customer-presentation-scenarios/README.md": "675c388e27cd136543d87352d9916c97e2ecbcc6bd4ff74e0a70ecf6268c2094",
+    "docs/plans/customer-presentation-scenarios/task-ledger.json": "d617d3a44e41e8a5ea54c41177e1b39cc86bb302f6043e5743dee19baae728b5",
+    "docs/plans/PLAN_customer-presentation-scenarios.md": "075cfd58b899d8e752b1266215d09e847948a99e10075e7401aeaa6066987b8b"
+  },
+  "productTestsRun": false,
+  "browserTestsRun": false,
+  "seedExecuted": false,
+  "databaseChanged": false,
+  "deploymentPerformed": false,
+  "limitations": [
+    "Existing source paths were checked; product behavior was not executed in this planning turn.",
+    "The 60 scenarios and 84 acceptance items remain planned.",
+    "Plan arithmetic checks are not engine or customer-data validation."
+  ]
+}

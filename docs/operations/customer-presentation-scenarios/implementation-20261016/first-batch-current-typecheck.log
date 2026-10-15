@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/db/reference-pipeline.test.ts(166,12): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Record<string, { readonly store: boolean; readonly publish: boolean; readonly redistribute: boolean; readonly offline: boolean; readonly requiresCurrentCheck: boolean; readonly evidence: string | null; readonly checkedAt: string | null; readonly validUntil: string | null; }> | {}'.
+  No index signature with a parameter of type 'string' was found on type 'Record<string, { readonly store: boolean; readonly publish: boolean; readonly redistribute: boolean; readonly offline: boolean; readonly requiresCurrentCheck: boolean; readonly evidence: string | null; readonly checkedAt: string | null; readonly validUntil: string | null; }> | {}'.
+ ELIFECYCLE  Command failed with exit code 2.

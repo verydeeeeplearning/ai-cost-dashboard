@@ -1,0 +1,260 @@
+{
+  "format": "customer-presentation-source-checkpoint/1",
+  "capturedAt": "2026-10-15T17:40:15.669346+00:00",
+  "complete": false,
+  "scope": "기초·운영·자원·공급 조건의 부분 구현; 브라우저·전체60사례 미완료",
+  "sourceFiles": [
+    {
+      "path": "src/application/enterprise/dtos/presentation-cases.ts",
+      "sha256": "2fb02d9de97561b47972a1ddebefa91d1e729e3b7a3253f717371851acf4cad0",
+      "bytes": 3460
+    },
+    {
+      "path": "src/application/enterprise/presentation-case-context.ts",
+      "sha256": "9b7dd26d566934a92286bb8b5f30d4b600eff9ef839a42a5e9e56415f85bc438",
+      "bytes": 1741
+    },
+    {
+      "path": "src/application/enterprise/ports/presentation-case-catalog.ts",
+      "sha256": "185a0ec1d329038c6dfc1de193548faf91b1ea38aabde0caa90d5cf567a9e4c3",
+      "bytes": 890
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-presentation-cases.ts",
+      "sha256": "ffcc6e02c8451687386cf4ebe8f74fdb8da09c87f73af72f51d3842400f2984e",
+      "bytes": 8284
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-case-catalog.ts",
+      "sha256": "90e30d8b4a2d76c807b8c5371d60792743fea21ea47e23dd34c82ed477d6f23f",
+      "bytes": 8888
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-case-target-reader.ts",
+      "sha256": "8e5aef0cc81ab2b94585219fdb5fc8e4411a3ba38454233bd66485ad972d197e",
+      "bytes": 4038
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-service-seed.ts",
+      "sha256": "e9f2248657b58331d493e5573662f3bbfafc2e96f8d36770cf6ec87595bde498",
+      "bytes": 8198
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-presentation-cases-api.ts",
+      "sha256": "1423fb634cfaaeb14ad6b708bb9da7f54d60d608c798d3e95c6799a5464b22ef",
+      "bytes": 2611
+    },
+    {
+      "path": "src/infrastructure/reference-data/enterprise-presentation/2026-10-v1/catalog.json",
+      "sha256": "06106501621e535ff2d29e2a387d0b94a82c436b15de419d7f5a580400273a96",
+      "bytes": 21637
+    },
+    {
+      "path": "src/domain/enterprise/organizational-unit-reference.ts",
+      "sha256": "034dc52336d737d5f346b7e460fc100ce16627374c91c5a011eb1e7e1f3cd77a",
+      "bytes": 1180
+    },
+    {
+      "path": "src/application/enterprise/ports/organizational-unit-references.ts",
+      "sha256": "1d32f11a3b082f76720d7c0556ef15e375808f427e431f3ec04f672cd210644e",
+      "bytes": 382
+    },
+    {
+      "path": "src/application/enterprise/use-cases/register-organizational-unit-reference.ts",
+      "sha256": "632ba81d0e66dcb13738c7d0463ffee21e8fa5ac35da2087f0c65866bf3d3812",
+      "bytes": 2712
+    },
+    {
+      "path": "src/infrastructure/db/repositories/organizational-unit-reference-repository.ts",
+      "sha256": "aea949a56e127f317e7967c286c71f21f8dff0fefeb5d3a647d0e6b24845cbb9",
+      "bytes": 2390
+    },
+    {
+      "path": "src/infrastructure/db/schema/organizational-unit-references.ts",
+      "sha256": "5c9753e162b2f481a71da128c70346f5db91d3bd9d460f7c8b2ce0125c278124",
+      "bytes": 1571
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-catalog.test.ts",
+      "sha256": "bf4f83fd53b364f19c6aaf1f0bce012b0003e8885279686017b251f950201494",
+      "bytes": 6460
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-cases-api.test.ts",
+      "sha256": "1e7570fa4eabcde6216eb031c8b624033a72a65d8a67200ca078a52a1491302d",
+      "bytes": 3382
+    },
+    {
+      "path": "test/unit/application/enterprise/presentation-cases.test.ts",
+      "sha256": "272840b69630e44ea32f2bc895401bb7c9beb7a2853ba7dcf2d363fd7f9c83f2",
+      "bytes": 9429
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-targets.test.ts",
+      "sha256": "f727895893a2f1f4fc2adf7f08bef36c9c6adb1cd26463c555062caf0527b507",
+      "bytes": 3968
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-service-seed.test.ts",
+      "sha256": "ba5b531707dc51a857c3b530a4b92d6295ff5fb3cd732e38ffab067af08f906c",
+      "bytes": 7275
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "sha256": "a5be47494a9e2746a79606884673b50060ff0dff8e6ac4ed1d40e01443c78d7d",
+      "bytes": 9941
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "sha256": "693204ea91df6b75b9dc4e26c15be5bc952a28a29b2536d34e49038438664f33",
+      "bytes": 32876
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "sha256": "dd942962cc1b3ce6aeab6b6840d01940662d70394d3675e7bc6a6b83426df792",
+      "bytes": 26240
+    },
+    {
+      "path": "src/infrastructure/db/repositories/business-service-repository.ts",
+      "sha256": "f502820cd836aa98324859ea30450852977bbc65c370a3becd705c07ce6c0ccd",
+      "bytes": 26783
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "sha256": "80985c3e43c2a8cd032e049837e93591942352c698908b39b062fb8cb065a1c2",
+      "bytes": 6498
+    },
+    {
+      "path": "drizzle/0085_enterprise_organizational_unit_references.sql",
+      "sha256": "fe94f1f6a56dcf9c0da71128242857adc1f8448b079a42e33cf8300a5254a2b0",
+      "bytes": 3006
+    },
+    {
+      "path": "drizzle/meta/0085_snapshot.json",
+      "sha256": "50f4546df0a869612480bcee006a41bd157870f9ce63f018252ae7fa423c33c3",
+      "bytes": 1144689
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "61c3a2509b7e4ccd88981c9b712fd05afe155503cad6bdc35a5a6ab4891d80ef",
+      "bytes": 13211
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "sha256": "5fe32c995165c08a002b97366b468c99ce30e7abd9f054889608e0dde4812f17",
+      "bytes": 147884
+    },
+    {
+      "path": "test/unit/domain/platform/audit/audit-action.test.ts",
+      "sha256": "a99d994833907260bff256af2e9f72a0ff16162f36ccad555a78205460108f70",
+      "bytes": 21185
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-seed-commands.ts",
+      "sha256": "ec4b9cd2c616a537626bbd5044032a9150cbcd16e43eb26c8d57307fe391fe2c",
+      "bytes": 3842
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-operating-inputs.ts",
+      "sha256": "9f127d5f8112cf40121d73c5984b00322cb1940031b71b4b3642292b7bb8e92d",
+      "bytes": 6444
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-operating-seed.ts",
+      "sha256": "0f36e82dee1937161b96f40aad07d020d7347611ac99e92d51ae2fe3ceeec4d8",
+      "bytes": 7712
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts",
+      "sha256": "61dc319d8f1c5ac42b52bd5cb41db778ce7f003e39603bb96a8fd93f685e9d08",
+      "bytes": 4870
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-operating-seed.test.ts",
+      "sha256": "6454ae07b4dc90098ece50f4c50cd824c5f32f712b3a6c0e0861e38276968f0e",
+      "bytes": 5368
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-resource-usage-summary.ts",
+      "sha256": "234512df22a667c2eedbbd81f19bab1a7151698c67c7464f163ed4a8119bf2ca",
+      "bytes": 3705
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-assumption-evidence.ts",
+      "sha256": "32e8c51d05fb536ccef9adf384f79352dc265d4e5842ca66e7e7c4423ba2831d",
+      "bytes": 6791
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-resource-seed.ts",
+      "sha256": "f8185a5a663920f1f0c88d7f020d670f70295995b65815c0b30394be55ccd2d9",
+      "bytes": 10850
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-contract-seed.ts",
+      "sha256": "2e033cdf94e965fa68d2034a117460f29c006a20a9aa4349ce9937f2b7de9b7a",
+      "bytes": 8243
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-assumption-documents-api.ts",
+      "sha256": "e04ace8d5efcedd4a75b565fa72f2513e96673064e9b482962342ec27698c2d8",
+      "bytes": 5576
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-resource-usage-summary-api.ts",
+      "sha256": "27e949f5f864a2e11a1bfdece6187a9a2e48dbe0c757aa0b368844d7aebc35fc",
+      "bytes": 1810
+    },
+    {
+      "path": "src/app/api/enterprise/evidence/assumption-documents/route.ts",
+      "sha256": "616b353933078e5810954423cc608e230bcfe672ba5b9faec671027e897202cb",
+      "bytes": 478
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/resource-usage-summaries/route.ts",
+      "sha256": "2aa1bbf7af2857b3d2a12759479fba52e67fa1b098079395cd2d3deae5ce3b0f",
+      "bytes": 468
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+      "sha256": "57ed86d2340836cdae83f6013c348d8eb963a022923d72c3421e045497c6f929",
+      "bytes": 14191
+    },
+    {
+      "path": "test/support/enterprise-presentation.ts",
+      "sha256": "833d049db953bc06ab8798b198b14c27ba79815cf73801be7689636b52892c09",
+      "bytes": 2066
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-resource-seed.test.ts",
+      "sha256": "65ca4df40fcf74ecc44e1595c44092a3d36e838e9aedf8b5582f3a399edd9b42",
+      "bytes": 6463
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-contract-seed.test.ts",
+      "sha256": "a2f625140ce7f1ee921b5e7344819ab88502191a340e5ad1ec84be0ff2564a76",
+      "bytes": 5646
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts",
+      "sha256": "b249e7f856b29d93cfb6056cb28c92724d2e6747f735cf81cc26309470d28bc4",
+      "bytes": 2428
+    }
+  ],
+  "checks": {
+    "presentationCurrentRegression": {
+      "log": "presentation-current-regression.log",
+      "files": 11,
+      "passed": 53
+    },
+    "resourceContractRegression": {
+      "log": "resource-contract-regression.log",
+      "files": 6,
+      "passed": 14
+    },
+    "typecheck": "presentation-current-typecheck.log",
+    "lint": "resource-contract-final-lint.log",
+    "format": "resource-contract-final-format.log",
+    "architecture": "resource-contract-architecture.log"
+  },
+  "boundary": "실제 API/UoW/메모리 PGlite, 로컬 인증 fixture; 고객/운영/외부 모델 미사용"
+}

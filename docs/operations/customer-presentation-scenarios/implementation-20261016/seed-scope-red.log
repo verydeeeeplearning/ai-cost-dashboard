@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts (2 tests | 1 failed) 34ms
+   ❯ 자료 준비 요청의 범위 (2)
+     × 조직 API에서도 customer 본문은 실행하지 않는다 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts > 자료 준비 요청의 범위 > 조직 API에서도 customer 본문은 실행하지 않는다
+AssertionError: promise resolved "{ ok: true }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "ok": true,
+  }
+
+ ❯ test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts:15:94
+     13|     const handler = vi.fn(async () => Response.json({ ok: true }))
+     14|     await expect(commands.send(handler, `/api/organizations/${input.or…
+     15|       { organizationId: input.organizationId }, { dataMode: 'customer'…
+       |                                                                                              ^
+     16|       .rejects.toMatchObject({ code: 'DATA_MODE_MISMATCH' })
+     17|     expect(handler).not.toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  02:32:57
+   Duration  358ms (transform 42%, import 40%, tests 15%, worker 2%)
+

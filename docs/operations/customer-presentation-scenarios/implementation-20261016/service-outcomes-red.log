@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-service-seed.test.ts (6 tests | 1 failed | 5 skipped) 4245ms
+   ❯ 12개 업무의 기존 API를 통한 준비와 재실행 (6)
+     × 12개 업무와 부서 참조를 저장하고 재실행하면 같은 ID를 반환한다 4244ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-service-seed.test.ts > 12개 업무의 기존 API를 통한 준비와 재실행 > 12개 업무와 부서 참조를 저장하고 재실행하면 같은 ID를 반환한다
+AssertionError: Target cannot be null or undefined.
+ ❯ test/integration/http/enterprise/presentation-service-seed.test.ts:42:28
+     40|     expect(first.services).toHaveLength(12)
+     41|     expect(first.departments).toHaveLength(8)
+     42|     expect(first.outcomes).toHaveLength(12)
+       |                            ^
+     43|     const service = await new BusinessServices(deps).read({
+     44|       actor: await deps.currentActor.current(), requestId: 'prepared-s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  01:19:15
+   Duration  12.93s (transform 51%, tests 33%, import 16%)
+

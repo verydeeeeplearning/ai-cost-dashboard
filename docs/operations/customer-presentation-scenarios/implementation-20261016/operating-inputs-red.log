@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts [ test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-operating-inputs' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts
+ ❯ test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import { createPresentationOperatingFields } from '@/infrastructure/en…
+       | ^
+      3| import {
+      4|   calculateAssistedOperatingTime,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  01:33:09
+   Duration  230ms (worker 97%, environment 3%)
+

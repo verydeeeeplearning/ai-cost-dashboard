@@ -1,0 +1,42 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-service-seed.test.ts (3 tests | 2 failed) 9100ms
+   ❯ 12개 업무의 기존 API를 통한 준비와 재실행 (3)
+     × 12개 업무와 부서 참조를 저장하고 재실행하면 같은 ID를 반환한다 7035ms
+     × 같은 자료판의 입력을 바꿔 재실행하면 충돌을 반환하고 중복 저장하지 않는다 1082ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-service-seed.test.ts > 12개 업무의 기존 API를 통한 준비와 재실행 > 12개 업무와 부서 참조를 저장하고 재실행하면 같은 ID를 반환한다
+PlatformError: UNSUPPORTED_SCHEMA_VERSION
+ ❯ seedPresentationServices src/infrastructure/enterprise/presentation-service-seed.ts:83:13
+     81|       const code = error.success && Object.hasOwn(ERROR_RESPONSES, err…
+     82|         ? error.data.code as PlatformErrorCode : 'INTERNAL_ERROR'
+     83|       throw new PlatformError(code)
+       |             ^
+     84|     }
+     85|     const view = viewSchema.parse(body)
+ ❯ test/integration/http/enterprise/presentation-service-seed.test.ts:32:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-service-seed.test.ts > 12개 업무의 기존 API를 통한 준비와 재실행 > 같은 자료판의 입력을 바꿔 재실행하면 충돌을 반환하고 중복 저장하지 않는다
+PlatformError: UNSUPPORTED_SCHEMA_VERSION
+ ❯ seedPresentationServices src/infrastructure/enterprise/presentation-service-seed.ts:83:13
+     81|       const code = error.success && Object.hasOwn(ERROR_RESPONSES, err…
+     82|         ? error.data.code as PlatformErrorCode : 'INTERNAL_ERROR'
+     83|       throw new PlatformError(code)
+       |             ^
+     84|     }
+     85|     const view = viewSchema.parse(body)
+ ❯ test/integration/http/enterprise/presentation-service-seed.test.ts:53:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  01:00:54
+   Duration  23.97s (transform 47%, tests 39%, import 14%)
+

@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts (10 tests | 1 failed) 31ms
+   ❯ 실제 공수 엔진으로 계산하는 여섯 운영 사례 입력 (10)
+     × 성장 전 10000건의 기준 모델도 별도 입력으로 준비한다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts > 실제 공수 엔진으로 계산하는 여섯 운영 사례 입력 > 성장 전 10000건의 기준 모델도 별도 입력으로 준비한다
+AssertionError: expected '20000' to be '10000' // Object.is equality
+
+Expected: "10000"
+Received: "20000"
+
+ ❯ test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts:68:40
+     66|     }, serviceRevisionId, 'baseline')
+     67|     const value = calculateAssistedOperatingTime({ scope, ...fields.mo…
+     68|     expect(value.inquiries.toString()).toBe('10000')
+       |                                        ^
+     69|     expect(value.calls.toString()).toBe('11000')
+     70|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  01:43:00
+   Duration  602ms (transform 56%, import 36%, tests 7%, worker 1%)
+

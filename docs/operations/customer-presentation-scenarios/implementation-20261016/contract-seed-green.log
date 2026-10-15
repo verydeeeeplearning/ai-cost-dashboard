@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-contract-seed.test.ts (1 test | 1 failed) 4773ms
+   ❯ 견적·지급 계획의 실제 API·DB 준비 (1)
+     × 8개 공급 조건의 수요·선납·전환·통화·기한을 고정하고 반복 저장을 방지한다 4771ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-contract-seed.test.ts > 견적·지급 계획의 실제 API·DB 준비 > 8개 공급 조건의 수요·선납·전환·통화·기한을 고정하고 반복 저장을 방지한다
+PlatformError: VALIDATION_FAILED
+ ❯ Object.send src/infrastructure/enterprise/presentation-seed-commands.ts:106:13
+    104|           ? (error.data.code as PlatformErrorCode)
+    105|           : 'INTERNAL_ERROR'
+    106|       throw new PlatformError(code)
+       |             ^
+    107|     }
+    108|     return value
+ ❯ seedPresentationContractCases src/infrastructure/enterprise/presentation-contract-seed.ts:153:9
+ ❯ test/integration/http/enterprise/presentation-contract-seed.test.ts:19:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:24:43
+   Duration  13.81s (transform 50%, tests 35%, import 15%)
+

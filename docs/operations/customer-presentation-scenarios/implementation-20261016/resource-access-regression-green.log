@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-resource-seed.test.ts (1 test | 1 failed) 7151ms
+   ❯ 여섯 자원 사례의 실제 API·DB 준비 (1)
+     × 배부 보존·용량 초과·정책 개정과 반복 준비를 실제 저장 결과로 확인한다 7149ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-resource-seed.test.ts > 여섯 자원 사례의 실제 API·DB 준비 > 배부 보존·용량 초과·정책 개정과 반복 준비를 실제 저장 결과로 확인한다
+AssertionError: expected { status: 422, …(2) } to match object { status: 400 }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "status": 400,
++   "status": 422,
+  }
+
+ ❯ test/integration/http/enterprise/presentation-resource-seed.test.ts:144:7
+    142|         context: { ...documentBody.context, dataMode: 'customer' },
+    143|       }),
+    144|     ).toMatchObject({ status: 400 })
+       |       ^
+    145|     expect(await sendDocument({ ...documentBody, document: '가'.repeat(…
+    146|       status: 400,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 8 passed (9)
+   Start at  02:22:12
+   Duration  35.58s (tests 53%, transform 33%, import 15%)
+

@@ -1,0 +1,31 @@
+src/application/enterprise/dtos/presentation-cases.ts 125ms (unchanged)
+src/application/enterprise/presentation-case-context.ts 36ms (unchanged)
+src/application/enterprise/ports/presentation-case-catalog.ts 16ms (unchanged)
+src/application/enterprise/use-cases/read-presentation-cases.ts 97ms (unchanged)
+src/infrastructure/enterprise/presentation-case-catalog.ts 110ms (unchanged)
+src/infrastructure/enterprise/presentation-case-target-reader.ts 19ms (unchanged)
+src/infrastructure/enterprise/presentation-service-seed.ts 38ms
+src/infrastructure/http/routes/enterprise-presentation-cases-api.ts 24ms (unchanged)
+src/infrastructure/reference-data/enterprise-presentation/2026-10-v1/catalog.json 56ms (unchanged)
+src/domain/enterprise/organizational-unit-reference.ts 7ms (unchanged)
+src/application/enterprise/ports/organizational-unit-references.ts 3ms (unchanged)
+src/application/enterprise/use-cases/register-organizational-unit-reference.ts 9ms (unchanged)
+src/infrastructure/db/repositories/organizational-unit-reference-repository.ts 14ms (unchanged)
+src/infrastructure/db/schema/organizational-unit-references.ts 10ms (unchanged)
+test/unit/infrastructure/enterprise/presentation-catalog.test.ts 42ms (unchanged)
+test/unit/infrastructure/enterprise/presentation-cases-api.test.ts 17ms (unchanged)
+test/unit/application/enterprise/presentation-cases.test.ts 70ms
+test/integration/http/enterprise/presentation-targets.test.ts 18ms (unchanged)
+test/integration/http/enterprise/presentation-service-seed.test.ts 23ms (unchanged)
+src/application/enterprise/ports/enterprise-unit-of-work.ts 18ms (unchanged)
+src/domain/platform/audit/audit-action.ts 105ms (unchanged)
+src/infrastructure/db/enterprise-unit-of-work.ts 54ms (unchanged)
+src/infrastructure/db/repositories/business-service-repository.ts 94ms (unchanged)
+src/infrastructure/db/schema/index.ts 12ms (unchanged)
+src/presentation/copy.ts 279ms (unchanged)
+test/unit/domain/platform/audit/audit-action.test.ts 53ms (unchanged)
+src/infrastructure/enterprise/presentation-seed-commands.ts 14ms
+src/infrastructure/enterprise/presentation-operating-inputs.ts 22ms
+src/infrastructure/enterprise/presentation-operating-seed.ts 30ms
+test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts 19ms
+test/integration/http/enterprise/presentation-operating-seed.test.ts 18ms

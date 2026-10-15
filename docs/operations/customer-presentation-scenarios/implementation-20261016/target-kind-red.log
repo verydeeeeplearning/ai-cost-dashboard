@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/presentation-cases.test.ts (10 tests | 1 failed) 50ms
+   ❯ 현재 권한으로 업무·검토 사례 조회 (10)
+     × 안건 화면에 계약 ID를 연결한 잘못된 저장 참조를 거부한다 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/presentation-cases.test.ts > 현재 권한으로 업무·검토 사례 조회 > 안건 화면에 계약 ID를 연결한 잘못된 저장 참조를 거부한다
+AssertionError: expected [Function] to throw an error
+ ❯ test/unit/application/enterprise/presentation-cases.test.ts:201:9
+    199|         ...f.receipt.bindings.slice(1),
+    200|       ],
+    201|     })).toThrow()
+       |         ^
+    202|   })
+    203|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  00:56:27
+   Duration  451ms (import 41%, transform 40%, tests 17%, worker 2%)
+
