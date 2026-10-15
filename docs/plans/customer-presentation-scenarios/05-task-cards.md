@@ -324,7 +324,7 @@
 
 ## CDP-17. 검토·선택·승인·후속 상태
 
-단계: P5. 선행: CDP-14, CDP-15, CDP-16. 상태: planned.
+단계: P5. 선행: CDP-14, CDP-15, CDP-16. 상태: in_progress.
 
 기존 확인/수정 대상: [decision-workspace-review-requests.tsx](../../../src/app/enterprise/decision-workspace-review-requests.tsx), [decision-review-client.tsx](../../../src/app/enterprise/decision-review-client.tsx), [decision-followup-client.tsx](../../../src/app/enterprise/decision-followup-client.tsx), [decision-investment-commands.tsx](../../../src/app/enterprise/decision-investment-commands.tsx). 제안 신규 파일은 [연결 설계](01-baseline-and-architecture.md)의 책임표를 따릅니다.
 
@@ -580,3 +580,7 @@ CDP-07/08/14/21/22에서 C6사례의 원시 비용을 기존 TCA 저장/preview/
 ## Notes & Learnings — 2026-10-16 월간 관측·품질
 
 36개 월간 묶음과 H6사례를 일반 측정 API와 기존 TCA·가치 평가 경로로 구성했습니다. 계획/실적은 같은 기간·모집단의 한 자료에서 개정으로 분리하고, 다른 집단은 별도 완료 정의로 저장합니다. 개별 품질 점수 한도와 집계 합격률을 기존 token-supply-chain/1 계약으로 구분했습니다. CDA-052는12개 업무의 공급 방식·고정 profile 보존과 실제 수입142개/평가72개를 확인해 verified_local로 기록합니다. UI·전체 실적 비교·다음 기간 적용 화면·전체60개 기준은 완료로 올리지 않습니다. 과거 계획 기준일은 자체 가정 원문에 있으며 이번 시스템 등록/평가 시각과 다릅니다. 기간 시작 전 플랫폼 고정은 확인하지 않았습니다.
+
+## Notes & Learnings — 2026-10-16 검토·승인·예산 연결
+
+J01~J06을 일반 안건·평가·검토·선택·투자·실행·권리 명령으로 준비했습니다. J03은 11개 비용 범주의 계획과 장기 전망의 승인 예산을 별도로 저장하고, 명시한 기간 해석을 거쳐 동일 금액을 예약·연결합니다. 원문과 재전송의 현재 처리 권한을 확인합니다. J05는 과거 검토·고정 평가·선택을 보존하고 별도의 후속 확인 요청을 만듭니다. J06은 이전 원문의 권한을 되살리지 않고 새 근거의 새 안건을 준비합니다. 관련 8파일 45시험과 타입·대상 lint·서식·계층이 통과했습니다. 상세 내용은 [검토 상태 구현 기록](../../operations/customer-presentation-scenarios/implementation-20261016/review-state-implementation.md), 소유 89개 파일은 source-checkpoint-06.json을 따릅니다. 디스크 journal·고객 화면·전체 60개 대사와 공통 품질은 남아 있으며, CDP-17은 in_progress이고 검증 완료 기준은 5/84개를 유지합니다.

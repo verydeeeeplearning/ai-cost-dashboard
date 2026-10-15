@@ -1,0 +1,95 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-review-seed.test.ts (1 test | 1 failed) 7218ms
+   ❯ 검토·선택·승인·실행·접근 제한의 구분 (1)
+     × 초안부터 별도 적법 근거의 복구까지 실제 명령으로 준비하고 개별 사건을 보존한다 7217ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-review-seed.test.ts > 검토·선택·승인·실행·접근 제한의 구분 > 초안부터 별도 적법 근거의 복구까지 실제 명령으로 준비하고 개별 사건을 보존한다
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "requestId"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "revisionId"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "number",
+    "code": "invalid_type",
+    "path": [
+      "generation"
+    ],
+    "message": "Invalid input: expected number, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "caseId"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "code": "invalid_value",
+    "values": [
+      "draft",
+      "submitted",
+      "changes_requested",
+      "reviewed",
+      "rejected",
+      "withdrawn",
+      "superseded"
+    ],
+    "path": [
+      "state"
+    ],
+    "message": "Invalid option: expected one of \"draft\"|\"submitted\"|\"changes_requested\"|\"reviewed\"|\"rejected\"|\"withdrawn\"|\"superseded\""
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "supersedesRequestId"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "code": "invalid_value",
+    "values": [
+      "review_only"
+    ],
+    "path": [
+      "reviewedMeans"
+    ],
+    "message": "Invalid input: expected \"review_only\""
+  }
+]
+ ❯ seedPresentationReviewCases src/infrastructure/enterprise/presentation-review-seed.ts:420:36
+    418|     const params = { organizationId: scope.organizationId, caseId: dec…
+    419|     const path = `${base}/${params.caseId}`
+    420|     const submitted = reviewSchema.parse(
+       |                                    ^
+    421|       await commands.send(
+    422|         reviews.create,
+ ❯ test/integration/http/enterprise/presentation-review-seed.test.ts:32:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:18:40
+   Duration  16.23s (tests 45%, transform 42%, import 13%)
+

@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-review-seed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-review-seed.test.ts [ test/integration/http/enterprise/presentation-review-seed.test.ts ]
+Error: Cannot find package '@/infrastructure/persistence/portfolio-evaluation-schema' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/enterprise/presentation-review-investment-seed.ts
+ ❯ src/infrastructure/enterprise/presentation-review-investment-seed.ts:18:1
+     16|   budgetCommitmentLinkSchema,
+     17| } from '@/infrastructure/persistence/enterprise-investment-schema'
+     18| import { portfolioEvaluationDocumentSchema } from '@/infrastructure/pe…
+       | ^
+     19| import type { EnterpriseEvidenceApiDependencies } from '@/infrastructu…
+     20| import { seedPresentationAssumptionEvidence } from './presentation-ass…
+ ❯ src/infrastructure/enterprise/presentation-review-seed.ts:33:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  05:11:40
+   Duration  3.25s (worker 94%, environment 6%)
+

@@ -1,0 +1,213 @@
+--- before/src/infrastructure/enterprise/presentation-decision-seed.ts
++++ after/src/infrastructure/enterprise/presentation-decision-seed.ts
+@@ -15,7 +15,7 @@
+ import { createPresentationSeedCommands } from './presentation-seed-commands'
+ 
+ /** 저장·preview·고정을 기존 HTTP 명령으로 이어 갑니다. 계산 결과를 입력받지 않습니다. */
+-export async function seedPresentationDecision(
++export async function seedPresentationDecisionDraft(
+   deps: EnterpriseDecisionApiDependencies,
+   input: EnterpriseScope & {
+     readonly sessionId: string
+@@ -65,6 +65,18 @@
+     )
+   )
+     throw new PlatformError('INTEGRITY_VIOLATION')
++  return view
++}
++
++export async function seedPresentationDecision(
++  deps: EnterpriseDecisionApiDependencies,
++  input: Parameters<typeof seedPresentationDecisionDraft>[1],
++) {
++  const view = await seedPresentationDecisionDraft(deps, input)
++  const commands = createPresentationSeedCommands(deps.hasher, input)
++  const routes = createEnterpriseDecisionRoutes(deps)
++  const organizationId = input.organizationId.toLowerCase()
++  const base = `/api/organizations/${organizationId}/enterprise/decision-cases`
+   const params = { organizationId, caseId: view.decisionCase.id }
+   const caseBase = `${base}/${view.decisionCase.id}`
+   const body = { dataMode: 'demo', expectedCaseRevisionId: view.revision.id }
+--- before/src/application/enterprise/use-cases/manage-decision-execution.ts
++++ after/src/application/enterprise/use-cases/manage-decision-execution.ts
+@@ -347,7 +347,13 @@
+           evaluationRunId: selection.evaluationRunId,
+           decisionRecordId: selection.id,
+           syntheticDependency: fixed.document.result.syntheticDependency,
+-          fields: { ...input.fields, state: 'planned', observationRevisionIds: [] },
++          fields: {
++            ...input.fields,
++            plannedStart: new Date(input.fields.plannedStart).toISOString(),
++            plannedEnd: new Date(input.fields.plannedEnd).toISOString(),
++            state: 'planned',
++            observationRevisionIds: [],
++          },
+         },
+         0,
+       )
+--- before/src/application/enterprise/use-cases/investments.ts
++++ after/src/application/enterprise/use-cases/investments.ts
+@@ -1258,6 +1258,7 @@
+       portfolioId: string
+       expectedAuthorizationId: string
+       command: string
++      periodMappingRevisionId?: string
+     },
+     tx: EnterpriseTransactionalPorts,
+   ) {
+@@ -1274,8 +1275,21 @@
+       tx,
+       'portfolio.approve',
+     )
+-    if (input.command === 'link')
++    if (input.command === 'link') {
+       await tx.currentAccess.requireWriteAccess(this.request(context, input.scope, 'project.read'))
++      if (!input.periodMappingRevisionId) throw new PlatformError('VALIDATION_REQUIRED')
++      const mapping = present(
++        await tx.baselineMappings.getMappingRevision(input.scope, input.periodMappingRevisionId),
++      )
++      await requireEvidenceReferenceAccess(
++        tx,
++        context,
++        input.scope,
++        mapping.evidence,
++        (await tx.baselineMappings.readMappingEvidenceTargets?.(input.scope, mapping.id)) ?? [],
++        'process',
++      )
++    }
+   }
+   async reviseAllocation(
+     context: RequestContext,
+--- before/src/infrastructure/db/repositories/decision-case-repository.ts
++++ after/src/infrastructure/db/repositories/decision-case-repository.ts
+@@ -117,7 +117,8 @@
+         if (
+           !samePeriod(boundary.period) ||
+           boundary.reportingCurrency !== value.currency ||
+-          boundary.recognitionBasis !== value.costBasis ||
++          boundary.recognitionBasis !==
++            (value.costBasis === 'cash' ? 'nominal_cash' : value.costBasis) ||
+           target.type !== 'service' ||
+           !targets.some(
+             (candidate) =>
+--- before/src/infrastructure/db/repositories/enterprise-budget-link-repository.ts
++++ after/src/infrastructure/db/repositories/enterprise-budget-link-repository.ts
+@@ -1,5 +1,6 @@
+ import { enterpriseApplicabilityRevisionSchema } from '@/infrastructure/persistence/enterprise-evidence-schema'
+ import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repository'
++import { enterpriseEvidenceScopeKey } from '@/domain/enterprise/evidence-source'
+ import 'server-only'
+ import { sql } from 'drizzle-orm'
+ import { z } from 'zod'
+@@ -17,6 +18,7 @@
+   assertEnterpriseEvidenceRef,
+   assertSameEnterpriseScope,
+   type EnterpriseScope,
++  type EnterpriseEvidenceRef,
+ } from '@/domain/enterprise/context'
+ import type { ProjectBaselineMappingRevision } from '@/domain/enterprise/project-baseline-mapping'
+ import {
+@@ -156,11 +158,22 @@
+     if (baseline.row.status !== 'approved') throw new PlatformError('STALE_REVISION')
+     for (const ref of value.evidence) {
+       assertEnterpriseEvidenceRef(ref, value)
+-      if (ref.scope !== 'public' || ref.dataType !== 'user_assumption')
++      if (ref.dataType !== 'user_assumption')
+         throw new PlatformError(
+           'UNSUPPORTED_SCHEMA_VERSION',
+           '기간 해석은 명시한 고정 검토 가정이며 원본 체결 근거로 승격하지 않습니다.',
+         )
++      if (ref.scope === 'organization') {
++        const binding = await this.mappingEvidenceBinding(scope, ref)
++        await (
++          this.evidence ?? new DrizzleEnterpriseEvidenceRepository(this.database, false)
++        ).requireCurrentRights(
++          binding.source.context,
++          binding.source.id,
++          ['read', 'process', 'internal_report'],
++          value.createdAt,
++        )
++      }
+     }
+     const project = await this.database.execute(
+       sql`select id from projects where id=${value.projectId} and organization_id=${scope.organizationId} for update`,
+@@ -302,6 +315,29 @@
+       throw new PlatformError('INTEGRITY_VIOLATION')
+     return value
+   }
++  private async mappingEvidenceBinding(scope: EnterpriseScope, ref: EnterpriseEvidenceRef) {
++    assertEnterpriseEvidenceRef(ref, scope)
++    const context =
++      ref.scope === 'public'
++        ? { scope: 'public' as const }
++        : { scope: 'organization' as const, ...scope }
++    const found = await this.database.execute(
++      sql`select payload from enterprise_applicability_revisions where scope_key=${enterpriseEvidenceScopeKey(context)} and id::text=lower(${ref.applicabilityRevisionId})`,
++    )
++    if (!found.rows[0]) throw new PlatformError('VALIDATION_REQUIRED')
++    const application = enterpriseApplicabilityRevisionSchema.parse(found.rows[0].payload)
++    const binding = await (
++      this.evidence ?? new DrizzleEnterpriseEvidenceRepository(this.database, false)
++    ).readFixedEvidenceBinding(
++      context,
++      ref.revisionId,
++      ref.applicabilityRevisionId,
++      application.target.revisionId,
++    )
++    if (!binding || binding.source.sourceKind !== ref.dataType)
++      throw new PlatformError('VALIDATION_REQUIRED')
++    return binding
++  }
+   async readMappingEvidenceTargets(scope: EnterpriseScope, revisionId: string) {
+     const mapping = await this.getMappingRevision(scope, revisionId)
+     if (!mapping) throw new PlatformError('NOT_FOUND')
+@@ -315,20 +351,7 @@
+         !/^[a-f0-9-]{36}$/i.test(ref.revisionId)
+       )
+         continue
+-      const found = await this.database.execute(
+-        sql`select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower(${ref.applicabilityRevisionId})`,
+-      )
+-      if (!found.rows[0]) throw new PlatformError('VALIDATION_REQUIRED')
+-      const application = enterpriseApplicabilityRevisionSchema.parse(found.rows[0].payload)
+-      const binding = await (
+-        this.evidence ?? new DrizzleEnterpriseEvidenceRepository(this.database, false)
+-      ).readFixedEvidenceBinding(
+-        { scope: 'public' },
+-        ref.revisionId,
+-        ref.applicabilityRevisionId,
+-        application.target.revisionId,
+-      )
+-      if (!binding) throw new PlatformError('VALIDATION_REQUIRED')
++      const binding = await this.mappingEvidenceBinding(scope, ref)
+       targets.push(binding.applicability.target)
+     }
+     return targets
+@@ -385,20 +408,14 @@
+         const mapping = await this.getMappingRevision(scope, mappingId)
+         if (!mapping) throw new PlatformError('INTEGRITY_VIOLATION')
+         for (const ref of mapping.evidence) {
+-          const found = await this.database.execute(
+-            sql`select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower(${ref.applicabilityRevisionId})`,
++          if (
++            scope.dataMode === 'demo' &&
++            ref.scope === 'public' &&
++            ref.dataType === 'user_assumption' &&
++            !/^[a-f0-9-]{36}$/i.test(ref.revisionId)
+           )
+-          if (found.rows.length === 0) continue
+-          const application = enterpriseApplicabilityRevisionSchema.parse(found.rows[0]!.payload)
+-          const binding = await (
+-            this.evidence ?? new DrizzleEnterpriseEvidenceRepository(this.database, false)
+-          ).readFixedEvidenceBinding(
+-            { scope: 'public' },
+-            ref.revisionId,
+-            ref.applicabilityRevisionId,
+-            application.target.revisionId,
+-          )
+-          if (!binding) throw new PlatformError('INTEGRITY_VIOLATION')
++            continue
++          const binding = await this.mappingEvidenceBinding(scope, ref)
+           targets.push({
+             evidenceRevisionId: ref.revisionId,
+             applicabilityRevisionId: ref.applicabilityRevisionId,

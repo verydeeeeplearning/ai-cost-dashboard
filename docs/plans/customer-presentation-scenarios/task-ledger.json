@@ -351,7 +351,9 @@
         "docs/operations/customer-presentation-scenarios/implementation-20261016/cost-source-rights-green.log",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/monthly-quality-regression.log",
         "src/infrastructure/enterprise/presentation-monthly-seed.ts",
-        "docs/plans/customer-presentation-scenarios/03-data-and-seeding.md"
+        "docs/plans/customer-presentation-scenarios/03-data-and-seeding.md",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/review-complete-regression.log",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/review-state-implementation.md"
       ]
     },
     {
@@ -673,7 +675,7 @@
       "implementation": "CS-J 6개를 기존 업무 상태·검토 요청·선택·투자 한도·예산·실행·후속 검토에 연결합니다.",
       "red": "고정 버튼이 선택/승인/지급까지 생성하거나 과거 기록을 수정하는 경로를 실패로 검사합니다.",
       "refactor": "기존 상태 머신과 명령을 사용하고 사례 전용 성공 분기를 만들지 않습니다.",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         {
           "id": "CDA-049",
@@ -694,7 +696,13 @@
           "evidence": []
         }
       ],
-      "evidence": []
+      "evidence": [
+        "src/infrastructure/enterprise/presentation-review-seed.ts",
+        "src/infrastructure/enterprise/presentation-review-investment-seed.ts",
+        "src/infrastructure/enterprise/presentation-project-budget-seed.ts",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/review-state-implementation.md",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/review-complete-regression.log"
+      ]
     },
     {
       "id": "CDP-18",
@@ -1117,5 +1125,5 @@
       "evidence": []
     }
   ],
-  "updatedAt": "2026-10-15T17:02:21.624168+00:00"
+  "updatedAt": "2026-10-16"
 }

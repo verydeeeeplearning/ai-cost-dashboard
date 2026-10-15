@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-review-seed.test.ts (1 test | 1 failed) 6950ms
+   ❯ 검토·선택·승인·실행·접근 제한의 구분 (1)
+     × 초안부터 별도 적법 근거의 복구까지 실제 명령으로 준비하고 개별 사건을 보존한다 6947ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-review-seed.test.ts > 검토·선택·승인·실행·접근 제한의 구분 > 초안부터 별도 적법 근거의 복구까지 실제 명령으로 준비하고 개별 사건을 보존한다
+TypeError: tx.currentAccess.requireWriteAccess is not a function
+ ❯ src/infrastructure/enterprise/presentation-review-seed.ts:104:22
+    102|   const actor = await deps.currentActor.current()
+    103|   await deps.unitOfWork.readSnapshot((tx) =>
+    104|     tx.currentAccess.requireWriteAccess({
+       |                      ^
+    105|       actor,
+    106|       organizationId: scope.organizationId,
+ ❯ src/infrastructure/db/enterprise-unit-of-work.ts:450:24
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:13:00
+   Duration  20.34s (transform 50%, tests 34%, import 15%)
+
