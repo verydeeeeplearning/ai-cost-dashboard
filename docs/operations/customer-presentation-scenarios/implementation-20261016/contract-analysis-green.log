@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts (1 test | 1 failed) 14484ms
+   ❯ 계약 다중 사례의 고정 정책·소비·전환 비교 연결 (1)
+     × 원본 8개를 보존하고 날짜별 지급·기간 원가·미확인과 잔량을 정상 API로 재현한다 14482ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts > 계약 다중 사례의 고정 정책·소비·전환 비교 연결 > 원본 8개를 보존하고 날짜별 지급·기간 원가·미확인과 잔량을 정상 API로 재현한다
+PlatformError: 자료 준비 명령 contract-recognition (CS-E01:0)을 완료하지 못했습니다: VALIDATION_BLOCKED.
+ ❯ Object.send src/infrastructure/enterprise/presentation-seed-commands.ts:122:13
+    120|           ? (error.data.code as PlatformErrorCode)
+    121|           : 'INTERNAL_ERROR'
+    122|       throw new PlatformError(
+       |             ^
+    123|         code,
+    124|         `자료 준비 명령 ${kind} (${key})을 완료하지 못했습니다: ${code}.`,
+ ❯ seedPresentationContractAnalysisCases src/infrastructure/enterprise/presentation-contract-analysis-seed.ts:266:11
+ ❯ test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts:26:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:54:24
+   Duration  31.54s (tests 46%, transform 41%, import 12%)
+

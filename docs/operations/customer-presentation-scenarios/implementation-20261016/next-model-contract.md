@@ -1,0 +1,25 @@
+# 다음 구현의 출발점
+
+2026-10-16. 원래 60개 사례·28개 작업·84개 기준을 유지합니다. source-checkpoint-08.json의 106개 소유 파일과 contract-analysis-implementation.md가 최신입니다. A와 E의 미완료를 입력·계산·저장·고객 화면까지 연결한 뒤 P3/P4를 계속합니다. 이번 조사 자체는 구현 완료 증거가 아닙니다.
+
+## A의 기존 계산 경로
+
+- `claude-api-public-reference.ts`와 고정 공개 자료에는 Haiku 4.5/Sonnet 4.6의 일반·캐시·배치 14개 가격이 있습니다. 현재 권리와 published source 준비 경로도 있습니다. 조건·발효일 미확인과 observed_snapshot/1 가정을 보존합니다.
+- `plain-decision-api-price.ts`는 input/output 일반 가격만 소비하며 캐시·배치를 거부합니다. 이 보호를 없애거나 캐시 단가를 일반 단가로 해석하지 않습니다.
+- `src/domain/services/api-cost.ts`의 기존 `calculateApiCost`는 cacheReadShare/cacheWriteShare/batchShare와 cache read/write 가격을 지원합니다. PriceSelection을 쓰는 `calculateApiOptionCost`와 내부 revision 경로도 있습니다. 새 토큰 계산 엔진을 만들기 전에 이 경로의 실제 계약을 사용합니다.
+- `resolve-price.ts`는 공개 가격의 발효 기간이 없으면 PRICE_EFFECTIVE_DATE_UNKNOWN을 반환합니다. 고정 공개 자료에 임의 발효일을 추가하지 않습니다. 관측 스냅숏의 계획 적용과 공급자가 보장한 유효 가격을 구분합니다.
+- 정상 TCA unitCharges는 수량×단가·단위·환율과 증거를 고정하지만 일반 수동 가정입니다. publicRates는 원천 가격을 읽으며 발효일/조건이 미확인인 공개 자료를 정상 산정으로 승격하지 않습니다. 캐시·배치를 단순 publicRates 호출로 완성했다고 판단하지 않습니다.
+- 기존 provider input 소비는 서버 고정 단가를 읽지만 단일 단가×수량 경로입니다. 다중 토큰·캐시 조건을 기존 계약과 대조합니다.
+- 정상 supply-chain 분석 API는 비동기 job·manifest·preview/freeze를 사용하며 commandId는 UUID입니다. 기본 seed 명령의 64자리 키를 그대로 본문 commandId로 넣지 않습니다.
+- `registered-supply-chain-scenario-money.ts`의 공개 GPU 경로는 고정 sizing의 칩 수·과금 시간·bundle·공개 gpu_hour 가격·FX·범위를 검사합니다. 기존 회사 설정 스키마의 4개 업무 단위를 임의 확장해 U02를 끼워 넣지 않습니다.
+
+공개 가격·GPU·환율 자료를 추가할 때는 공식 원문을 확인하고 별도 고정 출처·권리·기준일을 보존합니다. 고객 데이터의 가정 대체를 공개 가격까지 가상 수치로 바꾸라는 뜻으로 해석하지 않습니다.
+
+## E의 남은 경로
+
+- E02: 원문·정책·소비·날짜 비교는 준비했습니다. `recognizeContractPrepayment`가 미사용 금액·월별 인식·환급을 계산하지만 정상 application/API 소비 연결은 아직 없습니다. 기존 도메인을 재사용하고 금액은 고정 계약 지급 사건에서 읽습니다. 3,000,000원은 현재 가정 지급 계획이므로 paid/confirmed로 바꾸지 않습니다.
+- E03: 기존 의무의 해지·면제 근거가 없어 미지급 사건을 계속 보존합니다. 원천의 한 달 중복 비용 가정과 계약 서비스 기간 전체 겹침을 같은 뜻으로 표시하지 않습니다. 검증을 지우거나 원래 due 사건을 0원/paid로 바꿔 확정 전환액을 만들지 않습니다.
+- E05: 고정 공개 ECB 자료는 현재 `public-economic/ecb-fx-2026-10-09.json` 한 판입니다. 두 환율 개정과 KRW 고정 평가를 위해 필요한 추가 공식 자료를 확인합니다. 기존 C05의 public-fx-reference→public evidence applicability→TCA freeze 경로를 재사용합니다.
+- E06: 계약 기한 전/후의 정상 미리보기는 해지 조건 미확인을 보존합니다. 안건 deadline, 고정 평가, selectionType defer와 보류 이유, 작업 조회를 정상 명령으로 연결해야 합니다. 비교 asOf를 바꾸려고 인증·권리·감사 시각을 과거로 돌리지 않습니다.
+
+E의 전환 미리보기 12개는 persisted:false입니다. 저장된 정책·계약 참조로 재계산할 수 있는 문서이며 고정 평가·투자 승인이나 60개 receipt 완성을 대신하지 않습니다.

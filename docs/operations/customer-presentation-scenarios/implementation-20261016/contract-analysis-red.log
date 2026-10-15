@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts [ test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-contract-analysis-seed' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts
+ ❯ test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts:3:1
+      1| import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+      2| import { seedPresentationContractCases } from '@/infrastructure/enterp…
+      3| import { seedPresentationContractAnalysisCases } from '@/infrastructur…
+       | ^
+      4| import { createEnterpriseInvestmentComparisonRoutes } from '@/infrastr…
+      5| import { createContractRecognitionPolicyRoutes } from '@/infrastructur…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  06:52:16
+   Duration  3.52s (worker 96%, environment 4%)
+
