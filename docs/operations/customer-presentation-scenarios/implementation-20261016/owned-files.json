@@ -90,7 +90,21 @@
     "src/application/enterprise/use-cases/manage-decision-execution.ts",
     "src/application/enterprise/use-cases/investments.ts",
     "src/infrastructure/db/repositories/decision-case-repository.ts",
-    "src/infrastructure/db/repositories/enterprise-budget-link-repository.ts"
+    "src/infrastructure/db/repositories/enterprise-budget-link-repository.ts",
+    "src/infrastructure/enterprise/presentation-actuals-seed.ts",
+    "src/infrastructure/enterprise/presentation-execution-coverage-seed.ts",
+    "src/infrastructure/enterprise/presentation-coverage-feed.ts",
+    "src/infrastructure/db/presentation-followup-dependencies.ts",
+    "test/integration/http/enterprise/presentation-actuals-seed.test.ts",
+    "src/infrastructure/enterprise/presentation-billing-inputs.ts",
+    "src/infrastructure/enterprise/presentation-billing-seed.ts",
+    "src/infrastructure/db/presentation-billing-dependencies.ts",
+    "test/integration/http/enterprise/presentation-billing-seed.test.ts",
+    "test/unit/infrastructure/presentation-source-scope.test.ts",
+    "src/infrastructure/enterprise/billing-demo-fixtures.ts",
+    "src/infrastructure/db/repositories/billing-admission-reader.ts",
+    "drizzle/0086_enterprise_presentation_billing.sql",
+    "drizzle/meta/0086_snapshot.json"
   ],
   "objective": "계획의 60개 사례·28개 작업·84개 수용 기준 전체 구현",
   "complete": false

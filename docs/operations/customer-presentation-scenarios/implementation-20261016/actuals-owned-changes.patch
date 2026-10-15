@@ -1,0 +1,48 @@
+--- before/src/infrastructure/enterprise/billing-demo-fixtures.ts
++++ after/src/infrastructure/enterprise/billing-demo-fixtures.ts
+@@ -6,6 +6,7 @@
+ import { ArchivedBillingCsvParser1 } from '@/infrastructure/import/archives/billing-csv-1/billing-csv-parser'
+ import { Decimal } from '@/domain/value-objects/decimal'
+ import type { BillingOriginalRecord } from '@/domain/enterprise/billing-scope-comparison'
++import { presentationBillingFixture } from './presentation-billing-inputs'
+ export const BILLING_DEMO_FIXTURE_IDS = [
+   'B-CASH-BASE',
+   'B-CASH-CORRECTED',
+@@ -23,7 +24,9 @@
+   tax = 'false',
+ ) =>
+   `enterprise-demo-account,2026-10-01,${end},cost,${source},invoiced_cost,${amount},USD,${component},synthetic-project,synthetic-workspace,synthetic-model,${tax},false,true,SERVER BUNDLED SYNTHETIC DEMO`
+-export function billingDemoFixture(id: string) {
++export function billingDemoFixture(id: string, expectedOrganizationId?: string) {
++  if (id.startsWith('presentation-g06-v1:'))
++    return presentationBillingFixture(id, expectedOrganizationId).fixture
+   if (!(BILLING_DEMO_FIXTURE_IDS as readonly string[]).includes(id))
+     throw new PlatformError('VALIDATION_FAILED')
+   const rows =
+--- before/src/infrastructure/db/repositories/billing-admission-reader.ts
++++ after/src/infrastructure/db/repositories/billing-admission-reader.ts
+@@ -55,7 +55,7 @@
+     ).rows[0] as Record<string, unknown> | undefined
+     if (!row) return null
+     const v = parseBillingAdmission(row.payload),
+-      fixture = billingDemoFixture(v.fixtureId)
++      fixture = billingDemoFixture(v.fixtureId, scope.organizationId)
+     if (
+       v.id !== row.id ||
+       v.entityId !== row.entity_id ||
+--- before/drizzle/meta/_journal.json
++++ after/drizzle/meta/_journal.json
+@@ -603,6 +603,13 @@
+       "when": 1792080500869,
+       "tag": "0085_enterprise_organizational_unit_references",
+       "breakpoints": true
++    },
++    {
++      "idx": 86,
++      "version": "7",
++      "when": 1792098881597,
++      "tag": "0086_enterprise_presentation_billing",
++      "breakpoints": true
+     }
+   ]
+-}+}

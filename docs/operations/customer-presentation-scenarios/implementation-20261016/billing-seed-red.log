@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-billing-seed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-billing-seed.test.ts [ test/integration/http/enterprise/presentation-billing-seed.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-billing-inputs' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/presentation-billing-seed.test.ts
+ ❯ test/integration/http/enterprise/presentation-billing-seed.test.ts:3:1
+      1| import { afterEach, describe, expect, it } from 'vitest'
+      2| import { enterpriseCapabilities } from '@/application/enterprise/capab…
+      3| import { createPresentationBillingInputs } from '@/infrastructure/ente…
+       | ^
+      4| import { seedPresentationBillingCase } from '@/infrastructure/enterpri…
+      5| import { createPresentationBillingDependencies } from '@/infrastructur…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  06:04:21
+   Duration  274ms (worker 95%, environment 5%)
+

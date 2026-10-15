@@ -1,0 +1,35 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다 > 암호화 backup의 최신 정식 schema 전체 복원에서 새 proof strict reader도 실행한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ❯ |db| test/integration/http/billing-ledger-materialization.test.ts (17 tests | 1 failed) 82354ms
+   ❯ 확정 청구에서 고정 native TC 원장을 생성한다 (17)
+     × 암호화 backup의 최신 정식 schema 전체 복원에서 새 proof strict reader도 실행한다 7666ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/billing-ledger-materialization.test.ts > 확정 청구에서 고정 native TC 원장을 생성한다 > 암호화 backup의 최신 정식 schema 전체 복원에서 새 proof strict reader도 실행한다
+Error: ENOENT: no such file or directory, open 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\drizzle\meta\0086_snapshot.json'
+ ❯ test/integration/http/billing-ledger-materialization.test.ts:864:33
+    862|     }
+    863|     const index = String(journal.entries.at(-1)!.idx).padStart(4, '0')
+    864|     const snapshot = JSON.parse(readFileSync(`drizzle/meta/${index}_sn…
+       |                                 ^
+    865|       tables: Record<string, { name: string; schema: string }>
+    866|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 37 passed (38)
+   Start at  06:20:11
+   Duration  288.41s (tests 89%, import 6%, transform 5%)
+

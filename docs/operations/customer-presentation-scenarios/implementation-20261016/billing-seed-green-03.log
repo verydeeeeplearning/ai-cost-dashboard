@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-billing-seed.test.ts (1 test | 1 failed) 7997ms
+   ❯ 동일 비용의 다른 표현을 선택하는 사례 (1)
+     × 혼합 원문은 수입하지 않고 청구 표현만 선택·확정한 원장을 생성한다 7995ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-billing-seed.test.ts > 동일 비용의 다른 표현을 선택하는 사례 > 혼합 원문은 수입하지 않고 청구 표현만 선택·확정한 원장을 생성한다
+PlatformError: 선택한 청구 원문을 준비하지 못했습니다.
+ ❯ src/infrastructure/enterprise/presentation-billing-seed.ts:157:19
+    155|           const value: unknown = await response.json()
+    156|           if (!response.ok)
+    157|             throw new PlatformError('VALIDATION_FAILED', '선택한 청구 원문을 준…
+       |                   ^
+    158|           return value
+    159|         }),
+ ❯ seedPresentationBillingCase src/infrastructure/enterprise/presentation-billing-seed.ts:140:7
+ ❯ test/integration/http/enterprise/presentation-billing-seed.test.ts:34:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:09:54
+   Duration  22.20s (transform 50%, tests 36%, import 14%)
+

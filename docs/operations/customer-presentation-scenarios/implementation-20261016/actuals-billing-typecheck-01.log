@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/enterprise/presentation-billing-seed.ts(192,39): error TS2345: Argument of type 'EnterpriseDecisionApiDependencies' is not assignable to parameter of type 'EnterpriseTcaApiDependencies'.
+  Property 'currentAccess' is missing in type 'EnterpriseDecisionApiDependencies' but required in type 'EnterpriseTcaApiDependencies'.
+ ELIFECYCLE  Command failed with exit code 2.

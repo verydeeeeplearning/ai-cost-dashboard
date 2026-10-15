@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-actuals-seed.test.ts (1 test | 1 failed) 89246ms
+   ❯ 월 계획과 관측의 후속 비교 준비 (1)
+     × 비용·품질·정정·결측·기간 불일치를 실제 원천과 적용 범위로 구분한다 89243ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-actuals-seed.test.ts > 월 계획과 관측의 후속 비교 준비 > 비용·품질·정정·결측·기간 불일치를 실제 원천과 적용 범위로 구분한다
+AssertionError: expected PlatformError: 자료 준비 명령 assumption-eviden… { …(5) } to match object { code: StringMatching{…} }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": StringMatching /^(VALIDATION_BLOCKED|EVIDENCE_ACCESS_REVOKED)$/,
++ PlatformError {
++   "code": "REVISION_CONFLICT",
+  }
+
+ ❯ test/integration/http/enterprise/presentation-actuals-seed.test.ts:135:6
+    133|     await expect(
+    134|       seedPresentationMonthlyComparisons(deps, followupDeps, evidenceD…
+    135|     ).rejects.toMatchObject({
+       |      ^
+    136|       code: expect.stringMatching(/^(VALIDATION_BLOCKED|EVIDENCE_ACCES…
+    137|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed (2)
+   Start at  06:16:49
+   Duration  128.36s (tests 83%, transform 11%, import 6%)
+
