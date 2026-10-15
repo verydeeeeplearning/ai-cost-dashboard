@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-monthly-seed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-monthly-seed.test.ts [ test/integration/http/enterprise/presentation-monthly-seed.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-monthly-seed' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/presentation-monthly-seed.test.ts
+ ❯ test/integration/http/enterprise/presentation-monthly-seed.test.ts:2:1
+      1| import { afterEach, describe, expect, it } from 'vitest'
+      2| import { seedPresentationMonthlyObservations } from '@/infrastructure/…
+       | ^
+      3| import { createEnterpriseObservationRoutes } from '@/infrastructure/ht…
+      4| import { createPresentationFixture } from '../../../support/enterprise…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  04:28:32
+   Duration  260ms (worker 97%, environment 3%)
+

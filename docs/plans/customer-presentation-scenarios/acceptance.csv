@@ -50,7 +50,7 @@ CDA-048,CDP-16,4,실적·품질·상품 화면 연결,정정한 관측으로 만
 CDA-049,CDP-17,5,검토·선택·승인·후속 상태,CS-J01~06 모두 현재 상태·이전 기록·다음 가능한 행동을 보여줍니다.,planned,
 CDA-050,CDP-17,5,검토·선택·승인·후속 상태,읽기 전용 역할과 작성·예산 권한을 기존 action으로 구분하며 정상 권한으로 끝까지 진행할 수 있습니다.,planned,
 CDA-051,CDP-17,5,검토·선택·승인·후속 상태,정정·선택·후속 평가는 과거 고정 결과와 명시적으로 연결되고 무단 상태 승격이 없습니다.,planned,
-CDA-052,CDP-18,5,관측 공급과 전용 profile 호환,12개 업무의 관측 공급 방식이 명시되고 profile 지원 여부를 근거 없이 확대하지 않습니다.,planned,
+CDA-052,CDP-18,5,관측 공급과 전용 profile 호환,12개 업무의 관측 공급 방식이 명시되고 profile 지원 여부를 근거 없이 확대하지 않습니다.,verified_local,docs/operations/customer-presentation-scenarios/implementation-20261016/monthly-quality-regression.log;src/infrastructure/enterprise/presentation-monthly-seed.ts;docs/plans/customer-presentation-scenarios/03-data-and-seeding.md;docs/operations/customer-presentation-scenarios/implementation-20261016/source-checkpoint-05.json
 CDA-053,CDP-18,5,관측 공급과 전용 profile 호환,동일 기간 feed 반복 적용은 중복 사건을 만들지 않고 다음 기간·정정은 별도 개정입니다.,planned,
 CDA-054,CDP-18,5,관측 공급과 전용 profile 호환,운영 스케줄러·외부 API·실모델 호출 없이 고객이 확인할 저장 관측과 후속 결과가 생성됩니다.,planned,
 CDA-055,CDP-19,5,화면 간 이동·근거·출력 연결,사례마다 목록→상세→비교→근거→저장 결과가 같은 대상·개정으로 이어집니다.,planned,

@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-quality-seed.test.ts (1 test | 1 failed) 13767ms
+   ❯ 품질·공동 완료·사람 재처리의 사례별 실제 자료 (1)
+     × 여섯 사례의 모집단·최종 고유 건수·공수·가치 미확인을 보존한다 13765ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-quality-seed.test.ts > 품질·공동 완료·사람 재처리의 사례별 실제 자료 > 여섯 사례의 모집단·최종 고유 건수·공수·가치 미확인을 보존한다
+ZodError: [
+  {
+    "code": "invalid_type",
+    "expected": "object",
+    "path": [
+      "revision"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+ ❯ seedPresentationQualityCases src/infrastructure/enterprise/presentation-quality-seed.ts:335:10
+    333|       const view = z
+    334|         .object({ revision: observationRevisionSchema })
+    335|         .parse(
+       |          ^
+    336|           await commands.send(
+    337|             createEnterpriseObservationRoutes(deps).economicEvaluate,
+ ❯ test/integration/http/enterprise/presentation-quality-seed.test.ts:31:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:38:57
+   Duration  26.66s (tests 55%, transform 35%, import 10%)
+

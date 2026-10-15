@@ -344,7 +344,7 @@
 
 ## CDP-18. 관측 공급과 전용 profile 호환
 
-단계: P5. 선행: CDP-04, CDP-08, CDP-16. 상태: planned.
+단계: P5. 선행: CDP-04, CDP-08, CDP-16. 상태: in_progress.
 
 기존 확인/수정 대상: [fixed-synthetic-company-profiles.ts](../../../src/infrastructure/enterprise/fixed-synthetic-company-profiles.ts), [synthetic-company-template-profile.ts](../../../src/infrastructure/enterprise/synthetic-company-template-profile.ts), [prepare-synthetic-company-settings.ts](../../../src/application/enterprise/use-cases/prepare-synthetic-company-settings.ts), [capture-synthetic-company-measurements.ts](../../../src/application/enterprise/use-cases/capture-synthetic-company-measurements.ts). 제안 신규 파일은 [연결 설계](01-baseline-and-architecture.md)의 책임표를 따릅니다.
 
@@ -356,7 +356,7 @@
 
 **수용 기준:**
 
-- [ ] CDA-052: 12개 업무의 관측 공급 방식이 명시되고 profile 지원 여부를 근거 없이 확대하지 않습니다.
+- [x] CDA-052: 12개 업무의 관측 공급 방식이 명시되고 profile 지원 여부를 근거 없이 확대하지 않습니다.
 - [ ] CDA-053: 동일 기간 feed 반복 적용은 중복 사건을 만들지 않고 다음 기간·정정은 별도 개정입니다.
 - [ ] CDA-054: 운영 스케줄러·외부 API·실모델 호출 없이 고객이 확인할 저장 관측과 후속 결과가 생성됩니다.
 
@@ -575,3 +575,8 @@ CDP-06은 일반/캐시/배치14개 가격의 출처·조건·현재 권리 검�
 ## Notes & Learnings — 2026-10-16 비용 경계·원천
 
 CDP-07/08/14/21/22에서 C6사례의 원시 비용을 기존 TCA 저장/preview/freeze에 연결했습니다. 현금·기간 원가·미확인, 명시 범위와 제외, 같은 GPU 사건의 포함 관계, 환율 없는 단위 계산, 현재 공개 근거 이용권과 과거 개정을 구분합니다. C05는 기존 고정 공개 ECB의 정상 준비·수집·reference 경로를 사용합니다(CDP-06). 11개 고정 평가와9파일28회귀를 확인했으며, 화면·CSV·A전체·관측36묶음·전체60개 대사가 남아 관련 기준을 완료로 올리지 않습니다. 소유75개 파일과 RED/GREEN은 source-checkpoint-04.json을 확인합니다.
+
+
+## Notes & Learnings — 2026-10-16 월간 관측·품질
+
+36개 월간 묶음과 H6사례를 일반 측정 API와 기존 TCA·가치 평가 경로로 구성했습니다. 계획/실적은 같은 기간·모집단의 한 자료에서 개정으로 분리하고, 다른 집단은 별도 완료 정의로 저장합니다. 개별 품질 점수 한도와 집계 합격률을 기존 token-supply-chain/1 계약으로 구분했습니다. CDA-052는12개 업무의 공급 방식·고정 profile 보존과 실제 수입142개/평가72개를 확인해 verified_local로 기록합니다. UI·전체 실적 비교·다음 기간 적용 화면·전체60개 기준은 완료로 올리지 않습니다. 과거 계획 기준일은 자체 가정 원문에 있으며 이번 시스템 등록/평가 시각과 다릅니다. 기간 시작 전 플랫폼 고정은 확인하지 않았습니다.

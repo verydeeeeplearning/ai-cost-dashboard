@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-quality-seed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-quality-seed.test.ts [ test/integration/http/enterprise/presentation-quality-seed.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-quality-seed' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/presentation-quality-seed.test.ts
+ ❯ test/integration/http/enterprise/presentation-quality-seed.test.ts:2:1
+      1| import { afterEach, describe, expect, it } from 'vitest'
+      2| import { seedPresentationQualityCases } from '@/infrastructure/enterpr…
+       | ^
+      3| import { seedPresentationMonthlyObservations } from '@/infrastructure/…
+      4| import { createEnterpriseObservationRoutes } from '@/infrastructure/ht…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  04:35:35
+   Duration  295ms (worker 98%, environment 2%)
+
