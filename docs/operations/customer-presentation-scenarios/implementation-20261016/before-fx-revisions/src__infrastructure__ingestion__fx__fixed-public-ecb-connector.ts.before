@@ -1,0 +1,72 @@
+import 'server-only'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { Decimal } from '@/domain/value-objects/decimal'
+import {
+  SourceConnectorError,
+  type SourceConnector,
+  type SourcePage,
+} from '@/application/platform/ports/source-connector'
+import raw from '@/infrastructure/reference-data/public-economic/ecb-fx-2026-10-09.json'
+
+import { FIXED_PUBLIC_ECB_PARSER } from '@/application/platform/fixed-public-fx-policy'
+export {
+  FIXED_PUBLIC_ECB_CONNECTOR,
+  FIXED_PUBLIC_ECB_PARSER,
+} from '@/application/platform/fixed-public-fx-policy'
+export function fixedPublicEcbPayload() {
+  return {
+    from: 'USD',
+    to: 'KRW',
+    rate: Decimal.parse(raw.crossReference.quoteAmount)
+      .dividedBy(Decimal.parse(raw.crossReference.baseUnits))
+      .toString(),
+    asOf: raw.observedAt,
+    provider: 'ECB' as const,
+  }
+}
+export function fixedPublicEcbBody() {
+  return {
+    format: 'ai-cost-dashboard/fixed-public-ecb-cross-reference',
+    version: 1,
+    originalReference: raw,
+    derived: fixedPublicEcbPayload(),
+    rounding: 'decimal-12-half-even',
+    actualTransactionRateConfirmed: false,
+  }
+}
+/** 고정 공개 EUR 두 통화의 교차 참고값입니다. 원문 비율과 12자리 half-even 반올림 정책을 함께 보존합니다. */
+export class FixedPublicEcbConnector implements SourceConnector {
+  readonly parserVersion = FIXED_PUBLIC_ECB_PARSER
+  async fetchPage(cursor: string | null): Promise<SourcePage> {
+    if (cursor !== null)
+      throw new SourceConnectorError(
+        'SOURCE_CURSOR_INVALID',
+        '고정 환율 근거는 한 페이지입니다.',
+        false,
+      )
+    const payload = fixedPublicEcbPayload()
+    const body = fixedPublicEcbBody()
+    return {
+      evidence: {
+        sourceUrl: raw.sourceLocation,
+        contentType: 'application/json',
+        bytes: new TextEncoder().encode(canonicalJson(body)),
+        observedAt: new Date(raw.retrievedAt),
+        metadata: {},
+      },
+      rows: [],
+      fxRows: [
+        {
+          location: 'crossReference:USD-KRW:derived',
+          provider: 'ECB',
+          base: payload.from,
+          quote: payload.to,
+          rate: payload.rate,
+          date: payload.asOf,
+        },
+      ],
+      skipped: [],
+      nextCursor: null,
+    }
+  }
+}

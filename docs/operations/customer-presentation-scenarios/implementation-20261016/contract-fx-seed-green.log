@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-contract-fx-seed.test.ts (1 test | 1 failed) 18298ms
+   ❯ USD 계약과 KRW 예산의 두 고정 공개 환율 개정 (1)
+     × 같은 지급 사건을 두 환율로 평가하고 원본·과거 평가·각 출처의 권리를 보존한다 6088ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-contract-fx-seed.test.ts > USD 계약과 KRW 예산의 두 고정 공개 환율 개정 > 같은 지급 사건을 두 환율로 평가하고 원본·과거 평가·각 출처의 권리를 보존한다
+PlatformError: 자료 준비 명령 contract-fx-ledger (CS-E05:ecb-fx-2026-10-09)을 완료하지 못했습니다: VALIDATION_FAILED.
+ ❯ Object.send src/infrastructure/enterprise/presentation-seed-commands.ts:122:13
+    120|           ? (error.data.code as PlatformErrorCode)
+    121|           : 'INTERNAL_ERROR'
+    122|       throw new PlatformError(
+       |             ^
+    123|         code,
+    124|         `자료 준비 명령 ${kind} (${key})을 완료하지 못했습니다: ${code}.`,
+ ❯ seedPresentationContractFxCase src/infrastructure/enterprise/presentation-contract-fx-seed.ts:216:7
+ ❯ test/integration/http/enterprise/presentation-contract-fx-seed.test.ts:59:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  07:42:10
+   Duration  38.47s (tests 48%, transform 41%, import 11%)
+

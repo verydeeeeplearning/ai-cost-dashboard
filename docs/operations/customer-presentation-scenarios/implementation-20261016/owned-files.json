@@ -117,7 +117,17 @@
     "test/integration/http/enterprise/presentation-prepayment.test.ts",
     "test/unit/application/enterprise/month-boundary.test.ts",
     "test/unit/presentation/server-contract-prepayment-panel.test.tsx",
-    "test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts"
+    "test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts",
+    "src/infrastructure/ingestion/fx/fixed-public-ecb-connector.ts",
+    "src/infrastructure/db/public-fixed-fx-services.ts",
+    "src/infrastructure/db/fixed-public-fx-unit-of-work.ts",
+    "src/infrastructure/http/routes/enterprise-public-fixed-fx-api.ts",
+    "src/application/enterprise/use-cases/prepare-public-fx-reference.ts",
+    "src/infrastructure/ingestion/registered-source-connectors.ts",
+    "src/infrastructure/reference-data/public-economic/ecb-fx-2026-10-15.json",
+    "src/infrastructure/enterprise/presentation-contract-fx-seed.ts",
+    "test/unit/infrastructure/enterprise/public-fx-revisions.test.ts",
+    "test/integration/http/enterprise/presentation-contract-fx-seed.test.ts"
   ],
   "objective": "계획의 60개 사례·28개 작업·84개 수용 기준 전체 구현",
   "complete": false

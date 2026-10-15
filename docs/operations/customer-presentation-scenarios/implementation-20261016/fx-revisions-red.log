@@ -1,0 +1,65 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/public-fx-revisions.test.ts (2 tests | 2 failed) 267ms
+   ❯ 별도 고정 개정인 두 공개 ECB 환율 (2)
+     × 기본 9일 자료를 유지하고 15일의 다른 원문 비율과 수집 행을 사용한다 16ms
+     × 목록·고정 입력·출처 준비에 두 개정을 구분하며 최신으로 과거를 대체하지 않는다 249ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/public-fx-revisions.test.ts > 별도 고정 개정인 두 공개 ECB 환율 > 기본 9일 자료를 유지하고 15일의 다른 원문 비율과 수집 행을 사용한다
+AssertionError: expected { from: 'USD', to: 'KRW', …(3) } to deeply equal { from: 'USD', to: 'KRW', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "asOf": "2026-10-15",
++   "asOf": "2026-10-09",
+    "from": "USD",
+    "provider": "ECB",
+-   "rate": "1345.895788722341",
++   "rate": "1341.486703551669",
+    "to": "KRW",
+  }
+
+ ❯ test/unit/infrastructure/enterprise/public-fx-revisions.test.ts:11:56
+      9|   it('기본 9일 자료를 유지하고 15일의 다른 원문 비율과 수집 행을 사용한다', async () => {
+     10|     expect(fixedPublicEcbPayload()).toMatchObject({ asOf: '2026-10-09'…
+     11|     expect(fixedPublicEcbPayload('ecb-fx-2026-10-15')).toEqual({ from:…
+       |                                                        ^
+     12|     const page = await new FixedPublicEcbConnector('ecb-fx-2026-10-15'…
+     13|     expect(JSON.parse(new TextDecoder().decode(page.evidence.bytes))).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/public-fx-revisions.test.ts > 별도 고정 개정인 두 공개 ECB 환율 > 목록·고정 입력·출처 준비에 두 개정을 구분하며 최신으로 과거를 대체하지 않는다
+AssertionError: expected [ '2026-06-workbook', …(1) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
++ [
++   "2026-06-workbook",
+    "ecb-fx-2026-10-09",
+-   "ecb-fx-2026-10-15",
+  ]
+
+ ❯ test/unit/infrastructure/enterprise/public-fx-revisions.test.ts:25:107
+     23|     const registry = new PublishedPublicEconomicRegistry({ findSourceR…
+     24|     const inventory = await registry.list()
+     25|     expect(inventory.find((row) => row.kind === 'exchange_rate')?.revi…
+       |                                                                                                           ^
+     26|     const input = await registry.readInput({ kind: 'exchange_rate', re…
+     27|     expect(input?.kind === 'exchange_rate' && input.reference).toMatch…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  07:36:20
+   Duration  1.64s (transform 51%, import 28%, tests 20%, worker 1%)
+

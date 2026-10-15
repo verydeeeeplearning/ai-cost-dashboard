@@ -1,0 +1,11 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/enterprise/presentation-contract-fx-seed.ts(174,7): error TS2322: Type '"cash"' is not assignable to type 'TcaRecognitionBasis'.
+src/infrastructure/enterprise/presentation-contract-fx-seed.ts(190,11): error TS2322: Type '{ sourceLineKey: string; categoryId: "model_api"; legacyComponent: "api"; tags: string[]; chargeType: "charge"; originalAmount: CalculatedCost; fx: { revisionId: string; fromCurrency: string; toCurrency: string; rate: string; }; ... 13 more ...; assumptions: string[]; }[]' is not assignable to type 'TcaAssumptionLineFields[]'.
+  Type '{ sourceLineKey: string; categoryId: "model_api"; legacyComponent: "api"; tags: string[]; chargeType: "charge"; originalAmount: CalculatedCost; fx: { revisionId: string; fromCurrency: string; toCurrency: string; rate: string; }; ... 13 more ...; assumptions: string[]; }' is not assignable to type 'TcaAssumptionLineFields'.
+    Type '{ sourceLineKey: string; categoryId: "model_api"; legacyComponent: "api"; tags: string[]; chargeType: "charge"; originalAmount: CalculatedCost; fx: { revisionId: string; fromCurrency: string; toCurrency: string; rate: string; }; ... 13 more ...; assumptions: string[]; }' is not assignable to type 'Omit<CostLineRevision, "origin" | "economicEventId" | "unitCharge" | "sourceDecisionFact" | "boundaryRevisionId" | "includedInLineId" | "evidenceLevel" | "provenance" | Metadata>'.
+      Types of property 'legacyComponent' are incompatible.
+        Type '"api"' is not assignable to type '"compute" | "personnel" | "software" | "facility" | "maintenance"'.
+ ELIFECYCLE  Command failed with exit code 2.

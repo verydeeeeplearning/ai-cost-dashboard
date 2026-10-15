@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-contract-fx-seed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-contract-fx-seed.test.ts [ test/integration/http/enterprise/presentation-contract-fx-seed.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-contract-fx-seed' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/presentation-contract-fx-seed.test.ts
+ ❯ test/integration/http/enterprise/presentation-contract-fx-seed.test.ts:6:1
+      4| import { callRoute } from '../../../support/http'
+      5| import { seedPresentationContractCases } from '@/infrastructure/enterp…
+      6| import { seedPresentationContractFxCase } from '@/infrastructure/enter…
+       | ^
+      7| import { createPublicFixedFxServices } from '@/infrastructure/db/publi…
+      8| import { createEnterpriseTcaRoutes } from '@/infrastructure/http/route…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  07:40:57
+   Duration  16.77s (worker 96%, environment 4%)
+

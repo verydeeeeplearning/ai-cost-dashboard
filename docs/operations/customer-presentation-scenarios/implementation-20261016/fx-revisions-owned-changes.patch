@@ -1,0 +1,477 @@
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__ingestion__fx__fixed-public-ecb-connector.ts.before b/src/infrastructure/ingestion/fx/fixed-public-ecb-connector.ts
+index e5b7720..1d307bc 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__ingestion__fx__fixed-public-ecb-connector.ts.before
++++ b/src/infrastructure/ingestion/fx/fixed-public-ecb-connector.ts
+@@ -1,4 +1,5 @@
+ import 'server-only'
++import { createHash } from 'node:crypto'
+ import { canonicalJson } from '@/application/mappers/canonical-json'
+ import { Decimal } from '@/domain/value-objects/decimal'
+ import {
+@@ -7,35 +8,106 @@ import {
+   type SourcePage,
+ } from '@/application/platform/ports/source-connector'
+ import raw from '@/infrastructure/reference-data/public-economic/ecb-fx-2026-10-09.json'
++import latest from '@/infrastructure/reference-data/public-economic/ecb-fx-2026-10-15.json'
+ 
+ import { FIXED_PUBLIC_ECB_PARSER } from '@/application/platform/fixed-public-fx-policy'
+ export {
+   FIXED_PUBLIC_ECB_CONNECTOR,
+   FIXED_PUBLIC_ECB_PARSER,
+ } from '@/application/platform/fixed-public-fx-policy'
+-export function fixedPublicEcbPayload() {
++export const FIXED_PUBLIC_ECB_REVISIONS = ['ecb-fx-2026-10-09', 'ecb-fx-2026-10-15'] as const
++export type FixedPublicEcbRevisionId = (typeof FIXED_PUBLIC_ECB_REVISIONS)[number]
++export const DEFAULT_FIXED_PUBLIC_ECB_REVISION = FIXED_PUBLIC_ECB_REVISIONS[0]
++const references = { 'ecb-fx-2026-10-09': raw, 'ecb-fx-2026-10-15': latest } as const
++export function fixedPublicEcbReference(
++  revisionId: FixedPublicEcbRevisionId = DEFAULT_FIXED_PUBLIC_ECB_REVISION,
++) {
++  const reference = references[revisionId]
++  if (!reference)
++    throw new SourceConnectorError(
++      'SOURCE_REVISION_UNREGISTERED',
++      '등록한 고정 환율 개정이 필요합니다.',
++      false,
++    )
++  if (
++    reference.revisionId !== revisionId ||
++    Decimal.parse(reference.quotesAgainstEUR.USD).times(Decimal.parse('100000')).toString() !==
++      reference.crossReference.baseUnits ||
++    Decimal.parse(reference.quotesAgainstEUR.KRW).times(Decimal.parse('100000')).toString() !==
++      reference.crossReference.quoteAmount
++  )
++    throw new SourceConnectorError(
++      'SOURCE_CAPTURE_MISMATCH',
++      '원문 인용과 교차 환율의 정수 비율을 확인해야 합니다.',
++      false,
++    )
++  if ('rawCapture' in reference) {
++    const bytes = Buffer.from(reference.rawCapture.bytesBase64, 'base64')
++    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
++    const quote = (currency: string) =>
++      text.match(new RegExp(`currency=['"]${currency}['"]\\s+rate=['"]([^'"]+)['"]`))?.[1]
++    if (
++      bytes.toString('base64') !== reference.rawCapture.bytesBase64 ||
++      createHash('sha256').update(bytes).digest('hex') !== reference.rawCapture.sha256 ||
++      text.match(/time=['"]([^'"]+)['"]/)?.[1] !== reference.observedAt ||
++      quote('USD') !== reference.quotesAgainstEUR.USD ||
++      quote('KRW') !== reference.quotesAgainstEUR.KRW
++    )
++      throw new SourceConnectorError(
++        'SOURCE_CAPTURE_MISMATCH',
++        '고정 원문과 환율 인용을 확인해야 합니다.',
++        false,
++      )
++  }
++  return structuredClone(reference)
++}
++export function fixedPublicEcbCatalogSourceId(
++  revisionId: FixedPublicEcbRevisionId = DEFAULT_FIXED_PUBLIC_ECB_REVISION,
++) {
++  const normalized = createHash('sha256')
++    .update(canonicalJson(fixedPublicEcbReference(revisionId)))
++    .digest('hex')
++  const h = createHash('sha256').update(`${FIXED_PUBLIC_ECB_PARSER}:${normalized}`).digest('hex')
++  return `${h.slice(0, 8)}-${h.slice(8, 12)}-8${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`
++}
++export function fixedPublicEcbRevisionOfSource(sourceId: string) {
++  return (
++    FIXED_PUBLIC_ECB_REVISIONS.find(
++      (revision) => fixedPublicEcbCatalogSourceId(revision) === sourceId,
++    ) ?? DEFAULT_FIXED_PUBLIC_ECB_REVISION
++  )
++}
++export function fixedPublicEcbPayload(
++  revisionId: FixedPublicEcbRevisionId = DEFAULT_FIXED_PUBLIC_ECB_REVISION,
++) {
++  const reference = fixedPublicEcbReference(revisionId)
+   return {
+     from: 'USD',
+     to: 'KRW',
+-    rate: Decimal.parse(raw.crossReference.quoteAmount)
+-      .dividedBy(Decimal.parse(raw.crossReference.baseUnits))
++    rate: Decimal.parse(reference.crossReference.quoteAmount)
++      .dividedBy(Decimal.parse(reference.crossReference.baseUnits))
+       .toString(),
+-    asOf: raw.observedAt,
++    asOf: reference.observedAt,
+     provider: 'ECB' as const,
+   }
+ }
+-export function fixedPublicEcbBody() {
++export function fixedPublicEcbBody(
++  revisionId: FixedPublicEcbRevisionId = DEFAULT_FIXED_PUBLIC_ECB_REVISION,
++) {
+   return {
+     format: 'ai-cost-dashboard/fixed-public-ecb-cross-reference',
+     version: 1,
+-    originalReference: raw,
+-    derived: fixedPublicEcbPayload(),
++    originalReference: fixedPublicEcbReference(revisionId),
++    derived: fixedPublicEcbPayload(revisionId),
+     rounding: 'decimal-12-half-even',
+     actualTransactionRateConfirmed: false,
+   }
+ }
+ /** 고정 공개 EUR 두 통화의 교차 참고값입니다. 원문 비율과 12자리 half-even 반올림 정책을 함께 보존합니다. */
+ export class FixedPublicEcbConnector implements SourceConnector {
++  constructor(
++    private readonly revisionId: FixedPublicEcbRevisionId = DEFAULT_FIXED_PUBLIC_ECB_REVISION,
++  ) {}
+   readonly parserVersion = FIXED_PUBLIC_ECB_PARSER
+   async fetchPage(cursor: string | null): Promise<SourcePage> {
+     if (cursor !== null)
+@@ -44,14 +116,15 @@ export class FixedPublicEcbConnector implements SourceConnector {
+         '고정 환율 근거는 한 페이지입니다.',
+         false,
+       )
+-    const payload = fixedPublicEcbPayload()
+-    const body = fixedPublicEcbBody()
++    const reference = fixedPublicEcbReference(this.revisionId)
++    const payload = fixedPublicEcbPayload(this.revisionId)
++    const body = fixedPublicEcbBody(this.revisionId)
+     return {
+       evidence: {
+-        sourceUrl: raw.sourceLocation,
++        sourceUrl: reference.sourceLocation,
+         contentType: 'application/json',
+         bytes: new TextEncoder().encode(canonicalJson(body)),
+-        observedAt: new Date(raw.retrievedAt),
++        observedAt: new Date(reference.retrievedAt),
+         metadata: {},
+       },
+       rows: [],
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__enterprise__published-public-economic-registry.ts.before b/src/infrastructure/enterprise/published-public-economic-registry.ts
+index 09b1a34..95f3a7b 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__enterprise__published-public-economic-registry.ts.before
++++ b/src/infrastructure/enterprise/published-public-economic-registry.ts
+@@ -40,13 +40,14 @@ import {
+   claudeApiPublicAttribution,
+ } from './claude-api-public-reference'
+ import fx from '../reference-data/public-economic/ecb-fx-2026-10-09.json'
++import fxOctober15 from '../reference-data/public-economic/ecb-fx-2026-10-15.json'
+ import {
+   HistoricalKepcoPublicReference,
+   prepareHistoricalKepcoPublicSource,
+ } from './historical-kepco-public-reference'
+ 
+ const hash = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
+-const documents = [api, fx] as const
++const documents = [api, fx, fxOctober15] as const
+ export function publishedPublicEconomicAttribution(metadata: PublicEconomicReferenceMetadata) {
+   if (metadata.revisionId === CLAUDE_API_REVISION_ID) return claudeApiPublicAttribution(metadata)
+   const doc = documents.find(
+@@ -145,23 +146,19 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
+     const inventory = await this.legacy.list()
+     const additions = (await Promise.all(this.additions.map((reader) => reader.list()))).flat()
+     return inventory.map((row) => {
+-      const doc = documents.find((value) => value.kind === row.kind)
++      const docs = documents.filter((value) => value.kind === row.kind)
+       const added = additions.filter((value) => value.kind === row.kind)
+-      if (!doc && !added.length) return row
++      if (!docs.length && !added.length) return row
+       return {
+         ...row,
+         availability: 'fixed_reference' as const,
+         revisions: [
+           ...row.revisions,
+-          ...(doc
+-            ? [
+-                {
+-                  revisionId: doc.revisionId,
+-                  itemCount: doc.kind === 'api_price' ? api.models.length * 2 : 1,
+-                  normalizedHash: hash(doc),
+-                },
+-              ]
+-            : []),
++          ...docs.map((doc) => ({
++            revisionId: doc.revisionId,
++            itemCount: doc.kind === 'api_price' ? api.models.length * 2 : 1,
++            normalizedHash: hash(doc),
++          })),
+           ...added.flatMap((value) => value.revisions),
+         ],
+         limitations: [
+@@ -190,7 +187,7 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
+         ? api.models.flatMap((model) =>
+             ['input_token', 'output_token'].map((dimension) => `${model.model}:${dimension}`),
+           )
+-        : [fx.crossReference.itemId]
++        : [(doc as typeof fx).crossReference.itemId]
+     const result: PublicEconomicReferenceRequest[] = []
+     for (const itemId of ids.toSorted()) {
+       const metadata = await this.readFixed({
+@@ -233,7 +230,12 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
+         request.itemId === `${value.model}:input_token` ||
+         request.itemId === `${value.model}:output_token`,
+     )
+-    if (doc.kind === 'api_price' ? !model : request.itemId !== fx.crossReference.itemId) return null
++    if (
++      doc.kind === 'api_price'
++        ? !model
++        : request.itemId !== (doc as typeof fx).crossReference.itemId
++    )
++      return null
+     const normalizedHash = hash(doc)
+     if (
+       request.expectedNormalizedHash !== undefined &&
+@@ -306,7 +308,8 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
+       normalizedHash: metadata.normalizedHash,
+     }
+     const id = `${metadata.revisionId}:${metadata.itemId}`
+-    if (doc.kind === 'exchange_rate')
++    if (doc.kind === 'exchange_rate') {
++      const reference = doc as typeof fx
+       return {
+         kind: 'exchange_rate',
+         fixed,
+@@ -314,18 +317,19 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
+           id,
+           contentHash: hash({
+             fixed,
+-            quotes: fx.quotesAgainstEUR,
+-            crossReference: fx.crossReference,
++            quotes: reference.quotesAgainstEUR,
++            crossReference: reference.crossReference,
+           }),
+-          sourceRef: fx.sourceLocation,
+-          asOf: fx.observedAt,
++          sourceRef: reference.sourceLocation,
++          asOf: reference.observedAt,
+           from: 'USD',
+           to: 'KRW',
+-          baseUnits: fx.crossReference.baseUnits,
+-          quoteAmount: fx.crossReference.quoteAmount,
++          baseUnits: reference.crossReference.baseUnits,
++          quoteAmount: reference.crossReference.quoteAmount,
+           syntheticDependency: false,
+         },
+       }
++    }
+     const model = api.models.find((value) => value.model === metadata.conditions.model)!
+     const dimension =
+       metadata.conditions.dimension === 'input_token'
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__db__public-fixed-fx-services.ts.before b/src/infrastructure/db/public-fixed-fx-services.ts
+index 322948e..d9feeaf 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__db__public-fixed-fx-services.ts.before
++++ b/src/infrastructure/db/public-fixed-fx-services.ts
+@@ -13,6 +13,8 @@ import {
+   FixedPublicEcbConnector,
+   FIXED_PUBLIC_ECB_CONNECTOR,
+   fixedPublicEcbPayload,
++  DEFAULT_FIXED_PUBLIC_ECB_REVISION,
++  type FixedPublicEcbRevisionId,
+ } from '@/infrastructure/ingestion/fx/fixed-public-ecb-connector'
+ import { preparePublishedPublicEconomicSources } from '@/infrastructure/enterprise/published-public-economic-registry'
+ import { DrizzleFixedPublicFxUnitOfWork } from './fixed-public-fx-unit-of-work'
+@@ -20,17 +22,35 @@ import { DrizzleFxRevisionStore } from './repositories/fx-revision-store'
+ import { contentHash } from '@/application/platform/catalog/content-hash'
+ import type { SourceConnectorResolver } from '@/application/platform/ports/source-connector'
+ 
+-export async function createPublicFixedFxServices(deps: {
+-  database: PlatformDatabase
+-  observationUnitOfWork: EnterpriseObservationUnitOfWork
+-  evidence: EnterpriseEvidenceCommandDependencies
+-  hasher: Hasher & ByteHasher
+-  requestNow?: () => Date
+-}) {
+-  const connector = new FixedPublicEcbConnector(),
++export interface PublicFixedFxServices {
++  readonly source: PreparePublicFxReference
++  readonly readNative: () => Promise<{
++    revisionId: string
++    contentHash: string
++    rate: string
++    asOf: string
++  } | null>
++  readonly prepare: (
++    c: RequestContext,
++    scope: EnterpriseScope,
++    key: string,
++    referenceRevisionId?: FixedPublicEcbRevisionId,
++  ) => ReturnType<PrepareFixedPublicFx['execute']>
++}
++export async function createPublicFixedFxServices(
++  deps: {
++    database: PlatformDatabase
++    observationUnitOfWork: EnterpriseObservationUnitOfWork
++    evidence: EnterpriseEvidenceCommandDependencies
++    hasher: Hasher & ByteHasher
++    requestNow?: () => Date
++  },
++  referenceRevisionId: FixedPublicEcbRevisionId = DEFAULT_FIXED_PUBLIC_ECB_REVISION,
++): Promise<PublicFixedFxServices> {
++  const connector = new FixedPublicEcbConnector(referenceRevisionId),
+     page = await connector.fetchPage(null)
+   const plan = preparePublishedPublicEconomicSources().find(
+-    (v) => v.revisionId === 'ecb-fx-2026-10-09',
++    (v) => v.revisionId === referenceRevisionId,
+   )
+   if (!plan) throw new PlatformError('INTEGRITY_VIOLATION')
+   const source = new PreparePublicFxReference({
+@@ -38,7 +58,7 @@ export async function createPublicFixedFxServices(deps: {
+     plan,
+     body: JSON.parse(new TextDecoder().decode(page.evidence.bytes)),
+   })
+-  const unitOfWork = new DrizzleFixedPublicFxUnitOfWork(deps.database)
++  const unitOfWork = new DrizzleFixedPublicFxUnitOfWork(deps.database, referenceRevisionId)
+   const connectors: SourceConnectorResolver = {
+     connectorFor: (s) =>
+       s.scope.kind === 'public' && s.connectorType === FIXED_PUBLIC_ECB_CONNECTOR
+@@ -58,7 +78,7 @@ export async function createPublicFixedFxServices(deps: {
+     hasher: deps.hasher,
+     clock,
+   })
+-  const hash = await contentHash(fixedPublicEcbPayload(), deps.hasher)
++  const hash = await contentHash(fixedPublicEcbPayload(referenceRevisionId), deps.hasher)
+   const readNative = async () => {
+     const native = await new DrizzleFxRevisionStore(deps.database).findByContent(
+       { kind: 'public' },
+@@ -72,7 +92,14 @@ export async function createPublicFixedFxServices(deps: {
+   return {
+     source,
+     readNative,
+-    async prepare(c: RequestContext, scope: EnterpriseScope, key: string) {
++    async prepare(
++      c: RequestContext,
++      scope: EnterpriseScope,
++      key: string,
++      requestedRevisionId: FixedPublicEcbRevisionId = referenceRevisionId,
++    ) {
++      if (requestedRevisionId !== referenceRevisionId)
++        return (await createPublicFixedFxServices(deps, requestedRevisionId)).prepare(c, scope, key)
+       const actor = await deps.observationUnitOfWork.writeSnapshot((tx) =>
+         tx.evidenceAccess.requireEvidenceWrite(c.actor, { scope: 'public' }),
+       )
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__db__fixed-public-fx-unit-of-work.ts.before b/src/infrastructure/db/fixed-public-fx-unit-of-work.ts
+index a01dabf..df21603 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__db__fixed-public-fx-unit-of-work.ts.before
++++ b/src/infrastructure/db/fixed-public-fx-unit-of-work.ts
+@@ -10,16 +10,29 @@ import { createPlatformTransactionalPorts } from './unit-of-work'
+ import {
+   FIXED_PUBLIC_ECB_CONNECTOR,
+   FIXED_PUBLIC_ECB_PARSER,
++  fixedPublicEcbReference,
++  fixedPublicEcbCatalogSourceId,
++  DEFAULT_FIXED_PUBLIC_ECB_REVISION,
++  type FixedPublicEcbRevisionId,
+ } from '@/infrastructure/ingestion/fx/fixed-public-ecb-connector'
+-import raw from '@/infrastructure/reference-data/public-economic/ecb-fx-2026-10-09.json'
+-
+-const normalizedHash = createHash('sha256').update(canonicalJson(raw)).digest('hex')
+-const h = createHash('sha256').update(`${FIXED_PUBLIC_ECB_PARSER}:${normalizedHash}`).digest('hex')
+-export const FIXED_PUBLIC_ECB_CATALOG_SOURCE_ID = `${h.slice(0, 8)}-${h.slice(8, 12)}-8${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`
++export const FIXED_PUBLIC_ECB_CATALOG_SOURCE_ID = fixedPublicEcbCatalogSourceId()
+ /** 기존 source/run/evidence/FX 원장과 트랜잭션을 재사용합니다. 별도 FX 저장 형식을 만들지 않습니다. */
+ export class DrizzleFixedPublicFxUnitOfWork implements UnitOfWork<FixedPublicFxTransactionalPorts> {
+-  constructor(private readonly database: PlatformDatabase) {}
++  private readonly reference: ReturnType<typeof fixedPublicEcbReference>
++  private readonly normalizedHash: string
++  private readonly sourceId: string
++  constructor(
++    private readonly database: PlatformDatabase,
++    revisionId: FixedPublicEcbRevisionId = DEFAULT_FIXED_PUBLIC_ECB_REVISION,
++  ) {
++    this.reference = fixedPublicEcbReference(revisionId)
++    this.normalizedHash = createHash('sha256').update(canonicalJson(this.reference)).digest('hex')
++    this.sourceId = fixedPublicEcbCatalogSourceId(revisionId)
++  }
+   run<T>(work: (tx: FixedPublicFxTransactionalPorts) => Promise<T>): Promise<T> {
++    const raw = this.reference,
++      normalizedHash = this.normalizedHash,
++      sourceId = this.sourceId
+     return this.database.transaction(async (transaction) => {
+       const db = transaction as unknown as PlatformDatabase,
+         native = createPlatformTransactionalPorts(db)
+@@ -34,12 +47,12 @@ export class DrizzleFixedPublicFxUnitOfWork implements UnitOfWork<FixedPublicFxT
+               rounding: 'decimal-12-half-even',
+               sourceReferenceOnly: true,
+             }
+-            if (!(await native.ingestion.findSource(FIXED_PUBLIC_ECB_CATALOG_SOURCE_ID)))
++            if (!(await native.ingestion.findSource(sourceId)))
+               await db.execute(
+-                sql`insert into catalog_sources(id,kind,scope_key,organization_id,connector_type,allowed_origin,allowed_path,target_filter,parser_version,enabled,auto_publish,freshness_hours,warning_policy,credential_ref) values(${FIXED_PUBLIC_ECB_CATALOG_SOURCE_ID},'fx','public',null,${FIXED_PUBLIC_ECB_CONNECTOR},${url.origin},${url.pathname},${JSON.stringify(policy)}::jsonb,${FIXED_PUBLIC_ECB_PARSER},true,false,87600,'{}'::jsonb,null) on conflict(id) do nothing`,
++                sql`insert into catalog_sources(id,kind,scope_key,organization_id,connector_type,allowed_origin,allowed_path,target_filter,parser_version,enabled,auto_publish,freshness_hours,warning_policy,credential_ref) values(${sourceId},'fx','public',null,${FIXED_PUBLIC_ECB_CONNECTOR},${url.origin},${url.pathname},${JSON.stringify(policy)}::jsonb,${FIXED_PUBLIC_ECB_PARSER},true,false,87600,'{}'::jsonb,null) on conflict(id) do nothing`,
+               )
+             const rows = await db.execute(
+-              sql`select kind,scope_key,connector_type,parser_version,allowed_origin,allowed_path,target_filter,auto_publish,credential_ref from catalog_sources where id=${FIXED_PUBLIC_ECB_CATALOG_SOURCE_ID}`,
++              sql`select kind,scope_key,connector_type,parser_version,allowed_origin,allowed_path,target_filter,auto_publish,credential_ref from catalog_sources where id=${sourceId}`,
+             )
+             const v = rows.rows[0]
+             if (
+@@ -55,7 +68,7 @@ export class DrizzleFixedPublicFxUnitOfWork implements UnitOfWork<FixedPublicFxT
+               v.credential_ref !== null
+             )
+               throw new PlatformError('INTEGRITY_VIOLATION')
+-            const source = await native.ingestion.findSource(FIXED_PUBLIC_ECB_CATALOG_SOURCE_ID)
++            const source = await native.ingestion.findSource(sourceId)
+             if (!source || !source.enabled)
+               throw new PlatformError('VALIDATION_REQUIRED', 'FIXED_PUBLIC_FX_SOURCE_DISABLED')
+             return source
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__http__routes__enterprise-public-fixed-fx-api.ts.before b/src/infrastructure/http/routes/enterprise-public-fixed-fx-api.ts
+index ca2a935..0bcaa7b 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__http__routes__enterprise-public-fixed-fx-api.ts.before
++++ b/src/infrastructure/http/routes/enterprise-public-fixed-fx-api.ts
+@@ -4,6 +4,7 @@ import { PlatformError } from '@/application/platform/platform-errors'
+ import type { ObservationTransactionalPorts } from '@/application/enterprise/ports/observation-unit-of-work'
+ import type { createPublicFixedFxServices } from '@/infrastructure/db/public-fixed-fx-services'
+ import { enterpriseUuidSchema } from '@/infrastructure/persistence/enterprise-context-schema'
++import { FIXED_PUBLIC_ECB_REVISIONS } from '@/infrastructure/ingestion/fx/fixed-public-ecb-connector'
+ import { defineMutationRoute, type MutationRouteDependencies } from '../route'
+ 
+ export function createPublicFixedFxRoutes(
+@@ -17,7 +18,10 @@ export function createPublicFixedFxRoutes(
+         method: 'POST',
+         route:
+           '/api/organizations/:organizationId/enterprise/public-fx-reference/from-fixed-capture',
+-        schema: z.strictObject({ dataMode: z.enum(['demo', 'customer']) }),
++        schema: z.strictObject({
++          dataMode: z.enum(['demo', 'customer']),
++          referenceRevisionId: z.enum(FIXED_PUBLIC_ECB_REVISIONS).optional(),
++        }),
+         requires: ['database', 'auth'],
+         idempotencyExempt: true,
+         authorizeReplay: async () => undefined,
+@@ -30,6 +34,7 @@ export function createPublicFixedFxRoutes(
+             { actor: c.actor, requestId: c.requestId, now: c.now },
+             { organizationId: org.data, dataMode: c.body.dataMode },
+             c.idempotencyKey,
++            c.body.referenceRevisionId,
+           )
+           return { status: result.duplicate ? 200 : 201, body: result }
+         },
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__application__enterprise__use-cases__prepare-public-fx-reference.ts.before b/src/application/enterprise/use-cases/prepare-public-fx-reference.ts
+index 77784c5..c658d8a 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__application__enterprise__use-cases__prepare-public-fx-reference.ts.before
++++ b/src/application/enterprise/use-cases/prepare-public-fx-reference.ts
+@@ -120,7 +120,7 @@ export class PreparePublicFxReference {
+       fields: {
+         obtainedBy: 'reported',
+         method: PUBLIC_FIXED_FX_METHOD,
+-        population: 'ECB:EUR:USD:KRW:20261009',
++        population: `ECB:EUR:USD:KRW:${metadata.timestamps.observedAt!.replaceAll('-', '')}`,
+         measurementBoundary: canonicalJson({
+           revisionId: this.deps.plan.revisionId,
+           normalizedHash: this.deps.plan.normalizedHash,
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__ingestion__registered-source-connectors.ts.before b/src/infrastructure/ingestion/registered-source-connectors.ts
+index 8b2d6ac..3b49429 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-fx-revisions/src__infrastructure__ingestion__registered-source-connectors.ts.before
++++ b/src/infrastructure/ingestion/registered-source-connectors.ts
+@@ -24,6 +24,7 @@ import { FrankfurterEcbConnector } from './fx/frankfurter-ecb-connector'
+ import {
+   FixedPublicEcbConnector,
+   FIXED_PUBLIC_ECB_CONNECTOR,
++  fixedPublicEcbRevisionOfSource,
+ } from './fx/fixed-public-ecb-connector'
+ import { SourceHttpClient, type SourceHttpClientOptions } from './http/source-http-client'
+ import { DeepInfraConnector } from './inference/deepinfra-connector'
+@@ -316,7 +317,7 @@ export class RegisteredSourceConnectors implements SourceConnectorResolver {
+   connectorFor(source: CatalogSourceRecord): SourceConnector | null {
+     if (source.connectorType === FIXED_PUBLIC_ECB_CONNECTOR)
+       return source.scope.kind === 'public' && source.kind === 'fx'
+-        ? new FixedPublicEcbConnector()
++        ? new FixedPublicEcbConnector(fixedPublicEcbRevisionOfSource(source.id))
+         : null
+     if (
+       source.connectorType === 'artificial-analysis-free' &&
