@@ -1,0 +1,447 @@
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/src__application__enterprise__use-cases__investment-comparisons.ts.before b/src/application/enterprise/use-cases/investment-comparisons.ts
+index 503cc89..4f0ca80 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/src__application__enterprise__use-cases__investment-comparisons.ts.before
++++ b/src/application/enterprise/use-cases/investment-comparisons.ts
+@@ -24,10 +24,14 @@ import {
+   type InvestmentCashFlow,
+ } from '@/domain/enterprise/investment-cash-flow'
+ import { capitalCashSchedule } from '@/domain/enterprise/capital-cash-schedule'
++import { recognizeContractPrepayment } from '@/domain/enterprise/contract-consumption'
++import { remainingContractObligations } from '@/domain/enterprise/contract-cash-schedule'
++import type { ContractTransitionWire } from '../dtos/contract-transition-preview'
+ import type { EnterpriseUnitOfWork, EnterpriseReadPorts } from '../ports/enterprise-unit-of-work'
+ import { EnterpriseInvestments } from './investments'
+ import { EnterpriseInvestmentPlans } from './investment-plans'
+ import { investmentToJson } from '../dtos/investment-json'
++import { enterpriseMonthPosition, enterpriseMonthStart } from '../month-boundary'
+ const required = <T>(value: T | null): T => {
+   if (value === null) throw new PlatformError('NOT_FOUND')
+   return value
+@@ -66,6 +70,138 @@ export class EnterpriseInvestmentComparisons {
+       authorizationCreated: false,
+     }
+   }
++  /** 선납의 금액·서비스 기간은 고정 사건/정책에서 읽습니다. 환급 선택은 관리 가정입니다. */
++  async contractPrepayment(
++    context: RequestContext,
++    input: {
++      readonly scope: EnterpriseScope
++      readonly contract: EnterpriseRevisionRef
++      readonly prepaidEventId: string
++      readonly asOfMonth: string
++      readonly refundPolicy: 'non_refundable' | 'unknown'
++    },
++    recognitionReader: ContractTransitionRecognitionReader | null,
++  ) {
++    const read = async () => {
++      const view = await this.deps.investments.read(
++        context,
++        {
++          scope: input.scope,
++          entityId: input.contract.entityId,
++          revisionId: input.contract.revisionId,
++        },
++        'contract',
++      )
++      if (!('paymentEvents' in view.revision)) throw new PlatformError('INTEGRITY_VIOLATION')
++      const contract = view.revision
++      if (!recognitionReader || !contract.recognitionPolicyRevisionId)
++        throw new PlatformError('VALIDATION_BLOCKED', 'RECOGNITION_POLICY_UNCONFIRMED')
++      const policy = await recognitionReader.readFixed(
++        context,
++        input.scope,
++        contract.id,
++        contract.recognitionPolicyRevisionId,
++      )
++      if (!policy || policy.method !== 'equal_months')
++        throw new PlatformError('VALIDATION_BLOCKED', 'PREPAYMENT_RECOGNITION_POLICY_UNSUPPORTED')
++      if (
++        (await enterpriseRevisionHash(contract, this.deps.hasher)) !== contract.payloadHash ||
++        (await enterpriseRevisionHash(policy, this.deps.hasher)) !== policy.payloadHash
++      )
++        throw new PlatformError('INTEGRITY_VIOLATION')
++      evaluateContractTransitionTimeline({
++        ...input.scope,
++        currency: contract.currency,
++        period: contract.effectivePeriod,
++        asOf: contract.effectivePeriod.start,
++        keep: [{ contract, recognition: policy }],
++        change: [{ contract, recognition: policy }],
++      })
++      return { contract, policy }
++    }
++    const { contract, policy } = await read()
++    const event = required(
++      contract.paymentEvents.find((row) => row.id === input.prepaidEventId) ?? null,
++    )
++    const line = required(policy.lines.find((row) => row.cashEventId === event.id) ?? null)
++    if (event.kind !== 'payment' || !event.amount.isNegative() || line.inclusion !== 'included')
++      throw new PlatformError('VALIDATION_BLOCKED', 'PREPAYMENT_EVENT_UNCONFIRMED')
++    const asOf = enterpriseMonthStart(input.asOfMonth, line.servicePeriod.timeZone)
++    const serviceMonths =
++      enterpriseMonthPosition(line.servicePeriod.end, line.servicePeriod.timeZone) -
++      enterpriseMonthPosition(line.servicePeriod.start, line.servicePeriod.timeZone)
++    const elapsed =
++      enterpriseMonthPosition(asOf, line.servicePeriod.timeZone) -
++      enterpriseMonthPosition(line.servicePeriod.start, line.servicePeriod.timeZone)
++    if (elapsed < 0)
++      throw new PlatformError('VALIDATION_BLOCKED', 'PREPAYMENT_BEFORE_SERVICE_START')
++    const elapsedMonths = Math.min(serviceMonths, elapsed)
++    const recognized = recognizeContractPrepayment({
++      ...input.scope,
++      contractRevision: input.contract,
++      confidence: event.confidence,
++      evidence: contract.evidence,
++      servicePeriod: line.servicePeriod,
++      prepaid: event.amount.times(Decimal.fromInteger(-1)),
++      serviceMonths,
++      elapsedMonths,
++      asOf,
++      futurePayments: contract.paymentEvents.filter((row) => row.id !== event.id),
++      refund: { kind: input.refundPolicy },
++    })
++    const result = {
++      ...input.scope,
++      asOf,
++      asOfMonth: input.asOfMonth,
++      policyVersion: 'contract-prepayment-preview/1' as const,
++      servicePeriod: line.servicePeriod,
++      serviceMonths,
++      elapsedMonths,
++      prepaidBasis: recognized.paid,
++      paymentStatus: event.paymentStatus,
++      paymentConfirmed: event.paymentStatus === 'paid' && event.confidence === 'confirmed',
++      confidence: event.confidence,
++      monthlyRecognition: recognized.monthlyRecognition,
++      recognized: recognized.recognized,
++      unused: recognized.unused,
++      futurePayments: recognized.futurePayments,
++      contractObligations: remainingContractObligations(
++        input.scope,
++        contract.currency,
++        contract.paymentEvents,
++        asOf,
++      ),
++      refundable: recognized.refundable,
++      refundPolicy: input.refundPolicy,
++      refundBasis: 'management_assumption' as const,
++      paymentCreated: false as const,
++      syntheticDependency: contract.status !== 'executed' || policy.provenance.syntheticDependency,
++      claimEligibility: { actualRefund: false as const, realizedSavings: false as const },
++    }
++    const document = await this.document(
++      'contract-prepayment-preview',
++      {
++        ...input,
++        contractHash: contract.payloadHash,
++        recognitionPolicyRevisionId: policy.id,
++        recognitionHash: policy.payloadHash,
++        asOf,
++        serviceMonths,
++        elapsedMonths,
++      },
++      result,
++    )
++    const current = await read()
++    if (
++      current.contract.payloadHash !== contract.payloadHash ||
++      current.policy.payloadHash !== policy.payloadHash
++    )
++      throw new PlatformError('INTEGRITY_VIOLATION')
++    return {
++      ...document,
++      result: investmentToJson(result) as ContractTransitionWire<typeof result>,
++    }
++  }
+   async resourceChange(
+     context: RequestContext,
+     input: {
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/src__infrastructure__http__routes__enterprise-investment-comparisons-api.ts.before b/src/infrastructure/http/routes/enterprise-investment-comparisons-api.ts
+index 0666e95..3ff7807 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/src__infrastructure__http__routes__enterprise-investment-comparisons-api.ts.before
++++ b/src/infrastructure/http/routes/enterprise-investment-comparisons-api.ts
+@@ -51,6 +51,34 @@ export function createEnterpriseInvestmentComparisonRoutes(
+     }),
+   ])
+   return {
++    contractPrepaymentPreview: defineMutationRoute(
++      {
++        method: 'POST',
++        route: `${base}/contract-prepayment-previews`,
++        idempotencyExempt: true,
++        schema: z.strictObject({
++          dataMode: enterpriseDataModeSchema,
++          contract: ref,
++          prepaidEventId: z.string().min(1).max(200),
++          asOfMonth: z.string().regex(/^(?!0000)\d{4}-(0[1-9]|1[0-2])$/),
++          refundPolicy: z.enum(['non_refundable', 'unknown']),
++        }),
++        authorizeReplay: async () => {},
++        handle: async (context) => ({
++          status: 200,
++          body: await commands.contractPrepayment(
++            context,
++            {
++              ...context.body,
++              scope: scope(context.params, context.body.dataMode),
++            },
++            deps.contractTransitionRecognitionReader ?? null,
++          ),
++          headers: { 'Cache-Control': 'private, no-store' },
++        }),
++      },
++      deps,
++    ),
+     resourceChangePreview: defineMutationRoute(
+       {
+         method: 'POST',
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/src__infrastructure__api-client__enterprise-investment-workflows-api-client.ts.before b/src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts
+index d768250..2cf91a0 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/src__infrastructure__api-client__enterprise-investment-workflows-api-client.ts.before
++++ b/src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts
+@@ -46,6 +46,9 @@ export type InvestmentComparison = EnterpriseWire<
+ export type InvestmentContractTransition = EnterpriseWire<
+   Awaited<ReturnType<EnterpriseInvestmentComparisons['contractTransition']>>
+ >
++export type InvestmentContractPrepayment = EnterpriseWire<
++  Awaited<ReturnType<EnterpriseInvestmentComparisons['contractPrepayment']>>
++>
+ /** 기존 strict leaf의 저장·read·계산 명령을 구별하며 서버 DTO를 그대로 가져온다. */
+ export class EnterpriseInvestmentWorkflowsApiClient {
+   constructor(private readonly api: PlatformApiClient) {}
+@@ -142,6 +145,15 @@ export class EnterpriseInvestmentWorkflowsApiClient {
+   ): Promise<InvestmentContractTransition> {
+     return this.post(scope, 'contract-transition-previews', input, undefined, signal)
+   }
++  contractPrepayment(
++    scope: EnterpriseScopeDto,
++    input: EnterpriseWire<
++      Omit<Parameters<EnterpriseInvestmentComparisons['contractPrepayment']>[1], 'scope'>
++    >,
++    signal?: AbortSignal,
++  ): Promise<InvestmentContractPrepayment> {
++    return this.post(scope, 'contract-prepayment-previews', input, undefined, signal)
++  }
+   dependencies(
+     scope: EnterpriseScopeDto,
+     portfolioId: string,
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/src__app__enterprise__server__server-investment-workflows-panel.tsx.before b/src/app/enterprise/server/server-investment-workflows-panel.tsx
+index 43e99a1..2393d17 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/src__app__enterprise__server__server-investment-workflows-panel.tsx.before
++++ b/src/app/enterprise/server/server-investment-workflows-panel.tsx
+@@ -2,6 +2,7 @@
+ import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
+ import { ServerBaselineMappingEditor } from './server-baseline-mapping-editor'
+ import { ServerContractTransitionPanel } from './server-contract-transition-panel'
++import { ServerContractPrepaymentPanel } from './server-contract-prepayment-panel'
+ import { ServerSharedResourceLedgerPanel } from './server-shared-resource-ledger-panel'
+ import { useState, useRef } from 'react'
+ import { editorNonNegative } from '@/application/enterprise/ui-number-input'
+@@ -212,7 +213,7 @@ export function ServerInvestmentWorkflowsPanel({
+         kind === 'resource'
+           ? '공유 배부·한 업무 중단 검토'
+           : kind === 'contract'
+-            ? '유지·전환 시점 비교'
++            ? '지급·기간 원가·전환 검토'
+             : '선행 검토·독립 투자 승인·예산 연결'
+       }
+     >
+@@ -481,12 +482,19 @@ export function ServerInvestmentWorkflowsPanel({
+         </>
+       )}
+       {kind === 'contract' && 'paymentEvents' in revision && (
+-        <ServerContractTransitionPanel
+-          key={`${scope.organizationId}:${scope.dataMode}:${revision.id}`}
+-          scope={scope}
+-          contract={revision}
+-          parentBusy={parentBusy || command.busy}
+-        />
++        <>
++          <ServerContractPrepaymentPanel
++            scope={scope}
++            contract={revision}
++            parentBusy={parentBusy || command.busy}
++          />
++          <ServerContractTransitionPanel
++            key={`${scope.organizationId}:${scope.dataMode}:${revision.id}`}
++            scope={scope}
++            contract={revision}
++            parentBusy={parentBusy || command.busy}
++          />
++        </>
+       )}
+       {kind === 'portfolio' && 'choices' in revision && (
+         <>
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/src__infrastructure__enterprise__presentation-contract-analysis-seed.ts.before b/src/infrastructure/enterprise/presentation-contract-analysis-seed.ts
+index 2509c22..5707ce3 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/src__infrastructure__enterprise__presentation-contract-analysis-seed.ts.before
++++ b/src/infrastructure/enterprise/presentation-contract-analysis-seed.ts
+@@ -1,6 +1,7 @@
+ import 'server-only'
+ import { z } from 'zod'
+ import { PlatformError } from '@/application/platform/platform-errors'
++import type { EnterpriseInvestmentComparisons } from '@/application/enterprise/use-cases/investment-comparisons'
+ import type { EnterpriseCurrentReadAccessReader } from '@/application/enterprise/ports/current-access-reader'
+ import { ContractRecognitionPolicies } from '@/application/enterprise/use-cases/contract-recognition-policies'
+ import { enterpriseRevisionHash } from '@/application/enterprise/revision-hash'
+@@ -73,6 +74,7 @@ const consumptionView = z.object({
+   confidence: z.literal('hypothesis'),
+ })
+ type Contract = z.infer<typeof contractView>
++type PrepaymentDocument = Awaited<ReturnType<EnterpriseInvestmentComparisons['contractPrepayment']>>
+ type PreviewDocument = Omit<z.infer<typeof previewSchema>, 'result'> & {
+   readonly result: ContractTransitionPreviewResult
+ }
+@@ -93,6 +95,17 @@ export interface PresentationContractAnalysisCase {
+     readonly document: PreviewDocument
+   }[]
+   readonly consumption?: z.infer<typeof consumptionView>
++  readonly prepayments?: readonly {
++    readonly key: string
++    readonly request: {
++      readonly dataMode: 'demo'
++      readonly contract: { readonly entityId: string; readonly revisionId: string }
++      readonly prepaidEventId: string
++      readonly asOfMonth: string
++      readonly refundPolicy: 'non_refundable' | 'unknown'
++    }
++    readonly document: PrepaymentDocument
++  }[]
+ }
+ 
+ /** 기존 고정 계약과 정상 API로 인식 정책·잔량·날짜별 비교를 준비합니다. */
+@@ -354,6 +367,7 @@ export async function seedPresentationContractAnalysisCases(
+       })
+     }
+     let consumption: z.infer<typeof consumptionView> | undefined
++    const prepayments: NonNullable<PresentationContractAnalysisCase['prepayments']>[number][] = []
+     if (raw.catalogKey === 'CS-E02') {
+       const contract = fixed[0]!
+       const consumptionSource = await seedPresentationAssumptionEvidence(evidenceDeps, {
+@@ -412,6 +426,63 @@ export async function seedPresentationContractAnalysisCases(
+           raw.catalogKey,
+         ),
+       )
++      for (const selection of [
++        { month: '2026-10', refundPolicy: 'non_refundable' as const },
++        { month: '2026-11', refundPolicy: 'non_refundable' as const },
++        { month: '2026-12', refundPolicy: 'non_refundable' as const },
++        { month: '2026-11', refundPolicy: 'unknown' as const },
++      ]) {
++        const request = {
++          dataMode: 'demo' as const,
++          contract: ref(contract),
++          prepaidEventId: contract.revision.paymentEvents.find((event) =>
++            event.id.endsWith(':prepayment'),
++          )!.id,
++          asOfMonth: selection.month,
++          refundPolicy: selection.refundPolicy,
++        }
++        const key = `${raw.catalogKey}:${selection.month}:${selection.refundPolicy}`
++        const packet = z
++          .object({
++            format: z.literal('ai-cost-dashboard/contract-prepayment-preview'),
++            version: z.literal(1),
++            engineVersion: z.string(),
++            inputManifest: z.unknown(),
++            inputHash: hash,
++            resultHash: hash,
++            fingerprint: hash,
++            persisted: z.literal(false),
++            authorizationCreated: z.literal(false),
++            result: z
++              .object({
++                organizationId: z.uuid(),
++                dataMode: z.literal('demo'),
++                asOfMonth: z.literal(selection.month),
++                policyVersion: z.literal('contract-prepayment-preview/1'),
++                paymentStatus: z.literal('due'),
++                paymentConfirmed: z.literal(false),
++                paymentCreated: z.literal(false),
++              })
++              .passthrough(),
++          })
++          .parse(
++            await commands.send(
++              previews.contractPrepaymentPreview,
++              `${base}/contract-prepayment-previews`,
++              { organizationId: scope.organizationId },
++              request,
++              'contract-prepayment-preview',
++              key,
++            ),
++          )
++        if (packet.result.organizationId !== scope.organizationId)
++          throw new PlatformError('INTEGRITY_VIOLATION')
++        prepayments.push({
++          key,
++          request,
++          document: packet as unknown as PrepaymentDocument,
++        })
++      }
+     }
+     result.push({
+       catalogKey: raw.catalogKey,
+@@ -419,6 +490,7 @@ export async function seedPresentationContractAnalysisCases(
+       contracts: fixed,
+       previews: comparisons,
+       ...(consumption ? { consumption } : {}),
++      ...(prepayments.length ? { prepayments } : {}),
+     })
+   }
+   return result
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/test__integration__http__enterprise__presentation-contract-analysis-seed.test.ts.before b/test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts
+index 8fe8f8b..47203f6 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/test__integration__http__enterprise__presentation-contract-analysis-seed.test.ts.before
++++ b/test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts
+@@ -54,6 +54,14 @@ describe('계약 다중 사례의 고정 정책·소비·전환 비교 연결',
+       paymentCreated: false,
+       confidence: 'hypothesis',
+     })
++    expect(prepaid.prepayments).toHaveLength(4)
++    expect(
++      prepaid.prepayments!.slice(0, 3).map((row) => row.document.result.unused.amount),
++    ).toEqual(['3000000', '2000000', '1000000'])
++    expect(prepaid.prepayments![3]!.document.result.refundable).toMatchObject({
++      status: 'unknown',
++      reasonCode: 'REFUND_TERMS_UNCONFIRMED',
++    })
+     expect(prepaid.previews.map((row) => row.document.result.periodCosts.keep)).toEqual(
+       ['3000000', '2000000', '1000000'].map((amount) => ({
+         status: 'calculated',
+diff --git a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/test__unit__infrastructure__api-client__enterprise-investment-workflows-api-client.test.ts.before b/test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts
+index 60e5050..7988b26 100644
+--- a/docs/operations/customer-presentation-scenarios/implementation-20261016/before-prepayment/test__unit__infrastructure__api-client__enterprise-investment-workflows-api-client.test.ts.before
++++ b/test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts
+@@ -3,6 +3,31 @@ import { EnterpriseInvestmentWorkflowsApiClient } from '@/infrastructure/api-cli
+ import { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
+ const scope = { organizationId: '00000000-0000-4000-8000-000000000201', dataMode: 'demo' as const }
+ describe('공유 배부 업무의 현재 read 목록', () => {
++  it('선납 미리보기는 고정 지급 참조와 선택한 월을 정상 조직 경로로 보낸다', async () => {
++    const fetcher = vi.fn<typeof fetch>(async () => Response.json({ persisted: false }))
++    const api = new EnterpriseInvestmentWorkflowsApiClient(
++      new PlatformApiClient({ getToken: async () => 'synthetic', fetcher }),
++    )
++    const signal = new AbortController().signal
++    const input = {
++      contract: {
++        entityId: '00000000-0000-4000-8000-000000000301',
++        revisionId: '00000000-0000-4000-8000-000000000302',
++      },
++      prepaidEventId: 'prepayment',
++      asOfMonth: '2026-11',
++      refundPolicy: 'unknown' as const,
++    }
++    await api.contractPrepayment(scope, input, signal)
++    expect(fetcher.mock.calls[0]?.[0]).toBe(
++      `/api/organizations/${scope.organizationId}/enterprise/contract-prepayment-previews`,
++    )
++    expect(fetcher.mock.calls[0]?.[1]).toMatchObject({ method: 'POST', signal })
++    expect(JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body))).toEqual({
++      ...input,
++      dataMode: 'demo',
++    })
++  })
+   it('strict 상한 99와 반환 envelope를 지키며 서버 cursor의 다음 페이지를 읽는다', async () => {
+     const fetcher = vi
+       .fn<typeof fetch>()

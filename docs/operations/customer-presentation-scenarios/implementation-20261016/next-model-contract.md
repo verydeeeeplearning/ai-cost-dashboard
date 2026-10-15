@@ -1,3 +1,5 @@
+최신 선납 정상 소비·계약 화면 연결은 [선납 구현 기록](prepayment-implementation.md)과 source-checkpoint-09.json을 따릅니다. 아래 E02 소비 미연결 문구는 조사 당시 이력이며 새 경로가 추가됐습니다. A와 E03/E05/E06, 전체 화면·runtime·전체 품질은 계속 남습니다.
+
 # 다음 구현의 출발점
 
 2026-10-16. 원래 60개 사례·28개 작업·84개 기준을 유지합니다. source-checkpoint-08.json의 106개 소유 파일과 contract-analysis-implementation.md가 최신입니다. A와 E의 미완료를 입력·계산·저장·고객 화면까지 연결한 뒤 P3/P4를 계속합니다. 이번 조사 자체는 구현 완료 증거가 아닙니다.

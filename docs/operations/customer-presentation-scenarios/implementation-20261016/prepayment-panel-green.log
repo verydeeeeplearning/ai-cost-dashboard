@@ -1,0 +1,189 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/unit/presentation/server-contract-prepayment-panel.test.tsx > 계약의 선납 원가 조회 > 서비스 시간대의 월과 지급 사건만 보내며 미사용액과 환급 미확인을 구분한다
+An error occurred in the <ScreenTable> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+stderr | test/unit/presentation/server-contract-prepayment-panel.test.tsx > 계약의 선납 원가 조회 > 다른 고정 개정으로 이동하면 늦은 이전 응답과 입력이 남지 않는다
+An error occurred in the <ScreenTable> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+stderr | test/unit/presentation/server-contract-prepayment-panel.test.tsx > 계약의 선납 원가 조회 > 재조회 권한 오류가 나면 기존 금액을 제거하고 선택한 월을 유지한다
+An error occurred in the <ScreenTable> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+ ❯ |dom| test/unit/presentation/server-contract-prepayment-panel.test.tsx (4 tests | 3 failed) 3377ms
+   ❯ 계약의 선납 원가 조회 (4)
+     × 서비스 시간대의 월과 지급 사건만 보내며 미사용액과 환급 미확인을 구분한다 1262ms
+     × 다른 고정 개정으로 이동하면 늦은 이전 응답과 입력이 남지 않는다 1063ms
+     × 재조회 권한 오류가 나면 기존 금액을 제거하고 선택한 월을 유지한다 1030ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/server-contract-prepayment-panel.test.tsx > 계약의 선납 원가 조회 > 서비스 시간대의 월과 지급 사건만 보내며 미사용액과 환급 미확인을 구분한다
+TestingLibraryElementError: Unable to find a label with the text of: 선납 원가 결과
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/server-contract-prepayment-panel.test.tsx:93:33
+     91|     fireEvent.change(screen.getByLabelText('비용을 확인할 월'), { target: { v…
+     92|     fireEvent.click(screen.getByRole('button', { name: '선납 원가 미리보기' }))
+     93|     const result = await screen.findByLabelText('선납 원가 결과')
+       |                                 ^
+     94|     expect(call.mock.calls[0]?.[1]).toMatchObject({
+     95|       contract: { entityId: contract.entityId, revisionId: contract.id…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| test/unit/presentation/server-contract-prepayment-panel.test.tsx > 계약의 선납 원가 조회 > 다른 고정 개정으로 이동하면 늦은 이전 응답과 입력이 남지 않는다
+TestingLibraryElementError: Unable to find a label with the text of: 선납 원가 결과
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/server-contract-prepayment-panel.test.tsx:129:18
+    127|     await waitFor(() => expect(screen.queryByLabelText('선납 원가 결과')).to…
+    128|     fireEvent.click(screen.getByRole('button', { name: '선납 원가 미리보기' }))
+    129|     await screen.findByLabelText('선납 원가 결과')
+       |                  ^
+    130|     expect(call.mock.calls[1]?.[1].contract.revisionId).toBe(next.id)
+    131|     expect(screen.getByLabelText('선납 원가 결과').textContent).toContain(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| test/unit/presentation/server-contract-prepayment-panel.test.tsx > 계약의 선납 원가 조회 > 재조회 권한 오류가 나면 기존 금액을 제거하고 선택한 월을 유지한다
+TestingLibraryElementError: Unable to find a label with the text of: 선납 원가 결과
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/server-contract-prepayment-panel.test.tsx:152:18
+    150|     render(<ServerContractPrepaymentPanel scope={transitionScope} cont…
+    151|     fireEvent.click(screen.getByRole('button', { name: '선납 원가 미리보기' }))
+    152|     await screen.findByLabelText('선납 원가 결과')
+       |                  ^
+    153|     fireEvent.change(screen.getByLabelText('비용을 확인할 월'), { target: { v…
+    154|     fireEvent.click(screen.getByRole('button', { name: '선납 원가 미리보기' }))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ ScreenTable src/presentation/enterprise/screen-primitives.tsx:126:23
+    124|         <thead>
+    125|           <tr>
+    126|             {headings.map((heading) => (
+       |                       ^
+    127|               <th key={heading} scope="col">
+    128|                 {heading}
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+This error originated in "test/unit/presentation/server-contract-prepayment-panel.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "서비스 시간대의 월과 지급 사건만 보내며 미사용액과 환급 미확인을 구분한다". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ ScreenTable src/presentation/enterprise/screen-primitives.tsx:126:23
+    124|         <thead>
+    125|           <tr>
+    126|             {headings.map((heading) => (
+       |                       ^
+    127|               <th key={heading} scope="col">
+    128|                 {heading}
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+This error originated in "test/unit/presentation/server-contract-prepayment-panel.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "다른 고정 개정으로 이동하면 늦은 이전 응답과 입력이 남지 않는다". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ ScreenTable src/presentation/enterprise/screen-primitives.tsx:126:23
+    124|         <thead>
+    125|           <tr>
+    126|             {headings.map((heading) => (
+       |                       ^
+    127|               <th key={heading} scope="col">
+    128|                 {heading}
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+This error originated in "test/unit/presentation/server-contract-prepayment-panel.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "재조회 권한 오류가 나면 기존 금액을 제거하고 선택한 월을 유지한다". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+     Errors  3 errors
+   Start at  07:18:11
+   Duration  31.17s (environment 66%, setup 16%, tests 11%, transform 4%, import 3%)
+

@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/month-boundary.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/month-boundary.test.ts [ test/unit/application/enterprise/month-boundary.test.ts ]
+Error: Cannot find package '@/application/enterprise/month-boundary' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/application/enterprise/month-boundary.test.ts
+ ❯ test/unit/application/enterprise/month-boundary.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import { enterpriseMonthStart } from '@/application/enterprise/month-b…
+       | ^
+      3|
+      4| describe('서비스 시간대의 월 시작 시각', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  07:15:31
+   Duration  286ms (worker 94%, environment 6%)
+
