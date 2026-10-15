@@ -1,0 +1,40 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-cost-seed.test.ts (1 test | 1 failed) 8772ms
+   ❯ 전체 비용의 경계·인식·원천·누락 사례 저장 (1)
+     × 여섯 사례를 기존 원장·평가에 저장하고 같은 준비를 반복해도 기록이 늘지 않는다 8770ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-cost-seed.test.ts > 전체 비용의 경계·인식·원천·누락 사례 저장 > 여섯 사례를 기존 원장·평가에 저장하고 같은 준비를 반복해도 기록이 늘지 않는다
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "revision",
+      "lines",
+      0,
+      "originalAmount",
+      "value",
+      "amount"
+    ],
+    "message": "Invalid input: expected string, received Decimal"
+  }
+]
+ ❯ seedPresentationTcaEvaluation src/infrastructure/enterprise/presentation-tca-seed.ts:28:49
+
+ ❯ evaluate src/infrastructure/enterprise/presentation-cost-seed.ts:95:32
+ ❯ save src/infrastructure/enterprise/presentation-cost-seed.ts:101:14
+ ❯ seedPresentationCostCases src/infrastructure/enterprise/presentation-cost-seed.ts:105:7
+ ❯ test/integration/http/enterprise/presentation-cost-seed.test.ts:24:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:09:15
+   Duration  23.18s (transform 42%, tests 39%, import 19%)
+

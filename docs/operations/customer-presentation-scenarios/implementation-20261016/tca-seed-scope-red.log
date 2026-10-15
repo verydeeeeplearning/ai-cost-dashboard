@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts (3 tests | 1 failed) 37ms
+   ❯ 자료 준비 요청의 범위 (3)
+     × TCA 경로만 같은 조직의 입력7 demo 본문을 허용한다 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts > 자료 준비 요청의 범위 > TCA 경로만 같은 조직의 입력7 demo 본문을 허용한다
+PlatformError: DATA_MODE_MISMATCH
+ ❯ Object.send src/infrastructure/enterprise/presentation-seed-commands.ts:76:13
+     74|       params.organizationId?.toLowerCase() === organizationId
+     75|     if (organizationPath && !z.object({ dataMode: z.literal('demo') })…
+     76|       throw new PlatformError('DATA_MODE_MISMATCH')
+       |             ^
+     77|     const evidencePath =
+     78|       endpoint.pathname.startsWith('/api/enterprise/evidence/') &&
+ ❯ test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts:18:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  04:03:50
+   Duration  850ms (transform 43%, import 39%, tests 10%, worker 7%)
+
