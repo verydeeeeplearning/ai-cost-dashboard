@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-portfolio-seed.test.ts (1 test | 1 failed) 8568ms
+   ❯ 공유 기반을 포함한 투자 조합의 실제 저장 (1)
+     × 같은 기반의 비용·공수는 한 번 포함하고 예산·역할·의존·배타 선택을 구분한다 8566ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-portfolio-seed.test.ts > 공유 기반을 포함한 투자 조합의 실제 저장 > 같은 기반의 비용·공수는 한 번 포함하고 예산·역할·의존·배타 선택을 구분한다
+PlatformError: 자료 준비 명령 decision-case (portfolio:S)을 완료하지 못했습니다.
+ ❯ Object.send src/infrastructure/enterprise/presentation-seed-commands.ts:108:13
+    106|           ? (error.data.code as PlatformErrorCode)
+    107|           : 'INTERNAL_ERROR'
+    108|       throw new PlatformError(code, `자료 준비 명령 ${kind} (${key})을 완료하지 못…
+       |             ^
+    109|     }
+    110|     return value
+ ❯ seedPresentationDecision src/infrastructure/enterprise/presentation-decision-seed.ts:41:7
+ ❯ seedPresentationPortfolioCases src/infrastructure/enterprise/presentation-portfolio-seed.ts:147:22
+ ❯ test/integration/http/enterprise/presentation-portfolio-seed.test.ts:16:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:43:56
+   Duration  18.17s (tests 48%, transform 40%, import 13%)
+

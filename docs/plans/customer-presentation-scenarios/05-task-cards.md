@@ -304,7 +304,7 @@
 
 ## CDP-16. 실적·품질·상품 화면 연결
 
-단계: P4. 선행: CDP-07, CDP-12, CDP-13. 상태: planned.
+단계: P4. 선행: CDP-07, CDP-12, CDP-13. 상태: in_progress.
 
 기존 확인/수정 대상: [decision-followup-client.tsx](../../../src/app/enterprise/decision-followup-client.tsx), [server-billing-observation-panel.tsx](../../../src/app/enterprise/server/server-billing-observation-panel.tsx), [server-product-panel.tsx](../../../src/app/enterprise/server/server-product-panel.tsx), [server-product-revenue-panel.tsx](../../../src/app/enterprise/server/server-product-revenue-panel.tsx). 제안 신규 파일은 [연결 설계](01-baseline-and-architecture.md)의 책임표를 따릅니다.
 

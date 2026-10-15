@@ -48,7 +48,16 @@
     "test/support/enterprise-presentation.ts",
     "test/integration/http/enterprise/presentation-resource-seed.test.ts",
     "test/integration/http/enterprise/presentation-contract-seed.test.ts",
-    "test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts"
+    "test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts",
+    "src/infrastructure/enterprise/presentation-decision-seed.ts",
+    "src/infrastructure/enterprise/presentation-portfolio-seed.ts",
+    "test/integration/http/enterprise/presentation-portfolio-seed.test.ts",
+    "src/infrastructure/enterprise/presentation-investment-cash-seed.ts",
+    "src/infrastructure/db/repositories/owned-planning-evidence.ts",
+    "src/infrastructure/db/repositories/enterprise-investment-plan-repository.ts",
+    "src/application/enterprise/ports/investment-plan-repository.ts",
+    "src/application/enterprise/ports/investment-unit-of-work.ts",
+    "src/application/enterprise/use-cases/investment-comparisons.ts"
   ],
   "objective": "계획의 60개 사례·28개 작업·84개 수용 기준 전체 구현",
   "complete": false
