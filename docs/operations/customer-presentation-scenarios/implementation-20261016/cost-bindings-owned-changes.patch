@@ -1,0 +1,331 @@
+diff --git a/src/application/enterprise/dtos/presentation-cases.ts b/src/application/enterprise/dtos/presentation-cases.ts
+index 6811788..3bbe64b 100644
+--- a/src/application/enterprise/dtos/presentation-cases.ts
++++ b/src/application/enterprise/dtos/presentation-cases.ts
+@@ -74,6 +74,14 @@ export interface PresentationCaseBinding {
+   readonly serviceId: string
+   readonly period: EnterprisePeriod
+   readonly target: PresentationTarget
++  readonly costVariants?: readonly {
++    readonly key: string
++    readonly ledgerId: string
++    readonly ledgerRevisionId: string
++    readonly ledgerHash: string
++    readonly evaluationRunId: string
++    readonly fingerprint: string
++  }[]
+ }
+ 
+ export interface PresentationSeedReceipt extends EnterpriseScope {
+diff --git a/src/infrastructure/enterprise/presentation-case-catalog.ts b/src/infrastructure/enterprise/presentation-case-catalog.ts
+index d139acf..c0bc7e6 100644
+--- a/src/infrastructure/enterprise/presentation-case-catalog.ts
++++ b/src/infrastructure/enterprise/presentation-case-catalog.ts
+@@ -165,6 +165,20 @@ const seedReceiptSchema = z
+             entityId: uuid,
+             revisionId: uuid,
+           }),
++          costVariants: z
++            .array(
++              z.strictObject({
++                key: z.string().regex(/^[a-z][a-z0-9-]{0,39}$/),
++                ledgerId: uuid,
++                ledgerRevisionId: uuid,
++                ledgerHash: z.string().regex(/^[a-f0-9]{64}$/),
++                evaluationRunId: uuid,
++                fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
++              }),
++            )
++            .min(1)
++            .max(20)
++            .optional(),
+         }),
+       )
+       .max(60),
+@@ -179,6 +193,21 @@ const seedReceiptSchema = z
+       issue('사례 참조가 중복되었습니다.')
+     if (value.datasetVersion !== fixedDataset.version) issue('자료판이 일치하지 않습니다.')
+     for (const binding of value.bindings) {
++      if (binding.costVariants) {
++        if (
++          new Set(binding.costVariants.map((row) => row.key)).size !== binding.costVariants.length
++        )
++          issue('비용 변형의 식별자가 중복되었습니다.')
++        if (
++          binding.target.kind === 'tca_ledger' &&
++          !binding.costVariants.some(
++            (row) =>
++              row.ledgerId === binding.target.entityId &&
++              row.ledgerRevisionId === binding.target.revisionId,
++          )
++        )
++          issue('비용 사례의 주 원장이 변형 참조에 없습니다.')
++      }
+       const definition = fixedDataset.cases.find((row) => row.key === binding.catalogKey)
+       const service = value.services.find((row) => row.key === definition?.serviceKey)
+       if (!service || service.entityId !== binding.serviceId)
+diff --git a/test/unit/application/enterprise/presentation-cases.test.ts b/test/unit/application/enterprise/presentation-cases.test.ts
+index a8da9cd..d7bd621 100644
+--- a/test/unit/application/enterprise/presentation-cases.test.ts
++++ b/test/unit/application/enterprise/presentation-cases.test.ts
+@@ -81,6 +81,46 @@ function setup() {
+ }
+ 
+ describe('현재 권한으로 업무·검토 사례 조회', () => {
++  it('비용 변형의 고정 참조를 보존하고 중복 key·다른 주 원장·결과 금액 주입을 거부합니다', () => {
++    const f = setup()
++    const current = f.receipt.bindings.find((row) => row.catalogKey === 'CS-C02')!
++    const reference = {
++      key: 'period',
++      ledgerId: current.target.entityId,
++      ledgerRevisionId: current.target.revisionId,
++      ledgerHash: 'a'.repeat(64),
++      evaluationRunId: uuid(900),
++      fingerprint: 'b'.repeat(64),
++    }
++    const receipt = {
++      ...f.receipt,
++      bindings: f.receipt.bindings.map((row) =>
++        row.catalogKey === current.catalogKey
++          ? {
++              ...row,
++              target: { ...row.target, kind: 'tca_ledger' as const },
++              costVariants: [reference],
++            }
++          : row,
++      ),
++    }
++    expect(
++      parsePresentationSeedReceipt(receipt).bindings.find(
++        (row) => row.catalogKey === current.catalogKey,
++      )?.costVariants,
++    ).toEqual([reference])
++    const replace = (costVariants: unknown) => ({
++      ...receipt,
++      bindings: receipt.bindings.map((row) =>
++        row.catalogKey === current.catalogKey ? { ...row, costVariants } : row,
++      ),
++    })
++    expect(() => parsePresentationSeedReceipt(replace([reference, reference]))).toThrow()
++    expect(() =>
++      parsePresentationSeedReceipt(replace([{ ...reference, ledgerId: uuid(999) }])),
++    ).toThrow()
++    expect(() => parsePresentationSeedReceipt(replace([{ ...reference, total: '0' }]))).toThrow()
++  })
+   it('비용 사례는 실제 원장의 고정 개정을 연결하고 다른 업무 원장을 섞지 않습니다', async () => {
+     const f = setup()
+     const receipt = {
+diff --git a/test/integration/http/enterprise/presentation-cost-seed.test.ts b/test/integration/http/enterprise/presentation-cost-seed.test.ts
+index c0a8234..d96573d 100644
+--- a/test/integration/http/enterprise/presentation-cost-seed.test.ts
++++ b/test/integration/http/enterprise/presentation-cost-seed.test.ts
+@@ -1,5 +1,8 @@
+ import { afterEach, describe, expect, it } from 'vitest'
+ import { seedPresentationCostCases } from '@/infrastructure/enterprise/presentation-cost-seed'
++import { createPresentationCostBindings } from '@/infrastructure/enterprise/presentation-cost-bindings'
++import { FilePresentationCaseCatalog } from '@/infrastructure/enterprise/file-presentation-case-catalog'
++import { enterpriseTestArtifactDirectory } from '../../../support/enterprise-test-storage'
+ import { TcaLedgerCommands } from '@/application/tca/ledger-commands'
+ import { ExistingPresentationTargetReader } from '@/infrastructure/enterprise/presentation-case-target-reader'
+ import { seedPresentationResourceCases } from '@/infrastructure/enterprise/presentation-resource-seed'
+@@ -50,6 +53,91 @@ describe('전체 비용의 경계·인식·원천·누락 사례 저장', () =>
+     const input = { ...f.input, resources, contracts }
+     const prepared = await seedPresentationCostCases(tcaDeps, evidenceDeps, fxDeps, input)
+     expect(prepared).toHaveLength(6)
++    const bindings = createPresentationCostBindings(f.input, prepared)
++    expect(bindings).toHaveLength(6)
++    expect(bindings.flatMap((row) => row.costVariants ?? [])).toHaveLength(
++      prepared.reduce((sum, row) => sum + row.evaluations.length, 0),
++    )
++    const catalogRoot = enterpriseTestArtifactDirectory('cost-case-bindings')
++    const catalog = new FilePresentationCaseCatalog(catalogRoot)
++    await catalog.save(
++      {
++        format: 'enterprise-presentation-seed/1',
++        organizationId: f.input.organizationId,
++        dataMode: 'demo',
++        sessionId: f.input.sessionId,
++        datasetVersion: f.input.datasetVersion,
++        createdAt: now().toISOString(),
++        state: 'preparing',
++        completedSteps: ['services', 'costs'],
++        services: f.input.services,
++        bindings,
++      },
++      0,
++    )
++    expect((await new FilePresentationCaseCatalog(catalogRoot).get(f.input))?.bindings).toEqual(
++      bindings,
++    )
++    for (const binding of bindings) {
++      expect(binding.target.kind).toBe('tca_ledger')
++      const source = prepared.find((row) => row.catalogKey === binding.catalogKey)!
++      for (const ref of binding.costVariants!) {
++        const variant = source.evaluations.find((row) => row.key === ref.key)!
++        expect(ref).toEqual({
++          key: variant.key,
++          ledgerId: variant.ledger.ledgerId,
++          ledgerRevisionId: variant.ledger.revision.id,
++          ledgerHash: variant.ledger.revision.payloadHash,
++          evaluationRunId: variant.evaluation.id,
++          fingerprint: variant.evaluation.document.fingerprint,
++        })
++      }
++    }
++    const wrongHash = prepared.map((row, index) =>
++      index
++        ? row
++        : {
++            ...row,
++            evaluations: row.evaluations.map((variant) => ({
++              ...variant,
++              evaluation: {
++                ...variant.evaluation,
++                document: {
++                  ...variant.evaluation.document,
++                  inputManifest: {
++                    ...variant.evaluation.document.inputManifest,
++                    ledgerHash: '0'.repeat(64),
++                  },
++                },
++              },
++            })),
++          },
++    )
++    expect(() => createPresentationCostBindings(f.input, wrongHash)).toThrow()
++    const wrongScope = prepared.map((row, index) =>
++      index
++        ? row
++        : {
++            ...row,
++            evaluations: row.evaluations.map((variant) => ({
++              ...variant,
++              evaluation: {
++                ...variant.evaluation,
++                document: {
++                  ...variant.evaluation.document,
++                  scenario: {
++                    ...variant.evaluation.document.scenario,
++                    tca: {
++                      ...variant.evaluation.document.scenario.tca,
++                      organizationId: '00000000-0000-4000-8000-000000000999',
++                    },
++                  },
++                },
++              },
++            })),
++          },
++    )
++    expect(() => createPresentationCostBindings(f.input, wrongScope)).toThrow()
+     const get = (key: string) => prepared.find((row) => row.catalogKey === key)!
+     const result = (key: string, label: string) =>
+       get(key).evaluations.find((row) => row.key === label)!.evaluation.document.result
+diff --git a/src/infrastructure/enterprise/presentation-cost-bindings.ts b/src/infrastructure/enterprise/presentation-cost-bindings.ts
+new file mode 100644
+--- /dev/null
++++ b/src/infrastructure/enterprise/presentation-cost-bindings.ts
+@@ -0,0 +1,104 @@
++import 'server-only'
++import type { PresentationSeedReceipt } from '@/application/enterprise/dtos/presentation-cases'
++import { PlatformError } from '@/application/platform/platform-errors'
++import { readPresentationDataset, parsePresentationSeedReceipt } from './presentation-case-catalog'
++import type { seedPresentationCostCases } from './presentation-cost-seed'
++
++const primaryVariants: Readonly<Record<string, string>> = {
++  'CS-C01': 'partial',
++  'CS-C02': 'period',
++  'CS-C03': 'transition',
++  'CS-C04': 'reconciled',
++  'CS-C05': 'fixed-fx',
++  'CS-C06': 'completed',
++}
++/** 결과 금액을 복제하지 않고 기존 원장·평가의 고정 참조를 연결합니다. */
++export function createPresentationCostBindings(
++  input: Pick<
++    PresentationSeedReceipt,
++    'organizationId' | 'dataMode' | 'sessionId' | 'datasetVersion' | 'services'
++  >,
++  prepared: Awaited<ReturnType<typeof seedPresentationCostCases>>,
++) {
++  if (input.dataMode !== 'demo') throw new PlatformError('FORBIDDEN')
++  const dataset = readPresentationDataset()
++  if (input.datasetVersion !== dataset.version) throw new PlatformError('NOT_FOUND')
++  const definitions = dataset.cases.filter((row) => row.family === 'C')
++  const organizationId = input.organizationId.toLowerCase()
++  if (
++    prepared.length !== definitions.length ||
++    new Set(prepared.map((row) => row.catalogKey)).size !== definitions.length
++  )
++    throw new PlatformError('INTEGRITY_VIOLATION')
++  const bindings = definitions.map((definition) => {
++    const row = prepared.find((value) => value.catalogKey === definition.key)
++    const service = input.services.find((value) => value.key === definition.serviceKey)
++    if (!row || !service || service.entityId !== row.serviceId)
++      throw new PlatformError('INTEGRITY_VIOLATION')
++    const primary = row.evaluations.find((value) => value.key === primaryVariants[definition.key])
++    if (!primary) throw new PlatformError('INTEGRITY_VIOLATION')
++    const costVariants = row.evaluations.map(({ key, ledger, evaluation }) => {
++      const manifest = evaluation.document.inputManifest
++      const plan = evaluation.document.scenario.tca
++      if (
++        !plan ||
++        plan.organizationId !== organizationId ||
++        plan.dataMode !== 'demo' ||
++        plan.ledgerRevisionId !== ledger.revision.id ||
++        plan.ledgerHash !== ledger.revision.payloadHash ||
++        plan.boundaryRevisionId !== ledger.boundary.id ||
++        plan.boundaryHash !== ledger.boundary.payloadHash ||
++        ledger.organizationId !== organizationId ||
++        ledger.dataMode !== 'demo' ||
++        ledger.revision.organizationId !== organizationId ||
++        ledger.revision.dataMode !== 'demo' ||
++        ledger.boundary.organizationId !== organizationId ||
++        ledger.boundary.dataMode !== 'demo' ||
++        ledger.revision.entityId !== ledger.ledgerId ||
++        ledger.revision.boundaryRevisionId !== ledger.boundary.id ||
++        ledger.boundary.target.type !== 'service' ||
++        ledger.boundary.target.serviceId !== service.entityId ||
++        ledger.boundary.target.serviceRevisionId !== service.revisionId ||
++        evaluation.organizationId !== organizationId ||
++        evaluation.dataMode !== 'demo' ||
++        manifest.ledgerRevisionId !== ledger.revision.id ||
++        manifest.ledgerHash !== ledger.revision.payloadHash ||
++        manifest.boundaryRevisionId !== ledger.boundary.id ||
++        manifest.boundaryHash !== ledger.boundary.payloadHash ||
++        evaluation.document.result.recognitionBasis !== ledger.boundary.recognitionBasis
++      )
++        throw new PlatformError('INTEGRITY_VIOLATION')
++      return {
++        key,
++        ledgerId: ledger.ledgerId,
++        ledgerRevisionId: ledger.revision.id,
++        ledgerHash: ledger.revision.payloadHash,
++        evaluationRunId: evaluation.id,
++        fingerprint: evaluation.document.fingerprint,
++      }
++    })
++    return {
++      catalogKey: row.catalogKey,
++      serviceId: row.serviceId,
++      period: primary.ledger.boundary.period,
++      target: {
++        kind: 'tca_ledger' as const,
++        entityId: primary.ledger.ledgerId,
++        revisionId: primary.ledger.revision.id,
++      },
++      costVariants,
++    }
++  })
++  return parsePresentationSeedReceipt({
++    format: 'enterprise-presentation-seed/1',
++    organizationId,
++    dataMode: 'demo',
++    sessionId: input.sessionId,
++    datasetVersion: input.datasetVersion,
++    services: input.services,
++    createdAt: dataset.referenceAt,
++    state: 'preparing',
++    completedSteps: ['services', 'costs'],
++    bindings,
++  }).bindings
++}

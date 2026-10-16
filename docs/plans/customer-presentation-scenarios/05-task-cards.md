@@ -654,3 +654,8 @@ A02의 기존 안건 화면→실제 Next API→전용 디스크 DB 경로에서
 ## 2026-10-16 비용 사례의 고정 원장 참조
 
 비용 사례가 실제 TCA 원장과 개정을 가리키도록 target 종류를 보완했습니다. 현재 이용권과 업무 일치를 검증하며 기존 decision 대상도 보존합니다. 관련5파일33시험·타입·대상lint/서식·계층이 통과했습니다. 원장 화면·보조 참조·전체 adapter는 남고 전체5/84기준을 유지합니다. fixed-targets-implementation.md/source-checkpoint-21.json을 따릅니다.
+
+
+## 2026-10-16 비용 변형의 평가 참조 보존
+
+6개 비용 사례의 모든 변형을 원장 ID/개정/hash·평가 ID/지문으로 보존하고 파일 재개 뒤 대조했습니다. 원장·경계·평가 scenario/manifest와 업무 범위를 확인하며 금액은 receipt에 복제하지 않습니다. 관련7파일40시험·타입·대상lint/서식·계층이 통과했습니다. cost-bindings-implementation.md/source-checkpoint-22.json을 따르며 전체 실행기·화면은 남고 전체5/84기준을 유지합니다.

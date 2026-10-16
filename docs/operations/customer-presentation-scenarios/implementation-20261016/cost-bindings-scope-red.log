@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-cost-seed.test.ts (1 test | 1 failed) 14929ms
+   ❯ 전체 비용의 경계·인식·원천·누락 사례 저장 (1)
+     × 여섯 사례를 기존 원장·평가에 저장하고 같은 준비를 반복해도 기록이 늘지 않는다 14928ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-cost-seed.test.ts > 전체 비용의 경계·인식·원천·누락 사례 저장 > 여섯 사례를 기존 원장·평가에 저장하고 같은 준비를 반복해도 기록이 늘지 않는다
+AssertionError: expected [Function] to throw an error
+ ❯ test/integration/http/enterprise/presentation-cost-seed.test.ts:140:71
+    138|           },
+    139|     )
+    140|     expect(() => createPresentationCostBindings(f.input, wrongScope)).…
+       |                                                                       ^
+    141|     const get = (key: string) => prepared.find((row) => row.catalogKey…
+    142|     const result = (key: string, label: string) =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  12:50:27
+   Duration  25.19s (tests 60%, transform 31%, import 9%)
+

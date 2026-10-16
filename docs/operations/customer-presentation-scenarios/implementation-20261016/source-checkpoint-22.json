@@ -1,0 +1,1227 @@
+{
+  "format": "customer-presentation-source-checkpoint/1",
+  "capturedAt": "2026-10-16T03:54:09.900Z",
+  "complete": false,
+  "previousCheckpoint": "source-checkpoint-21.json",
+  "sourceFiles": [
+    {
+      "path": "src/application/enterprise/dtos/presentation-cases.ts",
+      "sha256": "63366f1fe817783a32dd1e99fce5989a271b9627bee668963088bac7f31c0ff8",
+      "bytes": 3754
+    },
+    {
+      "path": "src/application/enterprise/presentation-case-context.ts",
+      "sha256": "9b7dd26d566934a92286bb8b5f30d4b600eff9ef839a42a5e9e56415f85bc438",
+      "bytes": 1741
+    },
+    {
+      "path": "src/application/enterprise/ports/presentation-case-catalog.ts",
+      "sha256": "185a0ec1d329038c6dfc1de193548faf91b1ea38aabde0caa90d5cf567a9e4c3",
+      "bytes": 890
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-presentation-cases.ts",
+      "sha256": "27b436bb7a85a41766519e74c91cde09b00aa65415d84250cda7c3356dc19563",
+      "bytes": 8587
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-case-catalog.ts",
+      "sha256": "8d2fc22a7a97dcac93c21b20a7692b5a8531e7887e42db2ec5238abef2f504f0",
+      "bytes": 10106
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-case-target-reader.ts",
+      "sha256": "695c0df0dd34d0726454492641e957e05116830a3954f4b4f9b46e587cf20171",
+      "bytes": 4642
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-service-seed.ts",
+      "sha256": "e9f2248657b58331d493e5573662f3bbfafc2e96f8d36770cf6ec87595bde498",
+      "bytes": 8198
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-presentation-cases-api.ts",
+      "sha256": "1423fb634cfaaeb14ad6b708bb9da7f54d60d608c798d3e95c6799a5464b22ef",
+      "bytes": 2611
+    },
+    {
+      "path": "src/infrastructure/reference-data/enterprise-presentation/2026-10-v1/catalog.json",
+      "sha256": "06106501621e535ff2d29e2a387d0b94a82c436b15de419d7f5a580400273a96",
+      "bytes": 21637
+    },
+    {
+      "path": "src/domain/enterprise/organizational-unit-reference.ts",
+      "sha256": "034dc52336d737d5f346b7e460fc100ce16627374c91c5a011eb1e7e1f3cd77a",
+      "bytes": 1180
+    },
+    {
+      "path": "src/application/enterprise/ports/organizational-unit-references.ts",
+      "sha256": "1d32f11a3b082f76720d7c0556ef15e375808f427e431f3ec04f672cd210644e",
+      "bytes": 382
+    },
+    {
+      "path": "src/application/enterprise/use-cases/register-organizational-unit-reference.ts",
+      "sha256": "632ba81d0e66dcb13738c7d0463ffee21e8fa5ac35da2087f0c65866bf3d3812",
+      "bytes": 2712
+    },
+    {
+      "path": "src/infrastructure/db/repositories/organizational-unit-reference-repository.ts",
+      "sha256": "aea949a56e127f317e7967c286c71f21f8dff0fefeb5d3a647d0e6b24845cbb9",
+      "bytes": 2390
+    },
+    {
+      "path": "src/infrastructure/db/schema/organizational-unit-references.ts",
+      "sha256": "5c9753e162b2f481a71da128c70346f5db91d3bd9d460f7c8b2ce0125c278124",
+      "bytes": 1571
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-catalog.test.ts",
+      "sha256": "bf4f83fd53b364f19c6aaf1f0bce012b0003e8885279686017b251f950201494",
+      "bytes": 6460
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-cases-api.test.ts",
+      "sha256": "1e7570fa4eabcde6216eb031c8b624033a72a65d8a67200ca078a52a1491302d",
+      "bytes": 3382
+    },
+    {
+      "path": "test/unit/application/enterprise/presentation-cases.test.ts",
+      "sha256": "b4274a63c5534773d1fc3ed4bacf3f6a8bf0e451a3204c2279f9bba7d3c03956",
+      "bytes": 12408
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-targets.test.ts",
+      "sha256": "f727895893a2f1f4fc2adf7f08bef36c9c6adb1cd26463c555062caf0527b507",
+      "bytes": 3968
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-service-seed.test.ts",
+      "sha256": "ba5b531707dc51a857c3b530a4b92d6295ff5fb3cd732e38ffab067af08f906c",
+      "bytes": 7275
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "sha256": "a5be47494a9e2746a79606884673b50060ff0dff8e6ac4ed1d40e01443c78d7d",
+      "bytes": 9941
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "sha256": "693204ea91df6b75b9dc4e26c15be5bc952a28a29b2536d34e49038438664f33",
+      "bytes": 32876
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-unit-of-work.ts",
+      "sha256": "9c38f0363e2c9c7740299d4e69bbde54d473dda582676da7b2e4cbc7f1a12761",
+      "bytes": 26358
+    },
+    {
+      "path": "src/infrastructure/db/repositories/business-service-repository.ts",
+      "sha256": "f502820cd836aa98324859ea30450852977bbc65c370a3becd705c07ce6c0ccd",
+      "bytes": 26783
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "sha256": "80985c3e43c2a8cd032e049837e93591942352c698908b39b062fb8cb065a1c2",
+      "bytes": 6498
+    },
+    {
+      "path": "drizzle/0085_enterprise_organizational_unit_references.sql",
+      "sha256": "fe94f1f6a56dcf9c0da71128242857adc1f8448b079a42e33cf8300a5254a2b0",
+      "bytes": 3006
+    },
+    {
+      "path": "drizzle/meta/0085_snapshot.json",
+      "sha256": "50f4546df0a869612480bcee006a41bd157870f9ce63f018252ae7fa423c33c3",
+      "bytes": 1144689
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha256": "6f170eb0d2c58250c9b5a504080cc6ba4998073bda3cf04c193a8d0e48c222a8",
+      "bytes": 13987
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "sha256": "5fe32c995165c08a002b97366b468c99ce30e7abd9f054889608e0dde4812f17",
+      "bytes": 147884
+    },
+    {
+      "path": "test/unit/domain/platform/audit/audit-action.test.ts",
+      "sha256": "a99d994833907260bff256af2e9f72a0ff16162f36ccad555a78205460108f70",
+      "bytes": 21185
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-seed-commands.ts",
+      "sha256": "4fe5c121f7303e29e2f00a40a3129ea0fd7091c68bd6f263fca15da5dd133ac6",
+      "bytes": 4521
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-operating-inputs.ts",
+      "sha256": "9f127d5f8112cf40121d73c5984b00322cb1940031b71b4b3642292b7bb8e92d",
+      "bytes": 6444
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-operating-seed.ts",
+      "sha256": "0f36e82dee1937161b96f40aad07d020d7347611ac99e92d51ae2fe3ceeec4d8",
+      "bytes": 7712
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts",
+      "sha256": "61dc319d8f1c5ac42b52bd5cb41db778ce7f003e39603bb96a8fd93f685e9d08",
+      "bytes": 4870
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-operating-seed.test.ts",
+      "sha256": "6454ae07b4dc90098ece50f4c50cd824c5f32f712b3a6c0e0861e38276968f0e",
+      "bytes": 5368
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-resource-usage-summary.ts",
+      "sha256": "234512df22a667c2eedbbd81f19bab1a7151698c67c7464f163ed4a8119bf2ca",
+      "bytes": 3705
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-assumption-evidence.ts",
+      "sha256": "32e8c51d05fb536ccef9adf384f79352dc265d4e5842ca66e7e7c4423ba2831d",
+      "bytes": 6791
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-resource-seed.ts",
+      "sha256": "6c86cd7226b984c143b0e304b6de20f490ae9797336fd2fdcec28daeaf4cfceb",
+      "bytes": 10918
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-contract-seed.ts",
+      "sha256": "2e033cdf94e965fa68d2034a117460f29c006a20a9aa4349ce9937f2b7de9b7a",
+      "bytes": 8243
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-assumption-documents-api.ts",
+      "sha256": "e04ace8d5efcedd4a75b565fa72f2513e96673064e9b482962342ec27698c2d8",
+      "bytes": 5576
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-resource-usage-summary-api.ts",
+      "sha256": "27e949f5f864a2e11a1bfdece6187a9a2e48dbe0c757aa0b368844d7aebc35fc",
+      "bytes": 1810
+    },
+    {
+      "path": "src/app/api/enterprise/evidence/assumption-documents/route.ts",
+      "sha256": "11816c83bedb2e03ac0839c60016f57bd4a70a21134e15960f10117b1e3d19c6",
+      "bytes": 486
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/resource-usage-summaries/route.ts",
+      "sha256": "09d3bc44aa9eaa910bda51273a1787be58271f0724abe6a1097dc19f424f3c13",
+      "bytes": 476
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-commercial-contract-repository.ts",
+      "sha256": "4de4e3bddf4e215e61d2d8ef90bd990062eb1d48b7c05664ce200ae433fffe1d",
+      "bytes": 12415
+    },
+    {
+      "path": "test/support/enterprise-presentation.ts",
+      "sha256": "f2c83f9aed18a6b575e370b334698e9c9eed94d5aade4ac81b7d9238f9b88e11",
+      "bytes": 3760
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-resource-seed.test.ts",
+      "sha256": "65ca4df40fcf74ecc44e1595c44092a3d36e838e9aedf8b5582f3a399edd9b42",
+      "bytes": 6463
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-contract-seed.test.ts",
+      "sha256": "a2f625140ce7f1ee921b5e7344819ab88502191a340e5ad1ec84be0ff2564a76",
+      "bytes": 5646
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts",
+      "sha256": "06b828b9a94398f797754ac2656af09b65b43d3b8c1496f522cc3f9f0ac5c65d",
+      "bytes": 3884
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-decision-seed.ts",
+      "sha256": "affb3ef3e6a378284eda2143763953138f8e08e5a3387f9e4c7366f7820ce0b2",
+      "bytes": 4286
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-portfolio-seed.ts",
+      "sha256": "4e7b7199bc80775296ca7f28807f3a4a5994794145fa39100997f83cb8c48dd5",
+      "bytes": 12971
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-portfolio-seed.test.ts",
+      "sha256": "26fa4972c7b48f2eb672645f95291c4c1cd2511157c60dbe72753a0b03bb6792",
+      "bytes": 7629
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-investment-cash-seed.ts",
+      "sha256": "f684375ae01cdcce4c4ca226a277f31ad8aa1904b6350133b50e26289f84ea59",
+      "bytes": 7641
+    },
+    {
+      "path": "src/infrastructure/db/repositories/owned-planning-evidence.ts",
+      "sha256": "092d945d07990bf50cf880a84f580591e4b8affdd416ec69a879b28e35d57cf6",
+      "bytes": 3073
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-investment-plan-repository.ts",
+      "sha256": "6e048979652b8e1c9ee9e9c589970dbee2024140315f781964e0ae09bdff7bb1",
+      "bytes": 14578
+    },
+    {
+      "path": "src/application/enterprise/ports/investment-plan-repository.ts",
+      "sha256": "df6313b47d55cf67a46885c8d1ace0160519d87f27b62f6906f0dbcef8800a1f",
+      "bytes": 1592
+    },
+    {
+      "path": "src/application/enterprise/ports/investment-unit-of-work.ts",
+      "sha256": "62400c8aad362b4eb62fefb108f024d4c93d90ddea05b476b24e33a57d95939f",
+      "bytes": 2271
+    },
+    {
+      "path": "src/application/enterprise/use-cases/investment-comparisons.ts",
+      "sha256": "06a0b0d888618aacca0446b7b6b7ac7214eafbedb18ad629643486d3fdc9bf29",
+      "bytes": 23103
+    },
+    {
+      "path": "src/infrastructure/reference-data/public-economic/claude-api-2026-10-16.json",
+      "sha256": "8e3a777f6e141d200f7b65d90a07371aac54a11432a3b2d9dafb3e76a00727b8",
+      "bytes": 2161
+    },
+    {
+      "path": "src/infrastructure/enterprise/claude-api-public-reference.ts",
+      "sha256": "75c68a3eff52864c22d57e89fbeaa03c9b7b296b696459592dffacaee22a9646",
+      "bytes": 10733
+    },
+    {
+      "path": "src/infrastructure/enterprise/published-public-economic-registry.ts",
+      "sha256": "d460c9e91aade7bb6522cbe0ae82378c187cc78381090aede096831806431719",
+      "bytes": 13840
+    },
+    {
+      "path": "src/infrastructure/enterprise/published-decision-analysis-public-inputs.ts",
+      "sha256": "c28804d5b5c125ded422a0b32e89fb18cb536bc1b46bde23dae12a6bfb33375f",
+      "bytes": 7063
+    },
+    {
+      "path": "src/application/enterprise/plain-decision-api-price.ts",
+      "sha256": "ca486098038df6c949ec875a3a08a9e7e4e79867d1429721c5c676023b87d48e",
+      "bytes": 647
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-api-price-reference.test.ts",
+      "sha256": "3ad262547baaddae7075583787a2dea303307520abda1135f49c1579e153e7f0",
+      "bytes": 4756
+    },
+    {
+      "path": "test/integration/db/enterprise/published-public-economic.test.ts",
+      "sha256": "ff78bc25ae8e61b9e9e7bbebc0f460f049e6eccb0ecac13ebcaa3ec3e6d98687",
+      "bytes": 14281
+    },
+    {
+      "path": "src/domain/enterprise/service-commercial-plan.ts",
+      "sha256": "a1a12a15fbdc033564bb49016c7cc10043663ac0205c9f3b140fdaeec567fcf5",
+      "bytes": 4691
+    },
+    {
+      "path": "src/domain/enterprise/revenue-dataset.ts",
+      "sha256": "b3b1be438d3cdf0a39c2bd1464b97ae916644a4c57c30723abf92718a840a5fe",
+      "bytes": 5845
+    },
+    {
+      "path": "src/infrastructure/persistence/enterprise-observation-schema.ts",
+      "sha256": "fa13736e2ae3d230786440052a9fe355fb89309155c5415d66d0df8276729cea",
+      "bytes": 6576
+    },
+    {
+      "path": "src/application/enterprise/use-cases/observations.ts",
+      "sha256": "c0fda5d53f713a17d1d39457d6aa212dd9f7b1ee4f207857dec5beab7805a48a",
+      "bytes": 43228
+    },
+    {
+      "path": "src/presentation/enterprise/decision-commercial-screen.tsx",
+      "sha256": "1611208c52761dfaa5eebdbc32725c57789c83f2659b9096733e6941e771d2c3",
+      "bytes": 15278
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-monthly-outcomes.ts",
+      "sha256": "8824a0999fe2df5c7c7f70617de500ea46bb982326a74c3acec759f27ef983b0",
+      "bytes": 8001
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-commercial-seed.ts",
+      "sha256": "e75fce2c1909c923169d117b4545bfaab8facdb79d35af8b1faa591187a51641",
+      "bytes": 12035
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-commercial-inputs.test.ts",
+      "sha256": "7efb6e79ca4c42a88da37c1fc6018be1ed22283a0da9cf828ceb24b281788476",
+      "bytes": 2149
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-commercial-seed.test.ts",
+      "sha256": "2c36d18e8ce75f804b64f49c92f1c3b312fba67afbcf5b48e7e46f5651778261",
+      "bytes": 12431
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-tca-seed.ts",
+      "sha256": "16f94b926360cb8fde01e705583052838fcb90e32a944cb72254568600d122f8",
+      "bytes": 4351
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-cost-seed.ts",
+      "sha256": "f85650d0a7e38022e529b53820bf37bc15de584d381b0baa887d26a0d2315277",
+      "bytes": 22196
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-cost-seed.test.ts",
+      "sha256": "ab1a9501b2e690f117483b43ebbfbcd201615f00e4c6bc8c5aacd4792cc2752f",
+      "bytes": 16140
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-measurement-seed.ts",
+      "sha256": "6e3165c3b51b2006c411aae6a7b4e8f68276a97dea1ff64a07cef920428626d9",
+      "bytes": 6182
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-monthly-inputs.ts",
+      "sha256": "b012871ce419bc5b8efeedba351bf25959e52b45e24dd08d927b4b28567e712e",
+      "bytes": 2794
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-monthly-seed.ts",
+      "sha256": "984613ab8260c151b2067d59391ec44f11cd64517458525b1c41015dca003075",
+      "bytes": 11120
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-quality-seed.ts",
+      "sha256": "ed4e75c67e018f2c6de1d55cd5706b5e3a744324a3af38670bec301a9ebf7918",
+      "bytes": 13599
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-monthly-seed.test.ts",
+      "sha256": "4b202b094b01f82796e7ed2475c9ae4e62c8a674274715465b619a90a6e0ad1f",
+      "bytes": 5287
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-quality-seed.test.ts",
+      "sha256": "73c4e2d2fa8856b94d5f8c81ec12752f65c6bb58016770dcd84ac7505eb0a2bc",
+      "bytes": 6921
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-review-seed.ts",
+      "sha256": "963522f4b3c536f44a2dfa8e569a16514cbd3e37e54277a4260512b3456f087a",
+      "bytes": 22341
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-review-investment-seed.ts",
+      "sha256": "d149533613d6e1d0c8d8205a521d100129c3dd5a44e707166a0fb354d1f220aa",
+      "bytes": 17363
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-project-budget-seed.ts",
+      "sha256": "bbc8156b12fac29b1b391012d4f3d457c6b7b0c9107fa82ee1a0624c26cf9643",
+      "bytes": 5002
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-review-seed.test.ts",
+      "sha256": "ca4b383e675bf4c42c3a573e3c322570ffda7b6d9b63d9a857e858bd4d06a71a",
+      "bytes": 8785
+    },
+    {
+      "path": "src/application/enterprise/use-cases/manage-decision-execution.ts",
+      "sha256": "d562fcf6c6a071edf30d1dd1009410f6927bfd74445e62a3c5b110afcc61d959",
+      "bytes": 17184
+    },
+    {
+      "path": "src/application/enterprise/use-cases/investments.ts",
+      "sha256": "33e7f645037665a806847a30875ad55ac964599abe8bec4386d5ed6c4deeceb5",
+      "bytes": 72737
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-case-repository.ts",
+      "sha256": "29ebb12dbede8a4b11ab8ad51e5bb05131ad6615d234588ea3b3963fc487c9b8",
+      "bytes": 31700
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-budget-link-repository.ts",
+      "sha256": "f864b3c65df0f003e899aabd5d49d1aa1f9ff444092fd56a8fd7b6cfe6cb66cc",
+      "bytes": 35621
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-actuals-seed.ts",
+      "sha256": "df0c462271fe2e58e71ff9e53c71efa2fb51dc392e2569380bc086618ac00d39",
+      "bytes": 10136
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-execution-coverage-seed.ts",
+      "sha256": "e193cf20448524333e960329f9b5f6856219c168a96d187116214f2405a2d30d",
+      "bytes": 10733
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-coverage-feed.ts",
+      "sha256": "aa9f513f6a0d94c70ffa0215b57a55bd96fc03acaad56c27d060388b3f1d97c2",
+      "bytes": 2292
+    },
+    {
+      "path": "src/infrastructure/db/presentation-followup-dependencies.ts",
+      "sha256": "39857680232f640ffefeb1e1e9d8033ab05cce0fb0ddbdb6081b00e77d760fae",
+      "bytes": 1799
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-actuals-seed.test.ts",
+      "sha256": "11f9a9a52a729e0e2c6764bd6754c0e8ec78e365425bcdfa2c7426b91256a990",
+      "bytes": 7495
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-billing-inputs.ts",
+      "sha256": "f401268f63e1787a772437470012c3a26eb1a58384deba8695f1073e450ab4b3",
+      "bytes": 4273
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-billing-seed.ts",
+      "sha256": "ff7deee1f2eb46d6ee6b061a73a7e705819856169c950aabf6456f35ea03adb6",
+      "bytes": 15876
+    },
+    {
+      "path": "src/infrastructure/db/presentation-billing-dependencies.ts",
+      "sha256": "f8d3a9bdc2fd7b6d8296c9ac1b09c41911e3cdefc5f33cf0b4951084c09236f0",
+      "bytes": 1263
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-billing-seed.test.ts",
+      "sha256": "dd193aab8c53edcee57d8b2ccf30109fa272c2b9ad2ade68ea23a677556fd6c0",
+      "bytes": 3724
+    },
+    {
+      "path": "test/unit/infrastructure/presentation-source-scope.test.ts",
+      "sha256": "de43d0e6ba8d246061faa5ce5326eb9b535cd7755feb5c085ecf2149dbcfbe8a",
+      "bytes": 3593
+    },
+    {
+      "path": "src/infrastructure/enterprise/billing-demo-fixtures.ts",
+      "sha256": "b4c0f312d48782842e7c46e67538fb450271d3ebc8c7fdac971e691cb2af0809",
+      "bytes": 4303
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-admission-reader.ts",
+      "sha256": "e908e9b41199b78feca501933bbadfa2c6f839fd1dace567103bda4d929b7a6e",
+      "bytes": 6211
+    },
+    {
+      "path": "drizzle/0086_enterprise_presentation_billing.sql",
+      "sha256": "9b2db2dd3cd28011be3d342965dd37c11d20243f77f2de34697fc44822e13440",
+      "bytes": 10920
+    },
+    {
+      "path": "drizzle/meta/0086_snapshot.json",
+      "sha256": "8060abd81dfad955268187bae7a7ea38b0a3bfccabc066fa6fe6348169492087",
+      "bytes": 1182485
+    },
+    {
+      "path": "src/application/enterprise/use-cases/contract-recognition-policies.ts",
+      "sha256": "89e25029a7f0a31f84b316aff15d2990550673a0803dfcdd718d30266000c24d",
+      "bytes": 11280
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-contract-analysis-seed.ts",
+      "sha256": "2873a52ec3ec1915d0e9cf6acd5c6edbda590222688662d3ef862b4b07ec255b",
+      "bytes": 20166
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-contract-analysis-seed.test.ts",
+      "sha256": "5c85199592abad3da3d3f5af7137179ad712963ed2f94fa367eb2e12c37e486f",
+      "bytes": 12436
+    },
+    {
+      "path": "src/application/enterprise/month-boundary.ts",
+      "sha256": "e7e7a95666a2b5e825a7b59c2c0629e52575426748782896ed7d36f01b6e62a9",
+      "bytes": 2298
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-investment-comparisons-api.ts",
+      "sha256": "be53d25766464ec62226753a9aa014f885d386a5b0b490ae4c1b2858fd431b13",
+      "bytes": 6737
+    },
+    {
+      "path": "src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts",
+      "sha256": "36b2fe38c73c1134e8107793ad71f7ce7937f38f2f854288294bb84c5670bbf9",
+      "bytes": 9386
+    },
+    {
+      "path": "src/app/enterprise/server/server-contract-prepayment-panel.tsx",
+      "sha256": "8bf388d08d71573e17950f1186716444f78b04e9171ab3e8d4e32e3d01e432de",
+      "bytes": 7875
+    },
+    {
+      "path": "src/app/enterprise/server/server-investment-workflows-panel.tsx",
+      "sha256": "30eada852f070ffb7505c091b2c17bb2d92f848f779e2755be55a2a19a0e0b09",
+      "bytes": 45074
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/contract-prepayment-previews/route.ts",
+      "sha256": "43f91fea75904b0372c5768c98bb060e32c4935cf0d0bf485c4ec5b4c9c6f262",
+      "bytes": 231
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-prepayment.test.ts",
+      "sha256": "de60b480d33ad469a5ea2b6256892babc3d403568e7ca57ccf5315add6c928f2",
+      "bytes": 9775
+    },
+    {
+      "path": "test/unit/application/enterprise/month-boundary.test.ts",
+      "sha256": "cd684fdc11d37d00e3d1fdda80064d31a9a97f922e40583fbb284b4a07b4db67",
+      "bytes": 1007
+    },
+    {
+      "path": "test/unit/presentation/server-contract-prepayment-panel.test.tsx",
+      "sha256": "2413ab5e9f641427d908c85353fdf61d800de7d33512c1adb5c695913f03ad14",
+      "bytes": 7461
+    },
+    {
+      "path": "test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts",
+      "sha256": "66a708fccbddba823b96ef49948d913cb6da36189c3aaf86805a9e64e4599a03",
+      "bytes": 3070
+    },
+    {
+      "path": "src/infrastructure/ingestion/fx/fixed-public-ecb-connector.ts",
+      "sha256": "8b8a3f00d7a6bd38d62574c0ece6ae3b05715c6b086ed1f12d4c055d1adeb5e3",
+      "bytes": 5685
+    },
+    {
+      "path": "src/infrastructure/db/public-fixed-fx-services.ts",
+      "sha256": "c1aa29c71f6f52a5c420a59edc68eca69d2c4c9929aeb0bfcc0f581417fb9137",
+      "bytes": 4908
+    },
+    {
+      "path": "src/infrastructure/db/fixed-public-fx-unit-of-work.ts",
+      "sha256": "1f1db6c1da8f50b793bdf36cfed42ff4ebe6596e1f3b1fa2c0c58ff69a48d711",
+      "bytes": 4074
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-public-fixed-fx-api.ts",
+      "sha256": "1d1e9baacd98027883c6dde4fc8a15c10757ad494acae591535b7b958a853233",
+      "bytes": 1984
+    },
+    {
+      "path": "src/application/enterprise/use-cases/prepare-public-fx-reference.ts",
+      "sha256": "af7df682b056b2c2ea983af3c0b31faae37722e2c56c619624c2b888bf241a8b",
+      "bytes": 5803
+    },
+    {
+      "path": "src/infrastructure/ingestion/registered-source-connectors.ts",
+      "sha256": "eccbea52415ce8296d7cf29e01ffca67304c75fff72fcef136f1986e0f544792",
+      "bytes": 12098
+    },
+    {
+      "path": "src/infrastructure/reference-data/public-economic/ecb-fx-2026-10-15.json",
+      "sha256": "73cb9b5a70dd6b04a3d3b40c4a9beb49fd6458a3d84f4d97967454253e4d15b3",
+      "bytes": 4057
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-contract-fx-seed.ts",
+      "sha256": "25e7077aeb992245b5f28f2f742771c30d5156293e22bca93e35fed202f02b20",
+      "bytes": 10265
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/public-fx-revisions.test.ts",
+      "sha256": "8679618dd87990eb84fd8672cc9e0f3a930b24b9af52bacf6252df1e66452237",
+      "bytes": 3482
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-contract-fx-seed.test.ts",
+      "sha256": "5b174e40235ea002cf60245d37ecebdb1c67f79ba3648a479d200983b252ee9b",
+      "bytes": 10419
+    },
+    {
+      "path": "src/application/enterprise/use-cases/manage-decision-work-items.ts",
+      "sha256": "f5b08ab648d29ee8cb479e2179846e63d0be473ab4c118847bd578abd21f4db4",
+      "bytes": 25522
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-renewal-seed.ts",
+      "sha256": "d1326e6ecdb73681603d9791dd927ce341e9ec0df7d20087ee35bdf051158000",
+      "bytes": 19793
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-renewal-seed.test.ts",
+      "sha256": "aafd642ded776f790021609594453a7e89051eab83adcdec6662aae902def77f",
+      "bytes": 9480
+    },
+    {
+      "path": "test/integration/http/enterprise/work-item-offset-time.test.ts",
+      "sha256": "14cca34a3830fc92fbe3621927918b366f8c4d2ce76144b83c8366434fea2919",
+      "bytes": 3810
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-transition-seed.ts",
+      "sha256": "cc891240237976e0d19e9ded453b81fe78ed44c6299a3114c86cc67bcf830251",
+      "bytes": 17465
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-transition-seed.test.ts",
+      "sha256": "4a9591c00df07ae87e9a004aaf693b337577152aac2beeac323e866db9146878",
+      "bytes": 4509
+    },
+    {
+      "path": "src/application/enterprise/mappers/observed-api-billing-pricing.ts",
+      "sha256": "5ba0ee21ae2c98511f62de44582d4eab547768825fa1c38bd394f2ae10a193de",
+      "bytes": 4059
+    },
+    {
+      "path": "src/application/enterprise/use-cases/preview-observed-api-cost.ts",
+      "sha256": "f5dc0adcdeeced803dfc52fe2e4d279dbeece31d8558f1b397a55b8ce4dfc9ac",
+      "bytes": 10622
+    },
+    {
+      "path": "src/application/enterprise/use-cases/prepare-public-api-price-evidence.ts",
+      "sha256": "eea4d7bd6755c8e33fd0532e61d386c9a5ab1ebf8b889a67f93a9001ec562e32",
+      "bytes": 5631
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-public-economic-references-api.ts",
+      "sha256": "094ad21376ca9fbf48a1bf28839fda838d96023cfa6d8f67090da3ea1b75ba84",
+      "bytes": 9352
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-public-economic-bootstrap-api.ts",
+      "sha256": "4f68ceb53a476f4e4238917f5b225bcb51149e92d50f92e84a56124bc89b8336",
+      "bytes": 5504
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-api-seed.ts",
+      "sha256": "23d8dcfd8973973e3689f4c20ad16620972b30da53a24ce10bd279a98879ef5d",
+      "bytes": 21216
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/api-cost-preview/route.ts",
+      "sha256": "817686e57741c78c8596a09d168f0f59a4c04c3b413a1c5d7a9b4dd658db68e5",
+      "bytes": 187
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/api-price-capture/route.ts",
+      "sha256": "0ed8f001bbe2451a257e1ed8376b0a7a46cd09973d622b00a70d88b73ffa4f1d",
+      "bytes": 259
+    },
+    {
+      "path": "test/unit/application/enterprise/observed-api-billing-pricing.test.ts",
+      "sha256": "b3e5da73fedc5ea7def2d3d91ec7d9803d9df5a9982917fe8852d6c67c977ca1",
+      "bytes": 5067
+    },
+    {
+      "path": "test/integration/http/enterprise/observed-api-cost-preview.test.ts",
+      "sha256": "9317dc7ac893ec06c2ec49fb8dc55251521e14e897e7e168cbd7fd3a4aa1cab8",
+      "bytes": 9058
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-api-seed.test.ts",
+      "sha256": "14f726906adefe1d5321b96ce0a2a820dac2f675ab3dec1991a5eccb1559e2a4",
+      "bytes": 8324
+    },
+    {
+      "path": "src/domain/enterprise/decision-case.ts",
+      "sha256": "a246350827517297fb533c67d5596560f8d96d5591926f3e0794b3de828f4bd7",
+      "bytes": 12407
+    },
+    {
+      "path": "src/domain/enterprise/alternative.ts",
+      "sha256": "49e2b94c89e9360a047fb7a612ddc4a291bba84470d5a019337e9bcf27f8fc14",
+      "bytes": 14716
+    },
+    {
+      "path": "src/domain/enterprise/decision-evaluation.ts",
+      "sha256": "7a107d64330c216b918f60aa51fe3aef4024d19a39598b97b457d3efd107f4b2",
+      "bytes": 16651
+    },
+    {
+      "path": "src/application/enterprise/dtos/decisions.ts",
+      "sha256": "58db8c9431d4e6684ad90db187976007ee883356201b5ce15b01e3d635d34836",
+      "bytes": 5206
+    },
+    {
+      "path": "src/application/enterprise/use-cases/decisions.ts",
+      "sha256": "85e525d8a05d07b72d173d71f2de25916fde9e7f942824d0d40fe06797c5f769",
+      "bytes": 64828
+    },
+    {
+      "path": "src/application/enterprise/require-fixed-alternative-lineage.ts",
+      "sha256": "713401f9cfbc379bc8a8cd4f307daf7018ecb110dddd8561e30e77b2118285fc",
+      "bytes": 3945
+    },
+    {
+      "path": "src/infrastructure/persistence/decision-case-schema.ts",
+      "sha256": "50b7f3559ab9241b543b48f37798a62058805ac45f0f08ac3a38d9f66039b1d7",
+      "bytes": 12313
+    },
+    {
+      "path": "src/infrastructure/persistence/token-supply-chain-schema.ts",
+      "sha256": "46f9d9c6ab6b596d5ca55ff46f715dc2a8f94c8837cd49dbd48c8448ae6e1698",
+      "bytes": 17471
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+      "sha256": "de234050e0b89b01bc0e9a8472b6b42fc0b7baac04eafd4fbe92056e4f6ee6db",
+      "bytes": 21271
+    },
+    {
+      "path": "src/application/enterprise/decision-workflow-engine-artifact.ts",
+      "sha256": "6b416af53e8aa2c2d5796fd9c374a412aa973893d967ba4632b72ff13936822f",
+      "bytes": 232
+    },
+    {
+      "path": "src/application/enterprise/decision-workflow-engine-artifact.json",
+      "sha256": "09677b0077be4ad93b87995b6febda5ff8f8d556266fafe26af99fad201592b9",
+      "bytes": 4206
+    },
+    {
+      "path": "src/infrastructure/enterprise/decision-workflow-engine-registry.ts",
+      "sha256": "0a51086c758a2b9344cde9cd4288038cd0aa76bab7500a375120b4b1bf8a416c",
+      "bytes": 2351
+    },
+    {
+      "path": "src/app/enterprise/decision-supply-chain-comparison.tsx",
+      "sha256": "adbafdab3a2ac8c90a8c58cecff7bd7b53c669f1d588852d0ade4769a4eec269",
+      "bytes": 29394
+    },
+    {
+      "path": "src/presentation/enterprise/decision-preview-summary.tsx",
+      "sha256": "c9825910af41c36915ca6d66eee9dbe57aaa191670203e4da7967aa23a420565",
+      "bytes": 3970
+    },
+    {
+      "path": "src/presentation/enterprise/decision-workspace-screen.tsx",
+      "sha256": "ac9f87b02f1115377fa8b0a4f882fc5400ba3cd6205436669bf8de7071382d29",
+      "bytes": 27467
+    },
+    {
+      "path": "src/presentation/enterprise/supply-chain-display-labels.ts",
+      "sha256": "9b7c1a72bf875d6b997262631dc056aebc15c19ec00ba7e954b684b51265edd9",
+      "bytes": 1680
+    },
+    {
+      "path": "src/application/tca/engine-artifact.ts",
+      "sha256": "c5e302571301c4dc339ef71d8489cf21bff37df1542797476696c78062405781",
+      "bytes": 192
+    },
+    {
+      "path": "src/application/tca/engine-artifact.json",
+      "sha256": "1d9637f4e9c69091d0894b5c024019a96f4e12c274baedf8fdf78219a28c3656",
+      "bytes": 12416
+    },
+    {
+      "path": "src/application/enterprise/decision-analysis-engine-artifact.ts",
+      "sha256": "5d18ad15108fc96e1d6f5e23cbded7b833d304bee629b96f2d57575c0bea9d33",
+      "bytes": 232
+    },
+    {
+      "path": "src/application/enterprise/decision-analysis-engine-artifact.json",
+      "sha256": "b2c2617a43b3c2f2a7fb54b8972c69856a1ab1200bc0449891472c84dfa1a3e8",
+      "bytes": 11993
+    },
+    {
+      "path": "src/application/enterprise/decision-multi-axis-engine-artifact.ts",
+      "sha256": "f16c1f4ab2efb9e76c82ff2cbbe68bb9273ac30c16c7963dfea7f28f9d562aee",
+      "bytes": 236
+    },
+    {
+      "path": "src/application/enterprise/decision-multi-axis-engine-artifact.json",
+      "sha256": "8458baee7ff90f262d01f858d27a603b1b1f9adef50a3b260b271a3fbfaed2c5",
+      "bytes": 6433
+    },
+    {
+      "path": "src/application/enterprise/portfolio-engine-artifact.ts",
+      "sha256": "807b21cbc06f924a981309d9703eede2b405d9b5943cae2d46f40459e0c1269a",
+      "bytes": 223
+    },
+    {
+      "path": "src/application/enterprise/portfolio-engine-artifact.json",
+      "sha256": "6d883887f54d9dea9f84dc599a86574188b83e1b960d7934002fc7c29c10021c",
+      "bytes": 4535
+    },
+    {
+      "path": "src/application/enterprise/supply-chain-engine-artifact.ts",
+      "sha256": "5fe80424d6059337069cb147fed4e3beba2c61a7f8810266e92306ba3f00be5f",
+      "bytes": 222
+    },
+    {
+      "path": "src/application/enterprise/supply-chain-engine-artifact.json",
+      "sha256": "9abb004cf08f988c4019c24aadc19dcf66e014887ed8097f121ec7ac920dcec8",
+      "bytes": 13332
+    },
+    {
+      "path": "src/infrastructure/tca/engine-artifact-registry.ts",
+      "sha256": "bb215642980dbf39fcb225a60f7d1ba50b0ff2171bc482b4efa000cd21605805",
+      "bytes": 6922
+    },
+    {
+      "path": "src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+      "sha256": "9bc9f9821766fb9155a8df247206b48439f56ce64305513f62e2defde252275f",
+      "bytes": 11384
+    },
+    {
+      "path": "src/infrastructure/enterprise/decision-multi-axis-engine-registry.ts",
+      "sha256": "f3b5aa6bf4436cd9c9751bd5446268d7b2f6f47896e65ca74b656299e7085239",
+      "bytes": 1853
+    },
+    {
+      "path": "src/infrastructure/enterprise/portfolio-engine-registry.ts",
+      "sha256": "cec617270e38aece0e8ff6703a1544c8245fc4f5f4f2d77c8799aff846d13129",
+      "bytes": 2308
+    },
+    {
+      "path": "src/infrastructure/enterprise/supply-chain-engine-registry.ts",
+      "sha256": "8ba0428c2626991ae4a9437d508af11c7e90f5cc7f3e1b19cb6134c22c4d314e",
+      "bytes": 2121
+    },
+    {
+      "path": "src/app/enterprise/server/server-decision-panel.tsx",
+      "sha256": "22e63b11de048b85c31de8c3a97a49474a4b89914fd345af339449ac3315ec32",
+      "bytes": 17540
+    },
+    {
+      "path": "test/unit/presentation/enterprise/server-decision-preview.test.tsx",
+      "sha256": "a21f53b3953f3a1d4b2ed2b9080c531d0eeacd67e7c3efa0482ec852be8f74d8",
+      "bytes": 10141
+    },
+    {
+      "path": "test/unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts",
+      "sha256": "f4d4a3e517b11ad8ea3e7e7ffc045e763ac26521552de100b1f783184ab0e42a",
+      "bytes": 4877
+    },
+    {
+      "path": "package.json",
+      "sha256": "41d8dc29218201bc04c31ba1f979907269c8ccdb30ffd310599266c01fcb3903",
+      "bytes": 7862
+    },
+    {
+      "path": "scripts/archive-decision-workflow-6a1082-engine.mjs",
+      "sha256": "50ceb857335c806033b4567b1176dc1e9b73c6cb388a10372df5841f1382783d",
+      "bytes": 4159
+    },
+    {
+      "path": "scripts/archive-response-time-predecessors.mjs",
+      "sha256": "1e054702efd2a04ffa47bd0499c378c3b66306dd9fb17d7275d881071cb60637",
+      "bytes": 6937
+    },
+    {
+      "path": "test/unit/domain/enterprise/response-time-constraint.test.ts",
+      "sha256": "ca85c8ba01548d74ef4301cd3de59698f29899e8c5fd8ce3a8c6a9a1ff41cbb0",
+      "bytes": 2848
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/response-time-archive-compatibility.test.ts",
+      "sha256": "0cc8f92eb19de5d03366a3b5806af43d570a78cd1ed90bd261965eded7b6494e",
+      "bytes": 8760
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-workflow-6a1082.mjs",
+      "sha256": "de38147b0bf2e6abc711a02b38860f20c6170a302f4b45d1c914be5f61f3c4aa",
+      "bytes": 74338
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-workflow-6a1082.json",
+      "sha256": "f541111c574b4a852c4978bf54b128d7a8ac13e0b6b6185c887d0347d22c5569",
+      "bytes": 4712
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-workflow-6a1082.d.mts",
+      "sha256": "a3f2f1e15fbcd9dd8101d6c6b9190175b85dd80da6154f50ac15d9e9c97c2e73",
+      "bytes": 199
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-449971.mjs",
+      "sha256": "68da07bd40cbd41e6cc7eae3c8d4fb0eb8e8feadc3b83ee83b072f9f946e1cb6",
+      "bytes": 140498
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-449971.json",
+      "sha256": "fec3ddcdade66f45f7b8b154d93e7dbc5db2a6606f32ebf487afd9e58d7f5093",
+      "bytes": 526379
+    },
+    {
+      "path": "src/infrastructure/tca/archives/tca-449971.d.mts",
+      "sha256": "b2547d8c7196e98f590880cf9a07fa74608c6a31ff1fc8d24941780e97a8ca6b",
+      "bytes": 212
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-042230.mjs",
+      "sha256": "8fcb26d1b763b1f7d911f8e880292c1fb81e5ee1e86442d1c85a9ab1aa937110",
+      "bytes": 143071
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-042230.json",
+      "sha256": "87aa20335245b28e69ad0e95494afd14f8bdd724b17dc8936bd026ccea3ccf41",
+      "bytes": 464197
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-analysis-042230.d.mts",
+      "sha256": "b2b50f3da78fc3268f146ea60a91481ea87f8b78480b4351703f41cc0d114df6",
+      "bytes": 727
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-multi-axis-184699.mjs",
+      "sha256": "d0d8413d736f1448cfb64716d05aa685a7d31bf1d0bb95cef8a35a04b54c2031",
+      "bytes": 96739
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-multi-axis-184699.json",
+      "sha256": "e0b2ec226e9b1da2c3549336501d99c744bb8bd9fbdafe9dc6e10e8dea436d43",
+      "bytes": 233040
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/decision-multi-axis-184699.d.mts",
+      "sha256": "d854d21f53d4e4f7048a2b15e30069f950141c4a1510428dec1df342f21ef1dc",
+      "bytes": 239
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/enterprise-portfolio-eb4e4c.mjs",
+      "sha256": "4230b6ad521e1885f785637be15ee6cb88598cdbd7edeac66f2f54a67b0ca859",
+      "bytes": 88955
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/enterprise-portfolio-eb4e4c.json",
+      "sha256": "40fb53dd0e7eb25c98fadf5f6c0aca299251be044ad879603f8df22e36b06fea",
+      "bytes": 182487
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/enterprise-portfolio-eb4e4c.d.mts",
+      "sha256": "3ce8385f2da5732d4665de36cada59447760b0507063d79b1a1d257122ba9cb1",
+      "bytes": 342
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/supply-chain-e77b60.mjs",
+      "sha256": "d17856a8d6c203421a1b4ddab551caa9b73ff0a726ab8bb49161bbe28adca617",
+      "bytes": 99363
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/supply-chain-e77b60.json",
+      "sha256": "98e99d2a20ebb2da30dd98a53a267b31d70519b1a83ad8f1a0aa836115ff5e97",
+      "bytes": 578443
+    },
+    {
+      "path": "src/infrastructure/enterprise/archives/supply-chain-e77b60.d.mts",
+      "sha256": "5a328ef363187fb42bd49f1710f79253db250edc6f544efe13312eec9f14d7bd",
+      "bytes": 189
+    },
+    {
+      "path": "src/application/enterprise/mappers/observed-gpu-capacity.ts",
+      "sha256": "22372a0deb0ec384af726125f3f47fbb4b0f245f1ab6cdf50f7c4c111d7714c7",
+      "bytes": 6883
+    },
+    {
+      "path": "test/unit/application/enterprise/observed-gpu-capacity.test.ts",
+      "sha256": "c4a3a1a94d2bc5de877101f84db660120175cf3f34613c1f077eea9760ff6801",
+      "bytes": 5632
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts",
+      "sha256": "dee10a6cc65fb963261a73458f993ec8a86c0c596faf784ada83fd363aaf876d",
+      "bytes": 1836
+    },
+    {
+      "path": "src/infrastructure/enterprise/pinned-benchmark-economic-registry.ts",
+      "sha256": "640dabc2377a2cd61cf78827a91199802879bca523cfe5e71ee327f053d1195b",
+      "bytes": 4644
+    },
+    {
+      "path": "src/application/enterprise/use-cases/preview-observed-gpu-cost.ts",
+      "sha256": "9a4595a665f83f16fd6e6bbe711f5da79385530c9883b7fd038c3dba9b668d80",
+      "bytes": 10187
+    },
+    {
+      "path": "src/application/enterprise/use-cases/prepare-public-capacity-evidence.ts",
+      "sha256": "aff6239ee964fd1382d5be2da0d31b5bdd21f34ff1c155e048500e23bdcc2551",
+      "bytes": 5485
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/gpu-cost-preview/route.ts",
+      "sha256": "01209206744f3a7b41e5d4525dc6c2d77d9830bd7300d8fd4aea7c770292bbe5",
+      "bytes": 187
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/capacity-capture/route.ts",
+      "sha256": "95458083c718b9de2683872c789af01eed49c5b6fcce197db8249bd88bf59b72",
+      "bytes": 259
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-gpu-seed.ts",
+      "sha256": "5fafc766e7e32f5e720d6fb7afba91acff28054ce8f03cb15432f67b73410597",
+      "bytes": 16472
+    },
+    {
+      "path": "test/integration/http/enterprise/observed-gpu-cost.test.ts",
+      "sha256": "72a5aeefa0cb6e11d20a2896629253685c63575aa2fa98339efff0de7bd67861",
+      "bytes": 10204
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-gpu-seed.test.ts",
+      "sha256": "d6a9f471935f74dfbd4fdf80ca74a9286f57a0505ad0cd9d68522cb32110c60a",
+      "bytes": 6913
+    },
+    {
+      "path": "src/infrastructure/enterprise/file-presentation-case-catalog.ts",
+      "sha256": "99069cd72a68e93f2e75b1ba0f134145aede227bf444fad901341b1ecd631c95",
+      "bytes": 7272
+    },
+    {
+      "path": "src/infrastructure/db/presentation-runtime-database.ts",
+      "sha256": "d9060038d5cf31bb8be8f71c0c07e4620ea64c8eb2f11f3f2747edaf8ea0db42",
+      "bytes": 8801
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/file-presentation-case-catalog.test.ts",
+      "sha256": "93fd79ab020375ac784e2849223764b8e1d10f79dc5ea2fdf37f3a2ec9399fa9",
+      "bytes": 4717
+    },
+    {
+      "path": "test/integration/db/enterprise/presentation-runtime-storage.test.ts",
+      "sha256": "83b1f2d2c8e2e996389744c23ffe88e6fb75254323f41b3737da2a44aea74557",
+      "bytes": 4426
+    },
+    {
+      "path": "test/support/project-http.ts",
+      "sha256": "ee6ec7af82ad8d6c89c7eeb2207bc63f1e9cee3e31f5b64f2405e3a40b545b93",
+      "bytes": 5742
+    },
+    {
+      "path": "src/application/enterprise/dtos/local-presentation.ts",
+      "sha256": "0fa870c3c06db4303ae4e3c79f1bca0031b95ce0dc00a206a4bf648cf37c07fd",
+      "bytes": 436
+    },
+    {
+      "path": "src/infrastructure/enterprise/local-presentation-runtime.ts",
+      "sha256": "17e9caffdd0fbd4dede73198ceeefcf39ac5e8ac87c23e17e4a81e515a8005fc",
+      "bytes": 2695
+    },
+    {
+      "path": "src/presentation/enterprise/presentation-navigation-context.tsx",
+      "sha256": "624ac5a7c2cbcd7fba0cedfb9af120b93771ed7694dfbd3754ee3525aebfc1fa",
+      "bytes": 453
+    },
+    {
+      "path": "src/app/enterprise/presentation-case-client.tsx",
+      "sha256": "b55cc903a4914455295d3681f3cfff40c6585019c187867d2fe914f1d57d662c",
+      "bytes": 2091
+    },
+    {
+      "path": "src/app/enterprise/presentation/page.tsx",
+      "sha256": "b24ba5e328953c293f5011b773f1569aa54dd6b3b6e4c3b6a25038fcda70586c",
+      "bytes": 900
+    },
+    {
+      "path": "scripts/presentation.mjs",
+      "sha256": "dd0deff82b532803998c8a065096b5178afee774db8300c1702dbdcfb93d94d6",
+      "bytes": 2713
+    },
+    {
+      "path": "test/support/presentation-runtime-entry.ts",
+      "sha256": "bfb22ea24cc980220c926eadb68c53270f6b5bc0157e9740e9c6aa698ee7baa1",
+      "bytes": 7424
+    },
+    {
+      "path": "test/support/presentation-runtime-server.ts",
+      "sha256": "06a09cd34b9c8e3bc10652737c6be84752f0a80b322d862899dfce7dab9cf208",
+      "bytes": 13749
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/local-presentation-runtime.test.ts",
+      "sha256": "6f57f6ed7812165b76d29653cd5abbd110e01cf26a81b0b5c3cb0b28203ca167",
+      "bytes": 2776
+    },
+    {
+      "path": "src/presentation/enterprise/enterprise-shell.tsx",
+      "sha256": "94de37c9479c9a70129d1053700e9f09fab269aea3b90454ee29a22d02e089f7",
+      "bytes": 21284
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-seed-coordinator.ts",
+      "sha256": "9cf4c781e37d6ad25363cbbd3de9b83207593e6095b92d738b4c28e97a654b4a",
+      "bytes": 6222
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-seed-coordinator.test.ts",
+      "sha256": "026e4ca196898a01c5af12afc7de742cb70601324002a4e75c880c73d8982e92",
+      "bytes": 7173
+    },
+    {
+      "path": "test/integration/http/enterprise/presentation-seed-coordinator.test.ts",
+      "sha256": "310aa465c3078bc01da83b0ae435cdec3366f948940cce85decaaa70aae9d004",
+      "bytes": 6776
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-cost-bindings.ts",
+      "sha256": "c9df79069cc022ce17ac4a28a1a76e6cdd9f0ce33ab21216a20105b1f1c943e9",
+      "bytes": 4542
+    }
+  ],
+  "previousSourceFilesUnchanged": 225,
+  "changedFromCheckpoint21": [
+    "src/application/enterprise/dtos/presentation-cases.ts",
+    "src/infrastructure/enterprise/presentation-case-catalog.ts",
+    "test/unit/application/enterprise/presentation-cases.test.ts",
+    "test/integration/http/enterprise/presentation-cost-seed.test.ts"
+  ],
+  "newOwnershipPaths": ["src/infrastructure/enterprise/presentation-cost-bindings.ts"],
+  "counts": {
+    "catalogCases": 60,
+    "tasks": 28,
+    "acceptanceCriteria": 84,
+    "verifiedCriteria": 5,
+    "ownedSourceFiles": 230
+  },
+  "scope": "Six cost cases retain all original ledger/evaluation variants as reference-only metadata. Cross-scope scenario/manifest/ledger mismatch is rejected; actual file catalog reopen preserves references. Full coordinator and rendering remain pending.",
+  "checks": {
+    "regression": {
+      "log": "cost-bindings-regression.log",
+      "files": 7,
+      "tests": 40,
+      "exitCode": 0
+    },
+    "typecheck": {
+      "log": "cost-bindings-typecheck.log",
+      "exitCode": 0
+    },
+    "lint": {
+      "log": "cost-bindings-lint.log",
+      "files": 5,
+      "exitCode": 0
+    },
+    "format": {
+      "log": "cost-bindings-format.log",
+      "files": 5,
+      "exitCode": 0
+    },
+    "architecture": {
+      "log": "cost-bindings-architecture.log",
+      "modules": 2633,
+      "dependencies": 15318,
+      "exitCode": 0
+    },
+    "actualRed": {
+      "log": "cost-bindings-scope-red.log",
+      "reason": "Scenario organization mismatch was not checked by first adapter version."
+    },
+    "diagnostics": ["cost-bindings-red.log", "cost-bindings-green.log"],
+    "native": "Existing six-case cost seed + TCA target reads + durable reference-file reopen, with original numeric/unknown/rights/idempotency regressions preserved.",
+    "browser": false,
+    "newDiskDatabases": 0,
+    "newMigration": false,
+    "productionApplied": false,
+    "freshBuild": false,
+    "fullQualityGate": false
+  },
+  "productFilesCommitted": false,
+  "containsPreExistingDirtySource": true,
+  "ownedChangesPatch": "cost-bindings-owned-changes.patch",
+  "patchFiles": {
+    "modified": 4,
+    "added": 1
+  },
+  "preimages": "before-cost-bindings/manifest.json",
+  "remaining": [
+    "Whole sixty-case adapters/checksum and other auxiliary refs",
+    "Ledger page and scoped runtime bootstrap for multi-case views",
+    "Catalog/menu/direct URL, A03/A04/A05 conditions, business asOf, CSV/12 journeys, J06 process crash, fresh build/full gates"
+  ]
+}
