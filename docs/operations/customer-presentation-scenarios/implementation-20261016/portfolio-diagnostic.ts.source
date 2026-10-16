@@ -1,0 +1,16 @@
+import { it } from 'vitest'
+import { createPresentationFixture } from '../../../support/enterprise-presentation'
+import { seedPresentationResourceCases } from '@/infrastructure/enterprise/presentation-resource-seed'
+import { seedPresentationPortfolioCases } from '@/infrastructure/enterprise/presentation-portfolio-seed'
+import type { EnterpriseTransactionalPorts } from '@/application/enterprise/ports/enterprise-unit-of-work'
+it('투자 저장 거부의 최초 지점을 확인한다', async()=>{
+  const f=await createPresentationFixture()
+  try {
+    const uow=f.deps.unitOfWork
+    const intercept = (tx:EnterpriseTransactionalPorts) => new Proxy(tx,{get(target,key){if(key!=='portfolios')return Reflect.get(target,key);return new Proxy(target.portfolios,{get(repo,k){if(k!=='insertEvaluation')return Reflect.get(repo,k);return async(...args:Parameters<typeof repo.insertEvaluation>)=>{try{return await repo.insertEvaluation(...args)}catch(e){console.error('PORTFOLIO_FIRST_FAILURE',e instanceof Error && 'cause' in e ? e.cause : e);throw e}}}})}})
+    const wrapped={run:<T>(work:(tx:EnterpriseTransactionalPorts)=>Promise<T>)=>uow.run(tx=>work(intercept(tx))),readSnapshot:uow.readSnapshot.bind(uow),writeSnapshot:<T>(work:(tx:EnterpriseTransactionalPorts)=>Promise<T>)=>uow.writeSnapshot(tx=>work(intercept(tx)))}
+    const deps={...f.deps,unitOfWork:wrapped,idempotency:{...f.deps.idempotency,unitOfWork:wrapped}}
+    const resources=await seedPresentationResourceCases(deps,f.evidenceDeps,f.input)
+    await seedPresentationPortfolioCases(deps,f.evidenceDeps,{...f.input,resources})
+  } finally {await f.database.close()}
+},120000)

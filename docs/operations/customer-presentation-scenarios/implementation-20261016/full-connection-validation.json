@@ -1,0 +1,25 @@
+{
+  "format": "customer-presentation-connection-validation/1",
+  "checkedAt": "2026-10-16T06:47:48.658302+00:00",
+  "status": "pass",
+  "scope": "plan and evidence consistency only; product completion false",
+  "counts": {
+    "catalogCases": 60,
+    "browserReadCases": 60,
+    "csvCases": 60,
+    "csvRows": 25236,
+    "tasks": 28,
+    "acceptanceCriteria": 84,
+    "verifiedCriteria": 21,
+    "ownedSourceFiles": 253
+  },
+  "checks": {
+    "acceptanceJsonCsvAgreement": true,
+    "allVerifiedCriteriaHaveExistingEvidence": true,
+    "all60CsvHashes": true,
+    "caseMatrixAgreement": true,
+    "priorSourceChangesHaveMatchingPreimages": true,
+    "legacyProfileUnchanged": true
+  },
+  "productComplete": false
+}

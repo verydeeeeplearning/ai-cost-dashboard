@@ -1,0 +1,14 @@
+'use client'
+
+import { createContext, useContext, type ReactNode } from 'react'
+const context = createContext<{ readonly homeHref: string } | null>(null)
+export const usePresentationNavigation = () => useContext(context)
+export function PresentationNavigationProvider({
+  value,
+  children,
+}: {
+  readonly value: { readonly homeHref: string }
+  readonly children: ReactNode
+}) {
+  return <context.Provider value={value}>{children}</context.Provider>
+}

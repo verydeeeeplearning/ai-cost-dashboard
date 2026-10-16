@@ -1,0 +1,47 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/observation-commercial-coverage.test.ts (30 tests | 1 failed | 29 skipped) 21217ms
+   ❯ E06 상품·매출 누락 branch의 production 저장 계약 (30)
+     × 청구 단위 대응을 모르면 입력은 보존하고 유효완료 단가를 산정하지 않는다 21214ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/observation-commercial-coverage.test.ts > E06 상품·매출 누락 branch의 production 저장 계약 > 청구 단위 대응을 모르면 입력은 보존하고 유효완료 단가를 산정하지 않는다
+AssertionError: expected { …(4) } to match object { unitEconomics: { …(2) } }
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "unitEconomics": {
++   "planRevisionId": "fa01a179-37ba-43a1-b354-e9c2578bdfc6",
++   "result": {
++     "observedRevenue": null,
+      "reasonCode": "UNIT_MAPPING_UNKNOWN",
+      "status": "unknown",
+    },
++   "revenue": {
++     "reasonCode": "REVENUE_MISSING",
++     "status": "unknown",
++   },
++   "syntheticDependency": true,
+  }
+
+ ❯ test/integration/db/enterprise/observation-commercial-coverage.test.ts:127:43
+    125|       revisionId: view.revision.id,
+    126|     })
+    127|     expect(coveragePassed(response, 200)).toMatchObject({
+       |                                           ^
+    128|       result: { status: 'unknown', reasonCode: 'UNIT_MAPPING_UNKNOWN' …
+    129|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed | 29 skipped (31)
+   Start at  15:34:41
+   Duration  31.32s (tests 57%, transform 32%, import 12%)
+

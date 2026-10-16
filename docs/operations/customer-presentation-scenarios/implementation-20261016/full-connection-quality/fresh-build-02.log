@@ -1,0 +1,35 @@
+PRESENTATION_BUILD {"runId":"2a9d746d-c759-4427-9bdf-61af4e5c405b","workspace":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\2a9d746d-c759-4427-9bdf-61af4e5c405b\\build-workspace"}
+▲ Next.js 16.3.8 (webpack)
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\pnpm-lock.yaml as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\2a9d746d-c759-4427-9bdf-61af4e5c405b\build-workspace\pnpm-lock.yaml
+
+✓ Running next.config.ts took 68ms
+
+  Creating an optimized production build ...
+Failed to compile.
+
+./src/infrastructure/enterprise/fixed-public-observation-reader.ts
+Module not found: Can't resolve '../../../docs/design/tca-clustermax/evidence/benchmark-sample-observed.json'
+
+https://nextjs.org/docs/messages/module-not-found
+
+Import trace for requested module:
+./src/infrastructure/http/routes/enterprise-composition.ts
+./src/app/api/enterprise/evidence/public-observations/route.ts
+
+./src/infrastructure/enterprise/fixed-public-observation-reader.ts
+Module not found: Can't resolve '../../../docs/design/tca-clustermax/evidence/public-probes.json'
+
+https://nextjs.org/docs/messages/module-not-found
+
+Import trace for requested module:
+./src/infrastructure/http/routes/enterprise-composition.ts
+./src/app/api/enterprise/evidence/public-observations/route.ts
+
+
+> Build failed because of webpack errors
+PRESENTATION_BUILD_RESULT {"runId":"2a9d746d-c759-4427-9bdf-61af4e5c405b","workspace":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\2a9d746d-c759-4427-9bdf-61af4e5c405b\\build-workspace","code":1,"bytes":1371204239}

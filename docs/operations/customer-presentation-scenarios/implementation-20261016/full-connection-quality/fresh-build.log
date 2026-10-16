@@ -1,0 +1,17 @@
+node:internal/fs/promises:1030
+  const result = await PromisePrototypeThen(
+                 ^
+
+Error: ENOENT: no such file or directory, lstat 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\public'
+    at async lstat (node:internal/fs/promises:1030:18)
+    at async Object.filter (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/support/presentation-quality.mjs:40:9)
+    at async checkPaths (node:internal/fs/cp/cp:73:24)
+    at async cpFn (node:internal/fs/cp/cp:65:17)
+    at async file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/support/presentation-quality.mjs:35:3 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\public'
+}
+
+Node.js v22.20.0

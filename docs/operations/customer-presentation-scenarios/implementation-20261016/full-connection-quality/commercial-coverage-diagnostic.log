@@ -1,0 +1,82 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/observation-commercial-coverage.test.ts (30 tests | 1 failed | 29 skipped) 16771ms
+   ❯ E06 상품·매출 누락 branch의 production 저장 계약 (30)
+     × 청구 단위 대응 없음 변경은 고정 결과 정의와 같아야 한다 16770ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/observation-commercial-coverage.test.ts > E06 상품·매출 누락 branch의 production 저장 계약 > 청구 단위 대응 없음 변경은 고정 결과 정의와 같아야 한다
+AssertionError: promise resolved "{ recordKind: 'commercial_plan', …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "generation": 1,
++   "recordKind": "commercial_plan",
++   "revision": {
++     "createdAt": "2026-11-01T00:00:00.000Z",
++     "createdBy": "00000000-0000-4000-8000-000000000101",
++     "dataMode": "demo",
++     "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
++     "entityId": "39d84290-9206-418f-82c1-a3c4b708746a",
++     "fields": {
++       "baseFee": "0",
++       "cost": {
++         "amount": "30000",
++         "complete": true,
++         "supportIncluded": true,
++       },
++       "currency": "KRW",
++       "demand": "100",
++       "discount": "0",
++       "includedUnits": "0",
++       "incrementalCost": null,
++       "overagePolicy": "charge",
++       "period": {
++         "end": "2026-11-01T00:00:00.000Z",
++         "start": "2026-10-01T00:00:00.000Z",
++         "timeZone": "UTC",
++       },
++       "price": "600",
++       "priceBasis": "user_assumption",
++       "qualityRate": "1",
++       "refund": "0",
++       "supportCost": null,
++       "unit": "credit",
++       "unitLimit": null,
++     },
++     "id": "4b609e66-85e3-4e00-bb71-c710115ebceb",
++     "organizationId": "00000000-0000-4000-8000-000000000201",
++     "parentRevisionId": null,
++     "payloadHash": "95639a3767ff6167ea713a3c7a6d7812ec6a1bb454bb9dc62da7c1b55f58aee3",
++     "recordKind": "commercial_plan",
++     "revisionNo": 1,
++     "schemaVersion": 1,
++     "segmentRevisionId": "9fbdc2f3-c9a6-4050-8aab-44ad8e5e72cb",
++     "serviceId": "00000000-0000-4000-8000-000000001001",
++     "syntheticDependency": true,
++   },
++   "sourceMode": "synthetic",
+  }
+
+ ❯ test/integration/db/enterprise/observation-commercial-coverage.test.ts:123:6
+    121|         syntheticDependency: true,
+    122|       }),
+    123|     ).rejects.toMatchObject({ code })
+       |      ^
+    124|     expect(await observationStoredState(f)).toEqual(before)
+    125|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 skipped (30)
+   Start at  15:26:06
+   Duration  25.25s (tests 67%, transform 25%, import 8%)
+

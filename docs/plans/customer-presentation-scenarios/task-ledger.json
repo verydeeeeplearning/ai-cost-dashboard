@@ -86,19 +86,19 @@
         {
           "id": "CDA-004",
           "statement": "CS-A01~J06 모두 재사용 함수·API·화면·필수 입력·저장 대상 또는 명시적 간극을 가집니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-005",
           "statement": "11개 업무 화면과 D01~D04·X01·X02·분석·출력의 진입 경로를 분류하고 하드코딩 사례를 식별합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-006",
           "statement": "지원되지 않는 경우 성공 화면을 만들어 대체하지 않고 관련 작업의 미완료로 추적합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -124,19 +124,19 @@
         {
           "id": "CDA-007",
           "statement": "배너·제목·목록·상세·오류·인쇄·일반 CSV의 표시 계약과 원본 기술 자료의 범위를 구분합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-008",
           "statement": "dataMode=demo·syntheticDependency·근거 권리·감사·해시를 변경하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-009",
           "statement": "실제 청구·체결·지급·고객 검증으로 상태를 승격하지 않으며 계획·확정·추정 등 업무 의미를 유지합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -162,26 +162,31 @@
         {
           "id": "CDA-010",
           "statement": "각 사례는 이름·부서·업무·기간·기준안·변경 조건·기대 결과·경로·현재 권한을 가진 manifest로 정의됩니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-011",
           "statement": "일반 사례 manifest와 customer-support/v2 전용 profile 계약을 분리하고 기존 고정 schema를 보존합니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-legacy-profile-preservation.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/case-connection-matrix.json"
+          ]
         },
         {
           "id": "CDA-012",
           "statement": "케이스 수 60·유형 10·업무 12의 중복/누락 검사가 통과하며 모든 상태는 구현 전 planned입니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
       "evidence": [
         "docs/operations/customer-presentation-scenarios/implementation-20261016/README.md",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/fixed-targets-implementation.md",
-        "docs/operations/customer-presentation-scenarios/implementation-20261016/cost-bindings-implementation.md"
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/cost-bindings-implementation.md",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-legacy-profile-preservation.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/case-connection-matrix.json"
       ]
     },
     {
@@ -210,21 +215,27 @@
         {
           "id": "CDA-014",
           "statement": "2026-07~09 관측과 2026-10~12 계획을 분리하고 비교는 같은 기간·단위에서 수행합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-015",
           "statement": "표시 이름에는 시연·합성이 없고 내부 생성 근거와 사용 모드는 유지됩니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-all-60.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/csv-all-60-validation.json"
+          ]
         }
       ],
       "evidence": [
         "docs/operations/customer-presentation-scenarios/implementation-20261016/README.md",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/monthly-quality-regression.log",
         "src/infrastructure/enterprise/presentation-monthly-seed.ts",
-        "docs/plans/customer-presentation-scenarios/03-data-and-seeding.md"
+        "docs/plans/customer-presentation-scenarios/03-data-and-seeding.md",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/service-outcomes-green.log",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-all-60.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/csv-all-60-validation.json"
       ],
       "implementationNote": "12개 활성 업무·완료 정의·요구 조건과 8개 불변 부서 참조를 기존 API로 준비했습니다. 관측 자료와 화면 연결은 후속 작업입니다."
     },
@@ -246,19 +257,19 @@
         {
           "id": "CDA-016",
           "statement": "모든 공개 수치는 sourceRef·release/revision·기준일·통화·단위·권리·적용 범위를 가집니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-017",
           "statement": "확인하지 않은 최신 가격·계약 할인·품질 수치를 사실로 생성하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-018",
           "statement": "기준자료를 바꾼 경우 새 datasetVersion과 평가를 만들며 배포한 snapshot을 수정하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -292,19 +303,22 @@
         {
           "id": "CDA-019",
           "statement": "모든 사례의 입력과 결과를 분리하고 seed 결과값의 수동 주입을 금지합니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/full-seed-native-attempt5.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
+          ]
         },
         {
           "id": "CDA-020",
           "statement": "36개 업무×월 관측 묶음에서 비용·건수·토큰·공수가 서로 맞고 실제 trace와 혼동하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-021",
           "statement": "잘못된 파일·중복 수입 사례는 검증 대기 자료로 구성하며 무결성이 깨진 확정 DB를 만들지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -337,7 +351,9 @@
         "docs/operations/customer-presentation-scenarios/implementation-20261016/response-time-implementation.md",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/response-time-core-regression.log",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/response-time-display-regression.log",
-        "docs/operations/customer-presentation-scenarios/implementation-20261016/gpu-cost-implementation.md"
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/gpu-cost-implementation.md",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/full-seed-native-attempt5.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
       ]
     },
     {
@@ -359,19 +375,25 @@
         {
           "id": "CDA-022",
           "statement": "빈 전용 DB에서 모든 참조를 생성하고 사례→실제 ID/개정/평가/지문 매핑 receipt를 남깁니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/full-seed-native-attempt5.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-all-60.json"
+          ]
         },
         {
           "id": "CDA-023",
           "statement": "같은 세션·버전 seed 재실행에 업무·개정·감사·결과 수가 중복 증가하지 않습니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/full-seed-native-attempt5.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/normal-restart-validation.json"
+          ]
         },
         {
           "id": "CDA-024",
           "statement": "중간 실패 후 커밋한 단계부터 복구하고 불완전한 세션은 고객 진입 대상으로 공개하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -409,7 +431,10 @@
         "docs/operations/customer-presentation-scenarios/implementation-20261016/gpu-cost-implementation.md",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/seed-coordinator-implementation.md",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/fixed-targets-implementation.md",
-        "docs/operations/customer-presentation-scenarios/implementation-20261016/cost-bindings-implementation.md"
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/cost-bindings-implementation.md",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/full-seed-native-attempt5.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-all-60.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/normal-restart-validation.json"
       ]
     },
     {
@@ -431,25 +456,33 @@
         {
           "id": "CDA-025",
           "statement": "실제 Next 페이지→실제 API→전용 DB로 조회·저장이 이어지고 fetch 응답 mock으로 대체하지 않습니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/runtime-before-normal-restart.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-record-after-restart.json"
+          ]
         },
         {
           "id": "CDA-026",
           "statement": "localhost 전용 토큰·fixture endpoint를 외부 호스트에 노출하지 않으며 고객 보류 flag를 전역 false로 바꾸지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-027",
           "statement": "진입 환경은 로컬 시연으로 명시하고 외부 링크 제공은 별도 배포·인증 작업으로 남깁니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
+          ]
         }
       ],
       "evidence": [
         "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-storage-implementation.md",
-        "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-next-implementation.md"
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-next-implementation.md",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/runtime-before-normal-restart.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-record-after-restart.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
       ]
     },
     {
@@ -470,19 +503,25 @@
         {
           "id": "CDA-028",
           "statement": "브라우저 새로고침뿐 아니라 정상 서버 재시작 후에도 저장한 선택·개정·평가가 유지됩니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/normal-restart-validation.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-record-after-restart.json"
+          ]
         },
         {
           "id": "CDA-029",
           "statement": "DB 닫힘·예약·실제 저장량을 기록하고 한도 초과 시 불완전 성공으로 진행하지 않습니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/normal-restart-validation.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/runtime-after-normal-restart.json"
+          ]
         },
         {
           "id": "CDA-030",
           "statement": "버전·migration 불일치나 손상 자료는 자동 삭제·재seed하지 않고 원문을 보존하며 설명합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -490,7 +529,10 @@
         "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-storage-implementation.md",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-next-implementation.md",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/seed-coordinator-implementation.md",
-        "docs/operations/customer-presentation-scenarios/implementation-20261016/cost-bindings-implementation.md"
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/cost-bindings-implementation.md",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/normal-restart-validation.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-record-after-restart.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/runtime-after-normal-restart.json"
       ]
     },
     {
@@ -511,19 +553,19 @@
         {
           "id": "CDA-031",
           "statement": "동일 이름의 두 사례와 서로 다른 세션에서도 저장 대상과 목록 선택이 구분됩니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-032",
           "statement": "URL 직접 진입은 같은 대상을 복원하며 세션이 다른 오래된 URL은 다른 자료로 대체하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-033",
           "statement": "예전 단일 사례 storage key는 명시적으로 읽기 호환하거나 이행하며 묵시적으로 새 사례에 적용하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -546,24 +588,24 @@
       "implementation": "사례 전환·뒤로가기·재요청에서 draft와 저장 결과를 구분하고 Abort/sequence/CAS를 유지합니다.",
       "red": "느린 A 응답 이후 B 선택, 중복 클릭, 저장 응답 유실, 낡은 generation의 수정으로 실패를 재현합니다.",
       "refactor": "기존 command hook과 navigation guard를 확장하고 별도 상태 저장 라이브러리를 추가하지 않습니다.",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         {
           "id": "CDA-034",
           "statement": "이전 사례의 늦은 응답이 현재 입력·결과·저장 참조를 덮어쓰지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-035",
           "statement": "응답 유실은 같은 멱등 키로 확인하고 한 번의 의도에 결과·감사가 한 번만 저장됩니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-036",
           "statement": "미저장 입력 이동과 충돌 복구가 사용자가 이해할 문구로 동작하고 임의 덮어쓰기를 하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -588,26 +630,35 @@
         {
           "id": "CDA-037",
           "statement": "60개 사례가 검색·필터·페이지 이동으로 모두 발견되고 각 항목에서 연결 대상에 도달합니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-navigation-60.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-all-60.json"
+          ]
         },
         {
           "id": "CDA-038",
           "statement": "D01의 권한 있는 작업 집계와 전체 사례 목록 수를 혼합하지 않습니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-navigation-60.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/case-connection-matrix.json"
+          ]
         },
         {
           "id": "CDA-039",
           "statement": "모든 업무 메뉴가 기본 대상 선택 또는 목록을 제공하고 ID 입력이나 막힌 고객 연결 안내를 요구하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
       "evidence": [
         "docs/operations/customer-presentation-scenarios/implementation-20261016/README.md",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/fixed-targets-implementation.md",
-        "docs/operations/customer-presentation-scenarios/implementation-20261016/cost-bindings-implementation.md"
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/cost-bindings-implementation.md",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-navigation-60.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-all-60.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/case-connection-matrix.json"
       ]
     },
     {
@@ -628,19 +679,19 @@
         {
           "id": "CDA-040",
           "statement": "18개 사례가 각자의 입력·기간·원천을 표시하며 기본 support 수치를 재사용하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-041",
           "statement": "B01~04의 독립 분·호출·토큰 결과가 API와 화면에서 일치합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-042",
           "statement": "가격·비용 범위 미지원 사례는 사유와 보완 행동을 표시하고 새 계산 결과로 위장하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -675,19 +726,19 @@
         {
           "id": "CDA-043",
           "statement": "18개 사례에서 원천·배부·계약·투자 사이의 같은 ID·개정·금액을 확인할 수 있습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-044",
           "statement": "D01~03과 F01~03의 수치, 의존·상호 배제·한도 제한이 일치합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-045",
           "statement": "선택·승인·예산·지급 상태를 구분하고 연결되지 않은 명령을 완료처럼 표시하지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -726,19 +777,19 @@
         {
           "id": "CDA-046",
           "statement": "18개 사례를 조회할 수 있고 결측·비교 제한을 0이나 성공 상태로 채우지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-047",
           "statement": "CS-I01~04의 예상 매출·원가·범위 이익과 화면·CSV 값이 일치합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-048",
           "statement": "정정한 관측으로 만든 새 평가와 이전 고정 평가를 각각 조회할 수 있습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -773,19 +824,19 @@
         {
           "id": "CDA-049",
           "statement": "CS-J01~06 모두 현재 상태·이전 기록·다음 가능한 행동을 보여줍니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-050",
           "statement": "읽기 전용 역할과 작성·예산 권한을 기존 action으로 구분하며 정상 권한으로 끝까지 진행할 수 있습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-051",
           "statement": "정정·선택·후속 평가는 과거 고정 결과와 명시적으로 연결되고 무단 상태 승격이 없습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -827,14 +878,17 @@
         {
           "id": "CDA-053",
           "statement": "동일 기간 feed 반복 적용은 중복 사건을 만들지 않고 다음 기간·정정은 별도 개정입니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-054",
           "statement": "운영 스케줄러·외부 API·실모델 호출 없이 고객이 확인할 저장 관측과 후속 결과가 생성됩니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/full-seed-native-attempt5.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
+          ]
         }
       ],
       "evidence": [
@@ -844,7 +898,10 @@
         "docs/operations/customer-presentation-scenarios/implementation-20261016/actuals-billing-regression.log",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/actuals-backup-regression.log",
         "docs/operations/customer-presentation-scenarios/implementation-20261016/actuals-final-green.log",
-        "docs/operations/customer-presentation-scenarios/implementation-20261016/actuals-implementation.md"
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/actuals-implementation.md",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/source-checkpoint-05.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/full-seed-native-attempt5.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
       ]
     },
     {
@@ -861,24 +918,24 @@
       "implementation": "11개 화면·D01~D04·X01/X02·분석·기존 출력에서 현재 업무·안건·기간과 고정 참조를 유지합니다.",
       "red": "상세→근거→닫기→뒤로→출력에서 다른 사례 수치가 섞이는 회귀를 작성합니다.",
       "refactor": "기존 report·CSV serializer를 재사용하고 새 보고서 엔진을 만들지 않습니다.",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         {
           "id": "CDA-055",
           "statement": "사례마다 목록→상세→비교→근거→저장 결과가 같은 대상·개정으로 이어집니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-056",
           "statement": "다운로드·인쇄 값은 현재 고정 결과와 일치하고 현재 read/report 권한을 검사합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-057",
           "statement": "URL 직접 복원·뒤로가기·근거 초점 복귀·과거 개정 열기가 기존 동작을 보존합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -897,28 +954,34 @@
       "implementation": "표시 계약에 따라 시연·합성·mock·fixture·전용 서버 등 개발 문구와 fixture 이름을 사용자 표현으로 바꿉니다.",
       "red": "권한·미확인 상태를 포함한 화면/인쇄/일반 CSV에서 문구·의미 검사를 먼저 수행합니다.",
       "refactor": "표시 mapper와 명시적 문구 사전을 사용하며 JSON 원문·hash·sourceId 문자열 치환은 하지 않습니다.",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         {
           "id": "CDA-058",
           "statement": "고객에게 노출되는 전 화면·목록·빈 상태·오류·툴팁·일반 내보내기에 별도 시연용 표시가 없습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-059",
           "statement": "예상·계획·확정·미확인·부분합·접근 제한과 공개 출처·기준일을 보존합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-060",
           "statement": "내부 provenance와 기술 원문은 유지하고 사용자 화면에 raw JSON dump로 노출하지 않습니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-all-60.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-fixed-evidence.json"
+          ]
         }
       ],
-      "evidence": []
+      "evidence": [
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-all-60.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-fixed-evidence.json"
+      ]
     },
     {
       "id": "CDP-21",
@@ -938,19 +1001,19 @@
         {
           "id": "CDA-061",
           "statement": "60개 사례 각각 산술 또는 unknown/비교 제한 기대값의 증거를 가집니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-062",
           "statement": "부서 합계+미배분=원천, 현금과 비용 분리, 기간·통화·단위·원천 중복 대사가 통과합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-063",
           "statement": "숫자 oracle는 독립 계산이며 엔진 결과를 그대로 snapshot 정답으로 만들지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -1004,19 +1067,19 @@
         {
           "id": "CDA-064",
           "statement": "10개 유형의 정상 저장·조회·수정 경로와 관련 rollback/멱등/현재 권리 검사가 통과합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-065",
           "statement": "GET 전후 write count 불변과 다른 조직·mode·session 참조의 차단이 확인됩니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-066",
           "statement": "저장/정정 실패 후 기존 정상 자료가 유지되고 동일 요청 복구가 중복 저장을 만들지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -1065,12 +1128,12 @@
       "implementation": "실제 Next 브라우저로 60개 조회와 12개 대표 조작 여정을 실행합니다. fetch/DB 결과를 UI 옆에서 대조합니다.",
       "red": "목록의 마지막 페이지·새 탭·느린 요청·숫자 변경·새로고침·재시작을 실패 시나리오에 포함합니다.",
       "refactor": "기존 Playwright 설정과 named locator를 재사용하고 DOM 내부 state에 결과를 주입하지 않습니다.",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         {
           "id": "CDA-067",
           "statement": "60개 사례가 목록에서 발견되고 맞는 화면·입력·결론·근거를 보여준다는 개별 증거가 있습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
@@ -1082,7 +1145,7 @@
         {
           "id": "CDA-069",
           "statement": "준비되지 않은 버튼·모든 행이 같은 사례를 여는 링크·정상 요청의 연결 보류 화면이 없습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -1101,24 +1164,24 @@
       "implementation": "11개 업무 화면과 D/X·분석·출력을 긴 이름·큰 금액·미확인·여러 사례에서 확인합니다.",
       "red": "390px·200% 확대·키보드·테마 변경에서 잘림·초점 상실·구분 누락을 먼저 재현합니다.",
       "refactor": "기존 공통 셸·탭·표·drawer를 고치며 미완 UI 개선계획과 겹치는 파일은 합의된 현재 상태를 기준으로 합니다.",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         {
           "id": "CDA-070",
           "statement": "1920×1080·2560×1440·1440×900·1536×864·390×844에서 주요 여정을 확인합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-071",
           "statement": "밝은/어두운 테마·키보드·실제 200% 확대·현재 사례 표시·검색 초기화가 동작합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-072",
           "statement": "표 내부 스크롤과 문서 넘침을 구분하며 중요한 버튼·상태·합계가 잘리거나 숨지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -1137,13 +1200,16 @@
       "implementation": "실제 60개 사례 자료에서 목록·상세·계산·저장의 전후 응답을 같은 조건으로 측정합니다.",
       "red": "전체 사례를 하나의 거대 bootstrap으로 로드하거나 N+1·중복 /api/me가 재발하는 검사를 추가합니다.",
       "refactor": "기존 batch·페이지·권리 검사를 보존하고 500건 상한을 확대하지 않습니다.",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         {
           "id": "CDA-073",
           "statement": "상세는 선택 대상만 읽고 목록 기본20개에서 누락·중복 없이 3페이지를 탐색합니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-navigation-60.json",
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
+          ]
         },
         {
           "id": "CDA-074",
@@ -1158,7 +1224,10 @@
           "evidence": []
         }
       ],
-      "evidence": []
+      "evidence": [
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/browser-navigation-60.json",
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
+      ]
     },
     {
       "id": "CDP-26",
@@ -1172,24 +1241,24 @@
       "implementation": "공통 품질 11개 명령과 Main·Enterprise 관련 회귀를 소유 출력 경로에서 실행합니다.",
       "red": "기존 실패·새 실패·환경 미준비를 구분하고 종료 코드만으로 사용자 여정 통과를 판단하지 않습니다.",
       "refactor": "영향 검사를 먼저 실행하고 변경 뒤 필요한 묶음 게이트만 한 번 정리합니다.",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         {
           "id": "CDA-076",
           "statement": "typecheck·lint·format:check·lint:arch·db:check·test:coverage·test:e2e·test:e2e:platform·check:static·build·audit --prod 결과를 각각 기록합니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-077",
           "statement": "실제 Clerk/운영 PG 등 준비되지 않은 범위는 미검증으로 남기고 대역 통과를 대체 증거로 쓰지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-078",
           "statement": "기존 55/180·DWI48·UXA78·정렬48 기준의 상태를 자동 완료로 바꾸지 않습니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         }
       ],
@@ -1208,7 +1277,7 @@
       "implementation": "운영자용 세션 생성·초기 사례 복제·재시작·자료 버전 복원 절차를 기존 DB 안의 분리 범위로 제공합니다.",
       "red": "작성 중인 세션을 초기화하거나 공개 참조를 지우는 복원 시나리오를 실패로 검사합니다.",
       "refactor": "기존 세션 삭제 대신 새 세션을 생성·전환하고 기존 결과를 보존합니다.",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         {
           "id": "CDA-079",
@@ -1244,29 +1313,36 @@
       "implementation": "사례별 현재 상태·실행 명령·사용 경로·자료 버전·증거·미검증·복원 절차를 작성합니다.",
       "red": "60개 사례·84개 기준 중 증거 없는 완료 항목이 있으면 인수를 실패로 처리합니다.",
       "refactor": "계획 원장과 실제 증거만 갱신하고 배포·push·태그를 자동 실행하지 않습니다.",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         {
           "id": "CDA-082",
           "statement": "60개 사례와 84개 수용 기준 각각 상태·코드 버전·실행 환경·증거 경로가 연결됩니다.",
-          "status": "planned",
+          "status": "in_progress",
           "evidence": []
         },
         {
           "id": "CDA-083",
           "statement": "로컬 고객 시연 준비와 실제 고객 연동·운영 전체 완료·외부 배포를 구분해 보고합니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
+          ]
         },
         {
           "id": "CDA-084",
           "statement": "사용자가 기존 화면에서 탐색·비교·저장·재방문하는 실행 안내와 미완료 목록을 확인할 수 있습니다.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified_local",
+          "evidence": [
+            "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
+          ]
         }
       ],
-      "evidence": []
+      "evidence": [
+        "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
+      ]
     }
   ],
-  "updatedAt": "2026-10-16"
+  "updatedAt": "2026-10-16",
+  "latestEvidence": "docs/operations/customer-presentation-scenarios/implementation-20261016/full-connection-implementation.md"
 }
