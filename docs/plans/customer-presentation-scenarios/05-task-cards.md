@@ -639,3 +639,8 @@ GPU 공개 처리량과 인스턴스 시간 비용을 정상 API·native 근거�
 ## 2026-10-16 디스크 저장·재개 기반
 
 준비 기록의 원자적 파일 교체·generation과 전용 DB의 소유/migration 검사·종료/재개를 추가했습니다. 관련6파일31시험에서 실제 서비스 API의 같은 ID·개정·감사 건수와 준비 기록을 복원했습니다. 아직 Next 화면·사용자 선택 저장·전체60개 runtime의 재시작 검증은 아닙니다. presentation-storage-implementation.md/source-checkpoint-18.json을 따르며 전체5/84기준을 유지합니다.
+
+
+## 2026-10-16 실제 Next 저장과 재시작
+
+A02의 기존 안건 화면→실제 Next API→전용 디스크 DB 경로에서 보류 기록을 저장하고 정상 재시작 뒤 같은 기록·개정·평가·지문을 확인했습니다. 로컬 구성의 참조·환경·생성 파일 경계와 정상 종료/후검사도 확인했습니다. presentation-next-implementation.md와 source-checkpoint-19.json을 따릅니다. 전체60개 receipt·메뉴·12여정·CSV·전체 품질은 미완료이며 전체5/84기준을 유지합니다.

@@ -1,0 +1,23 @@
+
+> ai-cost-dashboard@0.1.0 presentation:serve C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> node scripts/presentation.mjs
+
+PRESENTATION_START {"runId":"28817f44-d82b-456b-bd0b-41854de4d097","action":"--new"}
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 14ms
+  Using tsconfig file: .data\enterprise-test-runs\28817f44-d82b-456b-bd0b-41854de4d097\presentation-tsconfig.json
+UI_NEXT_CONFIG_INJECTED
+PRESENTATION_READY {"runId":"28817f44-d82b-456b-bd0b-41854de4d097","url":"http://127.0.0.1:58343/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=84221be2-5bbf-486c-b4f3-dcfe1fac39df&presentationCase=CS-A02&dataset=enterprise-presentation%2F2026-10-v1","descriptorFile":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\28817f44-d82b-456b-bd0b-41854de4d097\\presentation-runtime.json","phase":"single-case-path-verification"}
+○ Compiling /enterprise/presentation ...
+ GET /enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=84221be2-5bbf-486c-b4f3-dcfe1fac39df&presentationCase=CS-A02&dataset=enterprise-presentation%2F2026-10-v1 200 in 22.0s (next.js: 21.4s, application-code: 604ms)
+○ Compiling proxy ...
+○ Compiling /api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId] ...
+ GET /api/reference-data/current 200 in 23.9s (next.js: 22.3s, proxy.ts: 309ms, application-code: 1359ms)
+ GET /api/reference-data/current 200 in 3.1s (next.js: 277ms, proxy.ts: 2.8s, application-code: 19ms)
+ GET /enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=84221be2-5bbf-486c-b4f3-dcfe1fac39df&presentationCase=CS-A02&dataset=enterprise-presentation%2F2026-10-v1 200 in 313ms (next.js: 151ms, application-code: 162ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/79fefad0-78f8-8651-88c2-a26cae5c2ccc?dataMode=demo&evaluationRunId=bb2ed86a-982a-8600-8f4f-353c034cf2e3 200 in 29.1s (next.js: 25.8s, proxy.ts: 309ms, application-code: 3.0s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/79fefad0-78f8-8651-88c2-a26cae5c2ccc/review-requests?dataMode=demo&evaluationRunId=bb2ed86a-982a-8600-8f4f-353c034cf2e3 200 in 11.9s (next.js: 7.6s, proxy.ts: 16ms, application-code: 4.3s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/79fefad0-78f8-8651-88c2-a26cae5c2ccc?dataMode=demo 200 in 11.9s (next.js: 9.0s, proxy.ts: 16ms, application-code: 2.9s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/79fefad0-78f8-8651-88c2-a26cae5c2ccc/analysis-jobs?dataMode=demo&evaluationRunId=bb2ed86a-982a-8600-8f4f-353c034cf2e3 200 in 11.9s (next.js: 8.9s, proxy.ts: 16ms, application-code: 2.9s)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/79fefad0-78f8-8651-88c2-a26cae5c2ccc/decisions 403 in 6.1s (next.js: 5.0s, proxy.ts: 20ms, application-code: 1122ms)
+PRESENTATION_CLOSED 28817f44-d82b-456b-bd0b-41854de4d097

@@ -1,0 +1,128 @@
+{
+  "runId": "28817f44-d82b-456b-bd0b-41854de4d097",
+  "caseKey": "CS-A02",
+  "boundary": "Actual Next 16.3.8 dev page/route.ts + original HTTP factories/container/UoW + owner-checked disk PGlite; injected local identity and DB only, no fetch response replacement. Not a product Agent trace.",
+  "saved": {
+    "id": "e1fb359b-ecee-8e12-810f-3f97f305a1ab",
+    "caseRevisionId": "eb128131-27f3-81d9-8d94-7370c5a44eef",
+    "evaluationRunId": "bb2ed86a-982a-8600-8f4f-353c034cf2e3",
+    "selectionType": "defer",
+    "reason": "품질·응답시간과 운영 범위의 추가 근거를 확인한 뒤 검토를 재개합니다.",
+    "conditions": ["업무 품질과 전체 응답시간 근거 확인", "운영 인력·관리형 운영 범위 확인"],
+    "recordedAt": "2026-10-16T03:17:33.198Z"
+  },
+  "fingerprint": "88f27fe7dd5c7ecc4e296cdc8bc5539aa8f924fc4f81c9f5fd1b8dfef5bbaa4e",
+  "engineVersion": "decision-workflow/1",
+  "engineArtifactHash": "806e41dbe5d8a600e9790114b5e655f128e253785f6c8743da3240c87cfb9757",
+  "tcaRuns": [
+    {
+      "alternativeRevisionId": "4b8fc7f4-84ed-88fd-8742-1699dd1af30f",
+      "runId": "a49bfbcd-a9df-4619-bae2-57a3dea5f509",
+      "fingerprint": "18e5c74969ad96516860cc763045d6841df97cd0f07a27beddcbbf251b1ad911",
+      "inputHash": "3f855b779f4b592e6826b2d65910b786048cada2fea6a8077c14d35eacc6038f",
+      "resultHash": "f3665d9e2cba3d6a8c1a1d7eebc5f8de2f35c98daac220573d2e8acd39fbac3c",
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+      "policyVersion": "tca-recognition/1",
+      "boundaryRevisionId": "13558413-c113-4b78-af25-9e0cfb93462d",
+      "boundaryHash": "eb5c95156ed0f2a865e3a53d614fd1409c80ef22df1aa1dbee688a7a76879ecb"
+    },
+    {
+      "alternativeRevisionId": "8aa0bee0-fe6a-8cbb-8e5a-666f4a19286e",
+      "runId": "c3fa8de4-582b-4f52-b7f4-c952e54427c5",
+      "fingerprint": "4bff0f0e03db168f5e2a8b30b9d073b54f9b672afdf9cad6acc8f3a3f303698a",
+      "inputHash": "2738139047d6a3084c5b07e46d968274e9fa7f7deb093d402fefb0c4e58ae83d",
+      "resultHash": "7a2ef109e00ffc7a0a288e627c824a2e309382e06eee1044bdd6dc571a58cd9d",
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+      "policyVersion": "tca-recognition/1",
+      "boundaryRevisionId": "32a79622-c459-4e14-83cc-170e86df48ad",
+      "boundaryHash": "6167a2ae6ec58d51ca2b731874b2edf47f16e712dfb51845361b9f350113fb4c"
+    }
+  ],
+  "caseGeneration": 1,
+  "currentCaseRevisionId": "eb128131-27f3-81d9-8d94-7370c5a44eef",
+  "http": {
+    "saveStatus": 201,
+    "readAfterRestart": 200,
+    "requestId": "e7485933-af77-44c4-af54-40b811ed89ea",
+    "priorRejectedRequest": {
+      "status": 403,
+      "code": "ORIGIN_MISMATCH",
+      "requestId": "c06d482a-f151-417b-bbee-98454f80b816",
+      "notSaved": true
+    },
+    "correction": "Aligned browser and Next request origin to localhost; no CSRF policy change."
+  },
+  "artifacts": [
+    {
+      "path": "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-next-browser/review-saved-snapshot.md",
+      "sha256": "41fdac194bf0f0f5d451626260275d3e9e3d8736853e1059df24c17e0746f5fc",
+      "bytes": 2603
+    },
+    {
+      "path": "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-next-browser/review-saved.png",
+      "sha256": "99ca097177622c34a32ec3a6b1a94e6178f649658367177886852c8520184db1",
+      "bytes": 71663
+    },
+    {
+      "path": "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-next-browser/case-after-restart.json",
+      "sha256": "e5eecae7e2b31f585412214ef5764a90a71515a6070930eb3f2465a0d62df992",
+      "bytes": 8308
+    },
+    {
+      "path": "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-next-browser/workspace-after-restart.json",
+      "sha256": "d756ca4199491ae19d4be223ba250bbd01703214b2502f19bbde2ba96296adbd",
+      "bytes": 29881
+    },
+    {
+      "path": "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-next-browser/review-after-restart.json",
+      "sha256": "9e953efbd8b48ee6b54f793c31c85f53050c43fea433dd8c83ab1a7da4e39cbf",
+      "bytes": 637
+    },
+    {
+      "path": "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-next-browser/review-after-restart-snapshot.md",
+      "sha256": "941f651001910bb60c640f18b57e3bc02ec731adbd6a7dc516d179c6d4c363f7",
+      "bytes": 2295
+    },
+    {
+      "path": "docs/operations/customer-presentation-scenarios/implementation-20261016/presentation-next-browser/review-after-restart.png",
+      "sha256": "f9cb79f59c6032dc9d130abfa8f442da8194a70f8a7e433e6dd4ce603a20a165",
+      "bytes": 55721
+    }
+  ],
+  "sourceGuard": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "a1f9e73bc7806cdfe2428927e51eaa59684cc31f37140d27a956f38607cbb391",
+      "unchanged": true
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "3316e2af3af73a6ddf7f08de47b13109ddd1c0dcf358de36edcfb169bcbab0d3",
+      "unchanged": true
+    },
+    {
+      "path": "next-env.d.ts",
+      "sha256": "5f28ebf938ccb515bff41480d455f7ca5e479a326a9f814b6951ce49b6c93bbb",
+      "unchanged": true
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "c51ea7841dcd4d274efea1bfc93a2ea5af166f25a558fb56eed8c2678a283d9d",
+      "unchanged": true
+    }
+  ],
+  "checks": {
+    "nativeBrowserRecordRestored": true,
+    "qualityRemainsUnknown": true,
+    "directCostOnly": true,
+    "noDemoBadgeInCapturedBody": true,
+    "fullSixtyCaseRuntime": false,
+    "twelveJourneys": false,
+    "allMenus": false,
+    "allExports": false,
+    "freshProductionBuild": false
+  },
+  "sourceRunProvenance": "First and second close receipts preserved separately; latest close receipt uses immutable UUID filename. A02 prepared once, both resume operations skip reseeding."
+}
