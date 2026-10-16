@@ -629,3 +629,8 @@ A01·03·04·05를 정상 가격 조회·조건부 토큰 계산·선택 수치 
 ### A02 처리량 단위 정정
 
 기존 변환기의 tput_per_gpu는 입력·출력 합산입니다. source-checkpoint-15.json의 출력 전용 계산을 현재 결과로 사용하지 않습니다. 요청 토큰 합계를 맞춘 RED3실패→GREEN108시험과 source-checkpoint-16.json을 따릅니다. 정상 저장/API/고객 화면은 남습니다.
+
+
+## 2026-10-16 A02 정상 저장·평가 연결
+
+GPU 공개 처리량과 인스턴스 시간 비용을 정상 API·native 근거·원장/TCA·workflow에 연결했습니다. A01~A06의 안건6개·TCA12개·workflow6개를 함께 준비하고 재실행·권리 회수·과거 읽기를 검증했습니다. 공개 EC2 직접비를 관리형 추론 전체 견적이나 고객 품질로 표시하지 않습니다. gpu-cost-implementation.md/source-checkpoint-17.json을 따릅니다. 고객 화면·60개 runtime·전체 품질은 남고 전체5/84기준을 유지합니다.

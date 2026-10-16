@@ -1,0 +1,1590 @@
+diff --git a/src/infrastructure/enterprise/published-public-economic-registry.ts b/src/infrastructure/enterprise/published-public-economic-registry.ts
+index 95f3a7b..5504801 100644
+--- a/src/infrastructure/enterprise/published-public-economic-registry.ts
++++ b/src/infrastructure/enterprise/published-public-economic-registry.ts
+@@ -17,6 +17,10 @@ import { priceRevisionOf } from '@/domain/platform/catalog/price-revision'
+ import { EcosBaseRateReference, prepareEcosBaseRateSource } from './ecos-base-rate-reference'
+ import { PlatformError } from '@/application/platform/platform-errors'
+ import { BundledPublicEconomicRegistry } from './bundled-public-economic-registry'
++import {
++  PinnedBenchmarkEconomicRegistry,
++  preparePinnedCapacityBenchmarkSource,
++} from './pinned-benchmark-economic-registry'
+ import { KepcoPublicElectricityLeaf } from './kepco-public-electricity-leaf'
+ import {
+   AwsPublicGpuEconomicRegistry,
+@@ -122,6 +126,7 @@ export function preparePublishedPublicEconomicSources(): readonly {
+     prepareHistoricalKepcoPublicSource(),
+     prepareEcosBaseRateSource(),
+     prepareClaudeApiPublicSource(),
++    preparePinnedCapacityBenchmarkSource(),
+   ]
+ }
+ 
+@@ -133,6 +138,7 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
+     private readonly legacy: PublicEconomicInputReader = new BundledPublicEconomicRegistry(),
+   ) {
+     this.additions = [
++      new PinnedBenchmarkEconomicRegistry(bindings),
+       new ClaudeApiPublicReference(bindings),
+       new MoelPublishedLaborReference({ bindings }),
+       new KepcoPublicElectricityLeaf(bindings),
+diff --git a/src/infrastructure/http/routes/enterprise-public-economic-references-api.ts b/src/infrastructure/http/routes/enterprise-public-economic-references-api.ts
+index 8118235..1719a14 100644
+--- a/src/infrastructure/http/routes/enterprise-public-economic-references-api.ts
++++ b/src/infrastructure/http/routes/enterprise-public-economic-references-api.ts
+@@ -19,6 +19,7 @@ import type {
+ import { InspectPublicEconomicReference } from '@/application/enterprise/use-cases/inspect-public-economic-reference'
+ import { ReadPublicEconomicInputs } from '@/application/enterprise/use-cases/read-public-economic-inputs'
+ import { PreviewObservedApiCost } from '@/application/enterprise/use-cases/preview-observed-api-cost'
++import { PreviewObservedGpuCost } from '@/application/enterprise/use-cases/preview-observed-gpu-cost'
+ import {
+   enterpriseDataModeSchema,
+   enterprisePeriodSchema,
+@@ -88,6 +89,38 @@ const apiCostSchema = z.strictObject({
+     batch: z.strictObject({ input: apiReference, output: apiReference }).nullable(),
+   }),
+ })
++const gpuCostSchema = z.strictObject({
++  dataMode: enterpriseDataModeSchema,
++  service: z.strictObject({ entityId: enterpriseUuidSchema, revisionId: enterpriseUuidSchema }),
++  period: enterprisePeriodSchema,
++  policy: z.literal('observed_snapshot/1'),
++  benchmarkReference: bodySchema.shape.reference.extend({ kind: z.literal('benchmark') }),
++  priceReference: bodySchema.shape.reference.extend({ kind: z.literal('gpu_price') }),
++  priceConditions: z.strictObject({
++    provider: z.string().min(1).max(100),
++    channel: z.string().min(1).max(100),
++    region: z.string().min(1).max(100),
++    instanceType: z.string().min(1).max(100),
++    pricingCondition: z.literal('on_demand'),
++  }),
++  workload: z.strictObject({
++    model: z.string().min(1).max(100),
++    hardwareId: z.string().min(1).max(100),
++    framework: z.string().min(1).max(100),
++    precision: z.string().min(1).max(100),
++    inputTokens: apiQuantity,
++    outputTokens: apiQuantity,
++  }),
++  operatingPoint: z.strictObject({
++    userTokensPerSecond: apiQuantity,
++    concurrency: z.number().int().min(1).max(1000000),
++  }),
++  requests: apiQuantity,
++  hours: apiQuantity,
++  utilization: apiQuantity,
++  headroomFactor: apiQuantity,
++  peakWindow: z.strictObject({ requests: apiQuantity, seconds: apiQuantity }).nullable(),
++})
+ function scope(params: RouteParams, dataMode: 'demo' | 'customer'): EnterpriseScope {
+   const parsed = enterpriseUuidSchema.safeParse(params.organizationId)
+   if (!parsed.success) throw new PlatformError('MALFORMED_REQUEST')
+@@ -106,6 +139,29 @@ export function createPublicEconomicReferenceRoutes(d: PublicEconomicReferenceAp
+       }),
+     )
+   return {
++    gpuCostPreview: defineMutationRoute(
++      {
++        method: 'POST',
++        route: base + '/gpu-cost-preview',
++        schema: gpuCostSchema,
++        idempotencyExempt: true,
++        authorizeReplay: async () => {},
++        handle: async (c) => {
++          const hasher = d.idempotency?.hasher
++          if (!hasher) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
++          const { dataMode, ...input } = c.body
++          return {
++            status: 200,
++            headers,
++            body: await new PreviewObservedGpuCost({ ...d, hasher }).execute(c, {
++              ...input,
++              scope: scope(c.params, dataMode),
++            }),
++          }
++        },
++      },
++      d,
++    ),
+     apiCostPreview: defineMutationRoute(
+       {
+         method: 'POST',
+diff --git a/src/infrastructure/http/routes/enterprise-public-economic-bootstrap-api.ts b/src/infrastructure/http/routes/enterprise-public-economic-bootstrap-api.ts
+index e695521..b033ab0 100644
+--- a/src/infrastructure/http/routes/enterprise-public-economic-bootstrap-api.ts
++++ b/src/infrastructure/http/routes/enterprise-public-economic-bootstrap-api.ts
+@@ -4,6 +4,7 @@ import type { ObservationTransactionalPorts } from '@/application/enterprise/por
+ import type { EnterpriseEvidenceCommandDependencies } from '@/application/enterprise/evidence-command'
+ import { PreparePublicEconomicSources } from '@/application/enterprise/use-cases/prepare-public-economic-sources'
+ import { PreparePublicApiPriceEvidence } from '@/application/enterprise/use-cases/prepare-public-api-price-evidence'
++import { PreparePublicCapacityEvidence } from '@/application/enterprise/use-cases/prepare-public-capacity-evidence'
+ import { PlatformError } from '@/application/platform/platform-errors'
+ import { preparePublishedPublicEconomicSources } from '@/infrastructure/enterprise/published-public-economic-registry'
+ import { enterpriseUuidSchema } from '@/infrastructure/persistence/enterprise-context-schema'
+@@ -19,6 +20,51 @@ export function createPublicEconomicBootstrapRoutes(
+     plans: preparePublishedPublicEconomicSources(),
+   })
+   return {
++    captureCapacity: defineMutationRoute(
++      {
++        method: 'POST',
++        route:
++          '/api/organizations/:organizationId/enterprise/public-economic-references/capacity-capture',
++        schema: z.strictObject({
++          dataMode: z.enum(['demo', 'customer']),
++          reference: z.strictObject({
++            kind: z.enum(['benchmark', 'gpu_price']),
++            revisionId: z.string().min(1).max(4000),
++            itemId: z.string().min(1).max(4000),
++            expectedNormalizedHash: z.string().regex(/^[a-f0-9]{64}$/),
++          }),
++        }),
++        authorizeReplay: async (c) => {
++          if (!c.transaction) throw new PlatformError('INTEGRITY_VIOLATION')
++          await new PreparePublicCapacityEvidence(d.evidence).prepare(
++            c,
++            {
++              organizationId: enterpriseUuidSchema.parse(c.params.organizationId),
++              dataMode: c.body.dataMode,
++            },
++            c.body.reference,
++            c.transaction,
++            false,
++          )
++        },
++        handle: async (c) => {
++          if (!c.transaction) throw new PlatformError('INTEGRITY_VIOLATION')
++          return {
++            status: 201,
++            body: await new PreparePublicCapacityEvidence(d.evidence).prepare(
++              c,
++              {
++                organizationId: enterpriseUuidSchema.parse(c.params.organizationId),
++                dataMode: c.body.dataMode,
++              },
++              c.body.reference,
++              c.transaction,
++            ),
++          }
++        },
++      },
++      d,
++    ),
+     captureApiPrice: defineMutationRoute(
+       {
+         method: 'POST',
+diff --git a/src/infrastructure/enterprise/pinned-benchmark-economic-registry.ts b/src/infrastructure/enterprise/pinned-benchmark-economic-registry.ts
+new file mode 100644
+--- /dev/null
++++ b/src/infrastructure/enterprise/pinned-benchmark-economic-registry.ts
+@@ -0,0 +1,104 @@
++import 'server-only'
++import { createHash } from 'node:crypto'
++import { canonicalJson } from '@/application/mappers/canonical-json'
++import { PlatformError } from '@/application/platform/platform-errors'
++import type {
++  PublicEconomicInputReader,
++  PublishedPublicEconomicBindingReader,
++  PublicEconomicReferenceRequest,
++} from '@/application/enterprise/ports/public-economic-references'
++import type { PublicEconomicSourcePlan } from '@/application/enterprise/use-cases/prepare-public-economic-sources'
++import { BundledPublicEconomicRegistry } from './bundled-public-economic-registry'
++import { publishedPublicEconomicSourceMarker } from './published-public-economic-source-marker'
++import snapshot from '../reference-data/benchmarks/2026-09-29-inferencex.json'
++
++export const PINNED_CAPACITY_BENCHMARK = {
++  kind: 'benchmark' as const,
++  revisionId: 'inferencex-2026-09-29',
++  itemId: '["minimaxm3","h100","vllm","fp8","none",false,"fixed",8192,1024,"2026-06-15"]',
++}
++const hash = (v: unknown) => createHash('sha256').update(canonicalJson(v)).digest('hex')
++const normalizedHash = hash(snapshot)
++const marker = publishedPublicEconomicSourceMarker(
++  `${snapshot.snapshotId}:${hash(PINNED_CAPACITY_BENCHMARK.itemId)}`,
++  normalizedHash,
++)
++
++/** 하나의 고정 곡선만 등록합니다. 나머지 곡선의 이용권을 함께 승인하지 않습니다. */
++export function preparePinnedCapacityBenchmarkSource(): PublicEconomicSourcePlan {
++  const curve = snapshot.curves.find((c) => c.id === PINNED_CAPACITY_BENCHMARK.itemId)
++  if (!curve) throw new PlatformError('INTEGRITY_VIOLATION')
++  return {
++    revisionId: snapshot.snapshotId,
++    normalizedHash,
++    source: {
++      sourceId: null,
++      expected: { revisionId: null, generation: 0 },
++      correction: null,
++      fields: {
++        sourceKind: 'public_benchmark',
++        publisher: 'InferenceX',
++        sourceLocation: curve.runUrl ?? snapshot.source.apiBaseUrl,
++        accessMethod: 'link',
++        sourceUnit: 'tokens_per_second_per_gpu',
++        sourceSchemaVersion: marker,
++        catalogSourceId: null,
++      },
++    },
++    rights: {
++      evidenceLocation: 'https://inferencex.semianalysis.com/about',
++      permissions: {
++        read: 'allowed',
++        store: 'allowed',
++        process: 'allowed',
++        internal_report: 'allowed',
++        external_report: 'unconfirmed',
++        redistribute: 'unconfirmed',
++      },
++      validFrom: null,
++      validUntil: null,
++      attribution: `SemiAnalysis InferenceX™ · ${snapshot.snapshotId} · 조회 ${snapshot.source.retrievedAt}`,
++      restrictions: [
++        '2026-10-16 공식 About의 자체 분석 이용 안내를 확인했습니다. 선택한 고정 곡선의 내부 용량 계획에 한정합니다.',
++        '고객 품질·현재 공급 가용성·전체 응답시간·배치 토폴로지를 확인하지 않습니다. 앱 코드를 복사하지 않으며 외부 보고·원시 자료 재배포 권리는 미확인입니다.',
++      ],
++    },
++  }
++}
++export class PinnedBenchmarkEconomicRegistry implements PublicEconomicInputReader {
++  private readonly reader = new BundledPublicEconomicRegistry()
++  constructor(private readonly bindings: PublishedPublicEconomicBindingReader) {}
++  async list() {
++    return []
++  }
++  private matches(r: PublicEconomicReferenceRequest) {
++    return (
++      r.kind === 'benchmark' &&
++      r.revisionId === PINNED_CAPACITY_BENCHMARK.revisionId &&
++      r.itemId === PINNED_CAPACITY_BENCHMARK.itemId
++    )
++  }
++  async readFixed(r: PublicEconomicReferenceRequest) {
++    if (!this.matches(r)) return null
++    const metadata = await this.reader.readFixed(r)
++    if (!metadata) return null
++    if (
++      r.expectedNormalizedHash !== undefined &&
++      r.expectedNormalizedHash !== metadata.normalizedHash
++    )
++      throw new PlatformError('INTEGRITY_VIOLATION')
++    return { ...metadata, sourceRevisionId: await this.bindings.findSourceRevision(marker) }
++  }
++  async readInput(r: PublicEconomicReferenceRequest) {
++    return (await this.readFixed(r)) ? this.reader.readInput(r) : null
++  }
++  async listFixedItems(r: Parameters<PublicEconomicInputReader['listFixedItems']>[0]) {
++    if (r.kind !== 'benchmark' || r.revisionId !== PINNED_CAPACITY_BENCHMARK.revisionId) return []
++    if (!Number.isSafeInteger(r.limit) || r.limit < 1 || r.limit > 201)
++      throw new PlatformError('MALFORMED_REQUEST')
++    const metadata = await this.readFixed(PINNED_CAPACITY_BENCHMARK)
++    if (!metadata || Object.entries(r.conditions).some(([k, v]) => metadata.conditions[k] !== v))
++      return []
++    return [{ ...PINNED_CAPACITY_BENCHMARK, expectedNormalizedHash: metadata.normalizedHash }]
++  }
++}
+diff --git a/src/application/enterprise/use-cases/preview-observed-gpu-cost.ts b/src/application/enterprise/use-cases/preview-observed-gpu-cost.ts
+new file mode 100644
+--- /dev/null
++++ b/src/application/enterprise/use-cases/preview-observed-gpu-cost.ts
+@@ -0,0 +1,249 @@
++import type { Clock } from '@/application/ports/clock'
++import type { Hasher } from '@/application/ports/hasher'
++import { canonicalJson } from '@/application/mappers/canonical-json'
++import { PlatformError } from '@/application/platform/platform-errors'
++import type { RequestContext } from '@/application/platform/request-context'
++import {
++  assertEnterprisePeriod,
++  assertEnterpriseScope,
++  assertEnterpriseUuid,
++  type EnterpriseScope,
++  type EnterprisePeriod,
++} from '@/domain/enterprise/context'
++import {
++  assessPublicEconomicReference,
++  type PublicEconomicReferenceUse,
++} from '@/domain/enterprise/public-economic-reference'
++import { Decimal } from '@/domain/value-objects/decimal'
++import { Money } from '@/domain/value-objects/money'
++import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
++import type { EnterpriseReadPorts, EnterpriseUnitOfWork } from '../ports/enterprise-unit-of-work'
++import type {
++  PublicEconomicInputReader,
++  PublicEconomicReferenceAccessReader,
++  PublicEconomicReferenceRequest,
++} from '../ports/public-economic-references'
++import {
++  planObservedGpuCapacity,
++  type ObservedGpuCapacityInput,
++} from '../mappers/observed-gpu-capacity'
++import { enterpriseCostToDto } from '../mappers/alternative'
++import { projectPublicGpuProfile } from '../project-public-gpu-profile'
++import { InspectPublicEconomicReference } from './inspect-public-economic-reference'
++import { ReadPublicEconomicAccess } from './read-public-economic-access'
++
++export interface ObservedGpuCostInput extends Pick<
++  ObservedGpuCapacityInput,
++  | 'workload'
++  | 'operatingPoint'
++  | 'requests'
++  | 'hours'
++  | 'utilization'
++  | 'headroomFactor'
++  | 'peakWindow'
++> {
++  readonly scope: EnterpriseScope
++  readonly service: { readonly entityId: string; readonly revisionId: string }
++  readonly period: EnterprisePeriod
++  readonly policy: 'observed_snapshot/1'
++  readonly benchmarkReference: PublicEconomicReferenceRequest & { readonly kind: 'benchmark' }
++  readonly priceReference: PublicEconomicReferenceRequest & { readonly kind: 'gpu_price' }
++  readonly priceConditions: {
++    readonly provider: string
++    readonly channel: string
++    readonly region: string
++    readonly instanceType: string
++    readonly pricingCondition: 'on_demand'
++  }
++}
++/** 권한 있는 고정 자료로 계획 용량과 인스턴스 시간 비용을 계산합니다. 실제 GPU를 실행하지 않습니다. */
++export class PreviewObservedGpuCost {
++  constructor(
++    private readonly deps: {
++      unitOfWork: EnterpriseUnitOfWork
++      reader: PublicEconomicInputReader
++      access: PublicEconomicReferenceAccessReader
++      clock: Clock
++      hasher: Hasher
++    },
++  ) {}
++  async execute(c: RequestContext, input: ObservedGpuCostInput) {
++    assertEnterpriseScope(input.scope)
++    assertEnterprisePeriod(input.period)
++    assertEnterpriseUuid(input.service.entityId)
++    assertEnterpriseUuid(input.service.revisionId)
++    if (
++      input.policy !== 'observed_snapshot/1' ||
++      input.benchmarkReference.kind !== 'benchmark' ||
++      input.priceReference.kind !== 'gpu_price'
++    )
++      throw new PlatformError('MALFORMED_REQUEST')
++    const hours = Decimal.parse(input.hours),
++      periodHours = Decimal.fromInteger(
++        Date.parse(input.period.end) - Date.parse(input.period.start),
++      ).dividedBy(Decimal.fromInteger(3600000))
++    if (!hours.isPositive() || !hours.isInteger() || hours.compare(periodHours) > 0)
++      throw new PlatformError('VALIDATION_FAILED')
++    const authorize = async (tx: EnterpriseReadPorts) => {
++      await tx.currentAccess.requireReadAccess({
++        actor: c.actor,
++        organizationId: input.scope.organizationId,
++        action: 'enterprise.read',
++      })
++      const entity = await tx.services.getById(input.scope, input.service.entityId),
++        revision = await tx.services.getRevision(input.scope, input.service.revisionId)
++      if (!entity || !revision || revision.entityId !== entity.id)
++        throw new PlatformError('NOT_FOUND')
++    }
++    await this.deps.unitOfWork.readSnapshot(authorize)
++    const inspector = new InspectPublicEconomicReference(this.deps)
++    const requireEstimate = (a: ReturnType<typeof assessPublicEconomicReference>) => {
++      if (!a.canEstimate)
++        throw new PlatformError(
++          a.reasons.some(
++            (r) =>
++              r.includes('_DENIED') ||
++              r.includes('_EXPIRED') ||
++              r === 'SOURCE_WITHDRAWN' ||
++              r === 'SOURCE_ACCESS_RESTRICTED',
++          )
++            ? 'EVIDENCE_ACCESS_REVOKED'
++            : 'VALIDATION_REQUIRED',
++        )
++    }
++    const read = async (
++      reference: PublicEconomicReferenceRequest,
++      usage: PublicEconomicReferenceUse,
++    ) => {
++      const inspected = await inspector.execute(reference, usage)
++      requireEstimate(inspected.assessment)
++      const metadata = inspected.metadata
++      if (!metadata) throw new PlatformError('NOT_FOUND')
++      const fixed = { ...reference, expectedNormalizedHash: metadata.normalizedHash }
++      const value = await this.deps.reader.readInput(fixed)
++      if (
++        !value ||
++        value.kind !== metadata.kind ||
++        value.fixed.revisionId !== metadata.revisionId ||
++        value.fixed.itemId !== metadata.itemId ||
++        value.fixed.normalizedHash !== metadata.normalizedHash
++      )
++        throw new PlatformError('INTEGRITY_VIOLATION')
++      return { reference: fixed, metadata, usage, value }
++    }
++    const common = {
++      period: input.period,
++      temporalPolicy: 'snapshot_reference' as const,
++      use: 'internal_report' as const,
++    }
++    const benchmark = await read(input.benchmarkReference, {
++      ...common,
++      purpose: 'throughput_reference',
++      expectedUnit: 'tokens_per_second_per_gpu',
++      expectedCurrency: null,
++      conditions: input.workload,
++    })
++    const price = await read(input.priceReference, {
++      ...common,
++      purpose: 'cost_estimate',
++      expectedUnit: 'USD/instance-hour',
++      expectedCurrency: 'USD',
++      conditions: { ...input.priceConditions, hardwareId: input.workload.hardwareId },
++    })
++    if (benchmark.value.kind !== 'benchmark' || price.value.kind !== 'gpu_price')
++      throw new PlatformError('INTEGRITY_VIOLATION')
++    const p = price.value,
++      bundle = p.sourceConfiguration.gpusPerUnit
++    if (
++      input.priceConditions.pricingCondition !== 'on_demand' ||
++      p.sourceConfiguration.pricingCondition !== 'on_demand' ||
++      price.metadata.conditions.rateBasis !== 'instance_hour' ||
++      price.metadata.conditions.electricityPricing !== 'not_separately_priced' ||
++      price.metadata.conditions.gpusPerUnit !== String(bundle) ||
++      p.price.conditions.gpusPerUnit !== bundle ||
++      p.price.dimension !== 'gpu_hour' ||
++      p.price.conditions.billingPeriod !== 'hour' ||
++      p.price.unitQuantity !== '1' ||
++      p.price.currency !== 'USD' ||
++      p.price.modelId !== input.workload.hardwareId ||
++      p.price.optionId !== input.priceConditions.instanceType ||
++      p.price.provider !== input.priceConditions.provider ||
++      p.price.channel !== input.priceConditions.channel ||
++      p.price.region !== input.priceConditions.region
++    )
++      throw new PlatformError('VALIDATION_REQUIRED', 'INSTANCE_HOUR_PRICE_REQUIRED')
++    const capacity = planObservedGpuCapacity({
++      ...input,
++      benchmark: benchmark.value,
++      metadata: benchmark.metadata,
++      gpusPerUnit: bundle,
++    })
++    const count =
++      capacity.provisionedGpus === null
++        ? null
++        : Decimal.parse(capacity.provisionedGpus).dividedBy(Decimal.fromInteger(bundle))
++    if (count && !count.isInteger()) throw new PlatformError('INTEGRITY_VIOLATION')
++    const profile = count?.isPositive()
++      ? {
++          instanceCount: count.toString(),
++          billedHoursPerInstance: hours.toString(),
++          gpusPerInstance: bundle,
++          billingUnit: 'instance_hour' as const,
++          electricityPricing: 'not_separately_priced' as const,
++        }
++      : null
++    const calculation = profile ? projectPublicGpuProfile(profile, p.price.rate) : null
++    const cost =
++      capacity.provisionedGpus === null
++        ? unknownCost('PEAK_WINDOW_NOT_DECLARED', ['peakWindow'])
++        : calculatedCost(calculation?.subtotal ?? Money.of(Decimal.ZERO, 'USD'))
++    const sources = [benchmark, price]
++    const fixed = {
++      policy: input.policy,
++      scope: input.scope,
++      service: input.service,
++      period: input.period,
++      capacity,
++      profile,
++      quantity: calculation?.quantity ?? (count?.isZero() ? '0' : null),
++      unit: 'instance_hour' as const,
++      cost: enterpriseCostToDto(cost),
++      references: sources.map((s) => s.reference),
++      price: p.price,
++      priceRateBasis: 'instance_hour' as const,
++    }
++    const fingerprint = await this.deps.hasher.sha256Hex(canonicalJson(fixed))
++    for (const source of sources) {
++      const current = await inspector.execute(source.reference, source.usage)
++      requireEstimate(current.assessment)
++      if (canonicalJson(current.metadata) !== canonicalJson(source.metadata))
++        throw new PlatformError('FINGERPRINT_CHANGED')
++    }
++    const access = new ReadPublicEconomicAccess(this.deps.unitOfWork)
++    await this.deps.unitOfWork.readSnapshot(async (tx) => {
++      await authorize(tx)
++      for (const source of sources) {
++        const current = await access.readCurrentInSnapshot(source.metadata, tx)
++        requireEstimate(
++          assessPublicEconomicReference(source.metadata, source.usage, {
++            ...current,
++            at: this.deps.clock.now(),
++          }),
++        )
++      }
++    })
++    return {
++      ...fixed,
++      fingerprint,
++      metadata: sources.map((s) => s.metadata),
++      checkedAt: this.deps.clock.now(),
++      persisted: false as const,
++      actualCallExecuted: false as const,
++      syntheticDependency: true as const,
++      limitations: [
++        ...new Set(sources.flatMap((s) => s.metadata.missingScope)),
++        '가동률·여유율·선형 확장·피크 구간은 계획 가정입니다. 고객 품질·전체 응답시간·배치 적합성·공급 가용성·구축/운영 원가와 전체 TCA는 확인하지 않습니다.',
++      ],
++    }
++  }
++}
+diff --git a/src/application/enterprise/use-cases/prepare-public-capacity-evidence.ts b/src/application/enterprise/use-cases/prepare-public-capacity-evidence.ts
+new file mode 100644
+--- /dev/null
++++ b/src/application/enterprise/use-cases/prepare-public-capacity-evidence.ts
+@@ -0,0 +1,129 @@
++import { canonicalJson } from '@/application/mappers/canonical-json'
++import { PlatformError } from '@/application/platform/platform-errors'
++import type { RequestContext } from '@/application/platform/request-context'
++import type { EnterpriseScope } from '@/domain/enterprise/context'
++import type { EnterpriseEvidenceCommandDependencies } from '../evidence-command'
++import type { ObservationTransactionalPorts } from '../ports/observation-unit-of-work'
++import type { PublicEconomicReferenceRequest } from '../ports/public-economic-references'
++import { prepareElectricityEvidence } from '../prepare-electricity-evidence'
++
++const METHOD = 'fixed-public-capacity-numeric-reference/1'
++/** 선택한 수치를 기존 근거 저장 명령으로 보존합니다. 웹 페이지 전체의 캡처와 구분합니다. */
++export class PreparePublicCapacityEvidence {
++  constructor(private readonly evidence: EnterpriseEvidenceCommandDependencies) {}
++  async prepare(
++    c: RequestContext,
++    scope: EnterpriseScope,
++    reference: PublicEconomicReferenceRequest,
++    tx: ObservationTransactionalPorts,
++    allowCreate = true,
++  ) {
++    await tx.evidenceAccess.requireEvidenceWrite(c.actor, { scope: 'public' })
++    if (
++      !['benchmark', 'gpu_price'].includes(reference.kind) ||
++      !reference.expectedNormalizedHash ||
++      !tx.publicEconomicInputs
++    )
++      throw new PlatformError('VALIDATION_REQUIRED')
++    const metadata = await tx.publicEconomicInputs.readFixed(reference),
++      value = await tx.publicEconomicInputs.readInput(reference)
++    if (!metadata?.sourceRevisionId || !value) throw new PlatformError('NOT_FOUND')
++    if (
++      metadata.kind !== reference.kind ||
++      value.kind !== reference.kind ||
++      metadata.normalizedHash !== reference.expectedNormalizedHash ||
++      value.fixed.normalizedHash !== metadata.normalizedHash ||
++      value.fixed.revisionId !== metadata.revisionId ||
++      value.fixed.itemId !== metadata.itemId
++    )
++      throw new PlatformError('INTEGRITY_VIOLATION')
++    const context = { scope: 'public' as const }
++    const source = await tx.evidence.getSourceRevision(context, metadata.sourceRevisionId),
++      control = await tx.evidence.getSourceControl(context, metadata.sourceRevisionId)
++    if (
++      !source ||
++      !control ||
++      source.sourceKind !== metadata.sourceKind ||
++      source.sourceLocation !== metadata.sourceLocation ||
++      source.publisher !== metadata.publisher
++    )
++      throw new PlatformError('INTEGRITY_VIOLATION')
++    if (control.state !== 'available') throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
++    await tx.evidence.requireCurrentRights(
++      context,
++      source.id,
++      ['read', 'store', 'process', 'internal_report'],
++      c.now.toISOString(),
++    )
++    const body = {
++      format: 'ai-cost-dashboard/public-capacity-numeric-reference',
++      version: 1,
++      fixed: value.fixed,
++      metadata,
++      value,
++      originalPageBytesPreserved: false,
++    }
++    const text = canonicalJson(body),
++      rawBytesHash = await this.evidence.hasher.sha256Hex(text)
++    const hex = await this.evidence.hasher.sha256Hex(`${METHOD}:${canonicalJson(value.fixed)}`)
++    const id = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-8${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`
++    const boundary = canonicalJson({
++      fixed: value.fixed,
++      sourceLocation: metadata.sourceLocation,
++      originalPageBytesPreserved: false,
++    })
++    const prior = await tx.evidence.getEvidence(context, id)
++    if (prior) {
++      const capture = await tx.evidence.getCapture(context, prior.captureRevisionId)
++      if (
++        prior.sourceRevisionId !== source.id ||
++        prior.method !== METHOD ||
++        prior.obtainedBy !== 'reported' ||
++        prior.provenance.syntheticDependency ||
++        prior.measurementBoundary !== boundary ||
++        capture?.storage.kind !== 'native' ||
++        capture.capture.rawBytesHash !== rawBytesHash
++      )
++        throw new PlatformError('INTEGRITY_VIOLATION')
++      const bytes = await tx.evidence.readCaptureBytes(context, capture.id, c.now.toISOString())
++      if (!bytes || new TextDecoder('utf-8', { fatal: true }).decode(bytes) !== text)
++        throw new PlatformError('INTEGRITY_VIOLATION')
++      return {
++        id: prior.id,
++        payloadHash: prior.payloadHash,
++        sourceRevisionId: source.id,
++        reference: value.fixed,
++        originalPageBytesPreserved: false as const,
++      }
++    }
++    if (!allowCreate) throw new PlatformError('INTEGRITY_VIOLATION')
++    const record = await prepareElectricityEvidence(c, scope, tx, this.evidence, {
++      context,
++      evidenceId: id,
++      bytes: new TextEncoder().encode(text),
++      rawBytesHash,
++      source: { revisionId: source.id },
++      fields: {
++        obtainedBy: 'reported',
++        method: METHOD,
++        population: metadata.conditions.model ?? metadata.conditions.hardwareId ?? metadata.itemId,
++        measurementBoundary: boundary,
++        originalUnit: metadata.unit,
++        completeness: 'partial',
++        missingScope: metadata.missingScope.join('; '),
++        referenceRevisionId: null,
++        syntheticDependency: false,
++      },
++      mimeType: 'application/json',
++      encoding: 'utf-8',
++      reasonCode: 'FIXED_PUBLIC_CAPACITY_REFERENCE_READY',
++    })
++    return {
++      id: record.id,
++      payloadHash: record.payloadHash,
++      sourceRevisionId: source.id,
++      reference: value.fixed,
++      originalPageBytesPreserved: false as const,
++    }
++  }
++}
+diff --git a/src/app/api/organizations/[organizationId]/enterprise/public-economic-references/gpu-cost-preview/route.ts b/src/app/api/organizations/[organizationId]/enterprise/public-economic-references/gpu-cost-preview/route.ts
+new file mode 100644
+--- /dev/null
++++ b/src/app/api/organizations/[organizationId]/enterprise/public-economic-references/gpu-cost-preview/route.ts
+@@ -0,0 +1,3 @@
++import { enterprisePublicEconomicReferenceRoute } from '@/infrastructure/http/routes/enterprise-composition'
++
++export const POST = enterprisePublicEconomicReferenceRoute('gpuCostPreview')
+diff --git a/src/app/api/organizations/[organizationId]/enterprise/public-economic-references/capacity-capture/route.ts b/src/app/api/organizations/[organizationId]/enterprise/public-economic-references/capacity-capture/route.ts
+new file mode 100644
+--- /dev/null
++++ b/src/app/api/organizations/[organizationId]/enterprise/public-economic-references/capacity-capture/route.ts
+@@ -0,0 +1,5 @@
++import { enterprisePublicEconomicBootstrapRoute } from '@/infrastructure/http/routes/enterprise-composition'
++
++export const runtime = 'nodejs'
++export const dynamic = 'force-dynamic'
++export const POST = enterprisePublicEconomicBootstrapRoute('captureCapacity')
+diff --git a/src/infrastructure/enterprise/presentation-gpu-seed.ts b/src/infrastructure/enterprise/presentation-gpu-seed.ts
+new file mode 100644
+--- /dev/null
++++ b/src/infrastructure/enterprise/presentation-gpu-seed.ts
+@@ -0,0 +1,446 @@
++import 'server-only'
++import { z } from 'zod'
++import { PlatformError } from '@/application/platform/platform-errors'
++import type { DecisionCandidateInputDto } from '@/application/enterprise/dtos/decisions'
++import type { EnterpriseEvidenceRef } from '@/domain/enterprise/context'
++import type { ObservedApiCostInput } from '@/application/enterprise/use-cases/preview-observed-api-cost'
++import { enterpriseCostFromDto } from '@/application/enterprise/mappers/alternative'
++import { investmentToJson } from '@/application/enterprise/dtos/investment-json'
++import type { TcaBoundaryFields, TcaAssumptionLineFields } from '@/application/tca/ledger-commands'
++import { TCA_CATEGORIES } from '@/domain/tca/cost-boundary-revision'
++import { TCA_LEGACY_COMPONENTS } from '@/domain/tca/cost-line'
++import { createPublicEconomicReferenceRoutes } from '@/infrastructure/http/routes/enterprise-public-economic-references-api'
++import { createPublicEconomicBootstrapRoutes } from '@/infrastructure/http/routes/enterprise-public-economic-bootstrap-api'
++import { createEnterpriseDecisionRoutes } from '@/infrastructure/http/routes/enterprise-decisions-api'
++import { createEnterpriseEvidenceRoutes } from '@/infrastructure/http/routes/enterprise-evidence-api'
++import { createEnterpriseTcaLedgerRoutes } from '@/infrastructure/http/routes/enterprise-tca-ledgers-api'
++import { enterpriseApplicabilityRevisionSchema } from '@/infrastructure/persistence/enterprise-evidence-schema'
++import { parseDecisionWorkflowEvaluation } from '@/infrastructure/persistence/decision-workflow-evaluation-schema'
++import type { seedPresentationApiCases } from './presentation-api-seed'
++import { PINNED_CAPACITY_BENCHMARK } from './pinned-benchmark-economic-registry'
++import { createPresentationSeedCommands } from './presentation-seed-commands'
++import { readPresentationDataset } from './presentation-case-catalog'
++import { seedPresentationAssumptionEvidence } from './presentation-assumption-evidence'
++import { seedPresentationDecisionDraft } from './presentation-decision-seed'
++import {
++  presentationTcaLedgerViewSchema,
++  seedPresentationTcaEvaluation,
++} from './presentation-tca-seed'
++
++const hash = z.string().regex(/^[a-f0-9]{64}$/)
++const previewSchema = z
++  .object({
++    fingerprint: hash,
++    cost: z.object({
++      status: z.literal('calculated'),
++      value: z.object({ amount: z.string(), currency: z.literal('USD') }),
++    }),
++    references: z.array(
++      z.object({
++        kind: z.enum(['api_price', 'gpu_price', 'benchmark']),
++        revisionId: z.string(),
++        itemId: z.string(),
++        expectedNormalizedHash: hash,
++      }),
++    ),
++    persisted: z.literal(false),
++    actualCallExecuted: z.literal(false),
++    checkedAt: z.string(),
++  })
++  .passthrough()
++
++/** 같은 업무량의 API·공개 GPU 계획을 정상 저장·평가로 연결합니다. 실제 실행 성과와 구분합니다. */
++export async function seedPresentationGpuCase(
++  ...args: Parameters<typeof seedPresentationApiCases>
++) {
++  const [deps, publicDeps, evidenceDeps, captureDeps, input] = args
++  const dataset = readPresentationDataset(),
++    catalog = dataset.cases.find((c) => c.key === 'CS-A02'),
++    service = input.services.find((s) => s.key === 'U02')
++  if (
++    dataset.version !== input.datasetVersion ||
++    !catalog ||
++    !service ||
++    catalog.serviceKey !== 'U02'
++  )
++    throw new PlatformError('INTEGRITY_VIOLATION')
++  const commands = createPresentationSeedCommands(deps.hasher, input)
++  const scope = { organizationId: input.organizationId.toLowerCase(), dataMode: 'demo' as const }
++  const period = {
++    start: '2026-10-01T00:00:00+09:00',
++    end: '2026-11-01T00:00:00+09:00',
++    timeZone: 'Asia/Seoul',
++  }
++  const target = {
++    type: 'service' as const,
++    serviceId: service.entityId,
++    serviceRevisionId: service.revisionId,
++  }
++  const base = `/api/organizations/${scope.organizationId}/enterprise`,
++    params = { organizationId: scope.organizationId }
++  const publicRoutes = createPublicEconomicReferenceRoutes(publicDeps),
++    bootstrap = createPublicEconomicBootstrapRoutes(captureDeps),
++    evidenceRoutes = createEnterpriseEvidenceRoutes(evidenceDeps),
++    ledgerRoutes = createEnterpriseTcaLedgerRoutes(deps),
++    decisions = createEnterpriseDecisionRoutes(deps)
++  const apiRef = (dimension: string) => ({
++    kind: 'api_price' as const,
++    revisionId: 'claude-api-2026-10-16',
++    itemId: `claude-haiku-4-5:${dimension}:standard`,
++  })
++  const common = {
++    dataMode: 'demo' as const,
++    service: { entityId: service.entityId, revisionId: service.revisionId },
++    period,
++    policy: 'observed_snapshot/1' as const,
++    requests: '200000',
++  }
++  const apiInput: Omit<ObservedApiCostInput, 'scope'> = {
++    ...common,
++    inputTokensPerRequest: '8192',
++    outputTokensPerRequest: '1024',
++    billing: { cacheReadShare: '0', cacheWriteShare: '0', batchShare: '0' },
++    prices: {
++      input: apiRef('input_token'),
++      output: apiRef('output_token'),
++      cache: null,
++      batch: null,
++    },
++  }
++  const definitions = [
++    {
++      key: 'api',
++      name: 'API · Haiku 4.5',
++      category: 'model_api' as const,
++      changeType: 'api' as const,
++      route: publicRoutes.apiCostPreview,
++      path: 'api-cost-preview',
++      body: apiInput,
++    },
++    {
++      key: 'gpu',
++      name: '클라우드 GPU · 피크 용량 계획',
++      category: 'compute' as const,
++      changeType: 'self_hosted' as const,
++      route: publicRoutes.gpuCostPreview,
++      path: 'gpu-cost-preview',
++      body: {
++        ...common,
++        benchmarkReference: PINNED_CAPACITY_BENCHMARK,
++        priceReference: {
++          kind: 'gpu_price',
++          revisionId: 'aws-ec2-price-list-tokyo-20261009203134',
++          itemId: 'p5.48xlarge:linux:on_demand',
++        },
++        priceConditions: {
++          provider: 'AWS',
++          channel: 'aws_ec2',
++          region: 'ap-northeast-1',
++          instanceType: 'p5.48xlarge',
++          pricingCondition: 'on_demand',
++        },
++        workload: {
++          model: 'minimaxm3',
++          hardwareId: 'h100',
++          framework: 'vllm',
++          precision: 'fp8',
++          inputTokens: '8192',
++          outputTokens: '1024',
++        },
++        operatingPoint: { userTokensPerSecond: '50.23541', concurrency: 16 },
++        hours: '744',
++        utilization: '0.65',
++        headroomFactor: '1.2',
++        peakWindow: { requests: '1800', seconds: '60' },
++      },
++    },
++  ]
++  const candidates: DecisionCandidateInputDto[] = [],
++    variants = []
++  for (const definition of definitions) {
++    const preview = previewSchema.parse(
++      await commands.send(
++        definition.route,
++        `${base}/public-economic-references/${definition.path}`,
++        params,
++        definition.body,
++        'gpu-comparison-preview',
++        definition.key,
++      ),
++    )
++    const { checkedAt: _checkedAt, ...fixedPreview } = preview
++    void _checkedAt
++    const capacity =
++      definition.key === 'gpu'
++        ? z
++            .object({
++              throughputTokenBasis: z.literal('input_plus_output'),
++              monthly: z.object({ requiredGpus: z.string(), provisionedGpus: z.string() }),
++              peak: z.object({
++                status: z.literal('calculated'),
++                requiredGpus: z.string(),
++                provisionedGpus: z.string(),
++              }),
++              provisionedGpus: z.string(),
++            })
++            .parse(preview.capacity)
++        : null
++    const own = await seedPresentationAssumptionEvidence(evidenceDeps, {
++      ...input,
++      key: `CS-A02:${definition.key}:capacity-plan`,
++      title: `${catalog.title} · ${definition.name}`,
++      unit: 'USD',
++      population: `U02:${dataset.version}:2026-10`,
++      boundary: JSON.stringify({
++        request: definition.body,
++        calculation: {
++          fingerprint: preview.fingerprint,
++          cost: preview.cost,
++          references: preview.references,
++          capacity,
++        },
++        actualModelMeasurement: false,
++        scope:
++          '같은 입력·출력 길이와 월 요청 수의 직접 비용 계획입니다. 품질·운영 대행·전체 TCA는 미확인입니다.',
++      }),
++      target: {
++        type: 'business_service',
++        entityId: service.entityId,
++        revisionId: service.revisionId,
++      },
++    })
++    const publicRefs: EnterpriseEvidenceRef[] = []
++    for (const reference of preview.references) {
++      const captured = z
++        .object({
++          id: z.uuid(),
++          sourceRevisionId: z.uuid(),
++          originalPageBytesPreserved: z.literal(false),
++        })
++        .parse(
++          await commands.send(
++            reference.kind === 'api_price' ? bootstrap.captureApiPrice : bootstrap.captureCapacity,
++            `${base}/public-economic-references/${reference.kind === 'api_price' ? 'api-price-capture' : 'capacity-capture'}`,
++            params,
++            { dataMode: 'demo', reference },
++            'gpu-comparison-public-capture',
++            `${definition.key}:${reference.itemId}`,
++          ),
++        )
++      const applicability = enterpriseApplicabilityRevisionSchema.parse(
++        await commands.send(
++          evidenceRoutes.evidenceRecordApplicability,
++          '/api/enterprise/evidence/applicability',
++          {},
++          {
++            context: { scope: 'organization', ...scope },
++            review: {
++              evidenceContext: { scope: 'public' },
++              evidenceRevisionId: captured.id,
++              target: {
++                type: 'business_service',
++                entityId: service.entityId,
++                revisionId: service.revisionId,
++              },
++              status: 'compatible',
++              reviewedAs: 'general_reference',
++              differences: [
++                '같은 계획 토큰 길이의 고정 공개 단가·기술 처리량만 참고합니다. 고객 품질·전체 응답·배치 적합성·현재 공급과 실제 청구는 확인하지 않습니다.',
++              ],
++              reason: 'A02의 직접 비용과 계획 용량의 제한된 비교입니다.',
++            },
++          },
++          'gpu-comparison-applicability',
++          `${definition.key}:${captured.id}`,
++        ),
++      )
++      publicRefs.push({
++        scope: 'public',
++        dataType: reference.kind === 'benchmark' ? 'public_benchmark' : 'official_price',
++        revisionId: captured.id,
++        applicabilityRevisionId: applicability.id,
++      })
++    }
++    const evidence = [own.ref, ...publicRefs]
++    const assumptions = [
++      {
++        field: 'comparison_scope',
++        statement:
++          '같은 월20만건·입력8192/출력1024토큰의 직접 비용만 계산합니다. 서로 다른 모델의 고객 품질 동등성을 확인하지 않습니다.',
++      },
++      {
++        field: 'full_tca_scope',
++        statement:
++          '구축·운영 인력·관리형 운영 대행비·검색 저장소·네트워크·세금 등 전체 TCA는 미확인입니다.',
++      },
++      {
++        field: 'capacity_scope',
++        statement:
++          definition.key === 'gpu'
++            ? '공개 GPU당 합산 처리량에 가동률0.65·여유율1.2와 60초1800건 피크를 적용한 선형 확장 가정입니다. 월8개와 피크608개를 구분하고 실제 배치 적합성·가용 용량·품질 통과량·전체 응답은 미확인입니다.'
++            : 'API의 피크 수용량·공급자 할당량·문맥 적합성·고객 품질·전체 응답은 별도 미확인입니다.',
++      },
++    ]
++    const boundary: TcaBoundaryFields = {
++      target,
++      period,
++      reportingCurrency: 'USD',
++      recognitionBasis: 'period_cost',
++      taxonomyVersion: 'tca-taxonomy/1',
++      taxPolicy: 'exclude',
++      fxPolicyRevisionId: null,
++      allocationPolicyRevisionId: null,
++      categoryScope: TCA_CATEGORIES.map((categoryId) => ({
++        categoryId,
++        status: categoryId === definition.category ? 'included' : 'excluded',
++        reason:
++          categoryId === definition.category
++            ? null
++            : '직접 비용 계획 범위 밖이며 미확인 원가를 0으로 간주하지 않습니다.',
++        ownerRole: '업무·비용 검토',
++      })),
++      expectedInputs: [],
++    }
++    const line: TcaAssumptionLineFields = {
++      sourceLineKey: `CS-A02:${definition.key}:direct`,
++      categoryId: definition.category,
++      legacyComponent: TCA_LEGACY_COMPONENTS[definition.category][0],
++      tags: [`capacity-preview/${preview.fingerprint}`],
++      chargeType: 'charge',
++      originalAmount: enterpriseCostFromDto(preview.cost),
++      fx: null,
++      quantity: null,
++      rate: null,
++      rateUnitQuantity: null,
++      servicePeriod: period,
++      cashDate: null,
++      recognitionPolicy: 'as_reported',
++      recurrence: 'metered',
++      inclusion: 'separate',
++      includedInLineKey: null,
++      scope: { kind: 'unallocated' },
++      ownerRole: '업무·비용 검토',
++      taxRecoverable: null,
++      evidence,
++      assumptions: assumptions.map((a) => a.statement),
++    }
++    const ledger = presentationTcaLedgerViewSchema.parse(
++      await commands.send(
++        ledgerRoutes.tcaLedgerCreate,
++        `${base}/tca-ledgers`,
++        params,
++        investmentToJson({ dataMode: 'demo', boundary, lines: [line] }),
++        'gpu-comparison-ledger',
++        definition.key,
++      ),
++    )
++    const evaluation = await seedPresentationTcaEvaluation(deps, {
++      ...input,
++      key: `CS-A02:${definition.key}`,
++      ledger,
++    })
++    candidates.push({
++      key: definition.key,
++      name: definition.name,
++      changeType: definition.changeType,
++      period,
++      costCoverage: 'direct_only',
++      missingCostFields: [],
++      qualityRatio: null,
++      outcome: { status: 'unknown', reasonCode: 'CUSTOMER_QUALITY_NOT_MEASURED' },
++      components: [
++        {
++          target,
++          execution: null,
++          period,
++          humanMinutes: null,
++          costLines: [
++            {
++              economicEventKey: line.sourceLineKey,
++              sourceLineKey: line.sourceLineKey,
++              recognitionBasis: 'period_cost',
++              period,
++              inclusion: 'included',
++              exclusionReason: null,
++              includedInEconomicEventKey: null,
++              cost: preview.cost,
++            },
++          ],
++        },
++      ],
++      assumptions,
++      evidence,
++    })
++    variants.push({
++      key: definition.key,
++      request: definition.body,
++      preview: fixedPreview,
++      source: own,
++      tca: { ledger, evaluation },
++    })
++  }
++  const draft = await seedPresentationDecisionDraft(deps, {
++    ...input,
++    key: 'CS-A02',
++    fields: {
++      name: catalog.title,
++      purpose: catalog.conditionSummary,
++      decisionType: 'operating_model',
++      ownerRole: '업무·비용 검토',
++      targets: [target],
++      period,
++      currency: 'USD',
++      costBasis: 'period_cost',
++      outcomeDefinitionRevisionId: null,
++      requirementRevisionId: null,
++      costBoundaryRevisionId: null,
++      deadline: null,
++      reviewPolicyRevisionId: null,
++      constraints: [],
++      baselineKey: 'api',
++      candidates,
++    },
++  })
++  const casePath = `${base}/decision-cases/${draft.decisionCase.id}`,
++    caseParams = { ...params, caseId: draft.decisionCase.id }
++  const body = {
++    dataMode: 'demo',
++    expectedCaseRevisionId: draft.revision.id,
++    tcaEvaluations: variants.map((v, index) => ({
++      alternativeRevisionId: draft.alternatives.find((a) => a.name === candidates[index]!.name)!.id,
++      runId: v.tca.evaluation.id,
++      fingerprint: v.tca.evaluation.document.fingerprint,
++    })),
++  }
++  const workflow = z
++    .object({ previewFingerprint: hash })
++    .parse(
++      await commands.send(
++        decisions.decisionWorkflowPreview,
++        `${casePath}/evaluations/workflow-preview`,
++        caseParams,
++        body,
++        'gpu-comparison-workflow-preview',
++        'CS-A02',
++      ),
++    )
++  const fixed = z
++    .object({ id: z.uuid(), caseRevisionId: z.uuid(), document: z.unknown() })
++    .parse(
++      await commands.send(
++        decisions.decisionWorkflowFreeze,
++        `${casePath}/evaluations/workflow`,
++        caseParams,
++        { ...body, previewFingerprint: workflow.previewFingerprint },
++        'gpu-comparison-workflow-freeze',
++        'CS-A02',
++      ),
++    )
++  return {
++    catalogKey: 'CS-A02',
++    serviceId: service.entityId,
++    draft,
++    variants,
++    evaluation: { ...fixed, document: parseDecisionWorkflowEvaluation(fixed.document) },
++  }
++}
+diff --git a/test/integration/http/enterprise/observed-gpu-cost.test.ts b/test/integration/http/enterprise/observed-gpu-cost.test.ts
+new file mode 100644
+--- /dev/null
++++ b/test/integration/http/enterprise/observed-gpu-cost.test.ts
+@@ -0,0 +1,270 @@
++import { afterAll, beforeAll, expect, it } from 'vitest'
++import { createPresentationFixture } from '../../../support/enterprise-presentation'
++import { callRoute } from '../../../support/http'
++import { USER_ID } from '../../../support/platform-db'
++import { createPublicEconomicBootstrapRoutes } from '@/infrastructure/http/routes/enterprise-public-economic-bootstrap-api'
++import { createPublicEconomicReferenceRoutes } from '@/infrastructure/http/routes/enterprise-public-economic-references-api'
++import { PublishedPublicEconomicRegistry } from '@/infrastructure/enterprise/published-public-economic-registry'
++import { DrizzlePublishedPublicEconomicBindingReader } from '@/infrastructure/db/repositories/published-public-economic-binding-reader'
++import { ReadPublicEconomicAccess } from '@/application/enterprise/use-cases/read-public-economic-access'
++import { createEnterpriseEvidenceRoutes } from '@/infrastructure/http/routes/enterprise-evidence-api'
++import type { PublicEconomicInputReader } from '@/application/enterprise/ports/public-economic-references'
++
++let f: Awaited<ReturnType<typeof createPresentationFixture>>
++beforeAll(async () => {
++  f = await createPresentationFixture()
++})
++afterAll(async () => {
++  await f?.database.close()
++})
++
++it('정상 HTTP가 공개 출처·업무 권한을 확인하고 피크 GPU의 인스턴스 시간 비용을 계산합니다', async () => {
++  const requestNow = () => new Date(),
++    clock = { now: () => requestNow().toISOString() }
++  await f.database.client.query(
++    "insert into platform_roles(user_id,role,source) values($1,'price_publisher','environment')",
++    [USER_ID],
++  )
++  const observations = { ...f.observationDeps, requestNow }
++  const capture = createPublicEconomicBootstrapRoutes({
++    ...observations,
++    evidence: {
++      uow: { run: observations.unitOfWork.run.bind(observations.unitOfWork) },
++      clock,
++      ids: f.deps.ids,
++      hasher: f.deps.hasher,
++    },
++  })
++  const registry = new PublishedPublicEconomicRegistry(
++    new DrizzlePublishedPublicEconomicBindingReader(f.database.db),
++  )
++  const routes = createPublicEconomicReferenceRoutes({
++    ...f.deps,
++    requestNow,
++    reader: registry,
++    access: new ReadPublicEconomicAccess(f.deps.unitOfWork),
++    clock,
++  })
++  const params = { organizationId: f.input.organizationId }
++  const base = `/api/organizations/${params.organizationId}/enterprise/public-economic-references`
++  const service = f.input.services.find((s) => s.key === 'U02')!
++  const body = {
++    dataMode: 'demo',
++    service: { entityId: service.entityId, revisionId: service.revisionId },
++    period: {
++      start: '2026-10-01T00:00:00+09:00',
++      end: '2026-11-01T00:00:00+09:00',
++      timeZone: 'Asia/Seoul',
++    },
++    policy: 'observed_snapshot/1',
++    benchmarkReference: {
++      kind: 'benchmark',
++      revisionId: 'inferencex-2026-09-29',
++      itemId: '["minimaxm3","h100","vllm","fp8","none",false,"fixed",8192,1024,"2026-06-15"]',
++    },
++    priceReference: {
++      kind: 'gpu_price',
++      revisionId: 'aws-ec2-price-list-tokyo-20261009203134',
++      itemId: 'p5.48xlarge:linux:on_demand',
++    },
++    priceConditions: {
++      provider: 'AWS',
++      channel: 'aws_ec2',
++      region: 'ap-northeast-1',
++      instanceType: 'p5.48xlarge',
++      pricingCondition: 'on_demand',
++    },
++    workload: {
++      model: 'minimaxm3',
++      hardwareId: 'h100',
++      framework: 'vllm',
++      precision: 'fp8',
++      inputTokens: '8192',
++      outputTokens: '1024',
++    },
++    operatingPoint: { userTokensPerSecond: '50.23541', concurrency: 16 },
++    requests: '200000',
++    hours: '744',
++    utilization: '0.65',
++    headroomFactor: '1.2',
++    peakWindow: { requests: '1800', seconds: '60' },
++  }
++  const post = (value: object) =>
++    callRoute(routes.gpuCostPreview, f.request(base + '/gpu-cost-preview', 'POST', value), params)
++  expect((await post(body)).status).toBeGreaterThanOrEqual(400)
++  expect(
++    await callRoute(
++      capture.prepare,
++      f.request(base + '/prepare', 'POST', { dataMode: 'demo' }),
++      params,
++    ),
++  ).toMatchObject({ status: 201 })
++  const unrelated = await registry.readFixed({
++    ...body.benchmarkReference,
++    kind: 'benchmark',
++    itemId: '["minimaxm3","h100","vllm","fp8","mtp",false,"fixed",8192,1024,"2026-06-13"]',
++  })
++  expect(unrelated?.sourceRevisionId).toBeNull()
++  const result = await post(body)
++  expect(result).toMatchObject({
++    status: 200,
++    body: {
++      cost: { status: 'calculated', value: { amount: '3890227.2', currency: 'USD' } },
++      profile: { instanceCount: '76', billedHoursPerInstance: '744', gpusPerInstance: 8 },
++      quantity: '56544',
++      unit: 'instance_hour',
++      capacity: { provisionedGpus: '608', throughputTokenBasis: 'input_plus_output' },
++      persisted: false,
++      actualCallExecuted: false,
++    },
++  })
++  expect(result.headers.get('cache-control')).toBe('private, no-store')
++  const wrongDimension: PublicEconomicInputReader = {
++    list: () => registry.list(),
++    listFixedItems: (r) => registry.listFixedItems(r),
++    readFixed: (r) => registry.readFixed(r),
++    readInput: async (r) => {
++      const value = await registry.readInput(r)
++      return value?.kind === 'gpu_price'
++        ? { ...value, price: { ...value.price, dimension: 'input_token' } }
++        : value
++    },
++  }
++  const invalidPriceRoutes = createPublicEconomicReferenceRoutes({
++    ...f.deps,
++    requestNow,
++    reader: wrongDimension,
++    access: new ReadPublicEconomicAccess(f.deps.unitOfWork),
++    clock,
++  })
++  expect(
++    await callRoute(
++      invalidPriceRoutes.gpuCostPreview,
++      f.request(base + '/gpu-cost-preview', 'POST', body),
++      params,
++    ),
++  ).toMatchObject({ status: 409, body: { code: 'VALIDATION_REQUIRED' } })
++  const references = (
++    result.body as {
++      references: {
++        kind: 'benchmark' | 'gpu_price'
++        revisionId: string
++        itemId: string
++        expectedNormalizedHash: string
++      }[]
++    }
++  ).references
++  for (const reference of references) {
++    const saved = await callRoute(
++      capture.captureCapacity,
++      f.request(base + '/capacity-capture', 'POST', { dataMode: 'demo', reference }),
++      params,
++    )
++    expect(saved).toMatchObject({ status: 201, body: { originalPageBytesPreserved: false } })
++    const id = (saved.body as { id: string }).id
++    const raw = await f.deps.unitOfWork.readSnapshot(async (tx) => {
++      const evidence = await tx.evidence.getEvidence({ scope: 'public' }, id)
++      expect(evidence!.provenance.syntheticDependency).toBe(false)
++      const bytes = await tx.evidence.readCaptureBytes(
++        { scope: 'public' },
++        evidence!.captureRevisionId,
++        clock.now(),
++      )
++      return JSON.parse(new TextDecoder().decode(bytes!))
++    })
++    expect(raw).toMatchObject({
++      format: 'ai-cost-dashboard/public-capacity-numeric-reference',
++      value: { kind: reference.kind },
++      originalPageBytesPreserved: false,
++    })
++    expect(
++      await callRoute(
++        capture.captureCapacity,
++        f.request(base + '/capacity-capture', 'POST', { dataMode: 'demo', reference }),
++        params,
++      ),
++    ).toMatchObject({ status: 201, body: { id } })
++  }
++  const repeat = await post(body)
++  expect((repeat.body as { fingerprint: string }).fingerprint).toBe(
++    (result.body as { fingerprint: string }).fingerprint,
++  )
++  expect(await post({ ...body, peakWindow: null })).toMatchObject({
++    status: 200,
++    body: {
++      cost: { status: 'unknown', reasonCode: 'PEAK_WINDOW_NOT_DECLARED' },
++      profile: null,
++      quantity: null,
++    },
++  })
++  expect(
++    (await post({ ...body, priceConditions: { ...body.priceConditions, region: 'us-east-1' } }))
++      .status,
++  ).toBeGreaterThanOrEqual(400)
++  expect((await post({ ...body, hours: '745' })).status).toBeGreaterThanOrEqual(400)
++  expect(
++    (
++      await post({
++        ...body,
++        service: { ...body.service, revisionId: '00000000-0000-4000-8000-000000000000' },
++      })
++    ).status,
++  ).toBe(404)
++  const sourceRevisionId = (result.body as { metadata: { sourceRevisionId: string }[] })
++    .metadata[1]!.sourceRevisionId
++  const current = await f.deps.unitOfWork.readSnapshot(async (tx) => {
++    const control = await tx.evidence.getSourceControl({ scope: 'public' }, sourceRevisionId)
++    return tx.evidence.getRightsRevision({ scope: 'public' }, control!.currentRightsRevisionId!)
++  })
++  const access = new ReadPublicEconomicAccess(f.deps.unitOfWork)
++  let reads = 0
++  const raced = createPublicEconomicReferenceRoutes({
++    ...f.deps,
++    requestNow,
++    reader: registry,
++    clock,
++    access: {
++      readCurrent: async (ref) => {
++        const stale = await access.readCurrent(ref)
++        if (++reads === 8) {
++          expect(
++            await callRoute(
++              createEnterpriseEvidenceRoutes({ ...f.evidenceDeps, requestNow, clock })
++                .evidenceReviewRights,
++              f.request(`/api/enterprise/evidence/sources/${sourceRevisionId}/rights`, 'POST', {
++                context: { scope: 'public' },
++                expected: { revisionId: current!.id, generation: current!.revisionNo },
++                review: {
++                  evidenceLocation: current!.evidenceLocation,
++                  permissions: { ...current!.permissions, process: 'denied' },
++                  validFrom: null,
++                  validUntil: null,
++                  attribution: current!.attribution,
++                  restrictions: [],
++                },
++              }),
++              { sourceRevisionId },
++            ),
++          ).toMatchObject({ status: 201 })
++        }
++        return stale
++      },
++    },
++  })
++  expect(
++    await callRoute(
++      raced.gpuCostPreview,
++      f.request(base + '/gpu-cost-preview', 'POST', body),
++      params,
++    ),
++  ).toMatchObject({ status: 403, body: { code: 'EVIDENCE_ACCESS_REVOKED' } })
++  expect(reads).toBe(8)
++  expect(await post(body)).toMatchObject({ status: 403, body: { code: 'EVIDENCE_ACCESS_REVOKED' } })
++  expect(
++    await callRoute(
++      capture.captureCapacity,
++      f.request(base + '/capacity-capture', 'POST', { dataMode: 'demo', reference: references[1] }),
++      params,
++    ),
++  ).toMatchObject({ status: 422, body: { code: 'VALIDATION_BLOCKED' } })
++}, 120000)
+diff --git a/test/integration/http/enterprise/presentation-gpu-seed.test.ts b/test/integration/http/enterprise/presentation-gpu-seed.test.ts
+new file mode 100644
+--- /dev/null
++++ b/test/integration/http/enterprise/presentation-gpu-seed.test.ts
+@@ -0,0 +1,168 @@
++import { afterAll, beforeAll, expect, it } from 'vitest'
++import { createPresentationFixture } from '../../../support/enterprise-presentation'
++import { callRoute } from '../../../support/http'
++import { USER_ID } from '../../../support/platform-db'
++import { createPublicEconomicBootstrapRoutes } from '@/infrastructure/http/routes/enterprise-public-economic-bootstrap-api'
++import { PublishedPublicEconomicRegistry } from '@/infrastructure/enterprise/published-public-economic-registry'
++import { DrizzlePublishedPublicEconomicBindingReader } from '@/infrastructure/db/repositories/published-public-economic-binding-reader'
++import { ReadPublicEconomicAccess } from '@/application/enterprise/use-cases/read-public-economic-access'
++import { seedPresentationGpuCase } from '@/infrastructure/enterprise/presentation-gpu-seed'
++import { seedPresentationApiCases } from '@/infrastructure/enterprise/presentation-api-seed'
++import { createEnterpriseEvidenceRoutes } from '@/infrastructure/http/routes/enterprise-evidence-api'
++import { createEnterpriseTcaRoutes } from '@/infrastructure/http/routes/enterprise-tca-api'
++import { investmentToJson } from '@/application/enterprise/dtos/investment-json'
++
++let f: Awaited<ReturnType<typeof createPresentationFixture>>
++beforeAll(async () => {
++  f = await createPresentationFixture()
++})
++afterAll(async () => {
++  await f?.database.close()
++})
++it('A02의 같은 업무량 API·피크 GPU를 정상 원장/TCA와 workflow에 고정하고 반복 저장하지 않습니다', async () => {
++  const requestNow = () => new Date(),
++    clock = { now: () => requestNow().toISOString() }
++  await f.database.client.query(
++    "insert into platform_roles(user_id,role,source) values($1,'price_publisher','environment')",
++    [USER_ID],
++  )
++  const observations = { ...f.observationDeps, requestNow }
++  const captureDeps = {
++    ...observations,
++    evidence: {
++      uow: { run: observations.unitOfWork.run.bind(observations.unitOfWork) },
++      clock,
++      ids: f.deps.ids,
++      hasher: f.deps.hasher,
++    },
++  }
++  const params = { organizationId: f.input.organizationId }
++  expect(
++    await callRoute(
++      createPublicEconomicBootstrapRoutes(captureDeps).prepare,
++      f.request(
++        `/api/organizations/${params.organizationId}/enterprise/public-economic-references/prepare`,
++        'POST',
++        { dataMode: 'demo' },
++      ),
++      params,
++    ),
++  ).toMatchObject({ status: 201 })
++  const deps = { ...f.tcaDeps, requestNow },
++    evidence = { ...f.evidenceDeps, requestNow, clock }
++  const publicDeps = {
++    ...f.deps,
++    requestNow,
++    clock,
++    reader: new PublishedPublicEconomicRegistry(
++      new DrizzlePublishedPublicEconomicBindingReader(f.database.db),
++    ),
++    access: new ReadPublicEconomicAccess(f.deps.unitOfWork),
++  }
++  const result = await seedPresentationGpuCase(deps, publicDeps, evidence, captureDeps, f.input)
++  expect(result.catalogKey).toBe('CS-A02')
++  expect(result.variants.map((v) => v.tca.evaluation.document.result.total)).toEqual(
++    ['2662.4', '3890227.2'].map((amount) => ({
++      status: 'calculated',
++      value: { amount, currency: 'USD' },
++    })),
++  )
++  expect(result.evaluation.document.result).toMatchObject({
++    fullTcaRanking: null,
++    selectionRecommended: false,
++  })
++  expect(result.evaluation.document.result.inputManifest.tcaInputs).toHaveLength(2)
++  expect(result.draft.alternatives.map((a) => a.qualityRatio)).toEqual([null, null])
++  expect(result.variants[1]!.preview).toMatchObject({
++    capacity: {
++      monthly: { provisionedGpus: '8' },
++      peak: { provisionedGpus: '608' },
++      provisionedGpus: '608',
++    },
++  })
++  const count = async () =>
++    (
++      await f.database.client.query<{
++        cases: number
++        tca: number
++        workflow: number
++        audits: number
++      }>(
++        'select (select count(*)::int from enterprise_decision_cases) cases,(select count(*)::int from tca_evaluations) tca,(select count(*)::int from enterprise_decision_evaluations) workflow,(select count(*)::int from audit_events) audits',
++      )
++    ).rows[0]
++  const before = await count()
++  expect(before).toMatchObject({ cases: 1, tca: 2, workflow: 1 })
++  expect(await seedPresentationGpuCase(deps, publicDeps, evidence, captureDeps, f.input)).toEqual(
++    result,
++  )
++  expect(await count()).toEqual(before)
++  const apiCases = await seedPresentationApiCases(deps, publicDeps, evidence, captureDeps, f.input)
++  expect([...apiCases.map((c) => c.catalogKey), result.catalogKey].sort()).toEqual([
++    'CS-A01',
++    'CS-A02',
++    'CS-A03',
++    'CS-A04',
++    'CS-A05',
++    'CS-A06',
++  ])
++  const combined = await count()
++  expect(combined).toMatchObject({ cases: 6, tca: 12, workflow: 6 })
++  const price = await publicDeps.reader.readFixed({
++    kind: 'gpu_price',
++    revisionId: 'aws-ec2-price-list-tokyo-20261009203134',
++    itemId: 'p5.48xlarge:linux:on_demand',
++  })
++  const current = await deps.unitOfWork.readSnapshot(async (tx) => {
++    const control = await tx.evidence.getSourceControl(
++      { scope: 'public' },
++      price!.sourceRevisionId!,
++    )
++    return tx.evidence.getRightsRevision({ scope: 'public' }, control!.currentRightsRevisionId!)
++  })
++  const sourceRevisionId = price!.sourceRevisionId!
++  expect(
++    await callRoute(
++      createEnterpriseEvidenceRoutes(evidence).evidenceReviewRights,
++      f.request(`/api/enterprise/evidence/sources/${sourceRevisionId}/rights`, 'POST', {
++        context: { scope: 'public' },
++        expected: { revisionId: current!.id, generation: current!.revisionNo },
++        review: {
++          evidenceLocation: current!.evidenceLocation,
++          permissions: { ...current!.permissions, process: 'denied' },
++          validFrom: null,
++          validUntil: null,
++          attribution: current!.attribution,
++          restrictions: current!.restrictions,
++        },
++      }),
++      { sourceRevisionId },
++    ),
++  ).toMatchObject({ status: 201 })
++  await expect(
++    seedPresentationGpuCase(deps, publicDeps, evidence, captureDeps, f.input),
++  ).rejects.toMatchObject({ code: 'EVIDENCE_ACCESS_REVOKED' })
++  const saved = result.variants[1]!.tca.evaluation,
++    tca = createEnterpriseTcaRoutes(deps)
++  expect(
++    await callRoute(
++      tca.tcaPreview,
++      f.request(
++        `/api/organizations/${params.organizationId}/enterprise/tca-evaluations/preview`,
++        'POST',
++        investmentToJson({ scenario: saved.document.scenario }),
++      ),
++      params,
++    ),
++  ).toMatchObject({ status: 403, body: { code: 'EVIDENCE_ACCESS_REVOKED' } })
++  expect(
++    await callRoute(
++      tca.tcaRead,
++      f.request(
++        `/api/organizations/${params.organizationId}/enterprise/tca-evaluations/${saved.id}?dataMode=demo`,
++      ),
++      { ...params, runId: saved.id },
++    ),
++  ).toMatchObject({ status: 200, body: { document: { fingerprint: saved.document.fingerprint } } })
++  expect(await count()).toEqual({ ...combined, audits: combined!.audits + 1 })
++}, 240000)

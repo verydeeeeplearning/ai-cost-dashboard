@@ -204,7 +204,15 @@
     "src/infrastructure/enterprise/archives/supply-chain-e77b60.d.mts",
     "src/application/enterprise/mappers/observed-gpu-capacity.ts",
     "test/unit/application/enterprise/observed-gpu-capacity.test.ts",
-    "test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts"
+    "test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts",
+    "src/infrastructure/enterprise/pinned-benchmark-economic-registry.ts",
+    "src/application/enterprise/use-cases/preview-observed-gpu-cost.ts",
+    "src/application/enterprise/use-cases/prepare-public-capacity-evidence.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/gpu-cost-preview/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/capacity-capture/route.ts",
+    "src/infrastructure/enterprise/presentation-gpu-seed.ts",
+    "test/integration/http/enterprise/observed-gpu-cost.test.ts",
+    "test/integration/http/enterprise/presentation-gpu-seed.test.ts"
   ],
   "objective": "계획의 60개 사례·28개 작업·84개 수용 기준 전체 구현",
   "complete": false

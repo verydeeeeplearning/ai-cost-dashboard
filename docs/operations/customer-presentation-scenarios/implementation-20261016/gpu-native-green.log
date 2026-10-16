@@ -1,0 +1,57 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-gpu-seed.test.ts (1 test | 1 failed) 5817ms
+   × A02의 같은 업무량 API·피크 GPU를 정상 원장/TCA와 workflow에 고정하고 반복 저장하지 않습니다 569ms
+ ❯ |db| test/integration/http/enterprise/observed-gpu-cost.test.ts (1 test | 1 failed) 6572ms
+   × 정상 HTTP가 공개 출처·업무 권한을 확인하고 피크 GPU의 인스턴스 시간 비용을 계산합니다 1456ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/observed-gpu-cost.test.ts > 정상 HTTP가 공개 출처·업무 권한을 확인하고 피크 GPU의 인스턴스 시간 비용을 계산합니다
+AssertionError: expected { status: 422, …(2) } to match object { status: 403, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "code": "EVIDENCE_ACCESS_REVOKED",
++     "code": "VALIDATION_BLOCKED",
+    },
+-   "status": 403,
++   "status": 422,
+  }
+
+ ❯ test/integration/http/enterprise/observed-gpu-cost.test.ts:237:5
+    235|       params,
+    236|     ),
+    237|   ).toMatchObject({ status: 403, body: { code: 'EVIDENCE_ACCESS_REVOKE…
+       |     ^
+    238| }, 120000)
+    239|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-gpu-seed.test.ts > A02의 같은 업무량 API·피크 GPU를 정상 원장/TCA와 workflow에 고정하고 반복 저장하지 않습니다
+PlatformError: 자료 준비 명령 assumption-evidence (CS-A02:api:capacity-plan)을 완료하지 못했습니다: VALIDATION_FAILED.
+ ❯ Object.send src/infrastructure/enterprise/presentation-seed-commands.ts:122:13
+    120|           ? (error.data.code as PlatformErrorCode)
+    121|           : 'INTERNAL_ERROR'
+    122|       throw new PlatformError(
+       |             ^
+    123|         code,
+    124|         `자료 준비 명령 ${kind} (${key})을 완료하지 못했습니다: ${code}.`,
+ ❯ seedPresentationAssumptionEvidence src/infrastructure/enterprise/presentation-assumption-evidence.ts:125:7
+ ❯ seedPresentationGpuCase src/infrastructure/enterprise/presentation-gpu-seed.ts:173:17
+ ❯ test/integration/http/enterprise/presentation-gpu-seed.test.ts:58:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed (2)
+   Start at  11:16:19
+   Duration  16.94s (transform 48%, tests 38%, import 14%)
+

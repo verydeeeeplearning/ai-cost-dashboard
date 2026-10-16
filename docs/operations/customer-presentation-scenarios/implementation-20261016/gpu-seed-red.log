@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-gpu-seed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-gpu-seed.test.ts [ test/integration/http/enterprise/presentation-gpu-seed.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-gpu-seed' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/presentation-gpu-seed.test.ts
+ ❯ test/integration/http/enterprise/presentation-gpu-seed.test.ts:9:1
+      7| import { DrizzlePublishedPublicEconomicBindingReader } from '@/infrast…
+      8| import { ReadPublicEconomicAccess } from '@/application/enterprise/use…
+      9| import { seedPresentationGpuCase } from '@/infrastructure/enterprise/p…
+       | ^
+     10|
+     11| let f: Awaited<ReturnType<typeof createPresentationFixture>>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  11:14:46
+   Duration  9.76s (worker 96%, environment 4%)
+

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/observed-gpu-cost.test.ts (1 test | 1 failed) 7055ms
+   × 정상 HTTP가 공개 출처·업무 권한을 확인하고 피크 GPU의 인스턴스 시간 비용을 계산합니다 919ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/observed-gpu-cost.test.ts > 정상 HTTP가 공개 출처·업무 권한을 확인하고 피크 GPU의 인스턴스 시간 비용을 계산합니다
+AssertionError: expected { status: 409, …(2) } to match object { status: 422, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+      "code": "VALIDATION_REQUIRED",
+    },
+-   "status": 422,
++   "status": 409,
+  }
+
+ ❯ test/integration/http/enterprise/observed-gpu-cost.test.ts:146:5
+    144|       params,
+    145|     ),
+    146|   ).toMatchObject({ status: 422, body: { code: 'VALIDATION_REQUIRED' }…
+       |     ^
+    147|   const references = (
+    148|     result.body as {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed (2)
+   Start at  11:21:29
+   Duration  47.50s (tests 65%, transform 27%, import 8%)
+
