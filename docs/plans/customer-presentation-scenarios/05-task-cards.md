@@ -649,3 +649,8 @@ A02의 기존 안건 화면→실제 Next API→전용 디스크 DB 경로에서
 ## 2026-10-16 단계별 준비와 재개 기반
 
 기존 seed 명령의 입력 해시·running/done·CAS 진행 보존을 추가했습니다. 실제 자원6개·계약8개/논리12개 연결에서 완료 기록 전 중단·다음 단계 전 중단·멱등 재개를 확인했습니다. 전체60개 adapter와 원시 입력 checksum·주/보조 참조·J06 실제 프로세스 중단은 미완료입니다. seed-coordinator-implementation.md/source-checkpoint-20.json을 따르며 전체5/84기준을 유지합니다.
+
+
+## 2026-10-16 비용 사례의 고정 원장 참조
+
+비용 사례가 실제 TCA 원장과 개정을 가리키도록 target 종류를 보완했습니다. 현재 이용권과 업무 일치를 검증하며 기존 decision 대상도 보존합니다. 관련5파일33시험·타입·대상lint/서식·계층이 통과했습니다. 원장 화면·보조 참조·전체 adapter는 남고 전체5/84기준을 유지합니다. fixed-targets-implementation.md/source-checkpoint-21.json을 따릅니다.

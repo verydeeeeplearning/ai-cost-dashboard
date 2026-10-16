@@ -1,0 +1,229 @@
+diff --git a/src/application/enterprise/dtos/presentation-cases.ts b/src/application/enterprise/dtos/presentation-cases.ts
+index e437ea4..6811788 100644
+--- a/src/application/enterprise/dtos/presentation-cases.ts
++++ b/src/application/enterprise/dtos/presentation-cases.ts
+@@ -64,6 +64,7 @@ export interface PresentationTarget {
+     | 'portfolio'
+     | 'commercial_plan'
+     | 'measurement'
++    | 'tca_ledger'
+   readonly entityId: string
+   readonly revisionId: string
+ }
+@@ -92,6 +93,7 @@ export interface PresentationSeedReceipt extends EnterpriseScope {
+ 
+ export interface PresentationTargetView extends EnterpriseScope, PresentationTarget {
+   readonly state: string
++  readonly serviceId?: string | null
+ }
+ 
+ export interface PresentationCaseListItem {
+diff --git a/src/infrastructure/enterprise/presentation-case-catalog.ts b/src/infrastructure/enterprise/presentation-case-catalog.ts
+index cdaec31..d139acf 100644
+--- a/src/infrastructure/enterprise/presentation-case-catalog.ts
++++ b/src/infrastructure/enterprise/presentation-case-catalog.ts
+@@ -160,6 +160,7 @@ const seedReceiptSchema = z
+               'portfolio',
+               'commercial_plan',
+               'measurement',
++              'tca_ledger',
+             ]),
+             entityId: uuid,
+             revisionId: uuid,
+@@ -192,7 +193,11 @@ const seedReceiptSchema = z
+       }
+       if (
+         definition &&
+-        binding.target.kind !== (screenKinds[definition.primaryScreen] ?? 'decision')
++        !(
++          definition.primaryScreen === 'economics'
++            ? ['decision', 'tca_ledger']
++            : [screenKinds[definition.primaryScreen] ?? 'decision']
++        ).includes(binding.target.kind)
+       )
+         issue('화면과 저장 대상의 종류가 다릅니다.')
+       if (
+diff --git a/src/infrastructure/enterprise/presentation-case-target-reader.ts b/src/infrastructure/enterprise/presentation-case-target-reader.ts
+index 498af3a..39d1fbc 100644
+--- a/src/infrastructure/enterprise/presentation-case-target-reader.ts
++++ b/src/infrastructure/enterprise/presentation-case-target-reader.ts
+@@ -15,6 +15,7 @@ import type {
+ } from '@/application/enterprise/dtos/presentation-cases'
+ import type { EnterpriseScope } from '@/domain/enterprise/context'
+ import type { RequestContext } from '@/application/platform/request-context'
++import type { TcaLedgerCommands } from '@/application/tca/ledger-commands'
+ 
+ export function createPresentationCaseAccess(
+   unitOfWork: Pick<EnterpriseUnitOfWork, 'readSnapshot'>,
+@@ -39,6 +40,7 @@ export class ExistingPresentationTargetReader implements PresentationCaseTargetR
+       readonly decisions: Pick<EnterpriseDecisions, 'read'>
+       readonly investments: Pick<EnterpriseInvestments, 'read'>
+       readonly observations: Pick<Observations, 'read' | 'readMeasurement'>
++      readonly tcaLedgers?: Pick<TcaLedgerCommands, 'read'>
+     },
+   ) {}
+ 
+@@ -59,6 +61,20 @@ export class ExistingPresentationTargetReader implements PresentationCaseTargetR
+       state,
+     })
+     switch (target.kind) {
++      case 'tca_ledger': {
++        if (!this.readers.tcaLedgers) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
++        const view = await this.readers.tcaLedgers.read(
++          context,
++          scope,
++          target.entityId,
++          target.revisionId,
++        )
++        return {
++          ...result(view.revision, 'saved'),
++          serviceId:
++            view.boundary.target.type === 'service' ? view.boundary.target.serviceId : null,
++        }
++      }
+       case 'service': {
+         const view = await this.readers.services.read(context, {
+           scope,
+diff --git a/src/application/enterprise/use-cases/read-presentation-cases.ts b/src/application/enterprise/use-cases/read-presentation-cases.ts
+index 8f86031..9b10746 100644
+--- a/src/application/enterprise/use-cases/read-presentation-cases.ts
++++ b/src/application/enterprise/use-cases/read-presentation-cases.ts
+@@ -62,7 +62,8 @@ export class ReadPresentationCases {
+       view.dataMode !== scope.dataMode ||
+       view.entityId !== binding.target.entityId ||
+       view.revisionId !== binding.target.revisionId ||
+-      view.kind !== binding.target.kind
++      view.kind !== binding.target.kind ||
++      (view.kind === 'tca_ledger' && view.serviceId !== binding.serviceId)
+     )
+       throw new PlatformError('INTEGRITY_VIOLATION')
+   }
+@@ -77,6 +78,12 @@ export class ReadPresentationCases {
+     const target = binding.target
+     let path: string
+     switch (row.primaryScreen) {
++      case 'economics':
++        path =
++          target.kind === 'tca_ledger'
++            ? `${root}/tca-ledgers/${target.entityId}/economics`
++            : `${root}/decision-cases/${target.entityId}/economics`
++        break
+       case 'operations':
+         path = `${root}/services/${binding.serviceId}/operations`
+         break
+diff --git a/test/unit/application/enterprise/presentation-cases.test.ts b/test/unit/application/enterprise/presentation-cases.test.ts
+index 1a6c330..a8da9cd 100644
+--- a/test/unit/application/enterprise/presentation-cases.test.ts
++++ b/test/unit/application/enterprise/presentation-cases.test.ts
+@@ -81,6 +81,38 @@ function setup() {
+ }
+ 
+ describe('현재 권한으로 업무·검토 사례 조회', () => {
++  it('비용 사례는 실제 원장의 고정 개정을 연결하고 다른 업무 원장을 섞지 않습니다', async () => {
++    const f = setup()
++    const receipt = {
++      ...f.receipt,
++      bindings: f.receipt.bindings.map((row) =>
++        row.catalogKey === 'CS-C02'
++          ? { ...row, target: { ...row.target, kind: 'tca_ledger' as const } }
++          : row,
++      ),
++    }
++    const binding = receipt.bindings.find((row) => row.catalogKey === 'CS-C02')!
++    f.read.mockImplementation(async (_context, requestedScope, target) => ({
++      ...requestedScope,
++      ...target,
++      state: 'saved',
++      ...(target.kind === 'tca_ledger' ? { serviceId: binding.serviceId } : {}),
++    }))
++    const page = await f.create(receipt).execute(context, { ...scope, sessionId, family: 'C' })
++    const item = page.items.find((row) => row.key === 'CS-C02')!
++    expect(item.href).toContain('/tca-ledgers/' + binding.target.entityId + '/economics')
++    expect(item.href).toContain('revision=' + binding.target.revisionId)
++    expect(item.href).not.toContain('/decision-cases/')
++    f.read.mockImplementation(async (_context, requestedScope, target) => ({
++      ...requestedScope,
++      ...target,
++      state: 'saved',
++      ...(target.kind === 'tca_ledger' ? { serviceId: uuid(999) } : {}),
++    }))
++    await expect(
++      f.create(receipt).execute(context, { ...scope, sessionId, family: 'C' }),
++    ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
++  })
+   it('기본 20개와 전체 60개 수를 반환하고 모든 페이지가 중복 없이 이어진다', async () => {
+     const f = setup()
+     const reader = f.create()
+diff --git a/test/integration/http/enterprise/presentation-cost-seed.test.ts b/test/integration/http/enterprise/presentation-cost-seed.test.ts
+index 6283141..c0a8234 100644
+--- a/test/integration/http/enterprise/presentation-cost-seed.test.ts
++++ b/test/integration/http/enterprise/presentation-cost-seed.test.ts
+@@ -1,5 +1,7 @@
+ import { afterEach, describe, expect, it } from 'vitest'
+ import { seedPresentationCostCases } from '@/infrastructure/enterprise/presentation-cost-seed'
++import { TcaLedgerCommands } from '@/application/tca/ledger-commands'
++import { ExistingPresentationTargetReader } from '@/infrastructure/enterprise/presentation-case-target-reader'
+ import { seedPresentationResourceCases } from '@/infrastructure/enterprise/presentation-resource-seed'
+ import { seedPresentationContractCases } from '@/infrastructure/enterprise/presentation-contract-seed'
+ import { createPublicFixedFxServices } from '@/infrastructure/db/public-fixed-fx-services'
+@@ -51,6 +53,60 @@ describe('전체 비용의 경계·인식·원천·누락 사례 저장', () =>
+     const get = (key: string) => prepared.find((row) => row.catalogKey === key)!
+     const result = (key: string, label: string) =>
+       get(key).evaluations.find((row) => row.key === label)!.evaluation.document.result
++    const unused = async (): Promise<never> => {
++      throw new Error('이 시험의 대상이 아닙니다.')
++    }
++    const targetReader = new ExistingPresentationTargetReader({
++      services: { read: unused },
++      decisions: { read: unused },
++      investments: { read: unused },
++      observations: { read: unused, readMeasurement: unused },
++      tcaLedgers: new TcaLedgerCommands(tcaDeps),
++    })
++    const targetContext = {
++      actor: await f.deps.currentActor.current(),
++      requestId: 'fixed-cost-case-target',
++      now: now(),
++    }
++    const scope = { organizationId: f.input.organizationId, dataMode: 'demo' as const }
++    for (const row of prepared)
++      for (const item of row.evaluations) {
++        expect(
++          await targetReader.read(targetContext, scope, {
++            kind: 'tca_ledger',
++            entityId: item.ledger.ledgerId,
++            revisionId: item.ledger.revision.id,
++          }),
++        ).toEqual({
++          ...scope,
++          kind: 'tca_ledger',
++          entityId: item.ledger.ledgerId,
++          revisionId: item.ledger.revision.id,
++          state: 'saved',
++          serviceId: row.serviceId,
++        })
++      }
++    await expect(
++      targetReader.read(targetContext, scope, {
++        kind: 'tca_ledger',
++        entityId: get('CS-C01').evaluations[0]!.ledger.ledgerId,
++        revisionId: get('CS-C02').evaluations[0]!.ledger.revision.id,
++      }),
++    ).rejects.toMatchObject({ code: 'NOT_FOUND' })
++    await expect(
++      targetReader.read(
++        targetContext,
++        {
++          organizationId: '00000000-0000-4000-8000-000000000999',
++          dataMode: 'demo',
++        },
++        {
++          kind: 'tca_ledger',
++          entityId: get('CS-C01').evaluations[0]!.ledger.ledgerId,
++          revisionId: get('CS-C01').evaluations[0]!.ledger.revision.id,
++        },
++      ),
++    ).rejects.toBeInstanceOf(Error)
+     expect(result('CS-C01', 'partial').total).toMatchObject({
+       status: 'unknown',
+       knownPartial: { amount: '350000' },

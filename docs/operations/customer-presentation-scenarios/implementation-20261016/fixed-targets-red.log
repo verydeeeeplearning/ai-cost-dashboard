@@ -1,0 +1,50 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/presentation-cases.test.ts (12 tests | 1 failed) 47ms
+   ❯ 현재 권한으로 업무·검토 사례 조회 (12)
+     × 비용 사례는 실제 원장의 고정 개정을 연결하고 다른 업무 원장을 섞지 않습니다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/presentation-cases.test.ts > 현재 권한으로 업무·검토 사례 조회 > 비용 사례는 실제 원장의 고정 개정을 연결하고 다른 업무 원장을 섞지 않습니다
+ZodError: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "service",
+      "decision",
+      "resource",
+      "contract",
+      "portfolio",
+      "commercial_plan",
+      "measurement"
+    ],
+    "path": [
+      "bindings",
+      13,
+      "target",
+      "kind"
+    ],
+    "message": "Invalid option: expected one of \"service\"|\"decision\"|\"resource\"|\"contract\"|\"portfolio\"|\"commercial_plan\"|\"measurement\""
+  }
+]
+ ❯ parsePresentationSeedReceipt src/infrastructure/enterprise/presentation-case-catalog.ts:212:28
+    210|
+    211| export function parsePresentationSeedReceipt(value: unknown): Presenta…
+    212|   return seedReceiptSchema.parse(value)
+       |                            ^
+    213| }
+    214|
+ ❯ createFixedPresentationCaseCatalog src/infrastructure/enterprise/presentation-case-catalog.ts:218:23
+ ❯ Object.create test/unit/application/enterprise/presentation-cases.test.ts:76:16
+ ❯ test/unit/application/enterprise/presentation-cases.test.ts:97:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  12:41:23
+   Duration  420ms (import 41%, transform 40%, tests 17%, worker 2%)
+
