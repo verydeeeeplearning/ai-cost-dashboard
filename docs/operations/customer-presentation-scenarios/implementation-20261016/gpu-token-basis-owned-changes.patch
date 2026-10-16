@@ -1,0 +1,118 @@
+diff --git a/src/application/enterprise/mappers/observed-gpu-capacity.ts b/src/application/enterprise/mappers/observed-gpu-capacity.ts
+index 3cfe2e7..eecda6e 100644
+--- a/src/application/enterprise/mappers/observed-gpu-capacity.ts
++++ b/src/application/enterprise/mappers/observed-gpu-capacity.ts
+@@ -41,6 +41,7 @@ export function planObservedGpuCapacity(input: ObservedGpuCapacityInput) {
+     benchmark.kind !== 'benchmark' ||
+     metadata.kind !== 'benchmark' ||
+     metadata.sourceKind !== 'public_benchmark' ||
++    metadata.parserVersion !== 'benchmark-snapshot/1' ||
+     metadata.syntheticDependency !== false ||
+     metadata.unit !== 'tokens_per_second_per_gpu' ||
+     metadata.conditions.benchmarkType !== 'fixed' ||
+@@ -63,6 +64,8 @@ export function planObservedGpuCapacity(input: ObservedGpuCapacityInput) {
+   const requests = number(input.requests, 'requests')
+   const inputTokens = number(input.workload.inputTokens, 'inputTokens')
+   const output = number(input.workload.outputTokens, 'outputTokens')
++  // 이 등록 parser의 tput_per_gpu는 입력과 출력을 합한 토큰입니다.
++  const tokensPerRequest = inputTokens.plus(output)
+   const hours = number(input.hours, 'hours')
+   const utilization = number(input.utilization, 'utilization')
+   const headroom = number(input.headroomFactor, 'headroomFactor')
+@@ -98,7 +101,7 @@ export function planObservedGpuCapacity(input: ObservedGpuCapacityInput) {
+   if (!throughput.isPositive()) return fail('ZERO_BENCHMARK_CAPACITY')
+   const seconds = hours.times(Decimal.fromInteger(3600))
+   const monthly = sizeGpus({
+-    loads: [{ key: 'case-workload', monthlyTokens: requests.times(output) }],
++    loads: [{ key: 'case-workload', monthlyTokens: requests.times(tokensPerRequest) }],
+     capacity: {
+       headroomFactor: headroom,
+       gpusPerUnit: Decimal.fromInteger(input.gpusPerUnit),
+@@ -123,7 +126,7 @@ export function planObservedGpuCapacity(input: ObservedGpuCapacityInput) {
+     )
+       return fail('INVALID_PEAK_WINDOW')
+     const sized = sizeProvisionedCapacity({
+-      demand: demand.times(output).times(headroom),
++      demand: demand.times(tokensPerRequest).times(headroom),
+       perChipQuantity: throughput.times(utilization).times(window),
+       rentalUnit: input.gpusPerUnit,
+     })
+@@ -137,6 +140,7 @@ export function planObservedGpuCapacity(input: ObservedGpuCapacityInput) {
+   const monthlyCount = monthly.provisionedGpus.toString()
+   return {
+     policy: 'observed_gpu_capacity/1' as const,
++    throughputTokenBasis: 'input_plus_output' as const,
+     monthly: {
+       status: 'calculated' as const,
+       requiredGpus: monthly.requiredGpus.toString(),
+diff --git a/test/unit/application/enterprise/observed-gpu-capacity.test.ts b/test/unit/application/enterprise/observed-gpu-capacity.test.ts
+index 5b085d8..e48196d 100644
+--- a/test/unit/application/enterprise/observed-gpu-capacity.test.ts
++++ b/test/unit/application/enterprise/observed-gpu-capacity.test.ts
+@@ -60,15 +60,16 @@ const input = () => ({
+ })
+ 
+ describe('공개 GPU 운영점의 월·피크 처리량 계획', () => {
+-  it('월평균은 8개지만 명시한 피크 구간은 616개 GPU가 필요합니다', () => {
++  it('입력·출력 합산 처리량으로 월 16개와 피크 5536개 GPU를 각각 산정합니다', () => {
+     const result = planObservedGpuCapacity(input())
+-    expect(result.monthly).toMatchObject({ requiredGpus: '2', provisionedGpus: '8' })
++    expect(result.monthly).toMatchObject({ requiredGpus: '14', provisionedGpus: '16' })
+     expect(result.peak).toMatchObject({
+       status: 'calculated',
+-      requiredGpus: '615',
+-      provisionedGpus: '616',
++      requiredGpus: '5530',
++      provisionedGpus: '5536',
+     })
+-    expect(result.provisionedGpus).toBe('616')
++    expect(result.provisionedGpus).toBe('5536')
++    expect(result.throughputTokenBasis).toBe('input_plus_output')
+     expect(result.selectionRecommended).toBe(false)
+     expect(result.customerQualityConfirmed).toBe(false)
+     expect(result.completeResponseTimeConfirmed).toBe(false)
+@@ -79,6 +80,15 @@ describe('공개 GPU 운영점의 월·피크 처리량 계획', () => {
+     expect(result.peak).toEqual({ status: 'unknown', reasonCode: 'PEAK_WINDOW_NOT_DECLARED' })
+     expect(result.provisionedGpus).toBeNull()
+   })
++  it('토큰 처리량 의미를 확인한 parser만 사용합니다', () => {
++    const value = input()
++    expect(() =>
++      planObservedGpuCapacity({
++        ...value,
++        metadata: { ...value.metadata, parserVersion: 'unknown/1' },
++      }),
++    ).toThrow()
++  })
+   it('측정한 입력·출력 길이가 다르거나 지문이 바뀌면 거부합니다', () => {
+     const value = input()
+     expect(() =>
+@@ -124,8 +134,8 @@ describe('공개 GPU 운영점의 월·피크 처리량 계획', () => {
+       headroomFactor: '1.25',
+       peakWindow: { requests: '100', seconds: '128' },
+     })
+-    expect(result.peak).toMatchObject({ requiredGpus: '10', provisionedGpus: '16' })
+-    expect(result.provisionedGpus).toBe('16')
++    expect(result.peak).toMatchObject({ requiredGpus: '90', provisionedGpus: '96' })
++    expect(result.provisionedGpus).toBe('96')
+   })
+   it('중복 운영점·0 처리량·잘못된 비율은 거부합니다', () => {
+     const value = input()
+diff --git a/test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts b/test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts
+index c3d6572..d120f3d 100644
+--- a/test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts
++++ b/test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts
+@@ -31,9 +31,10 @@ it('기존 고정 공개 곡선의 정확한 운영점으로 월·피크 용량
+     gpusPerUnit: 8,
+     peakWindow: { requests: '1800', seconds: '60' },
+   })
+-  expect(result.monthly).toMatchObject({ requiredGpus: '1', provisionedGpus: '8' })
+-  expect(result.peak).toMatchObject({ requiredGpus: '68', provisionedGpus: '72' })
+-  expect(result.provisionedGpus).toBe('72')
++  expect(result.monthly).toMatchObject({ requiredGpus: '2', provisionedGpus: '8' })
++  expect(result.peak).toMatchObject({ requiredGpus: '605', provisionedGpus: '608' })
++  expect(result.provisionedGpus).toBe('608')
++  expect(result.throughputTokenBasis).toBe('input_plus_output')
+   expect(result.basis.metadata.conditions.inputTokens).toBe('8192')
+   expect(result.customerQualityConfirmed).toBe(false)
+   expect(result.deploymentTopologyConfirmed).toBe(false)

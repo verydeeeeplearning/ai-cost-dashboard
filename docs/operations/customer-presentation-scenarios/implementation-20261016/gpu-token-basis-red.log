@@ -1,0 +1,89 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/observed-gpu-capacity.test.ts (7 tests | 2 failed) 19ms
+   ❯ 공개 GPU 운영점의 월·피크 처리량 계획 (7)
+     × 입력·출력 합산 처리량으로 월 16개와 피크 5536개 GPU를 각각 산정합니다 12ms
+     × 가동률과 여유율을 각각 한 번 적용하고 임대 묶음으로 올립니다 1ms
+ ❯ |node| test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts (1 test | 1 failed) 117ms
+   × 기존 고정 공개 곡선의 정확한 운영점으로 월·피크 용량을 각각 산정합니다 116ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/observed-gpu-capacity.test.ts > 공개 GPU 운영점의 월·피크 처리량 계획 > 입력·출력 합산 처리량으로 월 16개와 피크 5536개 GPU를 각각 산정합니다
+AssertionError: expected { status: 'calculated', …(3) } to match object { requiredGpus: '14', …(1) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "provisionedGpus": "16",
+-   "requiredGpus": "14",
++   "provisionedGpus": "8",
++   "requiredGpus": "2",
+  }
+
+ ❯ test/unit/application/enterprise/observed-gpu-capacity.test.ts:65:28
+     63|   it('입력·출력 합산 처리량으로 월 16개와 피크 5536개 GPU를 각각 산정합니다', () => {
+     64|     const result = planObservedGpuCapacity(input())
+     65|     expect(result.monthly).toMatchObject({ requiredGpus: '14', provisi…
+       |                            ^
+     66|     expect(result.peak).toMatchObject({
+     67|       status: 'calculated',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/observed-gpu-capacity.test.ts > 공개 GPU 운영점의 월·피크 처리량 계획 > 가동률과 여유율을 각각 한 번 적용하고 임대 묶음으로 올립니다
+AssertionError: expected { status: 'calculated', …(2) } to match object { requiredGpus: '90', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "provisionedGpus": "96",
+-   "requiredGpus": "90",
++   "provisionedGpus": "16",
++   "requiredGpus": "10",
+  }
+
+ ❯ test/unit/application/enterprise/observed-gpu-capacity.test.ts:128:25
+    126|       peakWindow: { requests: '100', seconds: '128' },
+    127|     })
+    128|     expect(result.peak).toMatchObject({ requiredGpus: '90', provisione…
+       |                         ^
+    129|     expect(result.provisionedGpus).toBe('96')
+    130|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts > 기존 고정 공개 곡선의 정확한 운영점으로 월·피크 용량을 각각 산정합니다
+AssertionError: expected { status: 'calculated', …(3) } to match object { requiredGpus: '2', …(1) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "provisionedGpus": "8",
+-   "requiredGpus": "2",
++   "requiredGpus": "1",
+  }
+
+ ❯ test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts:34:26
+     32|     peakWindow: { requests: '1800', seconds: '60' },
+     33|   })
+     34|   expect(result.monthly).toMatchObject({ requiredGpus: '2', provisione…
+       |                          ^
+     35|   expect(result.peak).toMatchObject({ requiredGpus: '605', provisioned…
+     36|   expect(result.provisionedGpus).toBe('608')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 5 passed (8)
+   Start at  10:04:28
+   Duration  669ms (transform 59%, import 23%, tests 17%, worker 1%)
+
