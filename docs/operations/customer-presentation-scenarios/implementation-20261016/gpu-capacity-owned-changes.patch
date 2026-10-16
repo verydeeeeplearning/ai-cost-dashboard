@@ -1,0 +1,372 @@
+diff --git a/src/application/enterprise/mappers/observed-gpu-capacity.ts b/src/application/enterprise/mappers/observed-gpu-capacity.ts
+new file mode 100644
+--- /dev/null
++++ b/src/application/enterprise/mappers/observed-gpu-capacity.ts
+@@ -0,0 +1,165 @@
++import { PlatformError } from '@/application/platform/platform-errors'
++import type { PublicEconomicCalculationInput } from '../ports/public-economic-references'
++import type { PublicEconomicReferenceMetadata } from '@/domain/enterprise/public-economic-reference'
++import { Decimal } from '@/domain/value-objects/decimal'
++import { sizeGpus } from '@/domain/services/gpu-sizing'
++import { sizeProvisionedCapacity } from '@/domain/goodput/throughput'
++
++export interface ObservedGpuCapacityInput {
++  readonly benchmark: Extract<PublicEconomicCalculationInput, { kind: 'benchmark' }>
++  readonly metadata: PublicEconomicReferenceMetadata
++  readonly workload: {
++    readonly model: string
++    readonly hardwareId: string
++    readonly framework: string
++    readonly precision: string
++    readonly inputTokens: string
++    readonly outputTokens: string
++  }
++  readonly operatingPoint: { readonly userTokensPerSecond: string; readonly concurrency: number }
++  readonly requests: string
++  readonly hours: string
++  readonly utilization: string
++  readonly headroomFactor: string
++  readonly gpusPerUnit: number
++  readonly peakWindow: { readonly requests: string; readonly seconds: string } | null
++}
++
++/** 현재 공개 자료의 이용권은 호출자가 확인합니다. 월평균을 피크나 품질 통과량으로 바꾸지 않습니다. */
++export function planObservedGpuCapacity(input: ObservedGpuCapacityInput) {
++  const fail = (reason: string): never => {
++    throw new PlatformError('VALIDATION_REQUIRED', reason)
++  }
++  const number = (raw: string, field: string) => {
++    if (typeof raw !== 'string' || raw.length > 40) return fail(field)
++    const value = Decimal.parse(raw)
++    if (value.isNegative() || value.compare(Decimal.parse('1000000000000')) > 0) return fail(field)
++    return value
++  }
++  const { benchmark, metadata } = input
++  if (
++    benchmark.kind !== 'benchmark' ||
++    metadata.kind !== 'benchmark' ||
++    metadata.sourceKind !== 'public_benchmark' ||
++    metadata.syntheticDependency !== false ||
++    metadata.unit !== 'tokens_per_second_per_gpu' ||
++    metadata.conditions.benchmarkType !== 'fixed' ||
++    benchmark.fixed.revisionId !== metadata.revisionId ||
++    benchmark.fixed.itemId !== metadata.itemId ||
++    benchmark.fixed.normalizedHash !== metadata.normalizedHash
++  )
++    return fail('BENCHMARK_IDENTITY_MISMATCH')
++  for (const key of [
++    'model',
++    'hardwareId',
++    'framework',
++    'precision',
++    'inputTokens',
++    'outputTokens',
++  ] as const) {
++    const value = input.workload[key]
++    if (!value || metadata.conditions[key] !== value) return fail('BENCHMARK_WORKLOAD_MISMATCH')
++  }
++  const requests = number(input.requests, 'requests')
++  const inputTokens = number(input.workload.inputTokens, 'inputTokens')
++  const output = number(input.workload.outputTokens, 'outputTokens')
++  const hours = number(input.hours, 'hours')
++  const utilization = number(input.utilization, 'utilization')
++  const headroom = number(input.headroomFactor, 'headroomFactor')
++  if (
++    !requests.isInteger() ||
++    !inputTokens.isInteger() ||
++    !inputTokens.isPositive() ||
++    !output.isInteger() ||
++    !output.isPositive() ||
++    !hours.isPositive() ||
++    !utilization.isPositive() ||
++    utilization.compare(Decimal.ONE) > 0 ||
++    headroom.compare(Decimal.ONE) < 0 ||
++    !Number.isSafeInteger(input.gpusPerUnit) ||
++    input.gpusPerUnit < 1 ||
++    input.gpusPerUnit > 1024 ||
++    !Number.isSafeInteger(input.operatingPoint.concurrency) ||
++    input.operatingPoint.concurrency < 1
++  )
++    return fail('INVALID_GPU_CAPACITY_INPUT')
++  const speed = number(input.operatingPoint.userTokensPerSecond, 'userTokensPerSecond')
++  if (!speed.isPositive()) return fail('INVALID_OPERATING_POINT')
++  const points = benchmark.points.filter(
++    (point) =>
++      point.length >= 3 &&
++      typeof point[0] === 'string' &&
++      number(point[0], 'benchmark.userTokensPerSecond').equals(speed) &&
++      point[2] === input.operatingPoint.concurrency,
++  )
++  if (points.length !== 1 || typeof points[0]![1] !== 'string')
++    return fail('EXACT_OPERATING_POINT_REQUIRED')
++  const throughput = number(points[0]![1] as string, 'benchmark.tokensPerGpuSecond')
++  if (!throughput.isPositive()) return fail('ZERO_BENCHMARK_CAPACITY')
++  const seconds = hours.times(Decimal.fromInteger(3600))
++  const monthly = sizeGpus({
++    loads: [{ key: 'case-workload', monthlyTokens: requests.times(output) }],
++    capacity: {
++      headroomFactor: headroom,
++      gpusPerUnit: Decimal.fromInteger(input.gpusPerUnit),
++      throughput: {
++        tokensPerGpuPerMonth: throughput.times(utilization).times(seconds),
++        source: 'measured',
++        sourceRef: `${metadata.revisionId}:${metadata.itemId}`,
++      },
++    },
++  })
++  if (monthly.status !== 'calculated') return fail('MONTHLY_CAPACITY_UNAVAILABLE')
++  const peak = (() => {
++    if (!input.peakWindow)
++      return { status: 'unknown' as const, reasonCode: 'PEAK_WINDOW_NOT_DECLARED' }
++    const demand = number(input.peakWindow.requests, 'peakWindow.requests')
++    const window = number(input.peakWindow.seconds, 'peakWindow.seconds')
++    if (
++      !demand.isInteger() ||
++      demand.compare(requests) > 0 ||
++      !window.isPositive() ||
++      window.compare(seconds) > 0
++    )
++      return fail('INVALID_PEAK_WINDOW')
++    const sized = sizeProvisionedCapacity({
++      demand: demand.times(output).times(headroom),
++      perChipQuantity: throughput.times(utilization).times(window),
++      rentalUnit: input.gpusPerUnit,
++    })
++    if (sized.status !== 'calculated') return fail('PEAK_CAPACITY_UNAVAILABLE')
++    return {
++      status: 'calculated' as const,
++      requiredGpus: sized.requiredChips.toString(),
++      provisionedGpus: sized.provisionedChips.toString(),
++    }
++  })()
++  const monthlyCount = monthly.provisionedGpus.toString()
++  return {
++    policy: 'observed_gpu_capacity/1' as const,
++    monthly: {
++      status: 'calculated' as const,
++      requiredGpus: monthly.requiredGpus.toString(),
++      provisionedGpus: monthlyCount,
++      evidence: monthly.evidence,
++    },
++    peak,
++    provisionedGpus:
++      peak.status === 'unknown'
++        ? null
++        : monthly.provisionedGpus.compare(Decimal.parse(peak.provisionedGpus)) >= 0
++          ? monthlyCount
++          : peak.provisionedGpus,
++    basis: structuredClone(input),
++    assumptions: [
++      'DECLARED_UTILIZATION',
++      'DECLARED_HEADROOM',
++      'LINEAR_PER_GPU_SCALING',
++      'DECLARED_PEAK_WINDOW',
++    ],
++    customerQualityConfirmed: false as const,
++    completeResponseTimeConfirmed: false as const,
++    deploymentTopologyConfirmed: false as const,
++    selectionRecommended: false as const,
++  }
++}
+diff --git a/test/unit/application/enterprise/observed-gpu-capacity.test.ts b/test/unit/application/enterprise/observed-gpu-capacity.test.ts
+new file mode 100644
+--- /dev/null
++++ b/test/unit/application/enterprise/observed-gpu-capacity.test.ts
+@@ -0,0 +1,151 @@
++import { describe, expect, it } from 'vitest'
++import { planObservedGpuCapacity } from '@/application/enterprise/mappers/observed-gpu-capacity'
++import type { PublicEconomicReferenceMetadata } from '@/domain/enterprise/public-economic-reference'
++
++const metadata: PublicEconomicReferenceMetadata = {
++  kind: 'benchmark',
++  revisionId: 'fixed-benchmark',
++  itemId: 'curve',
++  sourceRevisionId: null,
++  sourceKind: 'public_benchmark',
++  publisher: 'test',
++  sourceLocation: 'https://example.test/run/1',
++  timestamps: { retrievedAt: '2026-10-01', observedAt: '2026-09-30', publishedAt: null },
++  effectivePeriod: null,
++  sourcePeriod: null,
++  normalizedHash: 'a'.repeat(64),
++  rawBytesHash: null,
++  parserVersion: 'benchmark-snapshot/1',
++  unit: 'tokens_per_second_per_gpu',
++  currency: null,
++  syntheticDependency: false,
++  coverage: 'partial',
++  missingScope: ['고객 품질 미확인'],
++  conditions: {
++    model: 'model',
++    hardwareId: 'gpu',
++    framework: 'engine',
++    precision: 'fp8',
++    inputTokens: '8192',
++    outputTokens: '1024',
++    benchmarkType: 'fixed',
++  },
++}
++const input = () => ({
++  benchmark: {
++    kind: 'benchmark' as const,
++    fixed: {
++      revisionId: metadata.revisionId,
++      itemId: metadata.itemId,
++      normalizedHash: metadata.normalizedHash,
++    },
++    points: [['50', '100', 8]],
++  },
++  metadata,
++  workload: {
++    model: 'model',
++    hardwareId: 'gpu',
++    framework: 'engine',
++    precision: 'fp8',
++    inputTokens: '8192',
++    outputTokens: '1024',
++  },
++  operatingPoint: { userTokensPerSecond: '50', concurrency: 8 },
++  requests: '200000',
++  hours: '744',
++  utilization: '0.5',
++  headroomFactor: '1',
++  gpusPerUnit: 8,
++  peakWindow: { requests: '1800', seconds: '60' },
++})
++
++describe('공개 GPU 운영점의 월·피크 처리량 계획', () => {
++  it('월평균은 8개지만 명시한 피크 구간은 616개 GPU가 필요합니다', () => {
++    const result = planObservedGpuCapacity(input())
++    expect(result.monthly).toMatchObject({ requiredGpus: '2', provisionedGpus: '8' })
++    expect(result.peak).toMatchObject({
++      status: 'calculated',
++      requiredGpus: '615',
++      provisionedGpus: '616',
++    })
++    expect(result.provisionedGpus).toBe('616')
++    expect(result.selectionRecommended).toBe(false)
++    expect(result.customerQualityConfirmed).toBe(false)
++    expect(result.completeResponseTimeConfirmed).toBe(false)
++  })
++  it('피크 입력이 없으면 월평균으로 대체하지 않습니다', () => {
++    const result = planObservedGpuCapacity({ ...input(), peakWindow: null })
++    expect(result.monthly.status).toBe('calculated')
++    expect(result.peak).toEqual({ status: 'unknown', reasonCode: 'PEAK_WINDOW_NOT_DECLARED' })
++    expect(result.provisionedGpus).toBeNull()
++  })
++  it('측정한 입력·출력 길이가 다르거나 지문이 바뀌면 거부합니다', () => {
++    const value = input()
++    expect(() =>
++      planObservedGpuCapacity({ ...value, workload: { ...value.workload, inputTokens: '8000' } }),
++    ).toThrow()
++    expect(() =>
++      planObservedGpuCapacity({
++        ...value,
++        benchmark: {
++          ...value.benchmark,
++          fixed: { ...value.benchmark.fixed, normalizedHash: 'b'.repeat(64) },
++        },
++      }),
++    ).toThrow()
++  })
++  it('다른 동시성이나 곡선 사이 보간으로 운영점을 만들지 않습니다', () => {
++    const value = input()
++    expect(() =>
++      planObservedGpuCapacity({
++        ...value,
++        operatingPoint: { userTokensPerSecond: '50', concurrency: 7 },
++      }),
++    ).toThrow()
++    expect(() =>
++      planObservedGpuCapacity({
++        ...value,
++        operatingPoint: { userTokensPerSecond: '51', concurrency: 8 },
++      }),
++    ).toThrow()
++  })
++  it('피크 구간의 요청이 월 요청보다 많거나 시간이 월 가동 시간을 넘으면 거부합니다', () => {
++    expect(() =>
++      planObservedGpuCapacity({ ...input(), peakWindow: { requests: '200001', seconds: '60' } }),
++    ).toThrow()
++    expect(() =>
++      planObservedGpuCapacity({ ...input(), peakWindow: { requests: '1', seconds: '3000000' } }),
++    ).toThrow()
++  })
++  it('가동률과 여유율을 각각 한 번 적용하고 임대 묶음으로 올립니다', () => {
++    const result = planObservedGpuCapacity({
++      ...input(),
++      utilization: '1',
++      headroomFactor: '1.25',
++      peakWindow: { requests: '100', seconds: '128' },
++    })
++    expect(result.peak).toMatchObject({ requiredGpus: '10', provisionedGpus: '16' })
++    expect(result.provisionedGpus).toBe('16')
++  })
++  it('중복 운영점·0 처리량·잘못된 비율은 거부합니다', () => {
++    const value = input()
++    expect(() =>
++      planObservedGpuCapacity({
++        ...value,
++        benchmark: {
++          ...value.benchmark,
++          points: [...value.benchmark.points, ...value.benchmark.points],
++        },
++      }),
++    ).toThrow()
++    expect(() =>
++      planObservedGpuCapacity({
++        ...value,
++        benchmark: { ...value.benchmark, points: [['50', '0', 8]] },
++      }),
++    ).toThrow()
++    expect(() => planObservedGpuCapacity({ ...value, utilization: '0' })).toThrow()
++    expect(() => planObservedGpuCapacity({ ...value, utilization: '1.1' })).toThrow()
++    expect(() => planObservedGpuCapacity({ ...value, headroomFactor: '0.9' })).toThrow()
++  })
++})
+diff --git a/test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts b/test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts
+new file mode 100644
+--- /dev/null
++++ b/test/unit/infrastructure/enterprise/observed-gpu-capacity-reference.test.ts
+@@ -0,0 +1,41 @@
++import { expect, it } from 'vitest'
++import { BundledPublicEconomicRegistry } from '@/infrastructure/enterprise/bundled-public-economic-registry'
++import { planObservedGpuCapacity } from '@/application/enterprise/mappers/observed-gpu-capacity'
++
++it('기존 고정 공개 곡선의 정확한 운영점으로 월·피크 용량을 각각 산정합니다', async () => {
++  const reader = new BundledPublicEconomicRegistry()
++  const reference = {
++    kind: 'benchmark' as const,
++    revisionId: 'inferencex-2026-09-29',
++    itemId: '["minimaxm3","h100","vllm","fp8","none",false,"fixed",8192,1024,"2026-06-15"]',
++  }
++  const metadata = await reader.readFixed(reference)
++  const benchmark = await reader.readInput(reference)
++  if (!metadata || benchmark?.kind !== 'benchmark') throw new Error('고정 공개 곡선이 필요합니다.')
++  const result = planObservedGpuCapacity({
++    benchmark,
++    metadata,
++    workload: {
++      model: 'minimaxm3',
++      hardwareId: 'h100',
++      framework: 'vllm',
++      precision: 'fp8',
++      inputTokens: '8192',
++      outputTokens: '1024',
++    },
++    operatingPoint: { userTokensPerSecond: '50.23541', concurrency: 16 },
++    requests: '200000',
++    hours: '744',
++    utilization: '0.65',
++    headroomFactor: '1.2',
++    gpusPerUnit: 8,
++    peakWindow: { requests: '1800', seconds: '60' },
++  })
++  expect(result.monthly).toMatchObject({ requiredGpus: '1', provisionedGpus: '8' })
++  expect(result.peak).toMatchObject({ requiredGpus: '68', provisionedGpus: '72' })
++  expect(result.provisionedGpus).toBe('72')
++  expect(result.basis.metadata.conditions.inputTokens).toBe('8192')
++  expect(result.customerQualityConfirmed).toBe(false)
++  expect(result.deploymentTopologyConfirmed).toBe(false)
++  expect(result.selectionRecommended).toBe(false)
++})

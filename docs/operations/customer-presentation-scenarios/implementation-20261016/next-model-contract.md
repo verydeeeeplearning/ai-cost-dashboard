@@ -1,3 +1,5 @@
+A02의 월·피크 GPU 용량 기반은 [구현 기록](gpu-capacity-foundation.md)과 source-checkpoint-15.json을 따릅니다. 기존 계산기를 재사용한 정확 운영점 계약과 고정 공개 곡선 읽기를 4파일107시험으로 검증했습니다. 소유203개 중 이전200개는 그대로입니다. 정상 API·가격·원장/TCA·workflow·고객 화면은 아직 연결 전이며 전체5/84기준·진행 중 목표를 유지합니다.
+
 최신 A06은 [품질·응답시간 구현 기록](response-time-implementation.md)과 source-checkpoint-14.json을 따릅니다. 기존 제약의 응답시간 공백을 보완했고 품질/응답 가정과 기준·미확인을 구분합니다. 과거6개 계산 아티팩트를 보존했습니다. 다음은 A02 GPU·피크 용량, A03 문맥·A04 캐시 최소 길이·A05 배치 기한의 고정 조건입니다. 고객 화면/CSV·전체 receipt/runtime/업무 기준일·J06·새 빌드와 전체 품질도 남습니다.
 
 이전 A01·03·04·05의 토큰 비용 소비·원장·고정 평가는 [API 구현 기록](model-api-implementation.md)과 source-checkpoint-13.json을 따릅니다. 일반 입력 보호를 유지하고 별도 조건부 변환·정상 계산 API·선택 수치 native 근거를 추가했습니다. 아래 캐시·배치 소비가 없다는 문구는 조사 당시 이력입니다.

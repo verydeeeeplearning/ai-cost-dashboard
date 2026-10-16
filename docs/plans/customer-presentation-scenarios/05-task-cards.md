@@ -619,3 +619,8 @@ A01·03·04·05를 정상 가격 조회·조건부 토큰 계산·선택 수치 
 ## Notes & Learnings — 2026-10-16 A06 응답시간 판정
 
 기존 안건에 응답시간 제약이 없어 기존 평가기·저장·API·표시에 선택적 responseTime과 통계별 ms 상한을 추가했습니다. 평균이나 부분 범위를 p95 전체 응답으로 사용하지 않고 미확인을 유지합니다. A06의 더 낮은 비용 후보도 품질과 응답 기준에 미달할 수 있도록 정상 자료를 저장했습니다. 공통 모델을 쓰는6개 아티팩트의 이전 원문·bundle을 보존하고 정확 버전으로 재현합니다. 핵심71시험과 표시28시험, 타입·대상lint·계층과 source pin 검사를 확인했습니다. [응답시간 구현 기록](../../operations/customer-presentation-scenarios/implementation-20261016/response-time-implementation.md)과 source-checkpoint-14.json을 따릅니다. A02·기능 조건·고객 화면/전체 receipt/runtime·전체 품질이 남아 전체5/84기준과 CDP-14의 in_progress를 유지합니다.
+
+
+## 2026-10-16 A02 월·피크 용량 기반
+
+기존 크기 산정과 임대 묶음 계산을 재사용해 정확한 공개 운영점의 월·피크 용량 계약을 추가했습니다. 고정 곡선과 자체 수요/가동률/여유율을 구분하고 피크 누락은 미확인입니다. 관련4파일107시험이 통과했으며 정상 API·공개 가격·native 원문·원장/TCA·workflow·고객 화면 연결은 남습니다. gpu-capacity-foundation.md/source-checkpoint-15.json을 따르고 전체5/84기준을 유지합니다.
