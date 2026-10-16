@@ -1,4 +1,6 @@
-최신 E03은 [전환 구현 기록](transition-implementation.md)과 source-checkpoint-12.json을 따릅니다. 한 달 운영 중복을 한 번만 포함한 조건부 지급 계획과 남은 의무 미확인을 정상 원장·TCA·workflow 평가에 분리했습니다. 계약의 분기 서비스 기간과 미지급 의무를 임의 축소하지 않습니다. 다음 구현은 A전체와 고객 화면/CSV·전체 receipt/runtime/업무 기준일·J06 중단 복구·전체 품질입니다.
+최신 A01·03·04·05의 토큰 비용 소비·원장·고정 평가는 [API 구현 기록](model-api-implementation.md)과 source-checkpoint-13.json을 따릅니다. 일반 입력 보호는 유지하고 별도 조건부 변환·정상 계산 API·선택 수치 native 근거를 추가했습니다. 다음은 A02 GPU·A06 품질/응답 제약, A03 문맥·A04 캐시 최소 길이·A05 배치 기한의 고정 조건 연결입니다. 고객 화면/CSV·전체 receipt/runtime/업무 기준일·J06·새 빌드와 전체 품질도 남습니다. 아래 캐시·배치 소비가 없다는 문구는 조사 당시 이력입니다.
+
+이전 E03은 [전환 구현 기록](transition-implementation.md)과 source-checkpoint-12.json을 따릅니다. 한 달 운영 중복을 한 번만 포함한 조건부 지급 계획과 남은 의무 미확인을 정상 원장·TCA·workflow 평가에 분리했습니다. 계약의 분기 서비스 기간과 미지급 의무를 임의 축소하지 않습니다.
 
 이전 E06 기한 전·경과의 안건·고정 평가·보류·작업·홈 조회는 [갱신 구현 기록](renewal-implementation.md)과 source-checkpoint-11.json을 따릅니다. 한국 시간 기한의 native 저장 오류도 수정했습니다. 아래 E06 미연결 문구는 조사 당시 이력입니다.
 

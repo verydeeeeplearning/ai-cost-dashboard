@@ -1,0 +1,10 @@
+
+> ai-cost-dashboard@0.1.0 graft C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> node scripts/graft.mjs "skeleton" "src/application/enterprise/mappers/observed-api-token-pricing.ts"
+
+[graft] refreshed the graph (2 files changed) before answering
+[graft] tokens saved ≈ 306 (77%) — this output ≈ 89 tok vs reading the 1 file(s) it covers whole ≈ 395 tok (estimate). At the end of your reply, tell the user the total graft tokens saved this turn — sum each such line across your graft calls — e.g. "🌱 graft saved ~N tokens this turn".
+
+graft skeleton — src/application/enterprise/mappers/observed-api-token-pricing.ts
+- L6-L6  type ApiSnapshot  type ApiSnapshot = Extract<PublicEconomicCalculationInput, { kind: 'api_price' }>
+- L8-L36  function observedApiTokenPricing  function observedApiTokenPricing( input: ApiSnapshot, output: ApiSnapshot, policy: 'observed_snapshot/1', ): TokenPricing

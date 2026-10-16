@@ -133,7 +133,18 @@
     "test/integration/http/enterprise/presentation-renewal-seed.test.ts",
     "test/integration/http/enterprise/work-item-offset-time.test.ts",
     "src/infrastructure/enterprise/presentation-transition-seed.ts",
-    "test/integration/http/enterprise/presentation-transition-seed.test.ts"
+    "test/integration/http/enterprise/presentation-transition-seed.test.ts",
+    "src/application/enterprise/mappers/observed-api-billing-pricing.ts",
+    "src/application/enterprise/use-cases/preview-observed-api-cost.ts",
+    "src/application/enterprise/use-cases/prepare-public-api-price-evidence.ts",
+    "src/infrastructure/http/routes/enterprise-public-economic-references-api.ts",
+    "src/infrastructure/http/routes/enterprise-public-economic-bootstrap-api.ts",
+    "src/infrastructure/enterprise/presentation-api-seed.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/api-cost-preview/route.ts",
+    "src/app/api/organizations/[organizationId]/enterprise/public-economic-references/api-price-capture/route.ts",
+    "test/unit/application/enterprise/observed-api-billing-pricing.test.ts",
+    "test/integration/http/enterprise/observed-api-cost-preview.test.ts",
+    "test/integration/http/enterprise/presentation-api-seed.test.ts"
   ],
   "objective": "계획의 60개 사례·28개 작업·84개 수용 기준 전체 구현",
   "complete": false

@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/presentation-api-seed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/presentation-api-seed.test.ts [ test/integration/http/enterprise/presentation-api-seed.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-api-seed' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/presentation-api-seed.test.ts
+ ❯ test/integration/http/enterprise/presentation-api-seed.test.ts:9:1
+      7| import { DrizzlePublishedPublicEconomicBindingReader } from '@/infrast…
+      8| import { ReadPublicEconomicAccess } from '@/application/enterprise/use…
+      9| import { seedPresentationApiCases } from '@/infrastructure/enterprise/…
+       | ^
+     10|
+     11| describe('공개 API 가격의 업무별 저장·고정 평가',()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  08:53:08
+   Duration  14.87s (worker 97%, environment 3%)
+

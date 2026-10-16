@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/observed-api-cost-preview.test.ts (1 test | 1 failed) 9865ms
+   ❯ 고정 공개 가격을 실제 업무의 조건부 API 비용으로 소비 (1)
+     × 일반·캐시·TTL·배치를 계산하고 같은 범위의 조회는 쓰기를 만들지 않는다 707ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/observed-api-cost-preview.test.ts > 고정 공개 가격을 실제 업무의 조건부 API 비용으로 소비 > 일반·캐시·TTL·배치를 계산하고 같은 범위의 조회는 쓰기를 만들지 않는다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ test/integration/http/enterprise/observed-api-cost-preview.test.ts:28:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:48:00
+   Duration  27.90s (transform 48%, tests 36%, import 15%)
+

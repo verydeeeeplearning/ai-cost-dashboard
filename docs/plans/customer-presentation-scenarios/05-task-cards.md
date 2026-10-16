@@ -611,3 +611,7 @@ E06의 기한 전·경과 조건을 정상 안건·workflow 고정 평가·보�
 ## Notes & Learnings — 2026-10-16 전환 지급 계획과 의무
 
 E03의 조건부 전환 계획과 의무 미확인을 정상 원장·고정 TCA·workflow 평가에 분리했습니다. 원장 없이 workflow에 초안 비용만 연결한 첫 시도는 COST_SCOPE_UNCONFIRMED였습니다. 기존 보호를 유지하고 대안3개의 원장과 고정 평가를 연결했습니다. 기존10월 지급과 중복 비용의 별칭을 한 번만 합산하고, 운영 중복1개월을 계약의 분기 서비스 기간과 혼동하지 않습니다. 계약 지급 의무나 체결 상태를 바꾸지 않습니다. [전환 구현 기록](../../operations/customer-presentation-scenarios/implementation-20261016/transition-implementation.md)과 source-checkpoint-12.json을 따릅니다. 고객 화면·전체60개 대사·runtime와 공통 품질이 남으므로 전체5/84기준과 관련 작업의 in_progress를 유지합니다.
+
+## Notes & Learnings — 2026-10-16 공개 API 과금 소비
+
+A01·03·04·05를 정상 가격 조회·조건부 토큰 계산·선택 수치 저장·원장/TCA·workflow 평가로 연결했습니다. 기존 일반 가격과 효력일 보호를 유지합니다. 출처 ID를 근거 ID로 잘못 쓴 초기 요청은 거부됐고, 기존 native 저장 명령으로 실제 근거 문서를 만든 뒤 적용했습니다. 캐시 읽기/쓰기/일반 입력의 비중과 두 TTL, 배치 항목을 대조하며 현재 권리 회수의 새 계산 차단과 과거 읽기를 검증합니다. 관련8파일61시험이 통과했습니다. [API 구현 기록](../../operations/customer-presentation-scenarios/implementation-20261016/model-api-implementation.md)과 source-checkpoint-13.json을 따릅니다. A02/A06과 기능 적용 조건·고객 화면/CSV·전체 receipt/runtime·전체 품질은 남아 전체5/84기준과 CDP-14의 in_progress를 유지합니다.
