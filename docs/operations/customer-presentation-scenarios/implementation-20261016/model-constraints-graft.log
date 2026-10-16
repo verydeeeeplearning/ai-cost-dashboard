@@ -1,0 +1,16 @@
+
+> ai-cost-dashboard@0.1.0 graft C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> node scripts/graft.mjs "skeleton" "src/domain/enterprise/workload-requirement.ts"
+
+[graft] refreshed the graph (14 files changed) before answering
+[graft] tokens saved ≈ 1,694 (86%) — this output ≈ 266 tok vs reading the 1 file(s) it covers whole ≈ 1,960 tok (estimate). At the end of your reply, tell the user the total graft tokens saved this turn — sum each such line across your graft calls — e.g. "🌱 graft saved ~N tokens this turn".
+
+graft skeleton — src/domain/enterprise/workload-requirement.ts
+- L19-L35  interface WorkloadSupplyChainRequirement  interface WorkloadSupplyChainRequirement
+- L37-L91  function assertWorkloadSupplyChainRequirement  function assertWorkloadSupplyChainRequirement(value: WorkloadSupplyChainRequirement): void
+- L43-L57  function list  list = (values: readonly string[], field: string, limit: number, length: number)
+- L93-L93  type WorkloadEligibilityCondition  type WorkloadEligibilityCondition = 'quality' | 'slo' | 'capability' | 'policy'
+- L94-L99  interface WorkloadEligibilityCheck  interface WorkloadEligibilityCheck
+- L101-L132  function assessWorkloadCandidate  function assessWorkloadCandidate(checks: readonly WorkloadEligibilityCheck[])
+- L134-L145  interface WorkloadRequirementRevision  interface WorkloadRequirementRevision extends EnterpriseScope, EnterpriseRevision
+- L146-L199  function assertWorkloadRequirementRevision  function assertWorkloadRequirementRevision( value: WorkloadRequirementRevision, definition: OutcomeDefinitionRevision, ): void

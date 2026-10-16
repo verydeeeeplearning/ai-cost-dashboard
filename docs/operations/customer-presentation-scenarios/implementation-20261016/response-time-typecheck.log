@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/e2e/uiux/integration.spec.ts(340,49): error TS7053: Element implicitly has an 'any' type because expression of type '"budget" | "quality" | "human_minutes" | "response_time_ms"' can't be used to index type '{ readonly budget: "예산"; readonly quality: "품질"; readonly human_minutes: "공수"; }'.
+  Property 'response_time_ms' does not exist on type '{ readonly budget: "예산"; readonly quality: "품질"; readonly human_minutes: "공수"; }'.
+ ELIFECYCLE  Command failed with exit code 2.

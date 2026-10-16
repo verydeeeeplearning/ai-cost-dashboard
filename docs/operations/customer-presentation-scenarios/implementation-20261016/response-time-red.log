@@ -1,0 +1,62 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/response-time-constraint.test.ts (4 tests | 3 failed) 22ms
+   ❯ 품질과 전체 응답시간의 독립 제약 (4)
+     × 저렴해도 품질과 p95 응답시간을 모두 위반하면 각각 미충족이다 18ms
+     × p95 목표를 평균·다른 백분위나 다음 시도 시간으로 대체하지 않는다 1ms
+     × 명시한 0ms와 자료 없음은 다르며 단위는 ms로 고정한다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/response-time-constraint.test.ts > 품질과 전체 응답시간의 독립 제약 > 저렴해도 품질과 p95 응답시간을 모두 위반하면 각각 미충족이다
+InvalidInputError: 제약 유형·연산과 중복 없는 식별자가 필요하다.
+ ❯ assertDecisionCaseRevision src/domain/enterprise/decision-case.ts:301:13
+    299|       typeof constraint.required !== 'boolean'
+    300|     )
+    301|       throw new InvalidInputError('constraints', '제약 유형·연산과 중복 없는 식별자가…
+       |             ^
+    302|     constraintIds.add(constraint.id.toLowerCase())
+    303|     if (constraint.kind === 'quality')
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:237:3
+ ❯ evaluate test/unit/domain/enterprise/response-time-constraint.test.ts:11:34
+ ❯ test/unit/domain/enterprise/response-time-constraint.test.ts:13:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/response-time-constraint.test.ts > 품질과 전체 응답시간의 독립 제약 > p95 목표를 평균·다른 백분위나 다음 시도 시간으로 대체하지 않는다
+InvalidInputError: 제약 유형·연산과 중복 없는 식별자가 필요하다.
+ ❯ assertDecisionCaseRevision src/domain/enterprise/decision-case.ts:301:13
+    299|       typeof constraint.required !== 'boolean'
+    300|     )
+    301|       throw new InvalidInputError('constraints', '제약 유형·연산과 중복 없는 식별자가…
+       |             ^
+    302|     constraintIds.add(constraint.id.toLowerCase())
+    303|     if (constraint.kind === 'quality')
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:237:3
+ ❯ evaluate test/unit/domain/enterprise/response-time-constraint.test.ts:11:34
+ ❯ test/unit/domain/enterprise/response-time-constraint.test.ts:18:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/response-time-constraint.test.ts > 품질과 전체 응답시간의 독립 제약 > 명시한 0ms와 자료 없음은 다르며 단위는 ms로 고정한다
+InvalidInputError: 제약 유형·연산과 중복 없는 식별자가 필요하다.
+ ❯ assertDecisionCaseRevision src/domain/enterprise/decision-case.ts:301:13
+    299|       typeof constraint.required !== 'boolean'
+    300|     )
+    301|       throw new InvalidInputError('constraints', '제약 유형·연산과 중복 없는 식별자가…
+       |             ^
+    302|     constraintIds.add(constraint.id.toLowerCase())
+    303|     if (constraint.kind === 'quality')
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:237:3
+ ❯ evaluate test/unit/domain/enterprise/response-time-constraint.test.ts:11:34
+ ❯ test/unit/domain/enterprise/response-time-constraint.test.ts:22:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  09:16:10
+   Duration  806ms (transform 62%, import 18%, worker 12%, tests 8%)
+
