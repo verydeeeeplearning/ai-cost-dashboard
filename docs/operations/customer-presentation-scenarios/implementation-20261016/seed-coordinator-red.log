@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-seed-coordinator.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-seed-coordinator.test.ts [ test/unit/infrastructure/enterprise/presentation-seed-coordinator.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-seed-coordinator' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/presentation-seed-coordinator.test.ts
+ ❯ test/unit/infrastructure/enterprise/presentation-seed-coordinator.test.ts:10:1
+      8| import { readPresentationDataset } from '@/infrastructure/enterprise/p…
+      9| import { FilePresentationCaseCatalog } from '@/infrastructure/enterpri…
+     10| import {
+       | ^
+     11|   preparePresentationSeed,
+     12|   type PresentationPreparationStep,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  12:28:10
+   Duration  516ms (worker 97%, environment 3%)
+

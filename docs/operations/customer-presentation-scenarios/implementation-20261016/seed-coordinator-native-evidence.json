@@ -1,0 +1,201 @@
+{
+  "scope": "Original resource/contract API factories + native memory PGlite + actual durable file receipt. Not whole-sixty preparation or process crash/restart.",
+  "afterResourceWrite": [
+    {
+      "pools": 6,
+      "contracts": 0,
+      "audits": 92
+    }
+  ],
+  "afterReplay": [
+    {
+      "pools": 6,
+      "contracts": 0,
+      "audits": 92
+    }
+  ],
+  "finalCounts": [
+    {
+      "pools": 6,
+      "contracts": 8,
+      "audits": 140
+    }
+  ],
+  "interruptedGeneration": 3,
+  "failedGeneration": 7,
+  "resumedGeneration": 9,
+  "repeatedGeneration": 9,
+  "resourceCalls": 2,
+  "contractCalls": 2,
+  "state": "preparing",
+  "targets": [
+    {
+      "catalogKey": "CS-D01",
+      "serviceId": "33cf7bc6-e16d-45ce-81b0-94799c0e1ce4",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "resource",
+        "entityId": "5e817f77-045d-4168-aca0-6cad5c228fdc",
+        "revisionId": "3a08ba8a-65fa-4d07-a877-8f94b64c6320"
+      }
+    },
+    {
+      "catalogKey": "CS-D02",
+      "serviceId": "a811d9c0-a551-43e1-bb9a-faeea5f1b6d3",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "resource",
+        "entityId": "e2013ebe-5bf8-4bb7-ac96-49b23445a536",
+        "revisionId": "acb32315-8c42-4551-a4e7-d64b9f8e7f35"
+      }
+    },
+    {
+      "catalogKey": "CS-D03",
+      "serviceId": "54e4b346-0a7d-44c1-8a7f-0488c6f8a633",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "resource",
+        "entityId": "6d407c56-047a-4bbc-84c7-dcec6ff1f1bf",
+        "revisionId": "cc92a672-9cec-4e23-8cd0-7049c794d9c7"
+      }
+    },
+    {
+      "catalogKey": "CS-D04",
+      "serviceId": "33cf7bc6-e16d-45ce-81b0-94799c0e1ce4",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "resource",
+        "entityId": "f2b1f330-68f0-4c8b-b4f5-b746993b2b71",
+        "revisionId": "1449d7e2-1f40-483a-b1de-d16c86bff7dc"
+      }
+    },
+    {
+      "catalogKey": "CS-D05",
+      "serviceId": "54e4b346-0a7d-44c1-8a7f-0488c6f8a633",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "resource",
+        "entityId": "a277b415-fa41-4829-8cdb-66a340ba9354",
+        "revisionId": "b6e6cb74-1bae-4568-a181-1aacc1694fe8"
+      }
+    },
+    {
+      "catalogKey": "CS-D06",
+      "serviceId": "4803cc81-718d-4f59-9aec-7ce0e789ae02",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "resource",
+        "entityId": "f28890ff-1736-4037-a142-7a5d25f9eb99",
+        "revisionId": "892d220d-3179-469e-b9e3-ecd86313a264"
+      }
+    },
+    {
+      "catalogKey": "CS-E01",
+      "serviceId": "b0688576-e538-4ed1-910a-d5ebfeaafef4",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "contract",
+        "entityId": "1ac43d57-8a3f-42fd-8029-4cc88161d3f5",
+        "revisionId": "73858a43-6d01-4895-8080-292075d4a0b9"
+      }
+    },
+    {
+      "catalogKey": "CS-E02",
+      "serviceId": "33cf7bc6-e16d-45ce-81b0-94799c0e1ce4",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "contract",
+        "entityId": "36d57e2e-a328-4a99-8723-ab75da8bc25a",
+        "revisionId": "c95d7766-ca73-4893-a111-208f6557187f"
+      }
+    },
+    {
+      "catalogKey": "CS-E03",
+      "serviceId": "da1423a2-61bc-4cc4-a184-d99fb8842a4e",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "contract",
+        "entityId": "2daf69d2-8cb7-4c9f-9cf6-6799e26c1a5e",
+        "revisionId": "71426716-9ba9-42a5-a5be-7cfcd31cc50c"
+      }
+    },
+    {
+      "catalogKey": "CS-E04",
+      "serviceId": "a811d9c0-a551-43e1-bb9a-faeea5f1b6d3",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "contract",
+        "entityId": "863de1b8-10cf-45e1-9f94-73385f9766b5",
+        "revisionId": "d72c9c28-ca25-4f9e-8df9-ddd393bc6c8c"
+      }
+    },
+    {
+      "catalogKey": "CS-E05",
+      "serviceId": "c3252fa2-a4a6-4299-87de-d3225df7e72a",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "contract",
+        "entityId": "7c396bb5-bfbc-4b18-83da-9c282a4e083b",
+        "revisionId": "71a64b23-f13d-4d85-bc27-6894f814424e"
+      }
+    },
+    {
+      "catalogKey": "CS-E06",
+      "serviceId": "c7eebd5f-f2da-49b5-880b-e3a16fe4755c",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "target": {
+        "kind": "contract",
+        "entityId": "bb951fa7-4ff6-4a00-8964-18a034e9d252",
+        "revisionId": "458deb2d-9049-4ae2-ad11-6316ce039a27"
+      }
+    }
+  ]
+}

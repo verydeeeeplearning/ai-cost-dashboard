@@ -1,0 +1,488 @@
+diff --git a/src/infrastructure/enterprise/presentation-seed-coordinator.ts b/src/infrastructure/enterprise/presentation-seed-coordinator.ts
+new file mode 100644
+--- /dev/null
++++ b/src/infrastructure/enterprise/presentation-seed-coordinator.ts
+@@ -0,0 +1,156 @@
++import 'server-only'
++import { canonicalJson } from '@/application/mappers/canonical-json'
++import { PlatformError } from '@/application/platform/platform-errors'
++import type {
++  PresentationCaseBinding,
++  PresentationSeedReceipt,
++} from '@/application/enterprise/dtos/presentation-cases'
++import type { FilePresentationCaseCatalog } from './file-presentation-case-catalog'
++import { parsePresentationSeedReceipt, readPresentationDataset } from './presentation-case-catalog'
++
++export interface PresentationPreparationStep {
++  readonly id: string
++  readonly inputHash: string
++  readonly caseKeys: readonly string[]
++  readonly execute: () => Promise<readonly PresentationCaseBinding[]>
++}
++type Input = Pick<
++  PresentationSeedReceipt,
++  'organizationId' | 'dataMode' | 'sessionId' | 'datasetVersion' | 'services'
++>
++
++/** 기존 seed 명령의 멱등성을 사용하며 단계 전후의 참조만 원자적으로 보존합니다. */
++export async function preparePresentationSeed(
++  deps: {
++    readonly catalog: Pick<FilePresentationCaseCatalog, 'inspect' | 'save'>
++    readonly verify: (binding: PresentationCaseBinding) => Promise<void>
++    readonly now: () => string
++  },
++  input: Input,
++  steps: readonly PresentationPreparationStep[],
++) {
++  const dataset = readPresentationDataset()
++  const allKeys = steps.flatMap((step) => [...step.caseKeys])
++  if (
++    input.datasetVersion !== dataset.version ||
++    input.services.length !== 12 ||
++    dataset.services.some((s) => !input.services.some((pin) => pin.key === s.key)) ||
++    steps.length === 0 ||
++    steps.length > 160 ||
++    steps.some(
++      (step) =>
++        !/^[a-z][a-z0-9-]{0,23}$/.test(step.id) ||
++        step.id === 'services' ||
++        !/^[a-f0-9]{64}$/.test(step.inputHash),
++    ) ||
++    new Set(steps.map((step) => step.id)).size !== steps.length ||
++    new Set(allKeys).size !== allKeys.length ||
++    allKeys.some((key) => !dataset.cases.some((row) => row.key === key))
++  )
++    throw new PlatformError('MALFORMED_REQUEST')
++  const initial = parsePresentationSeedReceipt({
++    organizationId: input.organizationId,
++    dataMode: input.dataMode,
++    sessionId: input.sessionId,
++    datasetVersion: input.datasetVersion,
++    services: input.services,
++    format: 'enterprise-presentation-seed/1',
++    createdAt: deps.now(),
++    state: 'preparing',
++    completedSteps: ['services'],
++    bindings: [],
++  })
++  let cursor = await deps.catalog.inspect(initial)
++  if (cursor) {
++    const saved = cursor.receipt
++    const pins = (value: Input['services']) => [...value].sort((a, b) => a.key.localeCompare(b.key))
++    if (canonicalJson(pins(saved.services)) !== canonicalJson(pins(initial.services)))
++      throw new PlatformError('FINGERPRINT_CHANGED')
++    const markers = new Set(['services'])
++    let incomplete = false
++    for (const step of steps) {
++      const done = `done:${step.id}:${step.inputHash}`
++      const running = `running:${step.id}:${step.inputHash}`
++      markers.add(done)
++      markers.add(running)
++      const previous = saved.completedSteps.filter(
++        (marker) =>
++          marker.startsWith(`done:${step.id}:`) || marker.startsWith(`running:${step.id}:`),
++      )
++      if (previous.some((marker) => marker !== done && marker !== running))
++        throw new PlatformError('FINGERPRINT_CHANGED')
++      if (previous.length > 1) throw new PlatformError('INTEGRITY_VIOLATION')
++      if (previous.includes(done)) {
++        if (
++          incomplete ||
++          step.caseKeys.some((key) => !saved.bindings.some((b) => b.catalogKey === key))
++        )
++          throw new PlatformError('INTEGRITY_VIOLATION')
++      } else {
++        if (incomplete && previous.includes(running)) throw new PlatformError('INTEGRITY_VIOLATION')
++        incomplete = true
++        if (step.caseKeys.some((key) => saved.bindings.some((b) => b.catalogKey === key)))
++          throw new PlatformError('INTEGRITY_VIOLATION')
++      }
++    }
++    if (
++      !saved.completedSteps.includes('services') ||
++      new Set(saved.completedSteps).size !== saved.completedSteps.length ||
++      saved.completedSteps.some((marker) => !markers.has(marker)) ||
++      saved.bindings.some((binding) => !allKeys.includes(binding.catalogKey))
++    )
++      throw new PlatformError('INTEGRITY_VIOLATION')
++    if (saved.state === 'ready' && incomplete) throw new PlatformError('FINGERPRINT_CHANGED')
++    for (const binding of saved.bindings) await deps.verify(binding)
++  } else {
++    cursor = await deps.catalog.save(initial, 0)
++  }
++  for (const step of steps) {
++    const done = `done:${step.id}:${step.inputHash}`
++    const running = `running:${step.id}:${step.inputHash}`
++    if (cursor.receipt.completedSteps.includes(done)) continue
++    cursor = await deps.catalog.save(
++      {
++        ...cursor.receipt,
++        state: 'preparing',
++        completedSteps: [
++          ...cursor.receipt.completedSteps.filter((marker) => marker !== running),
++          running,
++        ],
++      },
++      cursor.generation,
++    )
++    try {
++      const bindings = await step.execute()
++      if (
++        bindings.length !== step.caseKeys.length ||
++        new Set(bindings.map((binding) => binding.catalogKey)).size !== bindings.length ||
++        bindings.some((binding) => !step.caseKeys.includes(binding.catalogKey))
++      )
++        throw new PlatformError('INTEGRITY_VIOLATION')
++      const receipt = parsePresentationSeedReceipt({
++        ...cursor.receipt,
++        bindings: [...cursor.receipt.bindings, ...bindings],
++        completedSteps: [
++          ...cursor.receipt.completedSteps.filter((marker) => marker !== running),
++          done,
++        ],
++      })
++      for (const binding of bindings) await deps.verify(binding)
++      cursor = await deps.catalog.save(receipt, cursor.generation)
++    } catch (error) {
++      try {
++        await deps.catalog.save({ ...cursor.receipt, state: 'failed' }, cursor.generation)
++      } catch (saveError) {
++        throw new AggregateError(
++          [error, saveError],
++          '단계 실패와 준비 기록 저장 실패를 함께 보존합니다.',
++        )
++      }
++      throw error
++    }
++  }
++  return cursor.receipt.bindings.length === dataset.cases.length
++    ? deps.catalog.save({ ...cursor.receipt, state: 'ready' }, cursor.generation)
++    : cursor
++}
+diff --git a/test/unit/infrastructure/enterprise/presentation-seed-coordinator.test.ts b/test/unit/infrastructure/enterprise/presentation-seed-coordinator.test.ts
+new file mode 100644
+--- /dev/null
++++ b/test/unit/infrastructure/enterprise/presentation-seed-coordinator.test.ts
+@@ -0,0 +1,157 @@
++import { readFile } from 'node:fs/promises'
++import { expect, it, vi } from 'vitest'
++import type {
++  PresentationCaseBinding,
++  PresentationScreen,
++  PresentationTarget,
++} from '@/application/enterprise/dtos/presentation-cases'
++import { readPresentationDataset } from '@/infrastructure/enterprise/presentation-case-catalog'
++import { FilePresentationCaseCatalog } from '@/infrastructure/enterprise/file-presentation-case-catalog'
++import {
++  preparePresentationSeed,
++  type PresentationPreparationStep,
++} from '@/infrastructure/enterprise/presentation-seed-coordinator'
++import { enterpriseTestArtifactDirectory } from '../../../support/enterprise-test-storage'
++
++const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
++function setup() {
++  const dataset = readPresentationDataset()
++  const services = dataset.services.map((s, i) => ({
++    key: s.key,
++    entityId: uuid(100 + i),
++    revisionId: uuid(200 + i),
++  }))
++  const input = {
++    organizationId: uuid(1),
++    dataMode: 'demo' as const,
++    sessionId: uuid(2),
++    datasetVersion: dataset.version,
++    services,
++  }
++  const kinds: Partial<Record<PresentationScreen, PresentationTarget['kind']>> = {
++    operations: 'service',
++    resources: 'resource',
++    contracts: 'contract',
++    portfolio: 'portfolio',
++    actuals: 'measurement',
++    commercial: 'commercial_plan',
++  }
++  const bindings: PresentationCaseBinding[] = dataset.cases.map((c, i) => {
++    const service = services.find((s) => s.key === c.serviceKey)!
++    const kind = kinds[c.primaryScreen] ?? 'decision'
++    return {
++      catalogKey: c.key,
++      serviceId: service.entityId,
++      period: dataset.planningPeriod,
++      target: {
++        kind,
++        entityId: kind === 'service' ? service.entityId : uuid(300 + i),
++        revisionId: kind === 'service' ? service.revisionId : uuid(400 + i),
++      },
++    }
++  })
++  const catalog = new FilePresentationCaseCatalog(
++    enterpriseTestArtifactDirectory('seed-coordinator'),
++  )
++  const deps = { catalog, verify: vi.fn(async () => {}), now: () => dataset.referenceAt }
++  const step = (
++    id: string,
++    rows: readonly PresentationCaseBinding[],
++  ): PresentationPreparationStep => ({
++    id,
++    inputHash: '1'.repeat(64),
++    caseKeys: rows.map((b) => b.catalogKey),
++    execute: vi.fn(async () => rows),
++  })
++  return { input, bindings, catalog, deps, step }
++}
++it('단계 실패를 보존하고 재개할 때 완료한 단계는 다시 실행하지 않습니다', async () => {
++  const f = setup()
++  const first = f.step('first', f.bindings.slice(0, 1))
++  const second = f.step('second', f.bindings.slice(1, 2))
++  vi.mocked(second.execute).mockRejectedValueOnce(new Error('중간 단계 실패'))
++  await expect(preparePresentationSeed(f.deps, f.input, [first, second])).rejects.toThrow(
++    '중간 단계 실패',
++  )
++  const failed = await f.catalog.inspect(f.input)
++  expect(failed?.receipt.state).toBe('failed')
++  expect(failed?.receipt.bindings).toEqual(f.bindings.slice(0, 1))
++  expect(failed?.receipt.completedSteps).toContain('running:second:' + second.inputHash)
++  const resumed = await preparePresentationSeed(f.deps, f.input, [first, second])
++  expect(first.execute).toHaveBeenCalledTimes(1)
++  expect(second.execute).toHaveBeenCalledTimes(2)
++  expect(resumed.receipt.bindings).toEqual(f.bindings.slice(0, 2))
++  expect(resumed.receipt.state).toBe('preparing')
++  const before = await readFile(f.catalog.filePath(f.input), 'utf8')
++  await expect(
++    preparePresentationSeed(f.deps, f.input, [first, { ...second, inputHash: '2'.repeat(64) }]),
++  ).rejects.toMatchObject({ code: 'FINGERPRINT_CHANGED' })
++  expect(await readFile(f.catalog.filePath(f.input), 'utf8')).toBe(before)
++})
++it('전체 60개가 검증된 뒤에만 ready를 저장하며 재조회는 generation을 늘리지 않습니다', async () => {
++  const f = setup(),
++    all = f.step('all', f.bindings)
++  const first = await preparePresentationSeed(f.deps, f.input, [all])
++  expect(first.receipt.state).toBe('ready')
++  expect(first.receipt.bindings).toHaveLength(60)
++  const again = await preparePresentationSeed(f.deps, f.input, [all])
++  expect(all.execute).toHaveBeenCalledTimes(1)
++  expect(again).toEqual(first)
++  expect(f.deps.verify).toHaveBeenCalledTimes(120)
++  const added = f.step('added', [])
++  await expect(preparePresentationSeed(f.deps, f.input, [all, added])).rejects.toMatchObject({
++    code: 'FINGERPRINT_CHANGED',
++  })
++  expect(added.execute).not.toHaveBeenCalled()
++  expect(await f.catalog.inspect(f.input)).toEqual(first)
++})
++it('실행 대상 검증이 실패하면 완료 참조를 추가하지 않습니다', async () => {
++  const f = setup(),
++    one = f.step('one', f.bindings.slice(0, 1))
++  f.deps.verify.mockRejectedValueOnce(new Error('현재 대상 조회 거부'))
++  await expect(preparePresentationSeed(f.deps, f.input, [one])).rejects.toThrow(
++    '현재 대상 조회 거부',
++  )
++  const saved = await f.catalog.inspect(f.input)
++  expect(saved?.receipt.state).toBe('failed')
++  expect(saved?.receipt.bindings).toEqual([])
++  expect(saved?.receipt.completedSteps).not.toContain('done:one:' + one.inputHash)
++})
++it('실패한 단계의 입력 해시를 바꾸거나 현재 권한을 잃으면 기존 원문을 보존합니다', async () => {
++  const f = setup(),
++    one = f.step('one', f.bindings.slice(0, 1))
++  vi.mocked(one.execute).mockRejectedValueOnce(new Error('실행 도중 중단'))
++  const input = { ...f.input, origin: 'http://localhost:3210' }
++  await expect(preparePresentationSeed(f.deps, input, [one])).rejects.toThrow('실행 도중 중단')
++  const before = await readFile(f.catalog.filePath(f.input), 'utf8')
++  await expect(
++    preparePresentationSeed(f.deps, input, [{ ...one, inputHash: '2'.repeat(64) }]),
++  ).rejects.toMatchObject({ code: 'FINGERPRINT_CHANGED' })
++  expect(await readFile(f.catalog.filePath(f.input), 'utf8')).toBe(before)
++  const completed = await preparePresentationSeed(f.deps, input, [one])
++  const completeBytes = await readFile(f.catalog.filePath(f.input), 'utf8')
++  f.deps.verify.mockRejectedValueOnce(new Error('현재 권한 회수'))
++  await expect(preparePresentationSeed(f.deps, input, [one])).rejects.toThrow('현재 권한 회수')
++  expect(await readFile(f.catalog.filePath(f.input), 'utf8')).toBe(completeBytes)
++  expect((await f.catalog.inspect(f.input))?.generation).toBe(completed.generation)
++})
++it('단계가 선언하지 않은 사례를 반환하거나 입력 서비스 개정을 바꾸면 거부합니다', async () => {
++  const f = setup(),
++    one = f.step('one', f.bindings.slice(0, 1))
++  vi.mocked(one.execute).mockResolvedValueOnce(f.bindings.slice(1, 2))
++  await expect(preparePresentationSeed(f.deps, f.input, [one])).rejects.toMatchObject({
++    code: 'INTEGRITY_VIOLATION',
++  })
++  const before = await readFile(f.catalog.filePath(f.input), 'utf8')
++  await expect(
++    preparePresentationSeed(
++      f.deps,
++      {
++        ...f.input,
++        services: f.input.services.map((s, i) => (i === 0 ? { ...s, revisionId: uuid(999) } : s)),
++      },
++      [one],
++    ),
++  ).rejects.toMatchObject({ code: 'FINGERPRINT_CHANGED' })
++  expect(await readFile(f.catalog.filePath(f.input), 'utf8')).toBe(before)
++})
+diff --git a/test/integration/http/enterprise/presentation-seed-coordinator.test.ts b/test/integration/http/enterprise/presentation-seed-coordinator.test.ts
+new file mode 100644
+--- /dev/null
++++ b/test/integration/http/enterprise/presentation-seed-coordinator.test.ts
+@@ -0,0 +1,160 @@
++import { expect, it } from 'vitest'
++import { BusinessServices } from '@/application/enterprise/use-cases/services'
++import { EnterpriseInvestments } from '@/application/enterprise/use-cases/investments'
++import type { PresentationCaseBinding } from '@/application/enterprise/dtos/presentation-cases'
++import { FilePresentationCaseCatalog } from '@/infrastructure/enterprise/file-presentation-case-catalog'
++import { ExistingPresentationTargetReader } from '@/infrastructure/enterprise/presentation-case-target-reader'
++import {
++  preparePresentationSeed,
++  type PresentationPreparationStep,
++} from '@/infrastructure/enterprise/presentation-seed-coordinator'
++import { seedPresentationResourceCases } from '@/infrastructure/enterprise/presentation-resource-seed'
++import { seedPresentationContractCases } from '@/infrastructure/enterprise/presentation-contract-seed'
++import { createPresentationFixture } from '../../../support/enterprise-presentation'
++import {
++  enterpriseTestArtifactDirectory,
++  writeEnterpriseTestEvidence,
++} from '../../../support/enterprise-test-storage'
++
++it('실제 자원·계약 API를 순서대로 준비하고 실패 뒤 완료 단계를 재실행하지 않습니다', async () => {
++  const f = await createPresentationFixture()
++  try {
++    const root = enterpriseTestArtifactDirectory('native-seed-coordinator')
++    const catalog = new FilePresentationCaseCatalog(root)
++    const unused = async (): Promise<never> => {
++      throw new Error('이 시험의 대상이 아닙니다.')
++    }
++    const reader = new ExistingPresentationTargetReader({
++      services: new BusinessServices(f.deps),
++      investments: new EnterpriseInvestments(f.deps),
++      decisions: { read: unused },
++      observations: { read: unused, readMeasurement: unused },
++    })
++    const context = {
++      actor: await f.deps.currentActor.current(),
++      requestId: 'native-coordinator',
++      now: new Date(f.dataset.referenceAt),
++    }
++    const deps = {
++      catalog,
++      now: () => f.dataset.referenceAt,
++      verify: async (binding: PresentationCaseBinding) => {
++        const actual = await reader.read(
++          context,
++          {
++            organizationId: f.input.organizationId,
++            dataMode: f.input.dataMode,
++          },
++          binding.target,
++        )
++        expect(actual.organizationId).toBe(f.input.organizationId)
++        expect(actual.dataMode).toBe('demo')
++        expect(actual.entityId).toBe(binding.target.entityId)
++        expect(actual.revisionId).toBe(binding.target.revisionId)
++      },
++    }
++    let resourceCalls = 0,
++      contractCalls = 0
++    const steps: PresentationPreparationStep[] = [
++      {
++        id: 'resources',
++        inputHash: 'd'.repeat(64),
++        caseKeys: f.dataset.cases.filter((c) => c.family === 'D').map((c) => c.key),
++        execute: async () => {
++          resourceCalls++
++          const rows = await seedPresentationResourceCases(f.deps, f.evidenceDeps, f.input)
++          if (resourceCalls === 1) throw new Error('자원 저장 뒤 진행 기록 전 중단')
++          return rows.map((row) => ({
++            catalogKey: row.catalogKey,
++            serviceId: row.serviceId,
++            period: row.period,
++            target: {
++              kind: 'resource' as const,
++              entityId: row.pool.identity.id,
++              revisionId: row.pool.revision.id,
++            },
++          }))
++        },
++      },
++      {
++        id: 'contracts',
++        inputHash: 'e'.repeat(64),
++        caseKeys: f.dataset.cases.filter((c) => c.family === 'E').map((c) => c.key),
++        execute: async () => {
++          contractCalls++
++          if (contractCalls === 1) throw new Error('계약 단계 시작 전 중단')
++          const rows = await seedPresentationContractCases(f.deps, f.evidenceDeps, f.input)
++          return rows.map((row) => ({
++            catalogKey: row.catalogKey,
++            serviceId: row.serviceId,
++            period: row.period,
++            target: {
++              kind: 'contract' as const,
++              entityId: row.contracts[0]!.identity.id,
++              revisionId: row.contracts[0]!.revision.id,
++            },
++          }))
++        },
++      },
++    ]
++    const counts = () =>
++      f.database.client.query(
++        'select (select count(*)::int from enterprise_resource_pools) pools,' +
++          '(select count(*)::int from enterprise_commercial_contracts) contracts,' +
++          '(select count(*)::int from audit_events) audits',
++      )
++    await expect(preparePresentationSeed(deps, f.input, steps)).rejects.toThrow(
++      '자원 저장 뒤 진행 기록 전 중단',
++    )
++    const interrupted = await catalog.inspect(f.input)
++    expect(interrupted?.receipt.state).toBe('failed')
++    expect(interrupted?.receipt.bindings).toHaveLength(0)
++    const afterResourceWrite = (await counts()).rows
++    expect(afterResourceWrite[0]).toMatchObject({ pools: 6, contracts: 0 })
++    await expect(preparePresentationSeed(deps, f.input, steps)).rejects.toThrow(
++      '계약 단계 시작 전 중단',
++    )
++    const afterReplay = (await counts()).rows
++    expect(afterReplay).toEqual(afterResourceWrite)
++    const failed = await catalog.inspect(f.input)
++    expect(failed?.receipt.state).toBe('failed')
++    expect(failed?.receipt.bindings).toHaveLength(6)
++    const reopened = new FilePresentationCaseCatalog(root)
++    const resumed = await preparePresentationSeed({ ...deps, catalog: reopened }, f.input, steps)
++    expect(resumed.receipt.state).toBe('preparing')
++    expect(resumed.receipt.bindings).toHaveLength(12)
++    expect(resourceCalls).toBe(2)
++    expect(contractCalls).toBe(2)
++    const before = (await counts()).rows
++    const again = await preparePresentationSeed({ ...deps, catalog: reopened }, f.input, steps)
++    expect(again).toEqual(resumed)
++    expect((await counts()).rows).toEqual(before)
++    expect(resourceCalls).toBe(2)
++    expect(contractCalls).toBe(2)
++    const evidence = await writeEnterpriseTestEvidence(
++      'presentation-seed-coordinator',
++      JSON.stringify(
++        {
++          scope:
++            'Original resource/contract API factories + native memory PGlite + actual durable file receipt. Not whole-sixty preparation or process crash/restart.',
++          afterResourceWrite,
++          afterReplay,
++          finalCounts: before,
++          interruptedGeneration: interrupted?.generation,
++          failedGeneration: failed?.generation,
++          resumedGeneration: resumed.generation,
++          repeatedGeneration: again.generation,
++          resourceCalls,
++          contractCalls,
++          state: resumed.receipt.state,
++          targets: resumed.receipt.bindings,
++        },
++        null,
++        2,
++      ),
++    )
++    console.log('PRESENTATION_COORDINATOR_EVIDENCE ' + evidence)
++  } finally {
++    await f.database.close()
++  }
++})
