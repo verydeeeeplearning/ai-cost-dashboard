@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/file-presentation-case-catalog.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/file-presentation-case-catalog.test.ts [ test/unit/infrastructure/enterprise/file-presentation-case-catalog.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/file-presentation-case-catalog' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/file-presentation-case-catalog.test.ts
+ ❯ test/unit/infrastructure/enterprise/file-presentation-case-catalog.test.ts:4:1
+      2| import { join } from 'node:path'
+      3| import { expect, it } from 'vitest'
+      4| import { FilePresentationCaseCatalog } from '@/infrastructure/enterpri…
+       | ^
+      5| import { enterpriseTestArtifactDirectory } from '../../../support/ente…
+      6| import type { PresentationSeedReceipt } from '@/application/enterprise…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  11:28:24
+   Duration  193ms (worker 97%, environment 3%)
+

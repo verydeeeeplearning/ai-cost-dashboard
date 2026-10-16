@@ -634,3 +634,8 @@ A01·03·04·05를 정상 가격 조회·조건부 토큰 계산·선택 수치 
 ## 2026-10-16 A02 정상 저장·평가 연결
 
 GPU 공개 처리량과 인스턴스 시간 비용을 정상 API·native 근거·원장/TCA·workflow에 연결했습니다. A01~A06의 안건6개·TCA12개·workflow6개를 함께 준비하고 재실행·권리 회수·과거 읽기를 검증했습니다. 공개 EC2 직접비를 관리형 추론 전체 견적이나 고객 품질로 표시하지 않습니다. gpu-cost-implementation.md/source-checkpoint-17.json을 따릅니다. 고객 화면·60개 runtime·전체 품질은 남고 전체5/84기준을 유지합니다.
+
+
+## 2026-10-16 디스크 저장·재개 기반
+
+준비 기록의 원자적 파일 교체·generation과 전용 DB의 소유/migration 검사·종료/재개를 추가했습니다. 관련6파일31시험에서 실제 서비스 API의 같은 ID·개정·감사 건수와 준비 기록을 복원했습니다. 아직 Next 화면·사용자 선택 저장·전체60개 runtime의 재시작 검증은 아닙니다. presentation-storage-implementation.md/source-checkpoint-18.json을 따르며 전체5/84기준을 유지합니다.

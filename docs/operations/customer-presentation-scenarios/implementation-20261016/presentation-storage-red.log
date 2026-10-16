@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/presentation-runtime-storage.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/presentation-runtime-storage.test.ts [ test/integration/db/enterprise/presentation-runtime-storage.test.ts ]
+Error: Cannot find package '@/infrastructure/db/presentation-runtime-database' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/db/enterprise/presentation-runtime-storage.test.ts
+ ❯ test/integration/db/enterprise/presentation-runtime-storage.test.ts:4:1
+      2| import { join, dirname } from 'node:path'
+      3| import { expect, it } from 'vitest'
+      4| import { createPresentationRuntimeDatabase, reopenPresentationRuntimeD…
+       | ^
+      5| import { EnterpriseDiskFixtureBudget, enterpriseTestRunId, enterpriseT…
+      6| import { createPresentationFixture } from '../../../support/enterprise…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  11:32:18
+   Duration  189ms (worker 96%, environment 4%)
+
